@@ -69,8 +69,11 @@ python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1
 [Open the text cost calculator](https://sandbaseai.github.io/cli/text-cost/) or run this command locally. Both counts are in tokens.
 
 ```sh
+python3 examples/python/estimate_text.py --list qwen
 python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --output 1000
 ```
+
+Find an exact ID with `--list qwen`, or use `--list` alone for every supported model.
 
 The script uses `catalog/text-prices.json`. Input length selects the tier for the whole request. Multiply each token count by its corresponding rate, add both costs and divide by one million. This uncached text estimate excludes images, separately priced reasoning, caching and account adjustments. Unknown prices and unsupported formulas are omitted.
 

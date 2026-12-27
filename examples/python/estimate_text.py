@@ -19,17 +19,33 @@ def estimate(model, prompt, completion):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", help="exact language model ID")
-    parser.add_argument("--input", type=int, required=True, help="uncached text input tokens")
-    parser.add_argument("--output", type=int, required=True, help="text output tokens")
+    parser.add_argument("model", nargs="?", help="exact language model ID")
+    parser.add_argument("--input", type=int, help="uncached text input tokens")
+    parser.add_argument("--output", type=int, help="text output tokens")
+    parser.add_argument("--list", nargs="?", const="", metavar="FILTER",
+                        help="list supported IDs, optionally matching part of a name (case insensitive)")
     args = parser.parse_args()
+    counts = (args.model, args.input, args.output)
+    if args.list is not None:
+        if any(value is not None for value in counts):
+            parser.error("Use --list separately from a cost estimate.")
+    elif None in counts:
+        parser.error("Provide MODEL --input N --output N, or use --list to find a model.")
     try:
         table = json.loads(TABLE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         parser.error("Cannot read catalog/text-prices.json. Use a complete SandBase checkout.")
+    if args.list is not None:
+        query = args.list.strip().casefold()
+        matches = [name for name in sorted(table["models"]) if query in name.casefold()]
+        if not matches:
+            parser.error("No matching text prices. Run --list without a filter for all supported IDs.")
+        for name in matches:
+            print(name)
+        return
     model = table["models"].get(args.model)
     if not model:
-        parser.error("No supported text price. Check the exact model ID and current pricing.")
+        parser.error("No supported text price. Use --list to find the exact model ID and verify current pricing.")
     try:
         threshold, incoming, outgoing, cost = estimate(model, args.input, args.output)
     except ValueError as exc:
