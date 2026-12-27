@@ -32,6 +32,7 @@
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
 | **Through an API** | [Quick Start: API](https://www.sandbase.ai/docs/getting-started/quickstart#call-api): create a key and choose [Python SDK](sdk/python/README.md), [TypeScript SDK](sdk/typescript/README.md) or [Go SDK](sdk/go/README.md) |
 | **Through an agent** | [Quick Start: AI tools](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool) and the [CLI / MCP repository](https://github.com/sandbaseai/cli) |
+| **Client setup and troubleshooting** | [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) |
 
 This repository contains SDKs, examples and the daily catalog snapshot. Use the CLI repository to install and connect AI clients, [Skills](https://www.sandbase.ai/skills) for reusable workflows, and [Tools](https://www.sandbase.ai/tools) for browser utilities. Check the current schema, price and free allowance before executing examples; calls may use your balance.
 
