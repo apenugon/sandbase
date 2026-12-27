@@ -32,14 +32,16 @@
 
 ### 不用 API Key，先试一次目录搜索
 
-在仓库根目录用 Python 3.9 或更高版本运行以下命令。第一条列出三个网页搜索 API，第二条查看其中一个。两条命令都只读本地文件，无需联网，也不会产生费用。
+在仓库根目录用 Python 3.9 或更高版本运行以下命令。第一条查找 Exa 的网页搜索 API，第二条查看 exa/search 的参数与价格。两条命令都只读本地文件，无需联网，也不会产生费用。
 
 ```sh
-python3 examples/python/import_catalog.py --search "web search" --limit 3
+python3 examples/python/import_catalog.py --search "网页搜索 exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
-查找网页搜索 API 时，可输入英文展示名 `--search "Exa Search"`，完全匹配的结果会排在最前。也可按任意顺序组合英文关键词。用结果中的 ID 运行 `--show`。
+可用中文任务词查找模型，也可加上厂商名，例如 `--search "文生图 alibaba"`。支持文生图、图生图、图片编辑、文生视频、图生视频、语音识别、语音合成、音乐生成和网页搜索。用 `--help` 查看完整列表。精确的模型 ID 和展示名优先，其次是任务标签。
+
+用结果中的 ID 运行 `--show` 查看本地快照。登录后可在终端运行 `sandbase inspect exa/search` [查看实时价格](https://sandbaseai.github.io/cli/zh/#inspect)。
 
 [按索引读取完整记录](docs/guides/offline-catalog.md)时，请使用 `record` 路径。调用 API 时保留原始 `name`，包括 `:free` 后缀。
 
