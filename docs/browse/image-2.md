@@ -1,6 +1,8 @@
-# SandBase image · `midjourney/midjourney-v8.1/remix` to `z-image/turbo`
+# SandBase image models · `midjourney/midjourney-v8.1/remix` to `z-image/turbo`
 
 Page 2 of 2 · [All image ranges](../INDEX.md#image) · [Previous page](image-1.md)
+
+[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

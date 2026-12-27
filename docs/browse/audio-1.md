@@ -1,6 +1,8 @@
-# SandBase audio · `ace/ace-step` to `stability-ai/stable-audio/3/small/music/audio-outpainting`
+# SandBase audio models · `ace/ace-step` to `stability-ai/stable-audio/3/small/music/audio-outpainting`
 
 Page 1 of 2 · [All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)
+
+[Search all audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=audio&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

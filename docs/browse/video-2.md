@@ -1,6 +1,8 @@
-# SandBase video · `kwaivgi/kling-video/o3/standard/text-to-video` to `vidu/q3/image-to-video/turbo`
+# SandBase video models · `kwaivgi/kling-video/o3/standard/text-to-video` to `vidu/q3/image-to-video/turbo`
 
 Page 2 of 3 · [All video ranges](../INDEX.md#video) · [Previous page](video-1.md) · [Next page](video-3.md)
+
+[Search all video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=video&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

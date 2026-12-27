@@ -1,6 +1,8 @@
-# SandBase embedding · `alibaba/text-embedding-v4` to `openai/text-embedding-3-large`
+# SandBase embedding models · `alibaba/text-embedding-v4` to `openai/text-embedding-3-large`
 
 [All embedding ranges](../INDEX.md#embedding)
+
+[Search all embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding&sort=input)
 
 Snapshot prices in USD. Token prices show input / output per million tokens. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

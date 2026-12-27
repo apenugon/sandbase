@@ -1,6 +1,8 @@
-# SandBase api · `douyin/search/user-search` to `douyin/xingtu/kol-service-price-v1`
+# SandBase data APIs · `douyin/search/user-search` to `douyin/xingtu/kol-service-price-v1`
 
 Page 7 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-6.md) · [Next page](api-8.md)
+
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
 
 Snapshot prices in USD. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

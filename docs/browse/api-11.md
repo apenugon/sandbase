@@ -1,6 +1,8 @@
-# SandBase api · `google-shopping/product` to `influencers-club/content-posts`
+# SandBase data APIs · `google-shopping/product` to `influencers-club/content-posts`
 
 Page 11 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-10.md) · [Next page](api-12.md)
+
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

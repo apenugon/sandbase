@@ -1,6 +1,8 @@
-# SandBase api · `amazon/search-products` to `bilibili/web/one-video-v2`
+# SandBase data APIs · `amazon/search-products` to `bilibili/web/one-video-v2`
 
 Page 2 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-1.md) · [Next page](api-3.md)
+
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

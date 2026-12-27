@@ -1,6 +1,8 @@
-# SandBase llm · `alibaba/qwen3-32b` to `z-ai/glm-5.5`
+# SandBase language models · `alibaba/qwen3-32b` to `z-ai/glm-5.5`
 
 [All llm ranges](../INDEX.md#llm)
+
+[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
 
 Snapshot prices in USD. Token prices show input / output per million tokens. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

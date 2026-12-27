@@ -1,6 +1,8 @@
-# SandBase api · `roblox/charts` to `similarweb/referrals`
+# SandBase data APIs · `roblox/charts` to `similarweb/referrals`
 
 Page 18 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-17.md) · [Next page](api-19.md)
+
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
