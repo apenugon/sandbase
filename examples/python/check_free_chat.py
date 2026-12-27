@@ -11,6 +11,27 @@ HOST = "api.sandbase.ai"
 MODELS = ("deepseek/deepseek-v4.1-flash:free", "deepseek/deepseek-v4.1-flash-1214:free")
 
 
+def next_step(report):
+    """Use fixed advice only. Never copy an upstream error or credentials."""
+    result = report["result"]
+    if result == "verified":
+        return None
+    if result == "network_error":
+        return "Check connectivity and request history before retrying. A timeout does not confirm failure."
+    if result == "invalid_response":
+        return "The response could not be read. Keep the UTC time and request ID if available."
+    if result == "unexpected_answer":
+        if report["stream"]:
+            return "Expected 42 and a final [DONE] marker. Check for an interrupted stream."
+        return "Expected 42. Check for an incomplete reply or an error inside the response."
+    return {
+        401: "Check that the API key is active and belongs to the intended workspace. Keep it private.",
+        402: "Verify the exact :free ID and workspace eligibility. No top-up is needed to report this issue.",
+        429: "Wait for the rate limit to reset. Do not immediately repeat the request.",
+        503: "Service unavailable. Try later with the same :free ID. This does not establish balance eligibility.",
+    }.get(report["status"], "Check the HTTP status and share only UTC time and request ID with support.")
+
+
 def answer(response, stream):
     if not stream:
         body = json.load(response)
@@ -58,6 +79,9 @@ def check(model, stream, key):
         report["result"] = "invalid_response"
     finally:
         connection.close()
+    advice = next_step(report)
+    if advice:
+        report["next_step"] = advice
     return report
 
 
