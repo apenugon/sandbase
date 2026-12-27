@@ -80,6 +80,7 @@ python -m unittest discover -s sdk/python/tests -v
 
 Check `status` on `SandBaseError`. For support, record the UTC time and `request_id` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retry_after_seconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
 
+- **401** — [Check the key source and workspace](https://sandbaseai.github.io/cli/api-key/#http-401). CLI sign-in does not configure SDK credentials.
 - **402** — Check the exact model ID, current pricing and workspace eligibility.
 - **429** — Observe the rate limit and any server-provided delay.
 - **503** — Check run history before resubmitting work. A failed response does not guarantee that a submission was never accepted.
