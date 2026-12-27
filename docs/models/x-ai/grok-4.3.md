@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/xai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-4.3#inspect)
 
-**Price:** $1.25 input / $2.5 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $1.25 input / $2.5 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Grok 4.3 is an xAI reasoning model that xAI describes as fast and reliable, with strong tool calling and instruction following. It accepts text and image input with text output, offers a 1M-token context window, and supports configurable reasoning effort that can be switched off or raised, defaulting to low. It suits agentic workflows, long-document analysis and high-volume instruction-following tasks, while Grok 4.5 through 4.7 later took over as xAI's flagship for coding.
 
 ## Pricing
 
-- Input **$1.25** / output **$2.5** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=x-ai%2Fgrok-4.3)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 1.25 | 2.5 |
+| 200,000 | 2.5 | 5 |
+
 - cache read multiplier: 0.16
 
 ## Call it

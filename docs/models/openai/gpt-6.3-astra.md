@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.3-astra#inspect)
 
-**Price:** $8 input / $40 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $8 input / $40 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 GPT-6.3 Astra is the flagship model of OpenAI's GPT-6.3 series, built for the most demanding work, with text, image, file and audio input and a context window of about 1M tokens. OpenAI positions it for agentic coding, frontend and physical engineering, and professional workflows that need deep multi-step reasoning and tool use. It is the successor to GPT-6.2 Astra.
 
 ## Pricing
 
-- Input **$8** / output **$40** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6.3-astra)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 8 | 40 |
+| 272,000 | 16 | 60 |
+
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25
 

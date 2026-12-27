@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/anthropic.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=anthropic%2Fclaude-haiku-5.5#inspect)
 
-**Price:** $0.1 input / $0.5 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $0.1 input / $0.5 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, classification, compaction, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and knowledge work, adds an adjustable effort setting, and accepts text, image, and file input with a 1M-token context window.
 
 ## Pricing
 
-- Input **$0.1** / output **$0.5** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=anthropic%2Fclaude-haiku-5.5)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 0.1 | 0.5 |
+| 100,000 | 0.5 | 2.5 |
+
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25
 

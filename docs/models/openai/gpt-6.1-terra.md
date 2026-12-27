@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.1-terra#inspect)
 
-**Price:** $1 input / $5 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $1 input / $5 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 GPT-6.1 Terra is the middle tier of OpenAI's GPT-6.1 family and the replacement for GPT-5.6 Terra, with text and image input. OpenAI positions it for everyday agentic, coding and writing work, with particular gains in visual reasoning over screenshots and documents and in computer use, at half the price of GPT-6.1 Sol. Reasoning effort ranges from none to max with medium as the default; choose GPT-6.1 Sol for harder work or GPT-6 Luna for the highest-volume tasks.
 
 ## Pricing
 
-- Input **$1** / output **$5** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6.1-terra)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 1 | 5 |
+| 272,000 | 2 | 7.5 |
+
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25
 

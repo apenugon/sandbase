@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.2-sol-pro#inspect)
 
-**Price:** $2 input / $10 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $2 input / $10 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 GPT-6.2 Sol Pro is the same GPT-6.2 Sol model served in OpenAI's pro reasoning mode rather than as different weights. Pro mode spends more model work on each request before returning a single final answer, which can improve reliability on difficult tasks such as complex optimization, code review and deep analysis. It increases latency and token usage, so standard GPT-6.2 Sol remains the default for routine work.
 
 ## Pricing
 
-- Input **$2** / output **$10** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6.2-sol-pro)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 2 | 10 |
+| 272,000 | 4 | 15 |
+
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25
 

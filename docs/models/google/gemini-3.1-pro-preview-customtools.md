@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-3.1-pro-preview-customtools#inspect)
 
-**Price:** $2 input / $12 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $2 input / $12 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Gemini 3.1 Pro Preview Custom Tools is a separate endpoint of Google's Gemini 3.1 Pro Preview, the Pro-tier reasoning model of the Gemini 3 series, tuned for agentic workflows that mix bash with custom tools. Google says it is better at prioritizing user-defined functions, such as file viewing or code search tools, over a general bash tool. Pick it for coding agents built on custom tools; Google notes quality may fluctuate in use cases that do not benefit from such tools, where the standard 3.1 Pro Preview fits better.
 
 ## Pricing
 
-- Input **$2** / output **$12** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3.1-pro-preview-customtools)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 2 | 12 |
+| 200,000 | 4 | 18 |
+
 - cache read multiplier: 0.1
 
 ## Call it

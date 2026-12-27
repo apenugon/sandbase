@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen3.7-plus#inspect)
 
-**Price:** $0.4 input / $1.6 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $0.4 input / $1.6 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Qwen3.7 Plus is the balanced Plus tier of Alibaba's Qwen3.7 series, a reasoning model with text and image input released in June 2026. Alibaba highlights its multimodal hybrid agent abilities: perceiving real-world scenes, reading screens and operating GUIs, generating code from visual references and navigating mobile apps end to end, alongside coding, tool use and productivity work. Model Studio recommends it as its default for general and coding workloads, with Qwen3.8 Max for harder reasoning.
 
 ## Pricing
 
-- Input **$0.4** / output **$1.6** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-plus)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 0.4 | 1.6 |
+| 256,000 | 1.2 | 4.8 |
+
 - cache read multiplier: 0.2
 - cache write multiplier: 1.25
 

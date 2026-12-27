@@ -96017,7 +96017,19 @@
     "usd_per_million_tokens": {
      "input": 0.5,
      "output": 3
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.5,
+      3
+     ],
+     [
+      256001,
+      2,
+      6
+     ]
+    ]
    },
    "record": "catalog/models/alibaba/qwen3.6-plus.json"
   },
@@ -96043,7 +96055,24 @@
     "usd_per_million_tokens": {
      "input": 0.03,
      "output": 0.13
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.03,
+      0.13
+     ],
+     [
+      32000,
+      0.1,
+      0.4
+     ],
+     [
+      256000,
+      0.2,
+      0.8
+     ]
+    ]
    },
    "record": "catalog/models/alibaba/qwen3.7-flash.json"
   },
@@ -96094,7 +96123,19 @@
     "usd_per_million_tokens": {
      "input": 0.4,
      "output": 1.6
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.4,
+      1.6
+     ],
+     [
+      256000,
+      1.2,
+      4.8
+     ]
+    ]
    },
    "record": "catalog/models/alibaba/qwen3.7-plus.json"
   },
@@ -96456,7 +96497,19 @@
     "usd_per_million_tokens": {
      "input": 0.1,
      "output": 0.5
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.1,
+      0.5
+     ],
+     [
+      100000,
+      0.5,
+      2.5
+     ]
+    ]
    },
    "record": "catalog/models/anthropic/claude-haiku-5.5.json"
   },
@@ -97285,7 +97338,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 12
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      12
+     ],
+     [
+      200000,
+      4,
+      18
+     ]
+    ]
    },
    "record": "catalog/models/google/gemini-3.1-pro-preview.json"
   },
@@ -97312,7 +97377,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 12
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      12
+     ],
+     [
+      200000,
+      4,
+      18
+     ]
+    ]
    },
    "record": "catalog/models/google/gemini-3.1-pro-preview-customtools.json"
   },
@@ -97848,7 +97925,19 @@
     "usd_per_million_tokens": {
      "input": 0.6,
      "output": 2.4
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.6,
+      2.4
+     ],
+     [
+      512001,
+      1.2,
+      4.8
+     ]
+    ]
    },
    "record": "catalog/models/minimax/minimax-m3.json"
   },
@@ -98182,7 +98271,19 @@
     "usd_per_million_tokens": {
      "input": 2.5,
      "output": 15
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2.5,
+      15
+     ],
+     [
+      272000,
+      5,
+      22.5
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-5.4.json"
   },
@@ -98234,7 +98335,19 @@
     "usd_per_million_tokens": {
      "input": 5,
      "output": 30
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      5,
+      30
+     ],
+     [
+      272000,
+      10,
+      45
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-5.5.json"
   },
@@ -98260,7 +98373,19 @@
     "usd_per_million_tokens": {
      "input": 0.2,
      "output": 1.2
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.2,
+      1.2
+     ],
+     [
+      272000,
+      0.4,
+      1.8
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-5.6-luna.json"
   },
@@ -98286,7 +98411,19 @@
     "usd_per_million_tokens": {
      "input": 5,
      "output": 30
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      5,
+      30
+     ],
+     [
+      272000,
+      10,
+      45
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-5.6-sol.json"
   },
@@ -98312,7 +98449,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 12
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      12
+     ],
+     [
+      272000,
+      4,
+      18
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-5.6-terra.json"
   },
@@ -98338,7 +98487,19 @@
     "usd_per_million_tokens": {
      "input": 10,
      "output": 50
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      10,
+      50
+     ],
+     [
+      272000,
+      20,
+      75
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6-astra.json"
   },
@@ -98364,7 +98525,19 @@
     "usd_per_million_tokens": {
      "input": 0.1,
      "output": 0.5
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      0.1,
+      0.5
+     ],
+     [
+      272000,
+      0.2,
+      0.75
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6-luna.json"
   },
@@ -98390,7 +98563,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 10
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      10
+     ],
+     [
+      272000,
+      4,
+      15
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6-sol.json"
   },
@@ -98416,7 +98601,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 10
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      10
+     ],
+     [
+      272000,
+      4,
+      15
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.1-sol.json"
   },
@@ -98442,7 +98639,19 @@
     "usd_per_million_tokens": {
      "input": 1,
      "output": 5
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      1,
+      5
+     ],
+     [
+      272000,
+      2,
+      7.5
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.1-terra.json"
   },
@@ -98468,7 +98677,19 @@
     "usd_per_million_tokens": {
      "input": 1,
      "output": 5
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      1,
+      5
+     ],
+     [
+      272000,
+      2,
+      7.5
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.1-terra-pro.json"
   },
@@ -98494,7 +98715,19 @@
     "usd_per_million_tokens": {
      "input": 8,
      "output": 40
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      8,
+      40
+     ],
+     [
+      272000,
+      16,
+      60
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.2-astra.json"
   },
@@ -98520,7 +98753,19 @@
     "usd_per_million_tokens": {
      "input": 8,
      "output": 40
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      8,
+      40
+     ],
+     [
+      272000,
+      16,
+      60
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.2-astra-pro.json"
   },
@@ -98546,7 +98791,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 10
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      10
+     ],
+     [
+      272000,
+      4,
+      15
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.2-sol.json"
   },
@@ -98572,7 +98829,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 10
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      10
+     ],
+     [
+      272000,
+      4,
+      15
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.2-sol-pro.json"
   },
@@ -98598,7 +98867,19 @@
     "usd_per_million_tokens": {
      "input": 8,
      "output": 40
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      8,
+      40
+     ],
+     [
+      272000,
+      16,
+      60
+     ]
+    ]
    },
    "record": "catalog/models/openai/gpt-6.3-astra.json"
   },
@@ -98870,7 +99151,19 @@
     "usd_per_million_tokens": {
      "input": 1.25,
      "output": 2.5
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      1.25,
+      2.5
+     ],
+     [
+      200000,
+      2.5,
+      5
+     ]
+    ]
    },
    "record": "catalog/models/x-ai/grok-4.3.json"
   },
@@ -98896,7 +99189,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 6
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      6
+     ],
+     [
+      200000,
+      4,
+      12
+     ]
+    ]
    },
    "record": "catalog/models/x-ai/grok-4.5.json"
   },
@@ -98922,7 +99227,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 6
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      6
+     ],
+     [
+      200000,
+      4,
+      12
+     ]
+    ]
    },
    "record": "catalog/models/x-ai/grok-4.6.json"
   },
@@ -98948,7 +99265,19 @@
     "usd_per_million_tokens": {
      "input": 2,
      "output": 6
-    }
+    },
+    "text_tiers": [
+     [
+      0,
+      2,
+      6
+     ],
+     [
+      200000,
+      4,
+      12
+     ]
+    ]
    },
    "record": "catalog/models/x-ai/grok-4.7.json"
   },

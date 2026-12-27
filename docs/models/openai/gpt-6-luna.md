@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6-luna#inspect)
 
-**Price:** $0.1 input / $0.5 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $0.1 input / $0.5 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 GPT-6 Luna is the smallest, fastest tier of OpenAI's GPT-6 reasoning family, described by OpenAI as its most efficient model for focused, high-volume tasks, with text and image input. It was trained with methods similar to GPT-6 Astra to carry much of that model's strengths into a faster tier. Choose it for high-throughput chat, extraction and lightweight agent steps, and move to GPT-6.1 Sol or GPT-6 Astra when work needs deeper reasoning.
 
 ## Pricing
 
-- Input **$0.1** / output **$0.5** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6-luna)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 0.1 | 0.5 |
+| 272,000 | 0.2 | 0.75 |
+
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25
 

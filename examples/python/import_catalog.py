@@ -350,6 +350,10 @@ def main():
             print(json.dumps(rec, indent=2, ensure_ascii=False))
             return
         print(json.dumps({k: rec[k] for k in ("name", "type", "modes", "endpoints", "pricing") if k in rec}, indent=2))
+        if model.get("price", {}).get("text_tiers"):
+            print("Uncached text, one tier for the whole request (USD per million tokens):")
+            for start, incoming, outgoing in model["price"]["text_tiers"]:
+                print(f"  From {start:,} input tokens: {incoming} input / {outgoing} output")
         schema = rec.get("input_schema") or {}
         props = schema.get("properties") or {}
         required = schema.get("required") or []
@@ -447,6 +451,8 @@ def main():
         comparable = [(price, row) for price, row in priced if price is not None]
         rows = [row for _, row in sorted(comparable, key=lambda pair: pair[0])]
         unit = "call" if a.price_sort == "call" else f"million {a.price_sort} tokens"
+        if a.price_sort != "call" and any(row["price"].get("text_tiers") for row in rows):
+            print("Sorted by base rates. Longer inputs can change the rate for the entire request.", file=sys.stderr)
         print(f"Lowest USD per {unit} first. Excluded {len(priced) - len(rows)} without this unit price.",
               file=sys.stderr)
     if not rows:

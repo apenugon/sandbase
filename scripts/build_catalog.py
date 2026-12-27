@@ -787,6 +787,9 @@ def render_md(rec: dict, platform: str) -> str:
         f"[Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model={quote(n, safe='')}#inspect)", "",
     ]
     summary = price_line(rec["pricing"])
+    tiers = catalog_price(rec).get("text_tiers")
+    if tiers:
+        summary = "Base tier · " + summary + " · see input thresholds below"
     if summary:
         lines += [f"**Price:** {summary} · **Modes:** {', '.join(rec.get('modes') or ['sync'])}", ""]
     if rec.get("description"):
@@ -799,7 +802,13 @@ def render_md(rec: dict, platform: str) -> str:
         lines.append("- **Free**")
     elif m == "per_token":
         t = p["per_million_tokens"]
-        lines.append(f"- Input **${t.get('input')}** / output **${t.get('output')}** per 1M tokens (USD)")
+        if tiers:
+            lines += ["For uncached text, the input length selects one rate for the entire request.",
+                      f"[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model={quote(n, safe='')})", "",
+                      "| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |",
+                      "|---:|---:|---:|", *(f"| {start:,} | {inp} | {out} |" for start, inp, out in tiers), ""]
+        else:
+            lines.append(f"- Input **${t.get('input')}** / output **${t.get('output')}** per 1M tokens (USD)")
         for k in ("reasoning", "cache_read_multiplier", "cache_write_multiplier", "cache_write_1h_multiplier"):
             if k in t:
                 lines.append(f"- {k.replace('_', ' ')}: {t[k]}")
@@ -1007,6 +1016,8 @@ def browse_row(r: dict, model_paths: dict) -> str:
         ps = f"~{pr['usd_reference']}"
     else:
         ps = pr.get("model") or ""
+    if pr.get("text_tiers"):
+        ps += f" (base tier, changes at {pr['text_tiers'][1][0]:,} input tokens)"
     if pr.get("free_quota"):
         ps += " (free quota)"
     return f"| [`{r['name']}`](../models/{model_paths[r['name']]}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |"
@@ -1125,6 +1136,15 @@ def text_rates(price):
         if not last or [num(x) for x in last.groups()] != base:
             return []
     return [[0, *base], *reversed(tiers)]
+
+
+def catalog_price(record):
+    summary = price_summary(record["pricing"])
+    if record["type"] == "llm" and record.get("status") != "coming_soon":
+        tiers = text_rates(record["pricing"])
+        if len(tiers) > 1:
+            summary["text_tiers"] = tiers
+    return summary
 
 
 def write_text_prices(records, generated_at):
@@ -1415,7 +1435,7 @@ def main() -> int:
         "models": [{
             "name": r["name"], "display_name": r["display_name"], "type": r["type"], "vendor": r.get("vendor"),
             "description": short(r.get("description", "")), "tags": r.get("tags", []), "modes": r["modes"],
-            "endpoint": next(iter(r["endpoints"].values())), "price": price_summary(r["pricing"]),
+            "endpoint": next(iter(r["endpoints"].values())), "price": catalog_price(r),
             **({"status": r["status"]} if r.get("status") else {}),
             **required_summary(r),
             "record": f"catalog/models/{model_paths[r['name']]}.json",
