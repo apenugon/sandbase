@@ -21,6 +21,8 @@ To see parameter types, examples and pricing together, use the MCP tool name fro
 python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 ```
 
+Use `--show` to see JSON types. For example, `array<object>` with `Each item requires url` means each entry must be an object with a `url` field.
+
 The browser catalog and `required_inputs` in `catalog/index.json` show explicitly required top-level fields. A missing list does not mean an empty request is valid. Inspect the full `input_schema` with `--show` and `--json` for conditional rules.
 
 Look for `input_schema.required` and `input_schema.properties.query`. For Exa Search, `query` is a required string. Check `pricing` for the snapshot price. Reading the record never executes the search.
