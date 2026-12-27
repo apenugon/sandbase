@@ -14,6 +14,7 @@ import gzip
 import http.client
 import json
 import math
+import re
 import sys
 import time
 import urllib.parse
@@ -192,6 +193,20 @@ def unit_price(row, unit):
     return None
 
 
+def inspection_query(text):
+    """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
+    value = text.strip()
+    command = re.fullmatch(r"sandbase[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
+    link = re.fullmatch(r"https://sandbaseai\.github\.io/cli/(?:zh/)?\?(?:client=[\w-]+&)?model=([^&#]+)(?:#inspect)?", value)
+    if not command and not link:
+        return text
+    model = command[1] if command else urllib.parse.unquote(link[1])
+    if (len(model) <= 160 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]*(?:/[A-Za-z0-9._:-]+)+", model)
+            and not set(model.split("/")).intersection({".", ".."})):
+        return model
+    return text
+
+
 def shared_filters(link, parser):
     """Read the fragment produced by the public catalog without fetching the URL."""
     error = "Expected a SandBase catalog filter link with valid search conditions."
@@ -260,7 +275,7 @@ def main():
     ap.add_argument("--type")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a SandBase filter link or match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a sandbase inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
@@ -268,6 +283,8 @@ def main():
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
+    if a.search:
+        a.search = inspection_query(a.search)
     if a.search and "://" in a.search:
         if a.show is not None:
             ap.error("Use --search for a catalog filter link or --show for a single model.")
@@ -283,7 +300,7 @@ def main():
     if a.show is not None:
         if a.price_sort:
             ap.error("--price-sort is for listings and searches, not --show.")
-        a.show = a.show.strip()
+        a.show = inspection_query(a.show.strip())
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
         if "://" in a.show:
