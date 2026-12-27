@@ -266,12 +266,25 @@ def input_limits(field):
                              ("minLength", "maxLength", "Characters"),
                              ("minItems", "maxItems", "Items")):
         a, b = field.get(low), field.get(high)
+        if low == "minimum":
+            left, right = field.get("exclusiveMinimum"), field.get("exclusiveMaximum")
+            if type(left) in (int, float) and (a is None or left >= a):
+                yield f"Value > {left}"
+                a = None
+            if type(right) in (int, float) and (b is None or right <= b):
+                yield f"Value < {right}"
+                b = None
+            if field.get("multipleOf"):
+                yield f"Multiple of {field['multipleOf']}"
         if a is not None and b is not None:
             yield f"{label} = {a}" if a == b else f"{label} {a}–{b}"
         elif a is not None:
             yield f"{label} ≥ {a}"
         elif b is not None:
             yield f"{label} ≤ {b}"
+    if field.get("type") == "array" and isinstance(field.get("items"), dict):
+        for limit in input_limits(field["items"]):
+            yield "Each item: " + limit
     if field.get("format"):
         yield "Format " + field["format"]
     if field.get("pattern"):
@@ -390,6 +403,9 @@ def main():
                 if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
                     line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
                 print(" · ".join([line, *input_limits(field)]))
+        for key, field in props.items():
+            if key not in required and any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
+                print(" · ".join([f"Optional {key}", input_type(field), *input_limits(field)]))
         if any(key in schema for key in ("oneOf", "anyOf", "allOf")):
             print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return
