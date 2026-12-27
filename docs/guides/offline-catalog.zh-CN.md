@@ -108,7 +108,10 @@ python3 examples/python/import_catalog.py --type llm --price-sort output --limit
 ```sh
 python3 examples/python/estimate_text.py --list qwen
 python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --output 1000
+python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
+
+用 `--compare qwen` 按整次请求的估算费用排序，去掉 `qwen` 可以比较全部受支持的模型。结果排除超过已知上下文上限的请求，并标注上限未知的模型。
 
 不知道完整模型 ID 时，用 `--list qwen` 搜索，或用 `--list` 列出所有支持估算的型号。
 
