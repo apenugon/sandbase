@@ -344,6 +344,12 @@ def build_record(raw: dict, review: dict) -> dict:
 
     description = CONFIG["description_overrides"].get(name, raw.get("description") or "")
     readme = CONFIG["readme_overrides"].get(name, card.get("readme") or "")
+    # Only replace known broken examples. Honor future upstream changes.
+    for field, replacement in CONFIG["example_url_replacements"].get(name, {}).items():
+        prop = ((input_schema or {}).get("properties") or {}).get(field) or {}
+        if prop.get("example") == replacement["from"]:
+            prop["example"] = replacement["to"]
+        readme = readme.replace(replacement["from"], replacement["to"])
     cover = card.get("cover_url") or None
     if cover and MARKERS.search(urlparse(cover).netloc):
         cover = None
