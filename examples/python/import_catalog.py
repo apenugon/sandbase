@@ -32,6 +32,7 @@ TOOL_IDS = {"sandbase_exa_search": "exa/search"}
 TASK_ALIASES = {
     "聊天": "chat", "对话": "chat", "聊天模型": "chat", "对话模型": "chat",
     "网页搜索": "web-search", "网络搜索": "web-search",
+    "搜网页": "web-search", "搜索网页": "web-search", "联网搜索": "web-search",
     "文生图": "text-to-image", "图生图": "image-to-image",
     "文生视频": "text-to-video", "图生视频": "image-to-video",
     "文字转语音": "text-to-speech", "语音合成": "text-to-speech",
