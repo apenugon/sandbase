@@ -1,0 +1,53 @@
+# 用 Python 离线查询 SandBase 模型参数和价格快照
+
+[English](offline-catalog.md) · [返回中文首页](../../README.zh-CN.md)
+
+想知道网页搜索需要哪些参数？如果只看一个例子，可以直接打开 [Exa Search 的 JSON 记录](../../catalog/models/exa/search.json)。要搜索整个目录，请先下载并解压[仓库压缩包](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip)，或使用已有的 Git 工作区。
+
+## 从中文关键词找到 API
+
+在包含 `catalog/` 和 `examples/` 的仓库根目录打开终端。以下命令使用 Python 3.9 或更新版本，只读取本地文件，无需安装 SDK 或提供密钥。
+
+```sh
+python3 examples/python/import_catalog.py --search "网页搜索 exa" --limit 3
+python3 examples/python/import_catalog.py --show exa/search
+```
+
+第一条命令可能同时列出 `exa/answer` 和 `exa/search`。要查看网页搜索的输入参数，选用后者。第二条命令中，星号标出必填项。
+
+## 从 MCP 工具名读取完整 JSON
+
+如果客户端显示的是 `sandbase_exa_search`，可直接用这个别名查看同一条记录。
+
+```sh
+python3 examples/python/import_catalog.py --show sandbase_exa_search --json
+```
+
+查看 `input_schema.required` 和 `input_schema.properties.query`。Exa Search 要求提供字符串类型的 `query`。在 `pricing` 中查看价格快照。其他工具请优先使用目录中的完整 ID，避免把名称中的下划线误改成斜杠。
+
+## 在自己的 Python 程序中读取记录
+
+先从[目录索引](../../catalog/index.json)找到对应的 `name`，再按 `record` 读取文件。
+
+```python
+import json
+from pathlib import Path
+
+rows = json.loads(Path("catalog/index.json").read_text(encoding="utf-8"))["models"]
+row = next(item for item in rows if item["name"] == "exa/search")
+record = json.loads(Path(row["record"]).read_text(encoding="utf-8"))
+print(row["name"], record["input_schema"], record["pricing"])
+```
+
+如果遇到 `FileNotFoundError`，先检查工作目录，再确认索引和记录来自同一次下载。为了兼容 Windows，文件名中的 `:free` 可能写成 `~3Afree`。调用 API 时请使用原始 `name`，保留 `:free`。
+
+## 核对实时价格
+
+目录快照无法确认当前价格和可用性。[安装 CLI 并登录](https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#install)后，可以在终端运行以下命令。
+
+```sh
+sandbase discover -q "exa search" -t api -l 3
+sandbase inspect exa/search
+```
+
+这两条命令不会执行网页搜索。在编辑器里也可以直接要求助手「只检查 exa/search 的必填参数和当前价格，不要发起搜索」。如果遇到免费模型请求失败，请查看[免费聊天排查指南](free-chat.zh-CN.md)。

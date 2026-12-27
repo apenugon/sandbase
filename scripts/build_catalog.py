@@ -1067,6 +1067,7 @@ def write_llms_txt(index: dict) -> None:
         f"- [docs/platforms/README.md]({raw}/docs/platforms/README.md): capabilities grouped by platform",
         f"- [exports/]({raw}/exports/README.md): price files for new-api / one-api, LiteLLM, OpenRouter-format tools and CSV",
         f"- [Read a model schema offline]({raw}/docs/guides/offline-catalog.md)",
+        f"- [用 Python 离线查询模型参数和价格快照]({raw}/docs/guides/offline-catalog.zh-CN.md)",
         f"- [docs/guides/relay-platforms.md]({raw}/docs/guides/relay-platforms.md): using SandBase as an upstream for gateways and relays",
         "",
         "## Clients",

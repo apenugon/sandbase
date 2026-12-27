@@ -47,7 +47,7 @@ python3 examples/python/import_catalog.py --show exa/search
 
 可用中文任务词查找模型，也可加上厂商名，例如 `--search "文生图 alibaba"`。支持文生图、图生图、图片编辑、文生视频、图生视频、语音识别、语音合成、音乐生成和网页搜索。用 `--help` 查看完整列表。精确的模型 ID 和展示名优先，其次是任务标签。
 
-[按索引读取完整记录](docs/guides/offline-catalog.md)时，请使用 `record` 路径。调用 API 时保留原始 `name`，包括 `:free` 后缀。
+[按索引读取完整记录](docs/guides/offline-catalog.zh-CN.md)时，请使用 `record` 路径。调用 API 时保留原始 `name`，包括 `:free` 后缀。
 
 用 `python3 examples/python/import_catalog.py --search 免费模型` 只列出以 `:free` 结尾的模型。搜索 `--search "免费聊天 deepseek"` 可进一步限定任务和厂商。调用前请核对实时价格和账户资格。
 

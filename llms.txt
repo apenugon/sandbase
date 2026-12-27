@@ -14,6 +14,7 @@ Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KE
 - [docs/platforms/README.md](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/platforms/README.md): capabilities grouped by platform
 - [exports/](https://raw.githubusercontent.com/sandbaseai/sandbase/main/exports/README.md): price files for new-api / one-api, LiteLLM, OpenRouter-format tools and CSV
 - [Read a model schema offline](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/offline-catalog.md)
+- [用 Python 离线查询模型参数和价格快照](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/offline-catalog.zh-CN.md)
 - [docs/guides/relay-platforms.md](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/relay-platforms.md): using SandBase as an upstream for gateways and relays
 
 ## Clients
