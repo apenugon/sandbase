@@ -25,6 +25,8 @@ Formula: `(params.duration ?? 10) * ((params.resolution ?? "1080p") == "480p" ? 
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -41,13 +43,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('kwaivgi/kling-video/v4.5-preview/reference-to-video', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/8873cb61-1d0a-4e64-9078-4c2681f5a815.png', 'https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/efd0e2e7-bc63-4b97-a0e3-ddc89ab0460f.png', 'https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/13859e44-5109-48ef-b257-66ca4301c65c.png', 'https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/71f55ae3-df9a-43b0-bc35-29061a7a3757.png'], 'prompt': 'A photorealistic live-action cinematic sequence on the streets of a coastal city at dusk, natural handheld camera. @Image1 is the lead actor in a dark charcoal tactical outfit. @Image2 is the motorcycle camera operator in dark workwear and a helmet. @Image3 is the dark blue sportbike he rides. @Image4 is the red sports car driven by the lead actor; all three views show the same car. 0-4s: the lead actor drives the red sports car fast through traffic, quick cuts between the spinning rear wheel, his eyes and the steering wheel. 4-10s: the camera pulls out through the open driver-side window to reveal the camera operator standing on the foot pegs of the blue sportbike beside the car, aiming a shoulder-mounted camera at the driver. Keep identities, vehicles and costumes consistent.'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("kwaivgi/kling-video/v4.5-preview/reference-to-video", {
   "aspect_ratio": "16:9",
@@ -59,18 +61,43 @@ const result = await new SandBase().run("kwaivgi/kling-video/v4.5-preview/refere
   ],
   "prompt": "A photorealistic live-action cinematic sequence on the streets of a coastal city at dusk, natural handheld camera. @Image1 is the lead actor in a dark charcoal tactical outfit. @Image2 is the motorcycle camera operator in dark workwear and a helmet. @Image3 is the dark blue sportbike he rides. @Image4 is the red sports car driven by the lead actor; all three views show the same car. 0-4s: the lead actor drives the red sports car fast through traffic, quick cuts between the spinning rear wheel, his eyes and the steering wheel. 4-10s: the camera pulls out through the open driver-side window to reveal the camera operator standing on the foot pegs of the blue sportbike beside the car, aiming a shoulder-mounted camera at the driver. Keep identities, vehicles and costumes consistent."
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "kwaivgi/kling-video/v4.5-preview/reference-to-video", sandbase.Params{
-	"aspect_ratio": "16:9",
-	"images": []any{"https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/8873cb61-1d0a-4e64-9078-4c2681f5a815.png", "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/efd0e2e7-bc63-4b97-a0e3-ddc89ab0460f.png", "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/13859e44-5109-48ef-b257-66ca4301c65c.png", "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/71f55ae3-df9a-43b0-bc35-29061a7a3757.png"},
-	"prompt": "A photorealistic live-action cinematic sequence on the streets of a coastal city at dusk, natural handheld camera. @Image1 is the lead actor in a dark charcoal tactical outfit. @Image2 is the motorcycle camera operator in dark workwear and a helmet. @Image3 is the dark blue sportbike he rides. @Image4 is the red sports car driven by the lead actor; all three views show the same car. 0-4s: the lead actor drives the red sports car fast through traffic, quick cuts between the spinning rear wheel, his eyes and the steering wheel. 4-10s: the camera pulls out through the open driver-side window to reveal the camera operator standing on the foot pegs of the blue sportbike beside the car, aiming a shoulder-mounted camera at the driver. Keep identities, vehicles and costumes consistent.",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "kwaivgi/kling-video/v4.5-preview/reference-to-video", sandbase.Params{
+		"aspect_ratio": "16:9",
+		"images": []any{"https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/8873cb61-1d0a-4e64-9078-4c2681f5a815.png", "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/efd0e2e7-bc63-4b97-a0e3-ddc89ab0460f.png", "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/13859e44-5109-48ef-b257-66ca4301c65c.png", "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/71f55ae3-df9a-43b0-bc35-29061a7a3757.png"},
+		"prompt": "A photorealistic live-action cinematic sequence on the streets of a coastal city at dusk, natural handheld camera. @Image1 is the lead actor in a dark charcoal tactical outfit. @Image2 is the motorcycle camera operator in dark workwear and a helmet. @Image3 is the dark blue sportbike he rides. @Image4 is the red sports car driven by the lead actor; all three views show the same car. 0-4s: the lead actor drives the red sports car fast through traffic, quick cuts between the spinning rear wheel, his eyes and the steering wheel. 4-10s: the camera pulls out through the open driver-side window to reveal the camera operator standing on the foot pegs of the blue sportbike beside the car, aiming a shoulder-mounted camera at the driver. Keep identities, vehicles and costumes consistent.",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

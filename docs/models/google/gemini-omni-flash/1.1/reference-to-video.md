@@ -31,6 +31,8 @@ Formula: `(params.duration ?? 8) * ((params.resolution ?? "720p") == "360p" ? 0.
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -47,13 +49,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('google/gemini-omni-flash/1.1/reference-to-video', {'duration': 3, 'images': ['https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/a9b65d84-d4bb-40f4-8034-34fa30833553.jpg'], 'prompt': 'A calm shoreline in the style of <IMAGE_REF_0>, with the motion of <VIDEO_REF_0>, no dialogue', 'resolution': '360p', 'videos': ['https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/0cb76cda-f2e8-44b8-b5bd-ab13ef90a846.mp4']})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("google/gemini-omni-flash/1.1/reference-to-video", {
   "duration": 3,
@@ -66,20 +68,45 @@ const result = await new SandBase().run("google/gemini-omni-flash/1.1/reference-
     "https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/0cb76cda-f2e8-44b8-b5bd-ab13ef90a846.mp4"
   ]
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "google/gemini-omni-flash/1.1/reference-to-video", sandbase.Params{
-	"duration": 3,
-	"images": []any{"https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/a9b65d84-d4bb-40f4-8034-34fa30833553.jpg"},
-	"prompt": "A calm shoreline in the style of <IMAGE_REF_0>, with the motion of <VIDEO_REF_0>, no dialogue",
-	"resolution": "360p",
-	"videos": []any{"https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/0cb76cda-f2e8-44b8-b5bd-ab13ef90a846.mp4"},
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "google/gemini-omni-flash/1.1/reference-to-video", sandbase.Params{
+		"duration": 3,
+		"images": []any{"https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/a9b65d84-d4bb-40f4-8034-34fa30833553.jpg"},
+		"prompt": "A calm shoreline in the style of <IMAGE_REF_0>, with the motion of <VIDEO_REF_0>, no dialogue",
+		"resolution": "360p",
+		"videos": []any{"https://static.sandbase.ai/examples/00cd0e80-87f9-48ed-94fa-79c7696a5c10/input/0cb76cda-f2e8-44b8-b5bd-ab13ef90a846.mp4"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

@@ -14,6 +14,8 @@ Resolves a TikTok profile URL to extract and return the corresponding user ID. I
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -30,27 +32,52 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('tiktok/web/user-id', {'url': 'https://static.sandbase.ai/examples/e0e8276f-b86b-4299-81d4-e769cc020a8b/input/c01fe486-11a3-4caf-bf06-2347828e1b40.bin'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("tiktok/web/user-id", {
   "url": "https://static.sandbase.ai/examples/e0e8276f-b86b-4299-81d4-e769cc020a8b/input/c01fe486-11a3-4caf-bf06-2347828e1b40.bin"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "tiktok/web/user-id", sandbase.Params{
-	"url": "https://static.sandbase.ai/examples/e0e8276f-b86b-4299-81d4-e769cc020a8b/input/c01fe486-11a3-4caf-bf06-2347828e1b40.bin",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "tiktok/web/user-id", sandbase.Params{
+		"url": "https://static.sandbase.ai/examples/e0e8276f-b86b-4299-81d4-e769cc020a8b/input/c01fe486-11a3-4caf-bf06-2347828e1b40.bin",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 Same call via the path form: `POST /v1/api/tiktok/web/user-id` with the body above minus `model`.

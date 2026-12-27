@@ -14,6 +14,8 @@ Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and tr
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -30,13 +32,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('clarity-ai/clarity-upscaler', {'creativity': 0.2, 'image': 'https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg', 'prompt': 'detailed lunar surface, crisp crater rims, clean shadows, astrophotography', 'resemblance': 0.85, 'upscale_factor': 2})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("clarity-ai/clarity-upscaler", {
   "creativity": 0.2,
@@ -45,20 +47,45 @@ const result = await new SandBase().run("clarity-ai/clarity-upscaler", {
   "resemblance": 0.85,
   "upscale_factor": 2
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "clarity-ai/clarity-upscaler", sandbase.Params{
-	"creativity": 0.2,
-	"image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg",
-	"prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography",
-	"resemblance": 0.85,
-	"upscale_factor": 2,
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "clarity-ai/clarity-upscaler", sandbase.Params{
+		"creativity": 0.2,
+		"image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg",
+		"prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography",
+		"resemblance": 0.85,
+		"upscale_factor": 2,
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

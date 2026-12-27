@@ -22,6 +22,8 @@ Formula: `(params.duration ?? 5) * 0.08`
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -38,13 +40,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('sandai/magi-2', {'aspect_ratio': '16:9', 'audios': ['https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav'], 'duration': 5, 'prompt': 'The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below', 'videos': ['https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4']})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("sandai/magi-2", {
   "aspect_ratio": "16:9",
@@ -57,20 +59,45 @@ const result = await new SandBase().run("sandai/magi-2", {
     "https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4"
   ]
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "sandai/magi-2", sandbase.Params{
-	"aspect_ratio": "16:9",
-	"audios": []any{"https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav"},
-	"duration": 5,
-	"prompt": "The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below",
-	"videos": []any{"https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4"},
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "sandai/magi-2", sandbase.Params{
+		"aspect_ratio": "16:9",
+		"audios": []any{"https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/9f8680a0-c8af-48b5-92c7-60eeee8c161e.wav"},
+		"duration": 5,
+		"prompt": "The character from @Video1 performs the same moves on a glowing stage in a futuristic arena, laser beams sweeping in time with @Audio1, crowd silhouettes below",
+		"videos": []any{"https://static.sandbase.ai/examples/73bbfb3e-ad14-4a3c-b36c-1de58a2b3f68/input/981d96e9-3d01-483f-b708-98844aac05df.mp4"},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

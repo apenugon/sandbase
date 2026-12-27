@@ -36,6 +36,8 @@ Formula: `((params.duration ?? 5) == 'auto' ? Math.round(usage.duration ?? 30.0)
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -52,13 +54,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('bytedance/seedance/2.6/image-to-video', {'duration': 5, 'end_image': 'https://static.sandbase.ai/examples/c38b3bed-3a07-4f4a-b1e9-95eb90d1e910/input/73af43d5-a9f3-4bae-8b75-6cf35d218daf.jpg', 'generate_audio': False, 'image': 'https://static.sandbase.ai/examples/c38b3bed-3a07-4f4a-b1e9-95eb90d1e910/input/29c0ea1b-4816-42c3-a330-28ac8db63cf2.jpg', 'prompt': 'Time passes from dawn to midday as the red kayak slides off the shore and paddles out across the lake, the light warming and clouds drifting over the peaks. Smooth slow aerial pull-back.', 'resolution': '720p'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("bytedance/seedance/2.6/image-to-video", {
   "duration": 5,
@@ -68,21 +70,46 @@ const result = await new SandBase().run("bytedance/seedance/2.6/image-to-video",
   "prompt": "Time passes from dawn to midday as the red kayak slides off the shore and paddles out across the lake, the light warming and clouds drifting over the peaks. Smooth slow aerial pull-back.",
   "resolution": "720p"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "bytedance/seedance/2.6/image-to-video", sandbase.Params{
-	"duration": 5,
-	"end_image": "https://static.sandbase.ai/examples/c38b3bed-3a07-4f4a-b1e9-95eb90d1e910/input/73af43d5-a9f3-4bae-8b75-6cf35d218daf.jpg",
-	"generate_audio": false,
-	"image": "https://static.sandbase.ai/examples/c38b3bed-3a07-4f4a-b1e9-95eb90d1e910/input/29c0ea1b-4816-42c3-a330-28ac8db63cf2.jpg",
-	"prompt": "Time passes from dawn to midday as the red kayak slides off the shore and paddles out across the lake, the light warming and clouds drifting over the peaks. Smooth slow aerial pull-back.",
-	"resolution": "720p",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "bytedance/seedance/2.6/image-to-video", sandbase.Params{
+		"duration": 5,
+		"end_image": "https://static.sandbase.ai/examples/c38b3bed-3a07-4f4a-b1e9-95eb90d1e910/input/73af43d5-a9f3-4bae-8b75-6cf35d218daf.jpg",
+		"generate_audio": false,
+		"image": "https://static.sandbase.ai/examples/c38b3bed-3a07-4f4a-b1e9-95eb90d1e910/input/29c0ea1b-4816-42c3-a330-28ac8db63cf2.jpg",
+		"prompt": "Time passes from dawn to midday as the red kayak slides off the shore and paddles out across the lake, the light warming and clouds drifting over the peaks. Smooth slow aerial pull-back.",
+		"resolution": "720p",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

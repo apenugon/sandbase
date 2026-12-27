@@ -80,6 +80,20 @@ class ModelPathTests(unittest.TestCase):
             self.assertTrue(doc_file.is_file(), expected_doc)
             relative_record = "../" * (row["name"].count("/") + 2) + record_path
             content = doc_file.read_text(encoding="utf-8")
+            example = content.split("## Call it\n", 1)[1].split("## Details", 1)[0]
+            self.assertIn("api-key/#sdk", example)
+            if row["type"] != "embedding":
+                python = example.split("```python\n", 1)[1].split("\n```", 1)[0]
+                compile(python, expected_doc, "exec")
+                self.assertIn("```go\npackage main", example)
+                self.assertIn("func main()", example)
+                self.assertNotIn("c, _ :=", example)
+                if row["type"] == "llm":
+                    self.assertIn("import os", python)
+                else:
+                    self.assertIn('from "./dist/index.js"', example)
+                    self.assertIn("result.output ?? result.outputs", example)
+                    self.assertIn('result.get("output")', python)
             self.assertIn(f"]({relative_record})", content)
             self.assertIn(f"?model={quote(row['name'], safe='')}#inspect", content)
             self.assertIn(f"docs/INDEX.md#{row['type']})", content)
@@ -115,6 +129,15 @@ class ModelPathTests(unittest.TestCase):
 
 
 class RequiredInputsTest(unittest.TestCase):
+    def test_lookup_ids_are_explicit_placeholders(self):
+        from build_catalog import snippets_run
+        for field in ("property_token", "rank_key"):
+            body = {"model": "demo/test", field: "sample-id"}
+            text = "\n".join(snippets_run(body["model"], body))
+            self.assertEqual(text.count(f"<{field}>"), 5)
+            self.assertNotIn("sample-id", text)
+            self.assertEqual(body[field], "sample-id")
+
     def test_index_matches_record_requirements(self):
         index = json.loads((ROOT / "catalog/index.json").read_text())
         for row in index["models"]:

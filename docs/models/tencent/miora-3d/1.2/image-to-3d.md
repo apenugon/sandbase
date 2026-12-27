@@ -27,6 +27,8 @@ Formula: `(((params.generate_type ?? "Normal") == "Geometry" ? 15 : 20) + ((para
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -43,27 +45,52 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('tencent/miora-3d/1.2/image-to-3d', {'image': 'https://static.sandbase.ai/examples/63b78af0-55bb-4970-a4a5-20a66d72b8ad/input/6b9311c8-0f79-49a8-8ce1-05ef876f34c5.png'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("tencent/miora-3d/1.2/image-to-3d", {
   "image": "https://static.sandbase.ai/examples/63b78af0-55bb-4970-a4a5-20a66d72b8ad/input/6b9311c8-0f79-49a8-8ce1-05ef876f34c5.png"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "tencent/miora-3d/1.2/image-to-3d", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/63b78af0-55bb-4970-a4a5-20a66d72b8ad/input/6b9311c8-0f79-49a8-8ce1-05ef876f34c5.png",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "tencent/miora-3d/1.2/image-to-3d", sandbase.Params{
+		"image": "https://static.sandbase.ai/examples/63b78af0-55bb-4970-a4a5-20a66d72b8ad/input/6b9311c8-0f79-49a8-8ce1-05ef876f34c5.png",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

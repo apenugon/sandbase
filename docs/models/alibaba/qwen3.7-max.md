@@ -16,6 +16,8 @@ Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 
 **curl**
@@ -26,28 +28,57 @@ curl https://api.sandbase.ai/v1/chat/completions \
   -d '{"model": "alibaba/qwen3.7-max", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-**Python**
+**Python** · Install with `python3 -m pip install openai`.
 
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(base_url="https://api.sandbase.ai/v1", api_key=os.environ["SANDBASE_API_KEY"])
 resp = client.chat.completions.create(model='alibaba/qwen3.7-max', messages=[{"role": "user", "content": "Hello"}])
+print(resp.choices[0].message.content)
 ```
 
-**TypeScript**
+**TypeScript / JavaScript** · Install with `npm install openai` and save as `example.mjs`.
 
-```ts
+```js
 import OpenAI from "openai";
 
 const client = new OpenAI({ baseURL: "https://api.sandbase.ai/v1", apiKey: process.env.SANDBASE_API_KEY });
 const resp = await client.chat.completions.create({ model: "alibaba/qwen3.7-max", messages: [{ role: "user", content: "Hello" }] });
+console.log(resp.choices[0].message.content);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-resp, err := c.Chat(ctx, "alibaba/qwen3.7-max", []map[string]any{{"role": "user", "content": "Hello"}}, nil)
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Chat(ctx, "alibaba/qwen3.7-max", []map[string]any{{"role": "user", "content": "Hello"}}, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 

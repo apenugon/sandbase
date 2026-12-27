@@ -16,6 +16,8 @@ Formula: `Math.ceil(media_duration(params.audio) ?? 36000.0) / 60.0 * 0.03`
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -32,29 +34,54 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('elevenlabs/speech-to-text', {'audio': 'https://static.sandbase.ai/examples/bc240114-a285-4fea-b9e8-afe4fb2c9e21/input/26d74fa4-74b3-4fb1-8b11-f1cadc245fb8.mp3', 'language_code': 'eng'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("elevenlabs/speech-to-text", {
   "audio": "https://static.sandbase.ai/examples/bc240114-a285-4fea-b9e8-afe4fb2c9e21/input/26d74fa4-74b3-4fb1-8b11-f1cadc245fb8.mp3",
   "language_code": "eng"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "elevenlabs/speech-to-text", sandbase.Params{
-	"audio": "https://static.sandbase.ai/examples/bc240114-a285-4fea-b9e8-afe4fb2c9e21/input/26d74fa4-74b3-4fb1-8b11-f1cadc245fb8.mp3",
-	"language_code": "eng",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "elevenlabs/speech-to-text", sandbase.Params{
+		"audio": "https://static.sandbase.ai/examples/bc240114-a285-4fea-b9e8-afe4fb2c9e21/input/26d74fa4-74b3-4fb1-8b11-f1cadc245fb8.mp3",
+		"language_code": "eng",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

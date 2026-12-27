@@ -16,6 +16,8 @@ Formula: `(media_duration(params.video) ?? 30.0) * 0.126`
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -32,31 +34,56 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('kwaivgi/kling-video/v3/standard/motion-control', {'image': 'https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/6636801e-5178-4cc0-bf52-f75f3ec82d05.png', 'prompt': 'An man dancing', 'video': 'https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/b284089a-8264-4863-a3b1-3aecb37e4db8.mp4'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("kwaivgi/kling-video/v3/standard/motion-control", {
   "image": "https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/6636801e-5178-4cc0-bf52-f75f3ec82d05.png",
   "prompt": "An man dancing",
   "video": "https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/b284089a-8264-4863-a3b1-3aecb37e4db8.mp4"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "kwaivgi/kling-video/v3/standard/motion-control", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/6636801e-5178-4cc0-bf52-f75f3ec82d05.png",
-	"prompt": "An man dancing",
-	"video": "https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/b284089a-8264-4863-a3b1-3aecb37e4db8.mp4",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "kwaivgi/kling-video/v3/standard/motion-control", sandbase.Params{
+		"image": "https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/6636801e-5178-4cc0-bf52-f75f3ec82d05.png",
+		"prompt": "An man dancing",
+		"video": "https://static.sandbase.ai/examples/c1db68ea-7172-405b-8987-c7dcefab1504/input/b284089a-8264-4863-a3b1-3aecb37e4db8.mp4",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

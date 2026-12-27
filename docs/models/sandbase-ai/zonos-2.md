@@ -16,6 +16,8 @@ Formula: `(usage.duration ?? 60.0) / 60.0 * 0.01`
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -32,13 +34,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('sandbase-ai/zonos-2', {'accurate_mode': False, 'clean_speaker_background': True, 'language': 'ja', 'reference_audio': 'https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav', 'text': '祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("sandbase-ai/zonos-2", {
   "accurate_mode": false,
@@ -47,20 +49,45 @@ const result = await new SandBase().run("sandbase-ai/zonos-2", {
   "reference_audio": "https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav",
   "text": "祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "sandbase-ai/zonos-2", sandbase.Params{
-	"accurate_mode": false,
-	"clean_speaker_background": true,
-	"language": "ja",
-	"reference_audio": "https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav",
-	"text": "祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "sandbase-ai/zonos-2", sandbase.Params{
+		"accurate_mode": false,
+		"clean_speaker_background": true,
+		"language": "ja",
+		"reference_audio": "https://static.sandbase.ai/examples/ddd6eb6c-e131-44ad-b3a1-60368584a151/input/99ea3b66-ab90-4a62-9611-780fbe779384.wav",
+		"text": "祖父は六十年、竹かごを編み続けてきました。一本の竹から、細いひごを何百本も作るんです。",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

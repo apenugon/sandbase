@@ -14,6 +14,8 @@ Grok Imagine Video 1.5 is xAI's image-to-video AI model. Bring static images to 
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -30,13 +32,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('x-ai/grok-imagine-video/1.5/reference-to-video', {'aspect_ratio': '16:9', 'duration': 6, 'images': ['https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg', 'https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg'], 'prompt': 'The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside', 'resolution': '720p'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/reference-to-video", {
   "aspect_ratio": "16:9",
@@ -48,20 +50,45 @@ const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/reference-t
   "prompt": "The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside",
   "resolution": "720p"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/reference-to-video", sandbase.Params{
-	"aspect_ratio": "16:9",
-	"duration": 6,
-	"images": []any{"https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg", "https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg"},
-	"prompt": "The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside",
-	"resolution": "720p",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/reference-to-video", sandbase.Params{
+		"aspect_ratio": "16:9",
+		"duration": 6,
+		"images": []any{"https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/6a537e37-982b-49cb-b0a2-f1fae3e4f446.jpg", "https://static.sandbase.ai/examples/0fd64d9e-cf30-48d5-906e-35af828031a6/input/ff8bc600-bdf2-449a-b860-fc10e493c9a7.jpg"},
+		"prompt": "The man from <IMAGE_0> climbs into the lamp room from <IMAGE_1>, lights the big lamp and watches the beam sweep across the dark sea, wind howling outside",
+		"resolution": "720p",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:
