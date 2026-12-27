@@ -44,6 +44,30 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("Catalog types: api", self.invoke("--type", "apis").stderr)
         self.assertEqual(self.invoke("--limit", "-1").returncode, 2)
 
+    def test_remote_free_only_uses_validated_subset_and_recovers(self):
+        import io
+        import runpy
+        from unittest.mock import Mock, patch
+
+        main = runpy.run_path(str(self.script))["main"]
+        row = dict(name="demo/chat:free", type="llm", vendor="Demo", description="chat", tags=["chat"], price={})
+        full = dict(models=[row], count=1, generated_at="today")
+        small = dict(full, scope="free")
+        for first in [small, OSError("offline"), {}, dict(small, count=2),
+                      dict(small, models=[dict(row, name="demo/chat:free-preview")])]:
+            fetch = Mock(side_effect=[first, full])
+            with patch.dict(main.__globals__, load=fetch):
+                with patch("sys.argv", ["catalog", "--remote", "--search", "免费聊天"]), \
+                        patch("sys.stdout", new_callable=io.StringIO) as out, \
+                        patch("sys.stderr", new_callable=io.StringIO):
+                    main()
+                expected = ["catalog/free.json"]
+                if first is not small:
+                    expected.append("catalog/index.json")
+                self.assertEqual([c.args[0] for c in fetch.call_args_list], expected)
+                self.assertIn("demo/chat:free", out.getvalue())
+                self.assertNotIn("preview", out.getvalue())
+
     def test_remote_gzip_and_plain_json(self):
         import gzip
         import io

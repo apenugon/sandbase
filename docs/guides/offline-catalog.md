@@ -40,6 +40,14 @@ Use `row["name"]` when calling the API. Keep the index and records on the same G
 
 To use the same capability in an editor, [choose your MCP client](https://sandbaseai.github.io/cli/#install) and complete setup. Ask the client to inspect `exa/search` and show its required inputs and current price without starting a run.
 
+## Fetch the smaller free model index
+
+If you downloaded only the Python script, use `--remote` to read from GitHub. This search tries the small free index first and falls back to the full catalog if needed. Filtering runs locally.
+
+```sh
+python3 examples/python/import_catalog.py --remote --free-only --type llm
+```
+
 ## Check the live price from the terminal
 
 After signing in with the [SandBase CLI](https://sandbaseai.github.io/cli/#install), use the same ID to compare the snapshot with the live schema.

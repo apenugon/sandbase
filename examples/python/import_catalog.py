@@ -57,10 +57,32 @@ def load(path: str, remote: bool):
     return json.loads((REPO / path).read_text(encoding="utf-8"))
 
 
+READ_ERRORS = (OSError, EOFError, zlib.error, http.client.HTTPException, ValueError)
+
+
+def remote_free_index():
+    """Use the generated subset only when it can answer the same search."""
+    try:
+        data = load("catalog/free.json", True)
+        rows = data["models"]
+        if (data["scope"] == "free" and isinstance(data["generated_at"], str)
+                and isinstance(rows, list) and data["count"] == len(rows)
+                and all(row["name"].endswith(":free")
+                        and all(isinstance(row[k], str) for k in ("type", "vendor", "description"))
+                        and isinstance(row["tags"], list) and all(isinstance(t, str) for t in row["tags"])
+                        and isinstance(row.get("display_name") or "", str) and "price" in row
+                        for row in rows)):
+            return data
+    except READ_ERRORS + (KeyError, TypeError, AttributeError):
+        pass
+    print("Free index unavailable. Trying the full catalog.", file=sys.stderr)
+    return None
+
+
 def read_catalog(path, remote, parser):
     try:
         return load(path, remote)
-    except (OSError, EOFError, zlib.error, http.client.HTTPException, ValueError) as exc:
+    except READ_ERRORS as exc:
         if remote and sys.stderr.isatty():
             print(file=sys.stderr)
         tip = "Retry or use a local checkout." if remote else "Run from a complete checkout or pass --remote."
@@ -99,8 +121,8 @@ def main():
         ap.error("--limit must be positive")
     if a.free_only and a.show and not a.show.endswith(":free"):
         ap.error("--free-only requires an exact --show ID ending in :free")
-    index = read_catalog("catalog/index.json", a.remote, ap)
     if a.show:
+        index = read_catalog("catalog/index.json", a.remote, ap)
         model = next((row for row in index["models"] if row["name"] == a.show), None)
         if model is None and a.show in TOOL_IDS:
             model = next((row for row in index["models"] if row["name"] == TOOL_IDS[a.show]), None)
@@ -120,9 +142,6 @@ def main():
         print("parameters:", ", ".join(f"{k}{'*' if k in (rec['input_schema'].get('required') or []) else ''}" for k in props))
         return
 
-    rows = index["models"]
-    if a.type:
-        rows = [r for r in rows if r["type"] == a.type]
     words = a.search.casefold().split() if a.search is not None else []
     if a.search is not None and not words:
         ap.error("--search needs at least one word")
@@ -143,6 +162,11 @@ def main():
         else:
             keywords.append(word)
     words = keywords
+    subset = remote_free_index() if free_only and a.remote else None
+    index = subset or read_catalog("catalog/index.json", a.remote, ap)
+    rows = index["models"]
+    if a.type:
+        rows = [r for r in rows if r["type"] == a.type]
     if free_only:
         rows = [row for row in rows if row["name"].endswith(":free")]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
@@ -180,8 +204,10 @@ def main():
     if not rows:
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
         tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
-        print(f"No matches. {tip} Catalog types: {types}", file=sys.stderr)
-    print(f"{len(rows)} of {index['count']} capabilities (catalog {index['generated_at']})")
+        scope = "Free index" if subset else "Catalog"
+        print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
+    label = "free IDs" if subset else "capabilities"
+    print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
     for r in rows[: a.limit]:
         print(f"  {r['name']:<60} {r['type']:<6} {json.dumps(r['price'])}")
 
