@@ -110,6 +110,8 @@ class AssistantIndexTest(unittest.TestCase):
             build_catalog.write_llms_txt({"count": 1, "models": [{"vendor": "demo", "type": "llm"}]})
             guide = (Path(directory) / "llms.txt").read_text()
             self.assertIn("`record`", guide)
+            for target in ("/cli/catalog/", "/cli/zh/catalog/", "free-chat.md", "free-chat.zh-CN.md"):
+                self.assertIn(target, guide)
             self.assertNotIn("catalog/models/<name>.json", guide)
 
 
