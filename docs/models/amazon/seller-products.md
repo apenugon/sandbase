@@ -2,6 +2,8 @@
 
 `amazon/seller-products` · data API · Amazon · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Fseller-products#inspect)
+
 **Price:** about $0.00085 per call · **Modes:** sync
 
 List one Amazon seller's storefront by seller ID, a page at a time, and get ASIN, title, price, list price, rating, reviews count, image, coupon and sponsored, Prime, best seller and Amazon's Choice flags for each product in one normalized response.

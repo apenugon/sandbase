@@ -2,6 +2,8 @@
 
 `weibo/web-v2/user-info` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fuser-info#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns detailed Weibo user profile information including nickname, avatar, bio, following count, and followers count by user ID or custom username.

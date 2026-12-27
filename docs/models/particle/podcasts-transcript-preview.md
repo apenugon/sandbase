@@ -2,6 +2,8 @@
 
 `particle/podcasts-transcript-preview` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-transcript-preview#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Use to read what was being said at a timestamp, or the opening of an episode, at a fifth of the full transcript's price.

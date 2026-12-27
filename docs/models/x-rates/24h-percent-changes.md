@@ -2,6 +2,8 @@
 
 `x-rates/24h-percent-changes` · data API · X-Rates · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-rates.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-rates%2F24h-percent-changes#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Extracts the 'Percent Change in the Last 24 Hours' widget data for major currency pairs from the homepage. Returns ~8 major pairs with their percentage change and direction (up/down).

@@ -2,6 +2,8 @@
 
 `secform4/13d-filings` · data API · SECForm4 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/secform4.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=secform4%2F13d-filings#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns recent Schedule 13D filings showing significant ownership positions (>5%) in public companies. 13D filers are activist investors who intend to influence the company.

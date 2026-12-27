@@ -2,6 +2,8 @@
 
 `ziprecruiter/suggest-locations` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ziprecruiter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ziprecruiter%2Fsuggest-locations#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a place name to the "City, ST" form that search_jobs, company_jobs and salary take.

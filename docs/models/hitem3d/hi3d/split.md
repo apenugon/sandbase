@@ -2,6 +2,8 @@
 
 `hitem3d/hi3d/split` · image generation model · Hitem3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/hitem3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hitem3d%2Fhi3d%2Fsplit#inspect)
+
 **Price:** $0.4 per call · **Modes:** async
 
 Hi3D Split by Hitem3D splits a 3D model into parts, either by a humanoid character template with optional joints or by granularity for general objects.

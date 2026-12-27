@@ -2,6 +2,8 @@
 
 `tendata/trade/exporters-summary` · data API · Tendata · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Fexporters-summary#inspect)
+
 **Price:** about $0.064 per call · **Modes:** async
 
 Get one aggregate summary of the exporters that match a customs trade query: exporter count, total weight, USD value and shipments.

@@ -2,6 +2,8 @@
 
 `tiktok-shop/search` · data API · TikTok Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok-shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok-shop%2Fsearch#inspect)
+
 **Price:** about $0.00095 per call · **Modes:** sync
 
 Search TikTok Shop products by keyword across 15 countries: price, sales, rating, and seller info per product, in one normalized response.

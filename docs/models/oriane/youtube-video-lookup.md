@@ -2,6 +2,8 @@
 
 `oriane/youtube-video-lookup` · data API · Oriane · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/oriane.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=oriane%2Fyoutube-video-lookup#inspect)
+
 **Price:** about $0.084 per call · **Modes:** sync
 
 Resolve a canonical YouTube post/video URL against Oriane's index.

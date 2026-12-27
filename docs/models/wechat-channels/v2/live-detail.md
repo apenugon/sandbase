@@ -2,6 +2,8 @@
 
 `wechat-channels/v2/live-detail` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fv2%2Flive-detail#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns live-room details including anchor info, status, online count, and replay data using a live ID. Allows switching between raw and parsed output formats.

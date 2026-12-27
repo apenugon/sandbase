@@ -2,6 +2,8 @@
 
 `instagram/v3/post-info-by-code` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fpost-info-by-code#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Retrieves detailed post information and media items for an Instagram post using its shortcode. Provides carousel media details, accessibility captions, and post identifiers.

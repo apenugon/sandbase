@@ -2,6 +2,8 @@
 
 `cloudsway/search` · data API · Cloudsway · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cloudsway.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cloudsway%2Fsearch#inspect)
+
 **Price:** $0.005 per call · **Modes:** sync
 
 Web search API for AI agents with topic focus (news, academic, company, finance and more), country, date range and domain filters, plus optional full text, summaries and highlights.

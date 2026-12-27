@@ -2,6 +2,8 @@
 
 `zillow/search` · data API · Zillow · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zillow.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zillow%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search Zillow listings by region or map bounds with status, price, beds, baths, home type and size filters, returning address, price, Zestimate and listing links.

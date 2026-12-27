@@ -2,6 +2,8 @@
 
 `coingecko/coins-history` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fcoins-history#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Get the historical data (price, market cap, 24hrs volume, ...) at a given date for a coin based on a particular coin ID

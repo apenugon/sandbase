@@ -2,6 +2,8 @@
 
 `nvd/search` · data API · NIST NVD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nist-nvd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nvd%2Fsearch#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.1), with a weakness (CWE-79), that are actively exploited (in_kev), or matching words.

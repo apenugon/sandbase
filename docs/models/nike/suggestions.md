@@ -2,6 +2,8 @@
 
 `nike/suggestions` · data API · Nike · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nike.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nike%2Fsuggestions#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Autocomplete or popular searches; call before search when the query is uncertain.

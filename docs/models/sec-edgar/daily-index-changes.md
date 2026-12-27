@@ -2,6 +2,8 @@
 
 `sec-edgar/daily-index-changes` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fdaily-index-changes#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Incremental collection of new filings since a date; filter forms and 8-K items for M&A events.

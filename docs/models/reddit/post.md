@@ -2,6 +2,8 @@
 
 `reddit/post` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fpost#inspect)
+
 **Price:** about $0.0005 per call · **Modes:** sync
 
 Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as normalized JSON.

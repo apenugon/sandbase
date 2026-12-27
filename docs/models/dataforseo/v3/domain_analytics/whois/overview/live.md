@@ -2,6 +2,8 @@
 
 `dataforseo/v3/domain_analytics/whois/overview/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdomain_analytics%2Fwhois%2Foverview%2Flive#inspect)
+
 **Price:** about $0.1212 per call · **Modes:** sync
 
 Whois records for domains matching filters, enriched with backlink and organic traffic metrics.

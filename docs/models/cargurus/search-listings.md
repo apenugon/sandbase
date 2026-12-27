@@ -2,6 +2,8 @@
 
 `cargurus/search-listings` · data API · CarGurus · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cargurus.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cargurus%2Fsearch-listings#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Finding used vehicles for sale near a US ZIP code, comparing prices against CarGurus' market value, or enumerating trims and counts for a model in an area.

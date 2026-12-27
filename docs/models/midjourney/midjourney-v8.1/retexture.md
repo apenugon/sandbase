@@ -2,6 +2,8 @@
 
 `midjourney/midjourney-v8.1/retexture` · image generation model · Midjourney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v8.1%2Fretexture#inspect)
+
 **Price:** from $0.133 per run, depending on parameters · **Modes:** async
 
 Midjourney V8.1 Retexture changes the materials, lighting and style of any image while keeping its structure.

@@ -2,6 +2,8 @@
 
 `douyin/billboard/hot-comment-word-list` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fbillboard%2Fhot-comment-word-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns word cloud analysis data and keyword weights extracted from comments on a Douyin video. Input a target video identifier to analyze audience feedback topics.

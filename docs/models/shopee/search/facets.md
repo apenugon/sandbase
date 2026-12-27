@@ -2,6 +2,8 @@
 
 `shopee/search/facets` · data API · Shopee · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/shopee.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shopee%2Fsearch%2Ffacets#inspect)
+
 **Price:** $0.028571 per call · **Modes:** sync
 
 Get the category facets Shopee shows for a search keyword, to see which categories a query maps to on each site.

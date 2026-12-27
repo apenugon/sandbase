@@ -2,6 +2,8 @@
 
 `weibo/web-v2/user-fans` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fuser-fans#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a paginated list of accounts following a specified Weibo user profile by ID, including follower metrics and profile summaries.

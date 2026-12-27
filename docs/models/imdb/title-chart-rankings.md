@@ -2,6 +2,8 @@
 
 `imdb/title-chart-rankings` · data API · IMDb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/imdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=imdb%2Ftitle-chart-rankings#inspect)
+
 **Price:** $0.007143 per call · **Modes:** sync
 
 Get the IMDb Top 250 movie or TV chart selected by ranking type using language and country preferences. Use it to monitor chart positions or compare highly ranked titles.

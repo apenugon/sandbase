@@ -2,6 +2,8 @@
 
 `meshy/meshy-v6/multi-image-to-3d` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fmeshy-v6%2Fmulti-image-to-3d#inspect)
+
 **Price:** from $0.8 to $1.72 per run, depending on parameters · **Modes:** async
 
 Meshy 6 reconstructs a 3D model from 1–4 views of the same object, with optional textures, PBR maps, auto-rigging and animation.

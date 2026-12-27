@@ -2,6 +2,8 @@
 
 `uspto/trademark-status` · data API · USPTO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/uspto.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=uspto%2Ftrademark-status#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You have a serial or registration number and need the current status and parties of the mark.

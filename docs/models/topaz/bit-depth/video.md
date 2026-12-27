@@ -2,6 +2,8 @@
 
 `topaz/bit-depth/video` · video generation model · Topaz Labs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/topaz-labs.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=topaz%2Fbit-depth%2Fvideo#inspect)
+
 **Price:** about $1.2 per call · **Modes:** async
 
 Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source resolution and SDR (BT.709) color.

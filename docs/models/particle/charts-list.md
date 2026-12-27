@@ -2,6 +2,8 @@
 
 `particle/charts-list` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fcharts-list#inspect)
+
 **Price:** about $0.1 per call · **Modes:** sync
 
 Use to see which charts exist (all, tv-series, movies, video-games, nfl, nba, guests and so on) and who leads each, before fetching one with charts/chart.

@@ -2,6 +2,8 @@
 
 `bfl/flux-3.1/fast/text-to-image` · image generation model · BFL · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/bfl.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-3.1%2Ffast%2Ftext-to-image#inspect)
+
 **Price:** from $0.015 to $0.11 per run, depending on parameters · **Modes:** async
 
 FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at 1K to 4K resolution tiers. Fast mode is tuned for volume at a lower price.

@@ -2,6 +2,8 @@
 
 `zhihu/web/user-follow-collections` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fuser-follow-collections#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns collections followed by a specific Zhihu user using their account identifier. Supports pagination to browse through full collection lists.

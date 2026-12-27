@@ -2,6 +2,8 @@
 
 `claude-code-docs/changelog` · data API · Claude Code Docs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/claude-code-docs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-code-docs%2Fchangelog#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To check when a Claude Code feature, flag or fix shipped, or what changed since a given version.

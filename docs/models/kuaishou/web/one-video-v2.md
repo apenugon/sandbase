@@ -2,6 +2,8 @@
 
 `kuaishou/web/one-video-v2` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fweb%2Fone-video-v2#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Retrieves video streaming manifests and media details for a specific Kuaishou video using its unique identifier.

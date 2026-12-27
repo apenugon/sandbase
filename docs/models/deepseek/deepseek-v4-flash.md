@@ -2,6 +2,8 @@
 
 `deepseek/deepseek-v4-flash` · LLM · DeepSeek · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/deepseek.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=deepseek%2Fdeepseek-v4-flash#inspect)
+
 **Price:** $0.3 input / $1.2 output per 1M tokens · **Modes:** sync
 
 DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for fast inference and high-throughput workloads, while maintaining strong reasoning and coding performance.

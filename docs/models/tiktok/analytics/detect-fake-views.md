@@ -2,6 +2,8 @@
 
 `tiktok/analytics/detect-fake-views` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fanalytics%2Fdetect-fake-views#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Check whether a TikTok video has fake views. Paste a video ID and get a fake-view score, the estimated share of inflated views, and a risk level, based on engagement ratios, follower growth, creator credibility and TikTok's traffic-pool tiers. Built for creators, MCN agencies and brands vetting influencers.

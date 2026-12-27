@@ -2,6 +2,8 @@
 
 `hm/product-listing` · data API · H&M · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/h-m.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hm%2Fproduct-listing#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetch paginated product listings for a specific category path. Returns product hits with pricing, images, swatches, sizes, and pagination metadata. Each page returns up to 36 products.

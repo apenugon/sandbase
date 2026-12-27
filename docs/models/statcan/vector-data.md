@@ -2,6 +2,8 @@
 
 `statcan/vector-data` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/statistics-canada.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=statcan%2Fvector-data#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 When a vector id is already known (from table_data, a StatCan page or a citation), e.g.

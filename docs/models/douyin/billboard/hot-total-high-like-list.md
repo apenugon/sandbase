@@ -2,6 +2,8 @@
 
 `douyin/billboard/hot-total-high-like-list` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fbillboard%2Fhot-total-high-like-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns trending Douyin videos ranked by high like rates. Filter results by category tags, search keywords, time windows, and pagination parameters.

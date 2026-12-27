@@ -2,6 +2,8 @@
 
 `linktree/profile` · data API · Linktree · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linktree.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linktree%2Fprofile#inspect)
+
 **Price:** about $0.0011 per call · **Modes:** sync
 
 Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card with its destination.

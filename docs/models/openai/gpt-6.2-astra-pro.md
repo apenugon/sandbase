@@ -2,6 +2,8 @@
 
 `openai/gpt-6.2-astra-pro` · LLM · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.2-astra-pro#inspect)
+
 **Price:** $8 input / $40 output per 1M tokens · **Modes:** sync
 
 GPT-6.2 Astra Pro is the same GPT-6.2 Astra model served in OpenAI's pro reasoning mode rather than as different weights. Pro mode spends more model work on each request before returning a single final answer, which can improve reliability on the hardest reasoning, research and engineering tasks. It increases latency and token usage, so standard GPT-6.2 Astra remains the default for most work.

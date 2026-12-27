@@ -2,6 +2,8 @@
 
 `douyin/web/multi-video-high-quality-play-url` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Fmulti-video-high-quality-play-url#inspect)
+
 **Price:** $0.25 per call · **Modes:** sync
 
 Returns direct high-quality playback URLs for multiple Douyin videos using comma-separated video IDs and an optional region code.

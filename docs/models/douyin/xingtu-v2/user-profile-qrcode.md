@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/user-profile-qrcode` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fuser-profile-qrcode#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns a QR code for a Douyin Xingtu creator profile. Look up the profile QR code by providing either a user core ID or sec_uid.

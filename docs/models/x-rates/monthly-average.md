@@ -2,6 +2,8 @@
 
 `x-rates/monthly-average` · data API · X-Rates · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-rates.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-rates%2Fmonthly-average#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieves monthly average exchange rates for a specific currency pair for a given year. Returns up to 12 monthly data points with the average rate and number of days in each month. Defaults to the current year if year is not specified.

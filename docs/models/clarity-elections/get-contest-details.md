@@ -2,6 +2,8 @@
 
 `clarity-elections/get-contest-details` · data API · Clarity Elections · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clarity-elections.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clarity-elections%2Fget-contest-details#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Where a candidate or ballot question is winning or losing inside a county or state, precinct-level margins, or which counties have not finished reporting.

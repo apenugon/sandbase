@@ -2,6 +2,8 @@
 
 `ahrefs/domain-rating` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fdomain-rating#inspect)
+
 **Price:** $0.08 per call · **Modes:** sync
 
 Return the Ahrefs Domain Rating (0-100 authority score) and Ahrefs Rank for a target domain on a given date. 4xx/5xx are not charged.

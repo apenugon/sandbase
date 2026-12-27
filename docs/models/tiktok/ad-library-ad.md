@@ -2,6 +2,8 @@
 
 `tiktok/ad-library-ad` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fad-library-ad#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Fetch full details for a single TikTok ad (brand, title, spend, CTR, objectives, landing page, and video info).

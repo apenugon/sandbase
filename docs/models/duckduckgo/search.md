@@ -2,6 +2,8 @@
 
 `duckduckgo/search` · data API · DuckDuckGo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/duckduckgo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=duckduckgo%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 DuckDuckGo organic search results for a keyword, with region and safe-search options.

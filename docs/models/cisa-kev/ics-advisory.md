@@ -2,6 +2,8 @@
 
 `cisa-kev/ics-advisory` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cisa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cisa-kev%2Fics-advisory#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advisories or ics-medical-advisories URL and need affected OT or medical device versions, fixes and mitigations.

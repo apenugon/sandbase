@@ -2,6 +2,8 @@
 
 `zhihu/web/search-suggest` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fsearch-suggest#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns search query suggestions and related topics from Zhihu based on a specified search keyword.

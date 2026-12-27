@@ -2,6 +2,8 @@
 
 `bilibili/web/user-dynamic` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fweb%2Fuser-dynamic#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves dynamic feed posts and timeline updates for a specified Bilibili user by UID, with optional offset-based pagination.

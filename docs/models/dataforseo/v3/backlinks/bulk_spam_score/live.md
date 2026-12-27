@@ -2,6 +2,8 @@
 
 `dataforseo/v3/backlinks/bulk_spam_score/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Fbulk_spam_score%2Flive#inspect)
+
 **Price:** about $0.024072 per call · **Modes:** sync
 
 Backlink spam scores for up to 1,000 domains, subdomains or pages.

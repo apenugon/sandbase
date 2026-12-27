@@ -2,6 +2,8 @@
 
 `meta/demucs` · audio model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/meta.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fdemucs#inspect)
+
 **Price:** about $0.042 per call · **Modes:** async
 
 Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and returns each stem as its own audio file.

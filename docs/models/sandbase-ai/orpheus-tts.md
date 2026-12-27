@@ -2,6 +2,8 @@
 
 `sandbase-ai/orpheus-tts` · audio model · sandbase-ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sandbase-ai.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Forpheus-tts#inspect)
+
 **Price:** from $0.0034 per run, depending on parameters · **Modes:** async
 
 Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and renders inline emotive tags such as <laugh>, <sigh>, and <gasp>.

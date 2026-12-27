@@ -2,6 +2,8 @@
 
 `ballotpedia/statewide-races` · data API · Ballotpedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ballotpedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fstatewide-races#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on the 2026 U.S.

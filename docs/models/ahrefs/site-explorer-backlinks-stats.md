@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-backlinks-stats` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-backlinks-stats#inspect)
+
 **Price:** about $0.00774 per call · **Modes:** async
 
 Get a target's live and all-time backlink and referring-domain totals.

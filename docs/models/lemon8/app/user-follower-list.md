@@ -2,6 +2,8 @@
 
 `lemon8/app/user-follower-list` · data API · Lemon8 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lemon8.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemon8%2Fapp%2Fuser-follower-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the followers list for a specified Lemon8 user. Accepts a user identifier and an optional pagination cursor to browse through followers.

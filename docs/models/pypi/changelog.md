@@ -2,6 +2,8 @@
 
 `pypi/changelog` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pypi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pypi%2Fchangelog#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Incrementally track everything that changes on PyPI: poll with the last seen serial.

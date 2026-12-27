@@ -2,6 +2,8 @@
 
 `xiaohongshu/app-v2/topic-info` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fapp-v2%2Ftopic-info#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns topic page details such as topic name, view count, discussion count, and share info by topic page ID. Supports passing optional context like source note ID.

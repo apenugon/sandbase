@@ -2,6 +2,8 @@
 
 `google/gemini-omni-flash/1.2/reference-to-video` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-omni-flash%2F1.2%2Freference-to-video#inspect)
+
 **Price:** from $0.069 to $3.15 per run, depending on parameters · **Modes:** async
 
 Gemini Omni Flash 1.2 Reference to Video by Google generates a clip with synchronized audio guided by up to ten reference images and up to three reference videos, keeping faces, products, and style consistent.

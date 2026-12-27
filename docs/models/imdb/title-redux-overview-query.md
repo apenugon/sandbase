@@ -2,6 +2,8 @@
 
 `imdb/title-redux-overview-query` · data API · IMDb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/imdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=imdb%2Ftitle-redux-overview-query#inspect)
+
 **Price:** $0.007143 per call · **Modes:** sync
 
 Get the IMDb Redux overview for a title ID using selected language and country preferences. Use it to obtain a consolidated title overview for catalog review or content research.

@@ -2,6 +2,8 @@
 
 `meshy/6.0-lite/text-to-3d` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F6.0-lite%2Ftext-to-3d#inspect)
+
 **Price:** from $0.2 to $0.92 per run, depending on parameters · **Modes:** async
 
 Meshy 6 Lite turns a text prompt into a 3D model at a lower price: a preview mesh, then textures, with optional humanoid rigging and animation.

@@ -2,6 +2,8 @@
 
 `youtube/video-transcript-full` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fvideo-transcript-full#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Fetch a YouTube video or Short transcript with timed segments and its provenance: whether the words are creator-written captions or machine speech recognition.

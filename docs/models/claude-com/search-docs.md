@@ -2,6 +2,8 @@
 
 `claude-com/search-docs` · data API · Claude · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/claude.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-com%2Fsearch-docs#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To find which claude.com help page covers a claude.ai feature or admin task, then read it with get_page using the hit's `path` and `anchor` as `path` and `section`.

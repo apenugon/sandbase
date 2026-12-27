@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/open-app-to-user-profile` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fopen-app-to-user-profile#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a TikTok deep link that launches the TikTok app directly to a specified creator profile page using their user ID.

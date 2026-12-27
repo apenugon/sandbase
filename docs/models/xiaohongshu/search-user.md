@@ -2,6 +2,8 @@
 
 `xiaohongshu/search-user` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fsearch-user#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Search Xiaohongshu (RedNote) users by keyword with page-based pagination. Use it to support creator discovery, account research, and finding profiles related to a topic, name, or brand term.

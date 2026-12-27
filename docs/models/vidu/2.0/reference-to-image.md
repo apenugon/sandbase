@@ -2,6 +2,8 @@
 
 `vidu/2.0/reference-to-image` · image generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2F2.0%2Freference-to-image#inspect)
+
 **Price:** from $0.1 per run, depending on parameters · **Modes:** async
 
 Vidu 2.0 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a text prompt.

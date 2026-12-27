@@ -2,6 +2,8 @@
 
 `etsy/search-suggestions` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fsearch-suggestions#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Expand or normalize a shopping query before looking for listings elsewhere.

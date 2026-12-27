@@ -2,6 +2,8 @@
 
 `linkedin/group` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fgroup#inspect)
+
 **Price:** about $0.0013 per call · **Modes:** sync
 
 Fetch one LinkedIn group by URL or id: name, description, rules, member count, logo and cover image, creation date, visibility and join settings, and its admins.

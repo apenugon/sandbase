@@ -2,6 +2,8 @@
 
 `hacker-news/search` · data API · Hacker News · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/hacker-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hacker-news%2Fsearch#inspect)
+
 **Price:** about $0.0015 per call · **Modes:** sync
 
 Search Hacker News by keyword - matching stories with title, link, author, points, and comment count as clean JSON.

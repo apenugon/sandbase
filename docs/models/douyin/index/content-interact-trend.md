@@ -2,6 +2,8 @@
 
 `douyin/index/content-interact-trend` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fcontent-interact-trend#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns engagement rate trends over time for a specific Douyin content category between selected start and end dates.

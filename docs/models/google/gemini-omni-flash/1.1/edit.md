@@ -2,6 +2,8 @@
 
 `google/gemini-omni-flash/1.1/edit` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-omni-flash%2F1.1%2Fedit#inspect)
+
 **Price:** about $1.12 per call · **Modes:** async
 
 Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as changing style, lighting, or objects, at 360p to 4K output.

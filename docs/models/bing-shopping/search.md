@@ -2,6 +2,8 @@
 
 `bing-shopping/search` · data API · Bing Shopping · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bing-shopping.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bing-shopping%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Search Bing Shopping by keyword: product title, price, old price, seller, rating, reviews and shipping, with market and filter options.

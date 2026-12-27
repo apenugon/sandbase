@@ -2,6 +2,8 @@
 
 `usaspending/recipients-recipient` · data API · USAspending · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/usaspending.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usaspending%2Frecipients-recipient#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year,…

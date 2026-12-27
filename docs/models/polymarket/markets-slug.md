@@ -2,6 +2,8 @@
 
 `polymarket/markets-slug` · data API · Polymarket · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/polymarket.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=polymarket%2Fmarkets-slug#inspect)
+
 **Price:** $0.00044 per call · **Modes:** sync
 
 Get market by slug from Polymarket. Returns the official Polymarket API response unchanged.

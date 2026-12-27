@@ -2,6 +2,8 @@
 
 `tendata/trade/origin-countries` · data API · Tendata · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Forigin-countries#inspect)
+
 **Price:** about $0.016 per call · **Modes:** async
 
 Break down the customs records that match a trade query by country of origin, with weight, USD value and shipment count for each country.

@@ -2,6 +2,8 @@
 
 `upspring/advertisers-by-domain` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Fadvertisers-by-domain#inspect)
+
 **Price:** about $0.1 per call · **Modes:** sync
 
 Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as advertisers/brief, including its spend and traffic scale tiers, their percentile ranks and grades per country.

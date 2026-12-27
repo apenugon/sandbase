@@ -2,6 +2,8 @@
 
 `loopnet/broker-profile` · data API · LoopNet · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/loopnet.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=loopnet%2Fbroker-profile#inspect)
+
 **Price:** $0.03 per call · **Modes:** async
 
 Get broker profile and contact information including phone numbers, company name, and professional designations. The profile_url can be a full URL or relative path obtainable from search_brokers results or.

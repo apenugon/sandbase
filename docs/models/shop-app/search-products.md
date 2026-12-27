@@ -2,6 +2,8 @@
 
 `shop-app/search-products` · data API · Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shop-app%2Fsearch-products#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Searches shop.app products globally by a free-text keyword and returns one page of matching products from the site's global search results (actual product records, not autocomplete suggestions or merchant-only results).

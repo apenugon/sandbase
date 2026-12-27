@@ -2,6 +2,8 @@
 
 `douyin/xingtu/kol-audience-portrait-v1` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu%2Fkol-audience-portrait-v1#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Returns audience demographic and portrait insights for a Douyin Xingtu creator. Requires a creator identifier to retrieve detailed follower profile data.

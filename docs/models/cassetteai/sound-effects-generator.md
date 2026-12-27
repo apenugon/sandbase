@@ -2,6 +2,8 @@
 
 `cassetteai/sound-effects-generator` · audio model · CassetteAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cassetteai.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cassetteai%2Fsound-effects-generator#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about a second.

@@ -2,6 +2,8 @@
 
 `tiktok/creator/video-to-product-stats` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fcreator%2Fvideo-to-product-stats#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns promotional metrics linking a TikTok video to a specific product, including views, clicks, orders, and revenue trends over time based on video and product identifiers.

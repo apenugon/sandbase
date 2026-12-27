@@ -2,6 +2,8 @@
 
 `douyin/web/aweme-id` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Faweme-id#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Extracts the internal video ID from a given Douyin video web URL. Useful for parsing links before calling downstream video detail endpoints.

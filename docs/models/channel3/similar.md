@@ -2,6 +2,8 @@
 
 `channel3/similar` · data API · Channel3 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/channel3.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=channel3%2Fsimilar#inspect)
+
 **Price:** $0.007 per call · **Modes:** async
 
 Find products similar to a given product, in the same category, with offers.

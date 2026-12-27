@@ -2,6 +2,8 @@
 
 `ecb/fx-rates` · data API · European Central Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/european-central-bank.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ecb%2Ffx-rates#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Official ECB EUR exchange rates (e.g.

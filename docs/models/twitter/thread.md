@@ -2,6 +2,8 @@
 
 `twitter/thread` · data API · X (Twitter) · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fthread#inspect)
+
 **Price:** about $0.00269 per call · **Modes:** sync
 
 Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked continuations. This excludes replies from other users.

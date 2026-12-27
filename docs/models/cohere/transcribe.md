@@ -2,6 +2,8 @@
 
 `cohere/transcribe` · audio model · Cohere · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cohere.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cohere%2Ftranscribe#inspect)
+
 **Price:** about $0.004167 per call · **Modes:** async
 
 Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built for search, analytics and automation over business audio such as calls and meetings.

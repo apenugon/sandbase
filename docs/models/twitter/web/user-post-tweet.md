@@ -2,6 +2,8 @@
 
 `twitter/web/user-post-tweet` · data API · Twitter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/twitter.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fweb%2Fuser-post-tweet#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns posts and tweets from a specified Twitter (X) user timeline. Users can be identified by either their screen name or numeric user ID, with cursor pagination supported.

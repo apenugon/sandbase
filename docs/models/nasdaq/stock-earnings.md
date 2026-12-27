@@ -2,6 +2,8 @@
 
 `nasdaq/stock-earnings` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fstock-earnings#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Earnings data for a stock: EPS history (previous and upcoming quarters with consensus vs actual) and upcoming earnings date with analyst forecast information.

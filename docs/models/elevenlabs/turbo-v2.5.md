@@ -2,6 +2,8 @@
 
 `elevenlabs/turbo-v2.5` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fturbo-v2.5#inspect)
+
 **Price:** from $0.1 per run, depending on parameters · **Modes:** async
 
 Turbo V2.5 by ElevenLabs - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and speaking styles for content creation and accessibility.

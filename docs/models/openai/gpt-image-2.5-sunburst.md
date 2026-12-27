@@ -2,6 +2,8 @@
 
 `openai/gpt-image-2.5-sunburst` · image generation model · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-image-2.5-sunburst#inspect)
+
 **Price:** from $0.01 to $1 per run, depending on parameters · **Modes:** sync, async
 
 GPT Image 2.5 Sunburst prioritizes visual fidelity and precision for complex image generation workflows.

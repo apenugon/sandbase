@@ -2,6 +2,8 @@
 
 `clarity-elections/list-elections` · data API · Clarity Elections · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clarity-elections.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clarity-elections%2Flist-elections#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find the election id of a county's or state's election (e.g.

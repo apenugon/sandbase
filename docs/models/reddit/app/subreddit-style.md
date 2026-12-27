@@ -2,6 +2,8 @@
 
 `reddit/app/subreddit-style` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fsubreddit-style#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns rules, styling details, and moderator information for a designated Reddit subreddit. Accepts the subreddit name and an optional formatting toggle.

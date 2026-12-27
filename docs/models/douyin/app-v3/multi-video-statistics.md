@@ -2,6 +2,8 @@
 
 `douyin/app-v3/multi-video-statistics` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fapp-v3%2Fmulti-video-statistics#inspect)
+
 **Price:** $0.025 per call · **Modes:** sync
 
 Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.

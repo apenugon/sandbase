@@ -2,6 +2,8 @@
 
 `sprouts/product` · data API · Sprouts Farmers Market · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sprouts-farmers-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sprouts%2Fproduct#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Get a Sprouts Farmers Market product by URL with name, price, size, description and store availability.

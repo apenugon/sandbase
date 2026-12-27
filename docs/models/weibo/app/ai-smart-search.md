@@ -2,6 +2,8 @@
 
 `weibo/app/ai-smart-search` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fapp%2Fai-smart-search#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.

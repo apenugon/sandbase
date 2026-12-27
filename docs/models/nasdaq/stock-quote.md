@@ -2,6 +2,8 @@
 
 `nasdaq/stock-quote` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fstock-quote#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Real-time quote for a single equity including last sale price, net change, percentage change, bid/ask, volume, 52-week range, and market status. Response shape varies by asset class (stocks show keyStats; ETFs and.

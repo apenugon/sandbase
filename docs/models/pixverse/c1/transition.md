@@ -2,6 +2,8 @@
 
 `pixverse/c1/transition` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fc1%2Ftransition#inspect)
+
 **Price:** from $0.1 to $6 per run, depending on parameters · **Modes:** async
 
 PixVerse C1 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p, with optional generated audio.

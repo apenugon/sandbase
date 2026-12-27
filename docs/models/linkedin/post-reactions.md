@@ -2,6 +2,8 @@
 
 `linkedin/post-reactions` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fpost-reactions#inspect)
+
 **Price:** about $0.0029 per call · **Modes:** sync
 
 List who reacted to a LinkedIn post - reactor name, profile URL, job title, and reaction type. Lead-gen grade.

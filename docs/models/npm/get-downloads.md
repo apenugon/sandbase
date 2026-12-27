@@ -2,6 +2,8 @@
 
 `npm/get-downloads` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/npm.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=npm%2Fget-downloads#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Compare popularity of a few packages or get the weekly/monthly/yearly download total of one; use `get_download_range` for a daily series.

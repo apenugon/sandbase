@@ -2,6 +2,8 @@
 
 `meta/muse-video-2/video-to-video` · video generation model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-video-2%2Fvideo-to-video#inspect)
+
 **Price:** about $2.8 per call · **Modes:** async
 
 Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or changing the camera, using Meta Muse Video 2.

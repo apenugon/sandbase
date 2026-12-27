@@ -2,6 +2,8 @@
 
 `ashby/board` · data API · Ashby · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ashby.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ashby%2Fboard#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs.

@@ -2,6 +2,8 @@
 
 `meshy/7.1/image-to-3d` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F7.1%2Fimage-to-3d#inspect)
+
 **Price:** from $0.8 to $1.52 per run, depending on parameters · **Modes:** async
 
 Meshy 7.1 turns a single image into a textured, optionally rigged and animated 3D model.

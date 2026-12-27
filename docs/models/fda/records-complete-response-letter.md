@@ -2,6 +2,8 @@
 
 `fda/records-complete-response-letter` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Frecords-complete-response-letter#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read the deficiencies FDA cited and the steps it asked for in a CRL, after complete_response_letters or straight from an NDA or BLA number.

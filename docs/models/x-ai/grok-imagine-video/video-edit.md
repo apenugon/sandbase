@@ -2,6 +2,8 @@
 
 `x-ai/grok-imagine-video/video-edit` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-video%2Fvideo-edit#inspect)
+
 **Price:** about $0.4 per call · **Modes:** async
 
 Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text prompts - from style changes to object manipulation and scene modification.

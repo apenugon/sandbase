@@ -2,6 +2,8 @@
 
 `fiscal-ai/events-transcript` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fevents-transcript#inspect)
+
 **Price:** about $0.06 per call · **Modes:** sync
 
 Call for what was said on the call, attributed and timed.

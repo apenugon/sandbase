@@ -2,6 +2,8 @@
 
 `yellowpages/category-list` · data API · Yellow Pages · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yellow-pages.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yellowpages%2Fcategory-list#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 List business categories from the YellowPages categories page, organized by service group (e.g., Home Services, Medical Services, Auto Services). Each group contains named sub-categories with their browse paths.

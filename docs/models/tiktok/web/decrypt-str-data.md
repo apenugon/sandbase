@@ -2,6 +2,8 @@
 
 `tiktok/web/decrypt-str-data` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fweb%2Fdecrypt-str-data#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Decrypts encrypted strData captured from TikTok web network traffic. Pass the captured string to reveal the underlying plaintext response payload.

@@ -2,6 +2,8 @@
 
 `pypi/files` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pypi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pypi%2Ffiles#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.

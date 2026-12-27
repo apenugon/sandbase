@@ -2,6 +2,8 @@
 
 `epic-games/game-details` · data API · Epic Games Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/epic-games-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=epic-games%2Fgame-details#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetches full details for a specific game on the Epic Games Store by its URL slug. Returns description, pricing, genres, features, ratings, media gallery, and publisher info. Requires multiple GraphQL round-trips internally (mapping lookup, offer fetch, ratings).

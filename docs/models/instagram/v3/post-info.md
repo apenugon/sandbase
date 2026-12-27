@@ -2,6 +2,8 @@
 
 `instagram/v3/post-info` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fpost-info#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns comprehensive details for an Instagram post, reel, or video. Look up content using either a direct media link or a specific media identifier.

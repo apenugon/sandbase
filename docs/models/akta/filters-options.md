@@ -2,6 +2,8 @@
 
 `akta/filters-options` · data API · Akta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/akta.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=akta%2Ffilters-options#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Get the allowed values for company list filter keys. Free.

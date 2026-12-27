@@ -2,6 +2,8 @@
 
 `jlcpcb/get-part` · data API · JLCPCB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/jlcpcb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jlcpcb%2Fget-part#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.

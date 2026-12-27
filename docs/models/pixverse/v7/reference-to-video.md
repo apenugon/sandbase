@@ -2,6 +2,8 @@
 
 `pixverse/v7/reference-to-video` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv7%2Freference-to-video#inspect)
+
 **Price:** about $0.3552 per call · **Modes:** async
 
 PixVerse V7 reference-to-video generates a 3 to 60 second clip guided by reference images, videos and audio named in the prompt, at 480p, 720p, 1080p, or 2K with optional generated audio at no extra charge.

@@ -2,6 +2,8 @@
 
 `nasdaq/earnings-calendar` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fearnings-calendar#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Earnings calendar for a specified date. Past dates include actual EPS and surprise; future dates include EPS forecasts and analyst estimates.

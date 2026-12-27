@@ -2,6 +2,8 @@
 
 `bytedance/seed-audio/1.5/video-dubbing` · audio model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseed-audio%2F1.5%2Fvideo-dubbing#inspect)
+
 **Price:** about $0.6 per call · **Modes:** async
 
 Seed Audio 1.5 Video Dubbing by ByteDance re-voices a video: given the full spoken text, it generates a new audio performance aligned to the video's lines, cadence, and timing, with optional reference voices.

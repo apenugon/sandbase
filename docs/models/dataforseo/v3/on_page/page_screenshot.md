@@ -2,6 +2,8 @@
 
 `dataforseo/v3/on_page/page_screenshot` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fon_page%2Fpage_screenshot#inspect)
+
 **Price:** about $0.0048 per call · **Modes:** sync
 
 Capture a full-page or viewport screenshot of any URL in desktop, mobile or tablet view. Options for custom screen size, language, user agent and dismissing cookie pop-ups.

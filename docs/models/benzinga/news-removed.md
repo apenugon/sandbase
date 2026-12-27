@@ -2,6 +2,8 @@
 
 `benzinga/news-removed` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fnews-removed#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 Use this when you keep a copy of Benzinga news and need to know which stories have been withdrawn so you can drop them, which Schedule C.10 requires.

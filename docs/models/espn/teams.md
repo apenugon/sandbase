@@ -2,6 +2,8 @@
 
 `espn/teams` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fteams#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get all teams for a given league with IDs, names, logos, and links. Returns a complete roster of teams participating in the specified league.

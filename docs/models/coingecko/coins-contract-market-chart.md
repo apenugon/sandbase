@@ -2,6 +2,8 @@
 
 `coingecko/coins-contract-market-chart` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fcoins-contract-market-chart#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Get the historical chart data including time in UNIX, price, market cap and 24hr volume based on asset platform and particular token contract address

@@ -2,6 +2,8 @@
 
 `fiscal-ai/financials-income-statement-as-reported` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Ffinancials-income-statement-as-reported#inspect)
+
 **Price:** about $0.06 per call · **Modes:** sync
 
 Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other.

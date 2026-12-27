@@ -2,6 +2,8 @@
 
 `fiscal-ai/ownership-insider-transactions` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fownership-insider-transactions#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Call to see insider activity over time.

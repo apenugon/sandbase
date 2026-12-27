@@ -2,6 +2,8 @@
 
 `douyin/index/multi-keyword-hot-trend` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fmulti-keyword-hot-trend#inspect)
+
 **Price:** $0.003 per call · **Modes:** sync
 
 Returns hot trend data for multiple keywords over a specified date range. Filter by platform and geographical region to compare trend metrics.

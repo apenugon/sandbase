@@ -2,6 +2,8 @@
 
 `google-flights/autocomplete` · data API · Google Flights · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-flights.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-flights%2Fautocomplete#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Google Flights airport and city suggestions for a partial place name, with IATA codes and location IDs.

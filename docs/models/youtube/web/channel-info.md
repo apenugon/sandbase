@@ -2,6 +2,8 @@
 
 `youtube/web/channel-info` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb%2Fchannel-info#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns profile details and external links for a specified YouTube channel. Look up channel data using a channel identifier.

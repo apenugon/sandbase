@@ -2,6 +2,8 @@
 
 `bestbuy/stores` · data API · Best Buy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/best-buy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bestbuy%2Fstores#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find nearby open Best Buy stores by US ZIP code with names, street addresses, dated sales hours and distances in miles; use store_id for availability.

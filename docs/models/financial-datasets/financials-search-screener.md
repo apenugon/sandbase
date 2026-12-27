@@ -2,6 +2,8 @@
 
 `financial-datasets/financials-search-screener` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Ffinancials-search-screener#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Screen US public companies by financial metrics such as revenue, net income or P/E, with gt/lt/eq filters and ticker lists.

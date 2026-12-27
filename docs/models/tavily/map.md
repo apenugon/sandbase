@@ -2,6 +2,8 @@
 
 `tavily/map` · data API · Tavily · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tavily.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tavily%2Fmap#inspect)
+
 **Price:** about $0.04 per call · **Modes:** sync
 
 Discovers the URL structure of a target website without extracting full page content. Accepts a starting URL, maximum traversal depth, and URL discovery limits.

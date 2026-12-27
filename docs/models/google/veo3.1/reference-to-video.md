@@ -2,6 +2,8 @@
 
 `google/veo3.1/reference-to-video` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/google.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Freference-to-video#inspect)
+
 **Price:** from $1.6 to $4.8 per run, depending on parameters · **Modes:** async
 
 Veo 3.1 Reference to Video by Google generates an 8 second clip from a text prompt and up to 3 reference images that keep a character, product, or style consistent, at 720p, 1080p, or 4K with optional audio.

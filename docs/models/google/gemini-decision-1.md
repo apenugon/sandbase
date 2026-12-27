@@ -2,6 +2,8 @@
 
 `google/gemini-decision-1` · LLM · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-decision-1#inspect)
+
 **Price:** $0.1 input / $0 output per 1M tokens · **Modes:** sync
 
 Gemini Decision 1 is Google's decision model behind the Gemini Decisions API, released on November 11, 2026. Instead of generating text, it evaluates up to 1,000 typed questions against one shared input of text, images, audio, video or PDFs and returns calibrated yes/no probabilities, single choices and rubric scores in one pass, with zero output tokens. It suits classification, routing, policy checks and grading.

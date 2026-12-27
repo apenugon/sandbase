@@ -2,6 +2,8 @@
 
 `yahoo-auctions-jp/compare-market-price` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-auctions-japan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-auctions-jp%2Fcompare-market-price#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Compound endpoint that identifies active listings priced significantly below the 180-day market average (less than 80% of average).

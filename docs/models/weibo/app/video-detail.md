@@ -2,6 +2,8 @@
 
 `weibo/app/video-detail` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fapp%2Fvideo-detail#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Retrieves detailed information for a single Weibo video, including playback URLs and metadata, based on a specified post identifier.

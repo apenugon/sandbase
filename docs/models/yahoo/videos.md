@@ -2,6 +2,8 @@
 
 `yahoo/videos` · data API · Yahoo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo%2Fvideos#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Yahoo Videos results for a keyword: titles, thumbnails, durations and source sites.

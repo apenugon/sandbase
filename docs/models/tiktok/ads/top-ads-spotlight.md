@@ -2,6 +2,8 @@
 
 `tiktok/ads/top-ads-spotlight` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fads%2Ftop-ads-spotlight#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns top spotlight ad cases, highlights, and performance metrics across industries or filtered by a specific industry ID. Supports pagination via page and limit parameters.

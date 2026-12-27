@@ -2,6 +2,8 @@
 
 `bilibili/web/video-play-info` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fweb%2Fvideo-play-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns playback stream information, including video stream URLs, MIME types, and frame rates, for a single Bilibili video URL.

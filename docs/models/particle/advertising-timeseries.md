@@ -2,6 +2,8 @@
 
 `particle/advertising-timeseries` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fadvertising-timeseries#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for how an advertiser's podcast spend trends by week or month, optionally on one show or network, and its host-read mix.

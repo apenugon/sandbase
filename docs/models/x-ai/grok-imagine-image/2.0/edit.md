@@ -2,6 +2,8 @@
 
 `x-ai/grok-imagine-image/2.0/edit` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/xai.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-image%2F2.0%2Fedit#inspect)
+
 **Price:** about $0.07 per call · **Modes:** async
 
 Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.

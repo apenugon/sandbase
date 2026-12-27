@@ -2,6 +2,8 @@
 
 `influencers-club/creators-enrich-raw` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/influencers-club.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=influencers-club%2Fcreators-enrich-raw#inspect)
+
 **Price:** about $0.016 per call · **Modes:** sync
 
 Enrich by handle raw.

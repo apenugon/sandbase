@@ -2,6 +2,8 @@
 
 `sandbase-ai/kokoro-tts` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fkokoro-tts#inspect)
+
 **Price:** from $0.00232 per run, depending on parameters · **Modes:** async
 
 Kokoro TTS American English is a lightweight, fast text-to-speech model that reads American English text with natural intonation using 20 preset voices and adjustable speed.

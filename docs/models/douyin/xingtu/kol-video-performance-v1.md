@@ -2,6 +2,8 @@
 
 `douyin/xingtu/kol-video-performance-v1` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu%2Fkol-video-performance-v1#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Get a Douyin KOL's video performance from XingTu: interaction and play benchmarks versus peers, plus recent videos with likes, plays, comments and shares.

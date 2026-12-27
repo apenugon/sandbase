@@ -2,6 +2,8 @@
 
 `minimax/h3-max/text-to-video` · video generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fh3-max%2Ftext-to-video#inspect)
+
 **Price:** from $0.25 to $1.2 per run, depending on parameters · **Modes:** async
 
 MiniMax H3 Max by MiniMax turns a text prompt into a 5-15 second video with native audio at 480P or 768P, generating faster than MiniMax H3.

@@ -2,6 +2,8 @@
 
 `greenhouse/board` · data API · Greenhouse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/greenhouse.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=greenhouse%2Fboard#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To confirm a board token exists on Greenhouse and read the employer's name and blurb before listing its openings with jobs or search.

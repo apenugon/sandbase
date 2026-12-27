@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/keyword_overview/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fkeyword_overview%2Flive#inspect)
+
 **Price:** about $0.01212 per call · **Modes:** sync
 
 Get search volume, CPC, competition, search intent, monthly trend and SERP info for up to 100 Google keywords by location and language.

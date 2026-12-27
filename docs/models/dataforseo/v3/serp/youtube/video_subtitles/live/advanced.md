@@ -2,6 +2,8 @@
 
 `dataforseo/v3/serp/youtube/video_subtitles/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fserp%2Fyoutube%2Fvideo_subtitles%2Flive%2Fadvanced#inspect)
+
 **Price:** $0.006 per call · **Modes:** sync
 
 Fetch the subtitle track of a YouTube video with timestamps. Subtitles of a YouTube video by video_id and language.

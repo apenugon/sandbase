@@ -2,6 +2,8 @@
 
 `hacker-news/story-comments` · data API · Hacker News · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/hacker-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hacker-news%2Fstory-comments#inspect)
+
 **Price:** about $0.0015 per call · **Modes:** sync
 
 List the comments on a Hacker News story by id - text, author, and timestamp as clean JSON.

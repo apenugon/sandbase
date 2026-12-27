@@ -2,6 +2,8 @@
 
 `bfl/flux-3/text-to-image` · image generation model · BFL · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bfl.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-3%2Ftext-to-image#inspect)
+
 **Price:** from $0.041 to $0.607 per run, depending on parameters · **Modes:** async
 
 FLUX 3 by Black Forest Labs generates images from a text prompt, with strong prompt adherence and typography at 512px to 4K resolution tiers.

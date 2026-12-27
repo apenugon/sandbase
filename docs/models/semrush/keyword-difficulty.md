@@ -2,6 +2,8 @@
 
 `semrush/keyword-difficulty` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fkeyword-difficulty#inspect)
+
 **Price:** about $0.005 per call · **Modes:** sync
 
 Keyword difficulty score (0-100) for a phrase in a regional Semrush database.

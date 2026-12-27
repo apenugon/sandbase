@@ -2,6 +2,8 @@
 
 `meshy/6.0-lite/retexture` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F6.0-lite%2Fretexture#inspect)
+
 **Price:** $0.4 per call · **Modes:** async
 
 Meshy 6 Lite Retexture is the lower-cost Meshy retexturing model: repaint an existing 3D model from a text or image style.

@@ -2,6 +2,8 @@
 
 `speridlabs/idol` · image generation model · speridlabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/speridlabs.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=speridlabs%2Fidol#inspect)
+
 **Price:** $0.1 per call · **Modes:** async
 
 Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview.

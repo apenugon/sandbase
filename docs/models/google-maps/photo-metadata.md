@@ -2,6 +2,8 @@
 
 `google-maps/photo-metadata` · data API · Google Maps · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-maps%2Fphoto-metadata#inspect)
+
 **Price:** $0.00015 per call · **Modes:** sync
 
 Contributor, place, coordinates, type and date of one Google Maps photo by its data ID.

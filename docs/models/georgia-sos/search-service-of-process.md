@@ -2,6 +2,8 @@
 
 `georgia-sos/search-service-of-process` · data API · Georgia Secretary of State · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/georgia-secretary-of-state.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=georgia-sos%2Fsearch-service-of-process#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To find lawsuits served on the Secretary of State as agent for a Georgia entity, by defendant or plaintiff name.

@@ -2,6 +2,8 @@
 
 `lemon8/app/user-id` · data API · Lemon8 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lemon8.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemon8%2Fapp%2Fuser-id#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a Lemon8 user ID extracted from a user profile share link. Input supports long or short sharing URLs copied from the web or app.

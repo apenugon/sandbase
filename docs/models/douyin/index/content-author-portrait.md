@@ -2,6 +2,8 @@
 
 `douyin/index/content-author-portrait` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fcontent-author-portrait#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns demographic profiles of creators posting within a specific category, including gender, age, region, and activity times based on category ID and selected period.

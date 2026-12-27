@@ -2,6 +2,8 @@
 
 `baidu/realtime-hot-search` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Frealtime-hot-search#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetch the real-time hot search rankings from the Baidu Top board. Returns the current top trending search terms with scores and metadata. Items are ordered by descending hot_score. No filtering is available; the full ranked list is returned in a single page.

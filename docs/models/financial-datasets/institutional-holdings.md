@@ -2,6 +2,8 @@
 
 `financial-datasets/institutional-holdings` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Finstitutional-holdings#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 13F institutional holdings of a US stock by ticker: holder, shares, value and report period.

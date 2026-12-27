@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-pages-by-internal-links` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-pages-by-internal-links#inspect)
+
 **Price:** about $0.001935 per call · **Modes:** async
 
 List a target's pages ordered by incoming internal link counts.

@@ -2,6 +2,8 @@
 
 `getapp/software-pricing` · data API · GetApp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/getapp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=getapp%2Fsoftware-pricing#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve detailed pricing plans for a software product, including plan names, starting prices, and feature lists per plan.

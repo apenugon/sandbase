@@ -2,6 +2,8 @@
 
 `vidu/2.0/image-to-video` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2F2.0%2Fimage-to-video#inspect)
+
 **Price:** from $0.3 per run, depending on parameters · **Modes:** async
 
 Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion strength.

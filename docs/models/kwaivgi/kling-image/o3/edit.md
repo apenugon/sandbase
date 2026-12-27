@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-image/o3/edit` · image generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-image%2Fo3%2Fedit#inspect)
+
 **Price:** from $0.028 to $0.056 per run, depending on parameters · **Modes:** async
 
 Kling Image O3 Edit by Kuaishou edits or recomposes images from a text instruction using up to 10 reference images, with 1K, 2K, or 4K output.

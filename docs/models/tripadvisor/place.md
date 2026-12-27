@@ -2,6 +2,8 @@
 
 `tripadvisor/place` · data API · Tripadvisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tripadvisor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripadvisor%2Fplace#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Get one Tripadvisor place with rating, ranking, contacts, amenities, and prices.

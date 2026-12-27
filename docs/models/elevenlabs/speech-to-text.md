@@ -2,6 +2,8 @@
 
 `elevenlabs/speech-to-text` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fspeech-to-text#inspect)
+
 **Price:** about $0.03 per call · **Modes:** async
 
 ElevenLabs Speech to Text (Scribe v1) transcribes audio with word timestamps, speaker labels, and tags for non-speech events such as laughter.

@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/item-play-count` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fitem-play-count#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Get the play count (watch_cnt) of a Douyin video from XingTu, plus video details such as author, cover, duration and publish time.

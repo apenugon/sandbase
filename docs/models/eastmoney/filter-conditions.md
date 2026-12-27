@@ -2,6 +2,8 @@
 
 `eastmoney/filter-conditions` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Ffilter-conditions#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get the full hierarchical tree of filter conditions available for stock or fund screening. Returns all categories (范围, 基本面, 行情技术面, 消息面, 人气&涨停) with their children and parameter options.

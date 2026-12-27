@@ -2,6 +2,8 @@
 
 `recraft/recraft/v4.1/utility` · image generation model · Recraft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/recraft.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=recraft%2Frecraft%2Fv4.1%2Futility#inspect)
+
 **Price:** from $0.04 per run, depending on parameters · **Modes:** async
 
 Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.

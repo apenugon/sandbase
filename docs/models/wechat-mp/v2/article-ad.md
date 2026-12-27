@@ -2,6 +2,8 @@
 
 `wechat-mp/v2/article-ad` · data API · WeChat MP · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Fv2%2Farticle-ad#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns embedded ad slot information for a specified WeChat MP article URL. Supports choosing between the full raw response or a flattened ad list.

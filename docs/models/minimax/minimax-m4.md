@@ -2,6 +2,8 @@
 
 `minimax/minimax-m4` · LLM · Minimax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/minimax.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fminimax-m4#inspect)
+
 **Price:** $0.8 input / $3.1 output per 1M tokens · **Modes:** sync
 
 MiniMax M4 is the latest generation of MiniMax models. It accepts text, image and video input, always reasons before answering with adjustable reasoning depth, supports function calling and JSON output, and handles up to a 1M-token context.

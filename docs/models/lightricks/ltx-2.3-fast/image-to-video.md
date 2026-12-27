@@ -2,6 +2,8 @@
 
 `lightricks/ltx-2.3-fast/image-to-video` · video generation model · Lightricks · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.3-fast%2Fimage-to-video#inspect)
+
 **Price:** from $0.36 to $3.84 per run, depending on parameters · **Modes:** async
 
 LTX 2.3 Fast Image to Video by Lightricks animates a first-frame image, with an optional last frame, into a 6 to 20 second clip from a text prompt at 1080p, 1440p, or 2160p; clips over 10 seconds need 1080p at 25fps.

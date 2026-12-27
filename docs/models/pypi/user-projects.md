@@ -2,6 +2,8 @@
 
 `pypi/user-projects` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pypi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pypi%2Fuser-projects#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links).

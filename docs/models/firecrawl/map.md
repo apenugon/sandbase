@@ -2,6 +2,8 @@
 
 `firecrawl/map` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Fmap#inspect)
+
 **Price:** $0.0075 per call · **Modes:** sync
 
 Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link count to map site pages.

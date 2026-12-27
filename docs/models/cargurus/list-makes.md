@@ -2,6 +2,8 @@
 
 `cargurus/list-makes` · data API · CarGurus · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cargurus.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cargurus%2Flist-makes#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To enumerate makes or find a make's id for list_models and search_listings.

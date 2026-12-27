@@ -2,6 +2,8 @@
 
 `baidu/novel-rankings-by-genre` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Fnovel-rankings-by-genre#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetch novel rankings filtered by genre type. Returns novels matching the specified genre along with available tags. Equivalent to get_board_by_tab with tab=novel and the genre as tag.

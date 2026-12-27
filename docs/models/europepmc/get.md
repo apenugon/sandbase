@@ -2,6 +2,8 @@
 
 `europepmc/get` · data API · Europe PMC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/europe-pmc.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=europepmc%2Fget#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it.

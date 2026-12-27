@@ -2,6 +2,8 @@
 
 `yahoo-finance/quote` · data API · Yahoo Finance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Fquote#inspect)
+
 **Price:** about $0.00099 per call · **Modes:** sync
 
 Look up a stock or ETF by ticker symbol and get its Yahoo Finance quote (price, market cap, volume, and key stats) as normalized JSON.

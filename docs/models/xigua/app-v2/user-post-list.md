@@ -2,6 +2,8 @@
 
 `xigua/app-v2/user-post-list` · data API · Xigua · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xigua.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fuser-post-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a list of posts from a specific Xigua user account. Supports paginated results using timestamp cursor tokens.

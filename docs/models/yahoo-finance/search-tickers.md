@@ -2,6 +2,8 @@
 
 `yahoo-finance/search-tickers` · data API · Yahoo Finance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Fsearch-tickers#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 Search for stock tickers and companies by name or keyword. Returns matching equities, ETFs, and other instruments across global exchanges with symbol, name, exchange, quote type, sector, and industry.

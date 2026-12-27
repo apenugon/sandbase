@@ -2,6 +2,8 @@
 
 `ximalaya/category-albums` · data API · Ximalaya · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ximalaya.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ximalaya%2Fcategory-albums#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 List albums within a category, sorted by popularity. Category is identified by its pinyin name (from get_categories). Paginates via page number; each page returns up to page_size albums with play counts, track counts, and anchor info.

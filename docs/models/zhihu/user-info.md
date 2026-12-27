@@ -2,6 +2,8 @@
 
 `zhihu/user-info` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zhihu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fuser-info#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get the public profile for a Zhihu user identified by URL token. Use it to inspect an account found through Zhihu content or relationship data.

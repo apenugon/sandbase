@@ -2,6 +2,8 @@
 
 `inpi/get-patent` · data API · INPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/inpi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=inpi%2Fget-patent#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 When the publication number with its country prefix is known.

@@ -2,6 +2,8 @@
 
 `weibo/app/user-album` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fapp%2Fuser-album#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the photo and media album content of a specified Weibo user. Supports cursor-based pagination using the since_id parameter.

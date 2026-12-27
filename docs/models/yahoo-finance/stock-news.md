@@ -2,6 +2,8 @@
 
 `yahoo-finance/stock-news` · data API · Yahoo Finance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Fstock-news#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 Gather the latest financial news articles related to a specified stock ticker. Returns headlines, publishers, links, publish timestamps, and related tickers for each article.

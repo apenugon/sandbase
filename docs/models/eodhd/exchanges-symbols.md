@@ -2,6 +2,8 @@
 
 `eodhd/exchanges-symbols` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fexchanges-symbols#inspect)
+
 **Price:** about $0.2 per call · **Modes:** sync
 
 List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols.

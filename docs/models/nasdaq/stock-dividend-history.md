@@ -2,6 +2,8 @@
 
 `nasdaq/stock-dividend-history` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fstock-dividend-history#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Dividend history for a stock including ex-dividend date, current yield, annualized dividend, payout ratio, and historical dividend payment records.

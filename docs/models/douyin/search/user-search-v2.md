@@ -2,6 +2,8 @@
 
 `douyin/search/user-search-v2` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fsearch%2Fuser-search-v2#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Searches for Douyin users matching specified search keywords and returns user metrics such as follower and like counts. Supports cursor-based pagination.

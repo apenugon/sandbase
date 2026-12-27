@@ -2,6 +2,8 @@
 
 `kuaishou/app/hot-board-categories` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fapp%2Fhot-board-categories#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the active list of hot board categories available in the Kuaishou app. Use this endpoint to inspect category identifiers and names for trending content rankings.

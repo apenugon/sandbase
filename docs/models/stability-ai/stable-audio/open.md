@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/open` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2Fopen#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Stable Audio Open by Stability AI is an open-weight model that generates short music loops, drum beats and sound effects up to 47 seconds from a text prompt.

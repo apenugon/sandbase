@@ -2,6 +2,8 @@
 
 `bilibili/app/search-by-type` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fapp%2Fsearch-by-type#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns categorized search results from Bilibili based on a target query string. Supports filtering by search type, adjusting sort order, and cursor-based pagination.

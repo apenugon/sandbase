@@ -2,6 +2,8 @@
 
 `bbb/complaints` · data API · BBB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bbb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bbb%2Fcomplaints#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type, status, date, redacted text and business/consumer responses, with per-type and…

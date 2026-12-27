@@ -2,6 +2,8 @@
 
 `linkedin/web-v2/company-profile` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/linkedin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fweb-v2%2Fcompany-profile#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns LinkedIn company profile details, including affiliated organizations, using a direct company page URL.

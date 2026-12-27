@@ -2,6 +2,8 @@
 
 `fda/records-complete-response-letters` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Frecords-complete-response-letters#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as "Form 483" or immunogenicity.

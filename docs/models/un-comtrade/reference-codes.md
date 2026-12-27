@@ -2,6 +2,8 @@
 
 `un-comtrade/reference-codes` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-comtrade.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=un-comtrade%2Freference-codes#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a country or product name to the numeric/HS code the other functions need (China -> 156, 'static converters' -> 850440), or list the valid flow, customs or transport codes.

@@ -2,6 +2,8 @@
 
 `douyin/app-v3/user-post-videos` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fapp-v3%2Fuser-post-videos#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts. Sort by latest or most popular, with cursor pagination.

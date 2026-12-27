@@ -2,6 +2,8 @@
 
 `dataforseo/v3/ai_optimization/perplexity/llm_responses/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fperplexity%2Fllm_responses%2Flive#inspect)
+
 **Price:** about $0.005824 per call · **Modes:** sync
 
 Ask Perplexity a prompt and get its answer with token usage, for AI visibility checks.

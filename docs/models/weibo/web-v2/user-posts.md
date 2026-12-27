@@ -2,6 +2,8 @@
 
 `weibo/web-v2/user-posts` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fuser-posts#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Get the posts published by a Weibo user: text, publish time, images, videos and repost, comment and like counts, with pagination.

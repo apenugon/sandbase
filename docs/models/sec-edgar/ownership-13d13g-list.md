@@ -2,6 +2,8 @@
 
 `sec-edgar/ownership-13d13g-list` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fownership-13d13g-list#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To collect every 13D/13G filed on a day; follow next_cursor until has_more is false.

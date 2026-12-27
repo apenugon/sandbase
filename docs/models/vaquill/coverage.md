@@ -2,6 +2,8 @@
 
 `vaquill/coverage` · data API · Vaquill · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/vaquill.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vaquill%2Fcoverage#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 List which US law corpora are queryable in each jurisdiction, with live section counts.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/ai_optimization/llm_mentions/timeseries_delta/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fllm_mentions%2Ftimeseries_delta%2Flive#inspect)
+
 **Price:** about $0.104 per call · **Modes:** sync
 
 Change in mention count and AI search volume for a domain or keyword between periods.

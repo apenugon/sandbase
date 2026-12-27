@@ -2,6 +2,8 @@
 
 `twitter/tweet-transcript` · data API · X (Twitter) · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ftweet-transcript#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Extract the spoken transcript from a Twitter/X video tweet by URL.

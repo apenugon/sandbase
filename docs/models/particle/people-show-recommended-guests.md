@@ -2,6 +2,8 @@
 
 `particle/people-show-recommended-guests` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpeople-show-recommended-guests#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use as a booking pipeline for a show: guests its peers chose that it has not had yet.

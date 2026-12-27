@@ -2,6 +2,8 @@
 
 `google/trends-autocomplete` · data API · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Ftrends-autocomplete#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Google Trends topic and query suggestions for a keyword, with the topic ID to use in Google Trends lookups.

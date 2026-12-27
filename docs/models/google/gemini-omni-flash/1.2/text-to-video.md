@@ -2,6 +2,8 @@
 
 `google/gemini-omni-flash/1.2/text-to-video` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-omni-flash%2F1.2%2Ftext-to-video#inspect)
+
 **Price:** from $0.069 to $3.15 per run, depending on parameters · **Modes:** async
 
 Gemini Omni Flash 1.2 is Google's text-to-video model. Generate 3–15 second clips with synchronized audio from a written prompt, at 360p to 4K.

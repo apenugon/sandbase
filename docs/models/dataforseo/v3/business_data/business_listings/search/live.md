@@ -2,6 +2,8 @@
 
 `dataforseo/v3/business_data/business_listings/search/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fbusiness_listings%2Fsearch%2Flive#inspect)
+
 **Price:** about $0.0156 per call · **Modes:** sync
 
 Search Google Maps business listings by category, name or location radius, with ratings, contact details and work hours.

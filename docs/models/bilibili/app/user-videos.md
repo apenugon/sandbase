@@ -2,6 +2,8 @@
 
 `bilibili/app/user-videos` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fapp%2Fuser-videos#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns uploaded video listings for a specified Bilibili creator account. Supports pagination controls and filtering by post types such as archives or seasons.

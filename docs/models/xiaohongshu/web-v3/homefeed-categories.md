@@ -2,6 +2,8 @@
 
 `xiaohongshu/web-v3/homefeed-categories` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fweb-v3%2Fhomefeed-categories#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns a list of available homefeed category channels on Xiaohongshu (RED). Use this endpoint to inspect valid category identifiers for content discovery.

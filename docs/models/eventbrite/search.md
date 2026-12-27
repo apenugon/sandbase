@@ -2,6 +2,8 @@
 
 `eventbrite/search` · data API · Eventbrite · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eventbrite.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eventbrite%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search Eventbrite events by keyword and location, with title, date, venue, price, organizer and event link.

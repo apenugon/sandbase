@@ -2,6 +2,8 @@
 
 `xiaohongshu/app-v2/product-reviews` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fapp-v2%2Fproduct-reviews#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns customer reviews for a specified Xiaohongshu e-commerce SKU. Supports pagination, sorting strategy selection, and filtering for reviews with images.

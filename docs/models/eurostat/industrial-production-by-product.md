@@ -2,6 +2,8 @@
 
 `eurostat/industrial-production-by-product` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eurostat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eurostat%2Findustrial-production-by-product#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Questions like 'EU production value of plastic packaging by country' or 'how many tonnes of polyethylene bags did Italy produce in 2024'.

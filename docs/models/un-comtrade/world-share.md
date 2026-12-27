@@ -2,6 +2,8 @@
 
 `un-comtrade/world-share` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-comtrade.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=un-comtrade%2Fworld-share#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 How large a reporter is in world goods or services trade in a year or month, and whether its figures for that period are published or estimated.

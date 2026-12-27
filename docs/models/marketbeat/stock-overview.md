@@ -2,6 +2,8 @@
 
 `marketbeat/stock-overview` · data API · MarketBeat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/marketbeat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=marketbeat%2Fstock-overview#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get comprehensive stock overview including current price, day change, key stats, company description, and company calendar for a given ticker. Key stats include P/E ratio, market cap, dividend yield, volume, and.

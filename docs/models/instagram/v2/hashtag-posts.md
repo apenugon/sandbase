@@ -2,6 +2,8 @@
 
 `instagram/v2/hashtag-posts` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv2%2Fhashtag-posts#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Returns posts associated with a specific hashtag. Supports filtering by top posts, recent posts, or reels along with cursor-based pagination.

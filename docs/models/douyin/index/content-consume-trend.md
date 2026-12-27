@@ -2,6 +2,8 @@
 
 `douyin/index/content-consume-trend` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fcontent-consume-trend#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns content consumption metrics such as play counts and watch duration trends over time for a specified Douyin category within a selected date range.

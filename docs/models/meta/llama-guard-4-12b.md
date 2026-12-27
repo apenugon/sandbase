@@ -2,6 +2,8 @@
 
 `meta/llama-guard-4-12b` · LLM · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/meta.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fllama-guard-4-12b#inspect)
+
 **Price:** $0.18 input / $0.18 output per 1M tokens · **Modes:** sync
 
 Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification. Similar to previous versions, it can be used to classify content in both LLM...

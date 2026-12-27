@@ -2,6 +2,8 @@
 
 `heygen/heygen-video/reference-to-video` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-video%2Freference-to-video#inspect)
+
 **Price:** from $0.35 to $2.7 per run, depending on parameters · **Modes:** async
 
 HeyGen Video Reference to Video generates a 5-15 second video guided by reference images, videos and audio.

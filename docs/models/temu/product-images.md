@@ -2,6 +2,8 @@
 
 `temu/product-images` · data API · Temu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/temu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=temu%2Fproduct-images#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieve product image URLs for one or more products by their numeric IDs (up to 40 per request).

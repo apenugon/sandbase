@@ -2,6 +2,8 @@
 
 `taobao/item/detail-v2` · data API · Taobao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/taobao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taobao%2Fitem%2Fdetail-v2#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and shipping origin. Works for items that Taobao Product Details does not support.

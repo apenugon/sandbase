@@ -2,6 +2,8 @@
 
 `pinterest/pin` · data API · Pinterest · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fpin#inspect)
+
 **Price:** $0.018 per call · **Modes:** sync
 
 Returns detailed information for a single Pinterest pin using its page URL. Supports an optional setting to return a trimmed response payload.

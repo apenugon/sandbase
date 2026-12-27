@@ -2,6 +2,8 @@
 
 `eodhd/prices-eod` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fprices-eod#inspect)
+
 **Price:** about $0.2 per call · **Modes:** sync
 
 Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund, index, forex pair, or cryptocurrency on 70+ exchanges.

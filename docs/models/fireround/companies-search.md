@@ -2,6 +2,8 @@
 
 `fireround/companies-search` · data API · Fireround · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fireround.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fireround%2Fcompanies-search#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find startups and other venture-backed private companies by sector, stage, location (headquarters city or country), what the company does, or when they last raised, one row per company: which fintech startups in London…

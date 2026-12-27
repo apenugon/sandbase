@@ -2,6 +2,8 @@
 
 `facebook/search-pages` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fsearch-pages#inspect)
+
 **Price:** about $0.123 per call · **Modes:** sync
 
 Search Facebook Pages by keyword, optionally narrowed to a location, and get structured page profiles (name, category, followers, contact details).

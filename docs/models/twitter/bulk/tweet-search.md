@@ -2,6 +2,8 @@
 
 `twitter/bulk/tweet-search` · data API · Twitter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/twitter.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fbulk%2Ftweet-search#inspect)
+
 **Price:** about $0.0006 per call · **Modes:** async
 
 Scrape X (Twitter) tweets from search queries, profiles, lists, and tweet URLs at scale.

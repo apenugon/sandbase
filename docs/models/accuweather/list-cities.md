@@ -2,6 +2,8 @@
 
 `accuweather/list-cities` · data API · AccuWeather · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/accuweather.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=accuweather%2Flist-cities#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 List all provinces or major administrative divisions within a country by its ISO 2-letter code. Searches across regional browse pages to find the country.

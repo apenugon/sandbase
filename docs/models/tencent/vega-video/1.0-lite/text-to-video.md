@@ -2,6 +2,8 @@
 
 `tencent/vega-video/1.0-lite/text-to-video` · video generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fvega-video%2F1.0-lite%2Ftext-to-video#inspect)
+
 **Price:** from $0.1828 to $1.731 per run, depending on parameters · **Modes:** async
 
 Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 480p to 4K video of 4 to 15 seconds.

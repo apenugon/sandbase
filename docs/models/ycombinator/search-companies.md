@@ -2,6 +2,8 @@
 
 `ycombinator/search-companies` · data API · Y Combinator · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/y-combinator.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ycombinator%2Fsearch-companies#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Search and filter the YC company directory via Algolia. Returns paginated results with company metadata including name, batch, industry, team size, and hiring status.

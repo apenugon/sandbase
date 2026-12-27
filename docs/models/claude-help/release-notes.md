@@ -2,6 +2,8 @@
 
 `claude-help/release-notes` · data API · Claude Help Center · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/claude-help-center.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-help%2Frelease-notes#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To answer what changed in Claude and when: new features, model launches and plan changes since a date, or the latest release notes.

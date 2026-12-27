@@ -2,6 +2,8 @@
 
 `temu/homepage-featured` · data API · Temu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/temu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=temu%2Fhomepage-featured#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieve featured/trending products from the Temu homepage.

@@ -2,6 +2,8 @@
 
 `reddit/app/subreddit-settings` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fsubreddit-settings#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns settings and configuration details for a specified Reddit subreddit, including posting rules, flair settings, and moderation configurations.

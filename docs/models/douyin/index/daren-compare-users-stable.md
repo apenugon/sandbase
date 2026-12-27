@@ -2,6 +2,8 @@
 
 `douyin/index/daren-compare-users-stable` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fdaren-compare-users-stable#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns comparative trend metrics, such as follower growth and engagement, for up to five Douyin creators over a selected 7-day or 30-day timeframe.

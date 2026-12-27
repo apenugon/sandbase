@@ -2,6 +2,8 @@
 
 `wechat-mp/article-detail` · data API · WeChat MP · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Farticle-detail#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get a WeChat Official Account article by URL with selectable plain-text or rich-text content mode. Use it to collect a known article in the preferred representation for reading, extraction, or storage.

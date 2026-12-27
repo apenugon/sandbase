@@ -2,6 +2,8 @@
 
 `zhihu/web/hot-list` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fhot-list#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Get the Zhihu hot list: trending questions with title, excerpt, heat, answer and follower counts, and links.

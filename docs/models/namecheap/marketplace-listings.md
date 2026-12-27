@@ -2,6 +2,8 @@
 
 `namecheap/marketplace-listings` · data API · Namecheap · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/namecheap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=namecheap%2Fmarketplace-listings#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 See which registered names on a keyword are for sale and at what asking price.

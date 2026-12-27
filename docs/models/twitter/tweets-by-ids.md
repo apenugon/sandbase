@@ -2,6 +2,8 @@
 
 `twitter/tweets-by-ids` · data API · X (Twitter) · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ftweets-by-ids#inspect)
+
 **Price:** about $0.0075 per call · **Modes:** sync
 
 Look up several tweets at once by a comma-separated list of tweet IDs, with text, author and engagement counts.

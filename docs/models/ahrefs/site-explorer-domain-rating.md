@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-domain-rating` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-domain-rating#inspect)
+
 **Price:** about $0.00129 per call · **Modes:** async
 
 Get a target's Domain Rating (0-100 link authority) and its global rank.

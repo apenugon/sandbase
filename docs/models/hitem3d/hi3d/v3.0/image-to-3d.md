@@ -2,6 +2,8 @@
 
 `hitem3d/hi3d/v3.0/image-to-3d` · image generation model · Hitem3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/hitem3d.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hitem3d%2Fhi3d%2Fv3.0%2Fimage-to-3d#inspect)
+
 **Price:** from $2.16 to $10.92 per run, depending on parameters · **Modes:** async
 
 Hi3D 3.0 by Hitem3D reconstructs a detailed, watertight 3D model at 2048³ resolution from a single image, with optional texture and PBR materials.

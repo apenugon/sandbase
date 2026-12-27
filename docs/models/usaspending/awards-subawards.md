@@ -2,6 +2,8 @@
 
 `usaspending/awards-subawards` · data API · USAspending · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/usaspending.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usaspending%2Fawards-subawards#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Subawards reported under one prime award (FSRS data), newest first: subaward number, sub-recipient name, amount, action date and description.

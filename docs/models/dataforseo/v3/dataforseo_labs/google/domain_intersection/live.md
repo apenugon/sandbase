@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/domain_intersection/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fdomain_intersection%2Flive#inspect)
+
 **Price:** about $0.0126 per call · **Modes:** sync
 
 Returns common Google search keywords shared between specified domains. Helps analyze competitive keyword overlap and search ranking intersections.

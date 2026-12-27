@@ -2,6 +2,8 @@
 
 `stockanalysis/stock-financials-income` · data API · StockAnalysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockanalysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockanalysis%2Fstock-financials-income#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Detailed income statement for a stock. Returns annual financial data including revenue, gross profit, operating income, net income, EPS, margins, and growth rates organized in a financialData object with arrays per.

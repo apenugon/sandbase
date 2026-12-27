@@ -2,6 +2,8 @@
 
 `wikipedia/reference-projects` · data API · Wikipedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Freference-projects#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such as `ptwiki` for Portuguese Wikipedia or `frwiktionary`.

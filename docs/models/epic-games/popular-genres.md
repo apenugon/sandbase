@@ -2,6 +2,8 @@
 
 `epic-games/popular-genres` · data API · Epic Games Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/epic-games-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=epic-games%2Fpopular-genres#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Returns popular game genre categories from the Epic Games Store browse page, including genre names, slugs, and representative images.

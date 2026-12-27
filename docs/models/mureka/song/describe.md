@@ -2,6 +2,8 @@
 
 `mureka/song/describe` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fsong%2Fdescribe#inspect)
+
 **Price:** from $0.1 per run, depending on parameters · **Modes:** async
 
 Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags.

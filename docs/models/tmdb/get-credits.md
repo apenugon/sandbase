@@ -2,6 +2,8 @@
 
 `tmdb/get-credits` · data API · TMDB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tmdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tmdb%2Fget-credits#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Who is in a film or show and who made it, beyond the top-billed strip get_title returns.

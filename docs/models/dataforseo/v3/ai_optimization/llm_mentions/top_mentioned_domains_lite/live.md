@@ -2,6 +2,8 @@
 
 `dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains_lite/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fllm_mentions%2Ftop_mentioned_domains_lite%2Flive#inspect)
+
 **Price:** about $0.105 per call · **Modes:** sync
 
 The domains most often mentioned in AI answers that match a keyword or domain, with counts only.

@@ -2,6 +2,8 @@
 
 `github/releases` · data API · GitHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/github.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=github%2Freleases#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes body, post date and assets.

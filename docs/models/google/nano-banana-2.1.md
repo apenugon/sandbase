@@ -2,6 +2,8 @@
 
 `google/nano-banana-2.1` · image generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fnano-banana-2.1#inspect)
+
 **Price:** from $0.04 to $0.149 per run, depending on parameters · **Modes:** async
 
 Nano Banana 2.1 is Google's latest fast image generation model, with better prompt adherence, cleaner text rendering, extreme aspect ratios and 1K to 4K output.

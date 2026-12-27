@@ -2,6 +2,8 @@
 
 `alibaba/wan/2.2/animate/replace` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.2%2Fanimate%2Freplace#inspect)
+
 **Price:** about $0.75 per call · **Modes:** async
 
 Wan 2.2 Animate Replace replaces the person in the reference video with the character from the image.

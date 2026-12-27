@@ -2,6 +2,8 @@
 
 `finviz/news-sentiment` · data API · Finviz · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/finviz.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=finviz%2Fnews-sentiment#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get recent news headlines for a US ticker from Finviz with source, time and a sentiment score for each headline.

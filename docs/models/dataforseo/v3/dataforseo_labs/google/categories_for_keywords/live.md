@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/categories_for_keywords/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fcategories_for_keywords%2Flive#inspect)
+
 **Price:** about $0.01224 per call · **Modes:** sync
 
 Map up to 100 keywords to Google product and service category codes to group and analyze keyword lists by topic.

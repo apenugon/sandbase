@@ -2,6 +2,8 @@
 
 `alibaba/wan/3.0/pro/video-extend` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fpro%2Fvideo-extend#inspect)
+
 **Price:** about $3.6 per call · **Modes:** async
 
 Wan 3.0 Pro Video Extend by Alibaba continues an input video forward from a text instruction, optionally guided by reference images and audio, with native audio, upscaled to 1080p, 2K, or 4K.

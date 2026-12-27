@@ -2,6 +2,8 @@
 
 `crunchbase/search-investors` · data API · Crunchbase · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/crunchbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crunchbase%2Fsearch-investors#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Full-text search over Crunchbase investors. Returns results with investor details including number of investments, exits, location, and investor type.

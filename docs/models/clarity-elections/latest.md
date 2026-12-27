@@ -2,6 +2,8 @@
 
 `clarity-elections/latest` · data API · Clarity Elections · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clarity-elections.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clarity-elections%2Flatest#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Polling official election-night results pages for updates: Iowa and Colorado statewide by default (open 2026 Senate and governor seats in Iowa, open governor seat and CO-08 in Colorado), or one county site through…

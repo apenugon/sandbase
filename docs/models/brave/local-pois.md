@@ -2,6 +2,8 @@
 
 `brave/local-pois` · data API · Brave · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/brave.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=brave%2Flocal-pois#inspect)
+
 **Price:** $0.005 per call · **Modes:** sync
 
 Local POIs from Brave. Returns the official Brave API response unchanged.

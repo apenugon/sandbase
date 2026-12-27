@@ -2,6 +2,8 @@
 
 `cargurus/model-owner-reviews` · data API · CarGurus · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cargurus.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cargurus%2Fmodel-owner-reviews#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/serp/google/finance_ticker_search/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fserp%2Fgoogle%2Ffinance_ticker_search%2Flive%2Fadvanced#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Resolve a company or instrument name to Google Finance tickers. Google Finance search for a company or instrument name.

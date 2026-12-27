@@ -2,6 +2,8 @@
 
 `twitter/community-moderators` · data API · X (Twitter) · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fcommunity-moderators#inspect)
+
 **Price:** about $0.0036 per call · **Modes:** sync
 
 Moderators of an X Community by community ID, with profile details and cursor pagination.

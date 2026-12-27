@@ -2,6 +2,8 @@
 
 `meta/sam-3/image` · image generation model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fsam-3%2Fimage#inspect)
+
 **Price:** $0.005 per call · **Modes:** async
 
 SAM 3 Image is Meta's segmentation model. It finds objects in an image from a text, point, or box prompt and returns masks and the masked image, with optional confidence scores.

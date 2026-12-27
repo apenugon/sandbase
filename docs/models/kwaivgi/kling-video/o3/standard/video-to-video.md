@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/o3/standard/video-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fo3%2Fstandard%2Fvideo-to-video#inspect)
+
 **Price:** from $0.378 to $1.008 per run, depending on parameters · **Modes:** async
 
 Kling O3 Standard Video Reference by Kuaishou generates a new 720p shot that follows the style and camera motion of a reference video, optionally guided by reference images.

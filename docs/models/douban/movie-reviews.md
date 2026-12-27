@@ -2,6 +2,8 @@
 
 `douban/movie-reviews` · data API · Douban · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/douban.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douban%2Fmovie-reviews#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get paginated Douban long-form reviews for a movie or TV subject, ordered by time or popularity. Use it to browse in-depth audience reviews for a known subject.

@@ -2,6 +2,8 @@
 
 `wayback-machine/history` · data API · Internet Archive · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/internet-archive.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wayback-machine%2Fhistory#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties.

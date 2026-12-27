@@ -2,6 +2,8 @@
 
 `companies-house/officer-appointments` · data API · Companies House · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/companies-house.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=companies-house%2Fofficer-appointments#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read one page of appointments for an officer identifier returned by the website, optionally current appointments only.

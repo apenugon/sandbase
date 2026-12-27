@@ -2,6 +2,8 @@
 
 `bidnet/list-locations` · data API · BidNet Direct · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bidnet-direct.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bidnet%2Flist-locations#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Look up a state's `location_id` or compare open-bid volume across states.

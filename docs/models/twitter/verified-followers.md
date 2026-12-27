@@ -2,6 +2,8 @@
 
 `twitter/verified-followers` · data API · X (Twitter) · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fverified-followers#inspect)
+
 **Price:** about $0.006 per call · **Modes:** sync
 
 Verified (blue check) followers of a user by numeric user ID, with profile details and cursor pagination.

@@ -2,6 +2,8 @@
 
 `tencent/miora-3d/1.2/image-to-3d` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fmiora-3d%2F1.2%2Fimage-to-3d#inspect)
+
 **Price:** from $0.428571 to $0.685714 per run, depending on parameters · **Modes:** async
 
 Miora 3D 1.2 by Tencent Design turns a single image into a high-quality textured or untextured 3D asset, with improved detail over the first Miora 3D release.

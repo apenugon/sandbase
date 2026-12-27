@@ -2,6 +2,8 @@
 
 `meta/sam-3/3d-body` · image generation model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fsam-3%2F3d-body#inspect)
+
 **Price:** $0.024 per call · **Modes:** async
 
 SAM 3D Body by Meta reconstructs the 3D shape and pose of the people in a single image and returns them as a GLB mesh.

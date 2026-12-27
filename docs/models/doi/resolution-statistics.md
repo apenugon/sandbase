@@ -2,6 +2,8 @@
 
 `doi/resolution-statistics` · data API · DOI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/doi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=doi%2Fresolution-statistics#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Size the DOI system or see where resolutions come from.

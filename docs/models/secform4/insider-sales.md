@@ -2,6 +2,8 @@
 
 `secform4/insider-sales` · data API · SECForm4 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/secform4.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=secform4%2Finsider-sales#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns recent insider sale transactions from SEC Form 4 filings. Each transaction includes company info, insider relationship, share count, price, and filing link.

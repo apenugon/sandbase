@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/user-follower-list` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fuser-follower-list#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns the follower list for a specified TikTok profile. Supports paging with timestamp and token parameters, requiring either a numeric user ID or secure user ID.

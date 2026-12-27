@@ -2,6 +2,8 @@
 
 `builtin/suggest-job-titles` · data API · Built In · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/built-in.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=builtin%2Fsuggest-job-titles#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns up to 10 autocomplete suggestions for job title searches, matching the query prefix against Built In's job title index. Useful for building type-ahead search interfaces.

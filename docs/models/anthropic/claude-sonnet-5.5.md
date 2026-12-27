@@ -2,6 +2,8 @@
 
 `anthropic/claude-sonnet-5.5` · LLM · Anthropic · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/anthropic.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=anthropic%2Fclaude-sonnet-5.5#inspect)
+
 **Price:** $2 input / $10 output per 1M tokens · **Modes:** sync
 
 Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features and fixing bugs, with a 1M-token context window and text, image, and file input.

@@ -2,6 +2,8 @@
 
 `tiktok/live` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Flive#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Check whether a TikTok creator is live and get the current live room (title, viewers, start time) by handle.

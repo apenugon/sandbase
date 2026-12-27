@@ -2,6 +2,8 @@
 
 `google-hotels/search` · data API · Google Hotels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-hotels.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-hotels%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Google Hotels results for a destination and stay dates: hotels, nightly rates, ratings, amenities and offers.

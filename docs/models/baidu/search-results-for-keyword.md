@@ -2,6 +2,8 @@
 
 `baidu/search-results-for-keyword` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Fsearch-results-for-keyword#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Construct a Baidu search URL for a specific hot search keyword to view related news and discussions. Does not fetch search results; only builds and returns the URL.

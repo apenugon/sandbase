@@ -2,6 +2,8 @@
 
 `pinterest/search` · data API · Pinterest · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fsearch#inspect)
+
 **Price:** $0.018 per call · **Modes:** sync
 
 Search Pinterest pins by keyword and get pin IDs, URLs, titles, descriptions and images, with cursor pagination.

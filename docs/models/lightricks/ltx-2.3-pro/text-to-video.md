@@ -2,6 +2,8 @@
 
 `lightricks/ltx-2.3-pro/text-to-video` · video generation model · Lightricks · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.3-pro%2Ftext-to-video#inspect)
+
 **Price:** from $0.48 to $3.2 per run, depending on parameters · **Modes:** async
 
 LTX 2.3 Pro Text to Video by Lightricks generates a 6, 8, or 10 second clip from a text prompt at 1080p, 1440p, or 2160p in 16:9 or 9:16, with optional native audio.

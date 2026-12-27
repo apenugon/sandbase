@@ -2,6 +2,8 @@
 
 `shop-app/homepage-featured-products` · data API · Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shop-app%2Fhomepage-featured-products#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieves featured products from the shop.app homepage feed (the product shelves shown to an anonymous visitor, such as trending stores, deals and category shelves) in a single upstream request.

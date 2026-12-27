@@ -2,6 +2,8 @@
 
 `toutiao/app/video-info` · data API · Toutiao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/toutiao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=toutiao%2Fapp%2Fvideo-info#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns detailed information for a specified Toutiao video using its post identifier. Useful for retrieving metadata and content status from Toutiao posts.

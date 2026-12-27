@@ -2,6 +2,8 @@
 
 `web3-career/search-jobs` · data API · Web3.career · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/web3-career.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=web3-career%2Fsearch-jobs#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Search for jobs using a keyword query. Returns paginated job listings matching the search term.

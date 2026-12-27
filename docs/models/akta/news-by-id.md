@@ -2,6 +2,8 @@
 
 `akta/news-by-id` · data API · Akta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/akta.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=akta%2Fnews-by-id#inspect)
+
 **Price:** about $0.0005 per call · **Modes:** async
 
 Fetch complete news article records by their article ids.

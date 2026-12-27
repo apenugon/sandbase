@@ -2,6 +2,8 @@
 
 `trustpilot/company-review-summary` · data API · Trustpilot · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trustpilot.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trustpilot%2Fcompany-review-summary#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 Get AI summary, review topics, rating breakdown, and recent review texts for a company. Accepts either a direct company domain or a search query.

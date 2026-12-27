@@ -2,6 +2,8 @@
 
 `getapp/list-software-by-category` · data API · GetApp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/getapp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=getapp%2Flist-software-by-category#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 List software products in a specific category with pagination. Returns listings with ratings, reviews, pricing info, and facets for filtering.

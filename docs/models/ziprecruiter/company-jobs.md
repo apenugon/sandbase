@@ -2,6 +2,8 @@
 
 `ziprecruiter/company-jobs` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ziprecruiter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ziprecruiter%2Fcompany-jobs#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After search_jobs, with the company slug from a card's company_url (e.g.

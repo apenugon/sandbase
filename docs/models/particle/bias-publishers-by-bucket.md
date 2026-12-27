@@ -2,6 +2,8 @@
 
 `particle/bias-publishers-by-bucket` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fbias-publishers-by-bucket#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for which publishers carry the most shows of one lean: the flip of a publisher's own bias profile.

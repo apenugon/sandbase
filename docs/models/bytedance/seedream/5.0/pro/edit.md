@@ -2,6 +2,8 @@
 
 `bytedance/seedream/5.0/pro/edit` · image generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedream%2F5.0%2Fpro%2Fedit#inspect)
+
 **Price:** from $0.051 per run, depending on parameters · **Modes:** async
 
 Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.

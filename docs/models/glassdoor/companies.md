@@ -2,6 +2,8 @@
 
 `glassdoor/companies` · data API · Glassdoor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/glassdoor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=glassdoor%2Fcompanies#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search companies on Glassdoor by name and get company ID, rating, review and salary counts, size, industry and headquarters.

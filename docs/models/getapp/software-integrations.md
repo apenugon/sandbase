@@ -2,6 +2,8 @@
 
 `getapp/software-integrations` · data API · GetApp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/getapp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=getapp%2Fsoftware-integrations#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve integrations for a software product, including integration names, ratings, and review summaries.

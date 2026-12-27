@@ -2,6 +2,8 @@
 
 `tiktok-ads-library/ad-details` · data API · TikTok Ads Library · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok-ads-library.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok-ads-library%2Fad-details#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get detailed information about a specific ad including advertiser info, targeting (location, age, gender), and creative assets.

@@ -2,6 +2,8 @@
 
 `naver/ai-overview` · data API · Naver · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/naver.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=naver%2Fai-overview#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Naver's AI-generated overview answer for a search query, with the cited sources.

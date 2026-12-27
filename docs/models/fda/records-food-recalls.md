@@ -2,6 +2,8 @@
 
 `fda/records-food-recalls` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Frecords-food-recalls#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Search food enforcement recall records and resolve a recall_number.

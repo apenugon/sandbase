@@ -2,6 +2,8 @@
 
 `opoint/search` · data API · Opoint · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/opoint.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=opoint%2Fsearch#inspect)
+
 **Price:** $0.06 per call · **Modes:** async
 
 Search global news by keyword, phrase, or boolean query with filters.

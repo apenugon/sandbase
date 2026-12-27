@@ -2,6 +2,8 @@
 
 `benzinga/news-press-releases` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fnews-press-releases#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Use this for company-issued announcements as distributed over the wires (PRNewswire, Globe Newswire, Business Wire, ACCESS Newswire, Newsfile), the primary-source wording behind a story, including licensing,…

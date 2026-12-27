@@ -2,6 +2,8 @@
 
 `scrapecreators/instagram-post-comments` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Finstagram-post-comments#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Retrieves comments on a public Instagram post or reel.

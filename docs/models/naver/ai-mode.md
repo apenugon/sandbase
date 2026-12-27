@@ -2,6 +2,8 @@
 
 `naver/ai-mode` · data API · Naver · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/naver.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=naver%2Fai-mode#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Naver's AI-generated answer for a query with the answer text, cited sources and follow-up token for continuing the conversation.

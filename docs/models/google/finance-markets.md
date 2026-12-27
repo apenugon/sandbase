@@ -2,6 +2,8 @@
 
 `google/finance-markets` · data API · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Ffinance-markets#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 List Google Finance market movers and overviews such as indexes, most active, gainers, losers, crypto and currencies, with price and change for each instrument.

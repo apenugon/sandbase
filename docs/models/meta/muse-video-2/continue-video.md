@@ -2,6 +2,8 @@
 
 `meta/muse-video-2/continue-video` · video generation model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-video-2%2Fcontinue-video#inspect)
+
 **Price:** about $2.8 per call · **Modes:** async
 
 Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2.

@@ -2,6 +2,8 @@
 
 `aaa/highest-recorded-prices` · data API · AAA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/aaa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aaa%2Fhighest-recorded-prices#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns all-time highest recorded average gas prices for a specific state or nationally. If no state_code is provided, returns national records.

@@ -2,6 +2,8 @@
 
 `bing/news` · data API · Bing · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bing.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bing%2Fnews#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search Bing News by keyword and get headlines with source, date, snippet and thumbnail, filtered by freshness and market.

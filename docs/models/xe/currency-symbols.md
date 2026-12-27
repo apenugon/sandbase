@@ -2,6 +2,8 @@
 
 `xe/currency-symbols` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xe.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xe%2Fcurrency-symbols#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get metadata and classification for all supported currencies. Each currency includes flags for obsolete status, crypto classification, and whether it is sellable or buyable on the XE platform.

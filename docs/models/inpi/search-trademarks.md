@@ -2,6 +2,8 @@
 
 `inpi/search-trademarks` · data API · INPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/inpi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=inpi%2Fsearch-trademarks#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find trademarks by name, owner or Nice class, e.g.

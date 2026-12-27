@@ -2,6 +2,8 @@
 
 `kbb/lease-deals` · data API · Kelley Blue Book · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kelley-blue-book.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kbb%2Flease-deals#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve the current '10 Best Lease Deals Around $200' editorial list from Kelley Blue Book in one round trip. Each deal carries the vehicle name as one string (e.g.

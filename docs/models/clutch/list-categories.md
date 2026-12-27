@@ -2,6 +2,8 @@
 
 `clutch/list-categories` · data API · Clutch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clutch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clutch%2Flist-categories#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 List top service categories available on Clutch.co. Returns a curated set of popular category slugs that can be used with search_companies to browse companies by service type.

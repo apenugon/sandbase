@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/share-qr-code` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fshare-qr-code#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a shareable QR code for a target TikTok profile. Requests require an object identifier and accept an optional schema type configuration.

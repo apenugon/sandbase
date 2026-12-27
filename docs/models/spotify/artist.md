@@ -2,6 +2,8 @@
 
 `spotify/artist` · data API · Spotify · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/spotify.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=spotify%2Fartist#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Fetch a Spotify artist's discography (albums, singles, top tracks) and metadata by artist URL or ID.

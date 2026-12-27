@@ -2,6 +2,8 @@
 
 `weibo/app/hot-search` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fapp%2Fhot-search#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns current Weibo hot search rankings across various categories. Supports filtering by category such as realtime trends or by city name for regional topics.

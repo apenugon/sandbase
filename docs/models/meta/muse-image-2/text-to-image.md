@@ -2,6 +2,8 @@
 
 `meta/muse-image-2/text-to-image` · image generation model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-image-2%2Ftext-to-image#inspect)
+
 **Price:** from $0.01 to $0.1 per run, depending on parameters · **Modes:** async
 
 Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text.

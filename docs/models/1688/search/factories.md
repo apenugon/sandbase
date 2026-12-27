@@ -2,6 +2,8 @@
 
 `1688/search/factories` · data API · 1688 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/1688.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fsearch%2Ffactories#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Search 1688 factories and manufacturers by keyword, sorted by default order or repurchase rate.

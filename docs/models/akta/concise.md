@@ -2,6 +2,8 @@
 
 `akta/concise` · data API · Akta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/akta.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=akta%2Fconcise#inspect)
+
 **Price:** $0.15 per call · **Modes:** async
 
 Get a condensed all-section company profile at a flat price.

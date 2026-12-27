@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v3/gsearch-search-for-author-square` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v3%2Fgsearch-search-for-author-square#inspect)
+
 **Price:** $0.071429 per call · **Modes:** sync
 
 Search Douyin Creator Marketplace (Xingtu) creators by keyword and structured filters for audience, pricing, content, performance, and campaign fit. Use it to build and compare campaign shortlists.

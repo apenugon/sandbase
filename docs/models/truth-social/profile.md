@@ -2,6 +2,8 @@
 
 `truth-social/profile` · data API · Truth Social · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/truth-social.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=truth-social%2Fprofile#inspect)
+
 **Price:** about $0.0011 per call · **Modes:** sync
 
 Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count as clean JSON.

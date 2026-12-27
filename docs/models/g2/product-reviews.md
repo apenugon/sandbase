@@ -2,6 +2,8 @@
 
 `g2/product-reviews` · data API · G2 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fproduct-reviews#inspect)
+
 **Price:** about $0.0025 per call · **Modes:** sync
 
 Pull G2 software reviews for any product: star rating, what reviewers like and dislike, problems solved, market segment, and G2's rating rubric as clean JSON.

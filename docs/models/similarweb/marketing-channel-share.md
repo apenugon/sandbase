@@ -2,6 +2,8 @@
 
 `similarweb/marketing-channel-share` · data API · Similarweb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/similarweb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=similarweb%2Fmarketing-channel-share#inspect)
+
 **Price:** about $0.5 per call · **Modes:** sync
 
 Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for one month.

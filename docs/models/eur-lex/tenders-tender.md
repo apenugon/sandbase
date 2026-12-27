@@ -2,6 +2,8 @@
 
 `eur-lex/tenders-tender` · data API · EUR-Lex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eur-lex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eur-lex%2Ftenders-tender#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 One TED procurement notice by publication number (e.g.

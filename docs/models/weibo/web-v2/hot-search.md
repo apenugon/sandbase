@@ -2,6 +2,8 @@
 
 `weibo/web-v2/hot-search` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fhot-search#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Get the Weibo real-time hot search ranking: trending keywords with rank, heat value and labels such as new or hot.

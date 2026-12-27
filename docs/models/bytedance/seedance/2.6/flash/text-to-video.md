@@ -2,6 +2,8 @@
 
 `bytedance/seedance/2.6/flash/text-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.6%2Fflash%2Ftext-to-video#inspect)
+
 **Price:** from $0.64 to $2.56 per run, depending on parameters · **Modes:** async
 
 ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native clips of 4 to 30 seconds at 720p or 1080p with steadier motion, stronger prompt following, native audio, and camera control.

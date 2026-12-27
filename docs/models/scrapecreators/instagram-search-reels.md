@@ -2,6 +2,8 @@
 
 `scrapecreators/instagram-search-reels` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Finstagram-search-reels#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination.

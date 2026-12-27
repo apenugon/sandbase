@@ -2,6 +2,8 @@
 
 `ace/ace-step/audio-outpaint` · audio model · ACE Studio · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/ace-studio.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ace%2Face-step%2Faudio-outpaint#inspect)
+
 **Price:** about $0.018 per call · **Modes:** async
 
 ACE-Step Audio Outpaint extends an existing song before its start, after its end, or both, generating up to 107 seconds on each side from genre tags and lyrics.

@@ -2,6 +2,8 @@
 
 `bilibili/app/cinema-tab` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fapp%2Fcinema-tab#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query parameters.

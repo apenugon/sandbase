@@ -2,6 +2,8 @@
 
 `pubmed/resolve-ids` · data API · PubMed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pubmed.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pubmed%2Fresolve-ids#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Turn a DOI into a PMID before calling `article`, or a PMID into a PMCID before calling `full_text`.

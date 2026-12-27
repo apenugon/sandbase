@@ -2,6 +2,8 @@
 
 `alibaba/wan/2.7/video-extend` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.7%2Fvideo-extend#inspect)
+
 **Price:** from $0.2 to $1.05 per run, depending on parameters · **Modes:** async
 
 Alibaba Wan 2.7 Video Extend continues an input clip from a text instruction, optionally ending on a chosen last frame, for a total length of up to 15 seconds.

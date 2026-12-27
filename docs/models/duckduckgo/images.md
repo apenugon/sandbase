@@ -2,6 +2,8 @@
 
 `duckduckgo/images` · data API · DuckDuckGo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/duckduckgo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=duckduckgo%2Fimages#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search DuckDuckGo Images by keyword with size, color, type and layout filters, returning image URLs, thumbnails, titles and sources.

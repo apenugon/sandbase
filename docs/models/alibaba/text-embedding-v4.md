@@ -2,6 +2,8 @@
 
 `alibaba/text-embedding-v4` · embedding model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#embedding) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Ftext-embedding-v4#inspect)
+
 **Price:** $0.1 input / $0 output per 1M tokens · **Modes:** sync
 
 Alibaba Cloud Model Studio text-embedding-v4 is a Qwen3-Embedding series text embedding model for semantic search, retrieval-augmented generation, clustering, classification, and multilingual code/text retrieval. It supports configurable output dimensions and OpenAI-compatible embeddings requests.

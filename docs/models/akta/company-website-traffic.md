@@ -2,6 +2,8 @@
 
 `akta/company-website-traffic` · data API · Akta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/akta.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=akta%2Fcompany-website-traffic#inspect)
+
 **Price:** $0.075 per call · **Modes:** async
 
 Get a company website's monthly visits, engagement and traffic sources.

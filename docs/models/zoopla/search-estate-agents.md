@@ -2,6 +2,8 @@
 
 `zoopla/search-estate-agents` · data API · Zoopla · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zoopla.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zoopla%2Fsearch-estate-agents#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Search for estate agents in a specific location. Returns a paginated list of agents with contact details, logo, display address, and listing statistics (average asking price, weeks on market, available listings for both sales and lettings).

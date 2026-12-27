@@ -2,6 +2,8 @@
 
 `google/nano-banana-2.1/edit` · image generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/google.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fnano-banana-2.1%2Fedit#inspect)
+
 **Price:** from $0.044 to $0.153 per run, depending on parameters · **Modes:** async
 
 Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger subject consistency and 1K to 4K output.

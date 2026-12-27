@@ -2,6 +2,8 @@
 
 `statcan/changed-tables` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/statistics-canada.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=statcan%2Fchanged-tables#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To see what was published on a given day, or to check whether a table was refreshed before re-reading it.

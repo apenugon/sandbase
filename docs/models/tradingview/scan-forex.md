@@ -2,6 +2,8 @@
 
 `tradingview/scan-forex` · data API · TradingView · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tradingview.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tradingview%2Fscan-forex#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Scan multiple forex pairs at once, returning price, change, bid/ask, volume, and key technical indicators for each pair. Useful for building a watchlist or screening for trading signals across the forex market. Each pair includes a Buy/Sell/Neutral recommendation and RSI.

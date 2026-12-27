@@ -2,6 +2,8 @@
 
 `yahoo/search` · data API · Yahoo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Yahoo web results for a query with organic results, related searches and pagination, localized by domain and language.

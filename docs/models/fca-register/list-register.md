@@ -2,6 +2,8 @@
 
 `fca-register/list-register` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Flist-register#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You need the complete list of registered cryptoasset firms or of unregistered cryptoasset businesses the FCA warns about.

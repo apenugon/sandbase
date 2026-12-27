@@ -2,6 +2,8 @@
 
 `xiaohongshu/web-v3/user-info` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fweb-v3%2Fuser-info#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns public profile details and interaction metrics for a specific Xiaohongshu account based on the provided user ID.

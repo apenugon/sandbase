@@ -2,6 +2,8 @@
 
 `twitter/web/trending` · data API · Twitter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/twitter.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fweb%2Ftrending#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Get trending topics on Twitter / X by country: trend names with their category context, for the United States, Japan, India, the UK and other markets.

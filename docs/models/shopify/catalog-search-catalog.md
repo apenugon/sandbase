@@ -2,6 +2,8 @@
 
 `shopify/catalog-search-catalog` · data API · Shopify · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/shopify.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shopify%2Fcatalog-search-catalog#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Search products across Shopify merchants by query, such as trail running shoes under $150.

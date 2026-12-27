@@ -2,6 +2,8 @@
 
 `bfl/flux-3/image-to-video` · video generation model · BFL · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bfl.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-3%2Fimage-to-video#inspect)
+
 **Price:** from $0.85 to $2.9 per run, depending on parameters · **Modes:** async
 
 Flux 3 Image to Video by BFL animates a first-frame image into a 5 to 20 second clip from a text prompt, at 720p or 1080p in 7 aspect ratios from 21:9 to 9:16, with optional native audio.

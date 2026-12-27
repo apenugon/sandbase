@@ -2,6 +2,8 @@
 
 `delaware-corps/registered-agents` · data API · Delaware Division of Corporations · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/delaware-division-of-corporations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=delaware-corps%2Fregistered-agents#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts.

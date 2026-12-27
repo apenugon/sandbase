@@ -2,6 +2,8 @@
 
 `meijer/scrape/product` · data API · Meijer · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meijer.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meijer%2Fscrape%2Fproduct#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Extract structured data from a Meijer product page URL: price, availability and product details, optionally localized by ZIP code.

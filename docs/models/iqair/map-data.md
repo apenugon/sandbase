@@ -2,6 +2,8 @@
 
 `iqair/map-data` · data API · IQAir · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/iqair.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=iqair%2Fmap-data#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Air quality station clusters for map visualization. Returns geographic clusters with aggregated AQI values and station counts within the specified bounding box.

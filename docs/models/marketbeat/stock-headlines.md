@@ -2,6 +2,8 @@
 
 `marketbeat/stock-headlines` · data API · MarketBeat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/marketbeat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=marketbeat%2Fstock-headlines#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get recent news headlines for a stock from various sources. Each headline includes the title, URL, relative date, and source domain.

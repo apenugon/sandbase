@@ -2,6 +2,8 @@
 
 `web3-career/intelligence-report` · data API · Web3.career · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/web3-career.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=web3-career%2Fintelligence-report#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Fetch the Web3 Career Intelligence Report content and statistics. Returns the report title, full text content, key statistical findings, and a link to the embedded Google Slides presentation.

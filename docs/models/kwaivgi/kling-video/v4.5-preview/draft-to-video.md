@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/v4.5-preview/draft-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv4.5-preview%2Fdraft-to-video#inspect)
+
 **Price:** about $8.865 per call · **Modes:** async
 
 Kling 4.5 Preview Draft to Video re-renders a 480p Kling 4.5 Preview draft at 1080p, keeping its shot, duration and aspect ratio, so you can iterate cheaply at 480p and pay full price only for the takes you keep.

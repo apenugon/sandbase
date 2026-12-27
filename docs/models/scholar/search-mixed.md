@@ -2,6 +2,8 @@
 
 `scholar/search-mixed` · data API · Scholar · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scholar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scholar%2Fsearch-mixed#inspect)
+
 **Price:** $0.0036 per call · **Modes:** sync
 
 Returns scholarly and academic search results matching a query. Supports filtering by publication year range and limiting the total number of returned entries.

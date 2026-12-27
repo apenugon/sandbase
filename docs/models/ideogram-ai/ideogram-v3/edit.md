@@ -2,6 +2,8 @@
 
 `ideogram-ai/ideogram-v3/edit` · image generation model · Ideogram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/ideogram.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ideogram-ai%2Fideogram-v3%2Fedit#inspect)
+
 **Price:** from $0.03 to $0.09 per run, depending on parameters · **Modes:** async
 
 Ideogram V3 Edit by ideogram-ai - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.

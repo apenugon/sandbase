@@ -2,6 +2,8 @@
 
 `luma/ray/3.2/image-to-video` · video generation model · Luma · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/luma.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=luma%2Fray%2F3.2%2Fimage-to-video#inspect)
+
 **Price:** from $0.5 to $12 per run, depending on parameters · **Modes:** async
 
 Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.

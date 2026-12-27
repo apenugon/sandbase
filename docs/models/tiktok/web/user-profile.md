@@ -2,6 +2,8 @@
 
 `tiktok/web/user-profile` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fweb%2Fuser-profile#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns public profile information for a specified TikTok user. Look up accounts by providing either the unique handle or secure user ID.

@@ -2,6 +2,8 @@
 
 `youku/video-detail` · data API · Youku · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youku.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youku%2Fvideo-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get details for a Youku video identified by video ID. Use it to look up a known video for content review, cataloging, or subsequent video analysis.

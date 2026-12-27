@@ -2,6 +2,8 @@
 
 `eastmoney/filter-conditions-range` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Ffilter-conditions-range#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get filter conditions related to listing scope and range: market type (沪市/深市/创业板/科创板/北交所), listing time, concepts, and index membership.

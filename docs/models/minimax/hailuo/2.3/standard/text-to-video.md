@@ -2,6 +2,8 @@
 
 `minimax/hailuo/2.3/standard/text-to-video` · video generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fhailuo%2F2.3%2Fstandard%2Ftext-to-video#inspect)
+
 **Price:** from $0.28 to $0.56 per run, depending on parameters · **Modes:** async
 
 MiniMax Hailuo 2.3 Standard by MiniMax turns a text prompt into a 6 or 10 second 768P video with realistic motion.

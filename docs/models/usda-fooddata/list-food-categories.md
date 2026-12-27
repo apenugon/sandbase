@@ -2,6 +2,8 @@
 
 `usda-fooddata/list-food-categories` · data API · USDA FoodData Central · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/usda-fooddata-central.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usda-fooddata%2Flist-food-categories#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To see how FoodData Central groups foods of a data type, or to resolve a category code.

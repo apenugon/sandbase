@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy/note-comments` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy%2Fnote-comments#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get PGY note featured comments on Xiaohongshu. Returns the platform data as structured JSON.

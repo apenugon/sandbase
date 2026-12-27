@@ -2,6 +2,8 @@
 
 `bilibili/web/user-up-stat` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fweb%2Fuser-up-stat#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns total video view and like counts for a specified Bilibili creator account. Lookup requires the user unique identifier.

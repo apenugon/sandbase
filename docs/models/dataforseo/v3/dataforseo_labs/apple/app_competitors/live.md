@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/apple/app_competitors/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fapple%2Fapp_competitors%2Flive#inspect)
+
 **Price:** about $0.0132 per call · **Modes:** sync
 
 Find App Store apps that compete with an iOS app for the same search keywords, with intersecting keyword counts and positions.

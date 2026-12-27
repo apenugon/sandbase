@@ -2,6 +2,8 @@
 
 `eastmoney/filter-conditions-technical` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Ffilter-conditions-technical#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get filter conditions related to technical analysis and K-line patterns: MACD (golden/death cross, divergence), KDJ, moving averages, classic candlestick patterns (放量突破, 低位资金净流入), and intraday K-line patterns.

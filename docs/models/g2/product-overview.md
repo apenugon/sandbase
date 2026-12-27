@@ -2,6 +2,8 @@
 
 `g2/product-overview` · data API · G2 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fproduct-overview#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve product overview information for a given product slug, including name, description, rating, review count, and logo URL. Uses search to locate the product and extract its details.

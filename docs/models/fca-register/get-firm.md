@@ -2,6 +2,8 @@
 
 `fca-register/get-firm` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Fget-firm#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory record.

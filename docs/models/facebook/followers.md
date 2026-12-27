@@ -2,6 +2,8 @@
 
 `facebook/followers` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Ffollowers#inspect)
+
 **Price:** about $0.12 per call · **Modes:** sync
 
 List the public followers (or accounts followed) of any Facebook page or profile URL as normalized JSON records.

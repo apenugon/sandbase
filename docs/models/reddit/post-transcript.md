@@ -2,6 +2,8 @@
 
 `reddit/post-transcript` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fpost-transcript#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Extract the spoken transcript from a Reddit video post by URL.

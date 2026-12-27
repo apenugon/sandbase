@@ -2,6 +2,8 @@
 
 `ahrefs/batch-analysis-batch-analysis` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fbatch-analysis-batch-analysis#inspect)
+
 **Price:** about $0.013545 per call · **Modes:** async
 
 Get Domain Rating, backlinks, and traffic metrics for up to 100 targets at once.

@@ -2,6 +2,8 @@
 
 `house-clerk/member-vote` · data API · U.S. House Clerk · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/u-s-house-clerk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=house-clerk%2Fmember-vote#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Answering 'how did member X vote on roll call N of session S of the Cth Congress'.

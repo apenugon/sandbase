@@ -2,6 +2,8 @@
 
 `exa/search` · data API · Exa · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/exa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect)
+
 **Price:** $0.0105 per call · **Modes:** sync
 
 Neural web search for AI apps and agents. Ask in natural language and get the most relevant pages, with optional highlights, summaries or full text, domain filters and date ranges.

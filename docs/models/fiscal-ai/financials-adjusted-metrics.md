@@ -2,6 +2,8 @@
 
 `fiscal-ai/financials-adjusted-metrics` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Ffinancials-adjusted-metrics#inspect)
+
 **Price:** about $0.06 per call · **Modes:** sync
 
 Call when comparing against analyst estimates or consensus, which are quoted on an adjusted basis rather than a GAAP one.

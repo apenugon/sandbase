@@ -2,6 +2,8 @@
 
 `uspto/trademark-search` · data API · USPTO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/uspto.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=uspto%2Ftrademark-search#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find trademark serial numbers by mark text; for brand screening use `match: phrase` with `status` and `classes` to isolate live marks in the relevant classes.

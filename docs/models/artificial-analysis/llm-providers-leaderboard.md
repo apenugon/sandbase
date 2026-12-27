@@ -2,6 +2,8 @@
 
 `artificial-analysis/llm-providers-leaderboard` · data API · Artificial Analysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/artificial-analysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=artificial-analysis%2Fllm-providers-leaderboard#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get the main LLM API Providers Leaderboard data, including all model endpoints and their performance metrics (speed, latency, price, etc.). Returns a large dataset of provider-model combinations with pricing,.

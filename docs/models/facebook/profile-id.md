@@ -2,6 +2,8 @@
 
 `facebook/profile-id` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fprofile-id#inspect)
+
 **Price:** $0.028571 per call · **Modes:** sync
 
 Resolve the numeric Facebook profile ID behind a profile path such as "zuck", for use with endpoints that need a profile ID.

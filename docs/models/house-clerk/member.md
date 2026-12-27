@@ -2,6 +2,8 @@
 
 `house-clerk/member` · data API · U.S. House Clerk · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/u-s-house-clerk.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=house-clerk%2Fmember#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile.

@@ -2,6 +2,8 @@
 
 `delaware-corps/search` · data API · Delaware Division of Corporations · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/delaware-division-of-corporations.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=delaware-corps%2Fsearch#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.

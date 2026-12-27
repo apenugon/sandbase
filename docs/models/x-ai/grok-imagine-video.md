@@ -2,6 +2,8 @@
 
 `x-ai/grok-imagine-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xai.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-video#inspect)
+
 **Price:** about $0.4 per call · **Modes:** async
 
 Grok Imagine Video by xAI makes a 1 to 15 second video with native audio at 480p or 720p from text, a first frame or up to 7 reference images, and edits or extends videos. Call it from this page, through /v1/run, or with the xAI Videos API at SandBase.

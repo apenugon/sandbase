@@ -2,6 +2,8 @@
 
 `census/saipe-list` · data API · US Census Bureau · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/us-census-bureau.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=census%2Fsaipe-list#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Full collection of county poverty counts/rates and median household income for a year, optionally for one state.

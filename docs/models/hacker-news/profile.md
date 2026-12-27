@@ -2,6 +2,8 @@
 
 `hacker-news/profile` · data API · Hacker News · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/hacker-news.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hacker-news%2Fprofile#inspect)
+
 **Price:** about $0.0015 per call · **Modes:** sync
 
 Get a Hacker News user's public profile by username - karma, bio, and account details as clean JSON.

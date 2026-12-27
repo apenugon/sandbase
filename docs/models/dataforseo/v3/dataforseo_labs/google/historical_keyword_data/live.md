@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/historical_keyword_data/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fhistorical_keyword_data%2Flive#inspect)
+
 **Price:** about $0.01212 per call · **Modes:** sync
 
 Get month-by-month history of search volume, CPC and competition for up to 100 Google keywords, going back to 2019.

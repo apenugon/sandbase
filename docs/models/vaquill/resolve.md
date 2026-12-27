@@ -2,6 +2,8 @@
 
 `vaquill/resolve` · data API · Vaquill · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/vaquill.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vaquill%2Fresolve#inspect)
+
 **Price:** about $0.02 per call · **Modes:** async
 
 Resolve up to 50 Bluebook citation strings to the exact US law sections they name.

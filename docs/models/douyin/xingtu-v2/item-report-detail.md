@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/item-report-detail` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fitem-report-detail#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Get Item Report Detail on Douyin. Returns the platform data as structured JSON.

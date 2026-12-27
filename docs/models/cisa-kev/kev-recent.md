@@ -2,6 +2,8 @@
 
 `cisa-kev/kev-recent` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cisa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cisa-kev%2Fkev-recent#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited vulnerabilities' alert.

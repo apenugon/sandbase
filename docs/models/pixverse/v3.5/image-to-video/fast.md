@@ -2,6 +2,8 @@
 
 `pixverse/v3.5/image-to-video/fast` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv3.5%2Fimage-to-video%2Ffast#inspect)
+
 **Price:** from $0.3 to $0.4 per run, depending on parameters · **Modes:** async
 
 PixVerse V3.5 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with style presets. Fast tier: quicker turnaround at a higher price.

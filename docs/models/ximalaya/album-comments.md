@@ -2,6 +2,8 @@
 
 `ximalaya/album-comments` · data API · Ximalaya · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ximalaya.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ximalaya%2Falbum-comments#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieve comments for an album with pagination. Returns comment content, author nickname, likes, reply count, region, creation timestamp, and overall album score/rating statistics.

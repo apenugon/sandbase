@@ -2,6 +2,8 @@
 
 `wellfound/trending-jobs` · data API · Wellfound · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wellfound.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wellfound%2Ftrending-jobs#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Fetch featured/trending jobs from the Wellfound homepage, organized by category (trending, engineering, product, design, data, sales, marketing, operations, recruiting, finance). Each category contains 3 recently.

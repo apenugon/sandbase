@@ -2,6 +2,8 @@
 
 `sandbase/image-to-prompt` · data API · SandBase · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sandbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase%2Fimage-to-prompt#inspect)
+
 **Price:** from $0.003 per run, depending on parameters · **Modes:** sync
 
 Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain natural language.

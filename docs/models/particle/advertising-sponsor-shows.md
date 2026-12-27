@@ -2,6 +2,8 @@
 
 `particle/advertising-sponsor-shows` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fadvertising-sponsor-shows#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for where an advertiser buys: the canonical footprint of one sponsor, or of a whole company across its brands.

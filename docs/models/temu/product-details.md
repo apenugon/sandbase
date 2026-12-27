@@ -2,6 +2,8 @@
 
 `temu/product-details` · data API · Temu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/temu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=temu%2Fproduct-details#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieve product details for a specific product by its numeric ID, including variant/SKU data.

@@ -2,6 +2,8 @@
 
 `ziprecruiter/suggest-titles` · data API · ZipRecruiter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ziprecruiter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ziprecruiter%2Fsuggest-titles#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Normalize free text into a title ZipRecruiter knows before search_jobs or salary.

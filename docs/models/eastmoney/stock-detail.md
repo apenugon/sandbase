@@ -2,6 +2,8 @@
 
 `eastmoney/stock-detail` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Fstock-detail#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get details for a specific stock by searching its code through the AI stock screener. Returns the stock's market data including latest price, PE ratio, market cap, PB ratio, and trading volume. Uses the same screening engine as screen_stocks but optimized for single-stock lookup.

@@ -2,6 +2,8 @@
 
 `polymarket/activity` · data API · Polymarket · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/polymarket.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=polymarket%2Factivity#inspect)
+
 **Price:** $0.012 per call · **Modes:** sync
 
 A wallet's activity feed: trades, splits, merges, redemptions, rewards and conversions, with time-range and type filters.

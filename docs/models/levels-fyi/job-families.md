@@ -2,6 +2,8 @@
 
 `levels-fyi/job-families` · data API · Levels.fyi · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/levels-fyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=levels-fyi%2Fjob-families#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve the full directory of job titles and families organized as a flat list. Each job family includes slug, name, category, focus tags, and job titles.

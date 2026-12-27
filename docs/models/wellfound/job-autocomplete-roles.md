@@ -2,6 +2,8 @@
 
 `wellfound/job-autocomplete-roles` · data API · Wellfound · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wellfound.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wellfound%2Fjob-autocomplete-roles#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get a list of common job role slugs available on Wellfound. These slugs can be used to construct Wellfound role search URLs.

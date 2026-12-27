@@ -2,6 +2,8 @@
 
 `reconviagen/reconviagen-0.5` · image generation model · reconviagen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/reconviagen.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reconviagen%2Freconviagen-0.5#inspect)
+
 **Price:** from $0.25 to $0.35 per run, depending on parameters · **Modes:** async
 
 ReconViaGen 0.5 reconstructs a textured 3D model (GLB with PBR materials) from one or more views of the same object; more views give a more accurate result.

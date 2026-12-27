@@ -2,6 +2,8 @@
 
 `ungm/get-notice` · data API · UN Global Marketplace · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-global-marketplace.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ungm%2Fget-notice#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After search_notices, with a row's `notice_id`, or when given a `https://www.ungm.org/Public/Notice/<id>` URL.

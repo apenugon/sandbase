@@ -2,6 +2,8 @@
 
 `ikea/availability` · data API · IKEA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ikea.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ikea%2Favailability#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store names, quantities and restock dates.

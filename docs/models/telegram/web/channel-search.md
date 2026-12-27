@@ -2,6 +2,8 @@
 
 `telegram/web/channel-search` · data API · Telegram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/telegram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=telegram%2Fweb%2Fchannel-search#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns messages matching a search keyword from a specific Telegram channel. Filter results using channel username, query term, and result limit.

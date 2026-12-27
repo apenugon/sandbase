@@ -2,6 +2,8 @@
 
 `ace/ace-step` · audio model · ACE Studio · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ace-studio.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ace%2Face-step#inspect)
+
 **Price:** from $0.001 to $0.048 per run, depending on parameters · **Modes:** async
 
 ACE-Step generates a complete song up to 4 minutes from genre tags and optional lyrics, with vocals or as an instrumental.

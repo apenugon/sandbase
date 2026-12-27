@@ -2,6 +2,8 @@
 
 `1688/item/detail` · data API · 1688 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/1688.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fitem%2Fdetail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get a 1688 wholesale product by item ID: images, video, SKU options and prices, tiered pricing, minimum order, seller and shop details.

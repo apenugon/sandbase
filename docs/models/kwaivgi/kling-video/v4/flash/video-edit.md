@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/v4/flash/video-edit` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv4%2Fflash%2Fvideo-edit#inspect)
+
 **Price:** about $2.52 per call · **Modes:** async
 
 Kling V4 Flash Video Edit by Kuaishou edits a 3-20 second source video into a 720p result from a text instruction and optional reference images.

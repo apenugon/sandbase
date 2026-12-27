@@ -2,6 +2,8 @@
 
 `cme-group/trading-hours-search` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cme-group.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cme-group%2Ftrading-hours-search#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To find CME products (including options, which product_search omits) and their trading hours for a date window in one call, or to discover product ids for trading_hours_by_product.

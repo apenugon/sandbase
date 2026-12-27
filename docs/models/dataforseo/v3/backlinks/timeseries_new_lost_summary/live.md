@@ -2,6 +2,8 @@
 
 `dataforseo/v3/backlinks/timeseries_new_lost_summary/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Ftimeseries_new_lost_summary%2Flive#inspect)
+
 **Price:** about $0.024144 per call · **Modes:** sync
 
 New and lost backlinks and referring domains for a domain, grouped by day, week, month or year.

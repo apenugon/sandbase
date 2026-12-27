@@ -2,6 +2,8 @@
 
 `open-meteo/archive` · data API · Open-Meteo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/open-meteo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=open-meteo%2Farchive#inspect)
+
 **Price:** $0.0001 per call · **Modes:** sync
 
 Historical weather by coordinates and date range from the ERA5 reanalysis, back to 1940, with hourly and daily variables.

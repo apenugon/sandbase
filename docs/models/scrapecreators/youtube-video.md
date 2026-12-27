@@ -2,6 +2,8 @@
 
 `scrapecreators/youtube-video` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Fyoutube-video#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Fetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like count (likes), comment count, post date, duration, genre, keywords, chapters, collaborators, and…

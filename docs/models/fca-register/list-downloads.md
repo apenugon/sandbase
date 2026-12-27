@@ -2,6 +2,8 @@
 
 `fca-register/list-downloads` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Flist-downloads#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You want a whole register extract (investment firms, PSD/EMD agents, appointed representatives ...) rather than per-record calls.

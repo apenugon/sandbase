@@ -2,6 +2,8 @@
 
 `lmarena/list-available-models` · data API · LMArena · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/lmarena.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lmarena%2Flist-available-models#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 List all models available for direct interaction on LMArena, including their capabilities (input/output modalities), organization, selectability status, and per-modality rank. This is the full model catalog.

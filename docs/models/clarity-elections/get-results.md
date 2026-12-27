@@ -2,6 +2,8 @@
 
 `clarity-elections/get-results` · data API · Clarity Elections · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clarity-elections.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clarity-elections%2Fget-results#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Election-night or canvass results for a county or state on Clarity, including down-ballot and local races (city council, school board, ballot questions) national outlets skip.

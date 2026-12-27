@@ -2,6 +2,8 @@
 
 `vidu/q1/start-end-to-video` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq1%2Fstart-end-to-video#inspect)
+
 **Price:** from $0.4 per run, depending on parameters · **Modes:** async
 
 Vidu Q1 start-end-to-video generates a clip that moves from a start frame to an end frame, guided by a text prompt.

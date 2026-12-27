@@ -2,6 +2,8 @@
 
 `doi/registration-agency` · data API · DOI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/doi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=doi%2Fregistration-agency#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Triage a list of DOIs before fetching metadata: which are real, and which agency's metadata service will answer.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/business_data/google/hotel_searches/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fgoogle%2Fhotel_searches%2Flive%2Fadvanced#inspect)
+
 **Price:** about $0.004 per call · **Modes:** sync
 
 Returns detailed Google Hotel search results and business data for target locations. Provides hotel listings, guest ratings, and business attributes directly from Google.

@@ -2,6 +2,8 @@
 
 `instagram/v2/general-search` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv2%2Fgeneral-search#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.

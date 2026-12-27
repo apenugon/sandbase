@@ -2,6 +2,8 @@
 
 `g2/categories` · data API · G2 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fcategories#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 Retrieve the full list of software categories and subcategories available on G2. Returns all categories with name, slug, and URL.

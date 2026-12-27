@@ -2,6 +2,8 @@
 
 `google-play/games` · data API · Google Play · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fgames#inspect)
+
 **Price:** $0.00015 per call · **Modes:** sync
 
 Search Google Play games by keyword or browse game categories and top charts.

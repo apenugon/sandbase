@@ -2,6 +2,8 @@
 
 `meshy/creative-lab/fidget-pixel` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fcreative-lab%2Ffidget-pixel#inspect)
+
 **Price:** $1.44 per call · **Modes:** async
 
 Turns a photo into a multi-color pixel-art fidget board, returned as a 3MF.

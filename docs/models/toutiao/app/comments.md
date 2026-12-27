@@ -2,6 +2,8 @@
 
 `toutiao/app/comments` · data API · Toutiao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/toutiao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=toutiao%2Fapp%2Fcomments#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns user comments and interaction metrics for a specific Toutiao post. Results can be paginated through comment batches using an offset index.

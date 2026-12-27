@@ -2,6 +2,8 @@
 
 `zhihu/web/video-list` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fvideo-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves a paginated list of videos from the Zhihu web platform. Supports pagination controls through page size and offset index parameters.

@@ -2,6 +2,8 @@
 
 `particle/podcasts-show-ratings` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-show-ratings#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Use to read what listeners wrote about a show.

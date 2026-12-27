@@ -2,6 +2,8 @@
 
 `ahrefs/keywords-explorer-volume-by-country` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fkeywords-explorer-volume-by-country#inspect)
+
 **Price:** about $0.007095 per call · **Modes:** async
 
 Split a keyword's search volume across countries.

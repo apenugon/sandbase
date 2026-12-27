@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-pages-by-backlinks` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-pages-by-backlinks#inspect)
+
 **Price:** about $0.00516 per call · **Modes:** async
 
 List a target's pages ordered by backlink and referring-domain counts.

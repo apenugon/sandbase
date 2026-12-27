@@ -2,6 +2,8 @@
 
 `vidu/q3/text-to-video/turbo` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq3%2Ftext-to-video%2Fturbo#inspect)
+
 **Price:** from $0.04 to $1.28 per run, depending on parameters · **Modes:** async
 
 Vidu Q3 Text to Video Turbo, the faster Vidu Q3 tier, generates a 1 to 16 second clip from a text prompt at 360p, 540p, 720p, or 1080p in 5 aspect ratios, with optional native audio.

@@ -2,6 +2,8 @@
 
 `aaa/lowest-metro-prices` · data API · AAA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/aaa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aaa%2Flowest-metro-prices#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns metro areas within a state sorted by lowest regular gas price ascending. Useful for finding the cheapest metros within a state.

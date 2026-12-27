@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/o3/4k/reference-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fo3%2F4k%2Freference-to-video#inspect)
+
 **Price:** from $1.26 to $3.36 per run, depending on parameters · **Modes:** async
 
 Kling O3 4K Reference to Video by Kuaishou generates a 3-15 second native 4K video that keeps characters and objects from reference images consistent with optional native audio.

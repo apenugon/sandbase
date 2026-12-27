@@ -2,6 +2,8 @@
 
 `xe/popular-currency-pairings` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xe.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xe%2Fpopular-currency-pairings#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get popular currency pairings for a base currency with real-time rates and trend data including rate change, percentage change, and direction. Returns the most commonly tracked pairs from the given base.

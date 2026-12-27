@@ -2,6 +2,8 @@
 
 `weibo/app/video-featured-feed` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fapp%2Fvideo-featured-feed#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns featured video feed cards from the Weibo video section. Supports pagination using page numbers to browse recommended multimedia posts.

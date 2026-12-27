@@ -2,6 +2,8 @@
 
 `wechat-search/search-account` · data API · WeChat Search · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wechat-search.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-search%2Fsearch-account#inspect)
+
 **Price:** $0.057143 per call · **Modes:** sync
 
 Search WeChat Official Accounts by keyword with page-number pagination and one result per page. Use it to find an account by name or related term before profile or article lookup.

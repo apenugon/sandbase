@@ -2,6 +2,8 @@
 
 `glassdoor/suggest-keywords` · data API · Glassdoor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/glassdoor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=glassdoor%2Fsuggest-keywords#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Normalize a free-text role to the job titles Glassdoor knows before search_jobs.

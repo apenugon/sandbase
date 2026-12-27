@@ -2,6 +2,8 @@
 
 `semrush/broad-match-keywords` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fbroad-match-keywords#inspect)
+
 **Price:** about $0.04 per call · **Modes:** sync
 
 Broad-match keyword ideas for a seed phrase with search volume, CPC and competition, from a regional database.

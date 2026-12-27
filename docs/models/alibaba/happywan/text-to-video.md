@@ -2,6 +2,8 @@
 
 `alibaba/happywan/text-to-video` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Ftext-to-video#inspect)
+
 **Price:** from $0.1 to $1.2 per run, depending on parameters · **Modes:** async
 
 HappyWan turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound effects.

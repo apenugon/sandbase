@@ -2,6 +2,8 @@
 
 `telegram/web/similar-channels` · data API · Telegram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/telegram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=telegram%2Fweb%2Fsimilar-channels#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns Telegram's official similar channel recommendations based on a specified channel username for channel discovery and audience research.

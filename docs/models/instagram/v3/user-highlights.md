@@ -2,6 +2,8 @@
 
 `instagram/v3/user-highlights` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fuser-highlights#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns profile highlights for a specified Instagram account. Supports forward and backward cursor-based pagination to browse collections.

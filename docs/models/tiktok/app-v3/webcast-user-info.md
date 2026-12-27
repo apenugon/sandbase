@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/webcast-user-info` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fwebcast-user-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves profile information for a specified TikTok Webcast user. Queries data using either a numeric user ID or a secure user ID.

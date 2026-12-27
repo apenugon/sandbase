@@ -2,6 +2,8 @@
 
 `unsplash/search-photos` · data API · Unsplash · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/unsplash.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=unsplash%2Fsearch-photos#inspect)
+
 **Price:** about $0.0033 per call · **Modes:** sync
 
 Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and profile, and the photo's Unsplash page.

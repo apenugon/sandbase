@@ -2,6 +2,8 @@
 
 `firecrawl/maps-reviews` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Fmaps-reviews#inspect)
+
 **Price:** about $0.02 per call · **Modes:** sync
 
 Public reviews (e.g.

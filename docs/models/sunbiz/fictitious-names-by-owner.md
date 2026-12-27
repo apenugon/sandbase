@@ -2,6 +2,8 @@
 
 `sunbiz/fictitious-names-by-owner` · data API · Florida Sunbiz · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/florida-sunbiz.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sunbiz%2Ffictitious-names-by-owner#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.

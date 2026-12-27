@@ -2,6 +2,8 @@
 
 `secform4/company-insider-trading` · data API · SECForm4 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/secform4.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=secform4%2Fcompany-insider-trading#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns the full insider trading history for a specific company identified by its SEC CIK number. Includes all buy, sell, and option transactions filed in Form 4s for the company.

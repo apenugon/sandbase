@@ -2,6 +2,8 @@
 
 `lemon8/app/discover-tab-information-tabs` · data API · Lemon8 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lemon8.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemon8%2Fapp%2Fdiscover-tab-information-tabs#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the Editor's Picks and discover tab information from the Lemon8 mobile app. Use this endpoint to inspect curated featured categories and discover sections.

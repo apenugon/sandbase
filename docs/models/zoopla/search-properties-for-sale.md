@@ -2,6 +2,8 @@
 
 `zoopla/search-properties-for-sale` · data API · Zoopla · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zoopla.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zoopla%2Fsearch-properties-for-sale#inspect)
+
 **Price:** $0.09 per call · **Modes:** sync
 
 Search properties for sale in a specific UK location.

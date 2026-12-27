@@ -2,6 +2,8 @@
 
 `ycombinator/person-detail` · data API · Y Combinator · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/y-combinator.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ycombinator%2Fperson-detail#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get a detailed profile for a YC partner by slug. Returns full biography, achievement stats, associated companies, blog posts, press articles, tweets, and videos.

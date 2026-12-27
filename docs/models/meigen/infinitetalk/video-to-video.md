@@ -2,6 +2,8 @@
 
 `meigen/infinitetalk/video-to-video` · video generation model · MeiGen-AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meigen-ai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meigen%2Finfinitetalk%2Fvideo-to-video#inspect)
+
 **Price:** about $3.48 per call · **Modes:** async
 
 InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio.

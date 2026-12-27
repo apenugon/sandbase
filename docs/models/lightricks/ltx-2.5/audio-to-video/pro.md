@@ -2,6 +2,8 @@
 
 `lightricks/ltx-2.5/audio-to-video/pro` · video generation model · Lightricks · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.5%2Faudio-to-video%2Fpro#inspect)
+
 **Price:** about $3.4 per call · **Modes:** async
 
 LTX 2.5 Audio to Video Pro by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from an optional first-frame image and a prompt. It is the higher-quality tier.

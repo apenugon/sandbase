@@ -2,6 +2,8 @@
 
 `threads/web/user-replies` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/threads.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fweb%2Fuser-replies#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns a list of replies posted by a specific Threads user. Query replies using a target user identifier and an optional pagination cursor.

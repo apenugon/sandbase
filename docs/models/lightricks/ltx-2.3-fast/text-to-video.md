@@ -2,6 +2,8 @@
 
 `lightricks/ltx-2.3-fast/text-to-video` · video generation model · Lightricks · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.3-fast%2Ftext-to-video#inspect)
+
 **Price:** from $0.36 to $3.84 per run, depending on parameters · **Modes:** async
 
 Ltx 2.3 Fast by Lightricks - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera control, and optional audio generation.

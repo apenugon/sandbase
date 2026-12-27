@@ -2,6 +2,8 @@
 
 `topaz/upscale/image` · image generation model · Topaz Labs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/topaz-labs.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=topaz%2Fupscale%2Fimage#inspect)
+
 **Price:** about $0.08 per call · **Modes:** async
 
 Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.

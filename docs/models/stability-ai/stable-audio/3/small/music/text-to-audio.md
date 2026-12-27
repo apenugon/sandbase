@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/small/music/text-to-audio` · audio model · stability-ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/stability-ai.md) · [Browse by type](../../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fsmall%2Fmusic%2Ftext-to-audio#inspect)
+
 **Price:** $0.0217 per call · **Modes:** async
 
 Stable Audio 3 Small Music by Stability AI is a fast, low-cost music generator producing tracks up to 2 minutes from a text prompt.

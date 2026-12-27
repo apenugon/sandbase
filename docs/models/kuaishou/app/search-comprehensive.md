@@ -2,6 +2,8 @@
 
 `kuaishou/app/search-comprehensive` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fapp%2Fsearch-comprehensive#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns aggregated search feeds across videos and users on Kuaishou, with filtering options for duration, sort order, and release timeframe.

@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy-v2/content-square-search-note-v2` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy-v2%2Fcontent-square-search-note-v2#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Search Xiaohongshu Pugongying Content Square notes by keyword or browse all notes, with business-category, ranking, time-window, and page controls. Use it to discover high-performing campaign content.

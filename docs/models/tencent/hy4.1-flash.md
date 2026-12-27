@@ -2,6 +2,8 @@
 
 `tencent/hy4.1-flash` · LLM · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tencent.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhy4.1-flash#inspect)
+
 **Price:** $0.07 input / $0.281 output per 1M tokens · **Modes:** sync
 
 Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights released alongside the API. It is a mixture-of-experts model with about 12B active parameters, accepts text and image input, has a context window of about 1M tokens, and supports reasoning, tool calling and structured output. It targets agent workflows, computer use, document processing and other high-volume tasks where the full Hy4 is not needed.

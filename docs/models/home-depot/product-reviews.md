@@ -2,6 +2,8 @@
 
 `home-depot/product-reviews` · data API · Home Depot · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/home-depot.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=home-depot%2Fproduct-reviews#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Get Home Depot product reviews by product ID: overall rating, ratings histogram, recommendation counts, and reviews with filters and sorting.

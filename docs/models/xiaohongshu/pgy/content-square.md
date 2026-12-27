@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy/content-square` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy%2Fcontent-square#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 PGY content square leaderboards on Xiaohongshu. Returns the platform data as structured JSON.

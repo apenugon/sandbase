@@ -2,6 +2,8 @@
 
 `hunter/discover-ai` · data API · Hunter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/hunter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hunter%2Fdiscover-ai#inspect)
+
 **Price:** $0.1 per call · **Modes:** async
 
 Describe target companies in plain language; an AI picks the filters and runs the search.

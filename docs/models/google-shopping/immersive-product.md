@@ -2,6 +2,8 @@
 
 `google-shopping/immersive-product` · data API · Google Shopping · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-shopping.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-shopping%2Fimmersive-product#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the full Google Shopping product view by page token: specifications, ratings, reviews and offers from each store with price and delivery.

@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/v4/image-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv4%2Fimage-to-video#inspect)
+
 **Price:** from $0.471 to $18.81 per run, depending on parameters · **Modes:** async
 
 Kling V4 Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-30 second video.

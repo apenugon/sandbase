@@ -2,6 +2,8 @@
 
 `wellfound/company-jobs` · data API · Wellfound · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wellfound.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wellfound%2Fcompany-jobs#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 List all open job positions at a specific company. Returns job listings with title, compensation, location, and job type.

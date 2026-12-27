@@ -2,6 +2,8 @@
 
 `claude-code-docs/config-reference` · data API · Claude Code Docs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/claude-code-docs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-code-docs%2Fconfig-reference#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To enumerate settings keys, hook events, environment variables or SKILL.md / subagent frontmatter fields, then read details with get_page.

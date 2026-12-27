@@ -2,6 +2,8 @@
 
 `dataforseo/v3/content_analysis/summary/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fcontent_analysis%2Fsummary%2Flive#inspect)
+
 **Price:** about $0.024036 per call · **Modes:** sync
 
 Returns aggregated content metrics and high-level citation statistics for content analysis workflows. Evaluates summary indicators across analyzed online content.

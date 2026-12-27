@@ -2,6 +2,8 @@
 
 `ximalaya/search-albums` · data API · Ximalaya · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ximalaya.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ximalaya%2Fsearch-albums#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Full-text search for albums by keyword. Supports Chinese and English queries. Returns paginated results with album summaries including play counts, track counts, anchor name, and intro text.

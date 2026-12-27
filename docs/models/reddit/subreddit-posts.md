@@ -2,6 +2,8 @@
 
 `reddit/subreddit-posts` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/reddit.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fsubreddit-posts#inspect)
+
 **Price:** about $0.00038 per call · **Modes:** sync
 
 Fetch posts from a subreddit listing (hot, new, or top).

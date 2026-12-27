@@ -2,6 +2,8 @@
 
 `asos/product` · data API · ASOS · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/asos.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=asos%2Fproduct#inspect)
+
 **Price:** about $0.0009 per call · **Modes:** sync
 
 Fetch an ASOS product by URL from any of its 11 country stores and get title, price, brand, colour, description, images, and per-size stock in one normalized response.

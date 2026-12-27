@@ -2,6 +2,8 @@
 
 `walmart/search` · data API · Walmart · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/walmart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=walmart%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Search Walmart products by keyword with price, rating, reviews, seller and fulfillment badges, plus sorting, price filters and pagination.

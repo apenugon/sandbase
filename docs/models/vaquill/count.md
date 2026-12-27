@@ -2,6 +2,8 @@
 
 `vaquill/count` · data API · Vaquill · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/vaquill.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vaquill%2Fcount#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Count the law sections in a jurisdiction, corpus, code, title, chapter, or part.

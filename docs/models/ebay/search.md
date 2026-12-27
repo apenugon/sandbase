@@ -2,6 +2,8 @@
 
 `ebay/search` · data API · eBay · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ebay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ebay%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Search eBay listings by keyword with price, condition, shipping, bids, time left and seller, plus condition, format, price and location filters.

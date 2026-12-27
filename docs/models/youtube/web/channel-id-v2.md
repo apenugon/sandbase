@@ -2,6 +2,8 @@
 
 `youtube/web/channel-id-v2` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb%2Fchannel-id-v2#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Resolves a YouTube channel URL into its unique channel ID and standardized channel URL. Accepts various URL formats including handles, custom URLs, and user links.

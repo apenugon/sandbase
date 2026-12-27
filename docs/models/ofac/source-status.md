@@ -2,6 +2,8 @@
 
 `ofac/source-status` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ofac.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ofac%2Fsource-status#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to hand the SDN bulk file to a downloader.

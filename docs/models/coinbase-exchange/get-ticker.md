@@ -2,6 +2,8 @@
 
 `coinbase-exchange/get-ticker` · data API · Coinbase Exchange · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coinbase-exchange.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coinbase-exchange%2Fget-ticker#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Current price and 24h range of a pair; poll it instead of the order book when you only need best bid/ask.

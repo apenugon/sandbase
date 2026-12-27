@@ -2,6 +2,8 @@
 
 `semrush/domain-organic-keywords` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fdomain-organic-keywords#inspect)
+
 **Price:** about $0.02 per call · **Modes:** sync
 
 Keywords a domain ranks for in Google organic search, with position, search volume, CPC and URL.

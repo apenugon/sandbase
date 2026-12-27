@@ -2,6 +2,8 @@
 
 `pipixia/app/hot-search-words` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fhot-search-words#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the current list of trending search keywords from Pipixia. Helps track popular search topics and user query trends across the platform without requiring input parameters.

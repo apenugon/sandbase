@@ -2,6 +2,8 @@
 
 `stubhub/search` · data API · StubHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stubhub.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stubhub%2Fsearch#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Search public StubHub events by keywords such as an artist, team, venue or city.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/serp/google/dataset_search/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fserp%2Fgoogle%2Fdataset_search%2Flive%2Fadvanced#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Google Dataset Search results for a keyword: dataset titles, providers, formats and last-modified dates.

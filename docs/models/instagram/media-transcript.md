@@ -2,6 +2,8 @@
 
 `instagram/media-transcript` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fmedia-transcript#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Get the spoken-audio transcript text for an Instagram post or reel by URL. Videos up to 120 seconds only; for longer videos use Instagram Reel Transcript (instagram/reel-transcript).

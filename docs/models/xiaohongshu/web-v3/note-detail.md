@@ -2,6 +2,8 @@
 
 `xiaohongshu/web-v3/note-detail` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fweb-v3%2Fnote-detail#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.

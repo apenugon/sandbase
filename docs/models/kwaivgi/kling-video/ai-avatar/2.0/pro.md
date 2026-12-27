@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/ai-avatar/2.0/pro` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fai-avatar%2F2.0%2Fpro#inspect)
+
 **Price:** about $0.575 per call · **Modes:** async
 
 Kling AI Avatar 2.0 Pro by Kuaishou animates a portrait image into a talking-head video lip-synced to an input audio track, at Pro quality.

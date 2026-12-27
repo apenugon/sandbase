@@ -2,6 +2,8 @@
 
 `taobao/shop/items` · data API · Taobao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/taobao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taobao%2Fshop%2Fitems#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 List products in a Taobao or Tmall shop by seller ID and shop ID, with optional keyword search, shop-category filter, sorting and pagination.

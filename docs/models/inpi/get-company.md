@@ -2,6 +2,8 @@
 
 `inpi/get-company` · data API · INPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/inpi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=inpi%2Fget-company#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 When the 9-digit SIREN is known (from search_companies or a trademark holder's identifier).

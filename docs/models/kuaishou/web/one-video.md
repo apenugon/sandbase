@@ -2,6 +2,8 @@
 
 `kuaishou/web/one-video` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fweb%2Fone-video#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns detailed metadata for a single Kuaishou video post using shared link content. Note that photo-only posts are not supported.

@@ -2,6 +2,8 @@
 
 `jd/item/price` · data API · JD.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/jd-com.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jd%2Fitem%2Fprice#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get current JD.com prices for up to 10 product IDs in one call; pass the IDs comma-separated. One call costs the same for 1 or 10 IDs.

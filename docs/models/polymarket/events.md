@@ -2,6 +2,8 @@
 
 `polymarket/events` · data API · Polymarket · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/polymarket.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=polymarket%2Fevents#inspect)
+
 **Price:** $0.00044 per call (free daily quota) · **Modes:** sync
 
 List events with offset based pagination and filter parameters.

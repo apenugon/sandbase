@@ -2,6 +2,8 @@
 
 `hm/search-products-kr` · data API · H&M · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/h-m.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hm%2Fsearch-products-kr#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Search Korean H&M products by keyword.

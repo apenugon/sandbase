@@ -2,6 +2,8 @@
 
 `ashby/job` · data API · Ashby · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ashby.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ashby%2Fjob#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description, compensation details or the questions the application form asks.

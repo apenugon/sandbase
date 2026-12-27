@@ -2,6 +2,8 @@
 
 `meta/sam-audio/separate` · audio model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fsam-audio%2Fseparate#inspect)
+
 **Price:** about $0.05 per call · **Modes:** async
 
 SAM Audio by Meta isolates any sound in a recording from a text description, such as a voice, an instrument or a dog barking. It returns the isolated target and the residual audio as separate files.

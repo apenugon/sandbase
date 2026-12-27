@@ -2,6 +2,8 @@
 
 `hidream-ai/hidream-o1/dev` · image generation model · HiDream · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/hidream.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hidream-ai%2Fhidream-o1%2Fdev#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Hidream O1 Dev by hidream-ai - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.

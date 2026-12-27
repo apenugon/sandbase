@@ -2,6 +2,8 @@
 
 `midjourney/midjourney-v8.1/remove-bg` · image generation model · Midjourney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v8.1%2Fremove-bg#inspect)
+
 **Price:** from $0.089 per run, depending on parameters · **Modes:** async
 
 Midjourney V8.1 Remove Background cuts out the subject of an image and returns a transparent PNG.

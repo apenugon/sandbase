@@ -2,6 +2,8 @@
 
 `bbb/reviews` · data API · BBB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bbb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bbb%2Freviews#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's…

@@ -2,6 +2,8 @@
 
 `alibaba/qwen-image-2` · image generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen-image-2#inspect)
+
 **Price:** from $0.035 per run, depending on parameters · **Modes:** async
 
 Alibaba Qwen Image 2 text-to-image model with high-quality generation and configurable output format.

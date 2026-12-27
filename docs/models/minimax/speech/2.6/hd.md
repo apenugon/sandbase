@@ -2,6 +2,8 @@
 
 `minimax/speech/2.6/hd` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fspeech%2F2.6%2Fhd#inspect)
+
 **Price:** from $0.0107 per run, depending on parameters · **Modes:** async
 
 MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or cloned voices and emotion control.

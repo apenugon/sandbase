@@ -2,6 +2,8 @@
 
 `semrush/backlink-competitors` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fbacklink-competitors#inspect)
+
 **Price:** about $0.08 per call · **Modes:** sync
 
 Domains with a backlink profile similar to the target, ranked by similarity.

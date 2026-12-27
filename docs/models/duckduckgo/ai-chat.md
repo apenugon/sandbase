@@ -2,6 +2,8 @@
 
 `duckduckgo/ai-chat` · data API · DuckDuckGo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/duckduckgo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=duckduckgo%2Fai-chat#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the answer DuckDuckGo's Duck.ai chat gives for a question with a chosen chat model, with answer text and a token for follow-up questions.

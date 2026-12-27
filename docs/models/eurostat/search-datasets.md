@@ -2,6 +2,8 @@
 
 `eurostat/search-datasets` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eurostat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eurostat%2Fsearch-datasets#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find a dataset code (for example 'price level indices' -> prc_ppp_ind_1, tec00120) before calling get_dataset or query_data.

@@ -2,6 +2,8 @@
 
 `fec/committees` · data API · FEC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fec.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fec%2Fcommittees#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a campaign, PAC or party committee to its FEC committee ID, or list the committees linked to a candidate.

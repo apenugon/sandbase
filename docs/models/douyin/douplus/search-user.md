@@ -2,6 +2,8 @@
 
 `douyin/douplus/search-user` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fdouplus%2Fsearch-user#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname. Returns matching user profiles with support for cursor-based pagination.

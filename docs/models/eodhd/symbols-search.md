@@ -2,6 +2,8 @@
 
 `eodhd/symbols-search` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fsymbols-search#inspect)
+
 **Price:** about $0.2 per call · **Modes:** sync
 
 Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous close.

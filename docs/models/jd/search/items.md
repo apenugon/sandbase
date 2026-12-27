@@ -2,6 +2,8 @@
 
 `jd/search/items` · data API · JD.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/jd-com.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jd%2Fsearch%2Fitems#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Search JD.com products by keyword with item IDs, titles, images, categories and shop names, with page-based pagination.

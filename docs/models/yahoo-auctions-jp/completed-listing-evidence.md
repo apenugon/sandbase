@@ -2,6 +2,8 @@
 
 `yahoo-auctions-jp/completed-listing-evidence` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-auctions-japan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-auctions-jp%2Fcompleted-listing-evidence#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Read the public Yahoo Auctions item page for one listing and return the price, timing and status facts exactly as the page states them, without inference.

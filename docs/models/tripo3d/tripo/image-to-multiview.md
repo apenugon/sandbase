@@ -2,6 +2,8 @@
 
 `tripo3d/tripo/image-to-multiview` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fimage-to-multiview#inspect)
+
 **Price:** $0.1 per call · **Modes:** async
 
 Tripo Image to Multiview generates front, left, back and right views of an object from one image, ready for multiview-to-3D.

@@ -2,6 +2,8 @@
 
 `cisa-kev/aa-latest` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cisa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cisa-kev%2Faa-latest#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 What did CISA post this week or this month: the latest joint advisories or alerts, with their CVEs.

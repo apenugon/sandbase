@@ -2,6 +2,8 @@
 
 `espn/search-news` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fsearch-news#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Search ESPN news articles about a topic within a league using the site's article search.

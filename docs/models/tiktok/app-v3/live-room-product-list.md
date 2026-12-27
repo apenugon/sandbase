@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/live-room-product-list` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Flive-room-product-list#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns the list of showcase products featured in a broadcast session based on the specified room and author identifiers, with support for region filtering and pagination.

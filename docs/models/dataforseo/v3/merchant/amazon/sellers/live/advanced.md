@@ -2,6 +2,8 @@
 
 `dataforseo/v3/merchant/amazon/sellers/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fmerchant%2Famazon%2Fsellers%2Flive%2Fadvanced#inspect)
+
 **Price:** about $0.0033 per call · **Modes:** sync
 
 Retrieves real-time Amazon seller information and merchant data across e-commerce listings. Returns merchant profiles, ratings, and seller metrics for competitive analysis.

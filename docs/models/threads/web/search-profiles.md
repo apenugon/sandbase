@@ -2,6 +2,8 @@
 
 `threads/web/search-profiles` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/threads.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fweb%2Fsearch-profiles#inspect)
+
 **Price:** $0.003 per call · **Modes:** sync
 
 Searches Threads user profiles based on a specified text query string. Returns matching user accounts and profile information from the platform.

@@ -2,6 +2,8 @@
 
 `glassdoor/search-jobs` · data API · Glassdoor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/glassdoor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=glassdoor%2Fsearch-jobs#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here for job discovery and employer comparison by hiring activity.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/business_data/google/my_business_info/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbusiness_data%2Fgoogle%2Fmy_business_info%2Flive%2Fadvanced#inspect)
+
 **Price:** about $0.0054 per call · **Modes:** sync
 
 Returns comprehensive Google Business Profile data, including local listing details, customer reviews, ratings, and business attributes for targeted locations.

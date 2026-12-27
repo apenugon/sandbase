@@ -2,6 +2,8 @@
 
 `levels-fyi/internship-salaries` · data API · Levels.fyi · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/levels-fyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=levels-fyi%2Finternship-salaries#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve internship salary data across all companies. Returns the full dataset including monthly and hourly pay, location, season, year, and education level for each record.

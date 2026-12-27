@@ -2,6 +2,8 @@
 
 `bilibili/web/user-profile` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fweb%2Fuser-profile#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns profile details and charging sponsor information for a specified Bilibili account based on the provided user UID.

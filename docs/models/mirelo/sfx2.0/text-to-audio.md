@@ -2,6 +2,8 @@
 
 `mirelo/sfx2.0/text-to-audio` · audio model · Mirelo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/mirelo.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mirelo%2Fsfx2.0%2Ftext-to-audio#inspect)
+
 **Price:** from $0.0015 to $9 per run, depending on parameters · **Modes:** async
 
 Mirelo SFX 2.0 generates sound effects and ambience from a text description, up to 600 seconds long. A negative prompt keeps unwanted sounds such as music or voices out of the result.

@@ -2,6 +2,8 @@
 
 `youtube/web-v2/signed-stream-url` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb-v2%2Fsigned-stream-url#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns a signed playback stream URL for a specific YouTube video format. Requires a format itag identifier alongside either a video ID or full video link.

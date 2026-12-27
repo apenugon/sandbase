@@ -2,6 +2,8 @@
 
 `tencent/vega-video/1.0-rtc/reference-to-video` · video generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fvega-video%2F1.0-rtc%2Freference-to-video#inspect)
+
 **Price:** from $0.12 to $1.2 per run, depending on parameters · **Modes:** async
 
 Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.

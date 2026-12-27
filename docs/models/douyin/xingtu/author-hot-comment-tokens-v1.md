@@ -2,6 +2,8 @@
 
 `douyin/xingtu/author-hot-comment-tokens-v1` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu%2Fauthor-hot-comment-tokens-v1#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID. Analyze audience sentiment and recurring keywords in creator comments.

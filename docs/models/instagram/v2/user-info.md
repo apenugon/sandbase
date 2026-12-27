@@ -2,6 +2,8 @@
 
 `instagram/v2/user-info` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv2%2Fuser-info#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Get an Instagram user profile by username or user ID: full name, bio, website, follower, following and post counts, verification and category.

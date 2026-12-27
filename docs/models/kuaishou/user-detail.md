@@ -2,6 +2,8 @@
 
 `kuaishou/user-detail` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kuaishou.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fuser-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get the public profile for a Kuaishou user identified by user ID. Use it to inspect an account found through user or video results.

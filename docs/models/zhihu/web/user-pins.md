@@ -2,6 +2,8 @@
 
 `zhihu/web/user-pins` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fuser-pins#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a list of pins or moments posted by a specific Zhihu user. Supports pagination controls using offset and limit parameters.

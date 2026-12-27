@@ -2,6 +2,8 @@
 
 `vidu/q2/text-to-video` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq2%2Ftext-to-video#inspect)
+
 **Price:** from $0.1 to $0.9 per run, depending on parameters · **Modes:** async
 
 Vidu Q2 text-to-video generates a 2 to 8 second clip from a text prompt at 360p to 1080p, with optional background music.

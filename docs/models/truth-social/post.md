@@ -2,6 +2,8 @@
 
 `truth-social/post` · data API · Truth Social · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/truth-social.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=truth-social%2Fpost#inspect)
+
 **Price:** about $0.0011 per call · **Modes:** sync
 
 Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean JSON.

@@ -2,6 +2,8 @@
 
 `typesafe/jev-1.16` · LLM · TypeSafe · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/typesafe.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=typesafe%2Fjev-1.16#inspect)
+
 **Price:** $0.042 input / $0 output per 1M tokens · **Modes:** sync
 
 Jev 1.16 is the latest version of Jev, TypeSafe AI's flagship System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score, the probability that a statement is true or a bounding box, with confidence estimates that code can threshold. Compared with Jev 1.14 it is better at checking numbers, following the instruction hierarchy against injected text, tracking details in long context and reading images. It is TypeSafe's first long-term support model, with a guaranteed 24-month lifespan.

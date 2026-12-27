@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-metrics-by-country` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-metrics-by-country#inspect)
+
 **Price:** about $0.014835 per call · **Modes:** async
 
 Split a target's organic and paid keywords and traffic by country.

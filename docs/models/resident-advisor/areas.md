@@ -2,6 +2,8 @@
 
 `resident-advisor/areas` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/resident-advisor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resident-advisor%2Fareas#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.

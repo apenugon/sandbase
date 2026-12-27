@@ -2,6 +2,8 @@
 
 `dataforseo/v3/keywords_data/google_trends/explore/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fkeywords_data%2Fgoogle_trends%2Fexplore%2Flive#inspect)
+
 **Price:** about $0.011 per call · **Modes:** sync
 
 Get Google Trends interest over time for up to 5 keywords by location, language and time range, with weekly values on a 0–100 scale.

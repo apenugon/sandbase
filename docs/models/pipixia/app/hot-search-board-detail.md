@@ -2,6 +2,8 @@
 
 `pipixia/app/hot-search-board-detail` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fhot-search-board-detail#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns detailed items from a Pipixia hot search board, including item identifiers, like metrics, and highlighted comments for a specified board type.

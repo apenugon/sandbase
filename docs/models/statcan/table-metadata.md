@@ -2,6 +2,8 @@
 
 `statcan/table-metadata` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/statistics-canada.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=statcan%2Ftable-metadata#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a page.

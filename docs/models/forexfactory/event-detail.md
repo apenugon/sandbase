@@ -2,6 +2,8 @@
 
 `forexfactory/event-detail` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/forex-factory.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=forexfactory%2Fevent-detail#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).

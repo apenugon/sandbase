@@ -2,6 +2,8 @@
 
 `firecrawl/trends-interest-by-region` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Ftrends-interest-by-region#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Where a term is most popular: top states, countries, metros or cities.

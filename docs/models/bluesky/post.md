@@ -2,6 +2,8 @@
 
 `bluesky/post` · data API · Bluesky · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bluesky.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bluesky%2Fpost#inspect)
+
 **Price:** about $0.0011 per call · **Modes:** sync
 
 Get a single Bluesky post by URL - text, author handle, like, reply, and repost counts as clean JSON.

@@ -2,6 +2,8 @@
 
 `epic-games/browse-games` · data API · Epic Games Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/epic-games-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=epic-games%2Fbrowse-games#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Browses the Epic Games Store catalog with optional filtering and sorting. Returns paginated results with total count. Uses offset-based pagination via start parameter.

@@ -2,6 +2,8 @@
 
 `firecrawl/trends-suggestions` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Ftrends-suggestions#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 Disambiguate a term (Apple the company vs the fruit) before comparing interest.

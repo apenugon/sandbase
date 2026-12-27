@@ -2,6 +2,8 @@
 
 `1688/shop/categories` · data API · 1688 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/1688.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fshop%2Fcategories#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 List all product categories of a 1688 shop by shop URL or seller member ID.

@@ -2,6 +2,8 @@
 
 `instagram/v1/post-by-url` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv1%2Fpost-by-url#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns details and display resources for a single Instagram post. Queries the platform using a target post link.

@@ -2,6 +2,8 @@
 
 `fec/receipt-aggregates` · data API · FEC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fec.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fec%2Freceipt-aggregates#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Where a committee's individual money comes from: small versus large donors, top states or top employers.

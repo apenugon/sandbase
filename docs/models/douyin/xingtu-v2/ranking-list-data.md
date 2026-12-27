@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/ranking-list-data` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Franking-list-data#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns Douyin XingTu author business ranking records by type, date, and category qualifier. It provides author rankings, performance scores, and order metrics.

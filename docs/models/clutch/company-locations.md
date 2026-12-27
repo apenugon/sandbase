@@ -2,6 +2,8 @@
 
 `clutch/company-locations` · data API · Clutch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clutch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clutch%2Fcompany-locations#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get office locations for a company including addresses, phone numbers, and employee counts per location.

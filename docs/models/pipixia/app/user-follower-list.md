@@ -2,6 +2,8 @@
 
 `pipixia/app/user-follower-list` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fuser-follower-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a list of followers for a specified Pipixia user account. Supports pagination through cursor tokens to navigate subsequent pages.

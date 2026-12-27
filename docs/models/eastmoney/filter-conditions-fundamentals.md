@@ -2,6 +2,8 @@
 
 `eastmoney/filter-conditions-fundamentals` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Ffilter-conditions-fundamentals#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get filter conditions related to fundamentals: valuation (PE, PB), per-share metrics (EPS, BPS), profitability (ROE, net profit), revenue growth, and dividend indicators.

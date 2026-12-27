@@ -2,6 +2,8 @@
 
 `instagram/embed` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fembed#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Fetch the public embed HTML for an Instagram profile by handle.

@@ -2,6 +2,8 @@
 
 `yahoo-auctions-jp/seller` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-auctions-japan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-auctions-jp%2Fseller#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After search or item returned a seller user_id and you need the seller's rating or profile.

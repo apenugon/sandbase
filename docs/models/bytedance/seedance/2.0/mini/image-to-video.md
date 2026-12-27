@@ -2,6 +2,8 @@
 
 `bytedance/seedance/2.0/mini/image-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.0%2Fmini%2Fimage-to-video#inspect)
+
 **Price:** from $0.24 to $0.96 per run, depending on parameters · **Modes:** async
 
 Seedance 2.0 Mini by Bytedance - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.

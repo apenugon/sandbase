@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/small/sfx/base/audio-inpainting` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fsmall%2Fsfx%2Fbase%2Faudio-inpainting#inspect)
+
 **Price:** $0.0331 per call · **Modes:** async
 
 Stable Audio 3 Small SFX Base by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.

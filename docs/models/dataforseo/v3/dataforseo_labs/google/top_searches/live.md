@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/top_searches/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Ftop_searches%2Flive#inspect)
+
 **Price:** about $0.0132 per call · **Modes:** sync
 
 Browse popular Google keywords for a location and language with search volume, CPC and competition, filtered and sorted as needed.

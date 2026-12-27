@@ -2,6 +2,8 @@
 
 `meshy/t3-preview/image-to-3d` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Ft3-preview%2Fimage-to-3d#inspect)
+
 **Price:** from $0.4 to $1.32 per run, depending on parameters · **Modes:** async
 
 Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a single image with native quad topology whose edge loops follow the shape, at a polycount you choose, for games and real-time pipelines. Triangle meshes are also available.

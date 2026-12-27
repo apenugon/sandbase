@@ -2,6 +2,8 @@
 
 `justwatch/browse-titles` · data API · JustWatch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/justwatch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=justwatch%2Fbrowse-titles#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Catalog questions such as 'top Netflix movies in Germany' or 'what is streaming free in the UK'.

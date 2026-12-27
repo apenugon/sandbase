@@ -2,6 +2,8 @@
 
 `tiktok/web/generate-xgnarly-and-xbogus` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fweb%2Fgenerate-xgnarly-and-xbogus#inspect)
+
 **Price:** $0.005 per call · **Modes:** sync
 
 Generates X-Gnarly and X-Bogus signature tokens for TikTok web requests using a target endpoint URL and optional request body parameters.

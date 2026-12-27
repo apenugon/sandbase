@@ -2,6 +2,8 @@
 
 `twitch/streamer-profile` · data API · Twitch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/twitch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitch%2Fstreamer-profile#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get detailed profile information for a Twitch streamer including followers, description, partner status, social links, and current live stream details if streaming. Returns null for stream when offline and populates last_broadcast with the most recent game played.

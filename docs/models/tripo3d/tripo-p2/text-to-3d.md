@@ -2,6 +2,8 @@
 
 `tripo3d/tripo-p2/text-to-3d` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-p2%2Ftext-to-3d#inspect)
+
 **Price:** from $1 to $1.3 per run, depending on parameters · **Modes:** async
 
 Tripo P2 is Tripo3D's latest flagship 3D generation model. It turns a text description into a production-ready mesh with optional PBR textures.

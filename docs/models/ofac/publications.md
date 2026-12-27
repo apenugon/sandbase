@@ -2,6 +2,8 @@
 
 `ofac/publications` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ofac.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ofac%2Fpublications#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Track when OFAC published list changes, or find the publication id of a change to fetch its delta.

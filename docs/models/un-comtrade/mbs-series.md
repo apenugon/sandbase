@@ -2,6 +2,8 @@
 
 `un-comtrade/mbs-series` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-comtrade.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=un-comtrade%2Fmbs-series#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Headline total imports/exports of a country over time (back to 1946) in one call, rather than summing commodity rows; or the exchange-rate conversion factors behind them.

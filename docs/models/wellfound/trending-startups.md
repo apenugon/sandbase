@@ -2,6 +2,8 @@
 
 `wellfound/trending-startups` · data API · Wellfound · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wellfound.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wellfound%2Ftrending-startups#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Fetch trending startups currently hiring from the Wellfound homepage. Returns a curated list of startups that Wellfound is currently featuring, with basic company info and active job counts.

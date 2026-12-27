@@ -2,6 +2,8 @@
 
 `redfin/property` · data API · Redfin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/redfin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=redfin%2Fproperty#inspect)
+
 **Price:** about $0.0008 per call · **Modes:** sync
 
 Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and photos) as normalized JSON.

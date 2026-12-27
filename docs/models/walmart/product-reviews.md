@@ -2,6 +2,8 @@
 
 `walmart/product-reviews` · data API · Walmart · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/walmart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=walmart%2Fproduct-reviews#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Get Walmart product reviews by product ID: overall rating, ratings histogram, top positive and negative reviews, and paginated review text with photos.

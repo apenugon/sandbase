@@ -2,6 +2,8 @@
 
 `zoopla/search-properties-to-rent` · data API · Zoopla · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zoopla.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zoopla%2Fsearch-properties-to-rent#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Search properties to rent in a specific UK location. Returns paginated results including featured and regular rental listings with monthly price, address, property type, and listing metadata. Each page returns ~25 listings.

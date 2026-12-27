@@ -2,6 +2,8 @@
 
 `aliexpress/reviews` · data API · AliExpress · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/aliexpress.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aliexpress%2Freviews#inspect)
+
 **Price:** about $0.00085 per call · **Modes:** sync
 
 Get one page of buyer reviews for an AliExpress product by id, with rating, text, buyer country, date, bought variant and photos for each review, plus the product's total reviews, average rating and star distribution, in one normalized response.

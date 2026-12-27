@@ -2,6 +2,8 @@
 
 `openai/gpt-image-2` · image generation model · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-image-2#inspect)
+
 **Price:** from $0.01 to $0.72 per run, depending on parameters · **Modes:** async
 
 GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images.

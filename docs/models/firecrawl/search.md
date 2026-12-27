@@ -2,6 +2,8 @@
 
 `firecrawl/search` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Searches the web using a text query and returns relevant pages with their titles, descriptions, and source URLs. Supports adjusting result counts.

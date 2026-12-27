@@ -2,6 +2,8 @@
 
 `instagram/v3/user-stories` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fuser-stories#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns active Instagram stories posted by a user within the last 24 hours. Queries data using the target profile username.

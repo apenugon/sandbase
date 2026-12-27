@@ -2,6 +2,8 @@
 
 `tiktok/top-ads-search` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Ftop-ads-search#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Search TikTok Creative Center top video ads by keyword, with campaign objective, performance percentile, and time-window filters.

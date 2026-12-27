@@ -2,6 +2,8 @@
 
 `kalshi/markets` · data API · Kalshi · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kalshi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kalshi%2Fmarkets#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Get Kalshi Markets from Kalshi. Returns the official Kalshi API response unchanged.

@@ -2,6 +2,8 @@
 
 `fda/patent-challenges-paragraph-iv-certifications` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Fpatent-challenges-paragraph-iv-certifications#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day exclusivity is still possible, and when the last qualifying patent expires.

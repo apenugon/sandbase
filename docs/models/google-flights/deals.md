@@ -2,6 +2,8 @@
 
 `google-flights/deals` · data API · Google Flights · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-flights.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-flights%2Fdeals#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Find discounted Google Flights fares from a departure airport, with destination, price, discount, dates and airline.

@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/author-homepage-videos` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fauthor-homepage-videos#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Retrieves homepage video records for a specified Douyin Xingtu creator. Filters results by post time range, pagination, and star item status.

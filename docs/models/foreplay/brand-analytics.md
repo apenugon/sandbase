@@ -2,6 +2,8 @@
 
 `foreplay/brand-analytics` · data API · Foreplay · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/foreplay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=foreplay%2Fbrand-analytics#inspect)
+
 **Price:** about $0.1225 per call · **Modes:** sync
 
 Get ad analytics for a brand by Foreplay brand ID: active and total ads, formats, platforms, launch cadence and longest-running creatives over a date range.

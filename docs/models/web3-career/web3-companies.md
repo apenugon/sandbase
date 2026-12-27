@@ -2,6 +2,8 @@
 
 `web3-career/web3-companies` · data API · Web3.career · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/web3-career.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=web3-career%2Fweb3-companies#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Fetch a paginated list of Web3 companies hiring on the platform. Each company includes its name and profile page URL.

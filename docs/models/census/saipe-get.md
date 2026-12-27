@@ -2,6 +2,8 @@
 
 `census/saipe-get` · data API · US Census Bureau · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/us-census-bureau.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=census%2Fsaipe-get#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Fetch one county's poverty and median household income estimates (Gallatin County: state 30, county 031).

@@ -2,6 +2,8 @@
 
 `linkedin/web-v2/company-posts` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/linkedin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fweb-v2%2Fcompany-posts#inspect)
+
 **Price:** $0.05 per call · **Modes:** sync
 
 Returns posts from a LinkedIn organization page using the company URL. Supports ordering by top or recent posts and offset or token pagination.

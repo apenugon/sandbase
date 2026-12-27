@@ -2,6 +2,8 @@
 
 `arxiv/category-taxonomy` · data API · arXiv · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/arxiv.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=arxiv%2Fcategory-taxonomy#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Browse the full arXiv category taxonomy organized by discipline groups. Each group contains categories with their ID, name, and description. Optionally filter to a single group by name. Returns all groups when no filter is specified.

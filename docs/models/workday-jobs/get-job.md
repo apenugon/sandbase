@@ -2,6 +2,8 @@
 
 `workday-jobs/get-job` · data API · Workday · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/workday.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=workday-jobs%2Fget-job#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.

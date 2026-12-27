@@ -2,6 +2,8 @@
 
 `wechat-channels/convert-export-id` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fconvert-export-id#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Convert an encrypted WeChat Channels export ID from search results into a usable video object identity. Use it to prepare the identifier required by video lookup endpoints.

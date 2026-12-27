@@ -2,6 +2,8 @@
 
 `instagram/v3/search-users` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fsearch-users#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Searches for Instagram accounts matching a keyword query and returns user profiles including account IDs, full names, and usernames.

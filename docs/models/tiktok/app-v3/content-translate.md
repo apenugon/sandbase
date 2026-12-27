@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/content-translate` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fcontent-translate#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Translates provided text content into a designated target language. Accepts source text up to 5000 characters and returns the corresponding translated text string.

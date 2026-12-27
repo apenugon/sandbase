@@ -2,6 +2,8 @@
 
 `google/gemini-helium` · LLM · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-helium#inspect)
+
 **Price:** $1.5 input / $7.5 output per 1M tokens · **Modes:** sync
 
 Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December 18, 2026. It accepts text, image, video, audio and PDF input with a 1M-token context window and generates text. It supports adjustable reasoning effort, function calling, structured output and Google Search grounding, for high-throughput agentic workflows, coding and routing at low cost and latency.

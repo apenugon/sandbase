@@ -2,6 +2,8 @@
 
 `justwatch/search-titles` · data API · JustWatch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/justwatch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=justwatch%2Fsearch-titles#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find a title id (tm…/ts…) or to check IMDb/TMDB ids; use title_offers for several countries at once and title_detail for the full record.

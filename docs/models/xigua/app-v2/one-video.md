@@ -2,6 +2,8 @@
 
 `xigua/app-v2/one-video` · data API · Xigua · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xigua.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fone-video#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.

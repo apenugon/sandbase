@@ -2,6 +2,8 @@
 
 `google/veo3.1/fast/video-extend` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Ffast%2Fvideo-extend#inspect)
+
 **Price:** from $0.56 to $0.7 per run, depending on parameters · **Modes:** async
 
 Veo 3.1 Fast Video Extend by Google adds 7 seconds to an existing 720p clip from a text prompt on the Fast tier, keeping subject, motion, and audio consistent; repeat calls extend it further.

@@ -2,6 +2,8 @@
 
 `veed/clean-audio` · audio model · VEED · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/veed.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=veed%2Fclean-audio#inspect)
+
 **Price:** about $0.0125 per call · **Modes:** async
 
 VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness normalization. It accepts audio or video files and returns the cleaned audio track.

@@ -2,6 +2,8 @@
 
 `similarweb/referrals` · data API · Similarweb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/similarweb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=similarweb%2Freferrals#inspect)
+
 **Price:** about $0.3 per call · **Modes:** sync
 
 Get the websites a site's referral traffic comes from, with visits, share and change for each referrer.

@@ -2,6 +2,8 @@
 
 `google-hotels/price-calendar` · data API · Google Hotels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-hotels.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-hotels%2Fprice-calendar#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the nightly price of a hotel on Google Hotels for each date in a range, by property token and guest count.

@@ -2,6 +2,8 @@
 
 `facebook/marketplace-location-search` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fmarketplace-location-search#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Resolve a place name to Facebook Marketplace locations with coordinates and metadata as normalized JSON.

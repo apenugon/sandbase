@@ -2,6 +2,8 @@
 
 `g2/category-products` · data API · G2 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fcategory-products#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 List software products within a given G2 category. Returns products with name, slug, rating, and review count.

@@ -2,6 +2,8 @@
 
 `midjourney/midjourney-v8.2/upload-paint` · image generation model · Midjourney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v8.2%2Fupload-paint#inspect)
+
 **Price:** from $0.133 per run, depending on parameters · **Modes:** async
 
 Midjourney V8.2 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a larger canvas.

@@ -2,6 +2,8 @@
 
 `workable/employer` · data API · Workable · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/workable.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=workable%2Femployer#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values employer_jobs can filter on.
