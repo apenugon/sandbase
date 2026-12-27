@@ -36,7 +36,29 @@ TASK_ALIASES = {
     "文字转语音": "text-to-speech", "语音合成": "text-to-speech",
     "语音转文字": "speech-to-text", "语音识别": "speech-to-text",
     "音乐生成": "text-to-music", "图片编辑": "image-editing",
+    "图片生成": "text-to-image",
+    "生成图片": "text-to-image",
+    "视频生成": "text-to-video",
+    "生成视频": "text-to-video",
+    "图片转视频": "image-to-video",
+    "照片转视频": "image-to-video",
+    "文本转语音": "text-to-speech",
+    "语音转文本": "speech-to-text",
+    "音频转文字": "speech-to-text",
+    "图片放大": "upscaling",
+    "视频放大": "upscaling",
+    "图片去背景": "remove-background",
+    "识别图片": "vision",
+    "图片识别": "vision",
+    "图生3d": "image-to-3d",
+    "图片转3d": "image-to-3d",
+    "文生3d": "text-to-3d",
+    "视频剪辑": "video-edit",
+    "视频延长": "video-extend",
+    "生成音乐": "text-to-music",
 }
+
+TASK_TYPES = {"图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm"}
 
 
 def load(path: str, remote: bool):
@@ -253,8 +275,13 @@ def main():
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
+    required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
     if a.type:
-        rows = [r for r in rows if r["type"] == a.type]
+        required_types.add(a.type)
+    if len(required_types) > 1:
+        rows = []
+    elif required_types:
+        rows = [r for r in rows if r["type"] in required_types]
     if free_only:
         rows = [row for row in rows if row["name"].endswith(":free")]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
@@ -275,7 +302,9 @@ def main():
                 return 1
             matches = all(word in text or term in text or term.replace("-", " ") in text
                           for word, term in zip(words, terms))
-            if matches and any(term in tags for term in terms):
+            if matches and any(term in tags or (term == "remove-background" and
+                                                (term in name or "remove background" in title))
+                               for term in terms):
                 return 1
             if query in text or phrase in text:
                 return 2

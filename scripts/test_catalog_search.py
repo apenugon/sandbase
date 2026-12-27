@@ -201,10 +201,22 @@ class CatalogSearchTest(unittest.TestCase):
         index["models"][0]["description"] = "Convert text-to-image prompts"
         index["models"][1].update(tags=["text-to-image"], type="image")
         index_path.write_text(json.dumps(index))
-        for query in ("文生图", "text-to-image", "text to image", "文生图 Example"):
+        for query in ("文生图", "生成图片", "图片生成", "text-to-image", "text to image", "文生图 Example"):
             result = self.invoke("--search", query, "--limit", "1")
             self.assertIn("exa/search", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--type", "api", "--search", "文生图").stdout)
+
+    def test_upscaling_does_not_mix_media(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for row, kind in zip(data["models"], ("image", "video")):
+            row.update(name="demo/" + kind, type=kind, tags=["upscaling"])
+        path.write_text(json.dumps(data))
+        for query, kind, other in (("图片放大", "image", "video"), ("视频放大", "video", "image")):
+            result = self.invoke("--search", query)
+            self.assertIn("demo/" + kind, result.stdout)
+            self.assertNotIn("demo/" + other, result.stdout)
+            self.assertIn("0 of 2", self.invoke("--search", query, "--type", other).stdout)
 
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"
