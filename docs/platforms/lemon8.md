@@ -2,6 +2,8 @@
 
 Call 16 Lemon8 endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 3 endpoints with a shared daily allowance](../browse/free-quota.md#quota-lemon8) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`lemon8/app/discover-banners`](../models/lemon8/app/discover-banners.md) | Returns the current promotional and featured banners displayed on the Lemon8 discover page. Applications can use this data to inspect… | $0.001 per call |

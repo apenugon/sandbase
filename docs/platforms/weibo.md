@@ -2,6 +2,8 @@
 
 Call 65 Weibo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 15 endpoints with a shared daily allowance](../browse/free-quota.md#quota-weibo) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`weibo/app/ai-smart-search`](../models/weibo/app/ai-smart-search.md) | Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination. | $0.001 per call |

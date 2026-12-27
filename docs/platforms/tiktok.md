@@ -2,6 +2,8 @@
 
 Call 176 TikTok endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 27 endpoints with a shared daily allowance](../browse/free-quota.md#quota-tiktok) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`tiktok/ad-library-ad`](../models/tiktok/ad-library-ad.md) | Fetch full details for a single TikTok ad (brand, title, spend, CTR, objectives, landing page, and video info). | about $0.0012 per call |

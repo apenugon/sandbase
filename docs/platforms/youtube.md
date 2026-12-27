@@ -2,6 +2,8 @@
 
 Call 54 YouTube endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 11 endpoints with a shared daily allowance](../browse/free-quota.md#quota-youtube) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`youtube/channel`](../models/youtube/channel.md) | Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel… | about $0.00045 per call |

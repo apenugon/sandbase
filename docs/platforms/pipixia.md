@@ -2,6 +2,8 @@
 
 Call 17 Pipixia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 4 endpoints with a shared daily allowance](../browse/free-quota.md#quota-pipixia) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`pipixia/app/hashtag-detail`](../models/pipixia/app/hashtag-detail.md) | Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier. | $0.001 per call |

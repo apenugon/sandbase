@@ -2,6 +2,8 @@
 
 Call 6 DuckDuckGo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 1 endpoint with a shared daily allowance](../browse/free-quota.md#quota-duckduckgo) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`duckduckgo/ai-chat`](../models/duckduckgo/ai-chat.md) | Get the answer DuckDuckGo's Duck.ai chat gives for a question with a chosen chat model, with answer text and a token for follow-up… | $0.01 per call |

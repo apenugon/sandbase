@@ -748,6 +748,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     shutil.rmtree(base, ignore_errors=True)
     base.mkdir(parents=True)
     index = ["# Platforms", "", f"{len(groups)} platforms and model makers, each reachable with one SandBase API key.", "",
+             "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
              "| Platform | Capabilities | Types |", "|---|---|---|"]
     for vendor, recs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
         recs.sort(key=lambda r: r["name"])
@@ -757,8 +758,13 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         lines = [f"# {heading}: {len(recs)} endpoints with pricing and code examples", "",
                  f"Call {len(recs)} {vendor} {'endpoints' if is_data else 'models'} through SandBase with one API key: "
                  "no separate account, one balance, the same request format for every endpoint. "
-                 "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", "",
-                 "| Endpoint | What it does | Price |", "|---|---|---|"]
+                 "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", ""]
+        eligible = sum(r["type"] == "api" and bool(r["pricing"].get("free_quota")) for r in recs)
+        if eligible:
+            lines += [f"[View {eligible} {'endpoint' if eligible == 1 else 'endpoints'} with a shared daily allowance]"
+                      f"(../browse/free-quota.md#quota-{stems[vendor]}) · "
+                      "[Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)", ""]
+        lines += ["| Endpoint | What it does | Price |", "|---|---|---|"]
         for r in recs:
             lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                          f"{md_escape(price_line(r['pricing']))} |")
@@ -1056,10 +1062,47 @@ def browser_links(kind, rows):
     return " · ".join(links)
 
 
+def quota_directory(index: dict, model_paths: dict) -> str:
+    """Render the shared allowance without requiring a browser search or an API key."""
+    groups = defaultdict(list)
+    stems = platform_stems(row.get("vendor") or "Other" for row in index["models"])
+    for row in index["models"]:
+        if row["type"] == "api" and row["price"].get("free_quota") is True:
+            groups[row.get("vendor") or "Other"].append(row)
+    count = sum(map(len, groups.values()))
+    lines = ["# Data APIs with a shared daily allowance", "",
+             f"{count} endpoints across {len(groups)} platforms · snapshot {index['generated_at']}", "",
+             "Choose a platform, then open an endpoint for its schema and code examples. "
+             "Required inputs are top-level fields. A dash means no required fields are listed.", "",
+             "The allowance is shared across eligible APIs in your organization. "
+             "Calls beyond the allowance may be billed. Check current pricing and remaining calls before use.", "",
+             "[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/) · "
+             "[查询额度](https://sandbaseai.github.io/cli/zh/api-quota/) · "
+             "[All platforms](../platforms/README.md)", ""]
+    vendors = sorted(groups, key=str.casefold)
+    lines += [" · ".join(f"[{md_escape(v)} ({len(groups[v])})](#quota-{stems[v]})" for v in vendors), ""]
+    for vendor in vendors:
+        stem = stems[vendor]
+        query = quote(vendor + " free API", safe="")
+        lines += [f'<a name="quota-{stem}"></a>', "", f"## {md_escape(vendor)}", "",
+                  f"[All {md_escape(vendor)} endpoints](../platforms/{stem}.md) · "
+                  f"[Filter in browser](https://sandbaseai.github.io/cli/catalog/#filters=q={query})", "",
+                  "| Endpoint and code | Required inputs | Listed USD per call |", "|---|---|---|"]
+        for row in sorted(groups[vendor], key=lambda item: item["name"]):
+            name = row["name"]
+            required = ", ".join(f"`{md_escape(field)}`" for field in row.get("required_inputs") or []) or "—"
+            price = row["price"].get("usd_per_call")
+            rate = format(price, ".12g") if type(price) in (float, int) else "See pricing"
+            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md) | {required} | {rate} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def write_browse_index(index: dict, model_paths: dict) -> None:
     """Keep GitHub previews small enough to display working links."""
     folder = OUT / "docs" / "browse"
     folder.mkdir(parents=True, exist_ok=True)
+    (folder / "free-quota.md").write_text(quota_directory(index, model_paths), encoding="utf-8")
     by_type = defaultdict(list)
     for row in index["models"]:
         by_type[row["type"]].append(row)
@@ -1068,6 +1111,7 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
         f"{len(index['models'])} capabilities · generated {index['generated_at']}", "",
         "Search by task or browse a range of IDs for parameters, prices and code examples.", "",
         "[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · "
+        "[Data APIs with a shared allowance](browse/free-quota.md) · "
         "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
         "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
     ]

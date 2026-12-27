@@ -2,6 +2,8 @@
 
 Call 7 Telegram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 2 endpoints with a shared daily allowance](../browse/free-quota.md#quota-telegram) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`telegram/web/batch-channel-info`](../models/telegram/web/batch-channel-info.md) | Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once. | $0.008 per call |
