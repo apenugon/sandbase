@@ -8,6 +8,8 @@ go get github.com/sandbaseai/sandbase/sdk/go
 export SANDBASE_API_KEY=sk-...
 ```
 
+[Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
+
 Save as `main.go` in a Go module, then run `go run .`:
 
 ```go
@@ -44,7 +46,9 @@ func main() {
 
 `Run` waits for async work as well as returning sync results. For manual polling, use `Submit`, save `job.ID`, then call `Wait(ctx, job.ID)` or `Get(ctx, job.ID)`. Handle each returned error before accessing the result. A context timeout does not cancel the server-side job; resume its ID instead of submitting it again.
 
-Run the example: `cd sdk/go && go run ./examples/run exa/search '{"query":"AI agents"}'`.
+From the repository root you can also use the bundled example. This starts another live search if you already ran `main.go`.
+
+`cd sdk/go && go run ./examples/run exa/search '{"query":"AI agents"}'`.
 
 ## Agents
 
