@@ -66,6 +66,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type")
     ap.add_argument("--search", help="match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID, e.g. exa/search")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
@@ -73,6 +74,8 @@ def main():
 
     if a.limit < 1:
         ap.error("--limit must be positive")
+    if a.free_only and a.show and not a.show.endswith(":free"):
+        ap.error("--free-only requires an exact --show ID ending in :free")
     index = read_catalog("catalog/index.json", a.remote, ap)
     if a.show:
         model = next((row for row in index["models"] if row["name"] == a.show), None)
@@ -90,10 +93,16 @@ def main():
     rows = index["models"]
     if a.type:
         rows = [r for r in rows if r["type"] == a.type]
-    if a.search:
-        words = a.search.casefold().split()
-        if not words:
-            ap.error("--search needs at least one word")
+    words = a.search.casefold().split() if a.search is not None else []
+    if a.search is not None and not words:
+        ap.error("--search needs at least one word")
+    if " ".join(words) in {"free model", "free models", "免费 模型"}:
+        words = ["免费模型"]
+    if a.free_only or "免费模型" in words or "免费" in words or ":free" in words:
+        rows = [row for row in rows if row["name"].endswith(":free")]
+        words = [word for word in words if word not in {"免费模型", "免费", ":free"}]
+        print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
+    if words:
         query = " ".join(words)
         terms = [TASK_ALIASES.get(word, word) for word in words]
         phrase = " ".join(terms)

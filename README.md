@@ -49,6 +49,8 @@ Search by display name with `--search "Exa Search"`. Exact names appear first. F
 
 [Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
 
+List only IDs ending in `:free` with `python3 examples/python/import_catalog.py --free-only`. Check current pricing and eligibility before use.
+
 [Test a DeepSeek free chat request](docs/guides/free-chat.md) and distinguish HTTP 402, 429, 503 and incomplete streams. The preview works without a key.
 
 The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
