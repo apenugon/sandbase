@@ -539,6 +539,10 @@ def documented_body(rec: dict) -> dict:
 
 
 def sample_value(k: str, p: dict, rec: dict, documented: dict):
+    # Keep the original request/response pair in the provider reference.
+    # Use reachable public images in the independent quickstarts.
+    if rec.get("name") == "google/lens" and k == "url" and p.get("example") == "https://i.imgur.com/HBrB8p0.png":
+        return CONFIG["quickstart_images"]["google/lens"]
     if "example" in p:
         return p["example"]
     if isinstance(p.get("examples"), list) and p["examples"]:
@@ -554,6 +558,8 @@ def sample_value(k: str, p: dict, rec: dict, documented: dict):
         return p.get("minimum", 1) or 1
     if p.get("type") == "boolean":
         return False
+    if rec.get("name") == "channel3/image-search" and k == "image_url":
+        return CONFIG["quickstart_images"]["channel3/image-search"]
     if k == "prompt" and rec.get("type") in SAMPLE_PROMPT:
         return SAMPLE_PROMPT[rec["type"]]
     if p.get("type") == "array":
@@ -918,7 +924,7 @@ def render_md(rec: dict, platform: str) -> str:
             lines += ["Use either `image_url` (a public JPG or PNG up to 5 MB) or `url` "
                       "(an Alibaba.com product link). Send exactly one.", ""]
         elif n == "channel3/image-search":
-            lines += ["Replace `<image_url>` with a public product image URL. Include it on every page, "
+            lines += ["Use a public product image URL in `image_url`. Include it on every page, "
                       "even when using `page_token`.", ""]
         lines += snippets_run(n, body)
         if "async" in rec["modes"]:
