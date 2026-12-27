@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sam-gov/exclusions-get"}'
+  -d '{"model": "sam-gov/exclusions-get", "sam_number": "bf32fd84-e837-4758-a315-4457e3ff5a15"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sam-gov/exclusions-get', {})
+result = SandBase().run('sam-gov/exclusions-get', {'sam_number': 'bf32fd84-e837-4758-a315-4457e3ff5a15'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("sam-gov/exclusions-get", {});
+const result = await new SandBase().run("sam-gov/exclusions-get", {
+  "sam_number": "bf32fd84-e837-4758-a315-4457e3ff5a15"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +70,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "sam-gov/exclusions-get", sandbase.Params{})
+	result, err := c.Run(ctx, "sam-gov/exclusions-get", sandbase.Params{
+		"sam_number": "bf32fd84-e837-4758-a315-4457e3ff5a15",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

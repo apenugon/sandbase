@@ -18,7 +18,7 @@ Call 8 FCA endpoints through SandBase with one API key: no separate account, one
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "fca-register/get-firm"}'
+  -d '{"model": "fca-register/get-firm", "firm_id": "001b000000MfF1EAAV"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -24,7 +24,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "youtube/web-v2/channel-shorts"}'
+  -d '{"model": "youtube/web-v2/channel-shorts", "channel_id": "UCuAXFkgsw1L7xaCfnd5JJOw", "channel_url": "https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -32,7 +32,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('youtube/web-v2/channel-shorts', {})
+result = SandBase().run('youtube/web-v2/channel-shorts', {'channel_id': 'UCuAXFkgsw1L7xaCfnd5JJOw', 'channel_url': 'https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("youtube/web-v2/channel-shorts", {});
+const result = await new SandBase().run("youtube/web-v2/channel-shorts", {
+  "channel_id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+  "channel_url": "https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -67,7 +70,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "youtube/web-v2/channel-shorts", sandbase.Params{})
+	result, err := c.Run(ctx, "youtube/web-v2/channel-shorts", sandbase.Params{
+		"channel_id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+		"channel_url": "https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

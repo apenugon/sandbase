@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "dataforseo/v3/serp/google/news/live/advanced"}'
+  -d '{"model": "dataforseo/v3/serp/google/news/live/advanced", "keyword": "running shoes", "location_code": 2840, "language_code": "en"}'
 ```
 
 **Python** ([sdk/python](../../../../../../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('dataforseo/v3/serp/google/news/live/advanced', {})
+result = SandBase().run('dataforseo/v3/serp/google/news/live/advanced', {'keyword': 'running shoes', 'location_code': 2840, 'language_code': 'en'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,11 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("dataforseo/v3/serp/google/news/live/advanced", {});
+const result = await new SandBase().run("dataforseo/v3/serp/google/news/live/advanced", {
+  "keyword": "running shoes",
+  "location_code": 2840,
+  "language_code": "en"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +70,11 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "dataforseo/v3/serp/google/news/live/advanced", sandbase.Params{})
+	result, err := c.Run(ctx, "dataforseo/v3/serp/google/news/live/advanced", sandbase.Params{
+		"keyword": "running shoes",
+		"location_code": 2840,
+		"language_code": "en",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

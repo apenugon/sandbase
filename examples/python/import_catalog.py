@@ -375,6 +375,8 @@ def main():
             print("parameters:", ", ".join(f"{k}{'*' if k in required else ''}" for k in props))
         else:
             print("parameters: No parameter list in this snapshot. Check the endpoint documentation before calling it.")
+        if model["name"] == "alibaba-com/image-search" and {"image_url", "url"} <= props.keys():
+            print("Send exactly one: image_url (public JPG or PNG up to 5 MB) or url (Alibaba.com product link).")
         if required:
             print("Required inputs:", ", ".join(required))
             for key in required:

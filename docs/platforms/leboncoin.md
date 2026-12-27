@@ -12,7 +12,7 @@ Call 2 Leboncoin endpoints through SandBase with one API key: no separate accoun
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "leboncoin/listing"}'
+  -d '{"model": "leboncoin/listing", "listing_id": 3334646864}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

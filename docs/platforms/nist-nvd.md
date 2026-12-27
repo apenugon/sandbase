@@ -13,7 +13,7 @@ Call 3 NIST NVD endpoints through SandBase with one API key: no separate account
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "nvd/cve"}'
+  -d '{"model": "nvd/cve", "cve_id": "CVE-2025-0282"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

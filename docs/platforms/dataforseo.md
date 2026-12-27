@@ -158,7 +158,7 @@ Call 148 DataForSEO endpoints through SandBase with one API key: no separate acc
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live"}'
+  -d '{"model": "dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live", "keywords": ["chatgpt", "seo tools"], "location_code": 2840, "language_code": "en"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

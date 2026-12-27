@@ -129,6 +129,25 @@ class ModelPathTests(unittest.TestCase):
 
 
 class RequiredInputsTest(unittest.TestCase):
+    def test_documented_alternatives_are_not_individually_required(self):
+        from build_catalog import sample_body
+        props = {"image_url": {"type": "string"}, "url": {"type": "string"},
+                 "limit": {"type": "integer", "minimum": 1}}
+        rec = {"type": "api", "input_schema": {"required": [], "properties": props}}
+        for body in ({"image_url": "https://example.org/image.png"}, {"url": "product", "limit": 2}):
+            rec["readme"] = "curl -d '" + json.dumps(body) + "'"
+            self.assertEqual(sample_body(rec), body)
+        for bad in ({"other": 2}, {"limit": False}, {"limit": 0}, {"image_url": "<image_url>"}):
+            rec["readme"] = "curl -d '" + json.dumps({"url": "x", **bad}) + "'"
+            self.assertEqual(sample_body(rec), {})
+        rec["examples"] = [{"input": {}}]
+        props["targets"] = {"type": "array", "items": {"type": "object"}}
+        body = {"targets": [{"domain": "example.org"}]}
+        rec["readme"] = "curl -d '" + json.dumps(body) + "'"
+        self.assertEqual(sample_body(rec), body)
+        rec["examples"] = [{"input": {"url": "preferred"}}]
+        self.assertEqual(sample_body(rec), {"url": "preferred"})
+
     def test_bing_image_example_and_readme_stay_in_sync(self):
         from build_catalog import build_record, sample_body
         old = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg"

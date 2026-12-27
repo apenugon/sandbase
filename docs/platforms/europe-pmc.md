@@ -14,7 +14,7 @@ Call 4 Europe PMC endpoints through SandBase with one API key: no separate accou
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "europepmc/annotations"}'
+  -d '{"model": "europepmc/annotations", "id": "PMC3257301"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

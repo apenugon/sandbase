@@ -15,7 +15,7 @@ Call 5 Claude Help Center endpoints through SandBase with one API key: no separa
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "claude-help/get-article"}'
+  -d '{"model": "claude-help/get-article", "path": "/en/articles/7996845-what-are-some-things-i-can-use-claude-for"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

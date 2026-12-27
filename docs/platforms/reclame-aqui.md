@@ -17,7 +17,7 @@ Call 7 Reclame Aqui endpoints through SandBase with one API key: no separate acc
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "reclame-aqui/company"}'
+  -d '{"model": "reclame-aqui/company", "shortname": "magazine-luiza-loja-online"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -23,7 +23,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "trustpilot/company-review-summary"}'
+  -d '{"model": "trustpilot/company-review-summary", "domain": "www.nike.com"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('trustpilot/company-review-summary', {})
+result = SandBase().run('trustpilot/company-review-summary', {'domain': 'www.nike.com'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("trustpilot/company-review-summary", {});
+const result = await new SandBase().run("trustpilot/company-review-summary", {
+  "domain": "www.nike.com"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +68,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "trustpilot/company-review-summary", sandbase.Params{})
+	result, err := c.Run(ctx, "trustpilot/company-review-summary", sandbase.Params{
+		"domain": "www.nike.com",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

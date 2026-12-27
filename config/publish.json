@@ -13,5 +13,9 @@
   },
   "public_media_hosts": [
     "static.sandbase.ai"
-  ]
+  ],
+  "quickstart_images": {
+    "google/lens": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/500px-Camponotus_flavomarginatus_ant.jpg",
+    "channel3/image-search": "https://s.alicdn.com/@sc04/kf/H9783cf64e5af453f8bc3c3925cfb28f3I.jpg"
+  }
 }

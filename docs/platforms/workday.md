@@ -11,7 +11,7 @@ Call 1 Workday endpoints through SandBase with one API key: no separate account,
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "workday-jobs/get-job"}'
+  -d '{"model": "workday-jobs/get-job", "url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Mercer-Island/Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

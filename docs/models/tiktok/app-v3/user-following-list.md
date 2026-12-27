@@ -24,7 +24,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tiktok/app-v3/user-following-list"}'
+  -d '{"model": "tiktok/app-v3/user-following-list", "user_id": "7486586574684881927", "sec_user_id": "MS4wLjABAAAA0lKrE0cVLLZCnVil-n-YEZlOoik9oeO3zOYQ08dqOEOw2pRSXWJdcSFw7lZeZcSP", "count": 20, "min_time": 0}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -32,7 +32,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tiktok/app-v3/user-following-list', {})
+result = SandBase().run('tiktok/app-v3/user-following-list', {'user_id': '7486586574684881927', 'sec_user_id': 'MS4wLjABAAAA0lKrE0cVLLZCnVil-n-YEZlOoik9oeO3zOYQ08dqOEOw2pRSXWJdcSFw7lZeZcSP', 'count': 20, 'min_time': 0})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,12 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("tiktok/app-v3/user-following-list", {});
+const result = await new SandBase().run("tiktok/app-v3/user-following-list", {
+  "user_id": "7486586574684881927",
+  "sec_user_id": "MS4wLjABAAAA0lKrE0cVLLZCnVil-n-YEZlOoik9oeO3zOYQ08dqOEOw2pRSXWJdcSFw7lZeZcSP",
+  "count": 20,
+  "min_time": 0
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -67,7 +72,12 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "tiktok/app-v3/user-following-list", sandbase.Params{})
+	result, err := c.Run(ctx, "tiktok/app-v3/user-following-list", sandbase.Params{
+		"user_id": "7486586574684881927",
+		"sec_user_id": "MS4wLjABAAAA0lKrE0cVLLZCnVil-n-YEZlOoik9oeO3zOYQ08dqOEOw2pRSXWJdcSFw7lZeZcSP",
+		"count": 20,
+		"min_time": 0,
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

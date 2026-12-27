@@ -11,7 +11,7 @@ Call 1 BOSS Zhipin endpoints through SandBase with one API key: no separate acco
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "boss-zhipin/recommend-jobs"}'
+  -d '{"model": "boss-zhipin/recommend-jobs", "city": "100010000"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

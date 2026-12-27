@@ -13,7 +13,7 @@ Call 3 Sketchfab endpoints through SandBase with one API key: no separate accoun
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sketchfab/get-model"}'
+  -d '{"model": "sketchfab/get-model", "uid": "9aea3b516d3e4e169710049b32282670"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

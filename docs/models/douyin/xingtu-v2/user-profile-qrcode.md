@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/xingtu-v2/user-profile-qrcode"}'
+  -d '{"model": "douyin/xingtu-v2/user-profile-qrcode", "core_user_id": "1113181577281568"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/xingtu-v2/user-profile-qrcode', {})
+result = SandBase().run('douyin/xingtu-v2/user-profile-qrcode', {'core_user_id': '1113181577281568'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("douyin/xingtu-v2/user-profile-qrcode", {});
+const result = await new SandBase().run("douyin/xingtu-v2/user-profile-qrcode", {
+  "core_user_id": "1113181577281568"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +68,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "douyin/xingtu-v2/user-profile-qrcode", sandbase.Params{})
+	result, err := c.Run(ctx, "douyin/xingtu-v2/user-profile-qrcode", sandbase.Params{
+		"core_user_id": "1113181577281568",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

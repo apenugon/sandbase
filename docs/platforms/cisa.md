@@ -20,7 +20,7 @@ Call 10 CISA endpoints through SandBase with one API key: no separate account, o
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "cisa-kev/aa-advisory"}'
+  -d '{"model": "cisa-kev/aa-advisory", "advisory_id": "AA26-293A"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

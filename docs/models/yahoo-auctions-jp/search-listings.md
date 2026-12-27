@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "yahoo-auctions-jp/search-listings"}'
+  -d '{"model": "yahoo-auctions-jp/search-listings", "sort": "new", "limit": 5, "order": "a", "query": "Nintendo Switch", "offset": 1, "condition": "new", "max_price": 50000, "min_price": 1000}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('yahoo-auctions-jp/search-listings', {})
+result = SandBase().run('yahoo-auctions-jp/search-listings', {'sort': 'new', 'limit': 5, 'order': 'a', 'query': 'Nintendo Switch', 'offset': 1, 'condition': 'new', 'max_price': 50000, 'min_price': 1000})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,16 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("yahoo-auctions-jp/search-listings", {});
+const result = await new SandBase().run("yahoo-auctions-jp/search-listings", {
+  "sort": "new",
+  "limit": 5,
+  "order": "a",
+  "query": "Nintendo Switch",
+  "offset": 1,
+  "condition": "new",
+  "max_price": 50000,
+  "min_price": 1000
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +75,16 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "yahoo-auctions-jp/search-listings", sandbase.Params{})
+	result, err := c.Run(ctx, "yahoo-auctions-jp/search-listings", sandbase.Params{
+		"sort": "new",
+		"limit": 5,
+		"order": "a",
+		"query": "Nintendo Switch",
+		"offset": 1,
+		"condition": "new",
+		"max_price": 50000,
+		"min_price": 1000,
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

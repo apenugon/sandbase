@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "amazon-de/product"}'
+  -d '{"model": "amazon-de/product", "asin": "B07CNDW1TW"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('amazon-de/product', {})
+result = SandBase().run('amazon-de/product', {'asin': 'B07CNDW1TW'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("amazon-de/product", {});
+const result = await new SandBase().run("amazon-de/product", {
+  "asin": "B07CNDW1TW"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +70,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "amazon-de/product", sandbase.Params{})
+	result, err := c.Run(ctx, "amazon-de/product", sandbase.Params{
+		"asin": "B07CNDW1TW",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

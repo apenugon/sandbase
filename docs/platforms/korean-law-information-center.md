@@ -13,7 +13,7 @@ Call 3 Korean Law Information Center endpoints through SandBase with one API key
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "korea-law/law"}'
+  -d '{"model": "korea-law/law", "articles": ["60"], "name": "근로기준법"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

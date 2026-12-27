@@ -27,7 +27,7 @@ Call 17 Companies House endpoints through SandBase with one API key: no separate
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "companies-house/advanced-search"}'
+  -d '{"model": "companies-house/advanced-search", "name_includes": "TESCO"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

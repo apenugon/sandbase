@@ -24,12 +24,14 @@ Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == 
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Use either `image_url` (a public JPG or PNG up to 5 MB) or `url` (an Alibaba.com product link). Send exactly one.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba-com/image-search"}'
+  -d '{"model": "alibaba-com/image-search", "image_url": "https://s.alicdn.com/@sc04/kf/H9783cf64e5af453f8bc3c3925cfb28f3I.jpg"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -37,7 +39,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba-com/image-search', {})
+result = SandBase().run('alibaba-com/image-search', {'image_url': 'https://s.alicdn.com/@sc04/kf/H9783cf64e5af453f8bc3c3925cfb28f3I.jpg'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -46,7 +48,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("alibaba-com/image-search", {});
+const result = await new SandBase().run("alibaba-com/image-search", {
+  "image_url": "https://s.alicdn.com/@sc04/kf/H9783cf64e5af453f8bc3c3925cfb28f3I.jpg"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -72,7 +76,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "alibaba-com/image-search", sandbase.Params{})
+	result, err := c.Run(ctx, "alibaba-com/image-search", sandbase.Params{
+		"image_url": "https://s.alicdn.com/@sc04/kf/H9783cf64e5af453f8bc3c3925cfb28f3I.jpg",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

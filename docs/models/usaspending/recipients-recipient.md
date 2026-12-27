@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "usaspending/recipients-recipient"}'
+  -d '{"model": "usaspending/recipients-recipient", "recipient_id": "6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('usaspending/recipients-recipient', {})
+result = SandBase().run('usaspending/recipients-recipient', {'recipient_id': '6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("usaspending/recipients-recipient", {});
+const result = await new SandBase().run("usaspending/recipients-recipient", {
+  "recipient_id": "6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +70,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "usaspending/recipients-recipient", sandbase.Params{})
+	result, err := c.Run(ctx, "usaspending/recipients-recipient", sandbase.Params{
+		"recipient_id": "6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

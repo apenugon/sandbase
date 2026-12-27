@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ashby/job"}'
+  -d '{"model": "ashby/job", "board": "ashby", "job_id": "38281574-0880-473a-a4f1-bfbb7eedfa18"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ashby/job', {})
+result = SandBase().run('ashby/job', {'board': 'ashby', 'job_id': '38281574-0880-473a-a4f1-bfbb7eedfa18'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("ashby/job", {});
+const result = await new SandBase().run("ashby/job", {
+  "board": "ashby",
+  "job_id": "38281574-0880-473a-a4f1-bfbb7eedfa18"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +71,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "ashby/job", sandbase.Params{})
+	result, err := c.Run(ctx, "ashby/job", sandbase.Params{
+		"board": "ashby",
+		"job_id": "38281574-0880-473a-a4f1-bfbb7eedfa18",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

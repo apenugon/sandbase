@@ -14,7 +14,7 @@ Call 4 Amazon Brazil endpoints through SandBase with one API key: no separate ac
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "amazon-br/offer"}'
+  -d '{"model": "amazon-br/offer", "asin": "B09B8VGCR8"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
