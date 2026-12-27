@@ -13,6 +13,8 @@ npm ci
 npm run build
 ```
 
+[Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
+
 Save the following example as `example.mjs` in that directory, then run `node example.mjs`. In an existing TypeScript project, you can instead copy [`src/index.ts`](src/index.ts) to `sandbase.ts` and import `./sandbase.js` using your project's TypeScript build.
 
 For production, pin the repository to a reviewed commit. For other ways to use SandBase, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) or [CLI / MCP](https://github.com/sandbaseai/cli).
@@ -29,14 +31,20 @@ const sb = new SandBase();
 // Any capability, sync or async: run() resolves with the finished result
 const r = await sb.run("exa/search", { query: "AI agents", numResults: 3 });
 console.log(r.output ?? r.outputs);
+```
 
-// Async without blocking
+## Optional video generation
+
+Running this separate example creates a billable video job. [Check the video price and inputs](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.5%2Ftext-to-video#inspect) first. Save it as `video.mjs` next to `example.mjs` and run `node video.mjs` only if you want a video.
+
+```js
+import { SandBase } from "./dist/index.js";
+
+const sb = new SandBase();
 const job = await sb.submit("bytedance/seedance/2.5/text-to-video", { prompt: "a cat surfing", duration: 4 });
 const video = await sb.wait(job.id, { timeoutMs: 900_000 });
 console.log(video.outputs?.[0]?.url, await sb.cost(job.id));
 ```
-
-Calls execute real work and may use your balance. Inspect the model's current schema and price before running examples.
 
 ## Timeouts and errors
 

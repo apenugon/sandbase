@@ -21,19 +21,31 @@ This checks authentication without starting a model run. For HTTP 401, check the
 
 ### Run one example at a time
 
-Reuse `sb` in the same Python session. Review current prices before running these examples. The video example creates a separate billable job.
+[Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
+
+Reuse `sb` in the same Python session.
 
 ```python
 # Any capability, sync or async: run() returns the finished result
 r = sb.run("exa/search", query="AI agents", numResults=3)
 print(r.get("output", r.get("outputs")))
+```
 
-# Async without blocking
+### Optional video generation
+
+Running this block creates a separate billable video job. [Check the video price and inputs](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.5%2Ftext-to-video#inspect) first.
+
+```python
 job = sb.submit("bytedance/seedance/2.5/text-to-video", prompt="a cat surfing", duration=4)
 video = sb.wait(job["id"], timeout=900)
 print(video["outputs"][0]["url"], sb.cost(job["id"])["cost"])
+```
 
-# LLM (OpenAI-compatible)
+### Optional chat request
+
+This sends a separate prompt and can consume credits. [Check token pricing](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.1-sol#inspect) first.
+
+```python
 print(sb.chat("openai/gpt-6.1-sol", [{"role": "user", "content": "Hi"}])["choices"][0]["message"]["content"])
 ```
 
