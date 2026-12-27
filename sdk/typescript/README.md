@@ -58,3 +58,13 @@ const run = await sb.invokeService("svc_...", "What is 7+7?");   // run.output i
 ## Sandboxes
 
 Use the official E2B SDK (`npm install e2b`) with `E2B_API_URL=https://sandbox.sandbase.ai`, `E2B_DOMAIN=sandbox.sandbase.ai` and your SandBase key as `E2B_API_KEY`. See [`examples/sandbox/typescript`](../../examples/sandbox/typescript/hello-sandbox.mjs).
+
+## Diagnose an HTTP failure
+
+Check `status` on `SandBaseError`. For support, record the UTC time and `requestId` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retryAfterSeconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
+
+- **402** — Check the exact model ID, current pricing and workspace eligibility.
+- **429** — Observe the rate limit and any server-provided delay.
+- **503** — Check run history before resubmitting work. A failed response does not guarantee that a submission was never accepted.
+
+HTTP errors use a short message. Read `body` explicitly for response details and keep it private. The body is non-enumerable and omitted from JSON serialization. The SDK does not automatically repeat the failed submission. [Troubleshoot a free chat request](../../docs/guides/free-chat.md#read-the-diagnostic-report).

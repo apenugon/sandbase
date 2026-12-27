@@ -14,6 +14,8 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -45,18 +47,35 @@ func (r *RunResult) Done() bool {
 	return false
 }
 
+var httpHints = map[int]string{
+	400: "Check the input schema.",
+	401: "Check your API key and workspace.",
+	402: "Check the exact model ID, pricing and workspace eligibility.",
+	429: "Wait for the rate limit to reset.",
+	503: "Service unavailable. Check run history before resubmitting.",
+}
+
+var requestIDPattern = regexp.MustCompile(`^[a-fA-F0-9-]{16,64}$`)
+var retryDelayPattern = regexp.MustCompile(`^[0-9]{1,9}$`)
+
 // Error is returned for non-2xx responses and failed runs.
 type Error struct {
-	StatusCode int
-	Body       string
-	Run        *RunResult
+	StatusCode        int
+	RequestID         string
+	RetryAfterSeconds *int
+	Body              string `json:"-"`
+	Run               *RunResult
 }
 
 func (e *Error) Error() string {
 	if e.Run != nil {
 		return fmt.Sprintf("sandbase: run %s %s: %s", e.Run.ID, e.Run.Status, string(e.Run.Error))
 	}
-	return fmt.Sprintf("sandbase: HTTP %d: %s", e.StatusCode, e.Body)
+	message := fmt.Sprintf("sandbase: HTTP %d", e.StatusCode)
+	if hint := httpHints[e.StatusCode]; hint != "" {
+		message += ": " + hint
+	}
+	return message
 }
 
 // Client calls the SandBase API.
@@ -116,7 +135,15 @@ func (c *Client) DoWithHeaders(ctx context.Context, method, path string, headers
 		return err
 	}
 	if resp.StatusCode >= 300 {
-		return &Error{StatusCode: resp.StatusCode, Body: string(raw)}
+		failure := &Error{StatusCode: resp.StatusCode, Body: string(raw)}
+		if id := resp.Header.Get("X-Request-ID"); requestIDPattern.MatchString(id) && id != c.APIKey {
+			failure.RequestID = id
+		}
+		if delay := resp.Header.Get("Retry-After"); retryDelayPattern.MatchString(delay) {
+			seconds, _ := strconv.Atoi(delay)
+			failure.RetryAfterSeconds = &seconds
+		}
+		return failure
 	}
 	if out == nil || len(raw) == 0 {
 		return nil

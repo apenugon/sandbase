@@ -97,3 +97,46 @@ func TestServerTimeoutStopsPolling(t *testing.T) {
 		t.Fatalf("expected a terminal timeout after one poll, got run=%+v err=%v", run, err)
 	}
 }
+
+func TestHTTPDiagnostics(t *testing.T) {
+	for _, tc := range []struct {
+		id, delay string
+		valid     bool
+	}{
+		{"102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", true},
+		{"unexpected response", "-1", false},
+		{"aaaaaaaaaaaaaaaa", "tomorrow", false},
+	} {
+		var calls int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			atomic.AddInt32(&calls, 1)
+			w.Header().Set("X-Request-ID", tc.id)
+			w.Header().Set("Retry-After", tc.delay)
+			w.WriteHeader(503)
+			_, _ = w.Write([]byte("private-response"))
+		}))
+		client, _ := NewClient("aaaaaaaaaaaaaaaa")
+		client.BaseURL = srv.URL
+		err := client.Do(context.Background(), "POST", "/v1/run", nil, nil)
+		srv.Close()
+		failure, ok := err.(*Error)
+		if !ok || failure.StatusCode != 503 || failure.Body != "private-response" || atomic.LoadInt32(&calls) != 1 {
+			t.Fatal("missing failure or unexpected retry")
+		}
+		if failure.Error() != "sandbase: HTTP 503: Service unavailable. Check run history before resubmitting." {
+			t.Fatal("unexpected public message")
+		}
+		if tc.valid {
+			if failure.RequestID != tc.id || failure.RetryAfterSeconds == nil || *failure.RetryAfterSeconds != 0 {
+				t.Fatal("lost response headers")
+			}
+		} else if failure.RequestID != "" || failure.RetryAfterSeconds != nil {
+			t.Fatal("unexpected metadata")
+		}
+		raw, _ := json.Marshal(failure)
+		var fields map[string]any
+		if json.Unmarshal(raw, &fields) != nil || fields["Body"] != nil {
+			t.Fatal("serialized raw body")
+		}
+	}
+}

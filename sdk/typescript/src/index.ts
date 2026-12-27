@@ -30,10 +30,21 @@ export interface WaitOptions {
   maxIntervalMs?: number;
 }
 
+const httpHints: Partial<Record<number, string>> = {
+  400: "Check the input schema.",
+  401: "Check your API key and workspace.",
+  402: "Check the exact model ID, pricing and workspace eligibility.",
+  429: "Wait for the rate limit to reset.",
+  503: "Service unavailable. Check run history before resubmitting.",
+};
+
 export class SandBaseError extends Error {
-  constructor(message: string, public status?: number, public body?: unknown) {
+  constructor(message: string, public status?: number, public body?: unknown,
+              public requestId?: string, public retryAfterSeconds?: number) {
     super(message);
     this.name = "SandBaseError";
+    // Keep the raw response available for explicit handling, outside normal logs.
+    Object.defineProperty(this, "body", { enumerable: false });
   }
 }
 
@@ -83,7 +94,15 @@ export class SandBase {
       } catch {
         /* keep text */
       }
-      if (!res.ok) throw new SandBaseError(`HTTP ${res.status}: ${text.slice(0, 500)}`, res.status, parsed);
+      if (!res.ok) {
+        const id = res.headers.get("X-Request-ID") ?? "";
+        const requestId = /^[a-fA-F0-9-]{16,64}$/.test(id) && id !== this.apiKey ? id : undefined;
+        const delay = res.headers.get("Retry-After") ?? "";
+        const seconds = /^[0-9]{1,9}$/.test(delay) ? Number(delay) : undefined;
+        const hint = httpHints[res.status];
+        const message = `HTTP ${res.status}` + (hint ? ": " + hint : "");
+        throw new SandBaseError(message, res.status, parsed, requestId, seconds);
+      }
       return parsed as T;
     } catch (error) {
       if (controller.signal.aborted)

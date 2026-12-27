@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -24,11 +25,23 @@ DEFAULT_BASE_URL = "https://api.sandbase.ai"
 TERMINAL_STATUSES = frozenset({"completed", "succeeded", "failed", "timeout", "cancelled", "canceled"})
 
 
+_HTTP_HINTS = {
+    400: "Check the input schema.",
+    401: "Check your API key and workspace.",
+    402: "Check the exact model ID, pricing and workspace eligibility.",
+    429: "Wait for the rate limit to reset.",
+    503: "Service unavailable. Check run history before resubmitting.",
+}
+
+
 class SandBaseError(RuntimeError):
     """Raised for HTTP errors, failed runs and timeouts."""
 
-    def __init__(self, message: str, status: int | None = None, body: Any = None):
+    def __init__(self, message: str, status: int | None = None, body: Any = None,
+                 *, request_id: str | None = None, retry_after_seconds: int | None = None):
         super().__init__(message)
+        self.request_id = request_id
+        self.retry_after_seconds = retry_after_seconds
         self.status = status
         self.body = body
 
@@ -66,7 +79,17 @@ class SandBase:
                 parsed = json.loads(raw)
             except ValueError:
                 parsed = raw.decode(errors="replace")
-            raise SandBaseError(f"HTTP {exc.code}: {str(parsed)[:500]}", exc.code, parsed) from None
+            headers = exc.headers or {}
+            request_id = headers.get("X-Request-ID", "")
+            if not re.fullmatch(r"[a-fA-F0-9-]{16,64}", request_id) or request_id == self.api_key:
+                request_id = None
+            delay = headers.get("Retry-After", "")
+            seconds = int(delay) if re.fullmatch(r"[0-9]{1,9}", delay) else None
+            message = f"HTTP {exc.code}"
+            if exc.code in _HTTP_HINTS:
+                message += ": " + _HTTP_HINTS[exc.code]
+            raise SandBaseError(message, exc.code, parsed, request_id=request_id,
+                                retry_after_seconds=seconds) from None
         return json.loads(raw) if raw else None
 
     # ------------------------------------------------------------------ runs

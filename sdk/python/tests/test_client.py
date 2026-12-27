@@ -51,6 +51,24 @@ class ClientTests(unittest.TestCase):
                 self.assertEqual(caught.exception.status, 400)
                 self.assertEqual(caught.exception.body, expected)
 
+    def test_http_diagnostics(self):
+        client = SandBase(api_key="aaaaaaaaaaaaaaaa", base_url="https://example.test")
+        for rid, delay, valid in [("102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", True),
+                                  ("unexpected response", "-1", False),
+                                  ("aaaaaaaaaaaaaaaa", "tomorrow", False)]:
+            headers = {"X-Request-ID": rid, "Retry-After": delay}
+            error = HTTPError(client.base_url, 503, "ignored", headers, io.BytesIO(b"private-response"))
+            with patch("urllib.request.urlopen", side_effect=error) as http, self.assertRaises(SandBaseError) as caught:
+                client.request("POST", "/v1/run")
+            http.assert_called_once()
+            failure = caught.exception
+            self.assertEqual(failure.body, "private-response")
+            self.assertEqual(failure.status, 503)
+            self.assertEqual(failure.request_id, rid if valid else None)
+            self.assertEqual(failure.retry_after_seconds, 0 if valid else None)
+            self.assertIn("Service unavailable", str(failure))
+            self.assertNotIn("private-response", str(failure))
+
     def test_empty_response(self):
         with patch("urllib.request.urlopen", return_value=Response(None)):
             self.assertIsNone(self.client.request("DELETE", "/v1/example"))

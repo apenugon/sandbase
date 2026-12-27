@@ -60,3 +60,13 @@ Example: `AGENT_ID=agt_... go run ./examples/agent "your task"` (omit `AGENT_ID`
 Sandboxes: there is no official E2B Go SDK. Use the E2B Python or JavaScript SDK, or call the control API at `https://sandbox.sandbase.ai` with header `X-API-Key`.
 
 For website, API and AI-tool setup, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart). Calls may use your balance; inspect current inputs and prices before executing examples. `SANDBASE_BASE_URL` is the origin `https://api.sandbase.ai`, without `/v1`; the SDK adds the version prefix.
+
+## Diagnose an HTTP failure
+
+Check `StatusCode` on `*sandbase.Error`. For support, record the UTC time and `RequestID` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `RetryAfterSeconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
+
+- **402** — Check the exact model ID, current pricing and workspace eligibility.
+- **429** — Observe the rate limit and any server-provided delay.
+- **503** — Check run history before resubmitting work. A failed response does not guarantee that a submission was never accepted.
+
+HTTP errors use a short message. Read `Body` explicitly for response details and keep it private. Use keyed struct literals when constructing errors. The new fields change positional literals and JSON serialization now omits the body. The SDK does not automatically repeat the failed submission. [Troubleshoot a free chat request](../../docs/guides/free-chat.md#read-the-diagnostic-report).
