@@ -2,12 +2,18 @@
 
 No dependencies beyond the standard library. Go 1.21+.
 
+In a new project, run `go mod init example.com/my-sandbase-app` first.
+
 ```bash
-# In a new project, first run: go mod init example.com/my-sandbase-app
-go get github.com/sandbaseai/sandbase/sdk/go
-# Bash
-read -rs -p "SandBase API key: " SANDBASE_API_KEY
-export SANDBASE_API_KEY
+go get github.com/sandbaseai/sandbase/sdk/go@v0.2.0
+```
+
+Upgrading from v0.1.0? Use keyed `sandbase.Error` literals. HTTP error messages and JSON now omit the raw body. See [error handling](#diagnose-an-http-failure) for the new fields. A run with status `timeout` now returns an error.
+
+In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
+
+```bash
+printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
 ```
 
 [Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.

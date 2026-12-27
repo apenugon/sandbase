@@ -7,8 +7,10 @@ No runtime dependencies. Node.js 18+ (use a currently supported LTS release), De
 `@sandbaseai/sdk` is not published to npm yet. Clone and build the client:
 
 ```bash
-git clone https://github.com/sandbaseai/sandbase.git
-cd sandbase/sdk/typescript
+git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
+cd sandbase
+git sparse-checkout set sdk/typescript
+cd sdk/typescript
 npm ci
 npm run build
 ```
@@ -19,10 +21,10 @@ Save the following example as `example.mjs` in that directory, then run `node ex
 
 For production, pin the repository to a reviewed commit. For other ways to use SandBase, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) or [CLI / MCP](https://github.com/sandbaseai/cli).
 
+In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
+
 ```bash
-# Bash
-read -rs -p "SandBase API key: " SANDBASE_API_KEY
-export SANDBASE_API_KEY
+printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
 ```
 
 ```js

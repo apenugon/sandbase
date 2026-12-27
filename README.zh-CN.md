@@ -61,6 +61,16 @@ python3 examples/python/import_catalog.py --show exa/search
 
 运行异步任务时，[curl 示例](examples/curl/run.sh) 会打印任务 ID。连接中断后，用 `./examples/curl/run.sh --resume RUN_ID` 查询原任务，避免重新提交和重复计费。
 
+## 在 Bash 或 Zsh 中设置 API 密钥
+
+先单独运行下面这行命令，再按提示粘贴[密钥](https://www.sandbase.ai/console/keys)并回车。输入时不显示字符。请在同一终端运行后续示例。
+
+```bash
+printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
+```
+
+遇到 HTTP 401 时，[检查密钥来源](https://sandbaseai.github.io/cli/zh/api-key/#source)。
+
 ## 一次调用，拥有你的个人 Agent
 
 创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->4,500+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
@@ -107,8 +117,6 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 在 [sandbase.ai/console](https://www.sandbase.ai/console) 获取 key 后，就可以调用任意模型或 API：
 
 ```bash
-export SANDBASE_API_KEY=sk-...
-
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \

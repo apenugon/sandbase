@@ -1,12 +1,20 @@
 # sandbase (Python)
 
-Standard library only, Python 3.9+.
+Standard library only, Python 3.9+. From a new directory, download just the SDK and install it in an isolated environment on macOS or Linux. If you already have a full checkout, start at the virtual environment step from the repository root.
 
 ```bash
-pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
-# Bash reads the key without saving it in shell history.
-read -rs -p "SandBase API key: " SANDBASE_API_KEY
-export SANDBASE_API_KEY
+git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
+cd sandbase
+git sparse-checkout set sdk/python
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install ./sdk/python
+```
+
+In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
+
+```bash
+printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
 ```
 
 ```python
