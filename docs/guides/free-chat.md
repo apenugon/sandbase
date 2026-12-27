@@ -24,6 +24,12 @@ python3 examples/python/check_free_chat.py --send
 
 For a separate streaming test, add `--stream`. To test the other listed model, add `--model deepseek/deepseek-v4.1-flash-1214:free`. Each invocation with `--send` makes one request.
 
+## Read the diagnostic report
+
+On failure, `next_step` explains what to check. For example, `"status": 503` means the service was unavailable for that request. Keep the same `:free` ID if you try again later. A 503 does not tell you whether a zero-balance account would pass a billing check.
+
+[Status guide](https://sandbaseai.github.io/cli/free-models/#status) · [中文状态码说明](https://sandbaseai.github.io/cli/zh/free-models/#status)
+
 | Result | What to do |
 |---|---|
 | 200 and `verified` | The reply was 42. For streaming, the script also received the completion marker. This verifies only that request and workspace. |

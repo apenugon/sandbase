@@ -34,12 +34,25 @@ class FreeChatTests(unittest.TestCase):
             return report
 
     def test_status_and_redaction(self):
-        for status in (401, 402, 429, 503):
+        for status, hint in [(401, "API key"), (402, ":free"), (429, "rate limit"),
+                             (503, "Service unavailable"), (500, "HTTP status")]:
             report = self.probe(status, b"private-test-value")
             self.assertEqual(report["status"], status)
             self.assertIn("request_id", report)
             self.assertEqual(report["result"], "http_error")
+            self.assertIn(hint, report["next_step"])
         self.assertNotIn("request_id", self.probe(402, b"", request_id="private-test-value"))
+
+    def test_guidance_does_not_leak_network_errors(self):
+        with patch.object(chat.http.client, "HTTPSConnection") as factory:
+            conn = factory.return_value
+            conn.request.side_effect = TimeoutError("private-test-value")
+            report = chat.check(chat.MODELS[0], False, "private-test-value")
+            self.assertEqual(report["result"], "network_error")
+            self.assertIn("connectivity", report["next_step"])
+            self.assertNotIn("private-test-value", json.dumps(report))
+            conn.request.assert_called_once()
+            conn.close.assert_called_once()
 
     def test_success_requires_expected_content(self):
         self.assertEqual(self.probe(200, b'{"choices":[{"message":{"content":"42"}}]}')["result"], "verified")
@@ -48,6 +61,6 @@ class FreeChatTests(unittest.TestCase):
 
     def test_stream_requires_complete_answer(self):
         events = b'data: {"choices":[{"delta":{"content":"4"}}]}\n\ndata: {"choices":[{"delta":{"content":"2"}}]}\n\n'
-        self.assertNotEqual(self.probe(200, events, True)["result"], "verified")
+        self.assertIn("[DONE]", self.probe(200, events, True)["next_step"])
         self.assertEqual(self.probe(200, events + b"data: [DONE]\n", True)["result"], "verified")
         self.assertNotEqual(self.probe(200, events + b'data: {"error":{}}\n\ndata: [DONE]\n', True)["result"], "verified")
