@@ -238,6 +238,19 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("one task at a time", self.invoke("--search", "图片放大 视频放大").stderr)
         self.assertIn("Remove --price-sort", self.invoke("--search", "图片放大", "--price-sort", "input").stderr)
 
+    def test_required_inputs_and_missing_schema(self):
+        record = self.script.parents[2] / "missing.json"
+        record.write_text(json.dumps({"name": "exa/search", "input_schema": {
+            "properties": {"query": {}, "limit": {}}, "required": ["query"], "anyOf": [{}]}}))
+        output = self.invoke("--show", "exa/search").stdout
+        self.assertIn("Required inputs: query", output)
+        self.assertIn("query*, limit", output)
+        self.assertIn("Additional rules", output)
+        record.write_text(json.dumps({"name": "exa/search"}))
+        output = self.invoke("--show", "exa/search").stdout
+        self.assertIn("No parameter list", output)
+        self.assertNotIn("parameters: \n", output)
+
     def test_typo_suggestions_keep_free_and_type_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
