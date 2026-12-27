@@ -1,8 +1,12 @@
 """Estimate uncached text costs from the local snapshot. No API key or network."""
 import argparse
 import json
+import re
+import sys
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
 
 TABLE = Path(__file__).resolve().parents[2] / "catalog/text-prices.json"
 
@@ -36,9 +40,41 @@ def compare(models, prompt, completion, query=""):
     return sorted(rows), excluded
 
 
+def parse_link(link):
+    """Read a public calculator link locally. Never request or echo the URL."""
+    url = urlsplit(link.strip())
+    if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
+            or url.path not in ("/cli/text-cost/", "/cli/zh/text-cost/")):
+        raise ValueError
+
+    def fields(value, allowed):
+        pairs = parse_qsl(value, keep_blank_values=True, max_num_fields=len(allowed))
+        if len(dict(pairs)) != len(pairs) or any(key not in allowed for key, _ in pairs):
+            raise ValueError
+        return dict(pairs)
+
+    query = fields(url.query, {"model", "input", "output"})
+    fragment = fields(url.fragment, {"compare", "filter", "catalog"})
+    if not all(re.fullmatch(r"[0-9]{1,9}", query.get(key, "")) for key in ("input", "output")):
+        raise ValueError
+    prompt, completion = int(query["input"]), int(query["output"])
+    validate_counts(prompt, completion)
+    stamp = fragment.get("catalog")
+    if stamp is not None:
+        datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+    if "compare" in fragment:
+        term = fragment.get("filter", "")
+        if fragment["compare"] or not re.fullmatch(r"[A-Za-z0-9._:/-]{0,160}", term):
+            raise ValueError
+        return None, term, prompt, completion, stamp
+    if not query.get("model") or "filter" in fragment:
+        raise ValueError
+    return query["model"], None, prompt, completion, stamp
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", nargs="?", help="exact language model ID")
+    parser.add_argument("model", nargs="?", help="exact model ID or quoted SandBase estimate or comparison link")
     parser.add_argument("--input", type=int, help="uncached text input tokens")
     parser.add_argument("--output", type=int, help="text output tokens")
     parser.add_argument("--list", nargs="?", const="", metavar="FILTER",
@@ -46,6 +82,14 @@ def main():
     parser.add_argument("--compare", nargs="?", const="", metavar="FILTER",
                         help="rank matching models by estimated USD for these token counts")
     args = parser.parse_args()
+    stamp = None
+    if args.model and "://" in args.model:
+        if any(value is not None for value in (args.input, args.output, args.compare, args.list)):
+            parser.error("Use a calculator link by itself without other options.")
+        try:
+            args.model, args.compare, args.input, args.output, stamp = parse_link(args.model)
+        except ValueError:
+            parser.error("Use a quoted SandBase calculator link with valid input and output counts.")
     counts = (args.model, args.input, args.output)
     if args.list is not None:
         if args.compare is not None or any(value is not None for value in counts):
@@ -59,6 +103,8 @@ def main():
         table = json.loads(TABLE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         parser.error("Cannot read catalog/text-prices.json. Use a complete SandBase checkout.")
+    if stamp and stamp != table["generated_at"]:
+        print(f"Snapshot changed. Link: {stamp}. Using local prices from {table['generated_at']}.", file=sys.stderr)
     if args.list is not None:
         query = args.list.strip().casefold()
         matches = [name for name in sorted(table["models"]) if query in name.casefold()]

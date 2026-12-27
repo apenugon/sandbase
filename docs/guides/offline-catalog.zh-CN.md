@@ -111,6 +111,12 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+也可以直接粘贴估算器复制的单个模型链接或比价链接。请用单引号包住完整链接。脚本只读取本地快照，若链接记录的快照时间不同，会提示你。
+
+```sh
+python3 examples/python/estimate_text.py 'https://sandbaseai.github.io/cli/zh/text-cost/?input=32000&output=1000#compare&filter=qwen'
+```
+
 用 `--compare qwen` 按整次请求的估算费用排序，去掉 `qwen` 可以比较全部受支持的模型。结果排除超过已知上下文上限的请求，并标注上限未知的模型。
 
 不知道完整模型 ID 时，用 `--list qwen` 搜索，或用 `--list` 列出所有支持估算的型号。

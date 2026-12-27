@@ -23,6 +23,28 @@ class TextPrices(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(models, 0, 0)
 
+    def test_shared_links(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
+        name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))
+        base = "https://sandbaseai.github.io/cli/"
+        for locale in ("", "zh/"):
+            url = base + locale + "text-cost/?input=10&output=0"
+            for suffix, options in [("&model=" + name, [name]), ("#compare", ["--compare"]),
+                                    ("&model=" + name + "#compare&filter=" + name.replace("/", "%2F"), ["--compare", name])]:
+                actual = subprocess.check_output(command + [url + suffix], text=True)
+                expected = subprocess.check_output(command + options + ["--input", "10", "--output", "0"], text=True)
+                self.assertEqual(actual, expected)
+        old = subprocess.run(command + [url + "#compare&catalog=2020-01-01T00%3A00%3A00Z"], capture_output=True, text=True)
+        self.assertEqual(old.returncode, 0)
+        self.assertIn("Snapshot changed", old.stderr)
+        for bad in [url + "&input=20#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b",
+                    url.replace("github.io", "example.org") + "#compare", url + "#compare&filter=%0Asecret",
+                    url + "#compare&catalog=bad", "https://[broken"]:
+            result = subprocess.run(command + [bad], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(result.stdout)
+            self.assertNotIn("secret", result.stderr)
+
     def test_list_prices(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py"), "--list"]
         ids = sorted(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"])
