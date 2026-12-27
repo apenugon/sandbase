@@ -296,8 +296,17 @@ def main():
             print(json.dumps(rec, indent=2, ensure_ascii=False))
             return
         print(json.dumps({k: rec[k] for k in ("name", "type", "modes", "endpoints", "pricing") if k in rec}, indent=2))
-        props = (rec.get("input_schema") or {}).get("properties", {})
-        print("parameters:", ", ".join(f"{k}{'*' if k in (rec['input_schema'].get('required') or []) else ''}" for k in props))
+        schema = rec.get("input_schema") or {}
+        props = schema.get("properties") or {}
+        required = schema.get("required") or []
+        if props:
+            print("parameters:", ", ".join(f"{k}{'*' if k in required else ''}" for k in props))
+        else:
+            print("parameters: No parameter list in this snapshot. Check the endpoint documentation before calling it.")
+        if required:
+            print("Required inputs:", ", ".join(required))
+        if any(key in schema for key in ("oneOf", "anyOf", "allOf")):
+            print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return
 
     words = a.search.casefold().split() if a.search is not None else []

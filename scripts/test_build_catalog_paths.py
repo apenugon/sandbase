@@ -114,6 +114,15 @@ class ModelPathTests(unittest.TestCase):
         self.assertEqual(details["name"], model_id)
 
 
+class RequiredInputsTest(unittest.TestCase):
+    def test_index_matches_record_requirements(self):
+        index = json.loads((ROOT / "catalog/index.json").read_text())
+        for row in index["models"]:
+            record = json.loads((ROOT / row["record"]).read_text())
+            required = (record.get("input_schema") or {}).get("required") or None
+            self.assertEqual(row.get("required_inputs"), required, row["name"])
+
+
 class AssistantIndexTest(unittest.TestCase):
     def test_record_lookup_in_assistant_index(self):
         import tempfile

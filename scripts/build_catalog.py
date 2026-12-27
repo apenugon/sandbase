@@ -459,6 +459,12 @@ def attach_price_examples(records: dict[str, dict]):
             records[name]["pricing"]["price_examples"] = rows[:48]
 
 
+def required_summary(record: dict) -> dict:
+    """Only expose explicitly required top-level inputs, never infer optionality."""
+    required = (record.get("input_schema") or {}).get("required")
+    return {"required_inputs": required} if required else {}
+
+
 def price_summary(p: dict) -> dict:
     s = {"model": p.get("model")}
     if "per_call" in p:
@@ -1383,6 +1389,7 @@ def main() -> int:
             "description": short(r.get("description", "")), "tags": r.get("tags", []), "modes": r["modes"],
             "endpoint": next(iter(r["endpoints"].values())), "price": price_summary(r["pricing"]),
             **({"status": r["status"]} if r.get("status") else {}),
+            **required_summary(r),
             "record": f"catalog/models/{model_paths[r['name']]}.json",
         } for r in sorted(records.values(), key=lambda r: (r["type"], r["name"]))],
     }
