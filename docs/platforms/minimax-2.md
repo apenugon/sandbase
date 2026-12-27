@@ -1,0 +1,51 @@
+# MiniMax models API: 35 endpoints with pricing and code examples
+
+Call 35 MiniMax models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`minimax/h3-image`](../models/minimax/h3-image.md) | MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed, photorealistic… | from $0.023 to $0.07 per run, depending on parameters |
+| [`minimax/h3-image-highspeed`](../models/minimax/h3-image-highspeed.md) | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt enhancement, aspect ratios… | from $0.039 to $0.13 per run, depending on parameters |
+| [`minimax/h3-image-highspeed/edit`](../models/minimax/h3-image-highspeed/edit.md) | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to 16 reference images… | from $0.051 to $0.142 per run, depending on parameters |
+| [`minimax/h3-image/edit`](../models/minimax/h3-image/edit.md) | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following the instruction… | from $0.029 to $0.076 per run, depending on parameters |
+| [`minimax/h3-max-turbo/image-to-video`](../models/minimax/h3-max-turbo/image-to-video.md) | MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15 second video with… | from $0.125 to $1.2 per run, depending on parameters |
+| [`minimax/h3-max-turbo/text-to-video`](../models/minimax/h3-max-turbo/text-to-video.md) | MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio. | from $0.125 to $1.2 per run, depending on parameters |
+| [`minimax/h3-max-turbo/video-extend`](../models/minimax/h3-max-turbo/video-extend.md) | MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage with native audio. | from $0.025 to $2.4 per run, depending on parameters |
+| [`minimax/h3-max/image-to-video`](../models/minimax/h3-max/image-to-video.md) | MiniMax H3 Max by MiniMax animates a first frame, optionally toward a last frame, into a 5-15 second video with native audio at 480P or… | from $0.25 to $1.2 per run, depending on parameters |
+| [`minimax/h3-max/reference-to-video`](../models/minimax/h3-max/reference-to-video.md) | MiniMax H3 Max by MiniMax generates a 5-15 second video with native audio at 480P or 768P that keeps subjects, motion, and voice… | about $0.4 per call |
+| [`minimax/h3-max/text-to-video`](../models/minimax/h3-max/text-to-video.md) | MiniMax H3 Max by MiniMax turns a text prompt into a 5-15 second video with native audio at 480P or 768P, generating faster than MiniMax H3. | from $0.25 to $1.2 per run, depending on parameters |
+| [`minimax/h3/image-to-video`](../models/minimax/h3/image-to-video.md) | Generate native-stereo 2K video from a first frame and optional last frame with MiniMax H3. | about $0.65 per call |
+| [`minimax/h3/reference-to-video`](../models/minimax/h3/reference-to-video.md) | Generate native-stereo 2K video guided by image, video, and audio references with MiniMax H3. | about $0.65 per call |
+| [`minimax/h3/text-to-video`](../models/minimax/h3/text-to-video.md) | Generate native-stereo 2K video from text with MiniMax H3. | about $0.65 per call |
+| [`minimax/hailuo/2.3-fast/pro/image-to-video`](../models/minimax/hailuo/2.3-fast/pro/image-to-video.md) | MiniMax Hailuo 2.3 Fast Pro by MiniMax animates a still image into a 6-second 1080P video at lower cost and latency than Hailuo 2.3 Pro. | $0.33 per call |
+| [`minimax/hailuo/2.3-fast/standard/image-to-video`](../models/minimax/hailuo/2.3-fast/standard/image-to-video.md) | MiniMax Hailuo 2.3 Fast Standard by MiniMax animates a still image into a 6 or 10 second 768P video at lower cost and latency than Hailuo… | from $0.19 to $0.32 per run, depending on parameters |
+| [`minimax/hailuo/2.3/pro/image-to-video`](../models/minimax/hailuo/2.3/pro/image-to-video.md) | MiniMax Hailuo 2.3 Pro by MiniMax animates a still image into a 6-second 1080P video with realistic motion and expressive characters. | $0.49 per call |
+| [`minimax/hailuo/2.3/pro/text-to-video`](../models/minimax/hailuo/2.3/pro/text-to-video.md) | MiniMax Hailuo 2.3 Pro by MiniMax turns a text prompt into a 6-second 1080P video with realistic motion and strong prompt following. | $0.49 per call |
+| [`minimax/hailuo/2.3/standard/image-to-video`](../models/minimax/hailuo/2.3/standard/image-to-video.md) | MiniMax Hailuo 2.3 Standard by MiniMax animates a still image into a 6 or 10 second 768P video with realistic motion. | from $0.28 to $0.56 per run, depending on parameters |
+| [`minimax/hailuo/2.3/standard/text-to-video`](../models/minimax/hailuo/2.3/standard/text-to-video.md) | MiniMax Hailuo 2.3 Standard by MiniMax turns a text prompt into a 6 or 10 second 768P video with realistic motion. | from $0.28 to $0.56 per run, depending on parameters |
+| [`minimax/minimax-music`](../models/minimax/minimax-music.md) | MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice of a reference song… | from $0.035 per run, depending on parameters |
+| [`minimax/music/2.5`](../models/minimax/music/2.5.md) | MiniMax Music 2.5 composes a full song with vocals and accompaniment from a style prompt and lyrics, or an instrumental track without… | from $0.15 per run, depending on parameters |
+| [`minimax/music/2.6`](../models/minimax/music/2.6.md) | MiniMax Music 2.6 by MiniMax composes a full song with vocals and accompaniment from a style prompt and lyrics, or an instrumental track… | from $0.15 per run, depending on parameters |
+| [`minimax/music/3`](../models/minimax/music/3.md) | MiniMax Music 3 by MiniMax composes a complete song up to five minutes long with expressive vocals and evolving arrangements from a style… | from $0.002 to $0.6 per run, depending on parameters |
+| [`minimax/music/v1.5`](../models/minimax/music/v1.5.md) | MiniMax Music 1.5 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with selectable sample… | from $0.03 per run, depending on parameters |
+| [`minimax/music/v2`](../models/minimax/music/v2.md) | MiniMax Music 2.0 composes a full song with vocals and accompaniment from a style prompt and structured lyrics, with selectable sample… | from $0.03 per run, depending on parameters |
+| [`minimax/preview/speech-2.5-hd`](../models/minimax/preview/speech-2.5-hd.md) | MiniMax Speech 2.5 HD Preview converts text into high-fidelity speech in 40 languages with system or cloned voices, emotion control, and… | from $0.0057 per run, depending on parameters |
+| [`minimax/preview/speech-2.5-turbo`](../models/minimax/preview/speech-2.5-turbo.md) | MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned voices, emotion… | from $0.00342 per run, depending on parameters |
+| [`minimax/speech/02-hd`](../models/minimax/speech/02-hd.md) | MiniMax Speech 02 HD converts text into high-fidelity speech in 37 languages with system or cloned voices, emotion control, and pitch,… | from $0.0057 per run, depending on parameters |
+| [`minimax/speech/02-turbo`](../models/minimax/speech/02-turbo.md) | MiniMax Speech 02 Turbo converts text into natural, low-latency speech in 37 languages with system or cloned voices, emotion control, and… | from $0.00342 per run, depending on parameters |
+| [`minimax/speech/2.6/hd`](../models/minimax/speech/2.6/hd.md) | MiniMax Speech 2.6 HD by MiniMax converts text into natural, high-fidelity speech in 40+ languages with system or cloned voices and… | from $0.0107 per run, depending on parameters |
+| [`minimax/speech/2.6/turbo`](../models/minimax/speech/2.6/turbo.md) | MiniMax Speech 2.6 Turbo by MiniMax converts text into natural speech in 40+ languages with low latency, system or cloned voices, and… | from $0.00864 per run, depending on parameters |
+| [`minimax/speech/2.8/hd`](../models/minimax/speech/2.8/hd.md) | MiniMax Speech 2.8 HD by MiniMax converts text into expressive, high-fidelity speech in 40+ languages with system or cloned voices and… | from $0.0053 per run, depending on parameters |
+| [`minimax/speech/2.8/turbo`](../models/minimax/speech/2.8/turbo.md) | MiniMax Speech 2.8 Turbo by MiniMax converts text into expressive speech in 40+ languages with low latency, system or cloned voices, and… | from $0.01056 per run, depending on parameters |
+| [`minimax/voice-clone`](../models/minimax/voice-clone.md) | MiniMax Voice Clone by MiniMax creates a reusable custom voice from a reference recording of at least 10 seconds and returns a short… | from $1.8 per run, depending on parameters |
+| [`minimax/voice-design`](../models/minimax/voice-design.md) | MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style, and returns a spoken… | from $3.03 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "minimax/h3-image", "aspect_ratio": "16:9", "prompt": "A rustic farm-to-table feast on a weathered wooden table, overhead food photograph, warm side light", "resolution": "1K"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -28,7 +28,7 @@
 | [OpenAI](openai.md) | 37 | LLM, audio model, data API, embedding model, image generation model |
 | [ScrapeCreators](scrapecreators.md) | 36 | data API |
 | [FRED](fred.md) | 35 | data API |
-| [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
+| [MiniMax](minimax-2.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
 | [Tencent](tencent.md) | 33 | LLM, image generation model, video generation model |
 | [Fiscal.ai](fiscal-ai.md) | 30 | data API |
@@ -38,7 +38,7 @@
 | [FDA](fda.md) | 27 | data API |
 | [GitHub](github.md) | 27 | data API |
 | [SEC EDGAR](sec-edgar.md) | 27 | data API |
-| [Stability AI](stability-ai.md) | 26 | audio model |
+| [Stability AI](stability-ai-2.md) | 26 | audio model |
 | [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
 | [Midjourney](midjourney.md) | 25 | image generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
@@ -58,7 +58,7 @@
 | [Meta](meta.md) | 17 | LLM, audio model, image generation model, video generation model |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
-| [SandBase AI](sandbase-ai.md) | 17 | audio model, video generation model |
+| [SandBase AI](sandbase-ai-2.md) | 17 | audio model, video generation model |
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
 | [Amazon](amazon.md) | 14 | data API |

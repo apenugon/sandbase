@@ -17,6 +17,7 @@ import itertools
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -682,11 +683,41 @@ def catalog_record_path(name: str) -> str:
     return f"catalog/models/{model_file_stem(name)}.json"
 
 
+def platform_stems(vendors: Iterable[str]) -> dict[str, str]:
+    """Preserve existing links when vendor spelling variants share a slug."""
+    legacy = {"Minimax", "sandbase-ai", "stability-ai"}
+    names = sorted(set(vendors), key=lambda v: (v not in legacy, v))
+    reserved = {slug(v) for v in names}
+    used = {"readme", *(n.lower() for n in WINDOWS_RESERVED_NAMES)}
+    result = {}
+    for vendor in names:
+        base = candidate = slug(vendor)
+        suffix = 2
+        while candidate in used or (candidate != base and candidate in reserved):
+            candidate = f"{base}-{suffix}"
+            suffix += 1
+        result[vendor] = candidate
+        used.add(candidate)
+    return result
+
+
+def platform_request(rec: dict) -> tuple[str, str]:
+    if rec["type"] == "llm":
+        route, params = "chat/completions", {"messages": [{"role": "user", "content": "Hello"}]}
+    elif rec["type"] == "embedding":
+        route, params = "embeddings", {"input": "hello"}
+    else:
+        route, params = "run", sample_body(rec)
+    body = {"model": rec["name"], **{k: v for k, v in params.items() if k != "model"}}
+    return route, shlex.quote(json.dumps(body, ensure_ascii=False))
+
+
 def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     """One landing page per vendor/platform, e.g. docs/platforms/tiktok.md (long-tail search: "TikTok API")."""
     groups: dict[str, list[dict]] = defaultdict(list)
     for r in records.values():
         groups[r.get("vendor") or "Other"].append(r)
+    stems = platform_stems(groups)
     base = OUT / "docs" / "platforms"
     shutil.rmtree(base, ignore_errors=True)
     base.mkdir(parents=True)
@@ -705,12 +736,13 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         for r in recs:
             lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                          f"{md_escape(price_line(r['pricing']))} |")
-        lines += ["", "## Quick start", "", "```bash", "curl https://api.sandbase.ai/v1/run \\",
+        route, payload = platform_request(recs[0])
+        lines += ["", "## Quick start", "", "```bash", f"curl https://api.sandbase.ai/v1/{route} \\",
                   "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
-                  f"  -d '{json.dumps({'model': recs[0]['name'], **sample_body(recs[0])}, ensure_ascii=False)[:600]}'", "```", "",
+                  f"  -d {payload}", "```", "",
                   "Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).", ""]
-        (base / f"{slug(vendor)}.md").write_text("\n".join(lines))
-        index.append(f"| [{md_escape(vendor)}]({slug(vendor)}.md) | {len(recs)} | {', '.join(types)} |")
+        (base / f"{stems[vendor]}.md").write_text("\n".join(lines))
+        index.append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {len(recs)} | {', '.join(types)} |")
     (base / "README.md").write_text("\n".join(index) + "\n")
     return len(groups)
 
