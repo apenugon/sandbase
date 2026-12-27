@@ -232,7 +232,11 @@ class CatalogSearchTest(unittest.TestCase):
             result = self.invoke("--search", query)
             self.assertIn("demo/" + kind, result.stdout)
             self.assertNotIn("demo/" + other, result.stdout)
-            self.assertIn("0 of 2", self.invoke("--search", query, "--type", other).stdout)
+            conflict = self.invoke("--search", query, "--type", other, "--price-sort", "input")
+            self.assertIn("0 of 2", conflict.stdout)
+            self.assertIn("requires --type " + kind, conflict.stderr)
+        self.assertIn("one task at a time", self.invoke("--search", "图片放大 视频放大").stderr)
+        self.assertIn("Remove --price-sort", self.invoke("--search", "图片放大", "--price-sort", "input").stderr)
 
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"

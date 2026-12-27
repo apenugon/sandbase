@@ -318,6 +318,7 @@ def main():
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
+    task_types = required_types.copy()
     if a.type:
         required_types.add(a.type)
     if len(required_types) > 1:
@@ -370,8 +371,12 @@ def main():
     if not rows:
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
         tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
-        if a.price_sort:
-            tip = "Try another price unit or remove --price-sort."
+        if len(task_types) > 1:
+            tip = "These tasks require different types. Search for one task at a time."
+        elif len(required_types) > 1:
+            tip = f"This task requires --type {next(iter(task_types))}. Change or remove --type."
+        elif a.price_sort and priced:
+            tip = f"Remove --price-sort to see all {len(priced)} matching results without comparing prices."
         scope = "Free index" if subset else "Catalog"
         print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
     label = "free IDs" if subset else "capabilities"
