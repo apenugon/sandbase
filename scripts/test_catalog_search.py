@@ -316,7 +316,11 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("eligibility", result.stderr)
         self.assertIn("--free-only", self.invoke("--search", "免费文生图").stderr)
         self.assertIn("preview", self.invoke("--search", "free").stdout)
-        self.assertIn("0 of 2", self.invoke("--free-only", "--type", "api").stdout)
+        api = self.invoke("--free-only", "--type", "api")
+        self.assertIn("0 of 2", api.stdout)
+        self.assertIn("free_api_quota.remaining", api.stderr)
+        self.assertIn("sandbase balance --json", api.stderr)
+        self.assertNotIn("free_api_quota", self.invoke("--free-only", "--type", "video").stderr)
         self.assertIn("0 of 2", self.invoke("--free-only", "--search", "other").stdout)
         self.assertEqual(self.invoke("--free-only", "--show", "demo/chat").returncode, 2)
 
