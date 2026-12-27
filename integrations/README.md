@@ -16,7 +16,7 @@ You can propose any public HTTP API. Once it is approved, every SandBase user ca
 4. **Approval and rollout.** Merging the pull request approves it. Merging starts an automated pipeline: SandBase registers the capability as disabled, verifies it with real calls, and then enables it.
 5. **Live.** The capability appears in [`catalog/`](../catalog/) and on sandbase.ai with the next daily refresh. Users call it with `POST /v1/run` and `"model": "<id>"`.
 
-If you would rather not write the file yourself, open an [integration request](../../../issues/new?template=integration-request.yml) and we will draft it with you.
+If you would rather not write the file yourself, open an [integration request](https://github.com/sandbaseai/sandbase/issues/new?template=integration-request.yml) and we will draft it with you.
 
 ## What makes a good proposal
 

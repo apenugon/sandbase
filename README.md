@@ -303,7 +303,7 @@ Every model record linked by the `record` field in [the index](catalog/index.jso
 
 **What is free?** Sandboxes, Agents, and 100 data-API calls a day.
 
-**Can AI coding agents use this?** Yes. [SandBase CLI / MCP](https://github.com/sandbaseai/cli) connects Claude Code, Codex, Cursor and 22 more. AI assistants can also read [`llms.txt`](llms.txt).
+**Can AI coding agents use this?** Yes. [SandBase CLI / MCP](https://github.com/sandbaseai/cli) supports Claude Code, Codex, Cursor and other clients. [Choose your client to see setup commands](https://sandbaseai.github.io/cli/#install). AI assistants can also read [`llms.txt`](llms.txt).
 </details>
 
 ## Add your API
@@ -314,6 +314,6 @@ API owners can propose an integration with a pull request under [`integrations/`
 
 Missing a model or API? [Request it here](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml). For help connecting an AI client, see the [CLI support guide](https://github.com/sandbaseai/cli/blob/main/SUPPORT.md).
 
-Found a wrong field or price? Open a [catalog issue](../../issues/new?template=catalog-issue.yml). SDK and example pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If SandBase saves you an integration, a ⭐ helps others find it.
+Found a wrong field or price? Open a [catalog issue](https://github.com/sandbaseai/sandbase/issues/new?template=catalog-issue.yml). SDK and example pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If SandBase saves you an integration, a ⭐ helps others find it.
 
 Code is licensed under [Apache-2.0](LICENSE). For the catalog data, see [NOTICE.md](NOTICE.md).
