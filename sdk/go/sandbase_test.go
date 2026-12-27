@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -137,6 +138,19 @@ func TestHTTPDiagnostics(t *testing.T) {
 		var fields map[string]any
 		if json.Unmarshal(raw, &fields) != nil || fields["Body"] != nil {
 			t.Fatal("serialized raw body")
+		}
+	}
+}
+
+func TestPastedKey(t *testing.T) {
+	t.Setenv("SANDBASE_API_KEY", " demo-key\r\n")
+	c, err := NewClient("")
+	if err != nil || c.APIKey != "demo-key" {
+		t.Fatal("expected trimmed key")
+	}
+	for _, key := range []string{"  ", "demo\nkey", "Bearer demo", "demo\x00key", "demo\u200bkey"} {
+		if _, err := NewClient(key); err == nil || strings.Contains(err.Error(), "demo") {
+			t.Fatal("expected redacted key error")
 		}
 	}
 }

@@ -20,7 +20,9 @@ Save the following example as `example.mjs` in that directory, then run `node ex
 For production, pin the repository to a reviewed commit. For other ways to use SandBase, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) or [CLI / MCP](https://github.com/sandbaseai/cli).
 
 ```bash
-export SANDBASE_API_KEY=sk-...
+# Bash
+read -rs -p "SandBase API key: " SANDBASE_API_KEY
+export SANDBASE_API_KEY
 ```
 
 ```js

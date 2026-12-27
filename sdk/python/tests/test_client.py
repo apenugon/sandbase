@@ -17,6 +17,14 @@ class Response(io.BytesIO):
 
 
 class ClientTests(unittest.TestCase):
+    @patch.dict("os.environ", {"SANDBASE_API_KEY": " demo-key\r\n"})
+    def test_pasted_key(self):
+        self.assertEqual(SandBase().api_key, "demo-key")
+        for value in ("  ", "demo\nkey", "Bearer demo", "demo\x00key", "demo\u200bkey"):
+            with self.assertRaises(SandBaseError) as error:
+                SandBase(value)
+            self.assertNotIn("demo", str(error.exception))
+
     def setUp(self):
         self.client = SandBase(api_key="test-key", base_url="https://example.test/")
 

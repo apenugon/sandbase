@@ -128,3 +128,10 @@ test("HTTP diagnostics keep raw response text out of logs and never retry", asyn
     assert.equal(calls, 1);
   }
 });
+
+test("trim pasted keys and reject malformed credentials without echoing them", () => {
+  assert.equal(new SandBase({ apiKey: " demo-key\r\n" }).apiKey, "demo-key");
+  for (const apiKey of ["  ", "demo\nkey", "Bearer demo", "demo\0key", "demo\u200bkey"]) {
+    assert.throws(() => new SandBase({ apiKey }), err => err instanceof SandBaseError && !err.message.includes("demo"));
+  }
+});

@@ -90,8 +90,14 @@ func NewClient(apiKey string) (*Client, error) {
 	if apiKey == "" {
 		apiKey = os.Getenv("SANDBASE_API_KEY")
 	}
+	apiKey = strings.TrimSpace(apiKey)
 	if apiKey == "" {
 		return nil, errors.New("sandbase: missing API key (pass one or set SANDBASE_API_KEY)")
+	}
+	for _, ch := range apiKey {
+		if ch < '!' || ch > '~' {
+			return nil, errors.New("sandbase: invalid API key. Provide only the key on one line without spaces or a Bearer prefix")
+		}
 	}
 	base := os.Getenv("SANDBASE_BASE_URL")
 	if base == "" {
