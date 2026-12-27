@@ -18,12 +18,14 @@ Returns basic profile details for a TikTok Shop creator account, including usern
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+**Private session data required.** This request sends an account cookie to the API. Keep real cookies out of saved examples, shell history, chats and issues. Skip this call if you only want to inspect the schema.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tiktok/creator/creator-account-info"}'
+  -d '{"model": "tiktok/creator/creator-account-info", "cookie": "<cookie>"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tiktok/creator/creator-account-info', {})
+result = SandBase().run('tiktok/creator/creator-account-info', {'cookie': '<cookie>'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +42,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("tiktok/creator/creator-account-info", {});
+const result = await new SandBase().run("tiktok/creator/creator-account-info", {
+  "cookie": "<cookie>"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +70,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "tiktok/creator/creator-account-info", sandbase.Params{})
+	result, err := c.Run(ctx, "tiktok/creator/creator-account-info", sandbase.Params{
+		"cookie": "<cookie>",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

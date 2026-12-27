@@ -18,6 +18,8 @@ Get a Bing Shopping product by product token with title, specifications, rating,
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<product_token>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

@@ -18,6 +18,8 @@ Resolves Lemon8 user identifiers in batch from shared profile links. Accepts an 
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<body>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

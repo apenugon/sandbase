@@ -23,7 +23,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "channel3/browse", "filters": "<filters>"}'
+  -d '{"model": "channel3/browse", "filters": {"age": ["adult"]}}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('channel3/browse', {'filters': '<filters>'})
+result = SandBase().run('channel3/browse', {'filters': {'age': ['adult']}})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,11 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("channel3/browse", {
-  "filters": "<filters>"
+  "filters": {
+    "age": [
+      "adult"
+    ]
+  }
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -69,7 +73,9 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "channel3/browse", sandbase.Params{
-		"filters": "<filters>",
+		"filters": map[string]any{
+			"age": []any{"adult"},
+		},
 	})
 	if err != nil {
 		log.Fatal(err)

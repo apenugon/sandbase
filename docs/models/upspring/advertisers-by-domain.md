@@ -20,6 +20,8 @@ Formula: `output.data?.alexandria != nil ? 0.0 : (0.1)`
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<domain>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

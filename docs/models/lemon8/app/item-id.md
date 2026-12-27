@@ -18,6 +18,8 @@ Resolves a Lemon8 share URL into its canonical post ID. Accepts both long and sh
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<share_text>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

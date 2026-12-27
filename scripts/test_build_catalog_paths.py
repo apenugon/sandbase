@@ -170,6 +170,37 @@ class RequiredInputsTest(unittest.TestCase):
             self.assertNotIn("sample-id", text)
             self.assertEqual(body[field], "sample-id")
 
+    def test_published_run_requests_match_field_types(self):
+        import shlex
+
+        def check(value, field, path):
+            kind = field.get("type")
+            types = {"array": (list,), "object": (dict,), "integer": (int,),
+                     "number": (int, float), "boolean": (bool,), "string": (str,)}
+            if isinstance(kind, str) and kind in types:
+                self.assertIn(type(value), types[kind], path)
+            if isinstance(value, dict):
+                self.assertFalse(set(field.get("required") or []) - value.keys(), path)
+                for key, child in value.items():
+                    check(child, (field.get("properties") or {}).get(key) or {}, f"{path}.{key}")
+            if isinstance(value, list) and isinstance(field.get("items"), dict):
+                for child in value:
+                    check(child, field["items"], path + "[]")
+
+        for row in json.loads((ROOT / "catalog/index.json").read_text())["models"]:
+            if row["type"] in ("embedding", "llm"):
+                continue
+            record = json.loads((ROOT / row["record"]).read_text())
+            doc = (ROOT / row["record"].replace("catalog/", "docs/", 1)).with_suffix(".md")
+            section = doc.read_text().split("## Call it\n", 1)[1]
+            command = section.split("```bash\n", 1)[1].split("\n```", 1)[0]
+            args = shlex.split(command)
+            body = json.loads(args[args.index("-d") + 1])
+            self.assertEqual(body.pop("model"), row["name"])
+            check(body, record.get("input_schema") or {}, row["name"])
+            if "cookie" in body:
+                self.assertIn("Private session data", section.split("```bash", 1)[0])
+
     def test_index_matches_record_requirements(self):
         index = json.loads((ROOT / "catalog/index.json").read_text())
         for row in index["models"]:

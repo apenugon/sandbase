@@ -18,12 +18,14 @@ Fetch specific articles by their site and article id pairs.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace the example numbers with actual IDs. Keep them as JSON integers without quotes.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "opoint/search-by-ids", "params": "<params>"}'
+  -d '{"model": "opoint/search-by-ids", "params": {"articles": [{"id_site": 1, "id_article": 1}]}}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('opoint/search-by-ids', {'params': '<params>'})
+result = SandBase().run('opoint/search-by-ids', {'params': {'articles': [{'id_site': 1, 'id_article': 1}]}})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +43,14 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("opoint/search-by-ids", {
-  "params": "<params>"
+  "params": {
+    "articles": [
+      {
+        "id_site": 1,
+        "id_article": 1
+      }
+    ]
+  }
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -69,7 +78,12 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "opoint/search-by-ids", sandbase.Params{
-		"params": "<params>",
+		"params": map[string]any{
+			"articles": []any{map[string]any{
+				"id_site": 1,
+				"id_article": 1,
+			}},
+		},
 	})
 	if err != nil {
 		log.Fatal(err)

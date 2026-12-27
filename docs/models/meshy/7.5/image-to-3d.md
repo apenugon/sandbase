@@ -38,6 +38,8 @@ Formula: see the JSON record.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<image>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

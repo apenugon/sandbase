@@ -34,7 +34,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "vidu/2.0/template-to-video", "input_image_urls": "https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG"}'
+  -d '{"model": "vidu/2.0/template-to-video", "input_image_urls": ["https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG"]}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -42,7 +42,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('vidu/2.0/template-to-video', {'input_image_urls': 'https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG'})
+result = SandBase().run('vidu/2.0/template-to-video', {'input_image_urls': ['https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG']})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -52,7 +52,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("vidu/2.0/template-to-video", {
-  "input_image_urls": "https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG"
+  "input_image_urls": [
+    "https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG"
+  ]
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -80,7 +82,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "vidu/2.0/template-to-video", sandbase.Params{
-		"input_image_urls": "https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG",
+		"input_image_urls": []any{"https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG"},
 	})
 	if err != nil {
 		log.Fatal(err)

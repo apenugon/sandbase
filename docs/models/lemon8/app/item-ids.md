@@ -18,6 +18,8 @@ Batch resolves Lemon8 post IDs from shared URLs. Accepts an array of share links
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<body>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

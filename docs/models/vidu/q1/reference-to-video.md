@@ -24,7 +24,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "vidu/q1/reference-to-video", "prompt": "A young woman and a monkey inside a colorful house", "reference_image_urls": "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png"}'
+  -d '{"model": "vidu/q1/reference-to-video", "prompt": "A young woman and a monkey inside a colorful house", "reference_image_urls": ["https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png", "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_1.png", "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_2.png"]}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -32,7 +32,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('vidu/q1/reference-to-video', {'prompt': 'A young woman and a monkey inside a colorful house', 'reference_image_urls': 'https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png'})
+result = SandBase().run('vidu/q1/reference-to-video', {'prompt': 'A young woman and a monkey inside a colorful house', 'reference_image_urls': ['https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png', 'https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_1.png', 'https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_2.png']})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -43,7 +43,11 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("vidu/q1/reference-to-video", {
   "prompt": "A young woman and a monkey inside a colorful house",
-  "reference_image_urls": "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png"
+  "reference_image_urls": [
+    "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png",
+    "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_1.png",
+    "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_2.png"
+  ]
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -72,7 +76,7 @@ func main() {
 	defer cancel()
 	result, err := c.Run(ctx, "vidu/q1/reference-to-video", sandbase.Params{
 		"prompt": "A young woman and a monkey inside a colorful house",
-		"reference_image_urls": "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png",
+		"reference_image_urls": []any{"https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_0.png", "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_1.png", "https://static.sandbase.ai/examples/shengshu/vidu/q1/reference-to-video/input_reference_image_urls_2.png"},
 	})
 	if err != nil {
 		log.Fatal(err)
