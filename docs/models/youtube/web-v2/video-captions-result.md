@@ -18,7 +18,7 @@ Returns the status and finished captions for an asynchronous video caption reque
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
-Replace `<job_id>` with your own values before running any example. Keep the surrounding JSON structure.
+Replace `<job_id>` with the job ID from [caption extraction](video-captions.md#call-it). Use the returned letters, digits, underscores and hyphens. Do not include the angle brackets.
 
 **curl**
 

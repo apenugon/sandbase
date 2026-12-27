@@ -406,6 +406,8 @@ def main():
         for key, field in props.items():
             if key not in required and any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
                 print(" · ".join([f"Optional {key}", input_type(field), *input_limits(field)]))
+        for rule in model.get("input_rules", []):
+            print("Input rule:", rule["en"])
         if any(key in schema for key in ("oneOf", "anyOf", "allOf")):
             print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return

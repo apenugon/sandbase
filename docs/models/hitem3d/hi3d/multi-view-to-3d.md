@@ -38,6 +38,15 @@ Formula: see the JSON record.
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
 
+**Input combinations**
+
+- With version hitem3dv2.1 or no version, resolution must be one of 1536fast, 1536pro if set.
+- With version hitem3dv1.5, resolution must be one of 512, 1024, 1536, 1536pro if set.
+- With version hitem3dv2.0, resolution must be one of 512, 1024, 1536, 1536pro if set.
+- With version scene-portraitv1.5, resolution must be one of 1536 if set.
+- With version scene-portraitv2.0, resolution must be one of 1536pro if set.
+- With version scene-portraitv2.1, resolution must be one of 1536profast, 1536pro if set.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**

@@ -18,7 +18,7 @@ Get one Tripadvisor place with rating, ranking, contacts, amenities, and prices.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
-Replace `<place_id>` with your own values before running any example. Keep the surrounding JSON structure.
+Replace `<place_id>` with a positive place ID from a [Tripadvisor search result](search.md#call-it). Keep the digits in quotes and omit any leading zeros.
 
 **curl**
 

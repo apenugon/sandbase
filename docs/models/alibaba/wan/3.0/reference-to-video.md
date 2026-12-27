@@ -18,6 +18,10 @@ Formula: `(((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 30.0
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
 
+**Input combinations**
+
+- Provide at least one nonempty array: images, videos or audios.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
