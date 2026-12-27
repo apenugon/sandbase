@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-3.1-pro-preview#inspect)
 
-**Price:** $2 input / $12 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $2 input / $12 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Gemini 3.1 Pro Preview is the Pro-tier reasoning model of Google's Gemini 3 series, released in February 2026 to refine Gemini 3 Pro with better thinking, improved token efficiency and more grounded, factually consistent answers. Google optimizes it for software engineering and for agentic workflows that need precise tool use and reliable multi-step execution across real-world domains. It accepts text, image, video, audio and PDF input, remains a preview model, and is Google's recommended replacement for the retired Gemini 3 Pro Preview.
 
 ## Pricing
 
-- Input **$2** / output **$12** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=google%2Fgemini-3.1-pro-preview)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 2 | 12 |
+| 200,000 | 4 | 18 |
+
 - cache read multiplier: 0.1
 
 ## Call it

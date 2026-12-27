@@ -4,13 +4,21 @@
 
 [Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen3.7-flash#inspect)
 
-**Price:** $0.03 input / $0.13 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $0.03 input / $0.13 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Qwen3.7 Flash is the Flash tier of Alibaba's Qwen3.7 series, a native vision-language reasoning model that accepts text, images and video, released in July 2026. Alibaba describes it as an upgrade over Qwen3.6 Flash in multimodal understanding, object recognition, spatial perception and agent execution, with more stable search and multimodal coding agents. Choose it over Qwen3.7 Plus or Max when speed and high-volume throughput matter more than peak capability.
 
 ## Pricing
 
-- Input **$0.03** / output **$0.13** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 0.03 | 0.13 |
+| 32,000 | 0.1 | 0.4 |
+| 256,000 | 0.2 | 0.8 |
+
 - cache read multiplier: 0.2
 - cache write multiplier: 1.25
 

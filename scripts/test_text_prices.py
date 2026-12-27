@@ -33,6 +33,8 @@ class TextPrices(unittest.TestCase):
                 continue
             record = json.loads((build.ROOT / row["record"]).read_text())
             tiers = build.text_rates(record["pricing"])
+            self.assertEqual(row["price"].get("text_tiers"), tiers if len(tiers) > 1 else None)
+            self.assertEqual(build.catalog_price(record), row["price"])
             if tiers:
                 expected[row["name"]] = {"context": record.get("context_length"), "tiers": tiers}
         self.assertEqual(table["models"], expected)

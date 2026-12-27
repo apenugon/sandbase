@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.2-astra-pro#inspect)
 
-**Price:** $8 input / $40 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $8 input / $40 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 GPT-6.2 Astra Pro is the same GPT-6.2 Astra model served in OpenAI's pro reasoning mode rather than as different weights. Pro mode spends more model work on each request before returning a single final answer, which can improve reliability on the hardest reasoning, research and engineering tasks. It increases latency and token usage, so standard GPT-6.2 Astra remains the default for most work.
 
 ## Pricing
 
-- Input **$8** / output **$40** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=openai%2Fgpt-6.2-astra-pro)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 8 | 40 |
+| 272,000 | 16 | 60 |
+
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25
 

@@ -4,13 +4,20 @@
 
 [Platform directory](../../../docs/platforms/xai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-4.6#inspect)
 
-**Price:** $2 input / $6 output per 1M tokens · **Modes:** sync
+**Price:** Base tier · $2 input / $6 output per 1M tokens · see input thresholds below · **Modes:** sync
 
 Grok 4.6 is xAI's frontier reasoning model for coding, agentic tasks and knowledge work, released in August 2026 as the successor to Grok 4.5. xAI focused it on long-running agents and ambitious interactive and visual projects, such as turning a broad product idea into a working first version and refining it over several rounds. It accepts text and image input with text output and configurable reasoning effort; Grok 4.7 succeeded it in September 2026.
 
 ## Pricing
 
-- Input **$2** / output **$6** per 1M tokens (USD)
+For uncached text, the input length selects one rate for the entire request.
+[Estimate text cost](https://sandbaseai.github.io/cli/text-cost/?model=x-ai%2Fgrok-4.6)
+
+| Input tokens from (inclusive) | USD per 1M input tokens | USD per 1M output tokens |
+|---:|---:|---:|
+| 0 | 2 | 6 |
+| 200,000 | 4 | 12 |
+
 - cache read multiplier: 0.25
 
 ## Call it
