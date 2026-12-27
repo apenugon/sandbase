@@ -1,0 +1,48 @@
+# 用 Python 检查 DeepSeek 免费模型的聊天请求
+
+[English](free-chat.md)
+
+在 SandBase 仓库根目录打开终端，使用 Python 3.9 或更高版本。运行 `python3 examples/python/import_catalog.py --free-only --type llm --search deepseek` 查看本地目录。目录快照无法确认账户资格。
+
+## 发送一次请求
+
+只选下方一个型号。先预览并核对完整 ID、当前价格和工作区资格。预览无需密钥，也不会联网。要实际测试，请在本地私下设置环境变量 `SANDBASE_API_KEY`。带 `--send` 的命令会发送一道固定算术题，可能消耗配额。脚本不会自动重试或切换型号。
+
+### Flash
+
+[核对当前价格](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free) · 离线预览
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free
+```
+
+确认后发送一次
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free --send
+```
+
+### Flash-1214
+
+[核对当前价格](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-1214-free) · 离线预览
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free
+```
+
+确认后发送一次
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free --send
+```
+
+如需验证流式响应，在所选命令末尾加 `--stream`。再次执行带 `--send` 的命令会另外发送一次请求。
+
+## 查看结果
+
+- `Preview only` 表示仅预览。HTTP 200 且 `result` 为 `verified` 表示收到答案 42，流式响应还必须包含 `[DONE]`。
+- 401 请检查密钥及所属工作区。402 请核对完整的 `:free` 后缀、模型条款及账户资格。
+- 429 表示限流，503 表示服务暂不可用。请按 `retry_after_seconds` 等待相应秒数，或等到 `retry_at_utc` 指定的 UTC 时间。没有提示时请稍后再试。503 无法证明零余额账户是否通过检查。
+- `network_error` 时先核查连接和请求历史。超时无法确认服务端是否已收到请求。
+
+查看[中文排错指南](https://sandbaseai.github.io/cli/zh/free-models/#status)。联系支持时仅提供 UTC 时间和请求 ID（如有），请勿分享密钥、完整请求头或原始响应。

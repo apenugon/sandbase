@@ -49,7 +49,7 @@ python3 examples/python/import_catalog.py --show exa/search
 
 用 `python3 examples/python/import_catalog.py --search 免费模型` 只列出以 `:free` 结尾的模型。搜索 `--search "免费聊天 deepseek"` 可进一步限定任务和厂商。调用前请核对实时价格和账户资格。
 
-[检查 DeepSeek 免费模型的聊天请求](docs/guides/free-chat.md)，区分 HTTP 402、429、503 和流式响应中断。用 `python3 examples/python/check_free_chat.py` 可先离线预览，只有添加 `--send` 才会发送请求。
+[检查 DeepSeek 免费模型的聊天请求](docs/guides/free-chat.zh-CN.md)，区分 HTTP 402、429、503 和流式响应中断。用 `python3 examples/python/check_free_chat.py` 可先离线预览，只有添加 `--send` 才会发送请求。
 
 运行异步任务时，[curl 示例](examples/curl/run.sh) 会打印任务 ID。连接中断后，用 `./examples/curl/run.sh --resume RUN_ID` 查询原任务，避免重新提交和重复计费。
 
