@@ -92,6 +92,37 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual([c.args[0] for c in fetch.call_args_list], expected + [row["record"]])
             self.assertEqual(json.loads(out.getvalue()), record)
 
+    def test_remote_progress_reports_first_chunk_and_rejects_truncation(self):
+        import io
+        import runpy
+        from unittest.mock import patch
+
+        load = runpy.run_path(str(self.script))["load"]
+        payload = b'{"x":1234}'
+        err = io.StringIO()
+
+        class SlowResponse(io.BytesIO):
+            headers = {"Content-Length": str(len(payload))}
+
+            def read1(self, size):
+                if self.tell() == 2:
+                    self.first_update = err.getvalue()
+                return self.read(2)
+
+        response = SlowResponse(payload)
+        with patch("urllib.request.urlopen", return_value=response), \
+                patch("sys.stderr", err), patch.object(err, "isatty", return_value=True), \
+                patch("time.monotonic", return_value=1):
+            self.assertEqual(load("catalog/index.json", True), {"x": 1234})
+        self.assertIn("Received 2 bytes / 10 bytes", response.first_update)
+        self.assertIn("Received 10 bytes / 10 bytes", err.getvalue())
+        self.assertEqual(err.getvalue().count("Received"), 2)
+        with patch("urllib.request.urlopen", return_value=SlowResponse(b"{}")), \
+                patch("sys.stderr", new_callable=io.StringIO) as quiet:
+            with self.assertRaisesRegex(ValueError, "Incomplete download"):
+                load("catalog/index.json", True)
+            self.assertEqual(quiet.getvalue(), "")
+
     def test_remote_gzip_and_plain_json(self):
         import gzip
         import io
