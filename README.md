@@ -37,14 +37,14 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 ### Try the catalog without an API key
 
-From the repository root, use Python 3.9+ to find three web search APIs and inspect one. Both commands read local files without making network requests or incurring charges.
+From the repository root, use Python 3.9+ to find Exa web search APIs and inspect exa/search. Both commands read local files without making network requests or incurring charges.
 
 ```sh
-python3 examples/python/import_catalog.py --search "web search" --limit 3
+python3 examples/python/import_catalog.py --search "web search exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
-Search by display name with `--search "Exa Search"`. Exact names appear first. For broader results, combine English keywords in any order. Use the returned ID with `--show`.
+Search by display name with `--search "Exa Search"`. Exact names appear first. For broader results, combine English keywords in any order. Use the returned ID with `--show`. For [Chinese task keywords](README.zh-CN.md), try `--search "文生图"` for text-to-image models.
 
 [Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
 

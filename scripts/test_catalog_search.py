@@ -65,3 +65,14 @@ class CatalogSearchTest(unittest.TestCase):
                     self.assertIn("Fetching catalog/index.json", err.getvalue())
                     self.assertIn(f"{len(data):,} bytes", err.getvalue())
                     self.assertEqual(out.getvalue(), "")
+
+    def test_task_tags_outrank_description_and_allow_mixed_language(self):
+        index_path = self.script.parents[2] / "catalog/index.json"
+        index = json.loads(index_path.read_text())
+        index["models"][0]["description"] = "Convert text-to-image prompts"
+        index["models"][1].update(tags=["text-to-image"], type="image")
+        index_path.write_text(json.dumps(index))
+        for query in ("文生图", "text-to-image", "text to image", "文生图 Example"):
+            result = self.invoke("--search", query, "--limit", "1")
+            self.assertIn("exa/search", result.stdout, query)
+        self.assertNotIn("exa/search", self.invoke("--type", "api", "--search", "文生图").stdout)

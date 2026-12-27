@@ -22,6 +22,16 @@ REPO = Path(__file__).resolve().parents[2]
 RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 
 
+TASK_ALIASES = {
+    "网页搜索": "web-search", "网络搜索": "web-search",
+    "文生图": "text-to-image", "图生图": "image-to-image",
+    "文生视频": "text-to-video", "图生视频": "image-to-video",
+    "文字转语音": "text-to-speech", "语音合成": "text-to-speech",
+    "语音转文字": "speech-to-text", "语音识别": "speech-to-text",
+    "音乐生成": "text-to-music", "图片编辑": "image-editing",
+}
+
+
 def load(path: str, remote: bool):
     if remote:
         if sys.stderr.isatty():
@@ -55,7 +65,7 @@ def read_catalog(path, remote, parser):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type")
-    ap.add_argument("--search", help="match words in any order across ID, display name, vendor, description and tags")
+    ap.add_argument("--search", help="match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--show", help="inspect an exact catalog ID, e.g. exa/search")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
@@ -85,21 +95,30 @@ def main():
         if not words:
             ap.error("--search needs at least one word")
         query = " ".join(words)
+        terms = [TASK_ALIASES.get(word, word) for word in words]
+        phrase = " ".join(terms)
 
         def rank(row):
             name = row["name"].casefold()
             title = (row.get("display_name") or "").casefold()
             if query in (name, title):
                 return 0
-            fields = [name, title, row["vendor"], row["description"], *row["tags"]]
+            tags = [tag.casefold() for tag in row["tags"]]
+            fields = [name, title, row["vendor"], row["description"], *tags]
             text = " ".join(fields).casefold()
-            if query in text:
+            if phrase.replace(" ", "-") in tags:
                 return 1
-            if all(word in text for word in words):
+            matches = all(word in text or term in text or term.replace("-", " ") in text
+                          for word, term in zip(words, terms))
+            if matches and any(term in tags for term in terms):
+                return 1
+            if query in text or phrase in text:
                 return 2
+            if matches:
+                return 3
             return None
 
-        groups = [[], [], []]
+        groups = [[], [], [], []]
         for row in rows:
             score = rank(row)
             if score is not None:
