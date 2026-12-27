@@ -56,9 +56,51 @@ TASK_ALIASES = {
     "视频剪辑": "video-edit",
     "视频延长": "video-extend",
     "生成音乐": "text-to-music",
+    "background removal": "remove-background",
+    "remove background": "remove-background",
+    "image upscaling": "upscaling",
+    "upscale image": "upscaling",
+    "video upscaling": "upscaling",
+    "upscale video": "upscaling",
+    "image generation": "text-to-image",
+    "generate images": "text-to-image",
+    "video generation": "text-to-video",
+    "generate videos": "text-to-video",
+    "speech synthesis": "text-to-speech",
+    "audio transcription": "speech-to-text",
+    "video editing": "video-edit",
+    "music generation": "text-to-music",
 }
 
-TASK_TYPES = {"图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm"}
+TASK_TYPES = {"图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
+              "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video"}
+
+
+def task_phrases(tokens):
+    """Join only known tasks. Keep vendor terms and literal IDs separate."""
+    result = []
+    start = 0
+    while start < len(tokens):
+        for size in (3, 2):
+            if start + size > len(tokens):
+                continue
+            parts = tokens[start:start + size]
+            spaced = " ".join(parts)
+            compact = "".join(parts)
+            if spaced in TASK_ALIASES:
+                result.append(spaced)
+            elif compact in TASK_ALIASES:
+                result.append(compact)
+            elif size == 3 and parts[1] == "to" and "-".join(parts) in TASK_ALIASES.values():
+                result.append("-".join(parts))
+            else:
+                continue
+            start += size
+            break
+        else:
+            result.append(tokens[start])
+            start += 1
+    return result
 
 
 def load(path: str, remote: bool):
@@ -271,7 +313,7 @@ def main():
             continue
         else:
             keywords.append(word)
-    words = keywords
+    words = task_phrases(keywords)
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
@@ -286,7 +328,7 @@ def main():
         rows = [row for row in rows if row["name"].endswith(":free")]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
     if words:
-        query = " ".join(words)
+        query = " ".join(keywords)
         terms = [TOOL_IDS.get(word, TASK_ALIASES.get(word, word)) for word in words]
         phrase = " ".join(terms)
 
