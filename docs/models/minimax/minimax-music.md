@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/minimax-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fminimax-music#inspect)
 
-**Price:** from $0.035 per run, depending on parameters · **Modes:** async
+**Price:** $0.035 per run · **Modes:** async
 
 MiniMax Music 01 generates a full song with vocals and accompaniment from your lyrics, following the style and voice of a reference song longer than 15 seconds.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.035 |
-
-Formula: `0.035`
+- **$0.035 per run** (USD)
+- Formula: `0.035`
 
 ## Call it
 

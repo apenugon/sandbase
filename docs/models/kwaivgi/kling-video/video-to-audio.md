@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fvideo-to-audio#inspect)
 
-**Price:** from $0.035 per run, depending on parameters · **Modes:** async
+**Price:** $0.035 per run · **Modes:** async
 
 Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3 soundtrack and the video with the new audio.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.035 |
-
-Formula: `0.035`
+- **$0.035 per run** (USD)
+- Formula: `0.035`
 
 ## Call it
 

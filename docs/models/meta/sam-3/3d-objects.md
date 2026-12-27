@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fsam-3%2F3d-objects#inspect)
 
-**Price:** from $0.024 per run, depending on parameters · **Modes:** async
+**Price:** $0.024 per run · **Modes:** async
 
 Sam 3 3d Objects by Meta - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR, e-commerce, and digital content creation.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.024 |
-
-Formula: `0.024`
+- **$0.024 per run** (USD)
+- Formula: `0.024`
 
 ## Call it
 

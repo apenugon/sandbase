@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fsong%2Ftranscribe#inspect)
 
-**Price:** from $0.2 per run, depending on parameters · **Modes:** async
+**Price:** $0.2 per run · **Modes:** async
 
 Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and timestamped lyrics.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.2 |
-
-Formula: `0.2`
+- **$0.2 per run** (USD)
+- Formula: `0.2`
 
 ## Call it
 

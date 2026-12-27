@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fsong%2Frecognize#inspect)
 
-**Price:** from $0.01 per run, depending on parameters · **Modes:** async
+**Price:** $0.01 per run · **Modes:** async
 
 Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.01 |
-
-Formula: `0.01`
+- **$0.01 per run** (USD)
+- Formula: `0.01`
 
 ## Call it
 

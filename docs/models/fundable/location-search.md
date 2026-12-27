@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/fundable.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fundable%2Flocation-search#inspect)
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** $0 per run · **Modes:** async
 
 Search locations by name and optionally filter by type
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0 |
-
-Formula: `0`
+- **$0 per run** (USD)
+- Formula: `0`
 
 ## Call it
 

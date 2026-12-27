@@ -2,7 +2,7 @@
 
 Page 1 of 2 · [All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)
 
-Snapshot prices in USD. Token prices show input / output per million tokens. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
 [Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
@@ -52,10 +52,10 @@ Snapshot prices in USD. Token prices show input / output per million tokens. ~ m
 | [`google/gemini-3.8-flash-tts`](../models/google/gemini-3.8-flash-tts.md) | 0.045 | async | Gemini 3.8 Flash TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language style… |
 | [`google/gemini-tts`](../models/google/gemini-tts.md) | 0.01 | async | Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and… |
 | [`google/lyria-2`](../models/google/lyria-2.md) | 0.1 | async | Lyria 2 is Google's text-to-music model that generates a 30-second instrumental track as 48 kHz WAV audio from a… |
-| [`google/lyria-3-clip-preview`](../models/google/lyria-3-clip-preview.md) | 0 / 0 per 1M tok | async | Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics.… |
-| [`google/lyria-3-pro-preview`](../models/google/lyria-3-pro-preview.md) | 0 / 0 per 1M tok | async | Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses,… |
-| [`google/lyria-3.5`](../models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
-| [`google/lyria-4`](../models/google/lyria-4.md) | 0 / 0 per 1M tok | async | Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45… |
+| [`google/lyria-3-clip-preview`](../models/google/lyria-3-clip-preview.md) | 0.04 | async | Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics.… |
+| [`google/lyria-3-pro-preview`](../models/google/lyria-3-pro-preview.md) | 0.08 | async | Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses,… |
+| [`google/lyria-3.5`](../models/google/lyria-3.5.md) | 0.1 | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
+| [`google/lyria-4`](../models/google/lyria-4.md) | 0.1 | async | Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45… |
 | [`heygen/heygen-voice`](../models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](../models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
 | [`heygen/voice`](../models/heygen/voice.md) | 0.00423 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |

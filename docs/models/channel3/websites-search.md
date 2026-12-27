@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/channel3.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=channel3%2Fwebsites-search#inspect)
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** $0 per run · **Modes:** async
 
 Find retailers by name or domain, optionally within categories, to filter product search.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0 |
-
-Formula: `0`
+- **$0 per run** (USD)
+- Formula: `0`
 
 ## Call it
 

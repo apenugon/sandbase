@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../../docs/platforms/mureka.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F8%2Fsong%2Fextend#inspect)
 
-**Price:** from $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.1 per run · **Modes:** async
 
 Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the end or the beginning.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.1 |
-
-Formula: `0.10`
+- **$0.1 per run** (USD)
+- Formula: `0.10`
 
 ## Call it
 

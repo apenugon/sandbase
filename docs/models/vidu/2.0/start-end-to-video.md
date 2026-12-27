@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2F2.0%2Fstart-end-to-video#inspect)
 
-**Price:** from $0.2 per run, depending on parameters · **Modes:** async
+**Price:** $0.2 per run · **Modes:** async
 
 Vidu 2.0 start-end-to-video generates a 4 second clip that moves from a start frame to an end frame, guided by a text prompt.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.2 |
-
-Formula: `0.20`
+- **$0.2 per run** (USD)
+- Formula: `0.20`
 
 ## Call it
 

@@ -250,6 +250,23 @@ def eval_prices(jobs: list[dict]) -> dict[str, list]:
     return {r["name"]: r["results"] for r in json.loads(proc.stdout)}
 
 
+def constant_run_price(p: dict):
+    formula = p.get("formula", "")
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", formula):
+        return num(formula)
+    return None
+
+
+def normalize_token_placeholders(kind: str, p: dict) -> None:
+    # Some media cards carry zero token placeholders alongside a paid,
+    # constant per-run formula. Preserve real free and input-only token rates.
+    if (kind not in ("llm", "embedding") and p.get("model") == "per_token"
+            and p.get("per_million_tokens") == {"input": 0, "output": 0}
+            and (constant_run_price(p) or 0) > 0):
+        p["model"] = "formula"
+        del p["per_million_tokens"]
+
+
 def pricing_of(raw: dict) -> tuple[dict, list[str]]:
     card = raw.get("model_card") or {}
     flags: list[str] = []
@@ -297,6 +314,7 @@ def pricing_of(raw: dict) -> tuple[dict, list[str]]:
     if card.get("free_quota_eligible"):
         p["free_quota"] = {"eligible": True, "daily_calls_per_org": card.get("free_quota_daily_limit"),
                            "note": "Shared across all free-quota APIs, resets 00:00 UTC."}
+    normalize_token_placeholders(raw["type"], p)
     return p, flags
 
 
@@ -616,6 +634,8 @@ def price_line(p: dict) -> str:
     if m == "per_token":
         t = p.get("per_million_tokens", {})
         return f"${t.get('input')} input / ${t.get('output')} output per 1M tokens"
+    if m == "formula" and constant_run_price(p) is not None:
+        return f"${constant_run_price(p)} per run"
     rows = [r["usd"] for r in p.get("price_examples", []) if r.get("usd") is not None]
     if rows:
         lo, hi = min(rows), max(rows)
@@ -779,6 +799,9 @@ def render_md(rec: dict, platform: str) -> str:
                 lines.append(f"- {k.replace('_', ' ')}: {t[k]}")
     elif m == "usage_based":
         lines.append(f"- Usage-based. {p.get('note', '')} Reference: **${p.get('reference_price')}**")
+    elif m == "formula" and constant_run_price(p) is not None:
+        lines.append(f"- **${constant_run_price(p)} per run** (USD)")
+        lines.append(f"- Formula: `{p['formula']}`")
     elif m == "formula":
         lines.append(f"- Depends on parameters ({', '.join(f'`{v}`' for v in p.get('formula_variables', []))}).")
         if p.get("price_examples"):

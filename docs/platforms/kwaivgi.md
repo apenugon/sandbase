@@ -61,7 +61,7 @@ Call 58 KwaiVGI models through SandBase with one API key: no separate account, o
 | [`kwaivgi/kling-video/v4/reference-to-video`](../models/kwaivgi/kling-video/v4/reference-to-video.md) | Kling V4 Reference to Video by Kuaishou generates a 3-30 second video that keeps characters, objects and motion from reference images and… | about $1.175 per call |
 | [`kwaivgi/kling-video/v4/text-to-video`](../models/kwaivgi/kling-video/v4/text-to-video.md) | Kling V4 Text to Video by Kuaishou turns a text prompt into a 3-30 second video at 720p, 1080p or 4K. | from $0.471 to $18.81 per run, depending on parameters |
 | [`kwaivgi/kling-video/v4/video-edit`](../models/kwaivgi/kling-video/v4/video-edit.md) | Kling V4 Video Edit by Kuaishou edits a 3-30 second source video from a text instruction and optional reference images. | about $8.46 per call |
-| [`kwaivgi/kling-video/video-to-audio`](../models/kwaivgi/kling-video/video-to-audio.md) | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3 soundtrack and the… | from $0.035 per run, depending on parameters |
+| [`kwaivgi/kling-video/video-to-audio`](../models/kwaivgi/kling-video/video-to-audio.md) | Kling Video to Audio generates sound effects and background music for a 3–20 second video and returns both the MP3 soundtrack and the… | $0.035 per run |
 
 ## Quick start
 

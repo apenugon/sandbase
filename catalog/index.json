@@ -78860,11 +78860,7 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0,
-     "output": 0
-    },
+    "model": "formula",
     "usd_from": 0.04,
     "usd_to": 0.04
    },
@@ -78884,11 +78880,7 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0,
-     "output": 0
-    },
+    "model": "formula",
     "usd_from": 0.08,
     "usd_to": 0.08
    },
@@ -78908,11 +78900,7 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0,
-     "output": 0
-    },
+    "model": "formula",
     "usd_from": 0.1,
     "usd_to": 0.1
    },
@@ -78932,11 +78920,7 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0,
-     "output": 0
-    },
+    "model": "formula",
     "usd_from": 0.1,
     "usd_to": 0.1
    },

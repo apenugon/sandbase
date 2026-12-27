@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Flyrics%2Fextend#inspect)
 
-**Price:** from $0.002 per run, depending on parameters · **Modes:** async
+**Price:** $0.002 per run · **Modes:** async
 
 Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.002 |
-
-Formula: `0.002`
+- **$0.002 per run** (USD)
+- Formula: `0.002`
 
 ## Call it
 

@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../../docs/platforms/recraft.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=recraft%2Frecraft%2Fv4.1%2Futility#inspect)
 
-**Price:** from $0.04 per run, depending on parameters · **Modes:** async
+**Price:** $0.04 per run · **Modes:** async
 
 Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.04 |
-
-Formula: `0.04`
+- **$0.04 per run** (USD)
+- Formula: `0.04`
 
 ## Call it
 

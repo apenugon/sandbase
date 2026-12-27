@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Frecord-count#inspect)
 
-**Price:** from $0 per run, depending on parameters · **Modes:** async
+**Price:** $0 per run · **Modes:** async
 
 Count the customs records that match a trade query before paying for rows, to check that filters are narrow enough.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0 |
-
-Formula: `0`
+- **$0 per run** (USD)
+- Formula: `0`
 
 ## Call it
 

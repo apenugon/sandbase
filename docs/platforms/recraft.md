@@ -5,8 +5,8 @@ Call 3 Recraft models through SandBase with one API key: no separate account, on
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`recraft/recraft/v4.1`](../models/recraft/recraft/v4.1.md) | Recraft V4.1 by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles,… | $0.035 per call |
-| [`recraft/recraft/v4.1/utility`](../models/recraft/recraft/v4.1/utility.md) | Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios,… | from $0.04 per run, depending on parameters |
-| [`recraft/remove-background`](../models/recraft/remove-background.md) | Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background. It accepts PNG,… | from $0.01 per run, depending on parameters |
+| [`recraft/recraft/v4.1/utility`](../models/recraft/recraft/v4.1/utility.md) | Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios,… | $0.04 per run |
+| [`recraft/remove-background`](../models/recraft/remove-background.md) | Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background. It accepts PNG,… | $0.01 per run |
 
 ## Quick start
 

@@ -5,7 +5,7 @@ Call 4 Vaquill endpoints through SandBase with one API key: no separate account,
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`vaquill/count`](../models/vaquill/count.md) | Count the law sections in a jurisdiction, corpus, code, title, chapter, or part. | $0.01 per call |
-| [`vaquill/coverage`](../models/vaquill/coverage.md) | List which US law corpora are queryable in each jurisdiction, with live section counts. | from $0 per run, depending on parameters |
+| [`vaquill/coverage`](../models/vaquill/coverage.md) | List which US law corpora are queryable in each jurisdiction, with live section counts. | $0 per run |
 | [`vaquill/divisions`](../models/vaquill/divisions.md) | Walk a US legal code level by level: titles, chapters, parts, then sections. | $0.01 per call |
 | [`vaquill/resolve`](../models/vaquill/resolve.md) | Resolve up to 50 Bluebook citation strings to the exact US law sections they name. | about $0.02 per call |
 

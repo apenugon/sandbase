@@ -8,7 +8,7 @@ Call 5 Opoint endpoints through SandBase with one API key: no separate account, 
 | [`opoint/search-advanced`](../models/opoint/search-advanced.md) | Search news with structured expression lines and typed filter ids. | $0.06 per call |
 | [`opoint/search-by-ids`](../models/opoint/search-by-ids.md) | Fetch specific articles by their site and article id pairs. | $0.06 per call |
 | [`opoint/search-headlines`](../models/opoint/search-headlines.md) | Search global news and return headlines only, without article text. | $0.06 per call |
-| [`opoint/suggest`](../models/opoint/suggest.md) | Translate a country, site, language, or media name into a search filter id. | from $0 per run, depending on parameters |
+| [`opoint/suggest`](../models/opoint/suggest.md) | Translate a country, site, language, or media name into a search filter id. | $0 per run |
 
 ## Quick start
 

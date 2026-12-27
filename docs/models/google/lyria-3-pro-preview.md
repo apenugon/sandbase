@@ -4,13 +4,14 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Flyria-3-pro-preview#inspect)
 
-**Price:** $0 input / $0 output per 1M tokens · **Modes:** async
+**Price:** $0.08 per run · **Modes:** async
 
 Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses, bridges, vocals, and timed lyrics. It generates 48 kHz stereo MP3 audio from a text prompt, optionally guided by an image.
 
 ## Pricing
 
-- Input **$0** / output **$0** per 1M tokens (USD)
+- **$0.08 per run** (USD)
+- Formula: `0.08`
 
 ## Call it
 

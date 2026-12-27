@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/sandbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase%2Fvideo-to-prompt#inspect)
 
-**Price:** from $0.01 per run, depending on parameters · **Modes:** sync
+**Price:** $0.01 per run · **Modes:** sync
 
 Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.01 |
-
-Formula: `0.01`
+- **$0.01 per run** (USD)
+- Formula: `0.01`
 
 ## Call it
 

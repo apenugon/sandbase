@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v7%2Fupscale#inspect)
 
-**Price:** from $0.133 per run, depending on parameters · **Modes:** async
+**Price:** $0.133 per run · **Modes:** async
 
 Midjourney V7 Upscale renders one image from an earlier Midjourney V7 prediction at higher resolution.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.133 |
-
-Formula: `0.133`
+- **$0.133 per run** (USD)
+- Formula: `0.133`
 
 ## Call it
 

@@ -4,7 +4,7 @@ Call 2 US Census endpoints through SandBase with one API key: no separate accoun
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | Discover which US Census variables exist for a topic keyword. | from $0 per run, depending on parameters |
+| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | Discover which US Census variables exist for a topic keyword. | $0 per run |
 | [`censusdata-xyz/query`](../models/censusdata-xyz/query.md) | Ask any US Census question in plain English for a state, county, city, metro area, or ZIP code. | $0.01 per call |
 
 ## Quick start

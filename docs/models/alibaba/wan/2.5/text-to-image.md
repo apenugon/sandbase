@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.5%2Ftext-to-image#inspect)
 
-**Price:** from $0.05 per run, depending on parameters · **Modes:** async
+**Price:** $0.05 per run · **Modes:** async
 
 Wan 2.5 is Alibaba's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language descriptions with exceptional detail and prompt adherence.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.05 |
-
-Formula: `0.05`
+- **$0.05 per run** (USD)
+- Formula: `0.05`
 
 ## Call it
 

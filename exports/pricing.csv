@@ -1784,10 +1784,10 @@ google/jobs,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/lens,api,Google,usage_based,,,,0.00085,0.00085,,sync,POST /v1/run
 google/local,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
 google/lyria-2,audio,Google,formula,,,,0.1,0.1,,async,POST /v1/run
-google/lyria-3-clip-preview,audio,Google,per_token,,0,0,0.04,0.04,,async,POST /v1/run
-google/lyria-3-pro-preview,audio,Google,per_token,,0,0,0.08,0.08,,async,POST /v1/run
-google/lyria-3.5,audio,Google,per_token,,0,0,0.1,0.1,,async,POST /v1/run
-google/lyria-4,audio,Google,per_token,,0,0,0.1,0.1,,async,POST /v1/run
+google/lyria-3-clip-preview,audio,Google,formula,,,,0.04,0.04,,async,POST /v1/run
+google/lyria-3-pro-preview,audio,Google,formula,,,,0.08,0.08,,async,POST /v1/run
+google/lyria-3.5,audio,Google,formula,,,,0.1,0.1,,async,POST /v1/run
+google/lyria-4,audio,Google,formula,,,,0.1,0.1,,async,POST /v1/run
 google/nano-banana-2,image,Google,formula,,,,0.045,0.165,,async,POST /v1/run
 google/nano-banana-2-lite,image,Google,per_call,0.0336,,,,,,async,POST /v1/run
 google/nano-banana-2-lite/edit,image,Google,per_call,0.0336,,,,,,async,POST /v1/run
