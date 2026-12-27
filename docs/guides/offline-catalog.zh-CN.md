@@ -47,6 +47,14 @@ print(row["name"], record["input_schema"], record["pricing"])
 
 如果遇到 `FileNotFoundError`，先检查工作目录，再确认索引和记录来自同一次下载。为了兼容 Windows，文件名中的 `:free` 可能写成 `~3Afree`。调用 API 时请使用原始 `name`，保留 `:free`。
 
+## 联网优先下载免费模型索引
+
+如果只下载了 Python 示例，可以加上 `--remote` 从 GitHub 查询。下列命令优先读取小型免费索引，文件不可用时会改读完整目录。筛选在本机执行。
+
+```sh
+python3 examples/python/import_catalog.py --remote --free-only --type llm
+```
+
 ## 核对实时价格
 
 目录快照无法确认当前价格和可用性。[安装 CLI 并登录](https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#install)后，可以在终端运行以下命令。
