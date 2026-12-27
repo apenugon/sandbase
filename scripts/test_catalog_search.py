@@ -27,6 +27,30 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_shared_catalog_links_reproduce_local_filters(self):
+        for lang in ("", "zh/"):
+            base = "https://sandbaseai.github.io/cli/" + lang + "catalog/#filters="
+            for fragment, args in [
+                ("q=exa+search&type=api", ["--search", "exa search", "--type", "api"]),
+                ("q=%E7%BD%91%E9%A1%B5%E6%90%9C%E7%B4%A2", ["--search", "网页搜索"]),
+                ("type=api", ["--type", "api"]),
+                ("free=1", ["--free-only"]),
+                ("q=demo%2Ftool&free=1&type=api", ["--search", "demo/tool", "--free-only", "--type", "api"]),
+            ]:
+                actual = self.invoke("--search", base + fragment)
+                expected = self.invoke(*args)
+                self.assertEqual(actual.returncode, 0, actual.stderr)
+                self.assertEqual((actual.stdout, actual.stderr), (expected.stdout, expected.stderr))
+
+    def test_invalid_shared_links_fail_without_echoing_private_fields(self):
+        base = "https://sandbaseai.github.io/cli/catalog/#filters="
+        for fragment in ("", "q=", "free=0", "type=unknown", "q=x&q=y", "extra=private", "q=" + "😀" * 129):
+            result = self.invoke("--search", base + fragment)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("private", result.stderr)
+        self.assertEqual(self.invoke("--search", base + "type=api", "--type", "llm").returncode, 2)
+        self.assertEqual(self.invoke("--search", "https://example.org/cli/catalog/#filters=q=x").returncode, 2)
+
     def test_exact_title_first(self):
         result = self.invoke("--search", "EXA  Search", "--limit", "1")
         self.assertEqual(result.returncode, 0, result.stderr)

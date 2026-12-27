@@ -22,6 +22,16 @@ You can also copy an “Inspect with CLI” link from the [catalog](https://sand
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect" --json
 ```
 
+## Repeat a shared search offline
+
+Open **Create filter link** in the [browser catalog](https://sandbaseai.github.io/cli/catalog/) and copy the offline search command. Run it from the repository root.
+
+```sh
+python3 examples/python/import_catalog.py --search "https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api"
+```
+
+Keep the quotes around the link. Python reads the keywords, type and free filter locally without visiting the URL. Results may differ across snapshot dates. Add `--limit 50` to see more rows.
+
 ## Read a record in your own Python code
 
 To locate a record, look up the exact API ID in [the index](../../catalog/index.json). Resolve its `record` path from the repository root. For example, a model ID ending in `:free` can have a filename ending in `~3Afree.json` so that Windows can check it out.

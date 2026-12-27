@@ -105,16 +105,49 @@ def read_catalog(path, remote, parser):
         parser.error(f"Cannot read {path}: {exc}. {tip}")
 
 
+def shared_filters(link, parser):
+    """Read the fragment produced by the public catalog without fetching the URL."""
+    error = "Expected a SandBase catalog filter link with valid search conditions."
+    try:
+        url = urllib.parse.urlsplit(link.strip())
+        if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
+                or url.path not in ("/cli/catalog/", "/cli/zh/catalog/")
+                or not url.fragment.startswith("filters=")):
+            parser.error(error)
+        fields = urllib.parse.parse_qs(url.fragment[8:], keep_blank_values=True, max_num_fields=3)
+    except ValueError:
+        parser.error(error)
+    if any(key not in {"q", "type", "free"} or len(values) != 1 for key, values in fields.items()):
+        parser.error(error)
+    query = fields.get("q", [""])[0]
+    kind = fields.get("type", [""])[0]
+    free = fields.get("free", [None])[0]
+    if (len(query.encode("utf-16-le")) > 512 or not (query.strip() or kind or free)
+            or kind not in {"", "llm", "api", "image", "audio", "video", "embedding"}
+            or free not in (None, "1")):
+        parser.error(error)
+    return query.strip() or None, kind or None, free == "1"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type")
-    ap.add_argument("--search", help="match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a SandBase filter link or match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
+
+    if a.search and "://" in a.search:
+        if a.show is not None:
+            ap.error("Use --search for a catalog filter link or --show for a single model.")
+        a.search, kind, free = shared_filters(a.search, ap)
+        if a.type and kind and a.type != kind:
+            ap.error("--type conflicts with the shared filter. Remove --type or edit the link.")
+        a.type = kind or a.type
+        a.free_only = a.free_only or free
 
     if a.show is not None:
         a.show = a.show.strip()
