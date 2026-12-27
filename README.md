@@ -29,6 +29,8 @@
 
 **Try it without installing anything or getting an API key.** [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) or [estimate a Qwen text request](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000). Change the input from 32,000 to 8,000 tokens to compare costs. The calculator uses a price snapshot and makes no model calls.
 
+[Try Exa web search](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Under `exa/search`, expand **Input types and inspection commands** and select **Load input types and limits** to verify that `query` is a required string. If you’re signed in to the CLI, copy `sandbase inspect exa/search` to check live pricing without running a search.
+
 | How you want to use SandBase | Start with |
 |---|---|
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
