@@ -238,6 +238,20 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("one task at a time", self.invoke("--search", "图片放大 视频放大").stderr)
         self.assertIn("Remove --price-sort", self.invoke("--search", "图片放大", "--price-sort", "input").stderr)
 
+    def test_typo_suggestions_keep_free_and_type_filters(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(name="demo/chat:free", type="llm")
+        data["models"][1].update(name="demo/chat:free-preview", type="llm")
+        path.write_text(json.dumps(data))
+        for mode in ("--show", "--search"):
+            result = self.invoke(mode, "demo/cht:free")
+            self.assertIn("Did you mean demo/chat:free?", result.stderr)
+            self.assertNotIn("preview", result.stderr)
+            self.assertNotIn("demo/chat:free", result.stdout)
+        wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
+        self.assertNotIn("Did you mean", wrong_type.stderr)
+
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
