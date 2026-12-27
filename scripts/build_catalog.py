@@ -1032,6 +1032,14 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
     (OUT / "docs" / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def write_free_index(index: dict) -> None:
+    """Use only published records. Free quota on a paid API is a separate concept."""
+    rows = [row for row in index["models"] if row["name"].endswith(":free")]
+    data = {"catalog_version": index["catalog_version"], "generated_at": index["generated_at"],
+            "scope": "free", "count": len(rows), "models": rows}
+    (OUT / "catalog" / "free.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+
+
 def write_llms_txt(index: dict) -> None:
     """llms.txt (https://llmstxt.org): a map of this repository for AI assistants and agents."""
     raw = "https://raw.githubusercontent.com/sandbaseai/sandbase/main"
@@ -1052,6 +1060,7 @@ def write_llms_txt(index: dict) -> None:
         "## Catalog",
         "- [Search by task, vendor or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)",
         f"- [Preview a free chat request]({raw}/docs/guides/free-chat.md) · [免费模型排错]({raw}/docs/guides/free-chat.zh-CN.md). Preserve the exact `:free` suffix. Live requests can consume quota.",
+        f"- [Free model IDs]({raw}/catalog/free.json): only exact `:free` IDs. Check current terms and workspace eligibility.",
         f"- [catalog/index.json]({raw}/catalog/index.json): every capability with type, modes, endpoint and price summary",
         f"- Use the repository-relative `record` path from each index row. Keep `name` unchanged for API calls. Example ({raw}/catalog/models/openai/gpt-image-2.5-flare.json): input JSON Schema, output, modes, pricing, examples",
         f"- [openapi/sandbase.openapi.json]({raw}/openapi/sandbase.openapi.json): OpenAPI 3.1",
@@ -1311,6 +1320,7 @@ def main() -> int:
     if platform_counts:
         index["platform"] = {**platform_counts, "files": ["catalog/skills.json", "catalog/sandbox.json"]}
     (OUT / "catalog" / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
+    write_free_index(index)
 
     write_browse_index(index, model_paths)
     write_platform_pages(records, generated_at)
