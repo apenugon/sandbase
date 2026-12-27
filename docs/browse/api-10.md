@@ -1,6 +1,10 @@
 # SandBase api · `house-clerk/members` to `instagram/v2/media-id-to-shortcode`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-9.md) · [Next page](api-11.md)
+Page 10 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-9.md) · [Next page](api-11.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`instagram/v2/location-posts`](../models/instagram/v2/location-posts.md) | 0.002 / call (free quota) | sync | Returns public Instagram posts tagged at a designated location. Requires a location ID and supports pagination tokens… |
 | [`instagram/v2/media-id-to-shortcode`](../models/instagram/v2/media-id-to-shortcode.md) | 0.002 / call | sync | Converts an Instagram post media identifier into its corresponding shortcode. Useful for reconstructing direct post… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-9.md) · [Next page](api-11.md)
+Page 10 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-9.md) · [Next page](api-11.md)

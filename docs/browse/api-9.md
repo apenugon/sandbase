@@ -1,6 +1,10 @@
 # SandBase api · `fred/series-search-tags` to `house-clerk/member-vote`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-8.md) · [Next page](api-10.md)
+Page 9 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-8.md) · [Next page](api-10.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`house-clerk/member`](../models/house-clerk/member.md) | ~0.01 | sync | You have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile. |
 | [`house-clerk/member-vote`](../models/house-clerk/member-vote.md) | ~0.01 | sync | Answering 'how did member X vote on roll call N of session S of the Cth Congress'. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-8.md) · [Next page](api-10.md)
+Page 9 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-8.md) · [Next page](api-10.md)

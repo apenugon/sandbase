@@ -1,6 +1,10 @@
 # SandBase api · `taobao/search/items` to `tiktok/creator/video-to-product-stats`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)
+Page 16 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`tiktok/creator/video-list-analytics`](../models/tiktok/creator/video-list-analytics.md) | 0.001 / call | sync | Returns video records and performance metrics for a TikTok Shop creator within a specific date range. Supports… |
 | [`tiktok/creator/video-to-product-stats`](../models/tiktok/creator/video-to-product-stats.md) | 0.001 / call | sync | Returns promotional metrics linking a TikTok video to a specific product, including views, clicks, orders, and revenue… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)
+Page 16 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-15.md) · [Next page](api-17.md)

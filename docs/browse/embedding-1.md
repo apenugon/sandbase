@@ -2,6 +2,10 @@
 
 [All embedding ranges](../INDEX.md#embedding)
 
+Snapshot prices in USD. Token prices show input / output per million tokens. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
+
 | name | price (USD) | modes | description |
 |---|---|---|---|
 | [`alibaba/text-embedding-v4`](../models/alibaba/text-embedding-v4.md) | 0.1 / 0 per 1M tok | sync | Alibaba Cloud Model Studio text-embedding-v4 is a Qwen3-Embedding series text embedding model for semantic search,… |

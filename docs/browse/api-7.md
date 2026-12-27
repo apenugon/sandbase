@@ -1,6 +1,10 @@
 # SandBase api · `douyin/xingtu/kol-touch-distribution-v1` to `fda/approvals-first-generics`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-6.md) · [Next page](api-8.md)
+Page 7 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-6.md) · [Next page](api-8.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`fda/adverse-events-device-events`](../models/fda/adverse-events-device-events.md) | ~0.01 | sync | Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a… |
 | [`fda/approvals-first-generics`](../models/fda/approvals-first-generics.md) | ~0.01 | sync | Loss of exclusivity in practice: when the first generic of a brand was approved and by whom. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-6.md) · [Next page](api-8.md)
+Page 7 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-6.md) · [Next page](api-8.md)

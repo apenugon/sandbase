@@ -1,6 +1,10 @@
 # SandBase api · `xiaohongshu/pgy-v2/kol-similar-kol` to `zhihu/user-included-articles`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-19.md) · [Next page](api-21.md)
+Page 20 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-19.md) · [Next page](api-21.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`zhihu/user-followers`](../models/zhihu/user-followers.md) | 0.014286 / call | sync | Get accounts that follow a Zhihu user, with offset pagination. Use it to explore the audience connections of a known… |
 | [`zhihu/user-included-articles`](../models/zhihu/user-included-articles.md) | 0.014286 / call | sync | Get the included-article records exposed for a Zhihu user, with offset pagination. Use it to browse that account's… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-19.md) · [Next page](api-21.md)
+Page 20 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-19.md) · [Next page](api-21.md)

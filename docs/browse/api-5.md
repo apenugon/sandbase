@@ -1,6 +1,10 @@
 # SandBase api · `douyin/app-v3/music-detail` to `douyin/search/school-search`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-4.md) · [Next page](api-6.md)
+Page 5 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-4.md) · [Next page](api-6.md)
+
+Snapshot prices in USD. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`douyin/search/music-search`](../models/douyin/search/music-search.md) | 0.01 / call | sync | Returns music search results from Douyin based on keywords and filters such as sort type, content type, and duration. |
 | [`douyin/search/school-search`](../models/douyin/search/school-search.md) | 0.01 / call | sync | Returns school information search results from Douyin matching search queries. Filter schools by entering a specific… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-4.md) · [Next page](api-6.md)
+Page 5 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-4.md) · [Next page](api-6.md)

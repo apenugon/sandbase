@@ -1,6 +1,10 @@
 # SandBase api · `instagram/v2/music-posts` to `levels-fyi/popular-companies`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-10.md) · [Next page](api-12.md)
+Page 11 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-10.md) · [Next page](api-12.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`levels-fyi/jobs`](../models/levels-fyi/jobs.md) | ~0.00085 | sync | Search Levels.fyi job listings by title or keyword and get each job with its salary range and estimated total… |
 | [`levels-fyi/popular-companies`](../models/levels-fyi/popular-companies.md) | 0.01 / call | async | Retrieve a list of popular companies from the Levels.fyi directory with their slugs and salary page URLs. Returns… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-10.md) · [Next page](api-12.md)
+Page 11 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-10.md) · [Next page](api-12.md)

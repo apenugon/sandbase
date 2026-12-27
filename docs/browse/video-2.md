@@ -1,6 +1,10 @@
 # SandBase video · `kwaivgi/kling-video/o3/standard/text-to-video` to `vidu/q3/image-to-video/turbo`
 
-[All video ranges](../INDEX.md#video) · [Previous page](video-1.md) · [Next page](video-3.md)
+Page 2 of 3 · [All video ranges](../INDEX.md#video) · [Previous page](video-1.md) · [Next page](video-3.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`vidu/q3/image-to-video`](../models/vidu/q3/image-to-video.md) | 0.07–2.56 | async | Vidu Q3 by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`vidu/q3/image-to-video/turbo`](../models/vidu/q3/image-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Turbo by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 
-[All video ranges](../INDEX.md#video) · [Previous page](video-1.md) · [Next page](video-3.md)
+Page 2 of 3 · [All video ranges](../INDEX.md#video) · [Previous page](video-1.md) · [Next page](video-3.md)

@@ -1,6 +1,10 @@
 # SandBase api · `tiktok/followers` to `twitter/web/community-timeline`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)
+Page 17 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`twitter/web/community-members`](../models/twitter/web/community-members.md) | 0.001 / call | sync | Get community members (no pagination) on Twitter. Returns the platform data as structured JSON. |
 | [`twitter/web/community-timeline`](../models/twitter/web/community-timeline.md) | 0.001 / call | sync | Get community timeline on Twitter. Returns the platform data as structured JSON. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)
+Page 17 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)

@@ -1,6 +1,10 @@
 # SandBase api · `1688/category/info` to `baidu/homepage-summary`
 
-[All api ranges](../INDEX.md#api) · [Next page](api-2.md)
+Page 1 of 21 · [All api ranges](../INDEX.md#api) · [Next page](api-2.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`baidu/board-by-tab`](../models/baidu/board-by-tab.md) | 0.03 / call | sync | General-purpose endpoint to retrieve any board tab (realtime, novel, movie, teleplay) with optional tag filtering.… |
 | [`baidu/homepage-summary`](../models/baidu/homepage-summary.md) | 0.03 / call | sync | Fetch the main home/board overview page summary with cloud trending topics and top items for all categories (realtime,… |
 
-[All api ranges](../INDEX.md#api) · [Next page](api-2.md)
+Page 1 of 21 · [All api ranges](../INDEX.md#api) · [Next page](api-2.md)

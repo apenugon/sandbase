@@ -1,6 +1,10 @@
 # SandBase api · `baidu/maps` to `channel3/image-search`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-1.md) · [Next page](api-3.md)
+Page 2 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-1.md) · [Next page](api-3.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`channel3/categories-search`](../models/channel3/categories-search.md) | 0 | async | Find product categories by keyword or meaning, to filter product searches by slug. |
 | [`channel3/image-search`](../models/channel3/image-search.md) | 0.007 / call | async | Find products across retailers that match an image URL, with offers. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-1.md) · [Next page](api-3.md)
+Page 2 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-1.md) · [Next page](api-3.md)

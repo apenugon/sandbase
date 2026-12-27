@@ -1,6 +1,10 @@
 # SandBase audio · `stability-ai/stable-audio/3/small/music/audio-to-audio` to `x-ai/grok-voice`
 
-[All audio ranges](../INDEX.md#audio) · [Previous page](audio-1.md)
+Page 2 of 2 · [All audio ranges](../INDEX.md#audio) · [Previous page](audio-1.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -23,4 +27,4 @@
 | [`x-ai/grok-tts`](../models/x-ai/grok-tts.md) | 0.015 | async | Grok Tts by xAI - convert text to natural-sounding speech with AI. Supports multiple voices, languages, emotions, and… |
 | [`x-ai/grok-voice`](../models/x-ai/grok-voice.md) | ~0.04 | async | Grok Voice listens to a recording of a user's speech and replies as a Grok voice agent with spoken audio and its… |
 
-[All audio ranges](../INDEX.md#audio) · [Previous page](audio-1.md)
+Page 2 of 2 · [All audio ranges](../INDEX.md#audio) · [Previous page](audio-1.md)

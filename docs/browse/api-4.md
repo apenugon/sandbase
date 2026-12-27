@@ -1,6 +1,10 @@
 # SandBase api · `dataforseo/v3/backlinks/competitors/live` to `douyin/app-v3/multi-video-v2`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-3.md) · [Next page](api-5.md)
+Page 4 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-3.md) · [Next page](api-5.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`douyin/app-v3/multi-video-statistics`](../models/douyin/app-v3/multi-video-statistics.md) | 0.025 / call | sync | Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video… |
 | [`douyin/app-v3/multi-video-v2`](../models/douyin/app-v3/multi-video-v2.md) | 0.05 / call | sync | Returns metadata and details for multiple Douyin videos in a single batch request using an array provided in the… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-3.md) · [Next page](api-5.md)
+Page 4 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-3.md) · [Next page](api-5.md)

@@ -1,6 +1,10 @@
 # SandBase api · `levels-fyi/salary-summary-md` to `opoint/search-headlines`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-11.md) · [Next page](api-13.md)
+Page 12 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-11.md) · [Next page](api-13.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`opoint/search-by-ids`](../models/opoint/search-by-ids.md) | 0.06 / call | async | Fetch specific articles by their site and article id pairs. |
 | [`opoint/search-headlines`](../models/opoint/search-headlines.md) | 0.06 / call | async | Search global news and return headlines only, without article text. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-11.md) · [Next page](api-13.md)
+Page 12 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-11.md) · [Next page](api-13.md)

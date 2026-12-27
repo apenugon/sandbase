@@ -1,6 +1,10 @@
 # SandBase api · `scrapecreators/reddit-subreddit-posts` to `taobao/item/reviews`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-14.md) · [Next page](api-16.md)
+Page 15 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-14.md) · [Next page](api-16.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`taobao/item/questions`](../models/taobao/item/questions.md) | 0.021429 / call | sync | Get buyer questions and answers for a Taobao or Tmall product by item ID, page by page. |
 | [`taobao/item/reviews`](../models/taobao/item/reviews.md) | 0.028571 / call | sync | Get Taobao and Tmall product reviews by item ID with pagination, sorted by latest or default, for customer feedback… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-14.md) · [Next page](api-16.md)
+Page 15 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-14.md) · [Next page](api-16.md)
