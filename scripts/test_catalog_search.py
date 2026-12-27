@@ -303,6 +303,21 @@ class CatalogSearchTest(unittest.TestCase):
         wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
         self.assertNotIn("Did you mean", wrong_type.stderr)
 
+    def test_shared_api_quota_is_separate_from_free_models(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][1]["price"]["free_quota"] = True
+        data["models"][0]["price"]["free_quota"] = "false"
+        path.write_text(json.dumps(data))
+        for query in ("free APIs", "免费 API", "免费接口", "free api exa", "免费API exa/search",
+                      "https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"):
+            result = self.invoke("--search", query)
+            self.assertIn("exa/search", result.stdout, query)
+            self.assertNotIn("demo/tool", result.stdout)
+            self.assertIn("sandbase balance", result.stderr)
+        self.assertIn("separate limits", self.invoke("--search", "free api", "--free-only").stderr)
+        self.assertIn("0 of 2", self.invoke("--search", "free api", "--type", "llm").stdout)
+
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

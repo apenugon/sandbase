@@ -959,10 +959,14 @@ def update_readme_counts(index: dict):
     fq = index.get("free_quota") or {}
 
     en = (f"<b>{nice(index['count'])} models &amp; APIs</b> · {nice(n_ai)} AI models · {nice(len(apis))} data APIs "
-          f"from {nice(len(vendors))} platforms<br><b>{fq.get('daily_calls_per_org', 100)} free API calls / day</b>"
+          f"from {nice(len(vendors))} platforms<br>"
+          '<a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API">'
+          f"<b>{fq.get('daily_calls_per_org', 100)} free data API calls/day per organization</b></a>"
           " · <b>Free sandboxes</b> · <b>Free agents</b>")
     zh = (f"<b>{nice(index['count'])} 个模型和 API</b> · {nice(n_ai)} 个 AI 模型 · {nice(len(apis))} 个数据 API，"
-          f"来自 {nice(len(vendors))} 个平台<br><b>每天 {fq.get('daily_calls_per_org', 100)} 次免费 API 调用</b>"
+          f"来自 {nice(len(vendors))} 个平台<br>"
+          '<a href="https://sandbaseai.github.io/cli/zh/catalog/#filters=q=free+API">'
+          f"<b>每个组织每天 {fq.get('daily_calls_per_org', 100)} 次免费数据 API 调用</b></a>"
           " · <b>沙箱免费</b> · <b>Agent 免费</b>")
 
     # What's inside: AI models by type, data APIs by category with the busiest platforms as examples

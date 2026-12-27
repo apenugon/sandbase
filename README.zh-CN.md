@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <!-- counts:zh --><b>4,500+ 个模型和 API</b> · 850+ 个 AI 模型 · 3,700+ 个数据 API，来自 350+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
+  <!-- counts:zh --><b>4,500+ 个模型和 API</b> · 850+ 个 AI 模型 · 3,700+ 个数据 API，来自 350+ 个平台<br><a href="https://sandbaseai.github.io/cli/zh/catalog/#filters=q=free+API"><b>每个组织每天 100 次免费数据 API 调用</b></a> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 
 <p align="center">
