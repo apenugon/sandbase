@@ -41,17 +41,15 @@ python3 examples/python/import_catalog.py --search "网页搜索 exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
-可用中文任务词查找模型，也可加上厂商名，例如 `--search "文生图 alibaba"`。支持文生图、图生图、图片编辑、文生视频、图生视频、语音识别、语音合成、音乐生成和网页搜索。用 `--help` 查看完整列表。精确的模型 ID 和展示名优先，其次是任务标签。
+`--show` 会列出 ID、调用模式、接口、快照价格和参数，星号标记必填项。登录后运行 `sandbase inspect exa/search` 即可[查看实时价格](https://sandbaseai.github.io/cli/zh/#inspect)，也可以用 [Python SDK 验证密钥](sdk/python/README.md)。
 
-用结果中的 ID 运行 `--show` 查看本地快照。登录后可在终端运行 `sandbase inspect exa/search` [查看实时价格](https://sandbaseai.github.io/cli/zh/#inspect)。
+可用中文任务词查找模型，也可加上厂商名，例如 `--search "文生图 alibaba"`。支持文生图、图生图、图片编辑、文生视频、图生视频、语音识别、语音合成、音乐生成和网页搜索。用 `--help` 查看完整列表。精确的模型 ID 和展示名优先，其次是任务标签。
 
 [按索引读取完整记录](docs/guides/offline-catalog.md)时，请使用 `record` 路径。调用 API 时保留原始 `name`，包括 `:free` 后缀。
 
 用 `python3 examples/python/import_catalog.py --search 免费模型` 只列出以 `:free` 结尾的模型。调用前请核对实时价格和账户资格。
 
 [检查 DeepSeek 免费模型的聊天请求](docs/guides/free-chat.md)，区分 HTTP 402、429、503 和流式响应中断。用 `python3 examples/python/check_free_chat.py` 可先离线预览，只有添加 `--send` 才会发送请求。
-
-输出包括 ID、调用模式、接口、价格和参数，星号标记必填项。目录是定期更新的快照，调用前可用 [CLI 查询实时价格](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot)，或用 [Python SDK 验证密钥](sdk/python/README.md)。
 
 运行异步任务时，[curl 示例](examples/curl/run.sh) 会打印任务 ID。连接中断后，用 `./examples/curl/run.sh --resume RUN_ID` 查询原任务，避免重新提交和重复计费。
 
