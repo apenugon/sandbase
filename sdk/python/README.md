@@ -63,3 +63,13 @@ Run the offline regression suite from the repository root:
 ```sh
 python -m unittest discover -s sdk/python/tests -v
 ```
+
+## Diagnose an HTTP failure
+
+Check `status` on `SandBaseError`. For support, record the UTC time and `request_id` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retry_after_seconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
+
+- **402** — Check the exact model ID, current pricing and workspace eligibility.
+- **429** — Observe the rate limit and any server-provided delay.
+- **503** — Check run history before resubmitting work. A failed response does not guarantee that a submission was never accepted.
+
+HTTP errors use a short message. Read `body` explicitly for response details and keep it private. Avoid logging the exception attribute dictionary. The SDK does not automatically repeat the failed submission. [Troubleshoot a free chat request](../../docs/guides/free-chat.md#read-the-diagnostic-report).

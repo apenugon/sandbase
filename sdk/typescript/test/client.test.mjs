@@ -104,3 +104,27 @@ test("a server timeout rejects with the terminal run after one poll", async () =
     e instanceof SandBaseError && e.body.id === "r1" && e.body.status === "timeout");
   assert.equal(polls, 1);
 });
+
+test("HTTP diagnostics keep raw response text out of logs and never retry", async () => {
+  for (const [id, delay, valid] of [
+    ["102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", true],
+    ["unexpected response", "-1", false],
+    ["aaaaaaaaaaaaaaaa", "tomorrow", false],
+  ]) {
+    let calls = 0;
+    const client = new SandBase({ apiKey: "aaaaaaaaaaaaaaaa", fetch: async () => {
+      calls++;
+      return new Response("private-response", {status: 503, headers: {"X-Request-ID": id, "Retry-After": delay}});
+    }});
+    await assert.rejects(client.request("POST", "/v1/run"), e => {
+      assert.equal(e.body, "private-response");
+      assert.equal(e.status, 503);
+      assert.equal(e.requestId, valid ? id : undefined);
+      assert.equal(e.retryAfterSeconds, valid ? 0 : undefined);
+      assert.match(e.message, /Service unavailable/);
+      assert.doesNotMatch(String(e) + JSON.stringify(e), /private-response|aaaaaaaaaaaaaaaa/);
+      return true;
+    });
+    assert.equal(calls, 1);
+  }
+});
