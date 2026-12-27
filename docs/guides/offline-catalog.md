@@ -54,6 +54,24 @@ Pass an exact `:free` ID from the listing to `--show` to fetch its schema via th
 python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
 ```
 
+## Compare prices for different video settings
+
+Open [image-to-video examples](https://sandbaseai.github.io/cli/catalog/#filters=q=image-to-video) or run these commands from the repository root.
+
+```sh
+python3 examples/python/import_catalog.py --search image-to-video --limit 3
+python3 examples/python/import_catalog.py --show alibaba/happy-horse/1.1/image-to-video --json
+```
+
+In the second result, find `pricing.price_examples`. Compare `params.duration`, `params.resolution` and `usd` together. A three-second clip at 480p and a longer clip at a higher resolution can cost different amounts.
+
+| Search result field | How to read the snapshot |
+| --- | --- |
+| `usd_from`, `usd_to` | Lowest and highest prices among the example inputs. Other settings can fall outside this range. |
+| `usd_reference` | A reference estimate. Check the pricing formula for your inputs. |
+| `usd_per_call` | Price for one call. |
+| `usd_per_million_tokens` | Separate input and output prices per million tokens. |
+
 ## Check the live price from the terminal
 
 After signing in with the [SandBase CLI](https://sandbaseai.github.io/cli/#install), use the same ID to compare the snapshot with the live schema.
