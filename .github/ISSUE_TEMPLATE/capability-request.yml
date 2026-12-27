@@ -9,7 +9,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: why
-    attributes: { label: What would you build with it?, description: Helps us prioritise. }
+    attributes: { label: "What would you build with it?", description: Helps us prioritise. }
     validations: { required: true }
   - type: input
     id: link

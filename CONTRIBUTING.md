@@ -7,8 +7,8 @@ Thanks for helping. Issues, pull requests, commit messages and review comments i
 | You want to | Do this |
 |---|---|
 | Add your API to SandBase | Open a pull request under [`integrations/`](integrations/README.md) |
-| Ask for a model or API we don't have | Open a [model or API request](../../issues/new?template=capability-request.yml) |
-| Report a wrong field, schema or price | Open a [catalog issue](../../issues/new?template=catalog-issue.yml) with the model name |
+| Ask for a model or API we don't have | Open a [model or API request](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml) |
+| Report a wrong field, schema or price | Open a [catalog issue](https://github.com/sandbaseai/sandbase/issues/new?template=catalog-issue.yml) with the model name |
 | Improve an SDK, example or doc | Open a pull request |
 
 ## Generated files

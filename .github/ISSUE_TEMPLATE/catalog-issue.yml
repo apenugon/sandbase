@@ -9,8 +9,8 @@ body:
     validations: { required: true }
   - type: textarea
     id: problem
-    attributes: { label: What is wrong?, description: "Include the request you sent and the response you got. Remove your API key." }
+    attributes: { label: "What is wrong?", description: "Describe the mismatch. For a failed request, include the UTC time, request ID and a redacted error excerpt if available. Omit credentials, full headers and personal data." }
     validations: { required: true }
   - type: textarea
     id: expected
-    attributes: { label: What did you expect? }
+    attributes: { label: "What did you expect?" }

@@ -210,7 +210,9 @@ API 提供方可以在 [`integrations/`](integrations/README.md) 下提交 PR �
 - **兼容 OpenAI 吗？** 兼容。Chat Completions、Responses 和 Agents API 都可以直接用 OpenAI 官方 SDK，Anthropic 和 Gemini 格式也支持。
 - **E2B 代码能直接用吗？** 能，只需要改三个环境变量。
 - **怎么调用抖音、小红书、TikTok、YouTube 的数据？** 在[平台页](docs/platforms/README.md)找到对应接口，用 `POST /v1/run` 加上它的 `model` 名称调用，不需要分别注册这些平台的账号。
-- **AI 编程工具能用吗？** 能。[SandBase CLI / MCP](https://github.com/sandbaseai/cli) 支持 Claude Code、Codex、Cursor 等 25 个客户端。
+- **AI 编程工具能用吗？** 能。[SandBase CLI / MCP](https://github.com/sandbaseai/cli) 支持 Claude Code、Codex、Cursor 等客户端。[选择客户端，查看对应安装命令](https://sandbaseai.github.io/cli/zh/#install)。
 </details>
+
+需要新模型或 API？可以[提交需求](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml)。发现字段、示例或价格有误，请[反馈目录问题](https://github.com/sandbaseai/sandbase/issues/new?template=catalog-issue.yml)。请用英文填写，移除密钥、完整请求头和个人信息。
 
 代码采用 [Apache-2.0](LICENSE) 许可。目录数据的使用说明见 [NOTICE.md](NOTICE.md)。如果这个项目对你有帮助，欢迎点个 ⭐。
