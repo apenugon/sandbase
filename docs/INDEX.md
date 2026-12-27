@@ -15,7 +15,7 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 ## api
 
-[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call) · [Check free API quota](https://sandbaseai.github.io/cli/api-quota/) · [查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)
 
 - [`1688/category/info` to `amazon/search`](browse/api-1.md) (150)
 - [`amazon/search-products` to `bilibili/web/one-video-v2`](browse/api-2.md) (150)

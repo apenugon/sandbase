@@ -231,6 +231,11 @@ class BrowseIndexTest(unittest.TestCase):
                 route = f"https://sandbaseai.github.io/cli/catalog/#filters=type={kind}"
                 self.assertIn(f"]({route})", text)
                 self.assertIn(f"]({route})", summary)
+                for prefix in ("", "zh/"):
+                    guide = f"https://sandbaseai.github.io/cli/{prefix}api-quota/"
+                    self.assertEqual(guide in text, kind == "api")
+                    if kind == "api":
+                        self.assertIn(guide, summary)
                 self.assertIn("Snapshot prices in USD", text)
                 if "per 1M tok" in text:
                     self.assertIn("input / output per million tokens", text)

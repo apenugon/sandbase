@@ -1046,6 +1046,9 @@ def browser_links(kind, rows):
             continue
         if len({rate for rate in rates if type(rate) in (float, int) and rate >= 0}) >= 2:
             links.append(f"[Compare USD {description}]({url}&sort={unit})")
+    if kind == "api":
+        links.append("[Check free API quota](https://sandbaseai.github.io/cli/api-quota/)")
+        links.append("[查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)")
     return " · ".join(links)
 
 
