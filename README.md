@@ -46,6 +46,8 @@ python3 examples/python/import_catalog.py --search "web search exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
+The `--show` output lists the ID, modes, endpoints, snapshot price and parameters. An asterisk marks required inputs. After signing in, run `sandbase inspect exa/search` to [check the current price](https://sandbaseai.github.io/cli/#inspect) or [verify your key with Python](sdk/python/README.md).
+
 Search by display name with `--search "Exa Search"`. Exact names appear first. For broader results, combine English keywords in any order. Use the returned ID with `--show`. For [Chinese task keywords](README.zh-CN.md), try `--search "文生图"` for text-to-image models.
 
 [Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
@@ -53,8 +55,6 @@ Search by display name with `--search "Exa Search"`. Exact names appear first. F
 List only IDs ending in `:free` with `python3 examples/python/import_catalog.py --free-only`. Check current pricing and eligibility before use.
 
 [Test a DeepSeek free chat request](docs/guides/free-chat.md) and distinguish HTTP 402, 429, 503 and incomplete streams. The preview works without a key.
-
-The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
 
 For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
 
