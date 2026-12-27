@@ -26,6 +26,7 @@ RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 TOOL_IDS = {"sandbase_exa_search": "exa/search"}
 
 TASK_ALIASES = {
+    "聊天": "chat", "对话": "chat", "聊天模型": "chat", "对话模型": "chat",
     "网页搜索": "web-search", "网络搜索": "web-search",
     "文生图": "text-to-image", "图生图": "image-to-image",
     "文生视频": "text-to-video", "图生视频": "image-to-video",
@@ -109,11 +110,25 @@ def main():
     words = a.search.casefold().split() if a.search is not None else []
     if a.search is not None and not words:
         ap.error("--search needs at least one word")
-    if " ".join(words) in {"free model", "free models", "免费 模型"}:
-        words = ["免费模型"]
-    if a.free_only or "免费模型" in words or "免费" in words or ":free" in words:
+    # Split only known tasks so a literal ID containing "free" stays searchable.
+    free_only = a.free_only
+    keywords = []
+    for i, word in enumerate(words):
+        if word.startswith("免费") and word[2:] in TASK_ALIASES:
+            free_only = True
+            keywords.append(word[2:])
+        elif word in {"免费模型", "免费", ":free"}:
+            free_only = True
+        elif word == "free" and i + 1 < len(words) and words[i + 1] in {"model", "models", "chat"}:
+            free_only = True
+        elif i and ((words[i - 1] == "free" and word in {"model", "models"})
+                    or (words[i - 1] == "免费" and word == "模型")):
+            continue
+        else:
+            keywords.append(word)
+    words = keywords
+    if free_only:
         rows = [row for row in rows if row["name"].endswith(":free")]
-        words = [word for word in words if word not in {"免费模型", "免费", ":free"}]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
     if words:
         query = " ".join(words)
@@ -148,7 +163,8 @@ def main():
         rows = [row for group in groups for row in group]
     if not rows:
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
-        print(f"No matches. Try fewer words or remove --type. Catalog types: {types}", file=sys.stderr)
+        tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
+        print(f"No matches. {tip} Catalog types: {types}", file=sys.stderr)
     print(f"{len(rows)} of {index['count']} capabilities (catalog {index['generated_at']})")
     for r in rows[: a.limit]:
         print(f"  {r['name']:<60} {r['type']:<6} {json.dumps(r['price'])}")
