@@ -281,9 +281,15 @@ def main():
         if model is None:
             if a.show.startswith("sandbase_"):
                 ap.error("Unknown MCP tool name. Use the model ID from sandbase discover with --show.")
-            names = [row["name"] for row in index["models"]]
-            matches = difflib.get_close_matches(a.show, names, n=3, cutoff=0.65)
+            free_id = a.show.casefold().endswith(":free")
+            names = [row["name"] for row in index["models"]
+                     if not free_id or row["name"].endswith(":free")]
+            prefix = a.show.casefold().split("/", 1)[0] + "/"
+            same_vendor = [name for name in names if name.casefold().startswith(prefix)]
+            matches = difflib.get_close_matches(a.show, same_vendor or names, n=3, cutoff=0.65)
             tip = "Did you mean " + ", ".join(matches) + "?" if matches else "Use --search to find an ID."
+            if free_id and not matches:
+                tip = "Use --free-only to find a :free ID."
             ap.error(f"model not found in catalog: {a.show}. {tip}")
         rec = read_catalog(model["record"], a.remote, ap)
         if a.json:
@@ -328,6 +334,7 @@ def main():
     if free_only:
         rows = [row for row in rows if row["name"].endswith(":free")]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
+    candidates = rows
     if words:
         query = " ".join(keywords)
         terms = [TOOL_IDS.get(word, TASK_ALIASES.get(word, word)) for word in words]
@@ -377,6 +384,12 @@ def main():
             tip = f"This task requires --type {next(iter(task_types))}. Change or remove --type."
         elif a.price_sort and priced:
             tip = f"Remove --price-sort to see all {len(priced)} matching results without comparing prices."
+        elif len(words) == 1 and "/" in words[0] and len(words[0]) <= 160:
+            prefix = words[0].split("/", 1)[0] + "/"
+            names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
+            similar = difflib.get_close_matches(words[0], names, n=3, cutoff=0.8)
+            if similar:
+                tip = "Did you mean " + ", ".join(similar) + "?"
         scope = "Free index" if subset else "Catalog"
         print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
     label = "free IDs" if subset else "capabilities"
