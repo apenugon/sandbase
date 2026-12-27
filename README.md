@@ -41,6 +41,8 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 [Search models and APIs in your browser](https://sandbaseai.github.io/cli/catalog/) by task, vendor or ID. Compare snapshot prices or open a local `catalog/index.json` without uploading it.
 
+Try [free chat models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) or [web search APIs](https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api). Adjust the filters and open **Create filter link** to share your search.
+
 From the repository root, use Python 3.9+ to find Exa web search APIs and inspect exa/search. Both commands read local files without making network requests or incurring charges.
 
 ```sh
