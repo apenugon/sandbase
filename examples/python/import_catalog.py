@@ -29,6 +29,11 @@ RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 # Only map verified discovery pairs. Underscores alone cannot reconstruct IDs.
 TOOL_IDS = {"sandbase_exa_search": "exa/search"}
 
+PLATFORMS = {
+    "抖音": "douyin", "微博": "weibo", "知乎": "zhihu", "快手": "kuaishou",
+    "哔哩哔哩": "bilibili", "b站": "bilibili", "油管": "youtube", "推特": "twitter",
+}
+
 TASK_ALIASES = {
     "聊天": "chat", "对话": "chat", "聊天模型": "chat", "对话模型": "chat",
     "网页搜索": "web-search", "网络搜索": "web-search",
@@ -384,12 +389,20 @@ def main():
         ap.error("--search needs at least one word")
     # A shared API allowance is independent of :free model IDs.
     quota_api = False
-    if words and words[0] in ("免费api", "免费接口", "免费额度"):
+    for i, token in enumerate(words):
+        if token in ("免费api", "免费接口", "免费额度"):
+            del words[i]
+        elif token in ("free", "免费") and i + 1 < len(words) and words[i + 1] in ("api", "apis", "接口"):
+            del words[i:i + 2]
+        else:
+            # Split a compact query only when the vendor is known. Preserve literal catalog IDs.
+            platform = next((key for key in PLATFORMS if token in (key + "免费api", "免费api" + key)), None)
+            if not platform:
+                continue
+            words[i] = platform
         quota_api = True
-        words = words[1:]
-    elif len(words) >= 2 and words[0] in ("free", "免费") and words[1] in ("api", "apis", "接口"):
-        quota_api = True
-        words = words[2:]
+        break
+    words = [PLATFORMS.get(word, word) for word in words]
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
@@ -429,6 +442,9 @@ def main():
     candidates = rows
     if words:
         query = " ".join(keywords)
+        if quota_api and any(row["type"] == "api" and (row.get("vendor") or "").casefold() == query
+                             for row in index["models"]):
+            rows = [row for row in rows if (row.get("vendor") or "").casefold() == query]
         terms = [TOOL_IDS.get(word, TASK_ALIASES.get(word, word)) for word in words]
         phrase = " ".join(terms)
 
