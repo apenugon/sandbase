@@ -2,6 +2,10 @@
 
 Use [check_free_chat.py](../../examples/python/check_free_chat.py) to distinguish an HTTP 402 response from a busy upstream service or an incomplete stream. Python 3.9+ is sufficient. Run from the repository root.
 
+## Find free model IDs offline
+
+Run `python3 examples/python/import_catalog.py --free-only --type llm` to list chat model IDs ending in `:free`. Add `--search deepseek` to narrow the list. A plain keyword search for `free` can also match descriptions of paid services. A snapshot cannot confirm eligibility for a particular account.
+
 ## Preview without sending data
 
 ```sh

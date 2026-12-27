@@ -76,3 +76,20 @@ class CatalogSearchTest(unittest.TestCase):
             result = self.invoke("--search", query, "--limit", "1")
             self.assertIn("exa/search", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--type", "api", "--search", "文生图").stdout)
+
+    def test_free_suffix_excludes_paid_lookalikes(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(name="demo/chat:free-preview", description="Free models :free 免费模型")
+        data["models"][1].update(name="demo/chat:free", type="llm")
+        path.write_text(json.dumps(data))
+        for query in ("免费模型", "免费", "免费模型 demo", "free models", ":free"):
+            result = self.invoke("--search", query)
+            self.assertEqual(result.returncode, 0)
+            self.assertIn("demo/chat:free ", result.stdout)
+            self.assertNotIn("preview", result.stdout)
+            self.assertIn("eligibility", result.stderr)
+        self.assertIn("preview", self.invoke("--search", "free").stdout)
+        self.assertIn("0 of 2", self.invoke("--free-only", "--type", "api").stdout)
+        self.assertIn("0 of 2", self.invoke("--free-only", "--search", "other").stdout)
+        self.assertEqual(self.invoke("--free-only", "--show", "demo/chat").returncode, 2)
