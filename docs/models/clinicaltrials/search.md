@@ -2,6 +2,8 @@
 
 `clinicaltrials/search` · data API · ClinicalTrials.gov · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clinicaltrials-gov.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clinicaltrials%2Fsearch#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Discover NCT numbers for a topic before calling study or study_dates; list trials by sponsor, status or location.

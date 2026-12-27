@@ -2,6 +2,8 @@
 
 `ungm/search-contract-awards` · data API · UN Global Marketplace · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-global-marketplace.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ungm%2Fsearch-contract-awards#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To find who won UN contracts, by supplier name, agency, country or award window; pass a row's `contract_award_id` to get_contract_award for the full award with contract value, description, suppliers, contacts and…

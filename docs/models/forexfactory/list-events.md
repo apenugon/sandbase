@@ -2,6 +2,8 @@
 
 `forexfactory/list-events` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/forex-factory.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=forexfactory%2Flist-events#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To see what is scheduled or was released in a date window, or to find an event_id to pass to event_detail, event_history or event_graph.

@@ -2,6 +2,8 @@
 
 `tradingview/technicals` · data API · TradingView · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tradingview.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tradingview%2Ftechnicals#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get detailed technical analysis for a forex pair including all oscillators (RSI, MACD, CCI, ADX, Stochastic, etc.), moving averages (EMA/SMA at 10/20/30/50/100/200 periods), and pivot points (Classic and Fibonacci). Use this for a full technical breakdown; use get_quote for a quick summary.

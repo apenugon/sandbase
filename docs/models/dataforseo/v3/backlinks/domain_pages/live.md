@@ -2,6 +2,8 @@
 
 `dataforseo/v3/backlinks/domain_pages/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fbacklinks%2Fdomain_pages%2Flive#inspect)
+
 **Price:** about $0.02418 per call · **Modes:** sync
 
 Returns a list of pages on a target domain along with their backlink metrics and link profile statistics.

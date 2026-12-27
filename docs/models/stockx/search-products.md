@@ -2,6 +2,8 @@
 
 `stockx/search-products` · data API · StockX · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockx.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockx%2Fsearch-products#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find products and their url_key by keyword.

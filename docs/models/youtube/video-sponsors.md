@@ -2,6 +2,8 @@
 
 `youtube/video-sponsors` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fvideo-sponsors#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Detect suspected sponsors and paid promotions in a YouTube video by URL (sponsor names, websites, confidence).

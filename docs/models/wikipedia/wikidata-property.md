@@ -2,6 +2,8 @@
 
 `wikipedia/wikidata-property` · data API · Wikipedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Fwikidata-property#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Read a Wikidata property by PID: its labels, descriptions, datatype and statements.

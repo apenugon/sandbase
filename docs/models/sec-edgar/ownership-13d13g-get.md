@@ -2,6 +2,8 @@
 
 `sec-edgar/ownership-13d13g-get` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fownership-13d13g-get#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To read one filing's reporting persons and ownership figures when its accession is known.

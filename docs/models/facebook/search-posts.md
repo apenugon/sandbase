@@ -2,6 +2,8 @@
 
 `facebook/search-posts` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fsearch-posts#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Search public Facebook posts by keyword, optionally filtered by location, and get structured post records (text, author, engagement).

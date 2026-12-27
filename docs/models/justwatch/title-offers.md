@@ -2,6 +2,8 @@
 
 `justwatch/title-offers` · data API · JustWatch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/justwatch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=justwatch%2Ftitle-offers#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 The issue's core question: where can this movie or show be watched, per country.

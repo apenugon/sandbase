@@ -2,6 +2,8 @@
 
 `etsy/listing-variations` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Flisting-variations#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 A listing shows has_variation_pricing or you need the option values a buyer can pick.

@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/2.5/audio-to-audio` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F2.5%2Faudio-to-audio#inspect)
+
 **Price:** $0.2 per call · **Modes:** async
 
 Stable Audio 2.5 Audio to Audio by Stability AI transforms an existing clip into new music or sound guided by a text prompt, with a strength control that sets how far it moves from the source.

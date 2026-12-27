@@ -2,6 +2,8 @@
 
 `wikipedia/wikidata-item` · data API · Wikipedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Fwikidata-item#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with qualifiers and references) and links to its article on each wiki.

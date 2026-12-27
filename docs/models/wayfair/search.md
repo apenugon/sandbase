@@ -2,6 +2,8 @@
 
 `wayfair/search` · data API · Wayfair · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wayfair.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wayfair%2Fsearch#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Search Wayfair products by keyword and get listings with price, rating, review count and product URL, page by page.

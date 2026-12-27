@@ -2,6 +2,8 @@
 
 `ace/ace-step/prompt-to-audio` · audio model · ACE Studio · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/ace-studio.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ace%2Face-step%2Fprompt-to-audio#inspect)
+
 **Price:** from $0.001 to $0.048 per run, depending on parameters · **Modes:** async
 
 ACE-Step Prompt to Audio turns a plain-language music brief into a complete song up to 4 minutes, writing the genre tags and lyrics for you, or an instrumental track.

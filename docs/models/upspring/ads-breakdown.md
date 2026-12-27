@@ -2,6 +2,8 @@
 
 `upspring/ads-breakdown` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Fads-breakdown#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter.

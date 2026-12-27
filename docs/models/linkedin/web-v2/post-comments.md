@@ -2,6 +2,8 @@
 
 `linkedin/web-v2/post-comments` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/linkedin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fweb-v2%2Fpost-comments#inspect)
+
 **Price:** $0.05 per call · **Modes:** sync
 
 Returns comments for a specific LinkedIn post using its activity URN. Supports filtering by share URN, sorting by relevance or recency, and paginating through results.

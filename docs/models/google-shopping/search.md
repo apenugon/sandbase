@@ -2,6 +2,8 @@
 
 `google-shopping/search` · data API · Google Shopping · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-shopping.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-shopping%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Search Google Shopping by keyword: product title, price, old price, store, rating, reviews, delivery and product ID, with price, sort and location filters.

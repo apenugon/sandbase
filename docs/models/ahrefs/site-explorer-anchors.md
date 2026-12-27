@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-anchors` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-anchors#inspect)
+
 **Price:** about $0.005805 per call · **Modes:** async
 
 Break down a target's backlinks by anchor text with referring-domain counts.

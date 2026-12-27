@@ -2,6 +2,8 @@
 
 `wechat-mp/v2/article-stats-h5` · data API · WeChat MP · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Fv2%2Farticle-stats-h5#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get WeChat MP Article Stats (H5) on WeChat MP. Returns the platform data as structured JSON.

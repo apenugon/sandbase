@@ -2,6 +2,8 @@
 
 `facebook/profile` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fprofile#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Fetch a Facebook page's public profile (likes, followers, category, about) by URL or handle.

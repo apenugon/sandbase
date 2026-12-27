@@ -2,6 +2,8 @@
 
 `forexfactory/event-history` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/forex-factory.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=forexfactory%2Fevent-history#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To read an indicator's release history further back than the five rows event_detail returns; event_graph gives the same values as numbers for charting.

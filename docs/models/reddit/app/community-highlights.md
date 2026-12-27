@@ -2,6 +2,8 @@
 
 `reddit/app/community-highlights` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fcommunity-highlights#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID. Supports optional response data formatting.

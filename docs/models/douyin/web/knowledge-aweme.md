@@ -2,6 +2,8 @@
 
 `douyin/web/knowledge-aweme` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Fknowledge-aweme#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves a feed of knowledge-focused videos from Douyin Web. Supports pagination controls using item count and refresh index parameters.

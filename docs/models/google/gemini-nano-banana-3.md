@@ -2,6 +2,8 @@
 
 `google/gemini-nano-banana-3` · LLM · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-nano-banana-3#inspect)
+
 **Price:** $1.5 input / $7.5 output per 1M tokens · **Modes:** sync
 
 Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images alongside text through the native Gemini generateContent API. It adds native alpha transparency, layer decomposition, object segmentation, hard mask-based editing and layered SVG output, supports 1K to 8K output, and can ground generation with Google web and image search.

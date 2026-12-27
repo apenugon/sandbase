@@ -2,6 +2,8 @@
 
 `google/nano-banana-2-lite` · image generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fnano-banana-2-lite#inspect)
+
 **Price:** $0.0336 per call · **Modes:** async
 
 Nano Banana 2 Lite by Google - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.

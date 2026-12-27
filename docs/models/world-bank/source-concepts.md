@@ -2,6 +2,8 @@
 
 `world-bank/source-concepts` · data API · World Bank · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/world-bank.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=world-bank%2Fsource-concepts#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Before `concept_values` or `source_data` on an unfamiliar source.

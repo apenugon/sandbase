@@ -2,6 +2,8 @@
 
 `youtube/web-v2/post-comment-replies` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb-v2%2Fpost-comment-replies#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns second-level comment replies for a YouTube post. Supports pagination using continuation tokens, along with optional country and language localization settings.

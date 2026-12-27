@@ -2,6 +2,8 @@
 
 `douyin/index/brand-initiative-rank-weekly` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fbrand-initiative-rank-weekly#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns weekly brand initiative ranking metrics from Douyin Index for a specified brand and date range. Supports filtering by platform such as Douyin or Toutiao.

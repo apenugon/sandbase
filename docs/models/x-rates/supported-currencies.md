@@ -2,6 +2,8 @@
 
 `x-rates/supported-currencies` · data API · X-Rates · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-rates.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-rates%2Fsupported-currencies#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieves the full list of supported currencies and their codes from x-rates.com. Returns approximately 54 currencies with their display names and ISO 4217 codes.

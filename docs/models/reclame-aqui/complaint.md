@@ -2,6 +2,8 @@
 
 `reclame-aqui/complaint` · data API · Reclame Aqui · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/reclame-aqui.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reclame-aqui%2Fcomplaint#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read one complaint's text, the company reply and the consumer's evaluation.

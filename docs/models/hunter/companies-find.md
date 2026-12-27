@@ -2,6 +2,8 @@
 
 `hunter/companies-find` · data API · Hunter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/hunter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hunter%2Fcompanies-find#inspect)
+
 **Price:** $0.0049 per call · **Modes:** async
 
 Look up a company's full profile — industry, size, location, tech stack — from its domain.

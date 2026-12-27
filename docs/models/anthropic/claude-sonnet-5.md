@@ -2,6 +2,8 @@
 
 `anthropic/claude-sonnet-5` · LLM · Anthropic · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/anthropic.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=anthropic%2Fclaude-sonnet-5#inspect)
+
 **Price:** $2 input / $10 output per 1M tokens · **Modes:** sync
 
 Claude Sonnet 5 is a Sonnet-class model for high-quality coding, agentic workflows, reasoning, vision, structured outputs, and tool use.

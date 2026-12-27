@@ -2,6 +2,8 @@
 
 `georgia-sos/get-name-history` · data API · Georgia Secretary of State · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/georgia-secretary-of-state.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=georgia-sos%2Fget-name-history#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 With a business_id from search_businesses, to see the entity's former names.

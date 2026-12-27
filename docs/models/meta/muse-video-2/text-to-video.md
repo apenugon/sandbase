@@ -2,6 +2,8 @@
 
 `meta/muse-video-2/text-to-video` · video generation model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fmuse-video-2%2Ftext-to-video#inspect)
+
 **Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
 
 Generate 4-30 second 720p videos with synchronized native audio from a text prompt using Meta Muse Video 2.

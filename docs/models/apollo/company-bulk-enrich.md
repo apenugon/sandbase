@@ -2,6 +2,8 @@
 
 `apollo/company-bulk-enrich` · data API · Apollo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apollo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apollo%2Fcompany-bulk-enrich#inspect)
+
 **Price:** from $0.01975 per run, depending on parameters · **Modes:** sync
 
 Enrich up to 10 companies in one call. Body takes `domains`, an array of bare domains.

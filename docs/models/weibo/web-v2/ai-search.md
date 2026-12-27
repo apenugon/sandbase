@@ -2,6 +2,8 @@
 
 `weibo/web-v2/ai-search` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fai-search#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.

@@ -2,6 +2,8 @@
 
 `sync/lipsync/3.0/video-to-video` · video generation model · Sync Labs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/sync-labs.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sync%2Flipsync%2F3.0%2Fvideo-to-video#inspect)
+
 **Price:** about $0.675 per call · **Modes:** async
 
 Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation.

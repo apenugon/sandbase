@@ -2,6 +2,8 @@
 
 `financial-datasets/macro-interest-rates` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Fmacro-interest-rates#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 The daily policy rate of one central bank: one row per calendar day, newest first, 10 rows per page. A rate change appears on the first day the new rate is in effect.

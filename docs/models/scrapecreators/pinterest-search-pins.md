@@ -2,6 +2,8 @@
 
 `scrapecreators/pinterest-search-pins` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Fpinterest-search-pins#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Searches Pinterest for pins matching a query, returning results with id, url, title, description, images, link, domain, board info, and pinner details.

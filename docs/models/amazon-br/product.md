@@ -2,6 +2,8 @@
 
 `amazon-br/product` · data API · Amazon Brazil · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/amazon-brazil.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon-br%2Fproduct#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets,…

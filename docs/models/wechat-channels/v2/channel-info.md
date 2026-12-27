@@ -2,6 +2,8 @@
 
 `wechat-channels/v2/channel-info` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fv2%2Fchannel-info#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service category and license numbers.

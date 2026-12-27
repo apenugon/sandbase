@@ -2,6 +2,8 @@
 
 `bidnet/search-solicitations` · data API · BidNet Direct · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bidnet-direct.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bidnet%2Fsearch-solicitations#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find solicitations by keyword, state or category; pass a row's `id` and `kind` (or `detail_url`) to `get_solicitation`.

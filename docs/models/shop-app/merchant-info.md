@@ -2,6 +2,8 @@
 
 `shop-app/merchant-info` · data API · Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shop-app%2Fmerchant-info#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieves merchant profile information including name, website, reviews, contacts, store sections, and visual theme. Returns the full shop object with all available metadata. Use the handle from get_search_autocomplete or get_product_details results.

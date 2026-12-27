@@ -2,6 +2,8 @@
 
 `youtube/video-comments` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fvideo-comments#inspect)
+
 **Price:** about $0.0008 per call · **Modes:** sync
 
 List the comments on a YouTube video or Short by URL with cursor pagination (text, author, likes, reply count).

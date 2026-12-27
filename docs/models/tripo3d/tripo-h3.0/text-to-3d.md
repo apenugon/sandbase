@@ -2,6 +2,8 @@
 
 `tripo3d/tripo-h3.0/text-to-3d` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-h3.0%2Ftext-to-3d#inspect)
+
 **Price:** from $0.2 to $0.4 per run, depending on parameters · **Modes:** async
 
 Tripo H3.0 Text to 3D by Tripo3D: turn a text prompt into a textured 3D model.

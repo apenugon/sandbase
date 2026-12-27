@@ -2,6 +2,8 @@
 
 `georgia-sos/search-businesses` · data API · Georgia Secretary of State · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/georgia-secretary-of-state.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=georgia-sos%2Fsearch-businesses#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find an entity's business_id and control number; use `get_business` for the full record.

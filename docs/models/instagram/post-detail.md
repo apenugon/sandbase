@@ -2,6 +2,8 @@
 
 `instagram/post-detail` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fpost-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get an Instagram post by its shortcode. Use it to look up a known post before content review, archiving, comment analysis, or related workflows.

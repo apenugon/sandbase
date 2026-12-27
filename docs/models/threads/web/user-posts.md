@@ -2,6 +2,8 @@
 
 `threads/web/user-posts` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/threads.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fweb%2Fuser-posts#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Returns a list of posts from a specified Threads account. Accepts a user identifier and an optional pagination cursor to retrieve subsequent pages of data.

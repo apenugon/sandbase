@@ -2,6 +2,8 @@
 
 `mureka/8/song/extend` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/mureka.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F8%2Fsong%2Fextend#inspect)
+
 **Price:** from $0.1 per run, depending on parameters · **Modes:** async
 
 Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the end or the beginning.

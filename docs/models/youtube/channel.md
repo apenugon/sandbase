@@ -2,6 +2,8 @@
 
 `youtube/channel` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fchannel#inspect)
+
 **Price:** about $0.00045 per call · **Modes:** sync
 
 Fetch a YouTube channel's stats (subscribers, video count, total views, description) and the links on its About page, by handle or channel ID.

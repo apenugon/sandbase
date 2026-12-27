@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy/blogger-fans-profile` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy%2Fblogger-fans-profile#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Returns demographic distributions for a blogger's follower base, including gender, age, region, interests, and device types, filtered by user ID.

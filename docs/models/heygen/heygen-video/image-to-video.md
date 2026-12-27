@@ -2,6 +2,8 @@
 
 `heygen/heygen-video/image-to-video` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-video%2Fimage-to-video#inspect)
+
 **Price:** from $0.1 to $1.5 per run, depending on parameters · **Modes:** async
 
 HeyGen Video Image to Video animates a first-frame image into a 5-15 second video at up to 2K resolution.

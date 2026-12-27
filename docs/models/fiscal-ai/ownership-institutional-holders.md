@@ -2,6 +2,8 @@
 
 `fiscal-ai/ownership-institutional-holders` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fownership-institutional-holders#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Call to see who institutionally owns a company and who moved last quarter.

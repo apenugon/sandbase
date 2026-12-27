@@ -2,6 +2,8 @@
 
 `alibaba/qwen-audio-3.1-tts/plus` · audio model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen-audio-3.1-tts%2Fplus#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Qwen Audio 3.1 TTS Plus by Alibaba is the high-fidelity tier for brand voices, dubbing and audio content. It reads text in 37 languages and Chinese dialects with four premium Mandarin voices and follows natural-language instructions for emotion, pace and role.

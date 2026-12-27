@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/medium/audio-inpainting` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fmedium%2Faudio-inpainting#inspect)
+
 **Price:** $0.0442 per call · **Modes:** async
 
 Stable Audio 3 Medium by Stability AI regenerates a chosen time range inside an existing clip from a text prompt and leaves the rest untouched.

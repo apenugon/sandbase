@@ -2,6 +2,8 @@
 
 `linkedin/article` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Farticle#inspect)
+
 **Price:** about $0.00569 per call · **Modes:** sync
 
 Read a public LinkedIn article or newsletter issue by URL, including its full body text, author, publication time, and engagement counts.

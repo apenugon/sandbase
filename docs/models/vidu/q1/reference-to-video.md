@@ -2,6 +2,8 @@
 
 `vidu/q1/reference-to-video` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq1%2Freference-to-video#inspect)
+
 **Price:** from $0.4 per run, depending on parameters · **Modes:** async
 
 Vidu Q1 reference-to-video generates a 5 second clip that keeps the subjects of up to 7 reference images, with optional background music.

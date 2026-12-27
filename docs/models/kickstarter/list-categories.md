@@ -2,6 +2,8 @@
 
 `kickstarter/list-categories` · data API · Kickstarter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kickstarter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kickstarter%2Flist-categories#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find category ids and tag slugs for search_projects.

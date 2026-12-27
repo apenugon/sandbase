@@ -2,6 +2,8 @@
 
 `bilibili/video-comment` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bilibili.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fvideo-comment#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get comments for a Bilibili video identified by AID, with optional cursor pagination. Use it to review audience discussion, continue through comment pages, or support comment moderation and analysis.

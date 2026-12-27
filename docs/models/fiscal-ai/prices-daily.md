@@ -2,6 +2,8 @@
 
 `fiscal-ai/prices-daily` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fprices-daily#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Call for a daily close series.

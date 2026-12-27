@@ -2,6 +2,8 @@
 
 `dataforseo/v3/keywords_data/bing/keywords_for_site/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fkeywords_data%2Fbing%2Fkeywords_for_site%2Flive#inspect)
+
 **Price:** about $0.09 per call · **Modes:** sync
 
 Returns Bing keyword suggestions and search metrics associated with a specified target website. Helps teams discover search terms relevant to a site domain.

@@ -2,6 +2,8 @@
 
 `hitem3d/hi3d/multi-view-to-3d` · image generation model · Hitem3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/hitem3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hitem3d%2Fhi3d%2Fmulti-view-to-3d#inspect)
+
 **Price:** from $0.4 to $0.9 per run, depending on parameters · **Modes:** async
 
 Hi3D by Hitem3D generates a 3D model from a front view plus optional back, left and right views, with a selectable model version and resolution tier.

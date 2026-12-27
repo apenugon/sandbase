@@ -2,6 +2,8 @@
 
 `sandai/magi-2/image-to-video` · video generation model · Sand AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/sand-ai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandai%2Fmagi-2%2Fimage-to-video#inspect)
+
 **Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
 
 MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native audio.

@@ -2,6 +2,8 @@
 
 `douyin/douplus/video-ranking` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fdouplus%2Fvideo-ranking#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves DOU+ video leaderboard metrics filterable by category, ranking dimension, and time range. Returns video titles, author details, and engagement statistics.

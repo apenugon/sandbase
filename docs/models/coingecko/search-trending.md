@@ -2,6 +2,8 @@
 
 `coingecko/search-trending` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fsearch-trending#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 This endpoint allows you query trending search coins, NFTs and categories on CoinGecko in the last 24 hours

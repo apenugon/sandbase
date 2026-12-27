@@ -2,6 +2,8 @@
 
 `semrush/keyword-overview` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fkeyword-overview#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Search volume, CPC, competition and number of results for a keyword in a regional database.

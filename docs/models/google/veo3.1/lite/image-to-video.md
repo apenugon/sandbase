@@ -2,6 +2,8 @@
 
 `google/veo3.1/lite/image-to-video` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Flite%2Fimage-to-video#inspect)
+
 **Price:** from $0.12 to $0.64 per run, depending on parameters · **Modes:** async
 
 Veo3.1 Lite by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.

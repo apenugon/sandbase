@@ -2,6 +2,8 @@
 
 `bfl/flux-2/dev` · image generation model · BFL · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bfl.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-2%2Fdev#inspect)
+
 **Price:** $0.012 per call · **Modes:** async
 
 Flux 2 Dev by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.

@@ -2,6 +2,8 @@
 
 `tencent/hunyuan-3d/3.1/rapid/text-to-3d` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2F3.1%2Frapid%2Ftext-to-3d#inspect)
+
 **Price:** from $0.3 to $0.5 per run, depending on parameters · **Modes:** async
 
 Hunyuan 3D 3.1 Rapid by Tencent quickly generates a textured or geometry-only 3D model from a text prompt.

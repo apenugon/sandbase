@@ -2,6 +2,8 @@
 
 `reddit/app/subreddit-post-channels` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fsubreddit-post-channels#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns post channel and flair details for a target subreddit. Supports custom sort methods and time range filters.

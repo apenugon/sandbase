@@ -2,6 +2,8 @@
 
 `instagram/post-comments` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fpost-comments#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get top-level comments for an Instagram post by shortcode, with cursor pagination and popular or newest sorting. Use it to review audience feedback or analyze discussion around a known post.

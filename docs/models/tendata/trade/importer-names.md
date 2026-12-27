@@ -2,6 +2,8 @@
 
 `tendata/trade/importer-names` · data API · Tendata · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Ftrade%2Fimporter-names#inspect)
+
 **Price:** about $0.0016 per call · **Modes:** async
 
 List the names of importers that match a customs trade query, without aggregates, as a low-cost way to build a prospect list.

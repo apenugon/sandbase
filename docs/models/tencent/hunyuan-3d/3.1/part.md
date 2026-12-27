@@ -2,6 +2,8 @@
 
 `tencent/hunyuan-3d/3.1/part` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2F3.1%2Fpart#inspect)
+
 **Price:** $1 per call · **Modes:** async
 
 Hunyuan 3D 3.1 Part by Tencent splits an FBX 3D model into its separate parts and returns one GLB with each part as its own mesh.

@@ -2,6 +2,8 @@
 
 `microsoft/vibevoice` · audio model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/microsoft.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fvibevoice#inspect)
+
 **Price:** about $0.04 per call · **Modes:** async
 
 VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using preset voices or voice samples. It suits podcasts and multi-character dialogue.

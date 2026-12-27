@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy-v2/blogger-v2` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy-v2%2Fblogger-v2#inspect)
+
 **Price:** $0.071429 per call · **Modes:** sync
 
 Search Xiaohongshu Pugongying creators with campaign filters and sorting by followers, daily-note median reads or interactions, or quoted price. Use it to build a creator shortlist.

@@ -2,6 +2,8 @@
 
 `zhihu/web/video-search-v3` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fvideo-search-v3#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns Zhihu video search results matching a specified keyword. Supports pagination using offset and limit parameters, and accepts a search hash ID.

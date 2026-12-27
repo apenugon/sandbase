@@ -2,6 +2,8 @@
 
 `ximalaya/album-tracks` · data API · Ximalaya · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ximalaya.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ximalaya%2Falbum-tracks#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 List tracks within an album with pagination. Returns track title, duration (seconds), play count, likes, comments count, pricing info, and order number. Paginates via page number.

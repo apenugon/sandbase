@@ -2,6 +2,8 @@
 
 `slickdeals/deal` · data API · Slickdeals · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/slickdeals.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=slickdeals%2Fdeal#inspect)
+
 **Price:** about $0.00213 per call · **Modes:** sync
 
 Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and description in one normalized response.

@@ -2,6 +2,8 @@
 
 `eodhd/calendar-earnings` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Fcalendar-earnings#inspect)
+
 **Price:** about $0.2 per call · **Modes:** sync
 
 Find who reports earnings when, or one company's reported and upcoming earnings with actual EPS, consensus estimate, and surprise.

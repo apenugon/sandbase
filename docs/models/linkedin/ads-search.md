@@ -2,6 +2,8 @@
 
 `linkedin/ads-search` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fads-search#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Search the LinkedIn Ad Library by company or keyword and list matching ads (advertiser, headline, creative text, format, CTA, and run dates) with pagination.

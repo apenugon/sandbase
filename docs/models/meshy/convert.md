@@ -2,6 +2,8 @@
 
 `meshy/convert` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/meshy.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fconvert#inspect)
+
 **Price:** $0.04 per call · **Modes:** async
 
 Meshy Convert exports an existing 3D model to GLB, OBJ, FBX, STL, USDZ, BLEND or 3MF.

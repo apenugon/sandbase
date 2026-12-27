@@ -2,6 +2,8 @@
 
 `aaa/price-change-by-metro` · data API · AAA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/aaa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aaa%2Fprice-change-by-metro#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns price changes for all metro areas within a given state, showing the difference between current and historical prices for each fuel grade. Includes yesterday_change, week_ago_change, month_ago_change, and.

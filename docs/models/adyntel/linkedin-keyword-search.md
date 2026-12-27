@@ -2,6 +2,8 @@
 
 `adyntel/linkedin-keyword-search` · data API · Adyntel · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/adyntel.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=adyntel%2Flinkedin-keyword-search#inspect)
+
 **Price:** about $0.112 per call · **Modes:** sync
 
 Search the LinkedIn ad library by keyword and read one page.

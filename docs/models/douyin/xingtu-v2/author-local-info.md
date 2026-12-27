@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/author-local-info` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fauthor-local-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns location details for a Douyin Xingtu creator using their author ID, with optional filters for time range and platform settings.

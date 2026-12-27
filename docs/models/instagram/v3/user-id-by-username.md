@@ -2,6 +2,8 @@
 
 `instagram/v3/user-id-by-username` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fuser-id-by-username#inspect)
+
 **Price:** $0.008 per call (free daily quota) · **Modes:** sync
 
 Convert an Instagram username into its numeric user ID, the internal identifier needed by most Instagram profile, posts and followers APIs.

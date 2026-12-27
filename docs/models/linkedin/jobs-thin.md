@@ -2,6 +2,8 @@
 
 `linkedin/jobs-thin` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fjobs-thin#inspect)
+
 **Price:** about $0.00066 per call · **Modes:** sync
 
 Cheap job index: title, company, location, posted date, URL. No description, salary, applicant counts, or seniority - for those use linkedin.jobs.

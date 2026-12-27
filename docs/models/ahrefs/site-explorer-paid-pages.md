@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-paid-pages` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-paid-pages#inspect)
+
 **Price:** about $0.008385 per call · **Modes:** async
 
 List a target's paid-search landing pages with traffic and ad counts.

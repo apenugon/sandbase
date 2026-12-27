@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/location-search` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Flocation-search#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Searches for locations on TikTok using a text query. Returns matching place results with pagination support via offset and count parameters.

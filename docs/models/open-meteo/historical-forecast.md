@@ -2,6 +2,8 @@
 
 `open-meteo/historical-forecast` · data API · Open-Meteo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/open-meteo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=open-meteo%2Fhistorical-forecast#inspect)
+
 **Price:** $0.0001 per call · **Modes:** sync
 
 Archived high-resolution weather model forecasts by coordinates and date range, as they were issued.

@@ -2,6 +2,8 @@
 
 `minimax/h3/text-to-video` · video generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fh3%2Ftext-to-video#inspect)
+
 **Price:** about $0.65 per call · **Modes:** async
 
 Generate native-stereo 2K video from text with MiniMax H3.

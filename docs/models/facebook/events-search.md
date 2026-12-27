@@ -2,6 +2,8 @@
 
 `facebook/events-search` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fevents-search#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Search public Facebook events by keyword and get structured event records (name, schedule, venue, pricing, and attendance) as normalized JSON.

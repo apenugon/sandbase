@@ -2,6 +2,8 @@
 
 `bfl/flux-2/dev/edit` · image generation model · BFL · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/bfl.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bfl%2Fflux-2%2Fdev%2Fedit#inspect)
+
 **Price:** $0.024 per call · **Modes:** async
 
 Flux 2 Dev Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.

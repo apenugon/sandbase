@@ -2,6 +2,8 @@
 
 `ace/ace-step/audio-inpaint` · audio model · ACE Studio · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/ace-studio.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ace%2Face-step%2Faudio-inpaint#inspect)
+
 **Price:** about $0.012 per call · **Modes:** async
 
 ACE-Step Audio Inpaint regenerates a chosen time range inside an existing song from genre tags and lyrics, keeping the surrounding audio as context.

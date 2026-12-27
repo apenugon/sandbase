@@ -2,6 +2,8 @@
 
 `particle/podcasts-transcript-mentions` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-transcript-mentions#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Use to see exactly where and how a company, person or product was discussed within one episode, with the dialogue around each mention.

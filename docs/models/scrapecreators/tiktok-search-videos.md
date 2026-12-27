@@ -2,6 +2,8 @@
 
 `scrapecreators/tiktok-search-videos` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Ftiktok-search-videos#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Searches for TikTok videos by keyword or phrase — the general video search across all of TikTok.

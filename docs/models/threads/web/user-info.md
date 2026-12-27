@@ -2,6 +2,8 @@
 
 `threads/web/user-info` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/threads.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fweb%2Fuser-info#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Get a Threads (Meta) user profile by username: name, bio, follower count and verification status.

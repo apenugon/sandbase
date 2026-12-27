@@ -2,6 +2,8 @@
 
 `google/gemini-3.8-flash-tts` · audio model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-3.8-flash-tts#inspect)
+
 **Price:** from $0.045 per run, depending on parameters · **Modes:** async
 
 Gemini 3.8 Flash TTS by Google turns text into expressive speech with 30 prebuilt voices and natural-language style direction.

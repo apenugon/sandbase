@@ -2,6 +2,8 @@
 
 `foreplay/ad-search` · data API · Foreplay · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/foreplay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=foreplay%2Fad-search#inspect)
+
 **Price:** about $0.0525 per call · **Modes:** sync
 
 Search the Foreplay library of live and past social ads from Facebook, Instagram, TikTok, YouTube and more by keyword, format, platform, niche, language and run time, with creative, copy and landing page.

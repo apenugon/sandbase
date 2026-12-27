@@ -2,6 +2,8 @@
 
 `financial-datasets/macro-interest-rates-snapshot` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Fmacro-interest-rates-snapshot#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 The newest published policy rate of every central bank we cover, one row per bank with the date it is in effect. Pass bank to get one bank only.

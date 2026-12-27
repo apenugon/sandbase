@@ -2,6 +2,8 @@
 
 `coingecko/api-volume-chart` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fapi-volume-chart#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Get the historical volume chart data with time in UNIX and trading volume data in BTC based on exchange's ID

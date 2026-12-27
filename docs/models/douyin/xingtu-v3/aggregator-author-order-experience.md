@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v3/aggregator-author-order-experience` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v3%2Faggregator-author-order-experience#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get Douyin Creator Marketplace (Xingtu) creator order-experience information for the last 30 or 90 days. Use it to review marketplace order history during creator evaluation.

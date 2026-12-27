@@ -2,6 +2,8 @@
 
 `dataforseo/v3/serp/youtube/organic/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fserp%2Fyoutube%2Forganic%2Flive%2Fadvanced#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 YouTube search results for a keyword: videos, channels and playlists with titles, views, durations and upload dates.

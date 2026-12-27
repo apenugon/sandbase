@@ -2,6 +2,8 @@
 
 `foreplay/brands-by-domain` · data API · Foreplay · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/foreplay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=foreplay%2Fbrands-by-domain#inspect)
+
 **Price:** about $0.0175 per call · **Modes:** sync
 
 Find the advertiser brands Foreplay tracks for a website domain, with brand ID, name, logo and ad counts, to use in brand ad lookups.

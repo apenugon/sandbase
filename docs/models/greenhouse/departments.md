@@ -2,6 +2,8 @@
 
 `greenhouse/departments` · data API · Greenhouse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/greenhouse.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=greenhouse%2Fdepartments#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To discover department ids for search or to see how openings spread across departments.

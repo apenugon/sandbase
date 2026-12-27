@@ -2,6 +2,8 @@
 
 `douyin/douplus/talents-by-category` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fdouplus%2Ftalents-by-category#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a list of DOU+ talents filtered by category name or keyword. Supports pagination through page index and page size parameters.

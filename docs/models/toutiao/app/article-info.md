@@ -2,6 +2,8 @@
 
 `toutiao/app/article-info` · data API · Toutiao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/toutiao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=toutiao%2Fapp%2Farticle-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns details and interface settings for a specified Toutiao post. Provide the post ID to inspect article properties and action settings.

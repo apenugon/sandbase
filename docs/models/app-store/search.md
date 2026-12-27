@@ -2,6 +2,8 @@
 
 `app-store/search` · data API · App Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/app-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=app-store%2Fsearch#inspect)
+
 **Price:** $0.00015 per call (free daily quota) · **Modes:** async
 
 Search iPhone, iPad, and Mac apps or developers on the Apple App Store by storefront.

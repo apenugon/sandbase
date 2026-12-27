@@ -2,6 +2,8 @@
 
 `npm/get-download-range` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/npm.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=npm%2Fget-download-range#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Chart or trend a package's downloads day by day; periods up to 18 months per request.

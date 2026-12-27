@@ -2,6 +2,8 @@
 
 `openimaginglab/flashvsr-plus` · video generation model · openimaginglab · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openimaginglab.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openimaginglab%2Fflashvsr-plus#inspect)
+
 **Price:** about $0.156 per call · **Modes:** async
 
 FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional color correction, and the original audio kept.

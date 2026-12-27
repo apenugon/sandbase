@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/v4/flash/image-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2Fv4%2Fflash%2Fimage-to-video#inspect)
+
 **Price:** from $0.282 to $1.88 per run, depending on parameters · **Modes:** async
 
 Kling V4 Flash Image to Video by Kuaishou animates a start image into a 3-20 second 720p video at a lower price than Kling V4.

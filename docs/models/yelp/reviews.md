@@ -2,6 +2,8 @@
 
 `yelp/reviews` · data API · Yelp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yelp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yelp%2Freviews#inspect)
+
 **Price:** $0.00015 per call · **Modes:** sync
 
 Public reviews of a Yelp business by place ID: rating, text, date and reviewer, with paging and sorting.

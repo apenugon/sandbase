@@ -2,6 +2,8 @@
 
 `espn/team-roster` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fteam-roster#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get full roster for a team including player profiles, injuries, and contract details. Each athlete includes biographical info, position, physical attributes, and current status.

@@ -2,6 +2,8 @@
 
 `google-maps/posts` · data API · Google Maps · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-maps%2Fposts#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the owner posts and updates published on a Google Maps place by data ID, with text, images, date and links.

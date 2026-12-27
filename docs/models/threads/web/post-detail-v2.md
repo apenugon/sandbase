@@ -2,6 +2,8 @@
 
 `threads/web/post-detail-v2` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/threads.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fweb%2Fpost-detail-v2#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns detailed information for a specific Threads post. Queries can be performed using either a full post link or a post short code as input.

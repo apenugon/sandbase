@@ -2,6 +2,8 @@
 
 `trustpilot/company-overview` · data API · Trustpilot · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trustpilot.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trustpilot%2Fcompany-overview#inspect)
+
 **Price:** $0.03 per call · **Modes:** async
 
 Get full company profile overview including TrustScore, rating distribution, AI summary, and initial reviews.

@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/small/sfx/text-to-audio` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fsmall%2Fsfx%2Ftext-to-audio#inspect)
+
 **Price:** $0.0206 per call · **Modes:** async
 
 Stable Audio 3 Small SFX by Stability AI generates sound effects and short sound design up to 2 minutes from a text prompt.

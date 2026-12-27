@@ -2,6 +2,8 @@
 
 `dataforseo/v3/serp/google/ai_mode/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fserp%2Fgoogle%2Fai_mode%2Flive%2Fadvanced#inspect)
+
 **Price:** $0.004 per call · **Modes:** sync
 
 Fetch Google AI Mode's generated answer and cited sources for a query. Google AI Mode response for a keyword and location.

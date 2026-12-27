@@ -2,6 +2,8 @@
 
 `particle/podcasts-episodes-list` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-episodes-list#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Use for episode-level filtering without dialogue: every episode a person spoke on, every episode featuring a company, a show's episodes in a date range, episodes in a language.

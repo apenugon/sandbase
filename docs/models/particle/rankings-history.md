@@ -2,6 +2,8 @@
 
 `particle/rankings-history` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Frankings-history#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for how a chart looked on past days, or how one show moved within it.

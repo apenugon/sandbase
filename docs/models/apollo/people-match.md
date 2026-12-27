@@ -2,6 +2,8 @@
 
 `apollo/people-match` · data API · Apollo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apollo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apollo%2Fpeople-match#inspect)
+
 **Price:** $0.01975 per call · **Modes:** sync
 
 Enrich one person: give whatever identifiers you have and get back Apollo's full record for them. Send identifiers in the JSON request body, not the query string.

@@ -2,6 +2,8 @@
 
 `bing/copilot` · data API · Bing · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bing.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bing%2Fcopilot#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Bing Copilot's conversational answer to a prompt, with the text blocks and cited references.

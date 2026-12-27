@@ -2,6 +2,8 @@
 
 `soundcloud/track` · data API · SoundCloud · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/soundcloud.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=soundcloud%2Ftrack#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Get a SoundCloud track by artist and track slug with title, duration, plays, likes, reposts, comments, genre, artwork and upload date.

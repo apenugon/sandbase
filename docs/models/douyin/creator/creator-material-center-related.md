@@ -2,6 +2,8 @@
 
 `douyin/creator/creator-material-center-related` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fcreator%2Fcreator-material-center-related#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns related videos for a specific topic, hot spot, prop, or music entry from the Douyin creator material center. Supports pagination controls and filtering by billboard type.

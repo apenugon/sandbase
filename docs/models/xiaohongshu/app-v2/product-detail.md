@@ -2,6 +2,8 @@
 
 `xiaohongshu/app-v2/product-detail` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fapp-v2%2Fproduct-detail#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns detailed product information for a specified SKU on Xiaohongshu (RED). Supply a product SKU identifier along with optional source page context.

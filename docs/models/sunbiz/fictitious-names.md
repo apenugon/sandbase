@@ -2,6 +2,8 @@
 
 `sunbiz/fictitious-names` · data API · Florida Sunbiz · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/florida-sunbiz.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sunbiz%2Ffictitious-names#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity.

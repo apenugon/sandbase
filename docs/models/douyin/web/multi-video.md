@@ -2,6 +2,8 @@
 
 `douyin/web/multi-video` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Fmulti-video#inspect)
+
 **Price:** $0.05 per call · **Modes:** sync
 
 Retrieves details for multiple Douyin videos in a single batch request via the web interface. Accepts an array of video identifiers in the request payload.

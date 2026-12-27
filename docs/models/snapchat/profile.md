@@ -2,6 +2,8 @@
 
 `snapchat/profile` · data API · Snapchat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/snapchat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=snapchat%2Fprofile#inspect)
+
 **Price:** about $0.0011 per call · **Modes:** sync
 
 Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content.

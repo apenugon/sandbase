@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/medium/text-to-audio` · audio model · stability-ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/stability-ai.md) · [Browse by type](../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fmedium%2Ftext-to-audio#inspect)
+
 **Price:** $0.0376 per call · **Modes:** async
 
 Stable Audio 3 Medium by Stability AI generates music, ambience and sound design up to about 6 minutes from a text prompt.

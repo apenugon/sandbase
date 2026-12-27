@@ -2,6 +2,8 @@
 
 `financial-datasets/financial-metrics` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Ffinancial-metrics#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Get financial metrics for a ticker, including valuation, profitability, efficiency, liquidity, leverage, growth, and per share metrics.

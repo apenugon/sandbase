@@ -2,6 +2,8 @@
 
 `wechat-channels/v2/user-profile` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fv2%2Fuser-profile#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get a WeChat Channels creator's profile and stats: nickname, bio, region, follower, video, like and favorite counts, and linked accounts.

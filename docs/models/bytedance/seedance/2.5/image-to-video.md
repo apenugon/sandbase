@@ -2,6 +2,8 @@
 
 `bytedance/seedance/2.5/image-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.5%2Fimage-to-video#inspect)
+
 **Price:** from $0.72 to $11.52 per run, depending on parameters · **Modes:** async
 
 ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p with continuous, coherent motion, native audio, and director-level camera control.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/ai_optimization/llm_mentions/multi_target_metrics/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fllm_mentions%2Fmulti_target_metrics%2Flive#inspect)
+
 **Price:** about $0.102 per call · **Modes:** sync
 
 Mention metrics for 2 to 10 domains or keywords side by side, for share-of-voice comparisons in AI answers.

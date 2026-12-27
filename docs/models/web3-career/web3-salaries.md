@@ -2,6 +2,8 @@
 
 `web3-career/web3-salaries` · data API · Web3.career · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/web3-career.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=web3-career%2Fweb3-salaries#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Fetch average salaries for various Web3 roles. Returns a list of roles with their average salary and a link to the role's detail page.

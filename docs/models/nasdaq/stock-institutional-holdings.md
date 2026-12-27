@@ -2,6 +2,8 @@
 
 `nasdaq/stock-institutional-holdings` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fstock-institutional-holdings#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Institutional holdings data for a stock: ownership summary, active/new/sold-out position counts, and individual holder transactions sorted by market value.

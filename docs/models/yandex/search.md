@@ -2,6 +2,8 @@
 
 `yandex/search` · data API · Yandex · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yandex.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yandex%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Yandex web results for a query with organic results and pagination, localized by Yandex domain, region and language.

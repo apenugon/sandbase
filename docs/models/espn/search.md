@@ -2,6 +2,8 @@
 
 `espn/search` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fsearch#inspect)
+
 **Price:** $0.06 per call · **Modes:** sync
 
 Search for athletes and teams across all sports. Returns matching results with IDs for use in other endpoints. When type filter is specified, only results of that type are returned.

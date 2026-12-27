@@ -2,6 +2,8 @@
 
 `microsoft/mai-voice-2.1/text-to-speech` · audio model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/microsoft.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-voice-2.1%2Ftext-to-speech#inspect)
+
 **Price:** from $0.022 per run, depending on parameters · **Modes:** async
 
 MAI Voice 2.1 by Microsoft converts text into expressive, natural speech for long-form content such as narration and audiobooks, with 97 prebuilt voices and 33 speaking styles across 28 locales.

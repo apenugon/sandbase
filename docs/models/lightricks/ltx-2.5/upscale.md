@@ -2,6 +2,8 @@
 
 `lightricks/ltx-2.5/upscale` · video generation model · Lightricks · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.5%2Fupscale#inspect)
+
 **Price:** about $0.4 per call · **Modes:** async
 
 Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480 pixels, to a target resolution of 1080p, 4K, or 8K.

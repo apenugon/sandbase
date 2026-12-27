@@ -2,6 +2,8 @@
 
 `google/scholar` · data API · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fscholar#inspect)
+
 **Price:** about $0.00085 per call · **Modes:** sync
 
 Search Google Scholar for academic papers with title, authors, citation count, and PDF link.

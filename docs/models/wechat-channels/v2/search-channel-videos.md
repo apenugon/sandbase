@@ -2,6 +2,8 @@
 
 `wechat-channels/v2/search-channel-videos` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fv2%2Fsearch-channel-videos#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search one WeChat Channels creator's videos by keyword, within that channel only. Returns matching video IDs and titles.

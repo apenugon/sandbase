@@ -2,6 +2,8 @@
 
 `instagram/v1/post-by-id` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv1%2Fpost-by-id#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns detailed information for a single Instagram post using its unique post identifier. Use this endpoint to look up post metadata and display resources.

@@ -2,6 +2,8 @@
 
 `twitter/tweet` · data API · X (Twitter) · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Ftweet#inspect)
+
 **Price:** about $0.00022 per call · **Modes:** sync
 
 Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes, bookmarks, views).

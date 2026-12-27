@@ -2,6 +2,8 @@
 
 `instagram/v1/user-info-by-id` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv1%2Fuser-info-by-id#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns Instagram account information and recent timeline media details for a specified account. Queries using the unique numerical user ID.

@@ -2,6 +2,8 @@
 
 `douyin/index/daren-great-user-top-video` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fdaren-great-user-top-video#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a Douyin creator's top-performing video list across a specified date range, based on creator ID and date filters.

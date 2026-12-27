@@ -2,6 +2,8 @@
 
 `eastmoney/filter-conditions-popularity` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Ffilter-conditions-popularity#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get filter conditions related to popularity ranking (股吧人气排名, 粉丝占比) and limit-up (涨停) status including 首板, 连板, and consecutive limit-up days.

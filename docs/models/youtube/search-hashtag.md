@@ -2,6 +2,8 @@
 
 `youtube/search-hashtag` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fsearch-hashtag#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Search YouTube videos by hashtag with cursor pagination (title, channel, views, length, publish time).

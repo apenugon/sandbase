@@ -2,6 +2,8 @@
 
 `levels-fyi/h1b-salaries` · data API · Levels.fyi · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/levels-fyi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=levels-fyi%2Fh1b-salaries#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve paginated H-1B visa salary records for a given year, sorted by date descending. Each record includes company, job title, wage, location (city/state), and certification status.

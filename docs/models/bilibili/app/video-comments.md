@@ -2,6 +2,8 @@
 
 `bilibili/app/video-comments` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fapp%2Fvideo-comments#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns user comments for a specified Bilibili video by AV or BV identifier. Supports sorting comments by popularity or post time, with cursor-based pagination.

@@ -2,6 +2,8 @@
 
 `tiktok/audience-demographics` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Faudience-demographics#inspect)
+
 **Price:** about $0.018 per call · **Modes:** sync
 
 Get the audience country breakdown (follower count and share per country) for a TikTok creator by handle.

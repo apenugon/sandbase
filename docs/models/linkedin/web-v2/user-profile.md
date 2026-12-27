@@ -2,6 +2,8 @@
 
 `linkedin/web-v2/user-profile` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/linkedin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fweb-v2%2Fuser-profile#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Retrieves public profile details for a LinkedIn member. Input the full profile link to look up member information.

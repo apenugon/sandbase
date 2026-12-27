@@ -2,6 +2,8 @@
 
 `g2/search-software` · data API · G2 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/g2.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=g2%2Fsearch-software#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Full-text search over G2's software product catalog. Returns matching products with name, slug, rating, review count, and description.

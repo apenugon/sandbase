@@ -2,6 +2,8 @@
 
 `zhihu/web/sub-comment-v5` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fsub-comment-v5#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns replies to a specific Zhihu comment. Supports pagination through limit and offset parameters alongside custom sorting options.

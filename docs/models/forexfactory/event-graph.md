@@ -2,6 +2,8 @@
 
 `forexfactory/event-graph` · data API · Forex Factory · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/forex-factory.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=forexfactory%2Fevent-graph#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 For charting or computing over an indicator's history; event_history gives the same releases as paged strings with links.

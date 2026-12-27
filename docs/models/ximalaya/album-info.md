@@ -2,6 +2,8 @@
 
 `ximalaya/album-info` · data API · Ximalaya · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ximalaya.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ximalaya%2Falbum-info#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieve detailed metadata for a single album by its numeric ID. Returns title, cover, play count, subscription count, pricing, intro text, category, dates added and last changed, and anchor details. A single round-trip; no pagination.

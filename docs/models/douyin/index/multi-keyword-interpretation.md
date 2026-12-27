@@ -2,6 +2,8 @@
 
 `douyin/index/multi-keyword-interpretation` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fmulti-keyword-interpretation#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns index interpretation metrics for multiple keywords across selected time periods. Includes comparison metrics like period-over-period and year-over-year differences.

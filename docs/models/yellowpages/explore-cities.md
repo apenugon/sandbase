@@ -2,6 +2,8 @@
 
 `yellowpages/explore-cities` · data API · Yellow Pages · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yellow-pages.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yellowpages%2Fexplore-cities#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Return a list of all US states from the YellowPages sitemap for browsing businesses by location. Each state entry includes the state name and its browse URL.

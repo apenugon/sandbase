@@ -2,6 +2,8 @@
 
 `flightradar24/flights` · data API · Flightradar24 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/flightradar24.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=flightradar24%2Fflights#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get live flights from Flightradar24 by airport, flight number, airline, aircraft type or map bounds, with position, altitude, speed, route and aircraft.

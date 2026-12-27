@@ -2,6 +2,8 @@
 
 `xiaohongshu/app-v2/creator-inspiration-feed` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fapp-v2%2Fcreator-inspiration-feed#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED). Supports cursor-based pagination and filtering by `tab`.

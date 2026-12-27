@@ -2,6 +2,8 @@
 
 `resemble-ai/chatterbox-hd/text-to-speech` · audio model · Resemble AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/resemble-ai.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox-hd%2Ftext-to-speech#inspect)
+
 **Price:** from $0.00296 per run, depending on parameters · **Modes:** async
 
 Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion exaggeration control, and optional 48 kHz output.

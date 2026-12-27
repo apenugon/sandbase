@@ -2,6 +2,8 @@
 
 `espn/event` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fevent#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read a specific game/match (status, score, team statistics, goals with scorers and assists, cards, substitutions, recent form, head-to-head) after finding its event_id in scoreboard or team_schedule; use `boxscore` for…

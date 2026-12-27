@@ -2,6 +2,8 @@
 
 `ycombinator/search-founders` · data API · Y Combinator · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/y-combinator.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ycombinator%2Fsearch-founders#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Search the YC founder directory via Algolia. Returns paginated results with founder metadata including name, current company, title, batches, and industries.

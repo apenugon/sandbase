@@ -2,6 +2,8 @@
 
 `duckduckgo/maps` · data API · DuckDuckGo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/duckduckgo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=duckduckgo%2Fmaps#inspect)
+
 **Price:** $0.00015 per call (free daily quota) · **Modes:** async
 
 Search DuckDuckGo Maps for places inside a viewport rectangle or around a center.

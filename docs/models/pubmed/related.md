@@ -2,6 +2,8 @@
 
 `pubmed/related` · data API · PubMed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pubmed.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pubmed%2Frelated#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Expand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it (`cited_in`) or what it built on (`references`).

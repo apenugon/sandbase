@@ -2,6 +2,8 @@
 
 `tiktok/analytics/video-metrics` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fanalytics%2Fvideo-metrics#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily performance trends using a video identifier.

@@ -2,6 +2,8 @@
 
 `secform4/significant-insider-buys` · data API · SECForm4 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/secform4.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=secform4%2Fsignificant-insider-buys#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns insider purchase transactions filtered to significant buys only (larger dollar amounts). Same fields as get_insider_buys but limited to higher-value transactions.

@@ -2,6 +2,8 @@
 
 `anthropic/claude-fable-5.2` · LLM · Anthropic · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/anthropic.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=anthropic%2Fclaude-fable-5.2#inspect)
+
 **Price:** $8 input / $40 output per 1M tokens · **Modes:** sync
 
 Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...

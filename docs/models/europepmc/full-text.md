@@ -2,6 +2,8 @@
 
 `europepmc/full-text` · data API · Europe PMC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/europe-pmc.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=europepmc%2Ffull-text#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`.

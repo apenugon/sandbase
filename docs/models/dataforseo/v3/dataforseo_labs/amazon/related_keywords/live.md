@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/amazon/related_keywords/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Famazon%2Frelated_keywords%2Flive#inspect)
+
 **Price:** about $0.0126 per call · **Modes:** sync
 
 Get Amazon keywords related to a seed, with search volume.

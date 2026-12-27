@@ -2,6 +2,8 @@
 
 `kbb/obd-codes` · data API · Kelley Blue Book · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kelley-blue-book.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kbb%2Fobd-codes#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve OBD-II diagnostic trouble code descriptions from KBB. Currently supports powertrain (P) codes only.

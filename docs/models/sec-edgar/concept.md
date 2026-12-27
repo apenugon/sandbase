@@ -2,6 +2,8 @@
 
 `sec-edgar/concept` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fconcept#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Every reported value of one XBRL concept for a filer (Revenues, NetIncomeLoss, Assets, EarningsPerShareDiluted ...) straight from the SEC's companyconcept API (or the same concept in companyfacts when companyconcept…

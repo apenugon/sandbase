@@ -2,6 +2,8 @@
 
 `benzinga/calendar-mergers-acquisitions` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fcalendar-mergers-acquisitions#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Use for who is buying whom, at what price, and whether the deal is pending or closed.

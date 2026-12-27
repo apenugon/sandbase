@@ -2,6 +2,8 @@
 
 `temu/batch-get-products` · data API · Temu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/temu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=temu%2Fbatch-get-products#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Batch fetch product data for multiple product IDs in one call (up to 40). For each product ID, returns both raw API data and a flat normalized DTO. Each product result carries its own status field so single failures don't break the batch. Products are looked up via Temu's catalog search by goods_id.

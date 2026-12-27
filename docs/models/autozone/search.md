@@ -2,6 +2,8 @@
 
 `autozone/search` · data API · AutoZone · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/autozone.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=autozone%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search AutoZone auto parts by keyword, optionally for a specific vehicle and store, with part number, brand, price, rating and availability.

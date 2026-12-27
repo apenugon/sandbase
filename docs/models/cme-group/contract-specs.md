@@ -2,6 +2,8 @@
 
 `cme-group/contract-specs` · data API · CME Group · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cme-group.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cme-group%2Fcontract-specs#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Use to understand a product found with product_search before reading its quotes or settlements.

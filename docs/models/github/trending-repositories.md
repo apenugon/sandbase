@@ -2,6 +2,8 @@
 
 `github/trending-repositories` · data API · GitHub · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/github.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=github%2Ftrending-repositories#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 List GitHub Trending repositories (rank, stars, stars gained today, language, and description), filterable by language and time window.

@@ -2,6 +2,8 @@
 
 `microsoft/mai-image-2.5/edit` · image generation model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/microsoft.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-image-2.5%2Fedit#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 Mai Image 2.5 Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.

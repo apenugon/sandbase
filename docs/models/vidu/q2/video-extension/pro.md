@@ -2,6 +2,8 @@
 
 `vidu/q2/video-extension/pro` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq2%2Fvideo-extension%2Fpro#inspect)
+
 **Price:** from $0.15 to $0.805 per run, depending on parameters · **Modes:** async
 
 Vidu Q2 Pro video extension continues an existing video for 2 to 7 seconds at 720p or 1080p, optionally guided by a text prompt.

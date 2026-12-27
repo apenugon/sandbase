@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/multi-get-item-stats` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fmulti-get-item-stats#inspect)
+
 **Price:** $0.04 per call · **Modes:** sync
 
 Returns batch performance statistics and details for up to 20 videos, including play counts, engagement metrics, and watch durations.

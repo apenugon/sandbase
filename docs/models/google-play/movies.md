@@ -2,6 +2,8 @@
 
 `google-play/movies` · data API · Google Play · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-play.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-play%2Fmovies#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Search or browse movies, TV shows, episodes, categories, and charts on Google Play.

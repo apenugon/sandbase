@@ -2,6 +2,8 @@
 
 `twitter/user-posts` · data API · Twitter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/twitter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fuser-posts#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get posts published by an X (Twitter) user identified by Rest ID, with cursor pagination. Use it to browse a known account's timeline or continue through its public post history.

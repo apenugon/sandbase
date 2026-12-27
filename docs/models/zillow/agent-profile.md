@@ -2,6 +2,8 @@
 
 `zillow/agent-profile` · data API · Zillow · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zillow.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zillow%2Fagent-profile#inspect)
+
 **Price:** $0.0008 per call (free daily quota) · **Modes:** sync
 
 Fetch one Zillow real estate agent's profile by URL: name, phone, email, brokerage, rating, review count, sales, and service areas.

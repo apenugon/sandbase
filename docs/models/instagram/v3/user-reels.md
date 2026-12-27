@@ -2,6 +2,8 @@
 
 `instagram/v3/user-reels` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fuser-reels#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns a list of Reels for a specific Instagram user. Supports cursor-based forward and backward pagination alongside page size limits.

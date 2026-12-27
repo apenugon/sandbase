@@ -2,6 +2,8 @@
 
 `elevenlabs/music` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fmusic#inspect)
+
 **Price:** from $0.6 to $6 per run, depending on parameters · **Modes:** async
 
 Music is ElevenLabs's AI audio generation model. Produce high-quality music tracks, sound effects, and audio landscapes from natural language prompts.

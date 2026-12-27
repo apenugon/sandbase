@@ -2,6 +2,8 @@
 
 `trustpilot/company-reviews` · data API · Trustpilot · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trustpilot.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trustpilot%2Fcompany-reviews#inspect)
+
 **Price:** about $0.0008 per call · **Modes:** sync
 
 Pull Trustpilot reviews for any company by brand name: star ratings, review text, dates, and reviewer details as clean JSON.

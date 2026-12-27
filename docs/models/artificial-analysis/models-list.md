@@ -2,6 +2,8 @@
 
 `artificial-analysis/models-list` · data API · Artificial Analysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/artificial-analysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=artificial-analysis%2Fmodels-list#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Get a list of all LLM models (one row per model variant, e.g. each effort level) with slug, display name, the release it belongs to (releaseSlug and a release object), deprecation flag, release date, and creator.

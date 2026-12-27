@@ -2,6 +2,8 @@
 
 `open-meteo/elevation` · data API · Open-Meteo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/open-meteo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=open-meteo%2Felevation#inspect)
+
 **Price:** $0.0001 per call · **Modes:** sync
 
 Terrain elevation in meters for one or more coordinates, from a 90 m digital elevation model.

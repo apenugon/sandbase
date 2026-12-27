@@ -2,6 +2,8 @@
 
 `zoopla/search-sold-house-prices` · data API · Zoopla · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zoopla.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zoopla%2Fsearch-sold-house-prices#inspect)
+
 **Price:** $0.06 per call · **Modes:** sync
 
 Search sold house prices in a specific area. Returns paginated results with property sale history including last sale price and date, full address, and property attributes (bedrooms, bathrooms, floor area, tenure). Uses cursor-based pagination internally but exposes page numbers.

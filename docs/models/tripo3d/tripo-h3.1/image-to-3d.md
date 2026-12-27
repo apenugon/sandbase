@@ -2,6 +2,8 @@
 
 `tripo3d/tripo-h3.1/image-to-3d` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo-h3.1%2Fimage-to-3d#inspect)
+
 **Price:** from $0.3 to $0.5 per run, depending on parameters · **Modes:** async
 
 Tripo H3.1 by Tripo3D - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos for games, AR/VR, e-commerce, and digital content creation.

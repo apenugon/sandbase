@@ -2,6 +2,8 @@
 
 `tencent/hunyuan-3d/motion` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tencent.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2Fmotion#inspect)
+
 **Price:** $0.2 per call · **Modes:** async
 
 Hunyuan 3D Motion by Tencent generates a 3D human animation from a text prompt and returns it as an FBX on a built-in humanoid rig, 1 to 12 seconds long.

@@ -2,6 +2,8 @@
 
 `wayback-machine/oldest` · data API · Internet Archive · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/internet-archive.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wayback-machine%2Foldest#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find when a website first appeared in the Internet Archive, or get its oldest archived page.

@@ -2,6 +2,8 @@
 
 `kuaishou/app/hot-search-person` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fapp%2Fhot-search-person#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the current Kuaishou hot search person board rankings. Delivers real-time trending individuals and popular figures featured across the platform.

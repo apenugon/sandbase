@@ -2,6 +2,8 @@
 
 `trellis/trellis` · image generation model · trellis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trellis.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 TRELLIS by Microsoft generates a textured 3D mesh (GLB) from a single image using structured 3D latents.

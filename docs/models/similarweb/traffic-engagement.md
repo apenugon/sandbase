@@ -2,6 +2,8 @@
 
 `similarweb/traffic-engagement` · data API · Similarweb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/similarweb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=similarweb%2Ftraffic-engagement#inspect)
+
 **Price:** about $0.075 per call · **Modes:** sync
 
 Get a website's traffic and engagement metrics month by month: visits, page views, visit duration, bounce rate and more.

@@ -2,6 +2,8 @@
 
 `sec/filings` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec%2Ffilings#inspect)
+
 **Price:** about $0.00132 per call · **Modes:** sync
 
 List a public company's SEC EDGAR filings - form type, filing date, accession number, and document links - by ticker, company name, or CIK, with optional form-type and date filters.

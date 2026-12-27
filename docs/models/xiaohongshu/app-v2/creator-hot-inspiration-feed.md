@@ -2,6 +2,8 @@
 
 `xiaohongshu/app-v2/creator-hot-inspiration-feed` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fapp-v2%2Fcreator-hot-inspiration-feed#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks. Supports pagination using a cursor parameter.

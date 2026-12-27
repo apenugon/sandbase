@@ -2,6 +2,8 @@
 
 `douyin/search/search-suggest` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fsearch%2Fsearch-suggest#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Douyin search autocomplete suggestions for a keyword: the related queries users see while typing in the Douyin app.

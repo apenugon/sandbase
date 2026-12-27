@@ -2,6 +2,8 @@
 
 `google-flights/calendar` · data API · Google Flights · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-flights.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-flights%2Fcalendar#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the lowest Google Flights fare for each departure date in a range between two airports, for one-way or round trips.

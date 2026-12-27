@@ -2,6 +2,8 @@
 
 `cisa-kev/aa-indicators` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cisa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cisa-kev%2Faa-indicators#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA advisory for detection or enrichment.

@@ -2,6 +2,8 @@
 
 `alibaba/wan/2.7/pro/image-to-image` · image generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.7%2Fpro%2Fimage-to-image#inspect)
+
 **Price:** from $0.075 per run, depending on parameters · **Modes:** async
 
 Alibaba Wan 2.7 Pro image-to-image model that edits images from a natural-language instruction, with multi-reference support and selectable aspect ratio.

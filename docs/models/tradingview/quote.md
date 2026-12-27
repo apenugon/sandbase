@@ -2,6 +2,8 @@
 
 `tradingview/quote` · data API · TradingView · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tradingview.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tradingview%2Fquote#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get a comprehensive real-time forex quote including current price, OHLC, bid/ask spread, volume, change, technical summary, key indicators, and performance metrics.

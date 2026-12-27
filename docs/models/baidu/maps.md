@@ -2,6 +2,8 @@
 
 `baidu/maps` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Fmaps#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search places on Baidu Maps by keyword in a city or around coordinates, with name, address, category, rating, phone and coordinates.

@@ -2,6 +2,8 @@
 
 `youtube/channel-community-posts` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fchannel-community-posts#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 List a YouTube channel's community posts by handle or channel ID with cursor pagination (text, likes, image, publish time).

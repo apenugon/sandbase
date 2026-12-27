@@ -2,6 +2,8 @@
 
 `shop-app/search-autocomplete` · data API · Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shop-app%2Fsearch-autocomplete#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetches search autocomplete suggestions for a query prefix. Returns both query suggestions (text completions) and matching shop suggestions (with id, name, handle, rating). Useful for discovering merchant handles and IDs for other endpoints.

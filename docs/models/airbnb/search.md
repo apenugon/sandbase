@@ -2,6 +2,8 @@
 
 `airbnb/search` · data API · Airbnb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/airbnb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=airbnb%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search Airbnb stays by location and dates, with listing name, price, rating, reviews, room type, photos and coordinates.

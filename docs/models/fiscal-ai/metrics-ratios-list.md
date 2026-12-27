@@ -2,6 +2,8 @@
 
 `fiscal-ai/metrics-ratios-list` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fmetrics-ratios-list#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 Call to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not every ratio has it.

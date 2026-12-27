@@ -2,6 +2,8 @@
 
 `meshy/resize` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/meshy.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fresize#inspect)
+
 **Price:** $0.04 per call · **Modes:** async
 
 Meshy Resize scales an existing 3D model to a real-world height or longest side, or estimates the size automatically.

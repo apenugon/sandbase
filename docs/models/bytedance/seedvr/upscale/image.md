@@ -2,6 +2,8 @@
 
 `bytedance/seedvr/upscale/image` · image generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedvr%2Fupscale%2Fimage#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Seedvr Upscale Image by Bytedance - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.

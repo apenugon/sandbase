@@ -2,6 +2,8 @@
 
 `openai/gpt-6.2-sol` · LLM · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.2-sol#inspect)
+
 **Price:** $2 input / $10 output per 1M tokens · **Modes:** sync
 
 GPT-6.2 Sol is OpenAI's upgrade to GPT-6.1 Sol, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series, with text, image and file input and a context window of about 1M tokens. It is an efficient, versatile reasoning model for everyday professional work, coding and agentic tasks at scale. Choose GPT-6.2 Astra when a task needs the deepest reasoning, or the Sol Pro variant for harder single requests.

@@ -2,6 +2,8 @@
 
 `weibo/web-v2/hot-ranking-timeline` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fhot-ranking-timeline#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns popular posts from Weibo hot rankings based on a specified ranking type. Supports pagination using cursor and identifier parameters.

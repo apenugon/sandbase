@@ -2,6 +2,8 @@
 
 `fiscal-ai/ownership-insider-holders` · data API · Fiscal.ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fiscal-ai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fiscal-ai%2Fownership-insider-holders#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles.

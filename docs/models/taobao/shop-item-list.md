@@ -2,6 +2,8 @@
 
 `taobao/shop-item-list` · data API · Taobao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/taobao.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taobao%2Fshop-item-list#inspect)
+
 **Price:** $0.028571 per call · **Modes:** sync
 
 Get products from a Taobao or Tmall shop using both seller or user ID and shop ID, with page-based pagination and sorting by sales, new arrivals, credit, or price. Use it to browse a known shop catalog.

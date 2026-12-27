@@ -2,6 +2,8 @@
 
 `baidu/news` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Fnews#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Baidu News results for a keyword: headline, source, date, snippet and link.

@@ -2,6 +2,8 @@
 
 `baidu/search` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Baidu web results for a query with organic results, answer boxes, related searches and pagination.

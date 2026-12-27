@@ -2,6 +2,8 @@
 
 `sandbase-ai/speech-to-text/turbo` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fspeech-to-text%2Fturbo#inspect)
+
 **Price:** about $0.048 per call · **Modes:** async
 
 A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with built-in punctuation and capitalization.

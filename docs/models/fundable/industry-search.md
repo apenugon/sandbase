@@ -2,6 +2,8 @@
 
 `fundable/industry-search` · data API · Fundable · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fundable.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fundable%2Findustry-search#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Search industries and super categories by name

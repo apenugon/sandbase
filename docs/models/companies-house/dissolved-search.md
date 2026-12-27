@@ -2,6 +2,8 @@
 
 `companies-house/dissolved-search` · data API · Companies House · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/companies-house.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=companies-house%2Fdissolved-search#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window.

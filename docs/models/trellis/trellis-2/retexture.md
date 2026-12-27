@@ -2,6 +2,8 @@
 
 `trellis/trellis-2/retexture` · image generation model · trellis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/trellis.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis-2%2Fretexture#inspect)
+
 **Price:** from $0.2 to $0.24 per run, depending on parameters · **Modes:** async
 
 TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference image.

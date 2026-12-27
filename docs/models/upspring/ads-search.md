@@ -2,6 +2,8 @@
 
 `upspring/ads-search` · data API · Upspring · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/upspring.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=upspring%2Fads-search#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use to find Meta ads matching a free-text idea, relevance-ranked across Upspring's competitor ad corpus, optionally in given countries.

@@ -2,6 +2,8 @@
 
 `xiaohongshu/web-v3/search-suggest` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fweb-v3%2Fsearch-suggest#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns search query suggestions and autocomplete terms from Xiaohongshu (RED). Accepts an optional search query prefix to surface matching keyword recommendations.

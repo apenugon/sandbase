@@ -2,6 +2,8 @@
 
 `nasdaq/mutual-fund-quote` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fmutual-fund-quote#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Quote and details for a mutual fund including NAV and daily change. Mutual funds show isRealTime=false and have no bid/ask/volume data.

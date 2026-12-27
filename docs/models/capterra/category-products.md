@@ -2,6 +2,8 @@
 
 `capterra/category-products` · data API · Capterra · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/capterra.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=capterra%2Fcategory-products#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve products listed within a specific software category. Returns product names, numeric IDs, URL slugs, and full URLs.

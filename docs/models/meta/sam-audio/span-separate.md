@@ -2,6 +2,8 @@
 
 `meta/sam-audio/span-separate` · audio model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fsam-audio%2Fspan-separate#inspect)
+
 **Price:** about $0.05 per call · **Modes:** async
 
 SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text description. It returns the isolated target and the residual audio, either full length or trimmed to the spans.

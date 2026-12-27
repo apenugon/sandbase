@@ -2,6 +2,8 @@
 
 `nvd/recent` · data API · NIST NVD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nist-nvd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nvd%2Frecent#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Monitoring: what NVD published or changed recently, e.g.

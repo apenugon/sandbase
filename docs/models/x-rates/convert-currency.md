@@ -2,6 +2,8 @@
 
 `x-rates/convert-currency` · data API · X-Rates · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/x-rates.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-rates%2Fconvert-currency#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Performs a currency conversion from one currency to another for a given amount. Returns the converted value and a text representation. Conversion uses the latest available rate.

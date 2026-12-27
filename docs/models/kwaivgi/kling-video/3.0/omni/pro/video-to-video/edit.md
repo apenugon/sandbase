@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/3.0/omni/pro/video-to-video/edit` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2F3.0%2Fomni%2Fpro%2Fvideo-to-video%2Fedit#inspect)
+
 **Price:** about $0.84 per call · **Modes:** async
 
 Kling 3.0 Omni Pro Video Edit by Kuaishou edits an input video from a text instruction, optionally guided by reference images, at 1080p.

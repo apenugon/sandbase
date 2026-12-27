@@ -2,6 +2,8 @@
 
 `douyin/index/item-sug` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Findex%2Fitem-sug#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns search suggestions and related video items based on a keyword query. Includes video titles, URLs, like counts, and author nicknames.

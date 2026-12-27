@@ -2,6 +2,8 @@
 
 `companies-house/psc-status` · data API · Companies House · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/companies-house.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=companies-house%2Fpsc-status#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Before loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its part files elsewhere and check the totals.

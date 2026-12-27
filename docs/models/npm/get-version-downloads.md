@@ -2,6 +2,8 @@
 
 `npm/get-version-downloads` · data API · npm · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/npm.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=npm%2Fget-version-downloads#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 See which versions of a package are actually installed this week (major-version adoption, whether a deprecated line is still in use).

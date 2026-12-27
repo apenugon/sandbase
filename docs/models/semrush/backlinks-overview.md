@@ -2,6 +2,8 @@
 
 `semrush/backlinks-overview` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fbacklinks-overview#inspect)
+
 **Price:** $0.004 per call · **Modes:** sync
 
 Backlink summary for a domain or URL: Authority Score, total backlinks, referring domains, URLs and IPs.

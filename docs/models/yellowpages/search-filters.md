@@ -2,6 +2,8 @@
 
 `yellowpages/search-filters` · data API · Yellow Pages · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yellow-pages.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yellowpages%2Fsearch-filters#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get available search filters for a query and location. Returns quick filter options (e.g., 'OPEN 24 Hours') and nearby location refinements when available. Useful for discovering refinement options before narrowing a search.

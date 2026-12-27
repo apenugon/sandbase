@@ -2,6 +2,8 @@
 
 `apple-maps/place` · data API · Apple Maps · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apple-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apple-maps%2Fplace#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get an Apple Maps place by MUID with name, category, rating, address, phone, website, hours and coordinates.

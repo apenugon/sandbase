@@ -2,6 +2,8 @@
 
 `hm/new-arrivals` · data API · H&M · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/h-m.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hm%2Fnew-arrivals#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetch new arrivals for a category. Returns recently added products with pricing and availability. Uses the same listing mechanism as category pages but scoped to new arrivals sections.

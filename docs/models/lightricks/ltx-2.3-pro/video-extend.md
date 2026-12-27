@@ -2,6 +2,8 @@
 
 `lightricks/ltx-2.3-pro/video-extend` · video generation model · Lightricks · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lightricks.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lightricks%2Fltx-2.3-pro%2Fvideo-extend#inspect)
+
 **Price:** from $0.2 to $2 per run, depending on parameters · **Modes:** async
 
 LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5), following a text prompt that describes what happens next.

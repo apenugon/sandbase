@@ -2,6 +2,8 @@
 
 `coingecko/simple-token-price` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fsimple-token-price#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Get one or more token prices using their token contract addresses

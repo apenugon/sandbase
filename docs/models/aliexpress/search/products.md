@@ -2,6 +2,8 @@
 
 `aliexpress/search/products` · data API · AliExpress · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/aliexpress.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aliexpress%2Fsearch%2Fproducts#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Search AliExpress products by keyword with sort, category, brand, price, locale, region and currency filters.

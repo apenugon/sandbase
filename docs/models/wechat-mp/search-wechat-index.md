@@ -2,6 +2,8 @@
 
 `wechat-mp/search-wechat-index` · data API · WeChat MP · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Fsearch-wechat-index#inspect)
+
 **Price:** $0.114286 per call · **Modes:** sync
 
 Query WeChat Index for a keyword. Use it to examine trend interest within WeChat before planning content, campaigns, or further article research.

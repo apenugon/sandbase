@@ -2,6 +2,8 @@
 
 `censusdata-xyz/explore-variables` · data API · US Census · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/us-census.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=censusdata-xyz%2Fexplore-variables#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Discover which US Census variables exist for a topic keyword.

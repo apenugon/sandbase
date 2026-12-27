@@ -2,6 +2,8 @@
 
 `kickstarter/search-locations` · data API · Kickstarter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kickstarter.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kickstarter%2Fsearch-locations#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Turn a city or region name into a `woe_id` before filtering search_projects by location.

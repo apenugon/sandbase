@@ -2,6 +2,8 @@
 
 `microsoft/mai-voice-2.1/flash/text-to-speech` · audio model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/microsoft.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-voice-2.1%2Fflash%2Ftext-to-speech#inspect)
+
 **Price:** from $0.015 per run, depending on parameters · **Modes:** async
 
 MAI Voice 2.1 Flash by Microsoft is a low-latency text-to-speech model for voice agents and real-time apps, with 97 prebuilt voices and 33 speaking styles across 28 locales.

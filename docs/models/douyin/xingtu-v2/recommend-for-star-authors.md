@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/recommend-for-star-authors` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Frecommend-for-star-authors#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns recommended similar Douyin Xingtu creators based on a specified list of author IDs and an optional similarity type.

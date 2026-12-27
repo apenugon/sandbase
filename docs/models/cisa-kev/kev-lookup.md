@@ -2,6 +2,8 @@
 
 `cisa-kev/kev-lookup` · data API · CISA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cisa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cisa-kev%2Fkev-lookup#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You have CVE ids and need to know whether they are known exploited, whether ransomware uses them, and what CISA requires and by when.

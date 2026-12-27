@@ -2,6 +2,8 @@
 
 `fireround/companies-rounds` · data API · Fireround · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fireround.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fireround%2Fcompanies-rounds#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Every funding round Fireround holds for one recently funded startup, as full round records, newest first: each with amount, valuation, investors, certainty, the sentence that states it and its sources.

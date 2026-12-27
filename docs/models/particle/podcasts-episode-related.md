@@ -2,6 +2,8 @@
 
 `particle/podcasts-episode-related` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fpodcasts-episode-related#inspect)
+
 **Price:** about $0.03 per call · **Modes:** sync
 
 Use for who else covered this: the same story or subject on other shows, optionally within a week of the episode.

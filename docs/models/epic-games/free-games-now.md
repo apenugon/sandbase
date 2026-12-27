@@ -2,6 +2,8 @@
 
 `epic-games/free-games-now` · data API · Epic Games Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/epic-games-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=epic-games%2Ffree-games-now#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Returns only games currently labeled FREE NOW from the Epic Games Store free games section. Filters out upcoming free games. Subset of get_free_games.

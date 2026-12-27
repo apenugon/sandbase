@@ -2,6 +2,8 @@
 
 `eastmoney/community-posts` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Fcommunity-posts#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get stock community discussion posts from EastMoney's Guba forum related to the stock screening topic (znxg). Returns posts with title, content, author, and publish time. Paginated by page/page_size.

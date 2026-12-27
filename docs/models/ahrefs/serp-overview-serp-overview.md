@@ -2,6 +2,8 @@
 
 `ahrefs/serp-overview-serp-overview` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fserp-overview-serp-overview#inspect)
+
 **Price:** about $0.0129 per call · **Modes:** async
 
 Get the top organic results for a keyword with ratings, backlinks, and traffic.

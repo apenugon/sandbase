@@ -2,6 +2,8 @@
 
 `pipixia/app/user-info` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fuser-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves public profile details for a Pipixia user, including avatar image URLs. Takes a user identifier obtained from a share link.

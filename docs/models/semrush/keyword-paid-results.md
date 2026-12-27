@@ -2,6 +2,8 @@
 
 `semrush/keyword-paid-results` · data API · Semrush · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/semrush.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=semrush%2Fkeyword-paid-results#inspect)
+
 **Price:** about $0.04 per call · **Modes:** sync
 
 Advertisers bidding on a keyword in Google Ads, with ad position and landing URL.

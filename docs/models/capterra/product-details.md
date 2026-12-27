@@ -2,6 +2,8 @@
 
 `capterra/product-details` · data API · Capterra · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/capterra.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=capterra%2Fproduct-details#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve detailed information about a specific software product, including description, overall rating, review count, and feature list. Requires both product_id and product_name (slug) which are available from.

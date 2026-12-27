@@ -2,6 +2,8 @@
 
 `heygen/heygen-voice/turbo` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-voice%2Fturbo#inspect)
+
 **Price:** from $0.004 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice cloning.

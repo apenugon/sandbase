@@ -2,6 +2,8 @@
 
 `mureka/podcast` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/mureka.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fpodcast#inspect)
+
 **Price:** about $0.115 per call · **Modes:** async
 
 Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice.

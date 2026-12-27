@@ -2,6 +2,8 @@
 
 `mureka/song/recognize` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fsong%2Frecognize#inspect)
+
 **Price:** from $0.01 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Recognition analyzes an uploaded song and returns its duration and the recognized lyrics with timing.

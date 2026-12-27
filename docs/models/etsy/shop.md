@@ -2,6 +2,8 @@
 
 `etsy/shop` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/etsy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etsy%2Fshop#inspect)
+
 **Price:** about $0.0009 per call · **Modes:** sync
 
 Look up one Etsy shop by name and get its id, location, sales, active listings, rating, reviews count, followers, description, logo and banner in one normalized response.

@@ -2,6 +2,8 @@
 
 `alibaba/qwen-audio-3.1-tts/flash` · audio model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen-audio-3.1-tts%2Fflash#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Qwen Audio 3.1 TTS Flash by Alibaba turns text into speech in 37 languages and Chinese dialects with 84 preset voices. It is the low-latency tier and follows natural-language instructions for emotion, pace and role.

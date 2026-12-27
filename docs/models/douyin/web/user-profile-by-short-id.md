@@ -2,6 +2,8 @@
 
 `douyin/web/user-profile-by-short-id` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Fuser-profile-by-short-id#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves Douyin web user profile details using an account short ID. Returns profile metadata, title information, and engagement counters.

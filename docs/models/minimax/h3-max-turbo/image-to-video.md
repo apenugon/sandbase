@@ -2,6 +2,8 @@
 
 `minimax/h3-max-turbo/image-to-video` · video generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fh3-max-turbo%2Fimage-to-video#inspect)
+
 **Price:** from $0.125 to $1.2 per run, depending on parameters · **Modes:** async
 
 MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15 second video with native audio.

@@ -2,6 +2,8 @@
 
 `espn/player` · data API · ESPN · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/espn.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=espn%2Fplayer#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.

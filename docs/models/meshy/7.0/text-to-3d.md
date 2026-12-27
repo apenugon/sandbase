@@ -2,6 +2,8 @@
 
 `meshy/7.0/text-to-3d` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F7.0%2Ftext-to-3d#inspect)
+
 **Price:** from $0.8 to $1.92 per run, depending on parameters · **Modes:** async
 
 Meshy 7 generates a 3D model from a text prompt, either as an untextured preview mesh or fully textured, with optional 2K geometry, rigging and animation.

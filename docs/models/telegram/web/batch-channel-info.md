@@ -2,6 +2,8 @@
 
 `telegram/web/batch-channel-info` · data API · Telegram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/telegram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=telegram%2Fweb%2Fbatch-channel-info#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.

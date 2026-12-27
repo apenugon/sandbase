@@ -2,6 +2,8 @@
 
 `epic-games/top-new-releases` · data API · Epic Games Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/epic-games-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=epic-games%2Ftop-new-releases#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Returns games from the Top New Releases section on the Epic Games Store homepage. These are recently released titles curated by Epic.

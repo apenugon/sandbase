@@ -2,6 +2,8 @@
 
 `bytedance/seedream/5.0/flash/edit` · image generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedream%2F5.0%2Fflash%2Fedit#inspect)
+
 **Price:** $0.018 per call · **Modes:** async
 
 Seedream 5.0 Flash Editing edits and fuses up to 10 reference images from a text instruction at one flat price per image, with fast 15–20 second turnaround.

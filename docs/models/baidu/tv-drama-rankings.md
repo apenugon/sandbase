@@ -2,6 +2,8 @@
 
 `baidu/tv-drama-rankings` · data API · Baidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/baidu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=baidu%2Ftv-drama-rankings#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetch the hot TV drama rankings from the Baidu Top board. Returns ranked TV dramas with scores and available filter tags for genre and region.

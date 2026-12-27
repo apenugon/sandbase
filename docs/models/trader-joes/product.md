@@ -2,6 +2,8 @@
 
 `trader-joes/product` · data API · Trader Joe's · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trader-joe-s.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trader-joes%2Fproduct#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get a Trader Joe's product by product ID with name, price, size, description, ingredients, nutrition and dietary tags.

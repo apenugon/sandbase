@@ -2,6 +2,8 @@
 
 `amazon/product-detail` · data API · Amazon · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Fproduct-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get details for an Amazon product identified by ASIN in a selected country marketplace. Use it to look up a known listing for catalog review, product comparison, or downstream commerce analysis.

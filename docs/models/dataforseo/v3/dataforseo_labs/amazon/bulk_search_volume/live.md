@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/amazon/bulk_search_volume/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Famazon%2Fbulk_search_volume%2Flive#inspect)
+
 **Price:** about $0.01224 per call · **Modes:** sync
 
 Get Amazon search volume for up to 100 keywords at once by location and language, to size product demand on Amazon.

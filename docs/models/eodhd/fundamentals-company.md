@@ -2,6 +2,8 @@
 
 `eodhd/fundamentals-company` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eodhd.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eodhd%2Ffundamentals-company#inspect)
+
 **Price:** about $0.2 per call · **Modes:** sync
 
 Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC filers: profile, highlights, valuation, share stats, holders, earnings history and trend, and yearly or…

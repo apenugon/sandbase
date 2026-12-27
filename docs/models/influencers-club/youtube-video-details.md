@@ -2,6 +2,8 @@
 
 `influencers-club/youtube-video-details` · data API · Influencers.club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/influencers-club.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=influencers-club%2Fyoutube-video-details#inspect)
+
 **Price:** about $0.04 per call · **Modes:** sync
 
 Post Details.

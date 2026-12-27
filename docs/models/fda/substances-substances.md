@@ -2,6 +2,8 @@
 
 `fda/substances-substances` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Fsubstances-substances#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Resolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, MeSH and RxNorm codes, or find a salt's active moiety.

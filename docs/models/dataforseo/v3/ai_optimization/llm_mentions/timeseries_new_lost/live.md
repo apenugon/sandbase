@@ -2,6 +2,8 @@
 
 `dataforseo/v3/ai_optimization/llm_mentions/timeseries_new_lost/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fllm_mentions%2Ftimeseries_new_lost%2Flive#inspect)
+
 **Price:** about $0.104 per call · **Modes:** sync
 
 New and lost mentions of a domain or keyword in AI answers per period.

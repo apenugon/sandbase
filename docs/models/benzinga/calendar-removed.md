@@ -2,6 +2,8 @@
 
 `benzinga/calendar-removed` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fcalendar-removed#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 Use when you keep a copy of the ratings or M&A calendar and need to know which previously returned events have since been withdrawn, which Schedule C.10 requires you to act on.

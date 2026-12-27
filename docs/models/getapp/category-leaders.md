@@ -2,6 +2,8 @@
 
 `getapp/category-leaders` · data API · GetApp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/getapp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=getapp%2Fcategory-leaders#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve the category page data including top-ranked software products, buyers guide content, facets, and pagination for a given category.

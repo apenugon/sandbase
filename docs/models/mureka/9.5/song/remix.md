@@ -2,6 +2,8 @@
 
 `mureka/9.5/song/remix` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/mureka.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F9.5%2Fsong%2Fremix#inspect)
+
 **Price:** from $0.5 per run, depending on parameters · **Modes:** async
 
 Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt for genre, mood, instrumentation and vocal gender.

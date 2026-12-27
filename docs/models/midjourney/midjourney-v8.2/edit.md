@@ -2,6 +2,8 @@
 
 `midjourney/midjourney-v8.2/edit` · image generation model · Midjourney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v8.2%2Fedit#inspect)
+
 **Price:** from $0.133 per run, depending on parameters · **Modes:** async
 
 Midjourney V8.2 Canvas Edit places an earlier Midjourney V8.2 image on a canvas and repaints masked or empty areas from a prompt.

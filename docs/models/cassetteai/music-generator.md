@@ -2,6 +2,8 @@
 
 `cassetteai/music-generator` · audio model · CassetteAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cassetteai.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cassetteai%2Fmusic-generator#inspect)
+
 **Price:** from $0.003333 to $0.06 per run, depending on parameters · **Modes:** async
 
 CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to 3 minutes long. A 30-second sample is ready in about 2 seconds.

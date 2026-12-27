@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/medium/base/audio-outpainting` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fmedium%2Fbase%2Faudio-outpainting#inspect)
+
 **Price:** $0.0554 per call · **Modes:** async
 
 Stable Audio 3 Medium Base by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt. It runs the non-distilled base checkpoint (50 sampling steps), which is slower and costs more than the post-trained version.

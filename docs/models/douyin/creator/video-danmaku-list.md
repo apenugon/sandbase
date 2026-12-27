@@ -2,6 +2,8 @@
 
 `douyin/creator/video-danmaku-list` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fcreator%2Fvideo-danmaku-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the danmaku bullet comment list for a specified Douyin video. Filter by blocked status and order results by timestamp or engagement with pagination support.

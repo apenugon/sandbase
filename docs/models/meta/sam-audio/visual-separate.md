@@ -2,6 +2,8 @@
 
 `meta/sam-audio/visual-separate` · audio model · Meta · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meta.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meta%2Fsam-audio%2Fvisual-separate#inspect)
+
 **Price:** about $0.05 per call · **Modes:** async
 
 SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text description. It returns the isolated target and the residual audio as separate files.

@@ -2,6 +2,8 @@
 
 `claude-code-docs/search-docs` · data API · Claude Code Docs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/claude-code-docs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-code-docs%2Fsearch-docs#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To find which Claude Code docs page and section covers a topic (hooks, permissions, settings, headless mode, authentication, the Agent SDK).

@@ -2,6 +2,8 @@
 
 `tencent/hunyuan-video/1.5/text-to-video` · video generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/tencent.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-video%2F1.5%2Ftext-to-video#inspect)
+
 **Price:** about $0.375 per call · **Modes:** async
 
 Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in 16:9 or 9:16, with an optional seed for repeatable results.

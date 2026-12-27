@@ -2,6 +2,8 @@
 
 `weibo/app/user-super-topics` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fapp%2Fuser-super-topics#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the list of super topics that a specified Weibo user has joined or participated in, with optional pagination support.

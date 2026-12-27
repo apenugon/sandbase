@@ -2,6 +2,8 @@
 
 `heygen/avatar5/digital-twin` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Favatar5%2Fdigital-twin#inspect)
+
 **Price:** about $0.6 per call · **Modes:** async
 
 Avatar5 Digital Twin by HeyGen - generate cinematic videos from text descriptions with AI. Create high-quality video content with natural motion, camera control, and optional audio generation.

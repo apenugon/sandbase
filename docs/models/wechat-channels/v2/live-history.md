@@ -2,6 +2,8 @@
 
 `wechat-channels/v2/live-history` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fv2%2Flive-history#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns a creator's broadcast replay list, including media download URLs and decryption keys. Supports cursor pagination via a finder username.

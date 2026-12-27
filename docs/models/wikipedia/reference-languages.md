@@ -2,6 +2,8 @@
 
 `wikipedia/reference-languages` · data API · Wikipedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wikipedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wikipedia%2Freference-languages#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project identifier.

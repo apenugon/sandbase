@@ -2,6 +2,8 @@
 
 `facebook/events` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fevents#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 List public Facebook events for a city or place by its events-page URL (event name, date, venue, and attendance) as normalized JSON.

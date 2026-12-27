@@ -2,6 +2,8 @@
 
 `douyin/web/batch-user-profile-v2` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Fbatch-user-profile-v2#inspect)
+
 **Price:** $0.15 per call · **Modes:** sync
 
 Retrieves user profile details in batches for up to 50 Douyin accounts at once. Pass comma-separated secure user identifiers to return account data.

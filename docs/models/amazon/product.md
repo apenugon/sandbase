@@ -2,6 +2,8 @@
 
 `amazon/product` · data API · Amazon · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/amazon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=amazon%2Fproduct#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Get an Amazon product by ASIN: title, brand, price, rating, reviews, images, variants, availability, purchase options, about-this-item and description.

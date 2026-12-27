@@ -2,6 +2,8 @@
 
 `mureka/lyrics/extend` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Flyrics%2Fextend#inspect)
+
 **Price:** from $0.002 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels.

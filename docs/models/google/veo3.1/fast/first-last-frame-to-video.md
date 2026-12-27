@@ -2,6 +2,8 @@
 
 `google/veo3.1/fast/first-last-frame-to-video` · video generation model · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/google.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fveo3.1%2Ffast%2Ffirst-last-frame-to-video#inspect)
+
 **Price:** from $0.32 to $2.4 per run, depending on parameters · **Modes:** async
 
 Veo 3.1 Fast First-Last Frame to Video by Google generates the motion between a required start image and end image over 4, 6, or 8 seconds, at 720p, 1080p, or 4K with optional native audio.

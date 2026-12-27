@@ -2,6 +2,8 @@
 
 `sandbase/video-to-prompt` · data API · SandBase · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sandbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase%2Fvideo-to-prompt#inspect)
+
 **Price:** from $0.01 per run, depending on parameters · **Modes:** sync
 
 Watch a clip and write a text-to-video prompt for Sora, Veo, Kling or any model, with a negative prompt and a shot list.

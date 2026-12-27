@@ -2,6 +2,8 @@
 
 `un-comtrade/trade-data` · data API · UN Comtrade · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-comtrade.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=un-comtrade%2Ftrade-data#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Annual or monthly import/export value, net weight and quantity of one HS/SITC/BEC/EBOPS code (or TOTAL, AG2/AG4/AG6 aggregates) for a reporter, optionally broken down by partner, e.g.

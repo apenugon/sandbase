@@ -2,6 +2,8 @@
 
 `coinbase-exchange/list-trades` · data API · Coinbase Exchange · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coinbase-exchange.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coinbase-exchange%2Flist-trades#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Tick-level trade history; walk `next_after` backwards for a backfill, or poll with `before` set to the newest trade id you have.

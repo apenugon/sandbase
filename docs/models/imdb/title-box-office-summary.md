@@ -2,6 +2,8 @@
 
 `imdb/title-box-office-summary` · data API · IMDb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/imdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=imdb%2Ftitle-box-office-summary#inspect)
+
 **Price:** $0.007143 per call · **Modes:** sync
 
 Get the IMDb box-office summary for a title ID using selected language and country preferences. Use it to research reported theatrical performance or compare titles.

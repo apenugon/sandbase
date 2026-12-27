@@ -2,6 +2,8 @@
 
 `weather-underground/historical-airport-temperature-series` · data API · Weather Underground · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/weather-underground.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weather-underground%2Fhistorical-airport-temperature-series#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve a complete year-scale airport observation temperature series for settlement calibration. Returns every observation within the requested local-date range (up to 366 days), preserving the full intraday path.

@@ -2,6 +2,8 @@
 
 `statcan/daily-releases` · data API · Statistics Canada · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/statistics-canada.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=statcan%2Fdaily-releases#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To see what Statistics Canada released most recently.

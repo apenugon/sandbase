@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/bulk_traffic_estimation/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fbulk_traffic_estimation%2Flive#inspect)
+
 **Price:** about $0.01224 per call · **Modes:** sync
 
 Estimate monthly organic and paid traffic for up to 100 domains, subdomains or URLs in Google by location and language.

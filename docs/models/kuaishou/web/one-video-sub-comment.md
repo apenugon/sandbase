@@ -2,6 +2,8 @@
 
 `kuaishou/web/one-video-sub-comment` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fweb%2Fone-video-sub-comment#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns sub-comments and replies for a specific comment on a Kuaishou video. Requires the video ID and root comment ID with optional cursor pagination.

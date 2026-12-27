@@ -2,6 +2,8 @@
 
 `dataforseo/v3/on_page/content_parsing/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fon_page%2Fcontent_parsing%2Flive#inspect)
+
 **Price:** about $0.00015 per call · **Modes:** sync
 
 Parses and returns structured on-page content directly from a specified webpage URL. Inspect page elements, headings, text blocks, and page layout details for SEO analysis.

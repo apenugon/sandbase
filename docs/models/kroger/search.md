@@ -2,6 +2,8 @@
 
 `kroger/search` · data API · Kroger · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/kroger.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kroger%2Fsearch#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Search Kroger grocery products by keyword with price, size and product URL; pass a store ID for local pricing and stock.

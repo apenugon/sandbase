@@ -2,6 +2,8 @@
 
 `clutch/company-reviews` · data API · Clutch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clutch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clutch%2Fcompany-reviews#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get paginated reviews for a company. Returns review titles, ratings, dates, and project information (services, project size, project length).

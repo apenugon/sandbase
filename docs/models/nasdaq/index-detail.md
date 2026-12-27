@@ -2,6 +2,8 @@
 
 `nasdaq/index-detail` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Findex-detail#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Detailed quote data for a specific market index including price, net change, percentage change, volume, and daily high/low.

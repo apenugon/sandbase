@@ -2,6 +2,8 @@
 
 `usda-fooddata/search-foods-by-nutrient` · data API · USDA FoodData Central · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/usda-fooddata-central.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usda-fooddata%2Fsearch-foods-by-nutrient#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full record.

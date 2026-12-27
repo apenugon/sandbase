@@ -2,6 +2,8 @@
 
 `x-ai/grok-imagine-video/image-to-video` · video generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xai.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=x-ai%2Fgrok-imagine-video%2Fimage-to-video#inspect)
+
 **Price:** about $0.422 per call · **Modes:** async
 
 Grok Imagine Video is xAI's image-to-video AI model. Bring static images to life with fluid animation, consistent character motion, and professional-grade video output.

@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/playlet-actor-rank-catalog` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fplaylet-actor-rank-catalog#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the ranking catalog options for Douyin Xingtu playlet actors. Use this endpoint to inspect available categories and ranking classifications.

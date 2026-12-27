@@ -2,6 +2,8 @@
 
 `recherche-entreprises/search-companies` · data API · Recherche d'entreprises · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/recherche-d-entreprises.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=recherche-entreprises%2Fsearch-companies#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Screening and prospect lists of French companies: e.g.

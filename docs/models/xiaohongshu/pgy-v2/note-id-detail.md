@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy-v2/note-id-detail` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy-v2%2Fnote-id-detail#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get Xiaohongshu Pugongying details for a known note ID. Use it to review an individual note during creator or campaign research.

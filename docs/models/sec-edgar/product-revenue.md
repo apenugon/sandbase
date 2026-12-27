@@ -2,6 +2,8 @@
 
 `sec-edgar/product-revenue` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fproduct-revenue#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Reported sales of a named drug or product (Keytruda, Opdivo, Enhertu, Trikafta) by quarter, half-year or year as the company filed them with the SEC, including alliance and collaboration revenue lines and the US or…

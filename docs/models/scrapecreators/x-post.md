@@ -2,6 +2,8 @@
 
 `scrapecreators/x-post` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Fx-post#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Retrieves detailed information about a specific tweet by URL, including the author's profile and engagement metrics.

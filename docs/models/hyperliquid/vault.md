@@ -2,6 +2,8 @@
 
 `hyperliquid/vault` · data API · Hyperliquid · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/hyperliquid.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hyperliquid%2Fvault#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Look up a vault such as HLP by its address.

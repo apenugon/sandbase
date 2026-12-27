@@ -2,6 +2,8 @@
 
 `dataforseo/v3/domain_analytics/technologies/domain_technologies/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdomain_analytics%2Ftechnologies%2Fdomain_technologies%2Flive#inspect)
+
 **Price:** about $0.012 per call · **Modes:** sync
 
 Returns technology stack details and software detected on a target website. Use this endpoint to inspect frameworks, libraries, and tools active on a specified domain.

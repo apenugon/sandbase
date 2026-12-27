@@ -2,6 +2,8 @@
 
 `pixverse/swap` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pixverse.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fswap#inspect)
+
 **Price:** about $3.62 per call · **Modes:** async
 
 PixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p, 540p, or 720p, keeping the original motion and optionally the original sound.

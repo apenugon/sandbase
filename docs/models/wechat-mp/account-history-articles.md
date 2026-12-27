@@ -2,6 +2,8 @@
 
 `wechat-mp/account-history-articles` · data API · WeChat MP · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wechat-mp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-mp%2Faccount-history-articles#inspect)
+
 **Price:** $0.042857 per call · **Modes:** sync
 
 Get historical posts for a WeChat Official Account by username, with cursor pagination and article, video, audio, or image content tabs. Use it to browse an account's publishing history.

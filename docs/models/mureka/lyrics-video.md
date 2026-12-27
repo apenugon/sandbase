@@ -2,6 +2,8 @@
 
 `mureka/lyrics-video` · video generation model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/mureka.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Flyrics-video#inspect)
+
 **Price:** from $0.1 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio, title, background and cover.

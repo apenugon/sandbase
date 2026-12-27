@@ -2,6 +2,8 @@
 
 `minimax/preview/speech-2.5-turbo` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/minimax-2.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fpreview%2Fspeech-2.5-turbo#inspect)
+
 **Price:** from $0.00342 per run, depending on parameters · **Modes:** async
 
 MiniMax Speech 2.5 Turbo Preview converts text into natural, low-latency speech in 40 languages with system or cloned voices, emotion control, and pitch, speed, and volume adjustment.

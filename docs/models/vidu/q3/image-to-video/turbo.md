@@ -2,6 +2,8 @@
 
 `vidu/q3/image-to-video/turbo` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq3%2Fimage-to-video%2Fturbo#inspect)
+
 **Price:** from $0.04 to $1.28 per run, depending on parameters · **Modes:** async
 
 Vidu Q3 Turbo by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.

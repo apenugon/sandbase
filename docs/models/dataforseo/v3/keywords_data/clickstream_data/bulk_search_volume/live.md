@@ -2,6 +2,8 @@
 
 `dataforseo/v3/keywords_data/clickstream_data/bulk_search_volume/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fkeywords_data%2Fclickstream_data%2Fbulk_search_volume%2Flive#inspect)
+
 **Price:** about $0.01224 per call · **Modes:** sync
 
 Clickstream-based monthly search volume for up to 1,000 keywords in one request.

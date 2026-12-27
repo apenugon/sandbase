@@ -2,6 +2,8 @@
 
 `tencent/miora-3d/multi-view-to-3d` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tencent.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fmiora-3d%2Fmulti-view-to-3d#inspect)
+
 **Price:** from $0.6 to $0.857143 per run, depending on parameters · **Modes:** async
 
 Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side, top, bottom and 45-degree views.

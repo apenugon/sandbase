@@ -2,6 +2,8 @@
 
 `alibaba/b2b-price-tiers` · data API · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fb2b-price-tiers#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Read advertised unit prices in USD from source dollarPrice fields: quantity tiers when the product posts a ladder, otherwise one record per SKU (colour or other variant, labeled in variant and sku_id) at the…

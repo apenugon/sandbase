@@ -2,6 +2,8 @@
 
 `courtlistener/dockets-search-dockets` · data API · CourtListener · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/courtlistener.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=courtlistener%2Fdockets-search-dockets#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id.

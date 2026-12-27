@@ -2,6 +2,8 @@
 
 `tripo3d/tripo/texture` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Ftexture#inspect)
+
 **Price:** from $0.1 to $0.3 per run, depending on parameters · **Modes:** async
 
 Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views.

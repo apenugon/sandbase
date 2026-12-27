@@ -2,6 +2,8 @@
 
 `bytedance/seedance/2.6/text-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.6%2Ftext-to-video#inspect)
+
 **Price:** from $1.52 to $12.16 per run, depending on parameters · **Modes:** async
 
 ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with steadier motion, stronger prompt following, native audio, and camera control.

@@ -2,6 +2,8 @@
 
 `best-buy/reviews` · data API · Best Buy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/best-buy.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=best-buy%2Freviews#inspect)
+
 **Price:** about $0.00085 per call · **Modes:** sync
 
 Pull a page of 10 customer reviews for any BestBuy.com product by URL, newest first or by relevance, helpfulness, or rating: rating, title, text, date, reviewer, and verified-buyer badge.

@@ -2,6 +2,8 @@
 
 `stockanalysis/stock-statistics` · data API · StockAnalysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockanalysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockanalysis%2Fstock-statistics#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Comprehensive statistics for a stock organized into categorized sections. Each section contains a text summary and a data array of key-value stat entries with id, title, value, and hover fields.

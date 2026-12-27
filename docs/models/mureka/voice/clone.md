@@ -2,6 +2,8 @@
 
 `mureka/voice/clone` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Fvoice%2Fclone#inspect)
+
 **Price:** from $3.5 per run, depending on parameters · **Modes:** async
 
 Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation.

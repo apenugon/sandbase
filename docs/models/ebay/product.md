@@ -2,6 +2,8 @@
 
 `ebay/product` · data API · eBay · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ebay.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ebay%2Fproduct#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Get an eBay product by product ID: title, price, condition, quantity sold, item specifics, media, shipping, returns and seller details.

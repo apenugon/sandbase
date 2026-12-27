@@ -2,6 +2,8 @@
 
 `bing/search` · data API · Bing · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bing.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bing%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Bing web results for a query with organic results, answer boxes, related searches and pagination, localized by market and country.

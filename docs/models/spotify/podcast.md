@@ -2,6 +2,8 @@
 
 `spotify/podcast` · data API · Spotify · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/spotify.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=spotify%2Fpodcast#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Fetch a Spotify podcast show's name, publisher, description, rating, and topics by show URL or ID.

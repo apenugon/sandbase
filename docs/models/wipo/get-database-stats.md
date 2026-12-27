@@ -2,6 +2,8 @@
 
 `wipo/get-database-stats` · data API · WIPO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wipo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wipo%2Fget-database-stats#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 For the size of the database and the distribution of records by office or country.

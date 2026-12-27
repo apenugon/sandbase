@@ -2,6 +2,8 @@
 
 `arxiv/paper` · data API · arXiv · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/arxiv.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=arxiv%2Fpaper#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Fetch detailed metadata for a specific paper by its arXiv ID. Returns title, authors, abstract, categories, publication dates, PDF and abstract page URLs, and optional fields like DOI, journal reference, and author comments.

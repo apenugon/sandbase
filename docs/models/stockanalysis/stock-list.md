@@ -2,6 +2,8 @@
 
 `stockanalysis/stock-list` · data API · StockAnalysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockanalysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockanalysis%2Fstock-list#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Stocks from a curated stock list by URL slug. Returns the list title, description, stock count, and an array of stock entries with symbol, name, market cap, price, change, and revenue.

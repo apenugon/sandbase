@@ -2,6 +2,8 @@
 
 `open-meteo/air-quality` · data API · Open-Meteo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/open-meteo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=open-meteo%2Fair-quality#inspect)
+
 **Price:** $0.0001 per call · **Modes:** sync
 
 Hourly air quality forecast for any coordinates: PM2.5, PM10, ozone, NO2, CO, dust, pollen and European/US AQI.

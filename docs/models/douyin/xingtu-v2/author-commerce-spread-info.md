@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/author-commerce-spread-info` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fauthor-commerce-spread-info#inspect)
+
 **Price:** $0.003 per call · **Modes:** sync
 
 Get Author Commerce Spread Info on Douyin. Returns the platform data as structured JSON.

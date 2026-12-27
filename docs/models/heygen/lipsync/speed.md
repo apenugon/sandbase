@@ -2,6 +2,8 @@
 
 `heygen/lipsync/speed` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Flipsync%2Fspeed#inspect)
+
 **Price:** about $0.25 per call · **Modes:** async
 
 HeyGen v3 Lipsync (speed) replaces the speech in a video and re-syncs the speaker's lips to the new audio.

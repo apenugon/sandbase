@@ -2,6 +2,8 @@
 
 `apollo/company-job-postings` · data API · Apollo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apollo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apollo%2Fcompany-job-postings#inspect)
+
 **Price:** $0.01975 per call · **Modes:** sync
 
 Live job postings for one company, by Apollo organization id. Each posting carries its title, location, posted date and source URL. Useful as a hiring signal — which functions a company is expanding, and where.

@@ -2,6 +2,8 @@
 
 `ace/ace-step/audio-to-audio` · audio model · ACE Studio · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/ace-studio.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ace%2Face-step%2Faudio-to-audio#inspect)
+
 **Price:** about $0.012 per call · **Modes:** async
 
 ACE-Step Audio to Audio remixes an existing song with new genre tags, or rewrites only its lyrics while keeping the music, guided by the original tags and lyrics.

@@ -2,6 +2,8 @@
 
 `dataforseo/v3/app_data/google/app_listings/search/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fapp_data%2Fgoogle%2Fapp_listings%2Fsearch%2Flive#inspect)
+
 **Price:** about $0.11 per call · **Modes:** sync
 
 Search the Google Play catalog by app title or description and get ratings, review counts, installs and prices for each match.

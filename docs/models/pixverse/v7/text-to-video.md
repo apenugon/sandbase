@@ -2,6 +2,8 @@
 
 `pixverse/v7/text-to-video` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv7%2Ftext-to-video#inspect)
+
 **Price:** from $0.10656 to $15.984 per run, depending on parameters · **Modes:** async
 
 PixVerse V7 text-to-video generates a 3 to 60 second clip from a text prompt at 480p, 720p, 1080p, or 2K, with 8 aspect ratios and optional generated audio at no extra charge.

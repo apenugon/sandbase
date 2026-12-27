@@ -2,6 +2,8 @@
 
 `meshy/creative-lab/fidget-collapsible` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fcreative-lab%2Ffidget-collapsible#inspect)
+
 **Price:** $0.24 per call · **Modes:** async
 
 Turns a photo into a print-in-place collapsible fidget toy.

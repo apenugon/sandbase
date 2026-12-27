@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy-v2/kol-similar-kol` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy-v2%2Fkol-similar-kol#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get paginated Xiaohongshu Pugongying creators similar to a known creator. Use it to expand a campaign shortlist from an existing reference account.

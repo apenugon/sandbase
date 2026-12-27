@@ -2,6 +2,8 @@
 
 `pixverse/v6/image-to-video` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pixverse.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fv6%2Fimage-to-video#inspect)
+
 **Price:** from $0.025 to $1.725 per run, depending on parameters · **Modes:** async
 
 PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with optional audio and anime, 3D animation, clay, comic, or cyberpunk styles.

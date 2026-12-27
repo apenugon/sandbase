@@ -2,6 +2,8 @@
 
 `douyin/web/live-im-fetch` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Flive-im-fetch#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Retrieves chat and danmaku parameters for a Douyin broadcast session. Requires the target room identifier and user unique identifier.

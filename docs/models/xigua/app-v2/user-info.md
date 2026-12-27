@@ -2,6 +2,8 @@
 
 `xigua/app-v2/user-info` · data API · Xigua · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xigua.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fuser-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns profile and personal information for a specified Xigua account. Queries details using the target user identifier.

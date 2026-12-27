@@ -2,6 +2,8 @@
 
 `bing-maps/maps` · data API · Bing Maps · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/bing-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bing-maps%2Fmaps#inspect)
+
 **Price:** $0.00015 per call (free daily quota) · **Modes:** async
 
 Search Bing Maps listings around a map center, or look up one entity by id.

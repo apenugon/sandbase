@@ -2,6 +2,8 @@
 
 `threads/web/user-reposts` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/threads.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=threads%2Fweb%2Fuser-reposts#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns a list of reposted threads for a specified Threads user account. Requires the user ID and supports pagination via an optional cursor.

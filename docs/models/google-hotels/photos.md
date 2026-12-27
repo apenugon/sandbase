@@ -2,6 +2,8 @@
 
 `google-hotels/photos` · data API · Google Hotels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-hotels.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-hotels%2Fphotos#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get photos of a hotel on Google Hotels by property token, with image URLs, categories and paging.

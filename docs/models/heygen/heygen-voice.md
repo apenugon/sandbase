@@ -2,6 +2,8 @@
 
 `heygen/heygen-voice` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/heygen.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-voice#inspect)
+
 **Price:** from $0.03 per run, depending on parameters · **Modes:** async
 
 HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference recording.

@@ -2,6 +2,8 @@
 
 `alibaba/search` · data API · Alibaba.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/alibaba-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fsearch#inspect)
+
 **Price:** about $0.00231 per call · **Modes:** sync
 
 Search Alibaba by keyword and get up to 25 wholesale listings (title, price range, minimum order, and supplier) in one normalized response.

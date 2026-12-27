@@ -2,6 +2,8 @@
 
 `google-maps/autocomplete` · data API · Google Maps · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-maps.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-maps%2Fautocomplete#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get Google Maps search box suggestions for a partial query near a location, with place names, addresses and place IDs.

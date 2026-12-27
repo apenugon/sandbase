@@ -2,6 +2,8 @@
 
 `bilibili/web/live-videos` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fweb%2Flive-videos#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns stream URLs and playback connection details for a specific Bilibili broadcast room. Filter using the unique room identifier.

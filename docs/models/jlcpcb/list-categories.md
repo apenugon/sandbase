@@ -2,6 +2,8 @@
 
 `jlcpcb/list-categories` · data API · JLCPCB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/jlcpcb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=jlcpcb%2Flist-categories#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Discover category names and ids before a category search.

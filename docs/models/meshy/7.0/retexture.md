@@ -2,6 +2,8 @@
 
 `meshy/7.0/retexture` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2F7.0%2Fretexture#inspect)
+
 **Price:** from $0.4 to $0.6 per run, depending on parameters · **Modes:** async
 
 Meshy 7 Retexture repaints an existing 3D model from a text or image style, with optional PBR maps and up to 8K textures.

@@ -2,6 +2,8 @@
 
 `douyin/app-v3/open-app-to-user-profile` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fapp-v3%2Fopen-app-to-user-profile#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Generates a Douyin app share link that redirects to a specific user profile using a provided user ID and secure user ID.

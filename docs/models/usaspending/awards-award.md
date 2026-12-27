@@ -2,6 +2,8 @@
 
 `usaspending/awards-award` · data API · USAspending · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/usaspending.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=usaspending%2Fawards-award#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 One USAspending prime award by generated_unique_award_id (CONT_AWD_…, CONT_IDV_…, ASST_NON_…, ASST_AGG_…) or numeric internal id: identifiers, type, agencies, recipient with location, obligations and outlays, options,…

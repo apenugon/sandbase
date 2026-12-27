@@ -2,6 +2,8 @@
 
 `pipixia/app/hashtag-detail` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fhashtag-detail#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.

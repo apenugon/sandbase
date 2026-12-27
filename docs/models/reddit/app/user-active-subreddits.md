@@ -2,6 +2,8 @@
 
 `reddit/app/user-active-subreddits` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fuser-active-subreddits#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a list of Reddit communities where a specified user participates most actively. Supports optional response formatting.

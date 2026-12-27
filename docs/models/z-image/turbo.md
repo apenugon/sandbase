@@ -2,6 +2,8 @@
 
 `z-image/turbo` · image generation model · Z-Image · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/z-image.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=z-image%2Fturbo#inspect)
+
 **Price:** $0.015 per call · **Modes:** async
 
 Turbo is Z-Image's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language descriptions with exceptional detail and prompt adherence.

@@ -2,6 +2,8 @@
 
 `nasdaq/market-indices` · data API · Nasdaq · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/nasdaq.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=nasdaq%2Fmarket-indices#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Current values for the NASDAQ Composite index (COMP) including last price, net change, percentage change, volume, and daily high/low.

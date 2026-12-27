@@ -2,6 +2,8 @@
 
 `clutch/company-profile` · data API · Clutch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clutch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clutch%2Fcompany-profile#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Get detailed profile of a company by its slug. Returns company name, rating, tagline, key details (project size, hourly rate, employees, year founded), website URL, and service line breakdown with percentages.

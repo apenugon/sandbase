@@ -2,6 +2,8 @@
 
 `alibaba/wan/3.0/pro/prime/video-edit` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F3.0%2Fpro%2Fprime%2Fvideo-edit#inspect)
+
 **Price:** about $2.6 per call · **Modes:** async
 
 Wan 3.0 Pro Prime Video Edit by Alibaba restyles or modifies an input video from a text instruction, optionally guided by reference images and audio, keeping the original length, upscaled to 1080p, 2K, or 4K.

@@ -2,6 +2,8 @@
 
 `xianyu/item/detail` · data API · Xianyu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xianyu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xianyu%2Fitem%2Fdetail#inspect)
+
 **Price:** $0.028571 per call · **Modes:** sync
 
 Get a Xianyu (Goofish) second-hand listing by item ID: title, price, description, images, seller and location.

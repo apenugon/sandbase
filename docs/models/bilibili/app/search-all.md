@@ -2,6 +2,8 @@
 
 `bilibili/app/search-all` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/bilibili.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bilibili%2Fapp%2Fsearch-all#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns comprehensive search results across Bilibili content via the mobile app interface. Filters results by search keyword, sorting order, and pagination parameters.

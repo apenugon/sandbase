@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/author-fans-distribution` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fauthor-fans-distribution#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns audience profile metrics for a Xingtu creator, including gender, age, geographic region, and interests based on creator ID.

@@ -2,6 +2,8 @@
 
 `velabreakout/groups` · data API · Vela Breakout · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/vela-breakout.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=velabreakout%2Fgroups#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 List the groups growth can be ranked in, with each one's measure, unit and caveat.

@@ -2,6 +2,8 @@
 
 `stockanalysis/search-stocks` · data API · StockAnalysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockanalysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockanalysis%2Fsearch-stocks#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Full-text search for stocks and ETFs by company name or ticker symbol. Returns matches across multiple global exchanges including US, international, and ETF listings.

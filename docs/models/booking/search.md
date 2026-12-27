@@ -2,6 +2,8 @@
 
 `booking/search` · data API · Booking.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/booking-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=booking%2Fsearch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Search Booking.com properties by destination and dates, with property name, price, rating, review score, address and photos.

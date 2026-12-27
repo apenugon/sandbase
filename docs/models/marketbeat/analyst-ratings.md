@@ -2,6 +2,8 @@
 
 `marketbeat/analyst-ratings` · data API · MarketBeat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/marketbeat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=marketbeat%2Fanalyst-ratings#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Get historical monthly analyst rating counts and breakdown. Returns time series data with buy, hold, sell, strong buy counts and total ratings per month, typically covering 3 years of history.

@@ -2,6 +2,8 @@
 
 `lemon8/app/topic-info` · data API · Lemon8 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lemon8.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemon8%2Fapp%2Ftopic-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns detailed information and background visual assets for a specific Lemon8 topic using its unique forum identifier.

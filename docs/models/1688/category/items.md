@@ -2,6 +2,8 @@
 
 `1688/category/items` · data API · 1688 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/1688.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fcategory%2Fitems#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 List 1688 wholesale products in a category with output language, sort, price, dropshipping and factory filters.

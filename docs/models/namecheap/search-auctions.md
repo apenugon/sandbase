@@ -2,6 +2,8 @@
 
 `namecheap/search-auctions` · data API · Namecheap · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/namecheap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=namecheap%2Fsearch-auctions#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Find current expired-domain auctions or buy-now domains matching keywords (e.g.

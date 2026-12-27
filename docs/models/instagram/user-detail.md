@@ -2,6 +2,8 @@
 
 `instagram/user-detail` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fuser-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get an Instagram user profile by username. Use it to review a known account before creator research, brand monitoring, or related post analysis.

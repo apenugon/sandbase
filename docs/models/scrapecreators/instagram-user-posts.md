@@ -2,6 +2,8 @@
 
 `scrapecreators/instagram-user-posts` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Finstagram-user-posts#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels.

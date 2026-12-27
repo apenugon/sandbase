@@ -2,6 +2,8 @@
 
 `douyin/search/challenge-search-v1` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fsearch%2Fchallenge-search-v1#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns Douyin challenge and hashtag search results matching a query. Supports filtering by date, content type, duration, and sorting method.

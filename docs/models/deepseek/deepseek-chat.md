@@ -2,6 +2,8 @@
 
 `deepseek/deepseek-chat` · LLM · DeepSeek · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/deepseek.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=deepseek%2Fdeepseek-chat#inspect)
+
 **Price:** $0.3 input / $1.2 output per 1M tokens · **Modes:** sync
 
 DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, matching DeepSeek's own `deepseek-chat` API alias. On SandBase it is served by DeepSeek V4.1 Flash with reasoning turned off, so it answers directly without reasoning tokens. It reads text and images, supports tool calling and structured output, and has a 1M-token context window.

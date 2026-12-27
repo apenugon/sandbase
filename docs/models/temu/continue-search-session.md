@@ -2,6 +2,8 @@
 
 `temu/continue-search-session` · data API · Temu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/temu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=temu%2Fcontinue-search-session#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Continue a paginated search session started by start_search_session.

@@ -2,6 +2,8 @@
 
 `crunchbase/investor-profile` · data API · Crunchbase · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/crunchbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crunchbase%2Finvestor-profile#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Fetch a comprehensive investor profile by permalink/slug. Makes two API calls: one to retrieve investor-specific data (investment count, exits, investor rank, diversity investments, investor type/stage) and one for.

@@ -2,6 +2,8 @@
 
 `heygen/heygen-video/text-to-video` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Fheygen-video%2Ftext-to-video#inspect)
+
 **Price:** from $0.1 to $0.9 per run, depending on parameters · **Modes:** async
 
 HeyGen Video Text to Video turns a text prompt into a 5-15 second video at up to 2K resolution.

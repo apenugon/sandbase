@@ -2,6 +2,8 @@
 
 `midjourney/midjourney-v7` · image generation model · Midjourney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/midjourney.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v7#inspect)
+
 **Price:** from $0.044 to $0.177 per run, depending on parameters · **Modes:** async
 
 Midjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters.

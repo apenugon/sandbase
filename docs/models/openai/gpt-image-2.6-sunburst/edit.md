@@ -2,6 +2,8 @@
 
 `openai/gpt-image-2.6-sunburst/edit` · image generation model · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/openai.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-image-2.6-sunburst%2Fedit#inspect)
+
 **Price:** from $0.025 to $0.285 per run, depending on parameters · **Modes:** sync, async
 
 GPT Image 2.6 Sunburst Edit prioritizes precision and consistency across successive edits for complex image editing workflows.

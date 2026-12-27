@@ -2,6 +2,8 @@
 
 `douyin/billboard/hot-account-fans-interest-search-list` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fbillboard%2Fhot-account-fans-interest-search-list#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the top ten search terms reflecting fan interest over the last three days for a specified Douyin creator account using their user sec_id.

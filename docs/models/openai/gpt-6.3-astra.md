@@ -2,6 +2,8 @@
 
 `openai/gpt-6.3-astra` · LLM · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.3-astra#inspect)
+
 **Price:** $8 input / $40 output per 1M tokens · **Modes:** sync
 
 GPT-6.3 Astra is the flagship model of OpenAI's GPT-6.3 series, built for the most demanding work, with text, image, file and audio input and a context window of about 1M tokens. OpenAI positions it for agentic coding, frontend and physical engineering, and professional workflows that need deep multi-step reasoning and tool use. It is the successor to GPT-6.2 Astra.

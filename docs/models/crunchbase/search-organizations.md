@@ -2,6 +2,8 @@
 
 `crunchbase/search-organizations` · data API · Crunchbase · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/crunchbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=crunchbase%2Fsearch-organizations#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Full-text search over Crunchbase organizations. Returns results with organization details including categories, location, employee count, rank, and operating status.

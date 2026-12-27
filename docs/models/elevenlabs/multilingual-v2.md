@@ -2,6 +2,8 @@
 
 `elevenlabs/multilingual-v2` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fmultilingual-v2#inspect)
+
 **Price:** from $0.2 per run, depending on parameters · **Modes:** async
 
 Eleven Multilingual v2 is ElevenLabs' stable, lifelike text-to-speech model for 29 languages. Choose a voice, set stability and speaking speed, and turn written text into narration.

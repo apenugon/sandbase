@@ -2,6 +2,8 @@
 
 `tmdb/get-release-dates` · data API · TMDB · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tmdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tmdb%2Fget-release-dates#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Is a film out yet, where and when it was or will be released, and with which rating.

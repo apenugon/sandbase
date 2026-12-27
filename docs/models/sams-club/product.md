@@ -2,6 +2,8 @@
 
 `sams-club/product` · data API · Sam's Club · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sam-s-club.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sams-club%2Fproduct#inspect)
+
 **Price:** about $0.00319 per call · **Modes:** sync
 
 Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and images in one normalized response.

@@ -2,6 +2,8 @@
 
 `steam/app` · data API · Steam · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/steam.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=steam%2Fapp#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Get a Steam game or app by app ID with title, price, discount, release date, developer, publisher, genres, review summary and platform support, by country and language.

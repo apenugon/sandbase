@@ -2,6 +2,8 @@
 
 `xe/rate-history` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xe.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xe%2Frate-history#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Charting or trend analysis of one pair.

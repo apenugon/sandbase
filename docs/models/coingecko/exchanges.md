@@ -2,6 +2,8 @@
 
 `coingecko/exchanges` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fexchanges#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Get all the supported exchanges with exchanges' data (ID, name, country, ...) that have active trading volumes on CoinGecko

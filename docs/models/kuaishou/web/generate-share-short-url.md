@@ -2,6 +2,8 @@
 
 `kuaishou/web/generate-share-short-url` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fweb%2Fgenerate-share-short-url#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a shareable short URL for a specified Kuaishou video or photo post. Supply the target post identifier using the photo_id query parameter.

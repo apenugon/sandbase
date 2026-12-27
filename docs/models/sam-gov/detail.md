@@ -2,6 +2,8 @@
 
 `sam-gov/detail` · data API · SAM.gov · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sam-gov.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sam-gov%2Fdetail#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Fetch one US federal tender or solicitation (SAM.gov contract opportunity) by its 32-character notice id (the id in https://sam.gov/opp/{id}/view): full description, deadlines, NAICS, set-aside, place of performance,…

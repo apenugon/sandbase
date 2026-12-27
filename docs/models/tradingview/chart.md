@@ -2,6 +2,8 @@
 
 `tradingview/chart` · data API · TradingView · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tradingview.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tradingview%2Fchart#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get recent OHLC bar data for a forex pair at the specified interval.

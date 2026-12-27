@@ -2,6 +2,8 @@
 
 `douyin/video-detail` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/douyin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fvideo-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get details for a Douyin (TikTok China) video by video ID. Use it to look up a known video before content review, archiving, or related analysis.

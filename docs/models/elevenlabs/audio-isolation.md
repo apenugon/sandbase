@@ -2,6 +2,8 @@
 
 `elevenlabs/audio-isolation` · audio model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Faudio-isolation#inspect)
+
 **Price:** about $0.1 per call · **Modes:** async
 
 ElevenLabs Audio Isolation removes background noise and music from an audio or video file and returns the clean speech track.

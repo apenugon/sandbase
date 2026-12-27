@@ -2,6 +2,8 @@
 
 `yahoo-auctions-jp/item` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-auctions-japan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-auctions-jp%2Fitem#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / page.auctions.yahoo.co.jp listing URL.

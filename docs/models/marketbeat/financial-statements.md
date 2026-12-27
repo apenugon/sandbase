@@ -2,6 +2,8 @@
 
 `marketbeat/financial-statements` · data API · MarketBeat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/marketbeat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=marketbeat%2Ffinancial-statements#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 Get financial statements including annual and quarterly income statements, cash flow statements, balance sheets, and metrics/ratios. Each statement is a table with metrics as rows and time periods as columns,.

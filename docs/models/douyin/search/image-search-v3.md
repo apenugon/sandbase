@@ -2,6 +2,8 @@
 
 `douyin/search/image-search-v3` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fsearch%2Fimage-search-v3#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns image-text content search results from Douyin based on a target query keyword. Supports pagination using cursor and search session identifiers.

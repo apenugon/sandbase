@@ -2,6 +2,8 @@
 
 `douyin/search/user-search` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fsearch%2Fuser-search#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns a list of Douyin users matching search keywords. Supports filtering by fan count and user type with cursor-based pagination.

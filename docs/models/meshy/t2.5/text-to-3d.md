@@ -2,6 +2,8 @@
 
 `meshy/t2.5/text-to-3d` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Ft2.5%2Ftext-to-3d#inspect)
+
 **Price:** from $0.2 to $1.12 per run, depending on parameters · **Modes:** async
 
 Meshy T2.5 generates a clean Smart Topology triangle mesh (up to 30,000 triangles) from a text prompt, untextured in preview mode or textured in full mode.

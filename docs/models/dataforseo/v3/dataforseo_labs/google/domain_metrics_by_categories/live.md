@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/domain_metrics_by_categories/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fdomain_metrics_by_categories%2Flive#inspect)
+
 **Price:** about $0.132 per call · **Modes:** sync
 
 Top domains in product or service categories with organic traffic and keyword metrics on two dates.

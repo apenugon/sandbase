@@ -2,6 +2,8 @@
 
 `tavily/search` · data API · Tavily · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tavily.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tavily%2Fsearch#inspect)
+
 **Price:** from $0.008 to $0.016 per run, depending on parameters · **Modes:** sync
 
 AI-optimized web search for agents and RAG: ranked results with titles, URLs and relevant content, depth control, news and finance topics, domain filters and an optional generated answer.

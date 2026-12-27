@@ -2,6 +2,8 @@
 
 `douban/subject-detail` · data API · Douban · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/douban.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douban%2Fsubject-detail#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get the public detail page data for a Douban movie or TV subject by subject ID. Use it to inspect a known title before requesting its reviews or comments.

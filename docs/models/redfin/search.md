@@ -2,6 +2,8 @@
 
 `redfin/search` · data API · Redfin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/redfin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=redfin%2Fsearch#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Search Redfin home listings by region, map bounds or search URL with price, beds, baths, size, status and property type filters, returning address, price and listing details.

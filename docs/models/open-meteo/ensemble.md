@@ -2,6 +2,8 @@
 
 `open-meteo/ensemble` · data API · Open-Meteo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/open-meteo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=open-meteo%2Fensemble#inspect)
+
 **Price:** $0.0001 per call · **Modes:** sync
 
 Ensemble weather forecasts by coordinates with every member of a chosen model, for forecast uncertainty and probabilities.

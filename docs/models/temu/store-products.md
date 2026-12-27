@@ -2,6 +2,8 @@
 
 `temu/store-products` · data API · Temu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/temu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=temu%2Fstore-products#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Retrieve products listed by a specific store/seller on Temu, identified by mall_id.

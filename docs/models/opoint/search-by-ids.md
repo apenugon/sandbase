@@ -2,6 +2,8 @@
 
 `opoint/search-by-ids` · data API · Opoint · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/opoint.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=opoint%2Fsearch-by-ids#inspect)
+
 **Price:** $0.06 per call · **Modes:** async
 
 Fetch specific articles by their site and article id pairs.

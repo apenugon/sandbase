@@ -2,6 +2,8 @@
 
 `waveinflu/email-lookup` · data API · Waveinflu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/waveinflu.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=waveinflu%2Femail-lookup#inspect)
+
 **Price:** $0.001991 per call · **Modes:** sync
 
 Looks up the contact email for one Instagram, TikTok, or YouTube creator from a profile URL.

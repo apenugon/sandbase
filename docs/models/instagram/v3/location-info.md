@@ -2,6 +2,8 @@
 
 `instagram/v3/location-info` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Flocation-info#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns detailed place information including name, address, coordinates, and nearby places for an Instagram location. Queries are based on a specific location ID.

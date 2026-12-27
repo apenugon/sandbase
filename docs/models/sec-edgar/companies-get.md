@@ -2,6 +2,8 @@
 
 `sec-edgar/companies-get` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fcompanies-get#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 A single filer's profile or its complete filing history page by page.

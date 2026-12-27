@@ -2,6 +2,8 @@
 
 `lemon8/app/post-comment-list` · data API · Lemon8 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/lemon8.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lemon8%2Fapp%2Fpost-comment-list#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Retrieves the list of comments for a specific Lemon8 post. Requires the post item ID, group ID, and media ID with support for paginated results.

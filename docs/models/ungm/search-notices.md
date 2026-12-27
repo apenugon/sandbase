@@ -2,6 +2,8 @@
 
 `ungm/search-notices` · data API · UN Global Marketplace · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/un-global-marketplace.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ungm%2Fsearch-notices#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find open UN tenders by keyword, agency (e.g.

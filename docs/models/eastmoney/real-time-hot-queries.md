@@ -2,6 +2,8 @@
 
 `eastmoney/real-time-hot-queries` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Freal-time-hot-queries#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get real-time hot search query recommendations from the platform. Recommendations are popular screening queries users can try. Also returns stock heat ranking data (empty object when market is closed).

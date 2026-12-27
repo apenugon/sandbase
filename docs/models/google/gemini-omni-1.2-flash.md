@@ -2,6 +2,8 @@
 
 `google/gemini-omni-1.2-flash` · LLM · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-omni-1.2-flash#inspect)
+
 **Price:** $1.5 input / $9 output per 1M tokens · **Modes:** sync
 
 Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image and video input and returns text and video output, including video generation, editing and extension.

@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/live-daily-rank` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Flive-daily-rank#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Get TikTok LIVE rankings: hourly, weekly, rookie and other leaderboards with rank, score and creator.

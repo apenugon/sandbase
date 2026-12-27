@@ -2,6 +2,8 @@
 
 `stockx/browse-products` · data API · StockX · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockx.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockx%2Fbrowse-products#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Walk a catalogue slice by category, brand, size, price range or gender instead of free text.

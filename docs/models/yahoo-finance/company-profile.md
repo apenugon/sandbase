@@ -2,6 +2,8 @@
 
 `yahoo-finance/company-profile` · data API · Yahoo Finance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-finance.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-finance%2Fcompany-profile#inspect)
+
 **Price:** $0.05 per call · **Modes:** async
 
 Obtain a detailed company profile including business summary, key executives, sector, industry, and financial metrics such as revenue, profit margins, and analyst recommendations. Returns structured modules:.

@@ -2,6 +2,8 @@
 
 `iqair/world-air-quality` · data API · IQAir · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/iqair.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=iqair%2Fworld-air-quality#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Global air quality overview returning the top 15 most polluted and top 15 cleanest major cities worldwide. Each city entry includes current AQI, geographic identifiers, and a URL slug path usable with.

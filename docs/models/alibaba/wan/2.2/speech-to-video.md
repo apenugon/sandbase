@@ -2,6 +2,8 @@
 
 `alibaba/wan/2.2/speech-to-video` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.2%2Fspeech-to-video#inspect)
+
 **Price:** about $1 per call · **Modes:** async
 
 Wan 2.2 Speech to Video turns a portrait image and a speech audio into a talking video guided by a prompt.

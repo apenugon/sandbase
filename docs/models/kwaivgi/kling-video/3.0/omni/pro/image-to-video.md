@@ -2,6 +2,8 @@
 
 `kwaivgi/kling-video/3.0/omni/pro/image-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/kwaivgi.md) · [Browse by type](../../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kwaivgi%2Fkling-video%2F3.0%2Fomni%2Fpro%2Fimage-to-video#inspect)
+
 **Price:** from $0.336 to $0.896 per run, depending on parameters · **Modes:** async
 
 Kling 3.0 Omni Pro Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-10 second 1080p video.

@@ -2,6 +2,8 @@
 
 `clutch/company-portfolio` · data API · Clutch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/clutch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=clutch%2Fcompany-portfolio#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get portfolio items (case studies/projects) for a company. Returns project titles and associated service lines.

@@ -2,6 +2,8 @@
 
 `trustpilot/search-companies` · data API · Trustpilot · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trustpilot.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trustpilot%2Fsearch-companies#inspect)
+
 **Price:** $0.03 per call · **Modes:** async
 
 Search for companies by name or keyword. Returns basic company info including domain, trust score, star rating, and review count.

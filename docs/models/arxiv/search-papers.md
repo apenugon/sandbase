@@ -2,6 +2,8 @@
 
 `arxiv/search-papers` · data API · arXiv · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/arxiv.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=arxiv%2Fsearch-papers#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Full-text search over arXiv papers using keyword, author, title, and category filters combined with AND logic.

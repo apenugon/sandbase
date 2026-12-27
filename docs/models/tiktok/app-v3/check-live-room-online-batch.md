@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/check-live-room-online-batch` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fcheck-live-room-online-batch#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns the online availability status for multiple TikTok broadcast rooms in a single request. Accepts a list of up to 50 room IDs.

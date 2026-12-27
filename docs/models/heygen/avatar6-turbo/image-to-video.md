@@ -2,6 +2,8 @@
 
 `heygen/avatar6-turbo/image-to-video` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Favatar6-turbo%2Fimage-to-video#inspect)
+
 **Price:** about $0.3 per call · **Modes:** async
 
 HeyGen Avatar 6 Turbo by HeyGen turns a photo of a person and a speech track into a lifelike talking video. Turbo is the faster, lower-cost tier.

@@ -2,6 +2,8 @@
 
 `tencent-huxuan/finder-publisher-rank-finder-content` · data API · Tencent Huxuan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tencent-huxuan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent-huxuan%2Ffinder-publisher-rank-finder-content#inspect)
+
 **Price:** $0.042857 per call · **Modes:** sync
 
 List QQ Huxuan hot Video Account content by month and creator category, with six descending sort metrics and page-number pagination. Use it to research monthly content trends for Tencent Huxuan campaign planning.

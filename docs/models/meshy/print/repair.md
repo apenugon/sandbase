@@ -2,6 +2,8 @@
 
 `meshy/print/repair` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/meshy.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Fprint%2Frepair#inspect)
+
 **Price:** $0.4 per call · **Modes:** async
 
 Meshy Print Repair fixes holes, non-manifold geometry and thin walls so a 3D model can be printed.

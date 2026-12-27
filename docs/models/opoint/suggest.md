@@ -2,6 +2,8 @@
 
 `opoint/suggest` · data API · Opoint · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/opoint.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=opoint%2Fsuggest#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Translate a country, site, language, or media name into a search filter id.

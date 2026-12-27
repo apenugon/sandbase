@@ -2,6 +2,8 @@
 
 `1688/item/shipping` · data API · 1688 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/1688.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fitem%2Fshipping#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Estimate domestic shipping for a 1688 product to a Chinese province, by quantity and optional total weight.

@@ -2,6 +2,8 @@
 
 `walmart/product` · data API · Walmart · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/walmart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=walmart%2Fproduct#inspect)
+
 **Price:** about $0.001 per call · **Modes:** sync
 
 Fetch a Walmart product page by URL and get full product details (title, price, availability, ratings, images, and specs) in one normalized response.

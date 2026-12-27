@@ -2,6 +2,8 @@
 
 `marketbeat/search-stocks` · data API · MarketBeat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/marketbeat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=marketbeat%2Fsearch-stocks#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Search for stock tickers by company name or symbol. Returns matching stocks with ticker, exchange, name, and URL path.

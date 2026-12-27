@@ -2,6 +2,8 @@
 
 `instagram/v3/explore` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv3%2Fexplore#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Returns curated sectional items from the Instagram explore feed, including layout formats and feed types. Supports cursor-based pagination.

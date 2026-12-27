@@ -2,6 +2,8 @@
 
 `elevenlabs/dubbing` · video generation model · ElevenLabs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/elevenlabs.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=elevenlabs%2Fdubbing#inspect)
+
 **Price:** about $0.6 per call · **Modes:** async
 
 ElevenLabs Dubbing translates the speech in a video into another language while preserving each speaker's voice, timing, and background audio.

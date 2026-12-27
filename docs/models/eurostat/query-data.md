@@ -2,6 +2,8 @@
 
 `eurostat/query-data` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eurostat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eurostat%2Fquery-data#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Any dataset code from search_datasets once get_dataset has shown its dimensions and codes.

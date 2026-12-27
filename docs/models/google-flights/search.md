@@ -2,6 +2,8 @@
 
 `google-flights/search` · data API · Google Flights · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google-flights.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google-flights%2Fsearch#inspect)
+
 **Price:** $0.015 per call · **Modes:** sync
 
 Google Flights itineraries for a route and date: airlines, times, stops, durations, prices and price insights.

@@ -2,6 +2,8 @@
 
 `luma/ray/3.2/text-to-video` · video generation model · Luma · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/luma.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=luma%2Fray%2F3.2%2Ftext-to-video#inspect)
+
 **Price:** from $0.5 to $4 per run, depending on parameters · **Modes:** async
 
 Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an optional seamless loop or 16-bit HDR output for 5 second clips.

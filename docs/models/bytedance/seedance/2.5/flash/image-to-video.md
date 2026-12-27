@@ -2,6 +2,8 @@
 
 `bytedance/seedance/2.5/flash/image-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../docs/platforms/bytedance.md) · [Browse by type](../../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=bytedance%2Fseedance%2F2.5%2Fflash%2Fimage-to-video#inspect)
+
 **Price:** from $0.48 to $1.92 per run, depending on parameters · **Modes:** async
 
 ByteDance's Seedance 2.5 Flash image-to-video model, a faster and lower-cost tier of Seedance 2.5 that animates a still (with an optional end frame) into a native clip up to 30 seconds at 480p or 720p with native audio.

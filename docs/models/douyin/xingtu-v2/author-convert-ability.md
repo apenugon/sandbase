@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v2/author-convert-ability` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v2%2Fauthor-convert-ability#inspect)
+
 **Price:** $0.002 per call · **Modes:** sync
 
 Returns creator conversion ability metrics including GMV, clicks, and conversion rate ranges filtered by creator, time range, and industry.

@@ -2,6 +2,8 @@
 
 `shop-app/search-merchants-by-category` · data API · Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=shop-app%2Fsearch-merchants-by-category#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Searches for merchants within a shop.app category page.

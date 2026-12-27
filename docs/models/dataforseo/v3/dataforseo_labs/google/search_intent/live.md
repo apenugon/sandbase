@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/search_intent/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fsearch_intent%2Flive#inspect)
+
 **Price:** about $0.01224 per call · **Modes:** sync
 
 Classify up to 100 keywords by search intent (informational, navigational, commercial, transactional) with a probability for each label.

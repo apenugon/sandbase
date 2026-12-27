@@ -2,6 +2,8 @@
 
 `hm/size-guide` · data API · H&M · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/h-m.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hm%2Fsize-guide#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Return the H&M size guide shown on a product page: measurement tables (chest, waist, hip, inside leg, etc.

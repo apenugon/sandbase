@@ -2,6 +2,8 @@
 
 `pipixia/app/post-detail` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fpost-detail#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns detailed data for a Pipixia post, including video and photo content, using a specific post identifier and optional post type.

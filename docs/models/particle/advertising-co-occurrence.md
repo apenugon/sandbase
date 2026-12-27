@@ -2,6 +2,8 @@
 
 `particle/advertising-co-occurrence` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fadvertising-co-occurrence#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory.

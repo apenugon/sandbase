@@ -2,6 +2,8 @@
 
 `douyin/web/user-live-videos-by-room-id-v2` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fweb%2Fuser-live-videos-by-room-id-v2#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns stream data for a specified Douyin user using a room identifier. Provide a valid room ID to inspect stream metadata and broadcast details.

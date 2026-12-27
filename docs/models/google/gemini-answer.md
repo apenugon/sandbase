@@ -2,6 +2,8 @@
 
 `google/gemini-answer` · data API · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-answer#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the answer Google Gemini gives for a question in the Gemini web app, with answer text, cited sources and a token for follow-up questions.

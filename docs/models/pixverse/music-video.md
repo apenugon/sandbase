@@ -2,6 +2,8 @@
 
 `pixverse/music-video` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pixverse.md) · [Browse by type](../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pixverse%2Fmusic-video#inspect)
+
 **Price:** about $21.6 per call · **Modes:** async
 
 PixVerse Music Video (VibeMV) turns a 10 second to 6 minute song into a music video in one of 16 visual styles, with optional character and style reference images, lyric subtitles and lip sync.

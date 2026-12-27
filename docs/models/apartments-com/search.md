@@ -2,6 +2,8 @@
 
 `apartments-com/search` · data API · Apartments.com · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apartments-com.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apartments-com%2Fsearch#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Get rental listings from an Apartments.com search URL with property name, address, rent range, beds and listing link.

@@ -2,6 +2,8 @@
 
 `twitter/web/latest-post-comments` · data API · Twitter · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/twitter.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitter%2Fweb%2Flatest-post-comments#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.

@@ -2,6 +2,8 @@
 
 `financial-datasets/index-funds` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Findex-funds#inspect)
+
 **Price:** $0.02 per call · **Modes:** sync
 
 Holdings of an ETF or index fund by ticker, with fund name, asset class, net assets and each holding's weight.

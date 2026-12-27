@@ -2,6 +2,8 @@
 
 `ofac/search` · data API · OFAC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ofac.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ofac%2Fsearch#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and get entity ids for `record` or `entity`.

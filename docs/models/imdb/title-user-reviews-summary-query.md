@@ -2,6 +2,8 @@
 
 `imdb/title-user-reviews-summary-query` · data API · IMDb · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/imdb.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=imdb%2Ftitle-user-reviews-summary-query#inspect)
+
 **Price:** $0.007143 per call · **Modes:** sync
 
 Get the IMDb user-reviews summary for a title ID using selected language and country preferences. Use it to review audience reception or support title comparison and research.

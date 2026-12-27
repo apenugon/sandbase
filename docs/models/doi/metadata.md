@@ -2,6 +2,8 @@
 
 `doi/metadata` · data API · DOI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/doi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=doi%2Fmetadata#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record.

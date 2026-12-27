@@ -2,6 +2,8 @@
 
 `fca-register/search-firms` · data API · FCA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fca.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fca-register%2Fsearch-firms#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that get_firm takes.

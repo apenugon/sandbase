@@ -2,6 +2,8 @@
 
 `meshy/text-to-motion` · image generation model · Meshy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/meshy.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=meshy%2Ftext-to-motion#inspect)
+
 **Price:** from $0.12 to $0.4 per run, depending on parameters · **Modes:** async
 
 Meshy Text to Motion generates a standalone character motion clip from a text prompt, as FBX (prime) or BVH (swift).

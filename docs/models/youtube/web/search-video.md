@@ -2,6 +2,8 @@
 
 `youtube/web/search-video` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb%2Fsearch-video#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Search YouTube videos by keyword and get video ID, title, channel, views, length and publish time, with country, language and upload-date filters and continuation-token pagination.

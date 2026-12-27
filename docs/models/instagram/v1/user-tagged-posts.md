@@ -2,6 +2,8 @@
 
 `instagram/v1/user-tagged-posts` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv1%2Fuser-tagged-posts#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns posts where a specific user is tagged by other accounts. Supports result limits and pagination through a cursor parameter.

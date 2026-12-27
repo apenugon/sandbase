@@ -2,6 +2,8 @@
 
 `cargurus/list-models` · data API · CarGurus · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/cargurus.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cargurus%2Flist-models#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After list_makes or suggest_vehicles, to pick the model entity_id for search_listings or model_owner_reviews.

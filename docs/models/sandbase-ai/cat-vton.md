@@ -2,6 +2,8 @@
 
 `sandbase-ai/cat-vton` · image generation model · sandbase-ai · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sandbase-ai.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fcat-vton#inspect)
+
 **Price:** $0.00125 per call · **Modes:** async
 
 CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls for the covered body area, guidance, steps, and aspect ratio.

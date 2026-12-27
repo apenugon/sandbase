@@ -2,6 +2,8 @@
 
 `youtube/web-v2/shorts-search-v2` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb-v2%2Fshorts-search-v2#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Searches for YouTube Shorts matching a query keyword. Results can be filtered by upload date and sorted by relevance, upload date, view count, or rating.

@@ -2,6 +2,8 @@
 
 `fda/records-orange-book` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Frecords-orange-book#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Check generic equivalence ratings, patent expiries, patent use codes and exclusivities for a drug, e.g.

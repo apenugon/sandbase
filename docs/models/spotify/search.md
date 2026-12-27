@@ -2,6 +2,8 @@
 
 `spotify/search` · data API · Spotify · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/spotify.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=spotify%2Fsearch#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 Search Spotify for matching tracks, albums, artists, podcasts, and playlists by keyword.

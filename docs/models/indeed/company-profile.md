@@ -2,6 +2,8 @@
 
 `indeed/company-profile` · data API · Indeed · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/indeed.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=indeed%2Fcompany-profile#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get a comprehensive company profile including overview, employee reviews, ratings by category, salary data by role, interview information, and FAQ. The company slug is from the Indeed URL path (e.g.

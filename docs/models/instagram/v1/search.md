@@ -2,6 +2,8 @@
 
 `instagram/v1/search` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv1%2Fsearch#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns Instagram users, hashtags, or places matching a search keyword. Filter results by specific target types using an optional filter parameter.

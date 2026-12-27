@@ -2,6 +2,8 @@
 
 `exa/answer` · data API · Exa · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/exa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=exa%2Fanswer#inspect)
+
 **Price:** $0.0075 per call · **Modes:** sync
 
 Returns direct answers and cited web sources for a given query. Supports custom retrieval modes, optional full page text, and structured schema definitions.

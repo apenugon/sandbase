@@ -2,6 +2,8 @@
 
 `app-store/reviews` · data API · App Store · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/app-store.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=app-store%2Freviews#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Read Apple App Store reviews for an app in one storefront country, page by page.

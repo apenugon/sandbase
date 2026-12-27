@@ -2,6 +2,8 @@
 
 `tiktok-shop/categories` · data API · TikTok Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok-shop.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok-shop%2Fcategories#inspect)
+
 **Price:** about $0.0012 per call · **Modes:** sync
 
 List the TikTok Shop category tree for a market: top-level categories with ids, slugs, and images, each with its child categories.

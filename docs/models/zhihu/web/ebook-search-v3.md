@@ -2,6 +2,8 @@
 
 `zhihu/web/ebook-search-v3` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Febook-search-v3#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Searches Zhihu for ebooks matching a query term. Returns publication details including commodity IDs, SKU IDs, and direct product links.

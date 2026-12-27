@@ -2,6 +2,8 @@
 
 `apollo/company-record` · data API · Apollo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apollo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apollo%2Fcompany-record#inspect)
+
 **Price:** $0.01975 per call · **Modes:** sync
 
 The complete Apollo record for one company, by Apollo organization id (not by domain).

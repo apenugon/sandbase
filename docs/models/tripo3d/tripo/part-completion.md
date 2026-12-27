@@ -2,6 +2,8 @@
 
 `tripo3d/tripo/part-completion` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Fpart-completion#inspect)
+
 **Price:** from $0.7 to $0.9 per run, depending on parameters · **Modes:** async
 
 Tripo Part Completion splits a 3D model into parts and rebuilds the hidden or missing surfaces of each part in one call (Tripo Segment + Complete).

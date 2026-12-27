@@ -2,6 +2,8 @@
 
 `pinterest/user-boards` · data API · Pinterest · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pinterest.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinterest%2Fuser-boards#inspect)
+
 **Price:** $0.018 per call · **Modes:** sync
 
 Get a Pinterest user's boards by username: board name, URL, description, pin and follower counts, cover images and creation date.

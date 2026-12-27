@@ -2,6 +2,8 @@
 
 `autozone/product` · data API · AutoZone · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/autozone.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=autozone%2Fproduct#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get an AutoZone part by product ID with brand, part number, price, specifications, warranty, vehicle fitment and store availability.

@@ -2,6 +2,8 @@
 
 `taobao/item/description-images` · data API · Taobao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/taobao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taobao%2Fitem%2Fdescription-images#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get the description HTML and the list of description images for a Taobao or Tmall product by item ID, for catalog preparation and listing content review.

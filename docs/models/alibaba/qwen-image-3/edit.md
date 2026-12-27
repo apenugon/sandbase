@@ -2,6 +2,8 @@
 
 `alibaba/qwen-image-3/edit` · image generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen-image-3%2Fedit#inspect)
+
 **Price:** from $0.033 per run, depending on parameters · **Modes:** async
 
 Alibaba Qwen Image 3 image editing model with support for up to three reference images.

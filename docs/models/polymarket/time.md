@@ -2,6 +2,8 @@
 
 `polymarket/time` · data API · Polymarket · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/polymarket.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=polymarket%2Ftime#inspect)
+
 **Price:** $0.012 per call · **Modes:** sync
 
 Returns the current Unix timestamp of the server. This can be used to synchronize client time with server time.

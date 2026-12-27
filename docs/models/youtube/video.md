@@ -2,6 +2,8 @@
 
 `youtube/video` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/youtube.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fvideo#inspect)
+
 **Price:** about $0.0008 per call · **Modes:** sync
 
 Fetch a YouTube video or Short's metadata (title, channel, views, likes, duration, publish date) by URL or ID.

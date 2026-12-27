@@ -2,6 +2,8 @@
 
 `whole-foods/product` · data API · Whole Foods Market · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/whole-foods-market.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=whole-foods%2Fproduct#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Get a Whole Foods Market product by URL with name, brand, price, size, ingredients, nutrition and dietary labels.

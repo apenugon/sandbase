@@ -2,6 +2,8 @@
 
 `coingecko/exchanges-tickers` · data API · CoinGecko · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/coingecko.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=coingecko%2Fexchanges-tickers#inspect)
+
 **Price:** $0.008 per call · **Modes:** sync
 
 Exchange Tickers by ID from CoinGecko. Returns the official CoinGecko API response unchanged.

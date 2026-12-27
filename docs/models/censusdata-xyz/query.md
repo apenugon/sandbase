@@ -2,6 +2,8 @@
 
 `censusdata-xyz/query` · data API · US Census · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/us-census.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=censusdata-xyz%2Fquery#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Ask any US Census question in plain English for a state, county, city, metro area, or ZIP code.

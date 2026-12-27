@@ -2,6 +2,8 @@
 
 `etimad/get-tender` · data API · Etimad · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/etimad.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=etimad%2Fget-tender#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 After search_tenders, to read one tender's full public notice.

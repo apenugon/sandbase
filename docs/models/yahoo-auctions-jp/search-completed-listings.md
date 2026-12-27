@@ -2,6 +2,8 @@
 
 `yahoo-auctions-jp/search-completed-listings` · data API · Yahoo! Auctions Japan · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yahoo-auctions-japan.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yahoo-auctions-jp%2Fsearch-completed-listings#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Search completed/sold listings to get historical market price data. Returns items with final sold prices and 180-day market statistics (min, avg, max price). Useful for determining fair market value of items.

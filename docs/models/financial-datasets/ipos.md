@@ -2,6 +2,8 @@
 
 `financial-datasets/ipos` · data API · Financial Datasets · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/financial-datasets.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=financial-datasets%2Fipos#inspect)
+
 **Price:** $0.16 per call · **Modes:** sync
 
 Recent US IPO and registration filings (S-1, F-1 and amendments) with company, form type and filing links.

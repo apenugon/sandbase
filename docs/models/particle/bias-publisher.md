@@ -2,6 +2,8 @@
 
 `particle/bias-publisher` · data API · Particle · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/particle.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=particle%2Fbias-publisher#inspect)
+
 **Price:** about $0.05 per call · **Modes:** sync
 
 Use for a network's political profile as a whole: how political its catalogue is and which way it leans.

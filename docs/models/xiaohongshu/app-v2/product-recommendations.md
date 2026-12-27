@@ -2,6 +2,8 @@
 
 `xiaohongshu/app-v2/product-recommendations` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fapp-v2%2Fproduct-recommendations#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns a list of recommended products based on a specified product SKU ID. Supports region-based filtering and cursor pagination.

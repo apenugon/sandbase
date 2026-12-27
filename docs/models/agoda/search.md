@@ -2,6 +2,8 @@
 
 `agoda/search` · data API · Agoda · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/agoda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=agoda%2Fsearch#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Compare properties for exact dates and guests; get property ids for the detail functions.

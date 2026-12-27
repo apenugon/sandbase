@@ -2,6 +2,8 @@
 
 `tencent/hy4` · LLM · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tencent.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhy4#inspect)
+
 **Price:** $0.834 input / $2.501 output per 1M tokens · **Modes:** sync
 
 Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements, especially in agentic capabilities and long-horizon productivity tasks. It accepts text and image input, has a context window of about 1M tokens, and supports reasoning, tool calling and structured output. It targets software development, office and financial analysis, and other real-world multi-step work.

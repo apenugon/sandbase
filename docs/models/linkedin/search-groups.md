@@ -2,6 +2,8 @@
 
 `linkedin/search-groups` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/linkedin.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=linkedin%2Fsearch-groups#inspect)
+
 **Price:** about $0.0013 per call · **Modes:** sync
 
 Search LinkedIn groups by keyword, 10 per page: group name, URL, member count, summary, and logo.

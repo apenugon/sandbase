@@ -2,6 +2,8 @@
 
 `xiaohongshu/pgy-v2/user-id-fans-overall-new-history` · data API · Xiaohongshu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/xiaohongshu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xiaohongshu%2Fpgy-v2%2Fuser-id-fans-overall-new-history#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get Xiaohongshu Pugongying follower history for a creator over the selected 30- or 90-day period. Use it to track total followers or new-follower growth over time.

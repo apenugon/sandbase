@@ -2,6 +2,8 @@
 
 `pypi/stats` · data API · PyPI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/pypi.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pypi%2Fstats#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Size PyPI as a whole or see which projects dominate its storage.

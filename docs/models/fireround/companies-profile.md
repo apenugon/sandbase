@@ -2,6 +2,8 @@
 
 `fireround/companies-profile` · data API · Fireround · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fireround.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fireround%2Fcompanies-profile#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 One recently funded startup's profile and venture funding, when Fireround holds it: its headquarters (location), its sector, what the company does, its total raised (announced and reported rounds), its valuation…

@@ -2,6 +2,8 @@
 
 `kuaishou/web/user-info` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fweb%2Fuser-info#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Returns public profile information for a specified Kuaishou web user. Supply the target user identifier to retrieve account metadata.

@@ -2,6 +2,8 @@
 
 `youtube/web-v2/search-suggestions` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb-v2%2Fsearch-suggestions#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns YouTube autocomplete search suggestions for a given keyword query. Supports optional geographic region and language filtering.

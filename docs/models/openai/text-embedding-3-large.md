@@ -2,6 +2,8 @@
 
 `openai/text-embedding-3-large` · embedding model · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#embedding) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Ftext-embedding-3-large#inspect)
+
 **Price:** $0.13 input / $0 output per 1M tokens · **Modes:** sync
 
 OpenAI text-embedding-3-large creates embeddings for semantic search, retrieval, clustering, and classification.

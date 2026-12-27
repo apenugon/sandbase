@@ -2,6 +2,8 @@
 
 `taobao/item/questions` · data API · Taobao · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/taobao.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=taobao%2Fitem%2Fquestions#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get buyer questions and answers for a Taobao or Tmall product by item ID, page by page.

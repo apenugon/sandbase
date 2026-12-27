@@ -2,6 +2,8 @@
 
 `google/scholar-author` · data API · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fscholar-author#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get a Google Scholar author profile by author ID with affiliation, interests, citation counts, h-index, co-authors and article list.

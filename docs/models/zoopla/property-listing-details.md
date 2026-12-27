@@ -2,6 +2,8 @@
 
 `zoopla/property-listing-details` · data API · Zoopla · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zoopla.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zoopla%2Fproperty-listing-details#inspect)
+
 **Price:** $0.09 per call · **Modes:** sync
 
 Get full details of a specific property listing by its Zoopla listing ID. Tries for-sale first, then to-rent if not found. Returns property metadata including address, type, room counts, agent details, location coordinates, and utility information.

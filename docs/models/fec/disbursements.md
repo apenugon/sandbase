@@ -2,6 +2,8 @@
 
 `fec/disbursements` · data API · FEC · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fec.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fec%2Fdisbursements#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 See what a campaign, PAC or party committee spent money on, or which committees paid a vendor or another committee.

@@ -2,6 +2,8 @@
 
 `open-meteo/previous-runs` · data API · Open-Meteo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/open-meteo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=open-meteo%2Fprevious-runs#inspect)
+
 **Price:** $0.0001 per call · **Modes:** sync
 
 Weather forecasts from earlier model runs for the same coordinates, to compare how forecasts changed day by day.

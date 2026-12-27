@@ -2,6 +2,8 @@
 
 `reddit/app/post-details-batch-large` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fpost-details-batch-large#inspect)
+
 **Price:** $0.025 per call · **Modes:** sync
 
 Returns details for up to 30 Reddit posts in a single request using comma-separated post IDs. Supports optional comment context and formatted output data.

@@ -2,6 +2,8 @@
 
 `firecrawl/maps-rating-trend` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Fmaps-rating-trend#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and owner responses, plus the same summary as reviews.

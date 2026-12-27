@@ -2,6 +2,8 @@
 
 `steam/search` · data API · Steam · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/steam.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=steam%2Fsearch#inspect)
+
 **Price:** $0.00015 per call · **Modes:** async
 
 Search the Steam store by keyword and get games and apps with app ID, title, price, discount, release date and review summary.

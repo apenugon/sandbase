@@ -2,6 +2,8 @@
 
 `benzinga/calendar-ratings-firms` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fcalendar-ratings-firms#inspect)
+
 **Price:** about $0.06 per call · **Modes:** sync
 
 Use to enumerate the covering firms or to turn a firm name into the id that calendar/ratings filters on as parameters[firm_id].

@@ -2,6 +2,8 @@
 
 `velabreakout/ideas` · data API · Vela Breakout · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/vela-breakout.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=velabreakout%2Fideas#inspect)
+
 **Price:** $0.02 per call · **Modes:** async
 
 List AI research ideas gaining or losing share of new papers, with who publishes on each.

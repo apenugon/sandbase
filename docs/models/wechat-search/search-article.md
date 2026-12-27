@@ -2,6 +2,8 @@
 
 `wechat-search/search-article` · data API · WeChat Search · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/wechat-search.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-search%2Fsearch-article#inspect)
+
 **Price:** $0.114286 per call · **Modes:** sync
 
 Search WeChat Official Account articles by keyword with publish-time and sort filters plus page, offset, and continuation-state pagination.

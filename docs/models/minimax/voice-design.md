@@ -2,6 +2,8 @@
 
 `minimax/voice-design` · audio model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/minimax-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=minimax%2Fvoice-design#inspect)
+
 **Price:** from $3.03 per run, depending on parameters · **Modes:** async
 
 MiniMax Voice Design by MiniMax creates a new reusable voice from a text description of its timbre, age, and style, and returns a spoken preview.

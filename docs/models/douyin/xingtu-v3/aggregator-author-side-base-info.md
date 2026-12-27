@@ -2,6 +2,8 @@
 
 `douyin/xingtu-v3/aggregator-author-side-base-info` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fxingtu-v3%2Faggregator-author-side-base-info#inspect)
+
 **Price:** $0.021429 per call · **Modes:** sync
 
 Get the Douyin Creator Marketplace (Xingtu) side-card baseline information for a specified creator. Use it to review a creator's marketplace overview during shortlisting.

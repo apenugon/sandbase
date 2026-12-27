@@ -2,6 +2,8 @@
 
 `aaa/lowest-state-prices` · data API · AAA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/aaa.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=aaa%2Flowest-state-prices#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns all states sorted by lowest average regular gas price ascending. Useful for identifying the cheapest states for gasoline.

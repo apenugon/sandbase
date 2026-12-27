@@ -2,6 +2,8 @@
 
 `alibaba/qwen4-35b-a3b` · LLM · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen4-35b-a3b#inspect)
+
 **Price:** $0.06 input / $0.36 output per 1M tokens · **Modes:** sync
 
 Qwen4 35B A3B is the first open-weight model of Alibaba's Qwen4 generation, released in December 2026 on the same architecture as Qwen4 Max. It is a sparse Mixture-of-Experts model that activates about 3 billion of its 35 billion parameters, combining linear and sparse attention for a native 1M-token context. It takes text, images and video, supports thinking, tool calling and structured outputs, and is aimed at coding, tool-driven agents and long-running knowledge work at low cost.

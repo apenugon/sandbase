@@ -2,6 +2,8 @@
 
 `eastmoney/filter-conditions-news` · data API · Eastmoney · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eastmoney.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eastmoney%2Ffilter-conditions-news#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get filter conditions related to news and events: major announcements (限售解禁, 定向增发, 资产重组), institutional attention (调研, 评级, 持股比例), and dragon-tiger list (龙虎榜) data.

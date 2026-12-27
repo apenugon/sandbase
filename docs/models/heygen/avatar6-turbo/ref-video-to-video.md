@@ -2,6 +2,8 @@
 
 `heygen/avatar6-turbo/ref-video-to-video` · video generation model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/heygen.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=heygen%2Favatar6-turbo%2Fref-video-to-video#inspect)
+
 **Price:** about $0.3 per call · **Modes:** async
 
 HeyGen Avatar 6 Turbo by HeyGen animates an illustrated or animated character from a reference video, lip-synced to speech audio. Turbo is the faster, lower-cost tier.

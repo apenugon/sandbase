@@ -2,6 +2,8 @@
 
 `brave/ai-mode` · data API · Brave · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/brave.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=brave%2Fai-mode#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get the AI-generated answer Brave Search shows for a query, with answer text, cited sources and location and language options.

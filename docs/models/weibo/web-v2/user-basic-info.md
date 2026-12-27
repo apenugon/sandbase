@@ -2,6 +2,8 @@
 
 `weibo/web-v2/user-basic-info` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/weibo.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=weibo%2Fweb-v2%2Fuser-basic-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns lightweight basic profile information for a specified Weibo user. Provide the target account identifier to retrieve user details.

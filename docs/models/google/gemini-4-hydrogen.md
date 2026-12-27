@@ -2,6 +2,8 @@
 
 `google/gemini-4-hydrogen` · LLM · Google · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Fgemini-4-hydrogen#inspect)
+
 **Price:** $1.5 input / $7.5 output per 1M tokens · **Modes:** sync
 
 Gemini 4 Hydrogen is the high-efficiency model of Google's Gemini 4 family, released on November 12, 2026. Google built it for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than the larger Gemini 4 models. It accepts text, image, video, audio and PDF input with a 1M-token context window, supports adjustable reasoning effort, and supports function calling and structured output.

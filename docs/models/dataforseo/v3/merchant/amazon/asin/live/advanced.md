@@ -2,6 +2,8 @@
 
 `dataforseo/v3/merchant/amazon/asin/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fmerchant%2Famazon%2Fasin%2Flive%2Fadvanced#inspect)
+
 **Price:** $0.005 per call · **Modes:** sync
 
 Returns real-time Amazon product details for a single ASIN: title, brand, price, availability, rating and review count, images, bullet points, specifications, variants and buy-box seller.

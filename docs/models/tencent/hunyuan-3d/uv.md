@@ -2,6 +2,8 @@
 
 `tencent/hunyuan-3d/uv` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tencent.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tencent%2Fhunyuan-3d%2Fuv#inspect)
+
 **Price:** $0.2 per call · **Modes:** async
 
 Hunyuan 3D UV by Tencent unwraps an existing FBX, OBJ or GLB model into a clean UV layout with well-placed seams.

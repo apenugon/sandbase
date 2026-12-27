@@ -2,6 +2,8 @@
 
 `fda/approvals-novel-drug-approvals` · data API · FDA · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fda.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fda%2Fapprovals-novel-drug-approvals#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved.

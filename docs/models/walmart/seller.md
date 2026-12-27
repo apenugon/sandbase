@@ -2,6 +2,8 @@
 
 `walmart/seller` · data API · Walmart · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/walmart.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=walmart%2Fseller#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get a Walmart marketplace seller page by seller ID, with seller profile, rating, review count and the seller's product listings.

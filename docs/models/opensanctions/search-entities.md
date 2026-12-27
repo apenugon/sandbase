@@ -2,6 +2,8 @@
 
 `opensanctions/search-entities` · data API · OpenSanctions · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/opensanctions.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=opensanctions%2Fsearch-entities#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q).

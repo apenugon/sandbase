@@ -2,6 +2,8 @@
 
 `vidu/q2/image-to-video/pro` · video generation model · Vidu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/vidu.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq2%2Fimage-to-video%2Fpro#inspect)
+
 **Price:** from $0.2 to $1 per run, depending on parameters · **Modes:** async
 
 Vidu Q2 Pro image-to-video animates a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p, with optional background music.

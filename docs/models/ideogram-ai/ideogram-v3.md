@@ -2,6 +2,8 @@
 
 `ideogram-ai/ideogram-v3` · image generation model · Ideogram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ideogram.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ideogram-ai%2Fideogram-v3#inspect)
+
 **Price:** from $0.03 to $0.09 per run, depending on parameters · **Modes:** async
 
 3.0 is Ideogram's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language descriptions with exceptional detail and prompt adherence.

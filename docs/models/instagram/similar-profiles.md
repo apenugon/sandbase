@@ -2,6 +2,8 @@
 
 `instagram/similar-profiles` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/instagram.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fsimilar-profiles#inspect)
+
 **Price:** about $0.00175 per call · **Modes:** sync
 
 List the accounts Instagram recommends as similar to a public profile, with each account's handle, display name, verified flag and avatar.

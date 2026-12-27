@@ -2,6 +2,8 @@
 
 `scholar/search-web` · data API · Scholar · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scholar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scholar%2Fsearch-web#inspect)
+
 **Price:** $0.0036 per call · **Modes:** sync
 
 Returns web search results tailored to academic and research topics. Supports filtering by publication year ranges and limiting the total result count.

@@ -2,6 +2,8 @@
 
 `benzinga/signals-options-activity` · data API · Benzinga · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/benzinga.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=benzinga%2Fsignals-options-activity#inspect)
+
 **Price:** about $0.09 per call · **Modes:** sync
 
 Use for positioning: large directional bets before a catalyst.

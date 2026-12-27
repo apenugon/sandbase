@@ -2,6 +2,8 @@
 
 `stability-ai/stable-audio/3/small/sfx/audio-outpainting` · audio model · Stability AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/stability-ai-2.md) · [Browse by type](../../../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stability-ai%2Fstable-audio%2F3%2Fsmall%2Fsfx%2Faudio-outpainting#inspect)
+
 **Price:** $0.0271 per call · **Modes:** async
 
 Stable Audio 3 Small SFX by Stability AI extends an existing clip with new audio before or after it, guided by a text prompt.

@@ -2,6 +2,8 @@
 
 `edinet/documents` · data API · EDINET · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/edinet.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=edinet%2Fdocuments#inspect)
+
 **Price:** about $1e-05 per call · **Modes:** sync
 
 List the corporate disclosure documents filed with Japan's EDINET on a given date, with document ID, filer, document type, period and submission time.

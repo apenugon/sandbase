@@ -2,6 +2,8 @@
 
 `sec-edgar/daily-index-get` · data API · SEC EDGAR · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sec-edgar.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sec-edgar%2Fdaily-index-get#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Details of one accession seen in daily_index_list or daily_index_changes.

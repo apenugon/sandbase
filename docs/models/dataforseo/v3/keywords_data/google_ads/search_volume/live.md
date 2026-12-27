@@ -2,6 +2,8 @@
 
 `dataforseo/v3/keywords_data/google_ads/search_volume/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fkeywords_data%2Fgoogle_ads%2Fsearch_volume%2Flive#inspect)
+
 **Price:** about $0.09 per call · **Modes:** sync
 
 Get Google Ads search volume, CPC, competition and 12-month trend for up to 1,000 keywords per request, by location and language.

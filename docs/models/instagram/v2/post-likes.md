@@ -2,6 +2,8 @@
 
 `instagram/v2/post-likes` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv2%2Fpost-likes#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Returns the list of users who liked an Instagram post by shortcode or URL. Supports cursor-based pagination to retrieve subsequent pages.

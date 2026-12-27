@@ -2,6 +2,8 @@
 
 `1688/category/info` · data API · 1688 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/1688.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=1688%2Fcategory%2Finfo#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get a 1688 category and its child categories by category ID, or the root categories when no ID is given.

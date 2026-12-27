@@ -2,6 +2,8 @@
 
 `claude-code-docs/list-pages` · data API · Claude Code Docs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/claude-code-docs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=claude-code-docs%2Flist-pages#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 To discover every Claude Code docs page, or the pages of one area such as Agent SDK, Plugins or Configuration, before reading them with get_page.

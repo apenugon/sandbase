@@ -2,6 +2,8 @@
 
 `dataforseo/v3/keywords_data/google_ads/ad_traffic_by_keywords/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fkeywords_data%2Fgoogle_ads%2Fad_traffic_by_keywords%2Flive#inspect)
+
 **Price:** about $0.09 per call · **Modes:** sync
 
 Returns estimated Google Ads ad traffic metrics for specified search terms. It provides estimates for search volume, potential impressions, clicks, and advertising performance.

@@ -2,6 +2,8 @@
 
 `uspto/patent-search` · data API · USPTO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/uspto.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=uspto%2Fpatent-search#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Start here to find patents or publications by title, number, assignee, inventor or classification; pass `patents[].guid` to `patent_document`.

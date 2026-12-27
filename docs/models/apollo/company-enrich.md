@@ -2,6 +2,8 @@
 
 `apollo/company-enrich` · data API · Apollo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apollo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apollo%2Fcompany-enrich#inspect)
+
 **Price:** $0.01975 per call · **Modes:** sync
 
 Enrich one company by domain. `domain` is the only parameter and it must be the bare domain (apple.com), not a full URL.

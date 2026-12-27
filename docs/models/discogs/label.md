@@ -2,6 +2,8 @@
 
 `discogs/label` · data API · Discogs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/discogs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=discogs%2Flabel#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 One Discogs label by label ID: name, profile, contact info, parent label, sublabels, external URLs and images.

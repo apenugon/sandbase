@@ -2,6 +2,8 @@
 
 `resemble-ai/chatterbox-hd/speech-to-speech` · audio model · Resemble AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/resemble-ai.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox-hd%2Fspeech-to-speech#inspect)
+
 **Price:** about $0.02 per call · **Modes:** async
 
 Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with optional 48 kHz output.

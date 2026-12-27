@@ -2,6 +2,8 @@
 
 `ballotpedia/districts-for-coordinate` · data API · Ballotpedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ballotpedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fdistricts-for-coordinate#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Coordinate to district identifiers and date-specific boundaries.

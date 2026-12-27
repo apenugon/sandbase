@@ -2,6 +2,8 @@
 
 `yelp/place` · data API · Yelp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/yelp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=yelp%2Fplace#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Get a Yelp business by place ID or alias with rating, review count, categories, hours, address, phone, website, amenities and menu.

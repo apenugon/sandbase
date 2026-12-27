@@ -2,6 +2,8 @@
 
 `alibaba/wan/2.7/reference-to-video` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.7%2Freference-to-video#inspect)
+
 **Price:** from $0.2 to $1.05 per run, depending on parameters · **Modes:** async
 
 Alibaba Wan 2.7 reference-to-video model generating video guided by reference content.

@@ -2,6 +2,8 @@
 
 `eurostat/goods-trade-by-product` · data API · Eurostat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/eurostat.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=eurostat%2Fgoods-trade-by-product#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Questions like 'EU imports of HS 8541 from China by month this year' or 'German exports of HS 870380 to the US since January'.

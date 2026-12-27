@@ -2,6 +2,8 @@
 
 `dataforseo/v3/on_page/lighthouse/live/json` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fon_page%2Flighthouse%2Flive%2Fjson#inspect)
+
 **Price:** $0.005 per call · **Modes:** sync
 
 Returns real-time Google Lighthouse audit data and web performance metrics for target web pages. Helps assess on-page speed, accessibility, best practices, and search optimization standards.

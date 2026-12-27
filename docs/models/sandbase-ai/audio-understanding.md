@@ -2,6 +2,8 @@
 
 `sandbase-ai/audio-understanding` · audio model · SandBase AI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/sandbase-ai-2.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Faudio-understanding#inspect)
+
 **Price:** about $0.01 per call · **Modes:** async
 
 Analyzes an audio recording and answers a question about it in text, such as what is being discussed, who is speaking or what emotions are expressed. An optional detailed mode returns a longer analysis.

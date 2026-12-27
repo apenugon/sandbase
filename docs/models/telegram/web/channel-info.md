@@ -2,6 +2,8 @@
 
 `telegram/web/channel-info` · data API · Telegram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/telegram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=telegram%2Fweb%2Fchannel-info#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.

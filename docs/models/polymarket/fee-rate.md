@@ -2,6 +2,8 @@
 
 `polymarket/fee-rate` · data API · Polymarket · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/polymarket.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=polymarket%2Ffee-rate#inspect)
+
 **Price:** $0.012 per call · **Modes:** sync
 
 Retrieves the base fee rate for a specific token ID. The fee rate can be provided either as a query parameter or as a path parameter.

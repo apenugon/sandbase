@@ -2,6 +2,8 @@
 
 `ballotpedia/latest` · data API · Ballotpedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ballotpedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ballotpedia%2Flatest#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure news.

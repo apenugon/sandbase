@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/historical_bulk_traffic_estimation/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fhistorical_bulk_traffic_estimation%2Flive#inspect)
+
 **Price:** about $0.1224 per call · **Modes:** sync
 
 Monthly estimated organic and paid traffic history for up to 1,000 domains.

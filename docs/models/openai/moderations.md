@@ -2,6 +2,8 @@
 
 `openai/moderations` · data API · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fmoderations#inspect)
+
 **Price:** free · **Modes:** sync
 
 Classifies text and images for potentially harmful content with OpenAI's omni-moderation model. Returns a flag, per-category results and confidence scores for categories such as harassment, hate, self-harm, sexual content and violence.

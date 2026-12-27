@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/serp_competitors/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fserp_competitors%2Flive#inspect)
+
 **Price:** about $0.012 per call · **Modes:** sync
 
 Returns competitor domains ranking for target keywords in Google search results. Analyzes search visibility metrics and domain overlap across organic search rankings.

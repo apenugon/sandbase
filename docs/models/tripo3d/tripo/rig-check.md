@@ -2,6 +2,8 @@
 
 `tripo3d/tripo/rig-check` · image generation model · Tripo3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tripo3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tripo3d%2Ftripo%2Frig-check#inspect)
+
 **Price:** free · **Modes:** async
 
 Tripo Rig Check tells whether a 3D model can be auto-rigged and which skeleton type fits it. Free.

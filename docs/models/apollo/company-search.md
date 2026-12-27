@@ -2,6 +2,8 @@
 
 `apollo/company-search` · data API · Apollo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/apollo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=apollo%2Fcompany-search#inspect)
+
 **Price:** $0.01975 per call · **Modes:** sync
 
 Find companies matching criteria: name, domain, headcount, industry, location, funding stage and technologies in use.

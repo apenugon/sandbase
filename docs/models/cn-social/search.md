@@ -2,6 +2,8 @@
 
 `cn-social/search` · data API · China Social Media · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/china-social-media.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=cn-social%2Fsearch#inspect)
+
 **Price:** $0.028571 per call · **Modes:** sync
 
 Search recent posts and articles across Chinese news sites, Weibo, WeChat, Zhihu, Douyin, Xiaohongshu, Bilibili and Kuaishou by keyword, with source and time-range filters. Results come from a cached index, so rare keywords can return few items.

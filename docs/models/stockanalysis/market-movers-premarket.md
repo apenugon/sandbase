@@ -2,6 +2,8 @@
 
 `stockanalysis/market-movers-premarket` · data API · StockAnalysis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/stockanalysis.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=stockanalysis%2Fmarket-movers-premarket#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Top gainers, losers, and most active stocks in the pre-market session. Each category contains query metadata and a data array of stock entries with symbol, name, premarket change percent, premarket price, premarket.

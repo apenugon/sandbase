@@ -2,6 +2,8 @@
 
 `reddit/app/games-feed` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/reddit.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=reddit%2Fapp%2Fgames-feed#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns recommended gaming posts from Reddit app feeds. Supports filtering by sorting method and time range, with optional response formatting.

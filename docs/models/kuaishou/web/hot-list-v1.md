@@ -2,6 +2,8 @@
 
 `kuaishou/web/hot-list-v1` · data API · Kuaishou · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/kuaishou.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=kuaishou%2Fweb%2Fhot-list-v1#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the current trending hot list from Kuaishou Web. It delivers trending topics and popular content rankings directly from the platform.

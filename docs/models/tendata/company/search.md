@@ -2,6 +2,8 @@
 
 `tendata/company/search` · data API · Tendata · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tendata.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tendata%2Fcompany%2Fsearch#inspect)
+
 **Price:** from $0 per run, depending on parameters · **Modes:** async
 
 Fuzzy-match a company name to trade company IDs, optionally filtered by ISO3 country code, for use in other customs trade queries.

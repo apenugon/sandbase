@@ -2,6 +2,8 @@
 
 `velabreakout/company` · data API · Vela Breakout · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/vela-breakout.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=velabreakout%2Fcompany#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Get every measured growth signal for one company by name or web domain.

@@ -2,6 +2,8 @@
 
 `xe/currency-details` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xe.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xe%2Fcurrency-details#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get the ISO 2-letter country code associated with a specific currency. Useful for mapping currencies to their issuing country.

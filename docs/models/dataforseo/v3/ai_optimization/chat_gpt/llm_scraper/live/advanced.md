@@ -2,6 +2,8 @@
 
 `dataforseo/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fai_optimization%2Fchat_gpt%2Fllm_scraper%2Flive%2Fadvanced#inspect)
+
 **Price:** $0.004 per call · **Modes:** sync
 
 Get ChatGPT's answer to a query as a signed-out user would see it. ChatGPT (chatgpt.com) response for a keyword, location, and language as the public web UI shows it.

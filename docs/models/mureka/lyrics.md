@@ -2,6 +2,8 @@
 
 `mureka/lyrics` · audio model · Mureka · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/mureka.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Flyrics#inspect)
+
 **Price:** from $0.009 per run, depending on parameters · **Modes:** async
 
 Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.

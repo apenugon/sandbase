@@ -2,6 +2,8 @@
 
 `dataforseo/v3/dataforseo_labs/google/bulk_keyword_difficulty/live` · data API · DataForSEO · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../../../docs/platforms/dataforseo.md) · [Browse by type](../../../../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=dataforseo%2Fv3%2Fdataforseo_labs%2Fgoogle%2Fbulk_keyword_difficulty%2Flive#inspect)
+
 **Price:** about $0.01224 per call · **Modes:** sync
 
 Returns Google keyword difficulty metrics in bulk for target search queries. Enables large-scale SEO competition analysis across multiple keywords simultaneously.

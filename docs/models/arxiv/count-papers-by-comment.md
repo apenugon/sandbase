@@ -2,6 +2,8 @@
 
 `arxiv/count-papers-by-comment` · data API · arXiv · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/arxiv.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=arxiv%2Fcount-papers-by-comment#inspect)
+
 **Price:** $0.09 per call · **Modes:** sync
 
 Searches arXiv for papers matching a keyword query that were originally announced in a given calendar month and whose author comments contain a given phrase, and returns the matching papers with their count.

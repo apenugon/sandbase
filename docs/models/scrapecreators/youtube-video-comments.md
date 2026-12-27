@@ -2,6 +2,8 @@
 
 `scrapecreators/youtube-video-comments` · data API · ScrapeCreators · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/scrapecreators.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=scrapecreators%2Fyoutube-video-comments#inspect)
+
 **Price:** about $0.002 per call · **Modes:** sync
 
 Fetches comments and replies from a YouTube video, including each comment's text content, author details, like count, reply count, and post date.

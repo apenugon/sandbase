@@ -2,6 +2,8 @@
 
 `douyin/app-v3/user-profile` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fapp-v3%2Fuser-profile#inspect)
+
 **Price:** $0.001 per call (free daily quota) · **Modes:** sync
 
 Returns profile information and follower statistics for a specified Douyin user based on their unique secure user identifier.

@@ -2,6 +2,8 @@
 
 `fred/sources` · data API · FRED · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/fred.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=fred%2Fsources#inspect)
+
 **Price:** $1e-05 per call · **Modes:** sync
 
 Get Sources from FRED. Returns the official FRED API response unchanged.

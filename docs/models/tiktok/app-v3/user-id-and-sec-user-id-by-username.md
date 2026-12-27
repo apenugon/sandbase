@@ -2,6 +2,8 @@
 
 `tiktok/app-v3/user-id-and-sec-user-id-by-username` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/tiktok.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fapp-v3%2Fuser-id-and-sec-user-id-by-username#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns the user_id and sec_user_id associated with a specific TikTok username. Provide a profile username to resolve account identifiers.

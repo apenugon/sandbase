@@ -2,6 +2,8 @@
 
 `douban/recent-hot-tv` · data API · Douban · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/douban.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douban%2Frecent-hot-tv#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Get a paginated list of TV titles currently featured in Douban's recent-hot collection. Use it to discover popular series and continue through result pages.

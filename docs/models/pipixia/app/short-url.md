@@ -2,6 +2,8 @@
 
 `pipixia/app/short-url` · data API · Pipixia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/pipixia.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pipixia%2Fapp%2Fshort-url#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Returns a shortened link for a specified web address. Takes an original web link as input and converts it into a Pipixia-compatible short URL format.

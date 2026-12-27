@@ -2,6 +2,8 @@
 
 `instagram/v2/user-followers` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/instagram.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=instagram%2Fv2%2Fuser-followers#inspect)
+
 **Price:** $0.002 per call (free daily quota) · **Modes:** sync
 
 Returns a list of followers for a specified Instagram account. Supports looking up accounts by identifier or handle, with pagination token support for retrieving full follower lists.

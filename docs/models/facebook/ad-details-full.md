@@ -2,6 +2,8 @@
 
 `facebook/ad-details-full` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/facebook.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=facebook%2Fad-details-full#inspect)
+
 **Price:** about $0.00462 per call · **Modes:** sync
 
 Pull one Meta Ad Library ad with its creative: every carousel variant, image and video URL, headline, body, and call to action.

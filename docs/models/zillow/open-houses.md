@@ -2,6 +2,8 @@
 
 `zillow/open-houses` · data API · Zillow · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zillow.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zillow%2Fopen-houses#inspect)
+
 **Price:** $0.03 per call · **Modes:** async
 
 Retrieve the scheduled open houses for a property listing by its Zillow property ID (zpid), together with the property's address for confirmation. Returns one record per property with an openHouses array (each entry.

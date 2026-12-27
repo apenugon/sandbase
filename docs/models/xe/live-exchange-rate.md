@@ -2,6 +2,8 @@
 
 `xe/live-exchange-rate` · data API · XE · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/xe.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=xe%2Flive-exchange-rate#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Get the live mid-market exchange rate for a specific currency pair. Computes the cross-rate from USD-based rates. When amount is provided, also returns the converted value.

@@ -2,6 +2,8 @@
 
 `trustpilot/categories` · data API · Trustpilot · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/trustpilot.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=trustpilot%2Fcategories#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve all top-level categories and their sub-categories available on Trustpilot.

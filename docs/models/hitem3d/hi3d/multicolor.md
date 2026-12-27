@@ -2,6 +2,8 @@
 
 `hitem3d/hi3d/multicolor` · image generation model · Hitem3D · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/hitem3d.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=hitem3d%2Fhi3d%2Fmulticolor#inspect)
+
 **Price:** $0.4 per call · **Modes:** async
 
 Hi3D Multicolor by Hitem3D converts a textured GLB model into a model with a limited set of flat colors, for multi-color 3D printing.

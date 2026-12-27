@@ -2,6 +2,8 @@
 
 `douban/movie-comments` · data API · Douban · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/douban.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douban%2Fmovie-comments#inspect)
+
 **Price:** $0.014286 per call · **Modes:** sync
 
 Short comments (one-line reviews) on a Douban movie or TV subject with rating, user and location, sorted by time or score.

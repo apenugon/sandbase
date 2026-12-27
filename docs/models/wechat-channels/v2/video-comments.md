@@ -2,6 +2,8 @@
 
 `wechat-channels/v2/video-comments` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/wechat-channels.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wechat-channels%2Fv2%2Fvideo-comments#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns first-level comments or nested replies for a WeChat Channels video, including like counts and IP regions, using the video object ID.

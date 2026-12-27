@@ -2,6 +2,8 @@
 
 `openai/gpt-6.2-sol-pro` · LLM · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openai.md) · [Browse by type](../../../docs/INDEX.md#llm) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openai%2Fgpt-6.2-sol-pro#inspect)
+
 **Price:** $2 input / $10 output per 1M tokens · **Modes:** sync
 
 GPT-6.2 Sol Pro is the same GPT-6.2 Sol model served in OpenAI's pro reasoning mode rather than as different weights. Pro mode spends more model work on each request before returning a single final answer, which can improve reliability on difficult tasks such as complex optimization, code review and deep analysis. It increases latency and token usage, so standard GPT-6.2 Sol remains the default for routine work.

@@ -2,6 +2,8 @@
 
 `glassdoor/suggest-locations` · data API · Glassdoor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/glassdoor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=glassdoor%2Fsuggest-locations#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Resolve a place name to a Glassdoor location id before search_jobs.

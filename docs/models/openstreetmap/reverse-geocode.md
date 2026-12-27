@@ -2,6 +2,8 @@
 
 `openstreetmap/reverse-geocode` · data API · OpenStreetMap · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/openstreetmap.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=openstreetmap%2Freverse-geocode#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 You have a lat/lon and need the OSM object and address there.

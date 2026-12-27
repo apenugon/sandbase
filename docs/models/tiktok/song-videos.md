@@ -2,6 +2,8 @@
 
 `tiktok/song-videos` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/tiktok.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=tiktok%2Fsong-videos#inspect)
+
 **Price:** about $0.0006 per call · **Modes:** sync
 
 List TikTok videos that use a given song or sound (with descriptions, authors, and engagement stats).

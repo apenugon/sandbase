@@ -2,6 +2,8 @@
 
 `getapp/blog-research` · data API · GetApp · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/getapp.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=getapp%2Fblog-research#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Retrieve blog posts and software research guides from GetApp's resources section. Returns all published posts with metadata, topics, and content hubs.

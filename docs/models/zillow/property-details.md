@@ -2,6 +2,8 @@
 
 `zillow/property-details` · data API · Zillow · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/zillow.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zillow%2Fproperty-details#inspect)
+
 **Price:** $0.0008 per call (free daily quota) · **Modes:** sync
 
 Fetch full details for a single Zillow property listing by URL (price, facts and features, photos, and price/tax history).

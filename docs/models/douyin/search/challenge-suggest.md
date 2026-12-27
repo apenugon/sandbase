@@ -2,6 +2,8 @@
 
 `douyin/search/challenge-suggest` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/douyin.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=douyin%2Fsearch%2Fchallenge-suggest#inspect)
+
 **Price:** $0.01 per call · **Modes:** sync
 
 Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.

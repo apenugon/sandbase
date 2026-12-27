@@ -2,6 +2,8 @@
 
 `twitch/search-streamers` · data API · Twitch · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/twitch.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=twitch%2Fsearch-streamers#inspect)
+
 **Price:** $0.03 per call · **Modes:** sync
 
 Search for Twitch channels/streamers by query. Returns matching channels with live status, follower counts, and current stream info. Searches across channel names, stream titles, and game names.

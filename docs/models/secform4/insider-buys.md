@@ -2,6 +2,8 @@
 
 `secform4/insider-buys` · data API · SECForm4 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/secform4.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=secform4%2Finsider-buys#inspect)
+
 **Price:** $0.01 per call · **Modes:** async
 
 Returns recent insider purchase transactions from SEC Form 4 filings. Data is delayed by 6 months for public users.

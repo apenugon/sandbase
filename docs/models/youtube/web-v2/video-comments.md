@@ -2,6 +2,8 @@
 
 `youtube/web-v2/video-comments` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/youtube.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=youtube%2Fweb-v2%2Fvideo-comments#inspect)
+
 **Price:** $0.001 per call · **Modes:** sync
 
 Retrieves top-level comments for a YouTube video specified by video ID. Supports sorting by top or newest, regional localization, and pagination.

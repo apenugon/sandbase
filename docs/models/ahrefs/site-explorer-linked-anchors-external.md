@@ -2,6 +2,8 @@
 
 `ahrefs/site-explorer-linked-anchors-external` · data API · Ahrefs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/ahrefs.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=ahrefs%2Fsite-explorer-linked-anchors-external#inspect)
+
 **Price:** about $0.003225 per call · **Modes:** async
 
 Break down a target's outbound external links by anchor text.

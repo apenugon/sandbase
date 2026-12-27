@@ -2,6 +2,8 @@
 
 `microsoft/mai-image-2.7-flash/edit` · image generation model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/microsoft.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-image-2.7-flash%2Fedit#inspect)
+
 **Price:** from $0.0129 per run, depending on parameters · **Modes:** async
 
 MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images.

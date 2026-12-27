@@ -2,6 +2,8 @@
 
 `zhihu/web/ai-search-stream` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../docs/platforms/zhihu.md) · [Browse by type](../../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=zhihu%2Fweb%2Fai-search-stream#inspect)
+
 **Price:** $0.005 per call · **Modes:** sync
 
 Returns streaming AI search results from Zhihu based on a query prompt. Supports conversational multi-turn sessions and chat modes.

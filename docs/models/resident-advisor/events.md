@@ -2,6 +2,8 @@
 
 `resident-advisor/events` · data API · Resident Advisor · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../docs/platforms/resident-advisor.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=resident-advisor%2Fevents#inspect)
+
 **Price:** about $0.01 per call · **Modes:** sync
 
 Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets.

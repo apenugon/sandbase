@@ -2,6 +2,8 @@
 
 `alibaba/wan/2.6/text-to-video` · video generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
+[Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.6%2Ftext-to-video#inspect)
+
 **Price:** from $0.5 to $1.5 per run, depending on parameters · **Modes:** async
 
 Alibaba Wan 2.6 text-to-video model with cinematic visuals, configurable duration (5 or 10 seconds) and resolution.
