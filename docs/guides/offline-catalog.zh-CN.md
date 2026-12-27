@@ -21,6 +21,16 @@ python3 examples/python/import_catalog.py --show exa/search
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect" --json
 ```
 
+## 在本地重现网页筛选
+
+在[中文目录](https://sandbaseai.github.io/cli/zh/catalog/)展开「生成筛选链接」，复制离线搜索命令，在仓库根目录运行。
+
+```sh
+python3 examples/python/import_catalog.py --search "https://sandbaseai.github.io/cli/zh/catalog/#filters=q=web-search&type=api"
+```
+
+保留链接两侧的引号。脚本从链接读取关键词、类型和免费筛选，在本地目录中搜索，不会请求链接。目录日期不同可能导致结果不同。用 `--limit 50` 查看更多记录。
+
 ## 从 MCP 工具名读取完整 JSON
 
 如果客户端显示的是 `sandbase_exa_search`，可直接用这个别名查看同一条记录。
