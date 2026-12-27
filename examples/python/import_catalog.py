@@ -14,6 +14,7 @@ import gzip
 import http.client
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 import zlib
@@ -45,12 +46,27 @@ def load(path: str, remote: bool):
         req = urllib.request.Request(RAW_BASE + path, headers=headers)
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = bytearray()
-            while chunk := resp.read(64 * 1024):
+            length = resp.headers.get("Content-Length", "")
+            total = int(length) if length.isdecimal() else None
+            interactive = sys.stderr.isatty()
+            suffix = f" / {total:,} bytes" if total is not None else ""
+            last_update = None
+            displayed = 0
+            # read1 returns available bytes without waiting to fill a 64 KiB block.
+            while chunk := resp.read1(64 * 1024):
                 data.extend(chunk)
-                if sys.stderr.isatty():
-                    print(f"\rReceived {len(data):,} bytes", end="", file=sys.stderr, flush=True)
-            if sys.stderr.isatty():
+                if interactive:
+                    now = time.monotonic()
+                    if last_update is None or now - last_update >= 0.25:
+                        print(f"\rReceived {len(data):,} bytes{suffix}", end="", file=sys.stderr, flush=True)
+                        last_update = now
+                        displayed = len(data)
+            if interactive:
+                if displayed != len(data):
+                    print(f"\rReceived {len(data):,} bytes{suffix}", end="", file=sys.stderr)
                 print(file=sys.stderr)
+            if total is not None and len(data) != total:
+                raise ValueError(f"Incomplete download of {path} ({len(data):,} of {total:,} bytes)")
             if resp.headers.get("Content-Encoding", "").lower() == "gzip":
                 return json.loads(gzip.decompress(data))
             return json.loads(data)
