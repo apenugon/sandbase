@@ -276,7 +276,7 @@ def main():
     ap.add_argument("--type")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a sandbase inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a sandbase inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
@@ -382,6 +382,14 @@ def main():
     words = a.search.casefold().split() if a.search is not None else []
     if a.search is not None and not words:
         ap.error("--search needs at least one word")
+    # A shared API allowance is independent of :free model IDs.
+    quota_api = False
+    if words and words[0] in ("免费api", "免费接口", "免费额度"):
+        quota_api = True
+        words = words[1:]
+    elif len(words) >= 2 and words[0] in ("free", "免费") and words[1] in ("api", "apis", "接口"):
+        quota_api = True
+        words = words[2:]
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
@@ -403,6 +411,8 @@ def main():
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
+    if quota_api:
+        required_types.add("api")
     task_types = required_types.copy()
     if a.type:
         required_types.add(a.type)
@@ -413,6 +423,9 @@ def main():
     if free_only:
         rows = [row for row in rows if row["name"].endswith(":free")]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
+    if quota_api:
+        rows = [row for row in rows if (row.get("price") or {}).get("free_quota") is True]
+        print("Shared data API allowance in this snapshot. Check sandbase balance before use. Extra calls may be billed.", file=sys.stderr)
     candidates = rows
     if words:
         query = " ".join(keywords)
@@ -459,7 +472,9 @@ def main():
     if not rows:
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
         tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
-        if len(task_types) > 1:
+        if quota_api and free_only:
+            tip = "Search for free API without --free-only or :free. These are separate limits."
+        elif len(task_types) > 1:
             tip = "These tasks require different types. Search for one task at a time."
         elif len(required_types) > 1:
             tip = f"This task requires --type {next(iter(task_types))}. Change or remove --type."
