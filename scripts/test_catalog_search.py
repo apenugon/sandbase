@@ -306,15 +306,20 @@ class CatalogSearchTest(unittest.TestCase):
     def test_shared_api_quota_is_separate_from_free_models(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
+        data["models"][1]["vendor"] = "Douyin"
         data["models"][1]["price"]["free_quota"] = True
         data["models"][0]["price"]["free_quota"] = "false"
         path.write_text(json.dumps(data))
-        for query in ("free APIs", "免费 API", "免费接口", "free api exa", "免费API exa/search",
+        for query in ("exa free APIs", "抖音 免费 API", "免费API抖音", "抖音免费API",
+                      "free APIs", "免费 API", "免费接口", "free api exa", "免费API exa/search",
                       "https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
             self.assertNotIn("demo/tool", result.stdout)
             self.assertIn("sandbase balance", result.stderr)
+        data["models"][0].update(price={"free_quota": True}, description="mentions Douyin")
+        path.write_text(json.dumps(data))
+        self.assertNotIn("demo/tool", self.invoke("--search", "Douyin free API").stdout)
         self.assertIn("separate limits", self.invoke("--search", "free api", "--free-only").stderr)
         self.assertIn("0 of 2", self.invoke("--search", "free api", "--type", "llm").stdout)
 
