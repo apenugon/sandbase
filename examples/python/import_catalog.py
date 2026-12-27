@@ -197,8 +197,8 @@ def unit_price(row, unit):
 def inspection_query(text):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = text.strip()
-    command = re.fullmatch(r"sandbase[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
-    link = re.fullmatch(r"https://sandbaseai\.github\.io/cli/(?:zh/)?\?(?:client=[\w-]+&)?model=([^&#]+)(?:#inspect)?", value)
+    command = re.fullmatch(r"(?:sandbase|npx -y @sandbaseai/cli@latest)[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
+    link = re.fullmatch(r"https://sandbaseai\.github\.io/cli/(?:zh/)?(?:api-quota/)?\?(?:client=[\w-]+&)?model=([^&#]+)(?:#inspect)?", value)
     if not command and not link:
         return text
     model = command[1] if command else urllib.parse.unquote(link[1])
@@ -312,7 +312,7 @@ def main():
             except ValueError:
                 ap.error("Invalid pricing link. Use --show with an exact catalog ID.")
             if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
-                    or url.path not in ("/cli/", "/cli/zh/") or len(ids) != 1 or not ids[0]):
+                    or url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/") or len(ids) != 1 or not ids[0]):
                 ap.error("Expected a SandBase CLI pricing link with one model ID.")
             a.show = ids[0]
     if a.json and not a.show:
