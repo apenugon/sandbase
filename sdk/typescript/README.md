@@ -15,17 +15,34 @@ npm ci
 npm run build
 ```
 
-[Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
-
-Save the following example as `example.mjs` in that directory, then run `node example.mjs`. In an existing TypeScript project, you can instead copy [`src/index.ts`](src/index.ts) to `sandbase.ts` and import `./sandbase.js` using your project's TypeScript build.
-
-For production, pin the repository to a reviewed commit. For other ways to use SandBase, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) or [CLI / MCP](https://github.com/sandbaseai/cli).
-
 In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
 
 ```bash
 printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
 ```
+
+## Check your API key
+
+This read-only check calls `GET /v1/models` without running a model or a data API. It prints the number of language models returned. HTTP 401 means authentication failed. Check the key in the same terminal before continuing.
+
+Save as `check.mjs` in `sdk/typescript` after building, then run `node check.mjs`.
+
+```js
+import { SandBase } from "./dist/index.js";
+
+const sb = new SandBase({ requestTimeoutMs: 30000 });
+const { data } = await sb.request("GET", "/v1/models");
+if (!Array.isArray(data)) throw new Error("Expected a model list");
+console.log(data.length, "available models");
+```
+
+## Optional live search
+
+[Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
+
+Save the following example as `example.mjs` in that directory, then run `node example.mjs`. In an existing TypeScript project, you can instead copy [`src/index.ts`](src/index.ts) to `sandbase.ts` and import `./sandbase.js` using your project's TypeScript build.
+
+For production, pin the repository to a reviewed commit. For other ways to use SandBase, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) or [CLI / MCP](https://github.com/sandbaseai/cli).
 
 ```js
 import { SandBase } from "./dist/index.js";
