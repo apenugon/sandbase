@@ -61,6 +61,24 @@ python3 examples/python/import_catalog.py --remote --free-only --type llm
 python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
 ```
 
+## 比较不同视频参数的价格
+
+打开[图生视频示例](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=image-to-video)，或在仓库根目录运行以下命令。
+
+```sh
+python3 examples/python/import_catalog.py --search 图生视频 --limit 3
+python3 examples/python/import_catalog.py --show alibaba/happy-horse/1.1/image-to-video --json
+```
+
+在第二条命令的输出里找到 `pricing.price_examples`，对照每组的 `params.duration`（时长）、`params.resolution`（分辨率）和 `usd`（美元）。例如，生成 3 秒的 480p 视频和生成更长、更高清的视频，费用可能不同。
+
+| 搜索结果字段 | 如何理解价格快照 |
+| --- | --- |
+| `usd_from`、`usd_to` | 样例参数中的最低和最高价格。其他参数的费用可能超出这个范围。 |
+| `usd_reference` | 参考估算值。请结合实际参数核对计价公式。 |
+| `usd_per_call` | 每次调用的价格。 |
+| `usd_per_million_tokens` | 每百万 token 的输入、输出价格，分别计费。 |
+
 ## 核对实时价格
 
 目录快照无法确认当前价格和可用性。[安装 CLI 并登录](https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#install)后，可以在终端运行以下命令。
