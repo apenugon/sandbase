@@ -36,6 +36,8 @@
 
 [在浏览器中搜索模型和 API](https://sandbaseai.github.io/cli/zh/catalog/)，按任务、厂商或 ID 筛选并比较价格快照。也可以打开本地 `catalog/index.json`，文件不会上传。
 
+试试[免费聊天模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm&free=1)或[网页搜索 API](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=web-search&type=api)。调整条件后，展开「生成筛选链接」即可分享。
+
 在仓库根目录用 Python 3.9 或更高版本运行以下命令。第一条查找 Exa 的网页搜索 API，第二条查看 exa/search 的参数与价格。两条命令都只读本地文件，无需联网，也不会产生费用。
 
 ```sh
