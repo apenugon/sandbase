@@ -10,9 +10,9 @@ Call 2 Stepfun models through SandBase with one API key: no separate account, on
 ## Quick start
 
 ```bash
-curl https://api.sandbase.ai/v1/run \
+curl https://api.sandbase.ai/v1/chat/completions \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stepfun/step-5"}'
+  -d '{"model": "stepfun/step-5", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

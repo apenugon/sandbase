@@ -110,6 +110,48 @@ class AssistantIndexTest(unittest.TestCase):
 
 
 class BrowseIndexTest(unittest.TestCase):
+    def test_platform_paths_and_example_payloads(self):
+        import shlex
+        import build_catalog
+        names = ["Minimax", "MiniMax", "minimax-2", "README", "CON"]
+        stems = build_catalog.platform_stems(names)
+        self.assertEqual(stems, build_catalog.platform_stems(reversed(names)))
+        self.assertEqual(stems["Minimax"], "minimax")
+        self.assertEqual(stems["minimax-2"], "minimax-2")
+        self.assertEqual(len(set(stems.values())), len(names))
+        self.assertNotIn("readme", stems.values())
+        self.assertNotIn("con", stems.values())
+        for kind, route, key in [("llm", "chat/completions", "messages"),
+                                 ("embedding", "embeddings", "input"), ("api", "run", "query")]:
+            value = "user's query " * 100
+            rec = {"type": kind, "name": "example/test", "examples": [{"input": {"query": value}}]}
+            endpoint, data = build_catalog.platform_request(rec)
+            self.assertEqual(endpoint, route)
+            arg, = shlex.split(data)
+            payload = json.loads(arg)
+            self.assertEqual(payload["model"], rec["name"])
+            self.assertTrue(payload[key])
+            if kind == "api":
+                self.assertEqual(payload[key], value)
+
+    def test_platform_index_reaches_every_model_once(self):
+        import shlex
+        root = ROOT / "docs/platforms"
+        pages = re.findall(r"\]\(([^/)]+\.md)\)", (root / "README.md").read_text())
+        self.assertEqual(len(pages), len(set(pages)))
+        names = []
+        for page in pages:
+            content = (root / page).read_text()
+            rows = re.findall(r"\[`([^`]+)`\]\(\.\./models/([^)]+)\)", content)
+            args = shlex.split(content.split("```bash\n", 1)[1].split("\n```", 1)[0])
+            body = json.loads(args[args.index("-d") + 1])
+            self.assertEqual(body["model"], rows[0][0], page)
+            for name, target in rows:
+                self.assertTrue((ROOT / "docs/models" / target).is_file(), target)
+                names.append(name)
+        index = json.loads((ROOT / "catalog/index.json").read_text())
+        self.assertCountEqual(names, [row["name"] for row in index["models"]])
+
     def test_browse_pages_cover_all_models_once(self):
         import tempfile
         from unittest.mock import patch
