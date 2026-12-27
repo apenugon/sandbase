@@ -16,6 +16,12 @@ python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 
 Look for `input_schema.required` and `input_schema.properties.query`. For Exa Search, `query` is a required string. Check `pricing` for the snapshot price. Reading the record never executes the search.
 
+You can also copy an “Inspect with CLI” link from the [catalog](https://sandbaseai.github.io/cli/catalog/) and paste it in quotes after `--show`. The script reads the model ID without opening the link.
+
+```sh
+python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect" --json
+```
+
 ## Read a record in your own Python code
 
 To locate a record, look up the exact API ID in [the index](../../catalog/index.json). Resolve its `record` path from the repository root. For example, a model ID ending in `:free` can have a filename ending in `~3Afree.json` so that Windows can check it out.

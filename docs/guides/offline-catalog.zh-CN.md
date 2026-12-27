@@ -15,6 +15,12 @@ python3 examples/python/import_catalog.py --show exa/search
 
 第一条命令可能同时列出 `exa/answer` 和 `exa/search`。要查看网页搜索的输入参数，选用后者。第二条命令中，星号标出必填项。
 
+从[在线目录](https://sandbaseai.github.io/cli/zh/catalog/)复制「用 CLI 查价」链接后，也可以直接粘贴到 `--show` 后。用引号包住完整链接。脚本只从链接提取型号，不会打开网页。
+
+```sh
+python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect" --json
+```
+
 ## 从 MCP 工具名读取完整 JSON
 
 如果客户端显示的是 `sandbase_exa_search`，可直接用这个别名查看同一条记录。
