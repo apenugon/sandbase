@@ -238,6 +238,15 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("one task at a time", self.invoke("--search", "图片放大 视频放大").stderr)
         self.assertIn("Remove --price-sort", self.invoke("--search", "图片放大", "--price-sort", "input").stderr)
 
+    def test_input_limits_keep_zero_exact_lengths_and_enum_types(self):
+        import runpy
+        limits = runpy.run_path(str(self.script))["input_limits"]
+        self.assertEqual(list(limits({"minimum": 0, "maximum": 10})), ["Value 0–10"])
+        self.assertEqual(list(limits({"minLength": 2, "maxLength": 2})), ["Characters = 2"])
+        self.assertEqual(list(limits({"minItems": 1})), ["Items ≥ 1"])
+        self.assertEqual(list(limits({"enum": [0, "0", False]})), ['Allowed values 0, "0", false'])
+        self.assertIn("99 total", next(limits({"enum": list(range(99))})))
+
     def test_input_types_preserve_object_constraints_and_union_types(self):
         import runpy
         describe = runpy.run_path(str(self.script))["input_type"]

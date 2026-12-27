@@ -232,6 +232,29 @@ def input_type(field, depth=0):
     return kind or "?"
 
 
+def input_limits(field):
+    for low, high, label in (("minimum", "maximum", "Value"),
+                             ("minLength", "maxLength", "Characters"),
+                             ("minItems", "maxItems", "Items")):
+        a, b = field.get(low), field.get(high)
+        if a is not None and b is not None:
+            yield f"{label} = {a}" if a == b else f"{label} {a}–{b}"
+        elif a is not None:
+            yield f"{label} ≥ {a}"
+        elif b is not None:
+            yield f"{label} ≤ {b}"
+    if field.get("format"):
+        yield "Format " + field["format"]
+    if field.get("pattern"):
+        yield "Pattern " + field["pattern"]
+    values = field.get("enum")
+    if isinstance(values, list) and values:
+        options = ", ".join(json.dumps(v, ensure_ascii=False) for v in values[:6])
+        if len(values) > 6:
+            options += f" … ({len(values)} total, use --json for all)"
+        yield "Allowed values " + options
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type")
@@ -329,7 +352,7 @@ def main():
                 choices = field.get("anyOf")
                 if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
                     line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
-                print(line)
+                print(" · ".join([line, *input_limits(field)]))
         if any(key in schema for key in ("oneOf", "anyOf", "allOf")):
             print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return
