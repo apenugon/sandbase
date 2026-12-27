@@ -1,6 +1,8 @@
-# SandBase api · `nasdaq/stock-earnings` to `oriane/youtube-profiles-search`
+# SandBase data APIs · `nasdaq/stock-earnings` to `oriane/youtube-profiles-search`
 
 Page 15 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-14.md) · [Next page](api-16.md)
+
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

@@ -1,6 +1,8 @@
-# SandBase video · `alibaba/flashvsr` to `kwaivgi/kling-video/o3/standard/reference-to-video`
+# SandBase video models · `alibaba/flashvsr` to `kwaivgi/kling-video/o3/standard/reference-to-video`
 
 Page 1 of 3 · [All video ranges](../INDEX.md#video) · [Next page](video-2.md)
+
+[Search all video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=video&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

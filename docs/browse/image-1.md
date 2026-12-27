@@ -1,6 +1,8 @@
-# SandBase image · `alibaba/qwen-image-2` to `midjourney/midjourney-v8.1/edit`
+# SandBase image models · `alibaba/qwen-image-2` to `midjourney/midjourney-v8.1/edit`
 
 Page 1 of 2 · [All image ranges](../INDEX.md#image) · [Next page](image-2.md)
+
+[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

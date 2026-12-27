@@ -1,6 +1,8 @@
-# SandBase api · `douyin/app-v3/one-video` to `douyin/search/search-suggest-v2`
+# SandBase data APIs · `douyin/app-v3/one-video` to `douyin/search/search-suggest-v2`
 
 Page 6 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-5.md) · [Next page](api-7.md)
+
+[Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call)
 
 Snapshot prices in USD. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 

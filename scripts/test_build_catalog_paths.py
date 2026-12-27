@@ -201,6 +201,17 @@ class BrowseIndexTest(unittest.TestCase):
         index = json.loads((ROOT / "catalog/index.json").read_text())
         self.assertCountEqual(names, [row["name"] for row in index["models"]])
 
+    def test_comparison_links_require_distinct_rates_in_one_unit(self):
+        from build_catalog import browser_links
+        rows = [{"name": "demo/a:free", "price": {"usd_per_million_tokens": {"input": 0, "output": 0}}},
+                {"name": "demo/b", "price": {"usd_per_million_tokens": {"input": 1, "output": 0}}},
+                {"name": "demo/c", "price": {"usd_per_call": 1}}]
+        links = browser_links("llm", rows)
+        self.assertIn("type=llm&free=1", links)
+        self.assertIn("type=llm&sort=input", links)
+        self.assertNotIn("sort=output", links)
+        self.assertNotIn("sort=call", links)
+
     def test_browse_pages_cover_all_models_once(self):
         import tempfile
         from unittest.mock import patch
@@ -216,6 +227,10 @@ class BrowseIndexTest(unittest.TestCase):
             for target in re.findall(r"\]\((browse/[^)]+\.md)\)", summary):
                 page = docs / target
                 text = page.read_text(encoding="utf-8")
+                kind = page.stem.rsplit("-", 1)[0]
+                route = f"https://sandbaseai.github.io/cli/catalog/#filters=type={kind}"
+                self.assertIn(f"]({route})", text)
+                self.assertIn(f"]({route})", summary)
                 self.assertIn("Snapshot prices in USD", text)
                 if "per 1M tok" in text:
                     self.assertIn("input / output per million tokens", text)

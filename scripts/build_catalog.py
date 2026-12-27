@@ -1012,6 +1012,32 @@ def browse_row(r: dict, model_paths: dict) -> str:
     return f"| [`{r['name']}`](../models/{model_paths[r['name']]}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |"
 
 
+BROWSE_TYPES = {
+    "api": "data APIs", "llm": "language models", "embedding": "embedding models",
+    "image": "image models", "audio": "audio models", "video": "video models",
+}
+
+
+def browser_links(kind, rows):
+    """Only offer comparisons with distinct prices in the same unit."""
+    url = "https://sandbaseai.github.io/cli/catalog/#filters=type=" + quote(kind, safe="")
+    label = BROWSE_TYPES.get(kind, kind)
+    links = [f"[Search all {label}]({url})"]
+    if any(row["name"].endswith(":free") for row in rows):
+        links.append(f"[Only IDs ending in `:free`]({url}&free=1)")
+    for unit, description in (("call", "per call"), ("input", "per 1M input tokens"),
+                              ("output", "per 1M output tokens")):
+        if unit == "call":
+            rates = (row["price"].get("usd_per_call") for row in rows)
+        elif kind in ("llm", "embedding"):
+            rates = ((row["price"].get("usd_per_million_tokens") or {}).get(unit) for row in rows)
+        else:
+            continue
+        if len({rate for rate in rates if type(rate) in (float, int) and rate >= 0}) >= 2:
+            links.append(f"[Compare USD {description}]({url}&sort={unit})")
+    return " · ".join(links)
+
+
 def write_browse_index(index: dict, model_paths: dict) -> None:
     """Keep GitHub previews small enough to display working links."""
     folder = OUT / "docs" / "browse"
@@ -1020,9 +1046,10 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
     for row in index["models"]:
         by_type[row["type"]].append(row)
     lines = [
-        "# SandBase capability index", "",
+        "# SandBase model and API catalog", "",
         f"{len(index['models'])} capabilities · generated {index['generated_at']}", "",
-        "Choose a type, then a range of model IDs. Each entry links to its parameters, prices and examples.", "",
+        "Search by task or browse a range of IDs for parameters, prices and code examples.", "",
+        "[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · "
         "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
         "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
     ]
@@ -1030,7 +1057,8 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
     size = 150
     for t, rows in by_type.items():
         slug = safe_model_component(t)
-        lines += ["", f"## {t}", ""]
+        search = browser_links(t, rows)
+        lines += ["", f"## {t}", "", search, ""]
         pages = [rows[i:i + size] for i in range(0, len(rows), size)]
         for number, page in enumerate(pages, 1):
             span = f"`{page[0]['name']}` to `{page[-1]['name']}`"
@@ -1051,7 +1079,7 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
                 legend.append("~ marks a reference price.")
             legend.append("[Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.")
             content = [
-                f"# SandBase {t} · {span}", "", links, "",
+                f"# SandBase {BROWSE_TYPES.get(t, t)} · {span}", "", links, "", search, "",
                 " ".join(legend), "",
                 "[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)", "",
                 "| name | price (USD) | modes | description |", "|---|---|---|---|",
