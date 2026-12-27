@@ -8,10 +8,11 @@ From the repository root, inspect a web search API without a key or network acce
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
-Chinese task searches also work offline. Try 生成图片 (generate images), 图片转视频 (image to video) or 语音转文本 (transcription). 图片放大 limits upscaling to images and 视频放大 to video. Add a vendor after a space.
+Use `speech to text` for transcription and `text to speech` for spoken audio. Chinese task searches also work offline. Try 生成图片 (generate images), 图片转视频 (image to video) or 语音转文本 (transcription). 图片放大 limits upscaling to images and 视频放大 to video. Add a vendor after a space.
 
 ```sh
 python3 examples/python/import_catalog.py --search "图片放大 topaz" --limit 3
+python3 examples/python/import_catalog.py --search "speech to text" --limit 3
 ```
 
 To see parameter types, examples and pricing together, use the MCP tool name from the client guide. This prints one JSON document with no extra summary lines.
