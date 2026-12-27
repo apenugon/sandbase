@@ -48,9 +48,11 @@ class SandBaseError(RuntimeError):
 
 class SandBase:
     def __init__(self, api_key: str | None = None, base_url: str | None = None, timeout: float = 300):
-        self.api_key = api_key or os.environ.get("SANDBASE_API_KEY")
+        self.api_key = (api_key or os.environ.get("SANDBASE_API_KEY") or "").strip()
         if not self.api_key:
             raise SandBaseError("missing API key: pass api_key or set SANDBASE_API_KEY")
+        if not re.fullmatch(r"[!-~]+", self.api_key):
+            raise SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix.")
         self.base_url = (base_url or os.environ.get("SANDBASE_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
         self.timeout = timeout
 

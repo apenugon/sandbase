@@ -5,7 +5,9 @@ No dependencies beyond the standard library. Go 1.21+.
 ```bash
 # In a new project, first run: go mod init example.com/my-sandbase-app
 go get github.com/sandbaseai/sandbase/sdk/go
-export SANDBASE_API_KEY=sk-...
+# Bash
+read -rs -p "SandBase API key: " SANDBASE_API_KEY
+export SANDBASE_API_KEY
 ```
 
 [Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.

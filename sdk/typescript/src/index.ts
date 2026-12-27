@@ -66,8 +66,10 @@ export class SandBase {
   private readonly requestTimeoutMs: number;
 
   constructor(opts: ClientOptions = {}) {
-    const key = opts.apiKey ?? env("SANDBASE_API_KEY");
+    const key = (opts.apiKey ?? env("SANDBASE_API_KEY"))?.trim();
     if (!key) throw new SandBaseError("missing API key: pass apiKey or set SANDBASE_API_KEY");
+    if (!/^[!-~]+$/.test(key))
+      throw new SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix.");
     this.apiKey = key;
     this.baseUrl = (opts.baseUrl ?? env("SANDBASE_BASE_URL") ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.fetchImpl = opts.fetch ?? fetch;
