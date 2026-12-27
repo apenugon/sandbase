@@ -64,6 +64,16 @@ Pass an exact `:free` ID from the listing to `--show` to fetch its schema via th
 python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
 ```
 
+## Estimate the cost of a text request
+
+[Open the text cost calculator](https://sandbaseai.github.io/cli/text-cost/) or run this command locally. Both counts are in tokens.
+
+```sh
+python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --output 1000
+```
+
+The script uses `catalog/text-prices.json`. Input length selects the tier for the whole request. Multiply each token count by its corresponding rate, add both costs and divide by one million. This uncached text estimate excludes images, separately priced reasoning, caching and account adjustments. Unknown prices and unsupported formulas are omitted.
+
 ## Compare prices in the same unit
 
 [Browse web search APIs by price per call](https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api&sort=call) or sort the local snapshot.

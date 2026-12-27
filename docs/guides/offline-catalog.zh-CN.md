@@ -82,6 +82,16 @@ python3 examples/python/import_catalog.py --type llm --price-sort output --limit
 
 用 `call` 比较每次调用单价，用 `input` 或 `output` 比较每百万输入或输出 token 的单价。先按单价升序排列，再应用 `--limit`。单价相同时保留原有顺序。缺少所选单价的记录会被排除，示例价格、参考估算和账户配额不参与排序。只比较输出价格无法确定整次请求的费用。
 
+## 估算单次文本请求费用
+
+[打开文本费用计算器](https://sandbaseai.github.io/cli/zh/text-cost/)或在本地运行以下命令。输入和输出都是 token 数。
+
+```sh
+python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --output 1000
+```
+
+脚本使用 `catalog/text-prices.json`。先按输入长度选择档位，再用该档位的输入和输出单价分别乘以 token 数，合计后除以一百万。按无缓存的纯文本计算，不含图片、单独计费的推理、缓存或账户调整。缺少报价或无法识别公式时不提供估算。
+
 ## 比较不同视频参数的价格
 
 打开[图生视频示例](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=image-to-video)，或在仓库根目录运行以下命令。
