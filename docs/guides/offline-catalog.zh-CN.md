@@ -71,6 +71,17 @@ python3 examples/python/import_catalog.py --remote --free-only --type llm
 python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
 ```
 
+## 按相同计价单位比价
+
+[按每次调用价格查看网页搜索 API](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=web-search&type=api&sort=call)，也可以在本地排序。
+
+```sh
+python3 examples/python/import_catalog.py --search web-search --type api --price-sort call --limit 5
+python3 examples/python/import_catalog.py --type llm --price-sort output --limit 5
+```
+
+用 `call` 比较每次调用单价，用 `input` 或 `output` 比较每百万输入或输出 token 的单价。先按单价升序排列，再应用 `--limit`。单价相同时保留原有顺序。缺少所选单价的记录会被排除，示例价格、参考估算和账户配额不参与排序。只比较输出价格无法确定整次请求的费用。
+
 ## 比较不同视频参数的价格
 
 打开[图生视频示例](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=image-to-video)，或在仓库根目录运行以下命令。

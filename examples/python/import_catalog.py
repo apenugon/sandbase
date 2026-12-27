@@ -13,6 +13,7 @@ import difflib
 import gzip
 import http.client
 import json
+import math
 import sys
 import time
 import urllib.parse
@@ -105,6 +106,18 @@ def read_catalog(path, remote, parser):
         parser.error(f"Cannot read {path}: {exc}. {tip}")
 
 
+PRICE_UNITS = ("call", "input", "output")
+
+
+def unit_price(row, unit):
+    price = row.get("price") or {}
+    tokens = price.get("usd_per_million_tokens") or {}
+    value = price.get("usd_per_call") if unit == "call" else tokens.get(unit)
+    if type(value) in (int, float) and 0 <= value and math.isfinite(value):
+        return value
+    return None
+
+
 def shared_filters(link, parser):
     """Read the fragment produced by the public catalog without fetching the URL."""
     error = "Expected a SandBase catalog filter link with valid search conditions."
@@ -114,24 +127,28 @@ def shared_filters(link, parser):
                 or url.path not in ("/cli/catalog/", "/cli/zh/catalog/")
                 or not url.fragment.startswith("filters=")):
             parser.error(error)
-        fields = urllib.parse.parse_qs(url.fragment[8:], keep_blank_values=True, max_num_fields=3)
+        fields = urllib.parse.parse_qs(url.fragment[8:], keep_blank_values=True, max_num_fields=4)
     except ValueError:
         parser.error(error)
-    if any(key not in {"q", "type", "free"} or len(values) != 1 for key, values in fields.items()):
+    if any(key not in {"q", "type", "free", "sort"} or len(values) != 1 for key, values in fields.items()):
         parser.error(error)
     query = fields.get("q", [""])[0]
     kind = fields.get("type", [""])[0]
+    sort = fields.get("sort", [None])[0]
     free = fields.get("free", [None])[0]
-    if (len(query.encode("utf-16-le")) > 512 or not (query.strip() or kind or free)
+    if (len(query.encode("utf-16-le")) > 512 or not (query.strip() or kind or free or sort)
+            or (sort is not None and sort not in PRICE_UNITS)
             or kind not in {"", "llm", "api", "image", "audio", "video", "embedding"}
             or free not in (None, "1")):
         parser.error(error)
-    return query.strip() or None, kind or None, free == "1"
+    return query.strip() or None, kind or None, free == "1", sort
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type")
+    ap.add_argument("--price-sort", choices=PRICE_UNITS,
+                    help="lowest USD per call or per million input/output tokens first, matching units only")
     ap.add_argument("--search", help="paste a SandBase filter link or match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
@@ -143,13 +160,18 @@ def main():
     if a.search and "://" in a.search:
         if a.show is not None:
             ap.error("Use --search for a catalog filter link or --show for a single model.")
-        a.search, kind, free = shared_filters(a.search, ap)
+        a.search, kind, free, sort = shared_filters(a.search, ap)
+        if sort and a.price_sort and sort != a.price_sort:
+            ap.error("--price-sort conflicts with the shared filter.")
+        a.price_sort = sort or a.price_sort
         if a.type and kind and a.type != kind:
             ap.error("--type conflicts with the shared filter. Remove --type or edit the link.")
         a.type = kind or a.type
         a.free_only = a.free_only or free
 
     if a.show is not None:
+        if a.price_sort:
+            ap.error("--price-sort is for listings and searches, not --show.")
         a.show = a.show.strip()
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
@@ -257,9 +279,18 @@ def main():
             if score is not None:
                 groups[score].append(row)
         rows = [row for group in groups for row in group]
+    if a.price_sort:
+        priced = [(unit_price(row, a.price_sort), row) for row in rows]
+        comparable = [(price, row) for price, row in priced if price is not None]
+        rows = [row for _, row in sorted(comparable, key=lambda pair: pair[0])]
+        unit = "call" if a.price_sort == "call" else f"million {a.price_sort} tokens"
+        print(f"Lowest USD per {unit} first. Excluded {len(priced) - len(rows)} without this unit price.",
+              file=sys.stderr)
     if not rows:
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
         tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
+        if a.price_sort:
+            tip = "Try another price unit or remove --price-sort."
         scope = "Free index" if subset else "Catalog"
         print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
     label = "free IDs" if subset else "capabilities"
