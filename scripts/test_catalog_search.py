@@ -214,6 +214,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("exa/search", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--type", "api", "--search", "文生图").stdout)
 
+    def test_web_search_phrases_respect_type_filter(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][1]["tags"] = ["web-search"]
+        path.write_text(json.dumps(data))
+        for query in ("搜网页", "搜索网页", "联网搜索", "搜网页 Example"):
+            result = self.invoke("--search", query)
+            self.assertIn("exa/search", result.stdout, query)
+            self.assertNotIn("demo/tool", result.stdout, query)
+        self.assertNotIn("exa/search", self.invoke("--search", "搜网页", "--type", "image").stdout)
+
     def test_spoken_audio_and_transcription_have_opposite_directions(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
