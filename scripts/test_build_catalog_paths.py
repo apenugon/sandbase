@@ -215,12 +215,28 @@ class RequiredInputsTest(unittest.TestCase):
             if "cookie" in body:
                 self.assertIn("Private session data", section.split("```bash", 1)[0])
 
+    def test_alternative_inputs_remain_grouped(self):
+        from build_catalog import input_rules
+        rule = input_rules({"anyOf": [{"required": ["prompt", "image"]}, {"required": ["draft_id"]}]})[0]
+        self.assertIn("prompt + image or draft_id", rule["en"])
+        self.assertIn("prompt + image 或 draft_id", rule["zh"])
+        self.assertEqual(input_rules({"anyOf": [{"required": ["x"], "not": {}}]}), [])
+
     def test_index_matches_record_requirements(self):
+        from build_catalog import input_rules
         index = json.loads((ROOT / "catalog/index.json").read_text())
         for row in index["models"]:
             record = json.loads((ROOT / row["record"]).read_text())
             required = (record.get("input_schema") or {}).get("required") or None
             self.assertEqual(row.get("required_inputs"), required, row["name"])
+            rules = input_rules(record.get("input_schema") or {})
+            self.assertEqual(row.get("input_rules", []), rules, row["name"])
+            if rules:
+                doc = (ROOT / row["record"].replace("catalog/", "docs/", 1)).with_suffix(".md")
+                quickstart = doc.read_text().split("## Call it", 1)[1].split("```bash", 1)[0]
+                for rule in rules:
+                    self.assertIn(rule["en"], quickstart)
+                    self.assertTrue(rule["zh"])
 
 
 class AssistantIndexTest(unittest.TestCase):

@@ -36,6 +36,10 @@ Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
 
+**Input combinations**
+
+- Only set dynamic_range with resolution=4k.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**

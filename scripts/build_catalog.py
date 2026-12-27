@@ -465,10 +465,59 @@ def attach_price_examples(records: dict[str, dict]):
             records[name]["pricing"]["price_examples"] = rows[:48]
 
 
+def input_rules(schema: dict) -> list[dict]:
+    """Summarize recognized conditions only. Keep the JSON schema authoritative."""
+    rules = []
+
+    def add(en, zh):
+        rules.append({"en": en, "zh": zh})
+
+    groups = schema.get("anyOf") or []
+    if groups and all(group.get("required") and set(group) == {"required"} for group in groups):
+        choices = [" + ".join(group["required"]) for group in groups]
+        add("Use at least one of these input groups: " + " or ".join(choices) + ".",
+            "至少提供一组参数：" + " 或 ".join(choices) + "。")
+    elif groups == [{"required": [key], "properties": {key: {"minItems": 1}}}
+                    for key in ("images", "videos", "audios")]:
+        add("Provide at least one nonempty array: images, videos or audios.",
+            "images、videos、audios 中至少一个数组不能为空。")
+
+    frames = [{"required": ["image"]}, {"required": ["end_image"]}]
+    for clause in schema.get("allOf") or []:
+        condition = clause.get("if", {})
+        then = clause.get("then", {})
+        version = condition.get("properties", {}).get("version", {}).get("const")
+        resolutions = then.get("properties", {}).get("resolution", {}).get("enum")
+        if version and resolutions and condition.get("properties") == {"version": {"const": version}}:
+            values = ", ".join(resolutions)
+            default = not condition.get("required")
+            add(f"With version {version}" + (" or no version" if default else "") + f", resolution must be one of {values} if set.",
+                f"version 为 {version}" + (" 或省略时" if default else " 时") + f"，resolution 仅可选 {values}。")
+        if clause.get("not") == {"required": ["speed", "quality"],
+                                 "properties": {"speed": {"const": "draft"}, "quality": {"const": "hd"}}}:
+            add("Do not combine speed=draft with quality=hd.", "speed=draft 和 quality=hd 不能同时使用。")
+        if condition == {"anyOf": frames} and then.get("properties") == {
+                key: {"maxItems": 0} for key in ("audios", "images", "videos")}:
+            add("With image or end_image, omit images, videos and audios or leave those arrays empty.",
+                "传入 image 或 end_image 时，请省略 images、videos 和 audios，或使用空数组。")
+        if condition == {"required": ["resolution"], "properties": {"resolution": {"const": "4k"}}}:
+            if clause.get("else") == {"not": {"required": ["dynamic_range"]}}:
+                add("Only set dynamic_range with resolution=4k.", "仅 resolution=4k 时可设置 dynamic_range。")
+            if then.get("not") == {"anyOf": frames}:
+                add("At 4k, omit image and end_image.", "分辨率为 4k 时，请省略 image 和 end_image。")
+            if then.get("properties", {}).get("output_format") == {"enum": ["mp4"]}:
+                add("At 4k, use mp4 if setting output_format.", "分辨率为 4k 时，output_format 仅可选 mp4。")
+    return rules
+
+
 def required_summary(record: dict) -> dict:
     """Only expose explicitly required top-level inputs, never infer optionality."""
     required = (record.get("input_schema") or {}).get("required")
-    return {"required_inputs": required} if required else {}
+    summary = {"required_inputs": required} if required else {}
+    rules = input_rules(record.get("input_schema") or {})
+    if rules:
+        summary["input_rules"] = rules
+    return summary
 
 
 def price_summary(p: dict) -> dict:
@@ -667,6 +716,15 @@ def snippets_run(name: str, body: dict) -> list[str]:
         notes.extend(["**Private session data required.** This request sends an account cookie to the API. "
                       "Keep real cookies out of saved examples, shell history, chats and issues. "
                       "Skip this call if you only want to inspect the schema.", ""])
+    elif name == "google-maps/contributor-reviews" and "contributor_id" in placeholders:
+        notes.extend(["Replace `<contributor_id>` with the 10–32 digits from the Google Maps contributor URL. "
+                      "Keep the quotes and omit the rest of the URL.", ""])
+    elif name == "tripadvisor/place" and "place_id" in placeholders:
+        notes.extend(["Replace `<place_id>` with a positive place ID from a [Tripadvisor search result](search.md#call-it). "
+                      "Keep the digits in quotes and omit any leading zeros.", ""])
+    elif name == "youtube/web-v2/video-captions-result" and "job_id" in placeholders:
+        notes.extend(["Replace `<job_id>` with the job ID from [caption extraction](video-captions.md#call-it). "
+                      "Use the returned letters, digits, underscores and hyphens. Do not include the angle brackets.", ""])
     elif placeholders and not notes:
         fields = ", ".join(f"`<{k}>`" for k in placeholders)
         notes.extend([f"Replace {fields} with your own values before running any example. "
@@ -929,6 +987,9 @@ def render_md(rec: dict, platform: str) -> str:
               "[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and "
               "[check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. "
               "Choose one example. Live calls may use quota or credits.", ""]
+    rules = input_rules(rec.get("input_schema") or {})
+    if rules:
+        lines += ["**Input combinations**", ""] + ["- " + rule["en"] for rule in rules] + [""]
     if rec["type"] == "llm":
         lines += snippets_llm(n)
         if rec.get("capabilities"):
