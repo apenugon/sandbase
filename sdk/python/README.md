@@ -11,6 +11,18 @@ source .venv/bin/activate
 python3 -m pip install ./sdk/python
 ```
 
+On Windows, run these commands in PowerShell from a new directory with Git and the Python launcher installed. If you already cloned the repository, start at `py -3 -m venv .venv` from the repository root.
+
+```powershell
+git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
+cd sandbase
+git sparse-checkout set sdk/python
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install ./sdk/python
+```
+
+In Windows PowerShell, [set and verify the key at a masked prompt](https://sandbaseai.github.io/cli/api-key/#powershell). Keep this terminal open for the examples below.
+
 In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
 
 ```bash
@@ -21,7 +33,7 @@ printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n'
 
 This read-only check calls `GET /v1/models` without running a model or a data API. It prints the number of language models returned. HTTP 401 means authentication failed. Check the key in the same terminal before continuing.
 
-Run `python3` in the activated environment, then paste this example.
+Run `.\.venv\Scripts\python.exe` in Windows PowerShell or `python3` in the activated environment on macOS or Linux, then paste this example.
 
 ```python
 from sandbase import SandBase
@@ -43,7 +55,7 @@ Reuse `sb` in the same Python session.
 ```python
 # Any capability, sync or async: run() returns the finished result
 r = sb.run("exa/search", query="AI agents", numResults=3)
-print(r.get("output", r.get("outputs")))
+print(r["output"] if r.get("output") is not None else r.get("outputs", r))
 ```
 
 ### Optional video generation
