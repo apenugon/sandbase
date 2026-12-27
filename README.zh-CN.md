@@ -22,6 +22,8 @@
 
 ## 从这里开始
 
+**免安装试用，无需 API Key。** [搜索模型和 API](https://sandbaseai.github.io/cli/zh/catalog/)，或[估算 Qwen 文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000)。试着把输入从 32,000 改为 8,000 个 token，比较两次估算。计算使用价格快照，不会发送模型请求。
+
 | 使用方式 | 入口 |
 |---|---|
 | **在平台上使用** | [Quick Start：网页操作](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
