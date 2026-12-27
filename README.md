@@ -39,6 +39,8 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 ### Try the catalog without an API key
 
+[Search models and APIs in your browser](https://sandbaseai.github.io/cli/catalog/) by task, vendor or ID. Compare snapshot prices or open a local `catalog/index.json` without uploading it.
+
 From the repository root, use Python 3.9+ to find Exa web search APIs and inspect exa/search. Both commands read local files without making network requests or incurring charges.
 
 ```sh

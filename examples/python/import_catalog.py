@@ -111,7 +111,7 @@ def main():
     if a.search is not None and not words:
         ap.error("--search needs at least one word")
     # Split only known tasks so a literal ID containing "free" stays searchable.
-    free_only = a.free_only
+    free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
     for i, word in enumerate(words):
         if word.startswith("免费") and word[2:] in TASK_ALIASES:

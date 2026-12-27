@@ -1050,6 +1050,8 @@ def write_llms_txt(index: dict) -> None:
         "with `GET /v1/run/{id}`. LLMs: OpenAI-compatible `/v1/chat/completions` and `/v1/responses`, Anthropic `/v1/messages`.",
         "",
         "## Catalog",
+        "- [Search by task, vendor or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)",
+        f"- [Preview a free chat request]({raw}/docs/guides/free-chat.md) · [免费模型排错]({raw}/docs/guides/free-chat.zh-CN.md). Preserve the exact `:free` suffix. Live requests can consume quota.",
         f"- [catalog/index.json]({raw}/catalog/index.json): every capability with type, modes, endpoint and price summary",
         f"- Use the repository-relative `record` path from each index row. Keep `name` unchanged for API calls. Example ({raw}/catalog/models/openai/gpt-image-2.5-flare.json): input JSON Schema, output, modes, pricing, examples",
         f"- [openapi/sandbase.openapi.json]({raw}/openapi/sandbase.openapi.json): OpenAPI 3.1",

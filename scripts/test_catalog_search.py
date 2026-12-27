@@ -84,7 +84,7 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][1].update(name="demo/chat:free", type="llm")
         path.write_text(json.dumps(data))
         for query in ("免费模型", "免费", "免费模型 demo", "free models", ":free",
-                      "免费聊天", "免费对话模型", "免费 聊天", "free chat", "demo free models"):
+                      "demo/chat:free", "免费聊天", "免费对话模型", "免费 聊天", "free chat", "demo free models"):
             result = self.invoke("--search", query)
             self.assertEqual(result.returncode, 0)
             self.assertIn("demo/chat:free ", result.stdout)
