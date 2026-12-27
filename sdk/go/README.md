@@ -10,6 +10,8 @@ go get github.com/sandbaseai/sandbase/sdk/go@v0.2.0
 
 Upgrading from v0.1.0? Use keyed `sandbase.Error` literals. HTTP error messages and JSON now omit the raw body. See [error handling](#diagnose-an-http-failure) for the new fields. A run with status `timeout` now returns an error.
 
+In Windows PowerShell, [set and verify the key at a masked prompt](https://sandbaseai.github.io/cli/api-key/#powershell). Keep this terminal open for the examples below.
+
 In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Start your program from this terminal.
 
 ```bash

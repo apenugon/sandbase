@@ -1,0 +1,28 @@
+name: Python Windows quickstart
+on:
+  pull_request:
+    paths:
+      - 'sdk/python/**'
+      - '.github/workflows/python-windows.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sdk/python
+          persist-credentials: false
+      - name: Install from the PowerShell guide and check the installed module
+        shell: pwsh
+        run: |
+          $doc = Get-Content sdk/python/README.md -Raw -Encoding UTF8
+          $block = ($doc -split '```powershell\r?\n')[1] -split '```' | Select-Object -First 1
+          $commands = $block.Trim() -split '\r?\n' | Select-Object -Skip 3
+          if ($commands.Count -ne 2) { throw 'Expected virtual environment and install commands' }
+          foreach ($line in $commands) {
+            & ([scriptblock]::Create($line))
+            if ($LASTEXITCODE) { throw 'Installation failed' }
+          }
+          .\.venv\Scripts\python.exe -I -c "from sandbase import SandBase; assert callable(SandBase)"
