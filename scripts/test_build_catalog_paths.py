@@ -28,6 +28,20 @@ def assert_windows_safe(test: unittest.TestCase, relative_path: str) -> None:
         test.assertNotIn(component.split(".", 1)[0].upper(), WINDOWS_RESERVED, component)
 
 
+class CatalogPriceTests(unittest.TestCase):
+    def test_constant_media_fee_takes_precedence_over_token_placeholders(self):
+        from build_catalog import pricing_of, price_summary, price_line
+        card = dict(prompt_token_price="0", completion_token_price="0", price_formula="0.04", base_price="0.04")
+        price, _ = pricing_of(dict(type="audio", model_card=card))
+        self.assertEqual(price["model"], "formula")
+        self.assertNotIn("usd_per_million_tokens", price_summary(price))
+        self.assertEqual(price_line(price), "$0.04 per run")
+        for kind, changes in [("llm", {}), ("embedding", {"prompt_token_price": "0.1"}),
+                              ("audio", {"completion_token_price": "1"}), ("audio", {"price_formula": "0"})]:
+            other, _ = pricing_of(dict(type=kind, model_card={**card, **changes}))
+            self.assertIn("per_million_tokens", other)
+
+
 class ModelPathTests(unittest.TestCase):
     def test_encodes_windows_forbidden_characters_and_escape_marker(self):
         self.assertEqual(model_file_stem("deepseek/model:free"), "deepseek/model~3Afree")

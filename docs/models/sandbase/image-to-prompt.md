@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/sandbase.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase%2Fimage-to-prompt#inspect)
 
-**Price:** from $0.003 per run, depending on parameters · **Modes:** sync
+**Price:** $0.003 per run · **Modes:** sync
 
 Turn a picture into a text-to-image prompt and a negative prompt, written for Midjourney, Stable Diffusion or plain natural language.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.003 |
-
-Formula: `0.003`
+- **$0.003 per run** (USD)
+- Formula: `0.003`
 
 ## Call it
 

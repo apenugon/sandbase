@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/alibaba.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fqwen-image-2#inspect)
 
-**Price:** from $0.035 per run, depending on parameters · **Modes:** async
+**Price:** $0.035 per run · **Modes:** async
 
 Alibaba Qwen Image 2 text-to-image model with high-quality generation and configurable output format.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.035 |
-
-Formula: `0.035`
+- **$0.035 per run** (USD)
+- Formula: `0.035`
 
 ## Call it
 

@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../../docs/platforms/mureka.md) · [Browse by type](../../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F9.5%2Fsong%2Fremix#inspect)
 
-**Price:** from $0.5 per run, depending on parameters · **Modes:** async
+**Price:** $0.5 per run · **Modes:** async
 
 Mureka 9.5 Song Remix re-arranges a Mureka song or uploaded audio into a new style using complete lyrics and a prompt for genre, mood, instrumentation and vocal gender.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.5 |
-
-Formula: `0.5`
+- **$0.5 per run** (USD)
+- Formula: `0.5`
 
 ## Call it
 

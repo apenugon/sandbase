@@ -4,13 +4,14 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Flyria-4#inspect)
 
-**Price:** $0 input / $0 output per 1M tokens · **Modes:** async
+**Price:** $0.1 per run · **Modes:** async
 
 Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45 seconds to 5 minutes, with verses, choruses, bridges, vocals and lyrics, as 48 kHz stereo audio from a text prompt.
 
 ## Pricing
 
-- Input **$0** / output **$0** per 1M tokens (USD)
+- **$0.1 per run** (USD)
+- Formula: `0.10`
 
 ## Call it
 

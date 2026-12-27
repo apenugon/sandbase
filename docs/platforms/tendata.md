@@ -4,7 +4,7 @@ Call 12 Tendata endpoints through SandBase with one API key: no separate account
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`tendata/company/search`](../models/tendata/company/search.md) | Fuzzy-match a company name to trade company IDs, optionally filtered by ISO3 country code, for use in other customs trade queries. | from $0 per run, depending on parameters |
+| [`tendata/company/search`](../models/tendata/company/search.md) | Fuzzy-match a company name to trade company IDs, optionally filtered by ISO3 country code, for use in other customs trade queries. | $0 per run |
 | [`tendata/trade/destination-countries`](../models/tendata/trade/destination-countries.md) | Break down the customs records that match a trade query by destination country, with weight, USD value and shipment count for each country. | about $0.016 per call |
 | [`tendata/trade/exporter-names`](../models/tendata/trade/exporter-names.md) | List the names of exporters that match a customs trade query, without aggregates, as a low-cost way to build a supplier list. | about $0.0016 per call |
 | [`tendata/trade/exporters`](../models/tendata/trade/exporters.md) | Rank exporters that match a customs trade query (HS code, product, countries, ports, date window), with aggregated weight, USD value and… | about $0.019 per call |
@@ -14,7 +14,7 @@ Call 12 Tendata endpoints through SandBase with one API key: no separate account
 | [`tendata/trade/importers`](../models/tendata/trade/importers.md) | Rank importers that match a customs trade query (HS code, product, countries, ports, date window), with aggregated weight, USD value and… | about $0.019 per call |
 | [`tendata/trade/importers-summary`](../models/tendata/trade/importers-summary.md) | Get one aggregate summary of the importers that match a customs trade query: importer count, total weight, USD value and shipments. | about $0.064 per call |
 | [`tendata/trade/origin-countries`](../models/tendata/trade/origin-countries.md) | Break down the customs records that match a trade query by country of origin, with weight, USD value and shipment count for each country. | about $0.016 per call |
-| [`tendata/trade/record-count`](../models/tendata/trade/record-count.md) | Count the customs records that match a trade query before paying for rows, to check that filters are narrow enough. | from $0 per run, depending on parameters |
+| [`tendata/trade/record-count`](../models/tendata/trade/record-count.md) | Count the customs records that match a trade query before paying for rows, to check that filters are narrow enough. | $0 per run |
 | [`tendata/trade/volume-trend`](../models/tendata/trade/volume-trend.md) | Get the weight, USD value and shipment count of the customs records that match a trade query for each month or year in the date window. | about $0.019 per call |
 
 ## Quick start

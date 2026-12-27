@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq2%2Freference-to-image#inspect)
 
-**Price:** from $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.1 per run · **Modes:** async
 
 Vidu Q2 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a text prompt.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.1 |
-
-Formula: `0.10`
+- **$0.1 per run** (USD)
+- Formula: `0.10`
 
 ## Call it
 

@@ -60,6 +60,7 @@ class CatalogSearchTest(unittest.TestCase):
             {"usd_per_million_tokens": {"input": 1, "output": 3}},
             {"usd_per_million_tokens": {"input": 2, "output": 0}},
             {"usd_per_call": False}, {"usd_per_call": -1},
+            {"usd_per_million_tokens": {"input": 0, "output": 0}, "usd_from": 0.04, "usd_to": 0.04},
         ]
         data["models"] = [dict(data["models"][0], name=f"demo/{i}", price=price)
                           for i, price in enumerate(prices)]

@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F8%2Ftrack#inspect)
 
-**Price:** from $0.09 per run, depending on parameters · **Modes:** async
+**Price:** $0.09 per run · **Modes:** async
 
 Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song or uploaded audio.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.09 |
-
-Formula: `0.09`
+- **$0.09 per run** (USD)
+- Formula: `0.09`
 
 ## Call it
 

@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v8.2%2Fremix#inspect)
 
-**Price:** from $0.133 per run, depending on parameters · **Modes:** async
+**Price:** $0.133 per run · **Modes:** async
 
 Midjourney V8.2 Remix reinterprets one image from an earlier Midjourney V8.2 prediction with a new prompt.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.133 |
-
-Formula: `0.133`
+- **$0.133 per run** (USD)
+- Formula: `0.133`
 
 ## Call it
 

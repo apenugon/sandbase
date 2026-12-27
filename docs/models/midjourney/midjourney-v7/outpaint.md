@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/midjourney.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=midjourney%2Fmidjourney-v7%2Foutpaint#inspect)
 
-**Price:** from $0.089 per run, depending on parameters · **Modes:** async
+**Price:** $0.089 per run · **Modes:** async
 
 Midjourney V7 Outpaint zooms out from one image of an earlier Midjourney V7 prediction and fills in the surroundings.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.089 |
-
-Formula: `0.089`
+- **$0.089 per run** (USD)
+- Formula: `0.089`
 
 ## Call it
 

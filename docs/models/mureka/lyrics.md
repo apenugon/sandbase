@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/mureka.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2Flyrics#inspect)
 
-**Price:** from $0.009 per run, depending on parameters · **Modes:** async
+**Price:** $0.009 per run · **Modes:** async
 
 Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.009 |
-
-Formula: `0.009`
+- **$0.009 per run** (USD)
+- Formula: `0.009`
 
 ## Call it
 

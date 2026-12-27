@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/google.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=google%2Flyria-2#inspect)
 
-**Price:** from $0.1 per run, depending on parameters · **Modes:** async
+**Price:** $0.1 per run · **Modes:** async
 
 Lyria 2 is Google's text-to-music model that generates a 30-second instrumental track as 48 kHz WAV audio from a description of genre, mood, instruments, and tempo.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.1 |
-
-Formula: `0.10`
+- **$0.1 per run** (USD)
+- Formula: `0.10`
 
 ## Call it
 

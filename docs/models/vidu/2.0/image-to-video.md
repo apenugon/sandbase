@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2F2.0%2Fimage-to-video#inspect)
 
-**Price:** from $0.3 per run, depending on parameters · **Modes:** async
+**Price:** $0.3 per run · **Modes:** async
 
 Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion strength.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.3 |
-
-Formula: `0.30`
+- **$0.3 per run** (USD)
+- Formula: `0.30`
 
 ## Call it
 

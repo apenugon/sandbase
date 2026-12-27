@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/mureka.md) · [Browse by type](../../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mureka%2F9%2Finstrumental#inspect)
 
-**Price:** from $0.045 per run, depending on parameters · **Modes:** async
+**Price:** $0.045 per run · **Modes:** async
 
 Mureka 9 Instrumental generates instrumental music without vocals from a text description or from an uploaded instrumental reference.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.045 |
-
-Formula: `0.045`
+- **$0.045 per run** (USD)
+- Formula: `0.045`
 
 ## Call it
 

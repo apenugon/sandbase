@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/microsoft.md) · [Browse by type](../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-image-2.5-pro%2Fedit#inspect)
 
-**Price:** from $0.29 per run, depending on parameters · **Modes:** async
+**Price:** $0.29 per run · **Modes:** async
 
 Mai Image 2.5 Pro Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.29 |
-
-Formula: `0.29`
+- **$0.29 per run** (USD)
+- Formula: `0.29`
 
 ## Call it
 

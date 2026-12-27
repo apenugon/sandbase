@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../docs/platforms/vidu.md) · [Browse by type](../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=vidu%2Fq1%2Freference-to-video#inspect)
 
-**Price:** from $0.4 per run, depending on parameters · **Modes:** async
+**Price:** $0.4 per run · **Modes:** async
 
 Vidu Q1 reference-to-video generates a 5 second clip that keeps the subjects of up to 7 reference images, with optional background music.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.4 |
-
-Formula: `0.40`
+- **$0.4 per run** (USD)
+- Formula: `0.40`
 
 ## Call it
 

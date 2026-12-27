@@ -4,19 +4,14 @@
 
 [Platform directory](../../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fwan%2F2.7%2Fpro%2Ftext-to-image#inspect)
 
-**Price:** from $0.075 per run, depending on parameters · **Modes:** async
+**Price:** $0.075 per run · **Modes:** async
 
 Alibaba Wan 2.7 Pro text-to-image model with enhanced quality and selectable aspect ratio.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.075 |
-
-Formula: `0.075`
+- **$0.075 per run** (USD)
+- Formula: `0.075`
 
 ## Call it
 

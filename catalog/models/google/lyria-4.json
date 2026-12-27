@@ -96,11 +96,7 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "per_token",
-    "per_million_tokens": {
-      "input": 0,
-      "output": 0
-    },
+    "model": "formula",
     "formula": "0.10",
     "formula_variables": [],
     "reference_price": 0.1,

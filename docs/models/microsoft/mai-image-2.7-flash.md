@@ -4,19 +4,14 @@
 
 [Platform directory](../../../docs/platforms/microsoft.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=microsoft%2Fmai-image-2.7-flash#inspect)
 
-**Price:** from $0.025 per run, depending on parameters · **Modes:** async
+**Price:** $0.025 per run · **Modes:** async
 
 MAI Image 2.7 Flash by Microsoft turns a text prompt into a high-quality image, with optional transparent background.
 
 ## Pricing
 
-- Depends on parameters ().
-
-| parameters | USD |
-|---|---|
-| defaults | 0.025 |
-
-Formula: `0.025`
+- **$0.025 per run** (USD)
+- Formula: `0.025`
 
 ## Call it
 

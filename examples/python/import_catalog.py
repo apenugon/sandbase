@@ -109,8 +109,18 @@ def read_catalog(path, remote, parser):
 PRICE_UNITS = ("call", "input", "output")
 
 
-def unit_price(row, unit):
+def comparable_price(row):
     price = row.get("price") or {}
+    # Older media snapshots can have zero placeholder rates and paid examples.
+    if (row.get("type") not in ("llm", "embedding")
+            and price.get("usd_per_million_tokens") == {"input": 0, "output": 0}
+            and isinstance(price.get("usd_from"), (int, float)) and price["usd_from"] > 0):
+        return {k: v for k, v in price.items() if k != "usd_per_million_tokens"}
+    return price
+
+
+def unit_price(row, unit):
+    price = comparable_price(row)
     tokens = price.get("usd_per_million_tokens") or {}
     value = price.get("usd_per_call") if unit == "call" else tokens.get(unit)
     if type(value) in (int, float) and 0 <= value and math.isfinite(value):
@@ -296,7 +306,7 @@ def main():
     label = "free IDs" if subset else "capabilities"
     print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
     for r in rows[: a.limit]:
-        print(f"  {r['name']:<60} {r['type']:<6} {json.dumps(r['price'])}")
+        print(f"  {r['name']:<60} {r['type']:<6} {json.dumps(comparable_price(r))}")
 
 
 if __name__ == "__main__":

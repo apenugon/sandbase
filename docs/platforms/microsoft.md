@@ -4,10 +4,10 @@ Call 12 Microsoft models through SandBase with one API key: no separate account,
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`microsoft/mai-image-2.5-pro/edit`](../models/microsoft/mai-image-2.5-pro/edit.md) | Mai Image 2.5 Pro Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | from $0.29 per run, depending on parameters |
+| [`microsoft/mai-image-2.5-pro/edit`](../models/microsoft/mai-image-2.5-pro/edit.md) | Mai Image 2.5 Pro Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.29 per run |
 | [`microsoft/mai-image-2.5/edit`](../models/microsoft/mai-image-2.5/edit.md) | Mai Image 2.5 Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.05 per call |
-| [`microsoft/mai-image-2.7`](../models/microsoft/mai-image-2.7.md) | MAI Image 2.7 by Microsoft turns a text prompt into a high-quality image, with optional transparent background. | from $0.07 per run, depending on parameters |
-| [`microsoft/mai-image-2.7-flash`](../models/microsoft/mai-image-2.7-flash.md) | MAI Image 2.7 Flash by Microsoft turns a text prompt into a high-quality image, with optional transparent background. | from $0.025 per run, depending on parameters |
+| [`microsoft/mai-image-2.7`](../models/microsoft/mai-image-2.7.md) | MAI Image 2.7 by Microsoft turns a text prompt into a high-quality image, with optional transparent background. | $0.07 per run |
+| [`microsoft/mai-image-2.7-flash`](../models/microsoft/mai-image-2.7-flash.md) | MAI Image 2.7 Flash by Microsoft turns a text prompt into a high-quality image, with optional transparent background. | $0.025 per run |
 | [`microsoft/mai-image-2.7-flash/edit`](../models/microsoft/mai-image-2.7-flash/edit.md) | MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images. | from $0.0129 per run, depending on parameters |
 | [`microsoft/mai-image-2.7/edit`](../models/microsoft/mai-image-2.7/edit.md) | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. | from $0.0435 per run, depending on parameters |
 | [`microsoft/mai-transcribe-2.5`](../models/microsoft/mai-transcribe-2.5.md) | MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language… | about $0.001667 per call |
