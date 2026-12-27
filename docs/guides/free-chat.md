@@ -1,30 +1,50 @@
 # Test a SandBase DeepSeek free chat request
 
+[简体中文](free-chat.zh-CN.md)
+
 Use [check_free_chat.py](../../examples/python/check_free_chat.py) to distinguish an HTTP 402 response from a busy upstream service or an incomplete stream. Python 3.9+ is sufficient. Run from the repository root.
 
 ## Find free model IDs offline
 
 Run `python3 examples/python/import_catalog.py --free-only --type llm` to list chat model IDs ending in `:free`. Add `--search deepseek` to narrow the list. A plain keyword search for `free` can also match descriptions of paid services. A snapshot cannot confirm eligibility for a particular account.
 
-## Preview without sending data
-
-```sh
-python3 examples/python/check_free_chat.py
-```
-
-Check the current price for the **exact** ID on the [default model page](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free) or [1214 model page](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-1214-free) before sending. The [catalog snapshot](../models/deepseek/deepseek-v4.1-flash~3Afree.md) may lag the live service. The example only accepts two explicit IDs ending in `:free`. It never removes the suffix, retries, or falls back to a paid model.
-
 ## Send one request
 
-Set `SANDBASE_API_KEY` privately in your environment. The command sends a fixed arithmetic question to the chat completions endpoint. A live request can consume quota.
+Choose **one** model. Preview offline without a key and check its exact ID, current terms and workspace eligibility. For a live test, set `SANDBASE_API_KEY` privately in your environment. Each command with `--send` sends a fixed arithmetic question once and can consume quota. The script never retries or switches models.
+
+### Flash
+
+[Check current pricing](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free) · Offline preview
 
 ```sh
-python3 examples/python/check_free_chat.py --send
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free
 ```
 
-For a separate streaming test, add `--stream`. To test the other listed model, add `--model deepseek/deepseek-v4.1-flash-1214:free`. Each invocation with `--send` makes one request.
+Send once after checking
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free --send
+```
+
+### Flash-1214
+
+[Check current pricing](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-1214-free) · Offline preview
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free
+```
+
+Send once after checking
+
+```sh
+python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free --send
+```
+
+Add `--stream` for streaming. Running another command with `--send` makes another request.
 
 ## Read the diagnostic report
+
+For 429 or 503, wait the indicated `retry_after_seconds` or until `retry_at_utc` if supplied.
 
 On failure, `next_step` explains what to check. For example, `"status": 503` means the service was unavailable for that request. Keep the same `:free` ID if you try again later. A 503 does not tell you whether a zero-balance account would pass a billing check.
 

@@ -13,16 +13,24 @@ import check_free_chat as chat
 
 
 class FreeChatTests(unittest.TestCase):
+    def test_retry_timing_is_normalized_without_leaking_headers(self):
+        self.assertEqual(self.probe(429, b"", retry="60")["retry_after_seconds"], 60)
+        report = self.probe(503, b"", retry="Wed, 21 Oct 2015 07:28:00 GMT")
+        self.assertEqual(report["retry_at_utc"], "2015-10-21T07:28:00+00:00")
+        for header in ["999999999999999", "30 private-test-value", "Wed, 31 Feb 2015 07:28:00 GMT"]:
+            self.assertEqual(chat.retry_hint(header), {})
+        self.assertNotIn("retry_after_seconds", self.probe(402, b"", retry="60"))
+
     def test_preview_and_unlisted_model(self):
         command = [sys.executable, str(ROOT / "examples/python/check_free_chat.py")]
         preview = subprocess.run(command, capture_output=True, text=True, check=True)
         self.assertIn("Preview only", preview.stdout)
         self.assertEqual(subprocess.run(command + ["--model", "other", "--send"], capture_output=True).returncode, 2)
 
-    def probe(self, status, body, stream=False, request_id="102f487c-e4a3-49d1-8087-eeb508c1cc59"):
+    def probe(self, status, body, stream=False, request_id="102f487c-e4a3-49d1-8087-eeb508c1cc59", retry=None):
         response = io.BytesIO(body)
         response.status = status
-        response.getheader = lambda name: request_id
+        response.getheader = lambda name: retry if name == "Retry-After" else request_id
         with patch.object(chat.http.client, "HTTPSConnection") as factory:
             conn = factory.return_value
             conn.getresponse.return_value = response

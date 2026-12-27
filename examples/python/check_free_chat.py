@@ -1,6 +1,7 @@
 """Check a specific free chat ID once. No network access without --send."""
 import argparse
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import http.client
 import json
 import os
@@ -30,6 +31,18 @@ def next_step(report):
         429: "Wait for the rate limit to reset. Do not immediately repeat the request.",
         503: "Service unavailable. Try later with the same :free ID. This does not establish balance eligibility.",
     }.get(report["status"], "Check the HTTP status and share only UTC time and request ID with support.")
+
+
+def retry_hint(value):
+    """Keep only a bounded delay or a normalized UTC date, never raw headers."""
+    if re.fullmatch(r"[0-9]{1,9}", value):
+        return {"retry_after_seconds": int(value)}
+    if re.fullmatch(r"[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT", value):
+        try:
+            return {"retry_at_utc": parsedate_to_datetime(value).isoformat()}
+        except (ValueError, OverflowError):
+            pass
+    return {}
 
 
 def answer(response, stream):
@@ -69,6 +82,10 @@ def check(model, stream, key):
         request_id = response.getheader("X-Request-ID") or ""
         if re.fullmatch(r"[a-fA-F0-9-]{16,64}", request_id) and request_id != key:
             report["request_id"] = request_id
+        if response.status in (429, 503):
+            retry = response.getheader("Retry-After") or ""
+            if retry != key:
+                report.update(retry_hint(retry.strip()))
         if response.status == 200:
             report["result"] = "verified" if answer(response, stream) else "unexpected_answer"
         else:
