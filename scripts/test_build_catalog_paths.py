@@ -115,6 +115,22 @@ class AssistantIndexTest(unittest.TestCase):
             self.assertNotIn("catalog/models/<name>.json", guide)
 
 
+class FreeIndexTest(unittest.TestCase):
+    def test_free_index_matches_published_rows(self):
+        import build_catalog
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        index = json.loads((ROOT / "catalog/index.json").read_text())
+        with TemporaryDirectory() as directory, patch.object(build_catalog, "OUT", Path(directory)):
+            output = Path(directory) / "catalog/free.json"
+            output.parent.mkdir()
+            build_catalog.write_free_index(index)
+            self.assertEqual(output.read_bytes(), (ROOT / "catalog/free.json").read_bytes())
+            index["models"] = [{"name": "a:free-preview"}, {"name": "b", "free_quota": 100}]
+            build_catalog.write_free_index(index)
+            self.assertEqual(json.loads(output.read_text())["models"], [])
+
+
 class BrowseIndexTest(unittest.TestCase):
     def test_platform_paths_and_example_payloads(self):
         import shlex
