@@ -15,6 +15,12 @@ python3 examples/python/import_catalog.py --show exa/search
 
 第一条命令可能同时列出 `exa/answer` 和 `exa/search`。要查看网页搜索的输入参数，选用后者。第二条命令中，星号标出必填项。
 
+也可以搜索「生成图片」「图片转视频」「语音转文本」或「图生3D」。图片放大和视频放大分别限定图片与视频模型。用空格加上厂商名称即可缩小范围。
+
+```sh
+python3 examples/python/import_catalog.py --search "图片放大 topaz" --limit 3
+```
+
 从[在线目录](https://sandbaseai.github.io/cli/zh/catalog/)复制「用 CLI 查价」链接后，也可以直接粘贴到 `--show` 后。用引号包住完整链接。脚本只从链接提取型号，不会打开网页。
 
 ```sh
