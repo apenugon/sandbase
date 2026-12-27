@@ -1,5 +1,7 @@
 import json
 import runpy
+import subprocess
+import sys
 import unittest
 from decimal import Decimal
 
@@ -9,6 +11,18 @@ estimate = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))[
 
 
 class TextPrices(unittest.TestCase):
+    def test_list_prices(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py"), "--list"]
+        ids = sorted(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"])
+        self.assertEqual(subprocess.check_output(command, text=True).splitlines(), ids)
+        query = ids[0].split("/")[0].upper()
+        self.assertEqual(subprocess.check_output(command + [query], text=True).splitlines(),
+                         [name for name in ids if query.lower() in name.lower()])
+        for extra in [["no-such-model!"], ["--output", "0"]]:
+            result = subprocess.run(command + extra, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertFalse(result.stdout)
+
     def test_snapshot_matches_published_records(self):
         table = json.loads((build.ROOT / "catalog/text-prices.json").read_text())
         index = json.loads((build.ROOT / "catalog/index.json").read_text())
