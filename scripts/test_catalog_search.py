@@ -83,12 +83,14 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][0].update(name="demo/chat:free-preview", description="Free models :free 免费模型")
         data["models"][1].update(name="demo/chat:free", type="llm")
         path.write_text(json.dumps(data))
-        for query in ("免费模型", "免费", "免费模型 demo", "free models", ":free"):
+        for query in ("免费模型", "免费", "免费模型 demo", "free models", ":free",
+                      "免费聊天", "免费对话模型", "免费 聊天", "free chat", "demo free models"):
             result = self.invoke("--search", query)
             self.assertEqual(result.returncode, 0)
             self.assertIn("demo/chat:free ", result.stdout)
             self.assertNotIn("preview", result.stdout)
             self.assertIn("eligibility", result.stderr)
+        self.assertIn("--free-only", self.invoke("--search", "免费文生图").stderr)
         self.assertIn("preview", self.invoke("--search", "free").stdout)
         self.assertIn("0 of 2", self.invoke("--free-only", "--type", "api").stdout)
         self.assertIn("0 of 2", self.invoke("--free-only", "--search", "other").stdout)
