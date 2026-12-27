@@ -93,6 +93,12 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+You can also paste an estimate or comparison link from the calculator. Quote the entire link. Python reads the local snapshot and warns if the link specifies a different snapshot date.
+
+```sh
+python3 examples/python/estimate_text.py 'https://sandbaseai.github.io/cli/text-cost/?input=32000&output=1000#compare&filter=qwen'
+```
+
 Use `--compare qwen` to rank models by estimated cost per request. Omit `qwen` to compare all supported models. The list excludes requests over known context limits and flags unknown limits.
 
 Find an exact ID with `--list qwen`, or use `--list` alone for every supported model.
