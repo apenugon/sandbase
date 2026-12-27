@@ -16,9 +16,50 @@ In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://
 printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
 ```
 
+## Check your API key
+
+This read-only check calls `GET /v1/models` without running a model or a data API. It prints the number of language models returned. HTTP 401 means authentication failed. Check the key in the same terminal before continuing.
+
+Save as `main.go` in the new module and run `go run .`.
+
+```go
+package main
+
+import (
+    "context"
+    "encoding/json"
+    "fmt"
+    "log"
+    "time"
+
+    sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+    client, err := sandbase.NewClient("")
+    if err != nil {
+        log.Fatal(err)
+    }
+    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    defer cancel()
+    var models struct {
+        Data []json.RawMessage `json:"data"`
+    }
+    if err := client.Do(ctx, "GET", "/v1/models", nil, &models); err != nil {
+        log.Fatal(err)
+    }
+    if models.Data == nil {
+        log.Fatal("Expected a model list")
+    }
+    fmt.Println(len(models.Data), "available models")
+}
+```
+
+## Optional live search
+
 [Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
 
-Save as `main.go` in a Go module, then run `go run .`:
+To run a live search, replace the contents of `main.go` with the example below and run `go run .`:
 
 ```go
 package main

@@ -17,17 +17,24 @@ In Bash or Zsh, run this line separately. Paste your [SandBase API key](https://
 printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
 ```
 
+## Check your API key
+
+This read-only check calls `GET /v1/models` without running a model or a data API. It prints the number of language models returned. HTTP 401 means authentication failed. Check the key in the same terminal before continuing.
+
+Run `python3` in the activated environment, then paste this example.
+
 ```python
 from sandbase import SandBase
 
 sb = SandBase()
 models = sb.request("GET", "/v1/models")
+if not isinstance(models.get("data"), list):
+    raise ValueError("Expected a model list")
+
 print(len(models["data"]), "available models")
 ```
 
-This checks authentication without starting a model run. For HTTP 401, check the key in the same shell. For 429 or 503, wait before retrying. Never post your key in an issue.
-
-### Run one example at a time
+## Optional live search
 
 [Find the exact model or API ID](https://sandbaseai.github.io/cli/catalog/) and keep any `:free` suffix. Check the [Exa Search input schema](../../catalog/models/exa/search.json) and [current pricing](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) before running this example. A live search can use quota or credits. If you change the ID, check its required inputs too.
 
