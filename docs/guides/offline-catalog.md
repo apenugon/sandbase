@@ -90,7 +90,10 @@ python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1
 ```sh
 python3 examples/python/estimate_text.py --list qwen
 python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --output 1000
+python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
+
+Use `--compare qwen` to rank models by estimated cost per request. Omit `qwen` to compare all supported models. The list excludes requests over known context limits and flags unknown limits.
 
 Find an exact ID with `--list qwen`, or use `--list` alone for every supported model.
 

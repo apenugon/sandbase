@@ -11,6 +11,18 @@ estimate = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))[
 
 
 class TextPrices(unittest.TestCase):
+    def test_compare(self):
+        compare = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["compare"]
+        models = {"a": {"tiers": [[0, 1, 1], [100, 5, 5]], "context": 101},
+                  "b": {"tiers": [[0, 2, 2]], "context": 100},
+                  "c": {"tiers": [[0, 2, 2]], "context": None}}
+        self.assertEqual([r[1] for r in compare(models, 99, 1)[0]], ["a", "b", "c"])
+        self.assertEqual([r[1] for r in compare(models, 100, 0)[0]], ["b", "c", "a"])
+        self.assertEqual(compare(models, 100, 1, "A"), ([(Decimal("0.000505"), "a", 100, 101)], 0))
+        self.assertEqual(compare(models, 102, 0)[1], 2)
+        with self.assertRaises(ValueError):
+            compare(models, 0, 0)
+
     def test_list_prices(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py"), "--list"]
         ids = sorted(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"])
