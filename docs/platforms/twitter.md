@@ -2,6 +2,8 @@
 
 Call 24 Twitter endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 6 endpoints with a shared daily allowance](../browse/free-quota.md#quota-twitter) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`twitter/bulk/tweet-search`](../models/twitter/bulk/tweet-search.md) | Scrape X (Twitter) tweets from search queries, profiles, lists, and tweet URLs at scale. | about $0.0006 per call |

@@ -2,6 +2,8 @@
 
 Call 1 Bing Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 1 endpoint with a shared daily allowance](../browse/free-quota.md#quota-bing-maps) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`bing-maps/maps`](../models/bing-maps/maps.md) | Search Bing Maps listings around a map center, or look up one entity by id. | $0.00015 per call (free daily quota) |

@@ -2,6 +2,8 @@
 
 Call 40 Kuaishou endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 6 endpoints with a shared daily allowance](../browse/free-quota.md#quota-kuaishou) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`kuaishou/app/brand-top-list`](../models/kuaishou/app/brand-top-list.md) | Returns top brand rankings and related live stream links from Kuaishou. Allows filtering ranking data by sub-tab category ID or sub-tab… | $0.001 per call |

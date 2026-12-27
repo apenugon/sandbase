@@ -212,6 +212,26 @@ class BrowseIndexTest(unittest.TestCase):
         self.assertNotIn("sort=output", links)
         self.assertNotIn("sort=call", links)
 
+    def test_shared_quota_directory_matches_catalog(self):
+        from build_catalog import platform_stems, quota_directory
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+        models = index["models"]
+        stems = model_file_stems(row["name"] for row in models)
+        vendors = platform_stems(row.get("vendor") or "Other" for row in models)
+        text = (ROOT / "docs/browse/free-quota.md").read_text(encoding="utf-8")
+        self.assertEqual(text, quota_directory(index, stems))
+        expected = [row for row in models if row["type"] == "api" and row["price"].get("free_quota") is True]
+        self.assertCountEqual(re.findall(r"\[`([^`]+)`\]\(\.\./models/", text), [r["name"] for r in expected])
+        for row in expected:
+            name = row["name"]
+            self.assertIn(f"](../models/{stems[name]}.md)", text)
+            stem = vendors[row.get("vendor") or "Other"]
+            self.assertIn(f'<a name="quota-{stem}"></a>', text)
+            self.assertIn(f"free-quota.md#quota-{stem}", (ROOT / f"docs/platforms/{stem}.md").read_text())
+            line = next(line for line in text.splitlines() if line.startswith(f"| [`{name}`]"))
+            for field in row.get("required_inputs") or []:
+                self.assertIn(f"`{field}`", line)
+
     def test_browse_pages_cover_all_models_once(self):
         import tempfile
         from unittest.mock import patch
@@ -225,6 +245,9 @@ class BrowseIndexTest(unittest.TestCase):
             summary = (docs / "INDEX.md").read_text(encoding="utf-8")
             found = []
             for target in re.findall(r"\]\((browse/[^)]+\.md)\)", summary):
+                if target == "browse/free-quota.md":
+                    self.assertTrue((docs / target).is_file())
+                    continue
                 page = docs / target
                 text = page.read_text(encoding="utf-8")
                 kind = page.stem.rsplit("-", 1)[0]

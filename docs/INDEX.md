@@ -4,7 +4,7 @@
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
-[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
+[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Data APIs with a shared allowance](browse/free-quota.md) · [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
 
 - [api](#api) (3711)
 - [audio](#audio) (168)

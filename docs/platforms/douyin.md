@@ -2,6 +2,8 @@
 
 Call 322 Douyin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 37 endpoints with a shared daily allowance](../browse/free-quota.md#quota-douyin) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`douyin/app-v3/brand-hot-search-list`](../models/douyin/app-v3/brand-hot-search-list.md) | Returns the current Douyin brand hot search list and category data. Use it to track trending brand searches and popular brand rankings… | $0.001 per call |

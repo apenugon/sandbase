@@ -2,6 +2,8 @@
 
 Call 3 Yelp endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 1 endpoint with a shared daily allowance](../browse/free-quota.md#quota-yelp) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`yelp/place`](../models/yelp/place.md) | Get a Yelp business by place ID or alias with rating, review count, categories, hours, address, phone, website, amenities and menu. | $0.01 per call |

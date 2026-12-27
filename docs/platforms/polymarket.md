@@ -2,6 +2,8 @@
 
 Call 59 Polymarket endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[View 21 endpoints with a shared daily allowance](../browse/free-quota.md#quota-polymarket) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`polymarket/activity`](../models/polymarket/activity.md) | A wallet's activity feed: trades, splits, merges, redemptions, rewards and conversions, with time-range and type filters. | $0.012 per call |

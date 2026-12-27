@@ -2,6 +2,8 @@
 
 407 platforms and model makers, each reachable with one SandBase API key.
 
+[Browse data APIs with a shared daily allowance](../browse/free-quota.md)
+
 | Platform | Capabilities | Types |
 |---|---|---|
 | [Douyin](douyin.md) | 322 | data API |
