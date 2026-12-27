@@ -3,6 +3,14 @@
   "exclude_models": [],
   "description_overrides": {},
   "readme_overrides": {},
+  "example_url_replacements": {
+    "bing/reverse-image": {
+      "image_url": {
+        "from": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg",
+        "to": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/500px-Camponotus_flavomarginatus_ant.jpg"
+      }
+    }
+  },
   "public_media_hosts": [
     "static.sandbase.ai"
   ]

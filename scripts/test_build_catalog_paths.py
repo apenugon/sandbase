@@ -129,6 +129,19 @@ class ModelPathTests(unittest.TestCase):
 
 
 class RequiredInputsTest(unittest.TestCase):
+    def test_bing_image_example_and_readme_stay_in_sync(self):
+        from build_catalog import build_record, sample_body
+        old = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg"
+        fixed = old.replace("/320px-", "/500px-")
+        for url, expected in [(old, fixed), (fixed, fixed), ("https://example.org/new.jpg", "https://example.org/new.jpg")]:
+            schema = {"type": "object", "required": ["image_url"],
+                      "properties": {"image_url": {"type": "string", "example": url}}}
+            raw = {"type": "api", "name": "bing/reverse-image", "model_card": {"readme": f"See {url}"},
+                   "unified_schema": {"components": {"schemas": {"GenerationRequest": schema}}}}
+            rec = build_record(raw, {"flags": {}, "dropped_outputs": 0})
+            self.assertEqual(sample_body(rec)["image_url"], expected)
+            self.assertEqual(rec["readme"], f"See {expected}")
+
     def test_lookup_ids_are_explicit_placeholders(self):
         from build_catalog import snippets_run
         for field in ("property_token", "rank_key"):
