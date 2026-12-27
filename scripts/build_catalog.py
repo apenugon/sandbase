@@ -747,7 +747,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     return len(groups)
 
 
-def render_md(rec: dict) -> str:
+def render_md(rec: dict, platform: str) -> str:
     n = rec["name"]
     p = rec["pricing"]
     kind = TYPE_NOUN.get(rec["type"], "API")
@@ -755,6 +755,11 @@ def render_md(rec: dict) -> str:
     lines = [f"# {title}: pricing, parameters and code examples", "",
              f"`{n}` · {kind} · {rec.get('vendor') or ''} · callable with one SandBase API key "
              f"from curl, Python, TypeScript and Go.", ""]
+    lines += [
+        f"[Platform directory](../../docs/platforms/{platform}.md) · "
+        f"[Browse by type](../../docs/INDEX.md#{slug(rec['type'])}) · "
+        f"[Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model={quote(n, safe='')}#inspect)", "",
+    ]
     summary = price_line(rec["pricing"])
     if summary:
         lines += [f"**Price:** {summary} · **Modes:** {', '.join(rec.get('modes') or ['sync'])}", ""]
@@ -1265,6 +1270,7 @@ def main() -> int:
                 quarantined[name] = "withheld"
 
     model_paths = model_file_stems(records)
+    platforms = platform_stems(r.get("vendor") or "Other" for r in records.values())
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
 
@@ -1278,7 +1284,8 @@ def main() -> int:
         doc.parent.mkdir(parents=True, exist_ok=True)
         depth = name.count("/")
         # render_md writes repo-root links as ../../<path>; rebase them for the page's depth
-        doc.write_text(render_md(rec).replace("](../../", "](" + "../" * (depth + 2)))
+        platform = platforms[rec.get("vendor") or "Other"]
+        doc.write_text(render_md(rec, platform).replace("](../../", "](" + "../" * (depth + 2)))
 
     index = {
         "catalog_version": CATALOG_VERSION,

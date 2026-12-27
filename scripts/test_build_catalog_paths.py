@@ -7,6 +7,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path, PurePosixPath
+from urllib.parse import quote
 
 from build_catalog import catalog_record_path, model_file_stem, model_file_stems
 
@@ -64,7 +65,10 @@ class ModelPathTests(unittest.TestCase):
             doc_file = ROOT.joinpath(*PurePosixPath(expected_doc).parts)
             self.assertTrue(doc_file.is_file(), expected_doc)
             relative_record = "../" * (row["name"].count("/") + 2) + record_path
-            self.assertIn(f"]({relative_record})", doc_file.read_text(encoding="utf-8"))
+            content = doc_file.read_text(encoding="utf-8")
+            self.assertIn(f"]({relative_record})", content)
+            self.assertIn(f"?model={quote(row['name'], safe='')}#inspect", content)
+            self.assertIn(f"docs/INDEX.md#{row['type']})", content)
 
         docs_index = (ROOT / "docs" / "INDEX.md").read_text(encoding="utf-8")
         for target in re.findall(r"\]\((models/[^)]+\.md)\)", docs_index):
@@ -147,7 +151,11 @@ class BrowseIndexTest(unittest.TestCase):
             body = json.loads(args[args.index("-d") + 1])
             self.assertEqual(body["model"], rows[0][0], page)
             for name, target in rows:
-                self.assertTrue((ROOT / "docs/models" / target).is_file(), target)
+                model = ROOT / "docs/models" / target
+                self.assertTrue(model.is_file(), target)
+                backlink = re.search(r"\[Platform directory\]\(([^)]+)\)", model.read_text(encoding="utf-8"))
+                self.assertIsNotNone(backlink, target)
+                self.assertEqual((model.parent / backlink.group(1)).resolve(), root / page)
                 names.append(name)
         index = json.loads((ROOT / "catalog/index.json").read_text())
         self.assertCountEqual(names, [row["name"] for row in index["models"]])
