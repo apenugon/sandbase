@@ -64,6 +64,17 @@ Pass an exact `:free` ID from the listing to `--show` to fetch its schema via th
 python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
 ```
 
+## Compare prices in the same unit
+
+[Browse web search APIs by price per call](https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api&sort=call) or sort the local snapshot.
+
+```sh
+python3 examples/python/import_catalog.py --search web-search --type api --price-sort call --limit 5
+python3 examples/python/import_catalog.py --type llm --price-sort output --limit 5
+```
+
+Use `call` for USD per call, or `input` or `output` for USD per million tokens in that direction. Sorting runs before `--limit` and keeps the original order for ties. Rows missing that unit price are excluded. Examples, estimates and account quotas do not affect the order. Output price alone cannot predict total request cost.
+
 ## Compare prices for different video settings
 
 Open [image-to-video examples](https://sandbaseai.github.io/cli/catalog/#filters=q=image-to-video) or run these commands from the repository root.

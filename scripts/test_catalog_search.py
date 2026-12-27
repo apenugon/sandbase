@@ -51,6 +51,31 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(self.invoke("--search", base + "type=api", "--type", "llm").returncode, 2)
         self.assertEqual(self.invoke("--search", "https://example.org/cli/catalog/#filters=q=x").returncode, 2)
 
+    def test_price_order_keeps_units_separate_and_preserves_zero_and_ties(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        prices = [
+            {"usd_per_call": 2}, {"usd_reference": 0.01}, {"usd_per_call": 0},
+            {"usd_per_call": 2}, {"usd_from": 0.001, "usd_to": 1},
+            {"usd_per_million_tokens": {"input": 1, "output": 3}},
+            {"usd_per_million_tokens": {"input": 2, "output": 0}},
+            {"usd_per_call": False}, {"usd_per_call": -1},
+        ]
+        data["models"] = [dict(data["models"][0], name=f"demo/{i}", price=price)
+                          for i, price in enumerate(prices)]
+        data["count"] = len(prices)
+        path.write_text(json.dumps(data))
+        for unit, ids in [("call", [2, 0, 3]), ("input", [5, 6]), ("output", [6, 5])]:
+            result = self.invoke("--price-sort", unit)
+            self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]],
+                             [f"demo/{i}" for i in ids])
+            self.assertIn(f"Excluded {len(prices) - len(ids)}", result.stderr)
+            link = "https://sandbaseai.github.io/cli/catalog/#filters=sort=" + unit
+            self.assertEqual(self.invoke("--search", link).stdout, result.stdout)
+        self.assertEqual(self.invoke("--search", link, "--price-sort", "call").returncode, 2)
+        self.assertEqual(self.invoke("--search", link + "&sort=call").returncode, 2)
+        self.assertEqual(self.invoke("--price-sort", "input", "--show", "demo/5").returncode, 2)
+
     def test_exact_title_first(self):
         result = self.invoke("--search", "EXA  Search", "--limit", "1")
         self.assertEqual(result.returncode, 0, result.stderr)
