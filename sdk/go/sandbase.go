@@ -22,7 +22,7 @@ import (
 
 const (
 	DefaultBaseURL = "https://api.sandbase.ai"
-	Version        = "0.1.0"
+	Version        = "0.2.0"
 )
 
 // Params are the capability-specific request fields (see catalog/models/<name>.json).

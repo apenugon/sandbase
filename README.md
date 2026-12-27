@@ -66,6 +66,16 @@ List only IDs ending in `:free` with `python3 examples/python/import_catalog.py 
 
 For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
 
+## Set your API key in Bash or Zsh
+
+Run this line on its own, then paste your [API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Run the examples from the same terminal.
+
+```bash
+printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n' >&2 && export SANDBASE_API_KEY
+```
+
+For HTTP 401, [check which key is active](https://sandbaseai.github.io/cli/api-key/#source).
+
 ## Your personal agent in one call
 
 Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->4,500+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
