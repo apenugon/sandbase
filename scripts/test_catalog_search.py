@@ -27,6 +27,14 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_inspection_paste(self):
+        for value in ("sandbase inspect exa/search", "sandbase inspect --name exa/search --json",
+                      "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect"):
+            for option in ("--search", "--show"):
+                self.assertEqual(self.invoke(option, value).stdout, self.invoke(option, "exa/search").stdout)
+        self.assertNotIn("exa/search", self.invoke("--search", "sandbase inspect exa/search && echo test").stdout)
+        self.assertEqual(self.invoke("--search", "https://other.example/cli/?model=exa/search").returncode, 2)
+
     def test_shared_catalog_links_reproduce_local_filters(self):
         for lang in ("", "zh/"):
             base = "https://sandbaseai.github.io/cli/" + lang + "catalog/#filters="

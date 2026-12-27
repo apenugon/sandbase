@@ -13,6 +13,12 @@ python3 examples/python/import_catalog.py --search "网页搜索 exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
+也可以把 `sandbase inspect exa/search` 或目录中的「用 CLI 查价」链接作为 `--search` 或 `--show` 的参数。脚本只提取模型 ID，保留 `:free` 后缀。使用下面的引号格式可以把整条示例命令作为一个参数传入。
+
+```sh
+python3 examples/python/import_catalog.py --search 'sandbase inspect exa/search'
+```
+
 第一条命令可能同时列出 `exa/answer` 和 `exa/search`。要查看网页搜索的输入参数，选用后者。第二条命令中，星号标出必填项。
 
 用 `speech to text` 找语音转写，用 `text to speech` 找语音合成。也可以搜索「生成图片」「图片转视频」「语音转文本」或「图生3D」。图片放大和视频放大分别限定图片与视频模型。用空格加上厂商名称即可缩小范围。
