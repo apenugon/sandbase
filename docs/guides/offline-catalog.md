@@ -6,7 +6,17 @@ From the repository root, inspect a web search API without a key or network acce
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
-For the full JSON record, look up the exact API ID in [the index](../../catalog/index.json). Resolve its `record` path from the repository root. For example, a model ID ending in `:free` can have a filename ending in `~3Afree.json` so that Windows can check it out.
+To see parameter types, examples and pricing together, use the MCP tool name from the client guide. This prints one JSON document with no extra summary lines.
+
+```sh
+python3 examples/python/import_catalog.py --show sandbase_exa_search --json
+```
+
+Look for `input_schema.required` and `input_schema.properties.query`. For Exa Search, `query` is a required string. Check `pricing` for the snapshot price. Reading the record never executes the search.
+
+## Read a record in your own Python code
+
+To locate a record, look up the exact API ID in [the index](../../catalog/index.json). Resolve its `record` path from the repository root. For example, a model ID ending in `:free` can have a filename ending in `~3Afree.json` so that Windows can check it out.
 
 ```python
 import json
@@ -31,4 +41,4 @@ sandbase discover -q "exa search" -t api -l 3
 sandbase inspect exa/search
 ```
 
-The discovery result pairs the model ID `exa/search` with the tool name `sandbase_exa_search`. Both work with CLI inspection. Use the model ID for the offline Python example. Neither command executes the search API.
+The discovery result pairs the model ID `exa/search` with the tool name `sandbase_exa_search`. Both work with CLI inspection. The offline example recognizes this pair. For other tools use the exact model ID from discovery. Neither command executes the search API.
