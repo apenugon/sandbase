@@ -1,0 +1,59 @@
+{
+  "name": "nodeseek/post-detail",
+  "display_name": "NodeSeek Post Details",
+  "type": "api",
+  "vendor": "NodeSeek",
+  "vendor_slug": "nodeseek",
+  "description": "Get detailed metadata and the full body text of a NodeSeek discussion thread using its URL or numerical ID.",
+  "tags": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nodeseek/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.nodeseek.com/post-1098962-1",
+        "description": "A NodeSeek post link such as https://www.nodeseek.com/post-1098962-1, or just the post number 1098962. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# NodeSeek Post Details API\n\nThis endpoint returns the title, complete opening text, author details, category tags, and engagement metrics for a single NodeSeek post. It requires either the full thread URL or the numeric post ID. Thread replies are excluded and must be fetched from the comments endpoint.\n\n## Use cases\n\n- Extract full benchmark reports and VPS reviews shared in forum discussions.\n- Monitor engagement metrics such as view counts and likes on specific technical threads.\n- Archive original community discussions based on known post identifiers.\n- Track discussion topics started by specific forum contributors over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nodeseek/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.nodeseek.com/post-1098962-1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A NodeSeek post link such as https://www.nodeseek.com/post-1098962-1, or just the post number 1098962. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"nodeseek\",\n  \"results\": {\n    \"author_id\": \"62132\",\n    \"author_username\": \"minori\",\n    \"category\": \"测评\",\n    \"category_id\": \"review\",\n    \"collected_at\": \"2026-12-27T08:41:59+00:00\",\n    \"comment_count\": 9,\n    \"id\": \"1098962\",\n    \"like_count\": 0,\n    \"platform\": \"nodeseek\",\n    \"posted_at\": \"2026-12-01T20:12:50+00:00\",\n    \"text\": \":::: tabs\\n::: tab-item 💻基本信息\\n```ansi\\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\\n                          \\u001b[1m硬件质量体检报告：...\",\n    \"title\": \"【NQ】HostDZire SG Cloud VPS Special VPS 7o/y\",\n    \"url\": \"https://www.nodeseek.com/post-1098962-1\",\n    \"view_count\": 761\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the post. |\n| `results.title` | Title of the discussion thread. |\n| `results.text` | Full text content of the opening post. |\n| `results.author_username` | Username of the member who started the thread. |\n| `results.author_id` | Unique identifier of the post author. |\n| `results.category` | Display name of the category assigned to the post. |\n| `results.category_id` | Short code identifying the post category. |\n| `results.view_count` | Total number of views the post has accumulated. |\n| `results.like_count` | Number of likes received by the opening post. |\n| `results.comment_count` | Total count of replies, populated only when all replies fit on one page. |\n\n## Notes\n\n- Accepts either a standard thread link such as https://www.nodeseek.com/post-1098962-1 or just the numeric identifier.\n- Non-standard URL formats are rejected.\n- The comment_count field appears only when all thread replies fit onto a single page; multi-page threads do not return this field.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nodeseek/post-detail",
+  "created_at": "2026-12-27T08:23:52.126Z"
+}

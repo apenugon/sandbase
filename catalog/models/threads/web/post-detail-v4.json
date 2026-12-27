@@ -1,0 +1,54 @@
+{
+  "name": "threads/web/post-detail-v4",
+  "display_name": "Threads Post Details by ID or URL",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Get comprehensive data for a public Threads post by providing its numeric ID, short code, or web URL. The response includes post content, author profile details, interaction counts, and media links.",
+  "tags": [
+    "api",
+    "threads"
+  ],
+  "capabilities": [
+    "api",
+    "threads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/web/post-detail-v4"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "Url",
+        "example": "https://www.threads.com/@taylorswift/post/DPVUglOjOUu",
+        "description": "Full post URL"
+      },
+      "post_id": {
+        "type": "string",
+        "title": "Post Id",
+        "example": "3734981665899734318",
+        "description": "Numeric post ID or short code"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Threads Post Details by ID or URL API\n\nThis API retrieves detailed information for a single Threads post using its post ID, short code, or full URL. It returns post captions, media assets, engagement counts, and author profile data. The response also includes related context such as parent thread items and the initial set of replies.\n\n## Use cases\n\n- Analyze post engagement metrics including likes, reposts, quotes, and direct replies.\n- Extract media links for images, videos, or carousel slides attached to a post.\n- Inspect thread context by reviewing parent posts and author follow-ups.\n- Retrieve author profile data such as usernames, display names, and verification status.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/web/post-detail-v4\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"3734981665899734318\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | No | Numeric post ID or short code |\n| `url` | string | No | Full post URL |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"author_thread\": [],\n  \"parent_thread\": [],\n  \"pinned_replies\": [],\n  \"post\": {\n    \"accessibility_caption\": null,\n    \"can_inline_expand_below\": false,\n    \"caption\": \"I can’t tell you how proud I am to share this with you, an album that just feels so right. A forever thank you goes out to my mentors and friends Max and She...\",\n    \"caption_is_edited\": false,\n    \"carousel_media\": [\n      {\n        \"accessibility_caption\": null,\n        \"id\": \"3734981661403426835_66109110437\",\n        \"image_versions2\": {\n          \"candidates\": [\n            {\n              \"height\": 1440,\n              \"url\": \"https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/558969126_17913678132206438_6255604615928525863_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_...\",\n              \"width\": 2159\n            }\n          ]\n        },\n        \"media_type\": 1,\n        \"original_height\": 1440,\n        \"original_width\": 2159,\n        \"pk\": \"3734981661403426835\",\n        \"video_versions\": []\n      }\n    ],\n    \"code\": \"DPVUglOjOUu\",\n    \"direct_reply_count\": 10060,\n    \"image_versions2\": {\n      \"candidates\": [\n        {\n          \"height\": 1440,\n          \"url\": \"https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/558969126_17913678132206438_6255604615928525863_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_...\",\n          \"width\": 2159\n        }\n      ]\n    },\n    \"is_pinned_to_profile\": false,\n    \"is_post_unavailable\": false,\n    \"is_reply\": false,\n    \"like_count\": 139800,\n    \"media_type\": 8,\n    \"original_height\": 1440,\n    \"original_width\": 2159,\n    \"post_id\": \"3734981665899734318\",\n    \"quote_count\": 595,\n    \"reply_control\": \"everyone\",\n    \"repost_count\": 10945,\n    \"reshare_count\": 1415,\n    \"taken_at\": 1759464532,\n    \"user\": {\n      \"full_name\": \"Taylor Swift\",\n      \"has_onboarded_to_text_post_app\": true,\n      \"id\": \"66109110437\",\n      \"is_verified\": true,\n      \"pk\": \"66109110437\",\n      \"profile_pic_url\": \"https://scontent-ord5-1.cdninstagram.com/v/t51.82787-19/821175121_17959741689206438_6080643662580218672_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=ur...\",\n      \"transparency_label\": null,\n      \"username\": \"taylorswift\"\n    },\n    \"video_versions\": [],\n    \"view_replies_cta_string\": \"\"\n  },\n  \"raw_json_size\": 80790,\n  \"replies\": [],\n  \"success\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `post.post_id` | Unique numeric identifier of the post. |\n| `post.caption` | Text content of the post. |\n| `post.taken_at` | Unix timestamp indicating when the post was posted. |\n| `post.like_count` | Total number of likes received by the post. |\n| `post.direct_reply_count` | Total number of direct replies to the post. |\n| `post.user.username` | Threads handle of the post author. |\n| `post.carousel_media[].image_versions2.candidates[].url` | Direct URL to an image asset inside a carousel slide. |\n| `success` | Indicates whether the request successfully retrieved the post data. |\n\n## Notes\n\n- Supply either post_id or url; if both are provided, the url value takes precedence.\n- The post_id parameter accepts either a numeric ID or an alphanumeric short code.\n- The replies, parent_thread, author_thread, and pinned_replies arrays return empty if no related posts exist.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/web/post-detail-v4",
+  "created_at": "2026-12-27T04:35:21.649Z"
+}

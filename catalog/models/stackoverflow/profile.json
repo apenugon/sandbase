@@ -1,0 +1,63 @@
+{
+  "name": "stackoverflow/profile",
+  "display_name": "Stack Overflow User Profile",
+  "type": "api",
+  "vendor": "Stack Overflow",
+  "vendor_slug": "stackoverflow",
+  "description": "Get public profile details for a Stack Overflow or Stack Exchange user using their account ID or profile link.",
+  "tags": [
+    "api",
+    "stackoverflow",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "stackoverflow",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stackoverflow/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "site": {
+        "type": "string",
+        "description": "The Stack Exchange site's short name, such as stackoverflow, serverfault, superuser, math or askubuntu; stackoverflow when left out. When url or user_id is a link to another site, that site is used, and a different site is rejected."
+      },
+      "user_id": {
+        "type": "string",
+        "example": "22656",
+        "description": "A user number such as 22656, or a profile link such as https://stackoverflow.com/users/22656. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Stack Overflow User Profile API\n\nThis API returns public account metrics and profile details for an individual user on Stack Overflow or related Stack Exchange networks. It requires a numeric user identifier or full profile link, and optionally accepts a specific community site name. Returned data includes reputation scores, badge counts, registration dates, and optional biographical links.\n\n## Use cases\n\n- Verify developer credentials by evaluating reputation scores and badge totals during technical hiring.\n- Display live community achievements and answer statistics on developer portfolio pages.\n- Monitor reputation milestones and badge growth across engineering teams.\n- Enrich internal user directories with linked Stack Overflow profile data and avatar images.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stackoverflow/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"22656\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | A user number such as 22656, or a profile link such as https://stackoverflow.com/users/22656. Other forms are rejected. |\n| `site` | string | No | The Stack Exchange site's short name, such as stackoverflow, serverfault, superuser, math or askubuntu; stackoverflow when left out. When url or user_id is a link to another site, that site is used, and a different site is rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"stackoverflow\",\n  \"results\": {\n    \"accept_rate\": 86,\n    \"avatar_url\": \"https://www.gravatar.com/avatar/6d8ebb117e8d83d74ea95fbdd0f87e13?s=256&d=identicon&r=PG\",\n    \"bronze_badge_count\": 9366,\n    \"collected_at\": \"2026-12-27T08:45:28+00:00\",\n    \"created_at\": \"2008-09-26T12:05:05+00:00\",\n    \"display_name\": \"Jon Skeet\",\n    \"external_url\": \"http://csharpindepth.com\",\n    \"gold_badge_count\": 895,\n    \"location\": \"Reading, United Kingdom\",\n    \"platform\": \"stackoverflow\",\n    \"reputation\": 1530968,\n    \"silver_badge_count\": 9327,\n    \"updated_at\": \"2026-12-26T21:35:14+00:00\",\n    \"url\": \"https://stackoverflow.com/users/22656/jon-skeet\",\n    \"user_id\": \"22656\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.display_name` | The public username shown on the profile. |\n| `results.reputation` | The total community reputation points earned by the account. |\n| `results.gold_badge_count` | The number of gold badges awarded to the user. |\n| `results.silver_badge_count` | The number of silver badges awarded to the user. |\n| `results.bronze_badge_count` | The number of bronze badges awarded to the user. |\n| `results.avatar_url` | The direct image URL for the user profile picture. |\n| `results.created_at` | The timestamp when the account was first registered. |\n| `results.location` | The geographic location provided by the user, if available. |\n| `results.accept_rate` | The percentage of asked questions with an accepted answer, when visible on the profile. |\n\n## Notes\n\n- The user_id parameter accepts either a numeric user ID or a full profile link.\n- The site parameter defaults to stackoverflow but accepts other network sites like serverfault, superuser, or askubuntu.\n- Passing a profile link from one site while specifying a different site parameter causes an error.\n- Optional fields such as location, external_url, and accept_rate are omitted if not set on the profile.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stackoverflow/profile",
+  "created_at": "2026-12-27T08:08:06.47Z"
+}

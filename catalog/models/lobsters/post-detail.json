@@ -1,0 +1,59 @@
+{
+  "name": "lobsters/post-detail",
+  "display_name": "Lobsters Story Details",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "Get metadata, scores, tags, and external links for a single Lobsters story using its URL or short code.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://lobste.rs/s/5kmyma",
+        "description": "A Lobsters story link such as https://lobste.rs/s/5kmyma, with or without the title part, or just the short code 5kmyma. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Lobsters Story Details API\n\nThis endpoint returns details for an individual Lobsters story, including author information, submission timestamp, net score, and comment count. It accepts either a full Lobsters story link or just the story short code. The response provides the list row attributes for the item excluding site rank.\n\n## Use cases\n\n- Monitor engagement levels and comment activity for a specific tech discussion.\n- Archive submission metadata, category tags, and target URLs for research.\n- Track the net score reception of an article on the platform over time.\n- Verify community tags and author identity associated with a shared link.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://lobste.rs/s/5kmyma\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Lobsters story link such as https://lobste.rs/s/5kmyma, with or without the title part, or just the short code 5kmyma. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"lobsters\",\n  \"results\": {\n    \"author_username\": \"ohrv\",\n    \"collected_at\": \"2026-12-27T08:40:51+00:00\",\n    \"comment_count\": 48,\n    \"id\": \"5kmyma\",\n    \"links\": [\n      \"https://ohadravid.github.io/posts/2026-11-list-of-slop/\"\n    ],\n    \"platform\": \"lobsters\",\n    \"posted_at\": \"2026-12-01T15:42:22+00:00\",\n    \"tags\": [\n      \"practices\"\n    ],\n    \"title\": \"The Big List of Slop\",\n    \"upvote_count\": 191,\n    \"url\": \"https://lobste.rs/s/5kmyma/big_list_slop\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique short code identifier for the story. |\n| `results.title` | The headline of the submitted story. |\n| `results.author_username` | The username of the account that submitted the story. |\n| `results.posted_at` | The ISO 8601 timestamp when the story was submitted. |\n| `results.upvote_count` | The net score of the submission, representing upvotes minus downvotes. |\n| `results.comment_count` | The total number of comments on the story. |\n| `results.links[]` | External web addresses linked by the submission. |\n| `results.tags[]` | Topic tags assigned to classify the story. |\n| `results.url` | The canonical URL of the story on Lobsters. |\n\n## Notes\n\n- The url input accepts a full story URL with or without the title slug, or just the short code identifier.\n- Unrecognized or malformed URL patterns are rejected.\n- The upvote_count field represents the net score rather than separate upvote and downvote metrics.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/post-detail",
+  "created_at": "2026-12-27T08:08:55.611Z"
+}

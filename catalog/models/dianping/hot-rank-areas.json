@@ -1,0 +1,67 @@
+{
+  "name": "dianping/hot-rank-areas",
+  "display_name": "Dianping Hot Ranking Areas",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "List geographic districts and neighborhoods available for a specific Dianping hot ranking using its ranking key.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/hot-rank-areas"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "rank_key"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "rank_key": {
+        "type": "string",
+        "example": "5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d",
+        "description": "Which hot ranking: the rank_key from shop_detail or hot_rank_areas, a key of 16 to 128 letters and digits, or a ranking link containing rankKey=. Other forms are rejected before any charge."
+      },
+      "parent_id": {
+        "type": "string",
+        "description": "Optional, hot_rank_areas only: the area_id of a district whose has_children is true, to list its business areas. Leave it out, or pass -1, for the districts."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Dianping Hot Ranking Areas API\n\nThis endpoint returns the geographical breakdown of a Dianping hot ranking. It requires a ranking key and accepts an optional parent district identifier to explore deeper neighborhoods. Each returned entry provides the distinct ranking key needed to pull hot merchant rankings for that specific area.\n\n## Use cases\n\n- Discover all district and neighborhood boundaries available for a specific city leaderboard.\n- Obtain area-specific ranking keys to query localized hot merchant rankings.\n- Verify whether an administrative district contains subordinate commercial zones before drilling down.\n- Organize city-wide Dianping rankings by geographical hierarchy.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/hot-rank-areas\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"rank_key\": \"5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `rank_key` | string | Yes | Which hot ranking: the rank_key from shop_detail or hot_rank_areas, a key of 16 to 128 letters and digits, or a ranking link containing rankKey=. Other forms are rejected before any charge. |\n| `parent_id` | string | No | Optional, hot_rank_areas only: the area_id of a district whose has_children is true, to list its business areas. Leave it out, or pass -1, for the districts. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hot_rank_areas\",\n  \"count\": 10,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"area_id\": \"-1\",\n      \"collected_at\": \"2026-12-27T08:38:51+00:00\",\n      \"is_selected\": false,\n      \"name\": \"全部行政区\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"rank_key\": \"416bf15a617af089dbdf3b527a39873864d8acadd74fe416da09a4c05d7f8e51\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed API action. |\n| `count` | The number of area entries returned in the response. |\n| `platform` | The platform name for the returned data. |\n| `results[].area_id` | The identifier of the district or neighborhood, where -1 represents all districts combined. |\n| `results[].name` | The name of the district or neighborhood. |\n| `results[].rank_key` | The ranking key corresponding to this specific area, used to fetch its hot ranking list. |\n| `results[].has_children` | True when the district can be broken down further into sub-areas using its area_id as parent_id. |\n| `results[].is_selected` | Indicates whether this area is currently selected in the source context. |\n| `results[].rank` | The display sequence order of the area in the list. |\n| `results[].collected_at` | The timestamp when the ranking area data was recorded. |\n\n## Notes\n\n- Pass a 16 to 128 character alphanumeric key or a full ranking URL containing rankKey= in rank_key.\n- Omit parent_id or pass -1 to inspect top-level districts; provide a district area_id to inspect its sub-neighborhoods.\n- All areas return in a single call without pagination; setting limit only truncates the output list.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/hot-rank-areas",
+  "created_at": "2026-12-27T07:16:05.79Z"
+}

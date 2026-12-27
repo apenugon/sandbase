@@ -1,0 +1,67 @@
+{
+  "name": "tokopedia/shop-search",
+  "display_name": "Tokopedia Store Search",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "Search Tokopedia stores by keyword to retrieve merchant metadata, verification badges, locations, and catalog preview products.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/shop-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "samsung",
+        "description": "Search words such as kopi bubuk, up to 100 characters. In shop_products it searches inside the store; in categories it filters by name. In shop_search it searches store names."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "official_only": {
+        "type": "string",
+        "description": "true keeps official stores only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003583)",
+    "formula_variables": [],
+    "reference_price": 0.003583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003583
+      }
+    ]
+  },
+  "readme": "# Tokopedia Store Search API\n\nThis endpoint returns a list of Tokopedia stores matching a search keyword, providing shop identifiers, domains, locations, and up to three preview products per store. Requests require a search keyword and support an optional filter for official stores. Returned shop IDs and domains can be passed into subsequent store detail, product, and review endpoints.\n\n## Use cases\n\n- Identify authorized Tokopedia sellers for brand protection and compliance auditing.\n- Discover competitor merchants and sample catalog inventory within specific retail categories.\n- Collect store IDs and shop domains to feed downstream seller analytics pipelines.\n- Filter and screen local vendors based on city location and Power Merchant status.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/shop-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"samsung\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words such as kopi bubuk, up to 100 characters. In shop_products it searches inside the store; in categories it filters by name. In shop_search it searches store names. |\n| `official_only` | string | No | true keeps official stores only. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1._yJl8T7AQPZC3_e6GiVFQyOo2mYRfc5eRIusfpI0S_OZSLNcZl1p4arUKNcwvjqcDI1XjJ-D97uacBFebfj-Bul-GjTYmPj1VwQa9D01W8Fv8g3mS7QI-9WE83K2TDPKQpw7H8H0gRAzjogZDe3ffhAd2...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:45:57+00:00\",\n      \"is_official\": false,\n      \"is_power_merchant\": true,\n      \"location\": \"Kab. Cianjur\",\n      \"logo_url\": \"https://p16-uploadpedia-sg.tokopedia-static.net/tos-alisg-i-zxty12jeln-sg/seller_no_logo_0.png~tplv-zxty12jeln-resize-image:215:215.image\",\n      \"platform\": \"tokopedia\",\n      \"preview_products\": [\n        {\n          \"id\": \"5097840536\",\n          \"image_url\": \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/img/VqbcmM/2022/7/29/ca65c12f-24e7-45ea-83fa-297625f5b4f8.jpg~tplv-aphluv4xwc-white...\",\n          \"price\": 1000000,\n          \"title\": \"psu samsung ua32fh4003r suplay\",\n          \"url\": \"https://www.tokopedia.com/heruakbar/psu-samsung-ua32fh4003r-suplay\"\n        }\n      ],\n      \"rank\": 1,\n      \"shop_domain\": \"heruakbar\",\n      \"shop_id\": \"14124606\",\n      \"shop_name\": \"heruakbar\",\n      \"shop_url\": \"https://www.tokopedia.com/heruakbar\",\n      \"total_count\": 86\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_id` | Unique numerical identifier for the store. |\n| `results[].shop_name` | Public display name of the store. |\n| `results[].shop_domain` | Username or domain slug used in the store URL. |\n| `results[].location` | City or regency where the store operates. |\n| `results[].is_official` | Indicates whether the seller is verified as an official brand store. |\n| `results[].is_power_merchant` | Indicates whether the seller has attained Power Merchant badge status. |\n| `results[].preview_products[].id` | Unique product identifier for an item displayed in the store preview list. |\n| `results[].preview_products[].price` | Listing price of the preview product in Indonesian Rupiah. |\n| `results[].total_count` | Total count of stores matching the query criteria. |\n| `next_page_token` | Token to pass into page_token on the next request to retrieve following results. |\n\n## Notes\n\n- The keyword parameter accepts search strings up to 100 characters.\n- Each request returns 10 stores per page, supporting pagination up to 100 pages.\n- Pass next_page_token back as page_token with unchanged parameters to fetch the next page; the final page omits next_page_token.\n- Pass \"true\" to official_only to restrict results exclusively to verified official stores.\n\n## Pricing\n\n$0.003583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/shop-search",
+  "created_at": "2026-12-27T08:12:14.825Z"
+}

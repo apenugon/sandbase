@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/huahuo/upper-similar",
+  "display_name": "Bilibili Similar Creators",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve a list of Bilibili creators who produce content similar to a specified creator UID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-similar"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "upper_mid"
+    ],
+    "properties": {
+      "upper_mid": {
+        "type": "integer",
+        "title": "Upper Mid",
+        "example": 525952604,
+        "description": "Upper mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Similar Creators API\n\nThis endpoint returns comparable Bilibili creators based on a target account's content profile. It requires the target creator's member ID (upper_mid). Each entry in the resulting array includes audience metrics, content tags, profile details, and commercial collaboration terms.\n\n## Use cases\n\n- Find alternative Bilibili influencers within the same content vertical for marketing campaigns.\n- Benchmark a creator's audience metrics against peer channels in the same niche.\n- Analyze commercial collaboration rates across creators with comparable video topics.\n- Discover related channels to expand competitive intelligence rosters on the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-similar\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"upper_mid\": 525952604}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `upper_mid` | integer | Yes | Upper mid. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"character_tag\": null,\n    \"fans_like_num\": 2490507,\n    \"fans_num\": 63308,\n    \"gender_desc\": \"女\",\n    \"has_view_live_broadcast_auth\": 0,\n    \"has_view_non_standard_auth\": 1,\n    \"head_img\": \"https://i2.hdslb.com/bfs/face/7629d6945a6814f2b4358a672c52c7e6f88cf847.jpg\",\n    \"is_collected\": 0,\n    \"is_new_upper\": 0,\n    \"is_treasure_up\": 0,\n    \"mapping_id\": 74337,\n    \"mcn_id\": 207450595,\n    \"nickname\": \"凌霜alex\",\n    \"occupation_tag\": null,\n    \"price_infos\": [\n      {\n        \"cooperation_type\": 1,\n        \"cooperation_type_desc\": \"植入视频\",\n        \"creative_skill\": [],\n        \"custom_creative_skill\": \"\",\n        \"custom_include_content\": \"\",\n        \"custom_right_desc\": \"\",\n        \"discount_price\": 500.0,\n        \"discount_rate\": 1.0,\n        \"huahuo_plus_cur_price\": 100.0,\n        \"huahuo_plus_original_price\": 100.0,\n        \"include_content\": [],\n        \"is_selected\": 0,\n        \"mapping_id\": 74337,\n        \"platform_price\": 500.0,\n        \"price_control_status\": 1,\n        \"price_id\": 298356,\n        \"price_right\": []\n      }\n    ],\n    \"state_types\": [\n      4\n    ],\n    \"tags\": [],\n    \"upper_mid\": 47273873,\n    \"upper_type\": 3,\n    \"video_num\": 6606\n  }\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[].upper_mid` | The unique member identifier (UID) of the similar creator. |\n| `[].nickname` | The display name of the creator. |\n| `[].head_img` | The URL of the creator's profile avatar image. |\n| `[].fans_num` | The total number of followers for the creator. |\n| `[].fans_like_num` | The cumulative number of likes received across the creator's videos. |\n| `[].video_num` | The total number of videos uploaded by the creator. |\n| `[].tags[]` | Content category tags associated with the creator. |\n| `[].price_infos[].cooperation_type_desc` | The label describing the commercial collaboration format. |\n| `[].price_infos[].platform_price` | The baseline cooperation rate listed on the platform. |\n\n## Notes\n\n- upper_mid must be supplied as a valid integer identifier.\n- The response returns an array directly; if no peer profiles are found, an empty list is returned.\n- Collaboration options and listed rates vary depending on creator authorization and account status.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-similar",
+  "created_at": "2026-12-27T04:19:23.006Z"
+}

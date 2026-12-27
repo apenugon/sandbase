@@ -1,0 +1,66 @@
+{
+  "name": "flipp/get-flyer",
+  "display_name": "Flipp Get Flyer",
+  "type": "api",
+  "vendor": "Flipp",
+  "vendor_slug": "flipp",
+  "description": "Reading a retailer's weekly ad item by item.",
+  "tags": [
+    "api",
+    "flipp",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "flipp",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flipp/get-flyer"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Maximum items returned."
+      },
+      "flyer_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Flyer id from search_deals or list_flyers."
+      },
+      "merchant": {
+        "type": "string",
+        "example": "Ollie's Bargain Outlet",
+        "description": "Retailer whose current flyer to read near postal_code; an exact name match wins over substring matches."
+      },
+      "postal_code": {
+        "type": "string",
+        "example": "10001",
+        "description": "US ZIP code (10001, ZIP+4 accepted) or Canadian postal code (M5V 2T6); the format picks the US or Canadian Flipp catalogue."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Flipp Get Flyer API\n\nThis API retrieves item-level data from a single retailer weekly ad or circular, including product names, brands, prices, validity windows, and page numbers. You can query a flyer directly using a specific flyer identifier, or by specifying a retailer name alongside a postal code to fetch the current active circular nearby. Lookups by merchant also return other active flyers for that retailer in the specified area.\n\n## Use cases\n\n- Extract every discounted product and its advertised price from a specific weekly circular.\n- Monitor active promotions for a target retailer near a given postal code.\n- Map circular items to specific printed flyer pages and promotional images for display.\n- Detect additional concurrent circulars available for the same retailer in a regional market.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flipp/get-flyer\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 20, \"merchant\": \"Ollie's Bargain Outlet\", \"postal_code\": \"10001\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `flyer_id` | number | No | Flyer id from search_deals or list_flyers. |\n| `limit` | number | No | Maximum items returned. |\n| `merchant` | string | No | Retailer whose current flyer to read near postal_code; an exact name match wins over substring matches. |\n| `postal_code` | string | No | US ZIP code (10001, ZIP+4 accepted) or Canadian postal code (M5V 2T6); the format picks the US or Canadian Flipp catalogue. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"flyer\": {\n    \"available_to\": \"2026-12-27T21:00:59-05:00\",\n    \"categories\": [\n      \"General Merchandise\"\n    ],\n    \"flyer_id\": 8286909,\n    \"merchant\": \"Ollie's Bargain Outlet\",\n    \"merchant_id\": 2261,\n    \"merchant_logo\": \"http://images.wishabi.net/merchants/216841d7-d024-4ab0-8254-2ae08fcb25fb/mini_magick20230628-1-c8w49z.png\",\n    \"name\": \"Current Flyer\",\n    \"thumbnail_url\": \"http://f.wishabi.net/flyers/8286909/web_organic/1797538631.jpg\",\n    \"valid_from\": \"2026-12-21T00:00:00-05:00\",\n    \"valid_to\": \"2026-12-27T21:00:59-05:00\"\n  },\n  \"item_total\": 41,\n  \"items\": [\n    {\n      \"brand\": \"Welch's\",\n      \"discount_percent\": null,\n      \"image_url\": \"http://f.wishabi.net/page_items/444084657/1797540027/extra_large.jpg\",\n      \"item_id\": 1062397840,\n      \"kind\": \"product\",\n      \"name\": \"WELCH'S CHRISTMAS FRUIT SNACKS\",\n      \"page\": 1,\n      \"price\": 3.49,\n      \"retailer_url\": null,\n      \"valid_from\": \"2026-12-21T00:00:00-05:00\",\n      \"valid_to\": \"2026-12-27T21:00:59-05:00\"\n    }\n  ],\n  \"observed_at_ms\": 1798333409469,\n  \"other_flyers\": [\n    {\n      \"flyer_id\": 8291232,\n      \"name\": \"Current Flyer\",\n      \"valid_from\": \"2026-12-22T00:00:00-05:00\",\n      \"valid_to\": \"2026-12-29T21:00:59-05:00\"\n    }\n  ],\n  \"source_url\": \"https://backflipp.wishabi.com/flipp/flyers/8286909\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `flyer.flyer_id` | Unique numeric identifier for the circular. |\n| `flyer.valid_from` | ISO 8601 timestamp marking when the flyer promotions begin. |\n| `flyer.valid_to` | ISO 8601 timestamp marking when the flyer promotions expire. |\n| `items[].item_id` | Unique numeric identifier for the individual advertised item. |\n| `items[].name` | Product title or description as written in the circular. |\n| `items[].price` | Advertised sale price as a decimal number. |\n| `items[].page` | 1-based integer index of the circular page where the item appears. |\n| `other_flyers[].flyer_id` | Identifier for another active circular available for the same retailer in the specified postal area. |\n\n## Notes\n\n- Supply either a `flyer_id` obtained from [flipp/list-flyers](/apis/flipp/list-flyers) or [flipp/search-deals](/apis/flipp/search-deals), or a `merchant` name together with a `postal_code`.\n- The `postal_code` accepts 5-digit US ZIP codes (including ZIP+4) or Canadian postal codes (such as 'M5V 2T6'), with the format selecting between US and Canadian circular catalogues.\n- Flyers expire after their promotional window ends, after which querying an outdated `flyer_id` returns no data.\n- The `limit` parameter caps the number of records returned in the `items` array, while `item_total` reflects the total items available in the circular.\n- Data comes from Flipp and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flipp/get-flyer",
+  "created_at": "2026-12-27T00:39:32.45Z"
+}

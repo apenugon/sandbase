@@ -1,0 +1,58 @@
+{
+  "name": "tokopedia/product-rating-summary",
+  "display_name": "Tokopedia Product Rating Breakdown",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "Get aggregate rating scores and review distributions for a Tokopedia item using its product identifier. The response includes star breakdowns, review media counts, and category topic scores.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/product-rating-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "description": "A product number such as 100520424370, the id on product rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004041)",
+    "formula_variables": [],
+    "reference_price": 0.004041,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004041
+      }
+    ]
+  },
+  "readme": "# Tokopedia Product Rating Breakdown API\n\nThis endpoint delivers comprehensive rating statistics for a Tokopedia product listing. It returns overall average scores, detailed counts and percentages for each star rating, media review counts, and topic scores such as product quality and packaging. A single product identifier is required as input.\n\n## Use cases\n\n- Evaluate buyer satisfaction trends across quality, packaging, and delivery topics.\n- Compare star rating distributions against competing products in the same category.\n- Track the proportion of customer feedback that includes photos over time.\n- Flag listings experiencing increases in low-star rating percentages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/product-rating-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"100520424370\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | A product number such as 100520424370, the id on product rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_rating_summary\",\n  \"platform\": \"tokopedia\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:45:45+00:00\",\n    \"image_review_count\": 18841,\n    \"keywords\": [],\n    \"parent_product_id\": \"100520058532\",\n    \"platform\": \"tokopedia\",\n    \"product_id\": \"100520424370\",\n    \"rating_distribution\": [\n      {\n        \"formatted_count\": \"84,5 rb\",\n        \"percentage\": 83.67,\n        \"rate\": 5,\n        \"review_count\": 84594\n      }\n    ],\n    \"rating_score\": 4.7,\n    \"text_and_image_count\": 45550,\n    \"topics\": [\n      {\n        \"rating_score\": 4.6,\n        \"review_count\": 37132,\n        \"topic\": \"Kualitas Barang\"\n      }\n    ],\n    \"total_rating_count\": 101104\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.product_id` | The unique numeric identifier of the product. |\n| `results.rating_score` | The overall average rating score for the item on a five-point scale. |\n| `results.total_rating_count` | The total number of user ratings recorded for the listing. |\n| `results.image_review_count` | The total number of user reviews that include submitted images. |\n| `results.rating_distribution[].rate` | The star rating level, from 1 to 5. |\n| `results.rating_distribution[].review_count` | The total count of reviews assigned to this star rating level. |\n| `results.rating_distribution[].percentage` | The percentage share of all ratings that fall into this star level. |\n| `results.topics[].topic` | The category analyzed from feedback, such as item quality or seller service. |\n| `results.topics[].rating_score` | The average rating score associated with the specific topic. |\n\n## Notes\n\n- The product_id parameter must be passed as a string matching the numerical item ID on Tokopedia.\n- This endpoint returns aggregated metrics and topic scores rather than individual review entries.\n- The topics array contains scores for categories that have gathered sufficient feedback volume.\n\n## Pricing\n\n$0.004041 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/product-rating-summary",
+  "created_at": "2026-12-27T08:11:49.015Z"
+}

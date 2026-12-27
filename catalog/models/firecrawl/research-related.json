@@ -1,0 +1,81 @@
+{
+  "name": "firecrawl/research-related",
+  "display_name": "Firecrawl Research Related",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Find similar work, papers citing a seed or its references, ranked for your research question.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/research-related"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "paperId",
+      "intent"
+    ],
+    "properties": {
+      "k": {
+        "type": "number",
+        "example": 40,
+        "description": "Maximum results to return."
+      },
+      "mode": {
+        "type": "string",
+        "example": "similar",
+        "description": "Citation relationship. Defaults to similar."
+      },
+      "anchor": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Additional indexed paper IDs."
+      },
+      "intent": {
+        "type": "string",
+        "example": "efficient attention for long sequences",
+        "description": "Question to rank related papers against."
+      },
+      "rerank": {
+        "type": "boolean",
+        "example": false,
+        "description": "Apply additional reranking."
+      },
+      "paperId": {
+        "type": "string",
+        "example": "arxiv:1706.03762",
+        "description": "Indexed paperId returned by search. web: IDs cannot be inspected or read."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
+  },
+  "readme": "# Firecrawl Research Related API\n\nThis API finds research papers related to an indexed seed paper and ranks them against a specific research question or intent. It requires an indexed paperId and an intent query string, with optional parameters to control result count, relationship mode, and reranking.\n\n## Use cases\n\n- Discovering follow-up work or citations relevant to a specific architecture or technique.\n- Finding foundational references connected to a seed paper for a literature review.\n- Retrieving papers that address a specific limitation mentioned in a seed paper.\n- Expanding a research bibliography with papers ranked by relevance to a secondary topic.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/research-related\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"paperId\": \"arxiv:1706.03762\", \"intent\": \"efficient attention for long sequences\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `paperId` | string | Yes | Indexed paperId returned by search. web: IDs cannot be inspected or read. |\n| `intent` | string | Yes | Question to rank related papers against. |\n| `k` | number | No | Maximum results to return. |\n| `mode` | string | No | Citation relationship. Defaults to similar. |\n| `anchor` | array<string> | No | Additional indexed paper IDs. |\n| `rerank` | boolean | No | Apply additional reranking. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"poolSize\": 40,\n  \"results\": [\n    {\n      \"abstract\": \"Deeper neural networks are more difficult to train. We present a residual learning framework to ease the training of networks that are substantially deeper t...\",\n      \"authors\": [\n        \"Kaiming He\"\n      ],\n      \"createdDate\": \"2015-12-10\",\n      \"fullTextLicensed\": true,\n      \"ids\": {\n        \"arxiv\": [\n          \"1512.03385\"\n        ]\n      },\n      \"paperId\": \"3833055485102596435\",\n      \"primaryId\": \"arxiv:1512.03385\",\n      \"signals\": {\n        \"articleRank\": 844.0585841798509,\n        \"seedOverlap\": 0,\n        \"semantic\": 0,\n        \"structural\": 8.158497692491533\n      },\n      \"title\": \"Deep Residual Learning for Image Recognition\",\n      \"updateDate\": \"2015-12-11\"\n    }\n  ],\n  \"success\": true,\n  \"truncated\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `poolSize` | The total number of candidate papers evaluated before filtering or truncation. |\n| `success` | Whether the related paper search completed successfully. |\n| `truncated` | Boolean flag indicating if the returned list was capped by the requested limit. |\n| `results[].paperId` | Unique numeric identifier for the paper to be reused in follow-up calls. |\n| `results[].primaryId` | Canonical identifier prefix and accession number, such as an arXiv ID. |\n| `results[].title` | The complete title of the research paper. |\n| `results[].abstract` | Text summary of the paper's contents and findings. |\n| `results[].authors[]` | Names of individual authors credited on the paper. |\n| `results[].createdDate` | Publication or submission date in YYYY-MM-DD format, omitted when unknown. |\n| `results[].signals.structural` | Score measuring graph and citation proximity to the seed paper. |\n\n## Notes\n\n- Use indexed identifiers from [firecrawl/research-search](/apis/firecrawl/research-search) as the paperId; web: IDs cannot be inspected or read.\n- Metadata fields like authors, createdDate, and updateDate are omitted when unknown and are never present on web: link results.\n- You can inspect paper metadata using [firecrawl/research-inspect](/apis/firecrawl/research-inspect) or fetch paper content using [firecrawl/research-read](/apis/firecrawl/research-read) with the returned paperId.\n- Data comes from Firecrawl Research and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/research-related",
+  "created_at": "2026-12-27T00:48:01.062Z"
+}

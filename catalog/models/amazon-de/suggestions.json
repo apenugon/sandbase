@@ -1,0 +1,63 @@
+{
+  "name": "amazon-de/suggestions",
+  "display_name": "Amazon Germany Suggestions",
+  "type": "api",
+  "vendor": "Amazon Germany",
+  "vendor_slug": "amazon-de",
+  "description": "You want the storefront's own query completions for a partial keyword before searching.",
+  "tags": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-de/suggestions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "count": {
+        "type": "number",
+        "example": 10,
+        "description": "Count."
+      },
+      "query": {
+        "type": "string",
+        "example": "bosch akkuschrauber",
+        "description": "Query."
+      },
+      "language": {
+        "type": "string",
+        "example": "de_DE",
+        "description": "Storefront copy language (amazon.de `language` parameter). Default German."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon Germany Suggestions API\n\nThis API returns search autocomplete suggestions from amazon.de based on a partial or full search term. It requires a query string, with optional parameters to set the maximum result count and the storefront language.\n\n## Use cases\n\n- Populating live search autocomplete dropdowns with suggestions identical to amazon.de.\n- Identifying high-intent long-tail search phrases for the German e-commerce market.\n- Researching consumer keyword trends to optimize product listing copy and tags.\n- Generating candidate queries to run against [amazon-de/search](/apis/amazon-de/search).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-de/suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"bosch akkuschrauber\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count` | number | No | Count. |\n| `language` | string | No | Storefront copy language (amazon.de `language` parameter). Default German. |\n| `query` | string | Yes | Query. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 10,\n  \"marketplace\": \"amazon.de\",\n  \"observed_at_ms\": 1798333103289,\n  \"query\": \"bosch akkuschrauber\",\n  \"suggestions\": [\n    \"bosch akkuschrauber\"\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The maximum number of autocomplete suggestions requested. |\n| `marketplace` | The Amazon storefront domain used to fetch the suggestions. |\n| `observed_at_ms` | The Unix timestamp in milliseconds recording when the suggestions were generated. |\n| `query` | The prefix or search term submitted in the request. |\n| `suggestions[]` | A list of completed search phrases suggested by the marketplace for the given query. |\n\n## Notes\n\n- The `language` parameter defaults to German (`de_DE`) if omitted.\n- The `count` parameter defines the upper bound of returned suggestions in the `suggestions[]` list.\n- Selected keyword suggestions can be passed directly to [amazon-de/search](/apis/amazon-de/search) to inspect product search results.\n- Data comes from Amazon Germany and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-de/suggestions",
+  "created_at": "2026-12-27T00:31:48.14Z"
+}

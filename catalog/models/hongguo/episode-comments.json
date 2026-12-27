@@ -1,0 +1,67 @@
+{
+  "name": "hongguo/episode-comments",
+  "display_name": "Hongguo Short Drama Episode Comments",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List viewer comments for a specific episode of a Hongguo short drama series using its series ID, website link, or app share link. Returns comment text, engagement metrics, author metadata, and pagination tokens.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/episode-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7703596559572667454",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      },
+      "episode": {
+        "type": "integer",
+        "description": "Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Episode Comments API\n\nThis endpoint delivers viewer comments for individual episodes of a Hongguo series, returning up to 20 comments per page. It requires a series identifier, site URL, or share link, and accepts an optional episode index from 1 to 5. Each result provides the comment text, author profile information, like count, reply count, and timestamps.\n\n## Use cases\n\n- Analyze viewer sentiment and reactions across early episodes of short drama series.\n- Track audience engagement metrics such as like and reply volumes on individual drama episodes.\n- Extract community feedback to evaluate narrative hooks and audience retention.\n- Identify top-ranked viewer remarks and active commentators for content monitoring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/episode-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7703596559572667454\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n| `episode` | integer | No | Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected. |\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"episode_comments\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.VHCgJSazpy9FHLu2Nra8J03Qyu2ccxAwc-9m_cAnNgbCJSvASBt5Sw5orMQr7wWV1WwqL2qSQECbd7Ei_CcZtrJRKgs5y_HqPtASfsWuWoKdmN4B_Wj_JzbAuA54dE_ScyVjA8duk6ABWT7Vu5mxiJVz0...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/tos-cn-i-1yzifmftcy/385e506f996d4a17a4a2b61cc996cac6~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800894...\",\n      \"author_name\": \"张木音\",\n      \"collected_at\": \"2026-12-27T08:40:11+00:00\",\n      \"episode_index\": 1,\n      \"id\": \"7712630989987709758\",\n      \"item_id\": \"v1_RkFJ7cllMOwtidYodqvp-3gAmY8\",\n      \"like_count\": 1348,\n      \"platform\": \"hongguo\",\n      \"post_id\": \"v1_RkFJ7cllMOwtidYodqvp-3gAmY8\",\n      \"posted_at\": \"2026-11-27T01:54:37+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 35,\n      \"text\": \"看到 1000 集这数字我直接安心了，别的剧看完一集等更新等到怀疑人生，这个够我踏踏实实看到过年。二狗子一个只想种地娶媳妇的庄稼汉，捡个葫芦一路走到修仙界，最难得的是他没被神仙路子带飘，心里始终惦记那几亩田。这种开头苦、慢慢翻盘、又不搞打打杀杀乱开挂的剧，才是真下饭，1000 集我先囤着慢慢啃。\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of comment records returned in the current response page. |\n| `next_page_token` | Pagination token to pass into the next request to fetch the subsequent page of comments. |\n| `pagination.has_more` | Indicates whether additional pages of comments remain available. |\n| `results[].id` | Unique identifier for the comment. |\n| `results[].text` | Main content text of the comment. |\n| `results[].author_name` | Display name of the user who submitted the comment. |\n| `results[].like_count` | Total number of likes received by the comment. |\n| `results[].reply_count` | Total number of replies associated with the comment. |\n| `results[].posted_at` | Timestamp indicating when the comment was submitted in ISO 8601 format. |\n| `results[].episode_index` | Sequential number of the episode to which the comment belongs. |\n\n## Notes\n\n- The url parameter accepts a raw numeric series ID, website detail or player URLs, or mobile app share links.\n- The episode parameter only accepts integers from 1 to 5, defaulting to 1 when omitted; requests for later episodes are rejected.\n- Pagination returns 20 items per call and requires setting page_token to the exact next_page_token string from the previous response.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/episode-comments",
+  "created_at": "2026-12-27T07:57:28.085Z"
+}

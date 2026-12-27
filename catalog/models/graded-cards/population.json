@@ -1,0 +1,75 @@
+{
+  "name": "graded-cards/population",
+  "display_name": "Graded Cards Multi-Grader Population Report",
+  "type": "api",
+  "vendor": "Graded Cards",
+  "vendor_slug": "graded-cards",
+  "description": "Get graded card population counts, gem rates, and grade distributions across grading companies using a card ID.",
+  "tags": [
+    "api",
+    "graded-cards",
+    "collectibles"
+  ],
+  "capabilities": [
+    "api",
+    "graded-cards",
+    "collectibles"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/graded-cards/population"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cardId"
+    ],
+    "properties": {
+      "cardId": {
+        "type": "string",
+        "example": "ffb8699bb7f435eff4e9761f8e29358e351d777e",
+        "description": "Card ID from Graded Card Population Search (cards.population_search), 40 hex characters, e.g. ffb8699bb7f435eff4e9761f8e29358e351d777e. Each variant (base, 1st edition, shadowless, refractor...) has its own ID."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00338
+  },
+  "readme": "# Graded Cards Multi-Grader Population Report API\n\nThis endpoint returns census data for a specific trading card across grading companies including PSA, BGS, and SGC. It provides overall gem rates, universal grade distributions, and company-specific breakdowns including qualified and half grades. Queries require a 40-character hexadecimal card ID representing a specific card variant.\n\n## Use cases\n\n- Compare gem mint rates across PSA, BGS, and SGC for a specific card variant.\n- Inspect the rarity and population distribution of high-grade vintage sports or TCG cards.\n- Display direct links to official grading company population reports in collection trackers.\n- Track census changes by reading the last population change timestamp for each grading company.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/graded-cards/population\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cardId\": \"ffb8699bb7f435eff4e9761f8e29358e351d777e\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cardId` | string | Yes | Card ID from Graded Card Population Search (cards.population_search), 40 hex characters, e.g. ffb8699bb7f435eff4e9761f8e29358e351d777e. Each variant (base, 1st edition, shadowless, refractor...) has its own ID. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"byGrader\": [\n      {\n        \"gemRatePercent\": 0.44,\n        \"gems\": 490,\n        \"grader\": \"psa\",\n        \"graderCardName\": \"1999 Pokemon Game Charizard-Holo Base 4\",\n        \"graderName\": \"PSA\",\n        \"grades\": [\n          {\n            \"count\": 490,\n            \"grade\": \"10\",\n            \"isGem\": true\n          }\n        ],\n        \"popReportUrl\": \"https://www.psacard.com/pop/tcg-cards/1999/pokemon-game/57801\",\n        \"populationChangedUtc\": 1798156800,\n        \"qualifiedGrades\": [\n          {\n            \"count\": 0,\n            \"grade\": \"9\"\n          }\n        ],\n        \"qualifiedTotal\": 218,\n        \"totalGraded\": 111799\n      }\n    ],\n    \"cardId\": \"ffb8699bb7f435eff4e9761f8e29358e351d777e\",\n    \"cardNumber\": \"4\",\n    \"category\": \"tcg-cards\",\n    \"description\": \"1999 Pokemon Game Charizard-Holo Base 4\",\n    \"gemRatePercent\": 0.75,\n    \"gems\": 1044,\n    \"graders\": [\n      \"psa\"\n    ],\n    \"image\": \"https://images.gemrate.com/i/AKBdAZ9ZMJFeOfKXBkynJDDiuLBsSAFgxyV0IWEsmnVfl6kREYI9J57OIKg4Zs6lsBL1io57omT5d42o9puOVx1fgQKR4J7E\",\n    \"imageBack\": \"https://images.gemrate.com/i/di-VA8tz0wJVlBTXTa1L8sctSbeoO2lKsPWb56QxLkXE11aottJ4hMB-xRFi0lfgIwwqzoSdsKaK6dLxR4WQxN1iCuH-Qmo\",\n    \"name\": \"Charizard-Holo\",\n    \"parallel\": \"Base\",\n    \"populationChangedUtc\": 1798243200,\n    \"qualifiedGrades\": [\n      {\n        \"count\": 0,\n        \"grade\": \"9\"\n      }\n    ],\n    \"set\": \"Pokemon Game\",\n    \"totalPopulation\": 138512,\n    \"universalGrades\": [\n      {\n        \"count\": 1,\n        \"grade\": \"Perfect\",\n        \"percentGradedHigher\": 0.001,\n        \"percentOfTotal\": 0.001\n      }\n    ],\n    \"updatedUtc\": 1798243200,\n    \"year\": 1999\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.cardId` | The 40-character hexadecimal identifier for the card variant. |\n| `data.totalPopulation` | Total count of graded copies across all tracked grading companies. |\n| `data.gemRatePercent` | Percentage of total graded copies that received a gem mint grade or higher. |\n| `data.universalGrades[].grade` | Standardized grade tier on a shared scale, such as Gem Mint or Pristine. |\n| `data.universalGrades[].percentGradedHigher` | Share of total graded copies that received a higher universal grade. |\n| `data.byGrader[].grader` | Short code identifying the grading company, such as psa, bgs, or sgc. |\n| `data.byGrader[].grades[].count` | Number of copies assigned this specific grade by the grading company. |\n| `data.byGrader[].qualifiedTotal` | Total count of copies assigned qualifier designations such as off-center or marked. |\n| `data.byGrader[].popReportUrl` | Web address for the official population report page on the grader website. |\n\n## Notes\n\n- The cardId parameter requires a 40-character hexadecimal string obtained from card population searches.\n- Each distinct parallel, edition, and print variation has its own unique card ID.\n- Timestamps such as populationChangedUtc are represented as Unix epoch timestamps in seconds.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00338 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/graded-cards/population",
+  "created_at": "2026-12-27T04:30:43.972Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "medium/user-search",
+  "display_name": "Medium Author Search",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Search for Medium authors matching a query keyword. Returns author profiles with follower counts, biographies, and usernames.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/user-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "design",
+        "description": "Words to find in authors, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003708)",
+    "formula_variables": [],
+    "reference_price": 0.003708,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003708
+      }
+    ]
+  },
+  "readme": "# Medium Author Search API\n\nThis endpoint finds Medium authors based on a search term up to 100 characters. Each response delivers up to 10 author profiles including bio details, follower counts, and account handles. Subsequent pages are accessible by passing the next page token back into the request.\n\n## Use cases\n\n- Identify relevant industry experts and bloggers on Medium for outreach campaigns.\n- Monitor creator follower metrics and growth within specific subject niches.\n- Discover author usernames to feed into user post retrieval endpoints.\n- Build directory listings of subject-matter specialists based on search keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/user-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"design\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in authors, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.KMAYAenlB8OjEkXKDQ0OiIftaK4qwC0ArHeyymaMYH22bZmQzakd4COR6Q5xG3X8x1BD1AjB2WVPAizP341cU4RgnLcpIZv3SAC52fn6MzsgjQApfhAH1aQlbDxeR7OxgRwHy2Xu9jSc7cbkp95ik3c-F...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"medium\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://miro.medium.com/v2/resize:fit:1200/2*j8sYEQJyx67U7eCiAKNgmg.jpeg\",\n      \"bio\": \"For Web Designers And Developers. Follow us @cssawards for beautiful websites! www.designmag.io\",\n      \"display_name\": \"Design Magazine\",\n      \"follower_count\": 8934,\n      \"following_count\": 7,\n      \"id\": \"a5693706e861\",\n      \"is_partner\": true,\n      \"platform\": \"medium\",\n      \"rank\": 1,\n      \"url\": \"https://medium.com/@designmag\",\n      \"username\": \"designmag\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].username` | The unique handle of the author profile. |\n| `results[].display_name` | The public name shown on the author's profile. |\n| `results[].bio` | The biography text displayed on the author's profile. |\n| `results[].follower_count` | The total number of users following this author. |\n| `results[].following_count` | The total number of accounts this author follows. |\n| `results[].is_partner` | Indicates whether the author belongs to the Medium Partner Program. |\n| `results[].avatar_url` | Direct link to the author's profile picture. |\n| `next_page_token` | The string value to pass as page_token to fetch the next set of results. |\n| `pagination.has_more` | Indicates whether additional pages of results remain available. |\n\n## Notes\n\n- The keyword parameter accepts query strings up to 100 characters.\n- Results return 10 authors per page up to a maximum limit of 20 pages.\n- Leave out page_token for the first request, then supply next_page_token for subsequent pages.\n- The final page of results contains no next_page_token.\n\n## Pricing\n\n$0.003708 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/user-search",
+  "created_at": "2026-12-27T08:15:20.623Z"
+}

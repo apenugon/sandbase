@@ -1,0 +1,60 @@
+{
+  "name": "zhuanzhuan/trending-searches",
+  "display_name": "Zhuanzhuan Trending Searches",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "List ranked search box keywords and suggested terms for a specific Zhuanzhuan category.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/trending-searches"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Trending Searches API\n\nThis endpoint returns the active search bar keywords, rotating placeholders, and suggested queries for a selected category. It accepts an optional category ID that defaults to phones (101) alongside an optional result limit. Each entry includes its ranking position, tag type, and timestamp.\n\n## Use cases\n\n- Track popular secondhand phone models appearing in the search box.\n- Monitor rotating search suggestions across different product categories.\n- Identify shifts in consumer interest based on keyword rank changes.\n- Collect popular search terms to optimize product descriptions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/trending-searches\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_searches\",\n  \"count\": 20,\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:47:47+00:00\",\n      \"keyword\": \"vivo iqoo 13\",\n      \"platform\": \"zhuanzhuan\",\n      \"rank\": 1,\n      \"source_tag\": \"default\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The API action name executed for this request. |\n| `count` | The total number of search keywords returned in the response. |\n| `platform` | The marketplace platform name. |\n| `results[].collected_at` | The UTC timestamp recording when the keyword entry was gathered. |\n| `results[].keyword` | The search term text displayed in the platform's search box. |\n| `results[].rank` | The numerical ranking position of the search term, starting from 1. |\n| `results[].source_tag` | The origin label of the term, such as 'default' for rotating placeholders or 'recommend' for hot suggestions. |\n\n## Notes\n\n- The category_id parameter defaults to 101 (phones) when omitted.\n- This endpoint returns approximately 20 items in a single response and does not support pagination.\n- The limit parameter restricts the total number of items returned but does not fetch additional items beyond the default batch.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/trending-searches",
+  "created_at": "2026-12-27T08:21:54.468Z"
+}

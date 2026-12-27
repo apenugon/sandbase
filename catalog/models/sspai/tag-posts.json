@@ -1,0 +1,63 @@
+{
+  "name": "sspai/tag-posts",
+  "display_name": "SSPAI Articles by Tag",
+  "type": "api",
+  "vendor": "SSPAI",
+  "vendor_slug": "sspai",
+  "description": "List SSPAI articles filed under a specific tag in reverse chronological order. Accepts a tag name and returns article metadata with pagination support.",
+  "tags": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sspai/tag-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tag"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "example": "效率",
+        "description": "An sspai tag, the word shown on its tag page, such as AI, Apple or Notion, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for feed, search and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. feed pages hold about 10 articles and the others up to 20; each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# SSPAI Articles by Tag API\n\nThis endpoint returns articles associated with a specified SSPAI tag, sorted from newest to oldest with up to 20 articles per page. Each entry provides metadata including title, author details, URL, summary, engagement counts, and membership requirements. It requires the tag name and accepts a page token to retrieve subsequent results.\n\n## Use cases\n\n- Monitor new articles filed under specific topic tags like productivity or AI.\n- Aggregate topic-based reading feeds for personal knowledge management systems.\n- Identify frequent contributors and popular posts within specialized technology subjects.\n- Track community engagement metrics across individual subject categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sspai/tag-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tag\": \"效率\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tag` | string | Yes | An sspai tag, the word shown on its tag page, such as AI, Apple or Notion, up to 100 characters. |\n| `page_token` | string | No | Page token for feed, search and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. feed pages hold about 10 articles and the others up to 20; each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tag_posts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.w-9EgWpRYAJlMlvRaBNJcEh9yCpBcTqS55UQYpYAJhUGrcpG65L5owXDrJvpNPPOqfjERs9gXll45ozp041nelo0fyop743utLKL7G3pMvm-zRTg1iq6UBBu_qWh9l4KWFsbl0iK_ynoJ34rVCP0JkJTd...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"sspai\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdnfile.sspai.com/2026/11/14/avatar/e851d7ee34cc9b080d42076cd90103b9.png\",\n      \"author_name\": \"shukebeta\",\n      \"author_slug\": \"shukebeta\",\n      \"collected_at\": \"2026-12-27T08:45:24+00:00\",\n      \"comment_count\": 0,\n      \"id\": \"121699\",\n      \"is_free\": true,\n      \"like_count\": 0,\n      \"platform\": \"sspai\",\n      \"published_at\": \"2026-12-27T06:49:44+00:00\",\n      \"rank\": 1,\n      \"summary\": \"利益相关：文中的HappyNotes是我自己做的笔记app，有付费订阅。今年10月22日早上，HappyNotes把我18年前的一句话翻了出来：“这样的大环境，还不努力工作，还不敬业的话，不是找开吗？ ...\",\n      \"title\": \"往昔今日：记下来的日子才真正活过\",\n      \"total_count\": 666,\n      \"url\": \"https://sspai.com/post/121699\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token to pass as page_token in the next request to fetch the following page. |\n| `results[].id` | Unique identifier for the article. |\n| `results[].title` | Headline of the article. |\n| `results[].url` | Web address of the article on SSPAI. |\n| `results[].summary` | Short excerpt or preview text from the article. |\n| `results[].author_name` | Display name of the author. |\n| `results[].author_slug` | Unique username handle for the author profile. |\n| `results[].published_at` | Timestamp indicating when the article was posted. |\n| `results[].is_free` | Boolean flag indicating whether the article is accessible without a member subscription. |\n| `results[].total_count` | Total count of articles matching the specified tag. |\n\n## Notes\n\n- Tag names can be up to 100 characters in length.\n- Each page yields up to 20 articles; pass next_page_token into page_token for subsequent pages.\n- The final page of results omits the next_page_token field.\n- Article bodies are omitted from this endpoint; pass the article url to post_detail to retrieve full text.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sspai/tag-posts",
+  "created_at": "2026-12-27T08:08:46.586Z"
+}

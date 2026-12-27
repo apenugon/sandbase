@@ -1,0 +1,66 @@
+{
+  "name": "maoyan/box-office-daily",
+  "display_name": "Maoyan Daily Box Office Chart",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "List the daily mainland China theatrical box office rankings, revenue shares, and market totals for a specified date. Accepts a date parameter ranging from one year past to 60 days ahead.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/box-office-daily"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "date"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "description": "The day, a Beijing-time date YYYY-MM-DD from a year ago to 60 days ahead; days after today give the presale box office so far."
+      },
+      "sort": {
+        "type": "string",
+        "description": "box (default) ranks by box office, highest first; split_box ranks by split box office."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.159583)",
+    "formula_variables": [],
+    "reference_price": 0.159583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.159583
+      }
+    ]
+  },
+  "readme": "# Maoyan Daily Box Office Chart API\n\nRetrieve the mainland China box office chart for a single calendar day from Maoyan Pro. Each record provides movie rankings, revenue, screen share, and market-wide totals. Input a Beijing-time date up to one year ago for historical performance or up to 60 days in advance for presale metrics.\n\n## Use cases\n\n- Track daily movie revenue and market share across mainland China theaters.\n- Monitor advance ticket presales for upcoming film releases up to 60 days ahead.\n- Compare theatrical revenue before and after ticketing platform service fee deductions.\n- Evaluate screening allocation efficiency by comparing show share against seat occupancy.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/box-office-daily\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"date\": \"2026-12-15\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date` | string | Yes | The day, a Beijing-time date YYYY-MM-DD from a year ago to 60 days ahead; days after today give the presale box office so far. |\n| `sort` | string | No | box (default) ranks by box office, highest first; split_box ranks by split box office. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"box_office_daily\",\n  \"count\": 160,\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"avg_viewers_per_show\": 2.6,\n      \"box_office\": 4338734.57,\n      \"box_office_share_percent\": 28.8,\n      \"box_office_total\": 52287000,\n      \"box_office_total_label\": \"5228.7万\",\n      \"collected_at\": \"2026-12-27T08:41:25+00:00\",\n      \"currency\": \"CNY\",\n      \"date\": \"2026-12-15\",\n      \"day_status\": \"closed\",\n      \"days_released\": 4,\n      \"earliest_date\": \"2025-12-27\",\n      \"latest_date\": \"2027-02-25\",\n      \"market_box_office\": 15057000,\n      \"market_box_office_label\": \"1505.7万\",\n      \"market_show_count\": 317000,\n      \"market_show_count_label\": \"31.7万\",\n      \"market_split_box_office\": 13846000,\n      \"market_split_box_office_label\": \"1384.6万\",\n      \"market_title_label\": \"当日大盘\",\n      \"market_viewer_count\": 399000,\n      \"market_viewer_count_label\": \"39.9万\",\n      \"movie_id\": \"1873759\",\n      \"platform\": \"maoyan\",\n      \"rank\": 1,\n      \"release_label\": \"上映4天\",\n      \"seat_occupancy_percent\": 1.7,\n      \"show_count\": 45678,\n      \"show_share_percent\": 14.4,\n      \"split_box_office\": 4219875.41,\n      \"split_box_office_share_percent\": 30.4,\n      \"split_box_office_total\": 49215000,\n      \"split_box_office_total_label\": \"4921.5万\",\n      \"title\": \"王俊凯“当·潮汐漫溢”演唱会\",\n      \"total_count\": 160,\n      \"updated_at\": \"2026-12-27T08:41:24+00:00\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Position of the movie on the daily box office chart starting from 1. |\n| `results[].title` | Chinese title of the film. |\n| `results[].box_office` | Daily gross box office earnings in Chinese yuan down to the fen. |\n| `results[].box_office_share_percent` | Percentage share of total market box office revenue generated by the movie on that date. |\n| `results[].split_box_office` | Daily net theatrical revenue in yuan after deducting platform service fees. |\n| `results[].show_count` | Total number of scheduled screenings for the film on that date. |\n| `results[].seat_occupancy_percent` | Average percentage of theater seats filled per screening. |\n| `results[].market_box_office` | Overall mainland China market gross box office total in yuan for the day. |\n| `results[].day_status` | Status indicator for the day, such as closed for past dates or presale for upcoming dates. |\n\n## Notes\n\n- The date parameter requires Beijing-time format YYYY-MM-DD from one year ago to 60 days in the future.\n- All records for the given date are returned in a single response without pagination.\n- Dates with no theatrical data return an empty results list.\n- The limit parameter restricts the maximum count of returned entries but does not fetch additional records beyond the daily chart.\n\n## Pricing\n\n$0.159583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/box-office-daily",
+  "created_at": "2026-12-27T08:11:30.012Z"
+}

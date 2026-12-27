@@ -1,0 +1,65 @@
+{
+  "name": "pinduoduo/subsidy-check",
+  "display_name": "Pinduoduo Ten Billion Subsidy Status",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "Look up whether specific Pinduoduo products participate in the Ten Billion Subsidy programme using product IDs or product links.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/subsidy-check"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_ids"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "product_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The products to check, 1 to 50: an array, or one comma-separated string such as 850985853262,1021932846183; each item can also be a product link carrying goods_id. Duplicates are checked once; more than 50, or an item that is not a product ID, is rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Ten Billion Subsidy Status API\n\nThis endpoint returns the Ten Billion Subsidy participation status and ranking for up to 50 Pinduoduo goods in a single call. It requires an array or comma-separated list of product identifiers or URLs. The response preserves the input sequence while deduplicating entries.\n\n## Use cases\n\n- Verify if competitor items hold active Ten Billion Subsidy placements.\n- Audit catalog listings to confirm subsidy badge eligibility.\n- Track promotional subsidy qualification across multiple SKUs in batch queries.\n- Filter e-commerce product feeds based on official subsidy participation status.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/subsidy-check\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_ids\": [\"1025908306538\", \"1019823380561\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_ids` | array<string> | Yes | The products to check, 1 to 50: an array, or one comma-separated string such as 850985853262,1021932846183; each item can also be a product link carrying goods_id. Duplicates are checked once; more than 50, or an item that is not a product ID, is rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"subsidy_check\",\n  \"count\": 2,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:42:55+00:00\",\n      \"id\": \"1025908306538\",\n      \"is_subsidy\": false,\n      \"platform\": \"pinduoduo\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed operation. |\n| `count` | The total number of product records returned in the response. |\n| `platform` | The target e-commerce platform name. |\n| `results[]` | The list of subsidy evaluation records for the requested products. |\n| `results[].collected_at` | The ISO timestamp when the product status was checked. |\n| `results[].id` | The unique identifier of the evaluated product. |\n| `results[].is_subsidy` | A boolean indicating whether the item is in the Ten Billion Subsidy programme. |\n| `results[].platform` | The platform associated with the individual product. |\n| `results[].rank` | The sequential index of the item based on its position in the request. |\n\n## Notes\n\n- Acceptable inputs include an array of product ID strings, a comma-separated ID string, or product URLs containing goods_id values.\n- Requests accept between 1 and 50 product items per query; submissions exceeding 50 entries are rejected.\n- Duplicate product identifiers are evaluated only once in the order they first appear.\n- The limit parameter restricts the maximum count of returned results to the specified positive integer.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/subsidy-check",
+  "created_at": "2026-12-27T08:33:38.563Z"
+}

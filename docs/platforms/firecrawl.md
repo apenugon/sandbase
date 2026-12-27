@@ -1,16 +1,21 @@
-# Firecrawl API: 14 endpoints with pricing and code examples
+# Firecrawl API: 19 endpoints with pricing and code examples
 
-Call 14 Firecrawl endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 19 Firecrawl endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. | from $0.0075 per run, depending on parameters |
 | [`firecrawl/crawl`](../models/firecrawl/crawl.md) | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for each. Runs… | from $0.0075 per run, depending on parameters |
+| [`firecrawl/government-search`](../models/firecrawl/government-search.md) | Use first for any US government, legal, tax, court, permit, statute, regulation, grant or procurement question, before web search: what a… | about $0.001 per call |
 | [`firecrawl/map`](../models/firecrawl/map.md) | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link count to map site… | $0.0075 per call |
 | [`firecrawl/maps-directions`](../models/firecrawl/maps-directions.md) | Routes between two addresses, place names, or coordinate pairs. | about $0.01 per call |
 | [`firecrawl/maps-rating-trend`](../models/firecrawl/maps-rating-trend.md) | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count, average rating and… | about $0.01 per call |
 | [`firecrawl/maps-reviews`](../models/firecrawl/maps-reviews.md) | Public reviews (e.g. | about $0.02 per call |
 | [`firecrawl/maps-search`](../models/firecrawl/maps-search.md) | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city'). | about $0.02 per call |
+| [`firecrawl/research-inspect`](../models/firecrawl/research-inspect.md) | Read a paper's metadata and abstract without retrieving full text. | about $0.001 per call |
+| [`firecrawl/research-read`](../models/firecrawl/research-read.md) | Retrieve paper passages relevant to a question. | about $0.001 per call |
+| [`firecrawl/research-related`](../models/firecrawl/research-related.md) | Find similar work, papers citing a seed or its references, ranked for your research question. | about $0.001 per call |
+| [`firecrawl/research-search`](../models/firecrawl/research-search.md) | Find research papers, studies and preprints about a topic or research question, for a literature review or to cite the evidence, then use… | about $0.001 per call |
 | [`firecrawl/scrape`](../models/firecrawl/scrape.md) | Scrapes content from target web pages with automatic handling of JavaScript rendering. Returns extracted page data based on specified… | $0.0075 per call |
 | [`firecrawl/search`](../models/firecrawl/search.md) | Searches the web using a text query and returns relevant pages with their titles, descriptions, and source URLs. Supports adjusting result… | $0.015 per call |
 | [`firecrawl/trends-interest-by-region`](../models/firecrawl/trends-interest-by-region.md) | Where a term is most popular: top states, countries, metros or cities. | about $0.01 per call |

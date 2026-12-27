@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/huahuo/upper-representative",
+  "display_name": "Bilibili Creator Representative Videos",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List representative personal or commercial showcase videos for a specified Bilibili creator using their member ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-representative"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "upper_mid"
+    ],
+    "properties": {
+      "type": {
+        "type": "integer",
+        "title": "Type",
+        "example": 2,
+        "description": "Type."
+      },
+      "upper_mid": {
+        "type": "integer",
+        "title": "Upper Mid",
+        "example": 359844033,
+        "description": "Upper mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Representative Videos API\n\nThis endpoint delivers a list of showcase videos for a given Bilibili creator ID, covering either personal projects or brand collaborations. It supplies engagement counts, interaction rates, milestone badges, and media metadata. Requests require the numerical account ID and accept an optional flag to filter by video category.\n\n## Use cases\n\n- Evaluate an influencer's past commercial video performance before booking sponsorships.\n- Benchmark audience interaction rates across an uploader's best-performing content.\n- Audit portfolio media to identify popular genres and formats for a given channel.\n- Track view milestone badges and engagement statistics for creator talent discovery.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-representative\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"upper_mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `upper_mid` | integer | Yes | Upper mid. |\n| `type` | integer | No | Type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"archive_highlights_vo\": {\n      \"is_high_interact\": 1,\n      \"is_hot\": 1,\n      \"is_popular\": 1,\n      \"likes\": \"十万点赞\",\n      \"play\": \"百万播放\",\n      \"ranking\": 0\n    },\n    \"authorize_brand_name\": null,\n    \"av_id\": 117216754470608,\n    \"bv_id\": \"BV13Rty6pEeB\",\n    \"category_names\": [\n      \"游戏\"\n    ],\n    \"comment_cnt\": 3337,\n    \"cooperation_type\": 1,\n    \"cover\": \"http://i2.hdslb.com/bfs/archive/64acf77193875d8af5a4f7c7876cd9c0f560c31a.jpg\",\n    \"danmu_cnt\": 3080,\n    \"duration\": 441,\n    \"id\": null,\n    \"interact_cnt\": 387611,\n    \"interact_rate\": 21.2,\n    \"is_binded\": null,\n    \"like_cnt\": 248632,\n    \"play_cnt\": 1828086,\n    \"pub_time\": 1788600825,\n    \"state\": 0,\n    \"tag\": null,\n    \"title\": \"【4k超清】《乾乾特工·西部篇》牛仔回归……\",\n    \"type\": 2,\n    \"type_desc\": \"商业稿件\",\n    \"upper_mid\": 359844033,\n    \"vt\": 0\n  }\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[].bv_id` | The unique alphanumeric identifier for the video. |\n| `[].title` | Title of the video. |\n| `[].play_cnt` | Total view count accumulated by the video. |\n| `[].like_cnt` | Total number of likes received by the video. |\n| `[].interact_rate` | Audience interaction rate expressed as a percentage. |\n| `[].duration` | Total length of the video in seconds. |\n| `[].type_desc` | Text label classifying the video category, such as commercial work. |\n| `[].archive_highlights_vo.play` | Milestone achievement label describing total view volume. |\n\n## Notes\n\n- The upper_mid parameter requires the creator's numerical user ID.\n- The type parameter accepts 1 for personal showcase works and 2 for commercial works, defaulting to 2.\n- The response directly returns a JSON array of video objects, or an empty array if none are listed.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-representative",
+  "created_at": "2026-12-27T04:19:20.092Z"
+}

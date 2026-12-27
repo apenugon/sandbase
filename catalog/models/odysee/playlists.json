@@ -1,0 +1,68 @@
+{
+  "name": "odysee/playlists",
+  "display_name": "Odysee Playlists",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "List video playlists on Odysee filtered by channel username or topic tag, with support for trending, newest, and support-based sort orders.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/playlists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "description": "Keep playlists with this tag, such as music or linux."
+      },
+      "sort": {
+        "type": "string",
+        "description": "trending (default), newest or most_supported."
+      },
+      "username": {
+        "type": "string",
+        "description": "Keep one channel's playlists: a channel name, an odysee.com/@channel link or a 40-character channel ID."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.011749)",
+    "formula_variables": [],
+    "reference_price": 0.011749,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.011749
+      }
+    ]
+  },
+  "readme": "# Odysee Playlists API\n\nThis endpoint retrieves public video playlists from Odysee, returning 20 items per page. Callers can filter results by creator channel or topic tag, and organize items by trending status, recency, or support levels. Each entry includes playlist metadata along with the ordered list of video identifiers inside it.\n\n## Use cases\n\n- Index curated video collections matching specific topic tags like music or technology.\n- Retrieve the full list of video identifiers belonging to a creator's sequential series.\n- Monitor top trending playlists across the platform to identify popular video groupings.\n- Catalog all playlists curated by a specific Odysee channel.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/playlists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | trending (default), newest or most_supported. |\n| `tag` | string | No | Keep playlists with this tag, such as music or linux. |\n| `username` | string | No | Keep one channel's playlists: a channel name, an odysee.com/@channel link or a 40-character channel ID. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlists\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.GWLb37ny_g2vXc-chPs3RmOL4SOlLs5qbb7OMiwdGy4SrLUJhtmaNkMWKl09UFqst5w6z32IKYjjpPZ4Wr86n_VvSzUGnNSI1BYsyBkiGHyNycFUruBiomA6wacm9UnxsmTD55S0bSdd_pm3kHB-J8Uo9...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"channel_id\": \"2517b2c8da76b8315006c3ed1bbe234fb517e919\",\n      \"channel_name\": \"@baiyeshuoshier\",\n      \"id\": \"5ca315cb1ff4fea533680d7703e227f2335ff20b\",\n      \"platform\": \"odysee\",\n      \"published_at\": \"2026-12-27T06:57:32+00:00\",\n      \"rank\": 1,\n      \"support_amount\": 0,\n      \"title\": \"录播视频\",\n      \"url\": \"https://odysee.com/@baiyeshuoshier:2/videos:5ca\",\n      \"video_count\": 3,\n      \"video_ids\": [\n        \"e2bac2623d2d167a1b7a5a4c24d35aa8814c92d9\"\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Pagination token required to fetch the subsequent page of results. |\n| `results[].id` | Unique claim identifier for the playlist. |\n| `results[].title` | Headline title assigned to the playlist. |\n| `results[].channel_name` | Handle of the channel that curated the playlist. |\n| `results[].channel_id` | Forty-character unique identifier of the playlist owner's channel. |\n| `results[].video_count` | Total count of video entries contained in the playlist. |\n| `results[].video_ids[]` | List of unique video claim identifiers included in the playlist. |\n| `results[].support_amount` | Total tip or stake support amount allocated to the playlist claim. |\n| `results[].url` | Canonical web address for viewing the playlist on Odysee. |\n\n## Notes\n\n- Pass the next_page_token value into page_token on subsequent calls to step through pages; the final page omits next_page_token.\n- Results display 20 items per page, defaulting to trending order when the sort parameter is omitted.\n- The username filter accepts a channel name, a 40-character channel ID, or a complete odysee.com/@channel URL.\n- Optional attributes like description and thumbnail_url only appear in result objects when set by the channel owner.\n\n## Pricing\n\n$0.011749 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/playlists",
+  "created_at": "2026-12-27T08:27:39.004Z"
+}

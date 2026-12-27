@@ -1,0 +1,63 @@
+{
+  "name": "makerworld/related-models",
+  "display_name": "MakerWorld Related Models",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "To widen a shortlist from a known design id.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/related-models"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "design_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Offset."
+      },
+      "design_id": {
+        "type": "number",
+        "example": 2151198,
+        "description": "Design id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld Related Models API\n\nThis API returns designs that MakerWorld associates with a specified base model, matching the \"related models\" section on the platform. It takes a numerical design ID along with optional pagination parameters to retrieve design cards with creator details and engagement metrics. Each entry includes metadata such as download counts, print statistics, license details, and preview image links.\n\n## Use cases\n\n- Populate a 'recommended designs' or 'related models' tray on a 3D model detail page.\n- Expand automated search results by collecting alternative designs linked to a seed model.\n- Analyze common tags and categories among clusters of related designs.\n- Build automated discovery feeds based on a user's recently printed or liked design.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/related-models\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"design_id\": 2151198, \"limit\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `design_id` | number | Yes | Design id. |\n| `limit` | number | No | Limit. |\n| `offset` | number | No | Offset. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"design_id\": 2151198,\n  \"limit\": 5,\n  \"next_offset\": 5,\n  \"observed_at_ms\": 1798333159209,\n  \"offset\": 0,\n  \"results\": [\n    {\n      \"boost_count\": 1003,\n      \"collection_count\": 28602,\n      \"comment_count\": 208,\n      \"contest\": null,\n      \"cover\": \"https://makerworld.bblmw.com/makerworld/model/US3dd0fd0a8276be/design/2025-03-06_8321df922c3ee.jpg\",\n      \"created_at\": \"2025-03-06T14:24:47Z\",\n      \"creator\": {\n        \"avatar\": \"https://public-cdn.bblmw.com/avatar/3459815783/2025-02-18_52ba1c1e0d52f8.jpg\",\n        \"certificated\": false,\n        \"handle\": \"LeBuhmi\",\n        \"name\": \"Jan\",\n        \"uid\": 3459815783,\n        \"url\": \"https://makerworld.com/en/@LeBuhmi\"\n      },\n      \"design_type\": 0,\n      \"download_count\": 33132,\n      \"id\": 1181077,\n      \"is_exclusive\": true,\n      \"is_printable\": true,\n      \"is_staff_picked\": false,\n      \"license\": \"Standard Digital File License\",\n      \"like_count\": 9006,\n      \"nsfw\": false,\n      \"print_count\": 23575,\n      \"slug\": \"stylish-pistachio-bowl\",\n      \"tags\": [\n        \"bowl\"\n      ],\n      \"title\": \"Stylish Pistachio Bowl\",\n      \"url\": \"https://makerworld.com/en/models/1181077-stylish-pistachio-bowl\"\n    }\n  ],\n  \"total\": 391\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of related model items returned in the current response batch. |\n| `next_offset` | The offset value to pass in subsequent requests to retrieve the next page of results. |\n| `total` | The total number of related models available for the specified design ID. |\n| `results[].id` | The unique numerical identifier for the related design model. |\n| `results[].title` | The display name or title of the related 3D design. |\n| `results[].cover` | The URL linking to the primary preview image of the design. |\n| `results[].created_at` | The publication timestamp of the design formatted as an ISO 8601 string. |\n| `results[].download_count` | The cumulative number of times the model files have been downloaded. |\n| `results[].creator.uid` | The numerical user identifier of the model's designer. |\n| `results[].tags` | An array of text keywords and categories associated with the design. |\n\n## Notes\n\n- To paginate through results, provide the integer returned in `next_offset` as the `offset` parameter in the subsequent request.\n- The `limit` parameter controls how many model cards are returned per page, defaulting to 5 in the example.\n- Use [makerworld/get-model](/apis/makerworld/get-model) to retrieve the full specifications and profile for any design ID discovered in `results[].id`.\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/related-models",
+  "created_at": "2026-12-27T00:33:39.881Z"
+}

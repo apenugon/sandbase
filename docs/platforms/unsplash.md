@@ -1,9 +1,15 @@
-# Unsplash API: 1 endpoints with pricing and code examples
+# Unsplash API: 7 endpoints with pricing and code examples
 
-Call 1 Unsplash endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 7 Unsplash endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`unsplash/get-collection`](../models/unsplash/get-collection.md) | Reading a pasted https://unsplash.com/collections/{id}/{slug} URL. | about $0.01 per call |
+| [`unsplash/get-photo`](../models/unsplash/get-photo.md) | Reading a pasted https://unsplash.com/photos/{slug} URL, or details for a photo id from search_photos. | about $0.01 per call |
+| [`unsplash/get-topic`](../models/unsplash/get-topic.md) | Reading a pasted https://unsplash.com/t/{slug} URL. | about $0.01 per call |
+| [`unsplash/get-user`](../models/unsplash/get-user.md) | Creator details for attribution or to check whether a photographer is for hire. | about $0.01 per call |
+| [`unsplash/list-topics`](../models/unsplash/list-topics.md) | Discovering topic slugs for get_topic. | about $0.01 per call |
+| [`unsplash/related-photos`](../models/unsplash/related-photos.md) | More photos like a given one (id, slug or https://unsplash.com/photos/{slug} URL). | about $0.01 per call |
 | [`unsplash/search-photos`](../models/unsplash/search-photos.md) | Search Unsplash for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | about $0.0033 per call |
 
 ## Quick start
@@ -11,7 +17,7 @@ Call 1 Unsplash endpoints through SandBase with one API key: no separate account
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "unsplash/search-photos", "query": "coffee"}'
+  -d '{"model": "unsplash/get-collection", "collection": "9014323"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

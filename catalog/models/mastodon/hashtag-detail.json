@@ -1,0 +1,63 @@
+{
+  "name": "mastodon/hashtag-detail",
+  "display_name": "Mastodon Hashtag Seven-Day Usage",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Look up seven-day post volumes and distinct account totals for a specified hashtag on a Mastodon server. Returns overall activity along with day-by-day usage counts.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/hashtag-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "hashtag"
+    ],
+    "properties": {
+      "hashtag": {
+        "type": "string",
+        "example": "caturday",
+        "description": "One hashtag, such as caturday, with or without the leading #."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. The counts cover the posts that server can see."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Mastodon Hashtag Seven-Day Usage API\n\nThis endpoint returns seven-day activity metrics for a specific hashtag across a Mastodon instance. It details the total post frequency, distinct account participation, and a day-by-day activity breakdown. Requests require a hashtag name and accept an optional server domain.\n\n## Use cases\n\n- Track daily volume spikes to detect trending topics on an instance.\n- Measure community participation for recurring weekly hashtag events.\n- Compare hashtag adoption and visibility across different Mastodon servers.\n- Feed daily hashtag frequency metrics into social listening dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/hashtag-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"hashtag\": \"caturday\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `hashtag` | string | Yes | One hashtag, such as caturday, with or without the leading #. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. The counts cover the posts that server can see. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hashtag_detail\",\n  \"platform\": \"mastodon\",\n  \"results\": {\n    \"account_count\": 633,\n    \"daily_usage\": [\n      {\n        \"accounts\": 56,\n        \"day\": \"2026-12-27T00:00:00+00:00\",\n        \"uses\": 58\n      }\n    ],\n    \"id\": \"1362\",\n    \"instance\": \"mastodon.social\",\n    \"name\": \"Caturday\",\n    \"platform\": \"mastodon\",\n    \"url\": \"https://mastodon.social/tags/caturday\",\n    \"use_count\": 726\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The formatted name of the queried hashtag. |\n| `results.instance` | The domain of the Mastodon server where the metrics were recorded. |\n| `results.use_count` | The total number of times the hashtag appeared in posts over the last seven days. |\n| `results.account_count` | The total number of unique accounts that included the hashtag over the last seven days. |\n| `results.daily_usage[].day` | The date and timestamp representing the start of the 24-hour recording period. |\n| `results.daily_usage[].uses` | The number of times the hashtag appeared in posts during that day. |\n| `results.daily_usage[].accounts` | The number of unique accounts that included the hashtag during that day. |\n| `results.url` | The web URL for the hashtag page on the target instance. |\n\n## Notes\n\n- The hashtag parameter accepts strings with or without a leading hash character.\n- If no instance parameter is provided, the query defaults to mastodon.social.\n- Metrics reflect only the posts and activity visible to the queried instance over a rolling seven-day window.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/hashtag-detail",
+  "created_at": "2026-12-27T08:57:14.426Z"
+}

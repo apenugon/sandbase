@@ -1,0 +1,63 @@
+{
+  "name": "tokopedia/search-suggestions",
+  "display_name": "Tokopedia Search Suggestions",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "Get autocomplete search suggestions, categories, and store recommendations matching a partial search query on Tokopedia.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/search-suggestions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "iphone",
+        "description": "What someone has typed so far, 1 to 100 characters, such as iphone."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Tokopedia Search Suggestions API\n\nThis endpoint returns the search suggestions that appear as a user types into the Tokopedia search bar. It requires a partial query string and supports an optional limit to restrict the number of returned entries. Each result item provides the suggestion text, ranking position, suggestion category, and target URL.\n\n## Use cases\n\n- Power autocomplete drop-down menus within e-commerce discovery tools.\n- Identify trending search phrases related to a target product or brand on Tokopedia.\n- Track keyword ranking positions across Tokopedia search recommendations over time.\n- Discover related product categories and shops associated with specific search terms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/search-suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"iphone\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What someone has typed so far, 1 to 100 characters, such as iphone. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggestions\",\n  \"count\": 10,\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:45:59+00:00\",\n      \"image_url\": \"https://p16-uploadpedia-sg.tokopedia-static.net/tos-alisg-i-zxty12jeln-sg/31dd4f4a-9d1e-4449-bcf3-969167c6601c.png~tplv-zxty12jeln-origin-image.image\",\n      \"is_ad\": false,\n      \"keyword\": \"iphone 13\",\n      \"platform\": \"tokopedia\",\n      \"rank\": 1,\n      \"suggestion_type\": \"keyword\",\n      \"url\": \"https://www.tokopedia.com/search?navsource=home&q=iphone+13&source=universe&st=product\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of suggestion entries returned in the response. |\n| `results[].keyword` | Suggested search phrase or entity name. |\n| `results[].rank` | Numerical position of the recommendation in the suggestion list. |\n| `results[].suggestion_type` | Classification of the suggestion, such as a keyword, shop, or category. |\n| `results[].url` | Target web address for the search result or destination page. |\n| `results[].is_ad` | Boolean flag indicating whether the suggestion is a sponsored advertisement. |\n| `results[].image_url` | URL for the icon or image displayed beside the recommendation. |\n| `results[].collected_at` | Timestamp indicating when the suggestion data was retrieved. |\n\n## Notes\n\n- The keyword parameter accepts a string between 1 and 100 characters in length.\n- The limit parameter trims the output array to the specified count but does not fetch additional records beyond the default query output.\n- Suggestions encompass distinct types, including direct search keywords, specific shops, and product categories.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/search-suggestions",
+  "created_at": "2026-12-27T08:12:01.311Z"
+}

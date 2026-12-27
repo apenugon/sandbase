@@ -1,0 +1,23 @@
+# MakerWorld API: 7 endpoints with pricing and code examples
+
+Call 7 MakerWorld endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`makerworld/get-maker`](../models/makerworld/get-maker.md) | When a design card or search result gave you a maker uid. | about $0.01 per call |
+| [`makerworld/get-model`](../models/makerworld/get-model.md) | After search_models, related_models or list_category returned a design id, or when the user pastes a… | about $0.01 per call |
+| [`makerworld/get-model-reviews`](../models/makerworld/get-model-reviews.md) | After get_model, to read what makers who printed the model report. | about $0.01 per call |
+| [`makerworld/list-category`](../models/makerworld/list-category.md) | For discovery without a keyword. | about $0.01 per call |
+| [`makerworld/related-models`](../models/makerworld/related-models.md) | To widen a shortlist from a known design id. | about $0.01 per call |
+| [`makerworld/search-makers`](../models/makerworld/search-makers.md) | To resolve a maker name to a uid for get_maker. | about $0.01 per call |
+| [`makerworld/search-models`](../models/makerworld/search-models.md) | Start here to find design ids from a product description. | about $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "makerworld/get-maker", "uid": 3599505738}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

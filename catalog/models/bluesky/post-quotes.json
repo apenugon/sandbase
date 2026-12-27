@@ -1,0 +1,79 @@
+{
+  "name": "bluesky/post-quotes",
+  "display_name": "Bluesky Post Quotes",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "List posts that quote a specific Bluesky post using its web URL or AT Protocol URI.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/post-quotes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+        "description": "Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# Bluesky Post Quotes API\n\nThis endpoint retrieves posts that quote a specified Bluesky post. Provide a post URL or AT URI to receive the quoting message text, author information, and engagement numbers. It also supplies a pagination cursor to browse through multiple pages of results.\n\n## Use cases\n\n- Track public discussion and reactions referencing a specific post.\n- Identify influential accounts that quote a post with additional commentary.\n- Monitor engagement metrics across all quote posts for sentiment analysis.\n- Archive secondary conversations sparked by an announcement or thread.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/post-quotes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI. |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur_0NgX1JxzQK5whhkcSz0R9g\",\n    \"posts\": [\n      {\n        \"authorHandle\": \"parfait-test.bsky.social\",\n        \"authorId\": \"did:plc:j42w4jbxkhrc53ad4juufdzz\",\n        \"authorImage\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:j42w4jbxkhrc53ad4juufdzz/bafkreicwdsmi6twgdavotpjoircibwbtlg42ql6x73swfy57qv3mukw5am\",\n        \"authorName\": null,\n        \"createdUtc\": 1797991762,\n        \"id\": \"3n5cie73zhx22\",\n        \"likes\": 1,\n        \"quotes\": 0,\n        \"replies\": 0,\n        \"reposts\": 0,\n        \"text\": \"https://parfait.social/did:plc:z72i7hdynmk6r22z27h6tvur/post/3l6oveex3ii2\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested post was located. |\n| `data.nextCursor` | Pagination token used to retrieve the next page of quote posts. |\n| `data.posts[].id` | Unique identifier of the quote post. |\n| `data.posts[].text` | Content and message text of the quote post. |\n| `data.posts[].createdUtc` | Unix timestamp in seconds indicating when the quote post was posted. |\n| `data.posts[].authorHandle` | Handle of the user who quoted the post. |\n| `data.posts[].authorId` | Decentralized Identifier (DID) of the quote author. |\n| `data.posts[].likes` | Number of likes received by the quote post. |\n| `data.posts[].reposts` | Number of reposts received by the quote post. |\n\n## Notes\n\n- Accepts standard Bluesky web URLs as well as at:// record URIs.\n- Pass the nextCursor value into the cursor field of subsequent requests for pagination.\n- The authorName field can return null if the user has not configured a display name.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/post-quotes",
+  "created_at": "2026-12-27T04:21:45.056Z"
+}

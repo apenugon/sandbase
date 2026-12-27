@@ -1,0 +1,59 @@
+{
+  "name": "seek/company",
+  "display_name": "SEEK Company Profile",
+  "type": "api",
+  "vendor": "SEEK",
+  "vendor_slug": "seek",
+  "description": "Look up an employer profile on SEEK using a company identifier or page URL to retrieve company size, industry, review ratings, and overview text.",
+  "tags": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/seek/company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "company_id": {
+        "type": "string",
+        "example": "432303",
+        "description": "The company's numeric profile ID, the company_id from job_detail, or a company page link such as https://www.seek.com.au/companies/anz-432303."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# SEEK Company Profile API\n\nThis endpoint returns employer profile details from SEEK, including workforce size, industry category, average review rating, and profile description. It accepts a numeric company ID, a company identifier from job details, or a full SEEK company URL.\n\n## Use cases\n\n- Enrich internal organization records with employer size and industry classifications.\n- Track employer review ratings and total review counts across industry competitors.\n- Collect company descriptions and external careers links for recruitment research.\n- Verify employer profile details extracted from job listing identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/seek/company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"432303\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's numeric profile ID, the company_id from job_detail, or a company page link such as https://www.seek.com.au/companies/anz-432303. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company\",\n  \"platform\": \"seek\",\n  \"results\": {\n    \"company_size\": \"More than 10,000 employees\",\n    \"id\": \"432303\",\n    \"industry\": \"Banking & Credit\",\n    \"name\": \"ANZ\",\n    \"platform\": \"seek\",\n    \"rating\": 3.3,\n    \"rating_scale\": 5,\n    \"review_count\": 701,\n    \"shows_reviews\": true,\n    \"slug\": \"anz-432303\",\n    \"text\": \"We provide banking and financial products and services to millions of customers and operate in almost 30 markets.\\n\\nOur expertise, products and services make ...\",\n    \"url\": \"https://www.seek.com.au/companies/anz-432303\",\n    \"website_url\": \"https://www.anz.com.au/careers/\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the company profile on SEEK. |\n| `results.name` | The registered name of the employer. |\n| `results.industry` | The primary industry sector assigned to the company. |\n| `results.company_size` | The reported workforce size range of the company. |\n| `results.rating` | The overall average employee rating score out of five. |\n| `results.review_count` | The total count of submitted employee reviews. |\n| `results.text` | The descriptive overview text shown on the employer profile. |\n| `results.website_url` | The external website or careers page link provided by the employer. |\n\n## Notes\n\n- The company_id parameter accepts either a numeric ID or a full SEEK company URL.\n- Company identifiers can be extracted from job detail responses.\n- Employers without a dedicated SEEK profile page will not return profile records.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/seek/company",
+  "created_at": "2026-12-27T08:07:03.692Z"
+}

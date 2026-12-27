@@ -1,0 +1,56 @@
+{
+  "name": "v2ex/trending",
+  "display_name": "V2EX Trending Topics",
+  "type": "api",
+  "vendor": "V2EX",
+  "vendor_slug": "v2ex",
+  "description": "List current hot discussions on V2EX including titles, post text, node categories, author profiles, and comment counts. Accepts an optional limit parameter to constrain the total results returned.",
+  "tags": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/v2ex/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010791)",
+    "formula_variables": [],
+    "reference_price": 0.010791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010791
+      }
+    ]
+  },
+  "readme": "# V2EX Trending Topics API\n\nThis endpoint returns today's trending topics on V2EX in the platform's default ranked order. Each entry supplies complete body text, author details, category classifications, and engagement metrics. Requests require no mandatory parameters, though a result cap can be supplied.\n\n## Use cases\n\n- Tracking popular developer discussions and software topics on V2EX.\n- Monitoring community sentiment and activity regarding emerging technology tools.\n- Aggregating daily tech forum headlines into an internal news feed.\n- Analyzing interaction rates and comment volumes across different platform nodes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/v2ex/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending\",\n  \"count\": 7,\n  \"platform\": \"v2ex\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdn.v2ex.com/gravatar/6cfd2a37f6a87929944a1bfefc6c97f5?s=73&d=retro\",\n      \"author_id\": \"294493\",\n      \"author_username\": \"lscho\",\n      \"category\": \"推广\",\n      \"category_id\": \"promotions\",\n      \"collected_at\": \"2026-12-27T08:46:47+00:00\",\n      \"comment_count\": 62,\n      \"edited_at\": \"2026-12-26T14:18:10+00:00\",\n      \"id\": \"1267861\",\n      \"platform\": \"v2ex\",\n      \"posted_at\": \"2026-12-26T14:18:10+00:00\",\n      \"rank\": 1,\n      \"text\": \"https://www.damaomao.cc\\r\\n\\r\\n注册后留 ID 送 50 张生图额度\\r\\n\\r\\n同时也有原生 4k 通道和 gemini-nano-banana-3 可选\",\n      \"title\": \"0.006 一张的 gpt-image 生图大家需要吗\",\n      \"url\": \"https://www.v2ex.com/t/1267861\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of topic items returned in the response array. |\n| `results[].id` | Unique numeric identifier for the topic. |\n| `results[].rank` | Current trending position of the topic on the site. |\n| `results[].title` | Headline title of the discussion topic. |\n| `results[].url` | Full web address to the discussion topic page. |\n| `results[].text` | Full plain text body of the primary post. |\n| `results[].category` | Display name of the node or section where the topic belongs. |\n| `results[].author_username` | Username of the member who started the topic. |\n| `results[].comment_count` | Total number of replies made on the topic. |\n| `results[].posted_at` | ISO 8601 timestamp recording when the topic was originally posted. |\n\n## Notes\n\n- The endpoint delivers results in the platform's standard hot ranking order without support for pagination.\n- Each call provides approximately 10 trending items by default.\n- Setting the optional limit parameter trims the output list to at most that number and does not retrieve additional records.\n\n## Pricing\n\n$0.010791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/v2ex/trending",
+  "created_at": "2026-12-27T08:13:56.408Z"
+}

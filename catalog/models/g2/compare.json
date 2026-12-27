@@ -1,0 +1,81 @@
+{
+  "name": "g2/compare",
+  "display_name": "G2 Software Product Comparison",
+  "type": "api",
+  "vendor": "G2",
+  "vendor_slug": "g2",
+  "description": "Get side-by-side comparison metrics for two software products on G2 using their slugs or page URLs.",
+  "tags": [
+    "api",
+    "g2",
+    "software-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "g2",
+    "software-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/g2/compare"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product",
+      "compareWith"
+    ],
+    "properties": {
+      "product": {
+        "type": "string",
+        "example": "slack",
+        "description": "G2 product slug or URL (e.g. slack or https://www.g2.com/products/slack)."
+      },
+      "compareWith": {
+        "type": "string",
+        "example": "microsoft-teams",
+        "description": "G2 product to compare it with slug or URL (e.g. microsoft-teams or https://www.g2.com/products/microsoft-teams)."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# G2 Software Product Comparison API\n\nThis endpoint returns comparison data between two software tools listed on G2. It requires two product inputs, supplied either as product slugs or full URLs. The output provides review scores, entry plans, implementation timelines, and primary pros and cons for both tools.\n\n## Use cases\n\n- Evaluate competing software platforms against metrics such as implementation time and return on investment.\n- Extract structured user pros and cons to build competitive analysis charts.\n- Compare review volumes and overall satisfaction scores across software vendors.\n- Check entry-level plan structures and free trial availability between alternative tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/g2/compare\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product\": \"slack\", \"compareWith\": \"microsoft-teams\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product` | string | Yes | G2 product slug or URL (e.g. slack or https://www.g2.com/products/slack). |\n| `compareWith` | string | Yes | G2 product to compare it with slug or URL (e.g. microsoft-teams or https://www.g2.com/products/microsoft-teams). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"averageDiscount\": \"11%\",\n        \"categories\": [\n          \"Enterprise AI Assistants\"\n        ],\n        \"cons\": [\n          \"Excessive Notifications\"\n        ],\n        \"freeTrial\": false,\n        \"image\": \"https://images.g2crowd.com/uploads/product/image/thumb/thumb_f6ee5c9dddbf5c28b136829c8782ed1b/slack.png\",\n        \"name\": \"Slack\",\n        \"pricePlan\": \"Standard\",\n        \"priceText\": \"$6.67 per active user, per month (billed annually)\",\n        \"priceUnit\": \"· Standard\",\n        \"pros\": [\n          \"Easy Daily Navigation\"\n        ],\n        \"rating\": 4.5,\n        \"returnOnInvestment\": \"6 months\",\n        \"reviewCount\": 40921,\n        \"slug\": \"slack\",\n        \"timeToImplement\": \"6 months\",\n        \"url\": \"https://www.g2.com/products/slack/reviews\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the comparison data was located for the requested products. |\n| `data.items[].name` | The official name of the software product. |\n| `data.items[].rating` | The average review rating score on a five-point scale. |\n| `data.items[].reviewCount` | The total number of user reviews recorded on G2. |\n| `data.items[].priceText` | The stated base rate and billing frequency for the product entry tier. |\n| `data.items[].freeTrial` | Whether the vendor provides an evaluation trial at no cost. |\n| `data.items[].timeToImplement` | The average estimated duration needed to deploy the software. |\n| `data.items[].returnOnInvestment` | The average duration required for customers to achieve positive investment returns. |\n| `data.items[].pros[]` | A feature or experience most frequently praised by user reviewers. |\n| `data.items[].cons[]` | A drawback or issue most frequently cited by user reviewers. |\n\n## Notes\n\n- Each product parameter accepts either a simple slug or a full G2 product URL.\n- The items array lists the two requested products in order.\n- When a product lacks data for a metric, the value may be omitted or set to null.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/g2/compare",
+  "created_at": "2026-12-27T04:27:58.929Z"
+}

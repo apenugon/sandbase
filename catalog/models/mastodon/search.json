@@ -1,0 +1,71 @@
+{
+  "name": "mastodon/search",
+  "display_name": "Mastodon Account and Hashtag Search",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Search for Mastodon accounts or hashtags matching a specific keyword on a chosen server instance.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "mastodon",
+        "description": "Words to look for in account names or hashtags, up to 100 characters. Post text is not searched."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. The search covers the accounts and hashtags that server knows."
+      },
+      "content_type": {
+        "type": "string",
+        "description": "What to search: accounts (default) or hashtags."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005021)",
+    "formula_variables": [],
+    "reference_price": 0.005021,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005021
+      }
+    ]
+  },
+  "readme": "# Mastodon Account and Hashtag Search API\n\nThis endpoint returns a list of Mastodon accounts or hashtags matching a search query across a specified server. Provide a keyword up to 100 characters and choose whether to search accounts or hashtags. You can also define the host instance to adjust the scope of the search.\n\n## Use cases\n\n- Discover relevant profiles based on topic keywords or community names.\n- Locate hashtags associated with specific discussion subjects to monitor trends.\n- Retrieve account handles and profile metadata for user directories.\n- Find server-specific account handles across decentralized instances.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"mastodon\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to look for in account names or hashtags, up to 100 characters. Post text is not searched. |\n| `content_type` | string | No | What to search: accounts (default) or hashtags. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. The search covers the accounts and hashtags that server knows. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png\",\n      \"bio\": \"Our mission is to connect the world through thriving online communities.\\n\\nThis is the primary account for the Mastodon project.\\n\\nFor technical software updat...\",\n      \"follower_count\": 882529,\n      \"handle\": \"@Mastodon@mastodon.social\",\n      \"id\": \"13179\",\n      \"instance\": \"mastodon.social\",\n      \"name\": \"Mastodon\",\n      \"platform\": \"mastodon\",\n      \"type\": \"account\",\n      \"url\": \"https://mastodon.social/@Mastodon\",\n      \"username\": \"Mastodon\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of operation performed by the endpoint. |\n| `count` | Total number of items returned in the response. |\n| `results[].handle` | Full federated handle of the account including the instance domain. |\n| `results[].username` | Local username of the account. |\n| `results[].name` | Display name configured on the profile. |\n| `results[].bio` | Public biography text of the account. |\n| `results[].follower_count` | Number of accounts following this profile. |\n| `results[].avatar_url` | Direct URL to the profile avatar image. |\n| `results[].url` | Web address for the account profile page. |\n\n## Notes\n\n- Post text is not searched by this endpoint.\n- The keyword parameter accepts search strings up to 100 characters in length.\n- Results reflect only the accounts and hashtags indexed by the specified instance.\n- The maximum number of items returned in a single response is 20.\n\n## Pricing\n\n$0.005021 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/search",
+  "created_at": "2026-12-27T08:57:28.952Z"
+}

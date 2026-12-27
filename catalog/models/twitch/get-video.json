@@ -1,0 +1,54 @@
+{
+  "name": "twitch/get-video",
+  "display_name": "Twitch Get Video",
+  "type": "api",
+  "vendor": "Twitch",
+  "vendor_slug": "twitch",
+  "description": "When you have a video id or a twitch.tv/videos/<id> URL and need its metadata and timeline before fetching playback.",
+  "tags": [
+    "api",
+    "twitch",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "twitch",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitch/get-video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted twitch.tv/videos/<id> URL; alternative to the identifier field."
+      },
+      "video_id": {
+        "type": "string",
+        "description": "Numeric video (VOD) id, as in `www.twitch.tv/videos/<id>`. Pattern: ^[0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Twitch Get Video API\n\nThis API retrieves detailed metadata and timeline data for a single Twitch video (VOD). It returns attributes such as broadcast status, runtime, view counts, game categories, chapter marks, muted audio segments, and storyboard preview URLs. Requests require either a numeric video ID or a standard Twitch video URL.\n\n## Use cases\n\n- Verify VOD duration, status, and recording timestamps before scheduling archival downloads.\n- Locate game category transitions and chapter markers across a multi-hour broadcast.\n- Identify DMCA-muted audio timestamp ranges before generating highlights or clips.\n- Fetch storyboard URLs to render interactive scrub bar thumbnails in custom video players.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitch/get-video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"video_id\": \"2969406777\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | No | A pasted twitch.tv/videos/<id> URL; alternative to the identifier field. |\n| `video_id` | string | No | Numeric video (VOD) id, as in `www.twitch.tv/videos/<id>`. Pattern: ^[0-9]{1,20}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"box_art_url_template\": \"https://static-cdn.jtvnw.net/ttv-boxart/491931_IGDB-{width}x{height}.jpg\",\n  \"chapters\": [],\n  \"muted_segments\": [],\n  \"observed_at_ms\": 1798333353750,\n  \"owner\": {\n    \"display_name\": \"shroud\",\n    \"id\": \"37402112\",\n    \"is_affiliate\": false,\n    \"is_partner\": true,\n    \"login\": \"shroud\",\n    \"profile_image_url\": \"https://static-cdn.jtvnw.net/jtv_user_pictures/c754eebf-745b-4e0a-814a-10bcaecaabbc-profile_image-70x70.png\",\n    \"url\": \"https://www.twitch.tv/shroud\"\n  },\n  \"source\": \"twitch.tv\",\n  \"tags\": [],\n  \"video\": {\n    \"animated_preview_url\": \"https://d2nvs31859zcd8.cloudfront.net/156b71ad523c5f6879c0_shroud_318173138551_1798303029/storyboards/2969406777-strip-0.jpg\",\n    \"broadcast_type\": \"ARCHIVE\",\n    \"created_at\": \"2026-12-26T16:37:14Z\",\n    \"description\": null,\n    \"game\": {\n      \"display_name\": \"Escape from Tarkov\",\n      \"id\": \"491931\",\n      \"slug\": \"escape-from-tarkov\",\n      \"url\": \"https://www.twitch.tv/directory/category/escape-from-tarkov\"\n    },\n    \"id\": \"2969406777\",\n    \"language\": \"en\",\n    \"length_seconds\": 30319,\n    \"published_at\": \"2026-12-26T16:37:14Z\",\n    \"recorded_at\": \"2026-12-26T16:37:13Z\",\n    \"status\": \"RECORDING\",\n    \"storage_path\": \"156b71ad523c5f6879c0_shroud_318173138551_1798303029\",\n    \"storyboard_info_url\": \"https://d2nvs31859zcd8.cloudfront.net/156b71ad523c5f6879c0_shroud_318173138551_1798303029/storyboards/2969406777-info.json\",\n    \"thumbnail_url\": \"https://vod-secure.twitch.tv/_404/404_processing_640x360.png\",\n    \"title\": \"HAPPY HOLIDAYS!! I NEED A FPS IN MY LIFE SO HERE WE ARE !!\",\n    \"url\": \"https://www.twitch.tv/videos/2969406777\",\n    \"view_count\": 827\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `video.id` | Unique numeric identifier of the video as a string. |\n| `video.title` | Title of the video broadcast. |\n| `video.length_seconds` | Total duration of the video measured in seconds. |\n| `video.status` | Processing status of the video, such as RECORDING. |\n| `video.game.display_name` | Name of the game or stream category associated with the video. |\n| `owner.login` | Lowercase username of the Twitch channel that owns the video. |\n| `chapters` | List of chapter markers noting category changes with offset and duration. |\n| `muted_segments` | List of time intervals where audio was muted due to copyright detections. |\n| `video.storyboard_info_url` | URL to the storyboard manifest JSON used to display seek-bar preview images. |\n\n## Notes\n\n- Provide either `video_id` (a numeric string) or `url` (in the format `https://www.twitch.tv/videos/<id>`).\n- The `chapters` and `muted_segments` arrays return empty if no category switches or audio mutes occurred.\n- To retrieve historical chat messages recorded during this broadcast, use [twitch/get-video-chat](/apis/twitch/get-video-chat).\n- To find video IDs for a specific creator, use [twitch/list-channel-videos](/apis/twitch/list-channel-videos).\n- Data comes from Twitch and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitch/get-video",
+  "created_at": "2026-12-27T00:43:43.95Z"
+}

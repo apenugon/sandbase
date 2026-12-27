@@ -1,0 +1,67 @@
+{
+  "name": "discourse/topic-detail",
+  "display_name": "Discourse Topic Posts",
+  "type": "api",
+  "vendor": "Discourse",
+  "vendor_slug": "discourse",
+  "description": "Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier.",
+  "tags": [
+    "api",
+    "discourse",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "discourse",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/discourse/topic-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://discuss.huggingface.co/t/some-topic/193250",
+        "description": "A topic link on one of the five forums, such as https://discuss.huggingface.co/t/some-topic/193250, or just the topic ID 193250 together with site. Other forms are rejected before any charge."
+      },
+      "site": {
+        "type": "string",
+        "description": "Which forum: huggingface (Hugging Face, the default), pytorch (PyTorch), openai (OpenAI Community), cursor (Cursor Forum) or n8n (n8n Community). Other values are rejected."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005041)",
+    "formula_variables": [],
+    "reference_price": 0.005041,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005041
+      }
+    ]
+  },
+  "readme": "# Discourse Topic Posts API\n\nThis endpoint returns up to the first 20 posts of a Discourse discussion thread, including post text, author names, timestamps, and reply hierarchy. Each entry also provides thread-level metrics such as view counts, total replies, and like counts. Queries require a full topic URL or a topic identifier combined with the target forum name.\n\n## Use cases\n\n- Analyze user feedback and technical troubleshooting discussions from developer forums.\n- Monitor question resolution rates and answer structures within open-source communities.\n- Extract conversational training data from machine learning discourse threads.\n- Track community engagement and view metrics for specific product announcements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/discourse/topic-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://discuss.huggingface.co/t/some-topic/193250\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A topic link on one of the five forums, such as https://discuss.huggingface.co/t/some-topic/193250, or just the topic ID 193250 together with site. Other forms are rejected before any charge. |\n| `site` | string | No | Which forum: huggingface (Hugging Face, the default), pytorch (PyTorch), openai (OpenAI Community), cursor (Cursor Forum) or n8n (n8n Community). Other values are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"topic_detail\",\n  \"count\": 19,\n  \"platform\": \"discourse\",\n  \"results\": [\n    {\n      \"author_name\": \"Utsab Dahal\",\n      \"author_username\": \"utsabdahal34\",\n      \"collected_at\": \"2026-12-27T08:39:10+00:00\",\n      \"id\": \"280674\",\n      \"platform\": \"discourse\",\n      \"post_number\": 1,\n      \"posted_at\": \"2026-12-07T03:56:14.490000+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 3,\n      \"site\": \"huggingface\",\n      \"text\": \"I’ve been working on Stepfork , an open-source Python toolkit for behavioral regression testing of AI agents.\\n\\n One problem I’ve been exploring:\\n\\n An AI agen...\",\n      \"topic_id\": \"193250\",\n      \"topic_like_count\": 13,\n      \"topic_reply_count\": 8,\n      \"topic_title\": \"I built an open-source tool for testing AI agent regressions. Looking for independent testers and feedback\",\n      \"topic_view_count\": 483,\n      \"updated_at\": \"2026-12-07T03:56:14.490000+00:00\",\n      \"url\": \"https://discuss.huggingface.co/t/i-built-an-open-source-tool-for-testing-ai-agent-regressions-looking-for-independent-testers-and-feedback/193250/1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of post records returned in the response. |\n| `results[].id` | The unique identifier of the forum post. |\n| `results[].post_number` | The sequential position of the post within the thread, starting at 1 for the original post. |\n| `results[].text` | The plain text content of the post. |\n| `results[].author_username` | The forum handle of the member who contributed the post. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the post appeared. |\n| `results[].reply_to_post_number` | The post number of the earlier message this post responds to, when applicable. |\n| `results[].topic_title` | The main headline of the forum topic. |\n| `results[].topic_view_count` | The total view count accumulated by the topic thread. |\n\n## Notes\n\n- Provide either a complete topic URL or a numeric topic identifier paired with the site parameter.\n- Valid site values are huggingface, pytorch, openai, cursor, and n8n.\n- The call returns at most the first 20 posts in the topic; specifying limit trims this list to the chosen count.\n\n## Pricing\n\n$0.005041 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/discourse/topic-detail",
+  "created_at": "2026-12-27T07:29:05.815Z"
+}

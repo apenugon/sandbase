@@ -1,0 +1,128 @@
+# Steam Current Players API: pricing, parameters and code examples
+
+`steam/current-players` · data API · Steam · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/steam.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=steam%2Fcurrent-players#inspect)
+
+**Price:** about $0.01 per call · **Modes:** sync
+
+How many people are playing a game right now.
+
+## Pricing
+
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "steam/current-players", "appid": 1245620}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('steam/current-players', {'appid': 1245620})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("steam/current-players", {
+  "appid": 1245620
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "steam/current-players", sandbase.Params{
+	"appid": 1245620,
+})
+```
+
+Same call via the path form: `POST /v1/api/steam/current-players` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `appid` | number | yes | Steam application id, e.g. 1245620 for ELDEN RING.  |
+
+## Details
+
+The Steam Current Players API returns the live concurrent player count for a specified game on Steam. It requires a single numeric Steam application ID (`appid`) as input. The response provides the active player count, the observation timestamp in milliseconds, and the official Steam store page URL.
+
+### Use cases
+
+- Display real-time player count counters on gaming dashboards, wiki pages, or community hubs.
+- Monitor player population changes during marketing campaigns, seasonal sales, and major content updates.
+- Track long-term player retention and decay by polling active user counts at set intervals.
+- Evaluate multiplayer server population and matchmaking health before starting games.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/steam/current-players" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"appid": 1245620}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `appid` | number | Yes | Steam application id, e.g. 1245620 for ELDEN RING. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "appid": 1245620,
+  "observed_at_ms": 1798333181294,
+  "player_count": 31068,
+  "store_url": "https://store.steampowered.com/app/1245620/"
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `appid` | The unique numeric identifier for the Steam application. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the concurrent player count was recorded. |
+| `player_count` | The total number of users currently playing the application on Steam. |
+| `store_url` | The direct HTTPS URL to the game's store page on Steam. |
+
+### Notes
+
+- The request requires an integer `appid` representing a valid Steam game (for example, `1245620` for Elden Ring).
+- Passing an invalid or unrecognized `appid` returns a `not_found` error.
+- To look up game IDs or review platform-wide player activity, see [steam/browse-games](/apis/steam/browse-games) and [steam/most-played](/apis/steam/most-played).
+- Data comes from Steam and is returned as the source publishes it.
+
+### Pricing
+
+$0.01 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/steam/current-players.json`](../../../catalog/models/steam/current-players.json) · Store page: https://www.sandbase.ai/model/steam/current-players

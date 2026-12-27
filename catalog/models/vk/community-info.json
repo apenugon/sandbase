@@ -1,0 +1,59 @@
+{
+  "name": "vk/community-info",
+  "display_name": "VK Community Details",
+  "type": "api",
+  "vendor": "VK",
+  "vendor_slug": "vk",
+  "description": "Look up public profile data for a VK community using its numeric identifier or standard URL.",
+  "tags": [
+    "api",
+    "vk",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "vk",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vk/community-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "community_id"
+    ],
+    "properties": {
+      "community_id": {
+        "type": "string",
+        "example": "22822305",
+        "description": "A public VK community: its number such as 22822305, the forms club22822305 or public22822305, or a link such as https://vk.com/club22822305. Short names like vk.com/durov cannot be turned into a number and are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# VK Community Details API\n\nThis endpoint returns public metadata for a VK group or page, including its title, description, subscriber count, avatar image, and banner cover. It requires a community identifier supplied as a raw number, a prefixed ID, or a direct link.\n\n## Use cases\n\n- Track subscriber counts and audience growth for target VK communities over time.\n- Retrieve current branding images and text descriptions for automated competitor audits.\n- Verify community URLs and basic metadata before running influencer marketing campaigns.\n- Populate internal social media dashboards with verified community names and logos.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vk/community-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"community_id\": \"22822305\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `community_id` | string | Yes | A public VK community: its number such as 22822305, the forms club22822305 or public22822305, or a link such as https://vk.com/club22822305. Short names like vk.com/durov cannot be turned into a number and are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"community_info\",\n  \"platform\": \"vk\",\n  \"results\": {\n    \"avatar_url\": \"https://sun1-89.vkuserphoto.ru/s/v1/ig2/Dk9tQsSZqsasorJVrYsoLMOU3kX1wJQcK2xgJN3AHczKN9ZrmehWiyLdKkMBFRvZZCMIASm9jptRSEP3eQZsPX9-.jpg?quality=95&crop=0,0,2560...\",\n    \"collected_at\": \"2026-12-27T08:47:00+00:00\",\n    \"cover_url\": \"https://sun1-57.vkuserphoto.ru/impf/ITpC0NGRJQfrO2LP_dFtVMfDvhT37w_jxv6oTQ/sv99SUQmQvg.jpg?size=911x364&quality=95&crop=0,0,2560,1024&sign=3d853e6ecf18e8ff35...\",\n    \"description\": \"Социальная сеть\",\n    \"id\": \"22822305\",\n    \"name\": \"ВКонтакте\",\n    \"platform\": \"vk\",\n    \"subscriber_count\": 14210937,\n    \"url\": \"https://vk.com/club22822305\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the VK community. |\n| `results.name` | The official display name of the community. |\n| `results.description` | The text biography or description found on the community profile. |\n| `results.subscriber_count` | The total number of users subscribed to the community. |\n| `results.url` | The canonical URL pointing to the community page. |\n| `results.avatar_url` | Direct link to the community profile picture. |\n| `results.cover_url` | Direct link to the community header cover banner. |\n| `results.collected_at` | ISO timestamp indicating when the platform data was extracted. |\n\n## Notes\n\n- Accepts raw numbers, prefixed formats like club22822305 or public22822305, and full web links.\n- Custom short names or text slugs such as vk.com/durov are rejected by the system.\n- Only public communities are supported; private or restricted groups return no data.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vk/community-info",
+  "created_at": "2026-12-27T08:18:40.292Z"
+}

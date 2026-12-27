@@ -1,0 +1,79 @@
+{
+  "name": "internet-archive/get-text",
+  "display_name": "Internet Archive Get Text",
+  "type": "api",
+  "vendor": "Internet Archive",
+  "vendor_slug": "internet-archive",
+  "description": "After search_text, or for a pasted archive.org/details/...",
+  "tags": [
+    "api",
+    "internet-archive",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "internet-archive",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/internet-archive/get-text"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "An archive.org/details/ID, /stream/ID/..., /download/ID/..., /embed/ID or /metadata/ID URL, used when identifier is absent."
+      },
+      "file": {
+        "type": "string",
+        "description": "Basename of the OCR text file to read (FILE_djvu.txt) when the item has several, as search_text's file_basename reports it (spaces allowed); default the file named after the item, else the first. Pattern: ^[^/\\\\]+$."
+      },
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "0-based leaf index whose text to return (the leaf a match reports)."
+      },
+      "query": {
+        "type": "string",
+        "example": "Beatles",
+        "description": "Words or phrase to find inside the item; returns matches with leaf and position."
+      },
+      "max_chars": {
+        "type": "number",
+        "example": 1000,
+        "description": "Cap on the full text length in characters; default 200,000. The output says when it was cut."
+      },
+      "identifier": {
+        "type": "string",
+        "example": "melody-maker-1966-0702",
+        "description": "archive.org item identifier, e.g. melody-maker-1966-0702."
+      },
+      "include_text": {
+        "type": "boolean",
+        "example": false,
+        "description": "false skips the full OCR text download (useful with query or page). Default true."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Internet Archive Get Text API\n\nThis API retrieves metadata and text contents from an Internet Archive text item, such as a scanned book, magazine, or newspaper. It requires either an archive.org item identifier or a direct item URL. Users can extract the full OCR text, search inside the item for specific query terms, or fetch text from an individual page.\n\n## Use cases\n\n- Read the full OCR transcript of a public domain book or periodical issue.\n- Search for specific keywords across restricted lending-library books to inspect matching paragraphs and their page positions.\n- Extract plain OCR text from a single target page using a zero-based leaf index.\n- Retrieve bibliographic metadata such as authors, publishers, subjects, and dates for cataloging.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/internet-archive/get-text\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"identifier\": \"melody-maker-1966-0702\", \"include_text\": false, \"query\": \"Beatles\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `file` | string | No | Basename of the OCR text file to read (FILE_djvu.txt) when the item has several, as search_text's file_basename reports it (spaces allowed); default the file named after the item, else the first. Pattern: ^[^/\\\\]+$. |\n| `identifier` | string | No | archive.org item identifier, e.g. melody-maker-1966-0702. |\n| `include_text` | boolean | No | false skips the full OCR text download (useful with query or page). Default true. |\n| `max_chars` | number | No | Cap on the full text length in characters; default 200,000. The output says when it was cut. |\n| `page` | number | No | 0-based leaf index whose text to return (the leaf a match reports). |\n| `query` | string | No | Words or phrase to find inside the item; returns matches with leaf and position. |\n| `url` | string | No | An archive.org/details/ID, /stream/ID/..., /download/ID/..., /embed/ID or /metadata/ID URL, used when identifier is absent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"access_restricted\": false,\n  \"collections\": [\n    \"musicmagazinesmisc\"\n  ],\n  \"creators\": [\n    \"Robson Vianna\"\n  ],\n  \"date\": \"2025-07-10\",\n  \"description\": \"Bibliographic Classification and Historical Note: Bluesology and Elton John at the 1966 National Jazz and Blues FestivalBibliographic Reference (ABNT format)...\",\n  \"file_basename\": \"Melody-Maker-1966-0702\",\n  \"identifier\": \"melody-maker-1966-0702\",\n  \"item_size_bytes\": 17799638,\n  \"language\": \"eng\",\n  \"match_count\": 10,\n  \"matches\": [\n    {\n      \"leaf\": 6,\n      \"region\": {\n        \"bottom\": 1337,\n        \"left\": 135,\n        \"page_height\": 3309,\n        \"page_width\": 2482,\n        \"right\": 401,\n        \"top\": 1191\n      },\n      \"text\": \"back this we can singer P recent attacks on the <em>Beatles</em>, Rolling Stones and Animals with an on- slaught that must have sent a shockwave roiling acro...\"\n    }\n  ],\n  \"mediatype\": \"texts\",\n  \"notice\": \"Internet Archive (archive.org). Its terms grant access to the collections for scholarship and research purposes only; licences are the uploaders' own declara...\",\n  \"observed_at_ms\": 1798333165093,\n  \"page\": null,\n  \"page_text\": null,\n  \"page_url\": \"https://archive.org/details/melody-maker-1966-0702?q=Beatles\",\n  \"published_at\": \"2025-07-11 22:26:36\",\n  \"publisher\": null,\n  \"query\": \"Beatles\",\n  \"search_indexed\": true,\n  \"source_url\": \"https://archive.org/metadata/melody-maker-1966-0702\",\n  \"subjects\": [\n    \"eltonjohn\"\n  ],\n  \"text\": null,\n  \"text_chars\": null,\n  \"text_files\": [\n    {\n      \"file_basename\": \"Melody-Maker-1966-0702\",\n      \"name\": \"Melody-Maker-1966-0702_djvu.txt\",\n      \"private\": false,\n      \"size_bytes\": 68912\n    }\n  ],\n  \"text_truncated\": false,\n  \"text_url\": \"https://archive.org/download/melody-maker-1966-0702/Melody-Maker-1966-0702_djvu.txt\",\n  \"title\": \"Melody Maker 1966 0702\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `access_restricted` | Boolean flag indicating whether the item is restricted to lending-library access, which prevents full OCR text downloads. |\n| `file_basename` | The root filename used for the item's associated OCR and document assets. |\n| `match_count` | The total number of search query matches found across the pages of the item. |\n| `matches[].leaf` | The 0-based index of the page or leaf where the search term match was found. |\n| `matches[].region` | Bounding pixel coordinates (top, bottom, left, right) and page dimensions for the matched paragraph snippet. |\n| `matches[].text` | The text snippet containing the match, with query terms highlighted inside <em> tags. |\n| `text` | The full OCR text extracted from the document, or null if access is restricted or include_text is set to false. |\n| `text_truncated` | Boolean flag indicating if the OCR text string was shortened due to the max_chars parameter limit. |\n| `text_files[].size_bytes` | The file size in bytes of an available OCR text file. |\n\n## Notes\n\n- You can locate item identifiers using [internet-archive/search-text](/apis/internet-archive/search-text) before requesting full texts or specific pages.\n- Restricted lending-library copies return null for full text, but still return search matches with page coordinates via query and single-page contents via page.\n- The full text output is capped at 200,000 characters by default, which can be modified using the max_chars parameter, or skipped entirely by setting include_text to false.\n- Data comes from Internet Archive and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/internet-archive/get-text",
+  "created_at": "2026-12-27T00:34:46.776Z"
+}

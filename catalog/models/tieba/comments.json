@@ -1,0 +1,66 @@
+{
+  "name": "tieba/comments",
+  "display_name": "Baidu Tieba Post and Replies",
+  "type": "api",
+  "vendor": "Baidu Tieba",
+  "vendor_slug": "tieba",
+  "description": "Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL.",
+  "tags": [
+    "api",
+    "tieba",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tieba",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tieba/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "description": "Post number, such as 10707741591, or the post's tieba.baidu.com link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "author_only": {
+        "type": "string",
+        "description": "Pass true to get only what the original poster wrote."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024063)",
+    "formula_variables": [],
+    "reference_price": 0.024063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024063
+      }
+    ]
+  },
+  "readme": "# Baidu Tieba Post and Replies API\n\nThis endpoint returns the original Baidu Tieba post and its floor comments, complete with text, image links, likes, and nested replies. It accepts a post ID or thread URL, with an optional filter to isolate posts from the original author. Results load up to 20 floors per request using token-based pagination.\n\n## Use cases\n\n- Archive community discussions and nested replies from technical or hobbyist forums.\n- Extract original poster updates from serialized threads without reading third-party responses.\n- Monitor public sentiment and reaction metrics on trending topics across individual thread floors.\n- Collect text and image links from community support threads for offline analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tieba/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"10707741591\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | Post number, such as 10707741591, or the post's tieba.baidu.com link. |\n| `author_only` | string | No | Pass true to get only what the original poster wrote. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.h4JSl6kcAyiv1gnKs4e12tojlyX2no5VZtcUFUhi_Cfu6E139APA9GeIa87KdzfuPpqN12WlkqXp4ZSXpqLGBMR7i1pQDv7OrIMEEVXznEUHDvDGq0cpFyHvzmf2JfpkeSDH8O1TOPP3YRATJTHeDpq03...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tieba\",\n  \"results\": [\n    {\n      \"author_id\": \"2617429695\",\n      \"author_name\": \"shyp15😷\",\n      \"collected_at\": \"2026-12-27T16:45:39+08:00\",\n      \"comment_id\": \"153507251029\",\n      \"floor\": 1,\n      \"image_urls\": [],\n      \"is_author\": true,\n      \"like_count\": 326,\n      \"platform\": \"tieba\",\n      \"post_id\": \"10707741591\",\n      \"posted_at\": \"2026-05-11T20:01:08+08:00\",\n      \"rank\": 1,\n      \"replies\": [],\n      \"reply_count\": 0,\n      \"text\": \"图拉丁吧硬件公共互换平台、方便吧友互通有无，单开删封。\",\n      \"total_count\": 8681\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].floor` | Sequential floor number in the thread, starting at 1 for the original post. |\n| `results[].text` | Body text of the post or floor comment. |\n| `results[].author_name` | Username of the account that posted the floor or reply. |\n| `results[].is_author` | Indicates whether this comment belongs to the original poster of the thread. |\n| `results[].like_count` | Total count of likes received by the floor comment. |\n| `results[].reply_count` | Total number of sub-replies nested directly under this floor. |\n| `results[].replies[].content` | Text content of a nested reply within a floor. |\n| `next_page_token` | Token to supply as page_token in the subsequent call to fetch the next set of floors. |\n\n## Notes\n\n- Input post_id accepts either a numeric thread identifier or a full tieba.baidu.com link.\n- Each request returns up to 20 floors; pass next_page_token as page_token to advance, while keeping other parameters identical.\n- Set author_only to true to retrieve floors posted exclusively by the thread starter.\n\n## Pricing\n\n$0.024063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tieba/comments",
+  "created_at": "2026-12-27T08:10:10.848Z"
+}

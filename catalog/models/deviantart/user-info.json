@@ -1,0 +1,59 @@
+{
+  "name": "deviantart/user-info",
+  "display_name": "DeviantArt Creator Profile Details",
+  "type": "api",
+  "vendor": "DeviantArt",
+  "vendor_slug": "deviantart",
+  "description": "Look up public profile metrics and metadata for a DeviantArt creator using their username or profile URL.",
+  "tags": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/deviantart/user-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "yuumei",
+        "description": "A DeviantArt username such as yuumei, or a profile link such as https://www.deviantart.com/yuumei. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003605)",
+    "formula_variables": [],
+    "reference_price": 0.003605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003605
+      }
+    ]
+  },
+  "readme": "# DeviantArt Creator Profile Details API\n\nThis endpoint retrieves public profile information for a specified DeviantArt account. It returns engagement totals, watcher counts, deviation counts, and membership status. Requests require a DeviantArt username or direct profile link.\n\n## Use cases\n\n- Track watcher and pageview counts for artists over time.\n- Verify DeviantArt membership tiers such as senior or core status.\n- Inspect account metadata before cataloging digital artwork collections.\n- Differentiate personal artist accounts from community group pages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/deviantart/user-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"yuumei\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A DeviantArt username such as yuumei, or a profile link such as https://www.deviantart.com/yuumei. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_info\",\n  \"platform\": \"deviantart\",\n  \"results\": {\n    \"avatar_url\": \"https://a.deviantart.net/avatars-big/y/u/yuumei.jpg?6\",\n    \"collected_at\": \"2026-12-27T09:03:22+00:00\",\n    \"comment_count\": 36191,\n    \"created_at\": \"2003-04-17T21:32:35-07:00\",\n    \"favorite_count\": 2560,\n    \"follower_count\": 398501,\n    \"following_count\": 196,\n    \"is_group\": false,\n    \"platform\": \"deviantart\",\n    \"post_count\": 852,\n    \"tagline\": \"She who must not be named\",\n    \"url\": \"https://www.deviantart.com/yuumei\",\n    \"user_id\": \"391409\",\n    \"user_type\": \"senior\",\n    \"username\": \"yuumei\",\n    \"uuid\": \"454c2ed9-5cc2-484f-8449-167203bd7623\",\n    \"view_count\": 22807277\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.username` | The handle identifying the creator on the platform. |\n| `results.user_id` | The internal numerical identifier for the DeviantArt account. |\n| `results.user_type` | The account membership level, such as regular, senior, or premium. |\n| `results.follower_count` | The total number of watchers following the account. |\n| `results.post_count` | The total number of deviations uploaded by the user. |\n| `results.view_count` | The cumulative number of visits to the creator profile page. |\n| `results.is_group` | Indicates whether the account represents a group rather than an individual artist. |\n| `results.created_at` | The timestamp indicating when the user account joined the platform. |\n\n## Notes\n\n- Accepts either a plain username string or a full DeviantArt profile URL.\n- Returns a single profile object per request without pagination.\n- Inputs that do not match a valid username or URL format are rejected.\n\n## Pricing\n\n$0.003605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/deviantart/user-info",
+  "created_at": "2026-12-27T08:48:59.06Z"
+}

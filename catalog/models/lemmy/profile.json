@@ -1,0 +1,62 @@
+{
+  "name": "lemmy/profile",
+  "display_name": "Lemmy User Profile",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "Look up account metadata for a Lemmy user, including bio, activity counts, and recent posts and comments. Requires a username or profile link, with an optional instance domain.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip."
+      },
+      "username": {
+        "type": "string",
+        "description": "A user name such as tal@lemmy.today, or a profile link. Include the @server part when the user is registered on a server other than instance."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Lemmy User Profile API\n\nThis API retrieves user profile data across the Lemmy federation, including administrative flags, account age, and aggregate contribution counts. Each response also includes up to five recent posts and comments submitted by the user. Requests require a username or profile URL, and an optional instance parameter that defaults to lemmy.zip.\n\n## Use cases\n\n- Verify account authenticity by checking account age, ban status, and bot flags.\n- Display user metadata such as avatars, bios, and total comment tallies in community dashboards.\n- Review an author's recent contributions and community participation across the network.\n- Track engagement metrics by evaluating recent post scores and reply counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"tal@lemmy.today\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A user name such as tal@lemmy.today, or a profile link. Include the @server part when the user is registered on a server other than instance. |\n| `instance` | string | No | A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"lemmy\",\n  \"results\": {\n    \"avatar_url\": \"https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.today%2Fpictrs%2Fimage%2F817e51c0-c1be-4c74-8884-fd73d6631b2b.png\",\n    \"bio\": \"Off-and-on trying out an account over at @tal@oleo.cafe due to scraping bots bogging down lemmy.today to the point of near-unusability.\",\n    \"comment_count\": 14157,\n    \"created_at\": \"2023-10-04T15:20:28+00:00\",\n    \"display_name\": \"tal\",\n    \"id\": \"3701743\",\n    \"instance\": \"lemmy.zip\",\n    \"is_admin\": false,\n    \"is_banned\": false,\n    \"is_bot\": false,\n    \"is_local\": false,\n    \"platform\": \"lemmy\",\n    \"post_count\": 683,\n    \"recent_comments\": [\n      {\n        \"author_avatar_url\": \"https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.today%2Fpictrs%2Fimage%2F817e51c0-c1be-4c74-8884-fd73d6631b2b.png\",\n        \"author_id\": \"3701743\",\n        \"author_name\": \"tal\",\n        \"author_url\": \"https://lemmy.today/u/tal\",\n        \"author_username\": \"tal\",\n        \"community\": \"technology\",\n        \"depth\": 2,\n        \"downvote_count\": 0,\n        \"id\": \"31177932\",\n        \"instance\": \"lemmy.zip\",\n        \"origin_url\": \"https://lemmy.today/comment/28943776\",\n        \"parent_comment_id\": \"31175993\",\n        \"platform\": \"lemmy\",\n        \"post_id\": \"77584541\",\n        \"post_title\": \"CD and DVD sales soar as buyers get ‘fed up’ with streaming\",\n        \"posted_at\": \"2026-12-25T21:48:14+00:00\",\n        \"reply_count\": 1,\n        \"score\": 10,\n        \"text\": \"I'm getting 4k/UHD Blu-Rays after having rarely purchased video discs because streamed video often has lower bitrates, because I can keep the recording, and ...\",\n        \"updated_at\": \"2026-12-25T23:00:50+00:00\",\n        \"upvote_count\": 10,\n        \"url\": \"https://lemmy.zip/comment/31177932\"\n      }\n    ],\n    \"recent_posts\": [\n      {\n        \"author_avatar_url\": \"https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.today%2Fpictrs%2Fimage%2F817e51c0-c1be-4c74-8884-fd73d6631b2b.png\",\n        \"author_id\": \"3701743\",\n        \"author_name\": \"tal\",\n        \"author_url\": \"https://lemmy.today/u/tal\",\n        \"author_username\": \"tal\",\n        \"body\": \"![](https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.today%2Fpictrs%2Fimage%2Fe4984e98-d773-49ee-bc9a-c35dfeee0fd6.webp)\\n\\nhttps://www.loc.gov/pic...\",\n        \"comment_count\": 0,\n        \"community\": \"politicalcartoons\",\n        \"community_id\": \"1436975\",\n        \"community_title\": \"Political Cartoons\",\n        \"downvote_count\": 1,\n        \"id\": \"77547361\",\n        \"instance\": \"lemmy.zip\",\n        \"is_featured\": false,\n        \"is_locked\": false,\n        \"is_nsfw\": false,\n        \"origin_url\": \"https://lemmy.today/post/65546557\",\n        \"platform\": \"lemmy\",\n        \"posted_at\": \"2026-12-25T04:37:29+00:00\",\n        \"score\": 2,\n        \"title\": \"A self-evident fact [Puck, 1897]\",\n        \"upvote_count\": 3,\n        \"url\": \"https://lemmy.zip/post/77547361\"\n      }\n    ],\n    \"url\": \"https://lemmy.today/u/tal\",\n    \"username\": \"tal\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier for the user account on the target instance. |\n| `results.username` | Username handle of the account. |\n| `results.bio` | User-provided profile biography text. |\n| `results.post_count` | Total number of posts submitted by the account. |\n| `results.comment_count` | Total number of comments submitted by the account. |\n| `results.is_bot` | Indicates whether the account is designated as an automated bot. |\n| `results.recent_comments[].text` | Body text of a comment submitted by the user. |\n| `results.recent_posts[].title` | Title of a post submitted by the user. |\n| `results.recent_posts[].score` | Net voting score calculated from upvotes and downvotes on the post. |\n\n## Notes\n\n- Include the server domain in the username (such as user@domain) when querying accounts registered outside the target instance.\n- The instance parameter defaults to lemmy.zip, but accepts other domains such as feddit.uk or sopuli.xyz.\n- Internal ID values differ across instances because each server numbers content independently.\n- The output returns at most five recent posts and five recent comments.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/profile",
+  "created_at": "2026-12-27T08:55:33.126Z"
+}

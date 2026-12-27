@@ -1,0 +1,18 @@
+# Behance API: 2 endpoints with pricing and code examples
+
+Call 2 Behance endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`behance/profile`](../models/behance/profile.md) | Look up Behance user profile information using an account handle. Returns public account metadata and profile attributes for the matching… | from $0.002084 per run, depending on parameters |
+| [`behance/search`](../models/behance/search.md) | Search for Behance users and artist profiles using keywords matching names or design specialties. Returns profile summaries with follower… | from $0.002084 to $0.01042 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "behance/profile", "username": "adobe"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

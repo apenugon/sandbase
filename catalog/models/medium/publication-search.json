@@ -1,0 +1,63 @@
+{
+  "name": "medium/publication-search",
+  "display_name": "Medium Publication Search",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Search Medium publications by keyword and retrieve matching publication profiles, subscriber counts, and identifiers.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/publication-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "data science",
+        "description": "Words to find in publications, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Medium Publication Search API\n\nThis endpoint retrieves Medium publications matching a specified search query. It returns up to 10 publications per call along with follower counts, creator details, and publication slugs. Further results can be fetched sequentially using pagination tokens for up to 20 pages.\n\n## Use cases\n\n- Find niche publications on Medium to discover relevant reader communities.\n- Monitor competitor subscriber counts and rankings across industry keywords.\n- Retrieve publication slugs to feed into publication detail lookup endpoints.\n- Evaluate media outlets and independent editorial channels for targeted outreach.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/publication-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"data science\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in publications, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"publication_search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.Ut70bV6dYv6CnQtQrkskOzm3DZRlbs71eQHBBIOk7APs_qBbf_RbWouzD5gut0SoVVE3xGF2HIvKtKK9lcOQnrI2_mnTpRk70cLDwqeKUzlTAaL2P4NlUbDrZm_OZDcDtxbDlXS-8t7cjTGzqNOQewNgc...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"medium\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://miro.medium.com/v2/resize:fit:1200/1*5goNsVIVlfIQUtjSpJR7Kw.png\",\n      \"creator_id\": \"d85aa1e0075c\",\n      \"creator_name\": \"Tina Sharma\",\n      \"creator_username\": \"itinasharma\",\n      \"id\": \"7e9eeeddce55\",\n      \"name\": \"The AI Cartographer\",\n      \"platform\": \"medium\",\n      \"rank\": 1,\n      \"slug\": \"theaicartographer\",\n      \"subscriber_count\": 33,\n      \"tagline\": \"Explaining the ‘WHY’ behind AI Concepts\",\n      \"text\": \"Explaining the ‘WHY’ behind AI Concepts\",\n      \"url\": \"https://medium.com/theaicartographer\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of publications returned in the current response. |\n| `next_page_token` | Token to supply as page_token in the next request to view subsequent results. |\n| `pagination.has_more` | Indicates whether additional pages of results remain. |\n| `results[].id` | Unique identifier of the publication. |\n| `results[].name` | Display title of the publication. |\n| `results[].slug` | Identifier used in publication URLs and detail query parameters. |\n| `results[].subscriber_count` | Total number of users following the publication. |\n| `results[].creator_username` | Username of the account that owns the publication. |\n| `results[].url` | Direct URL to the publication homepage or custom domain. |\n| `results[].tagline` | Short subtitle or description configured for the publication. |\n\n## Notes\n\n- The keyword parameter accepts a text string up to 100 characters in length.\n- Leave page_token out for the first request, then pass next_page_token into page_token to advance.\n- Each call yields up to 10 results, with a maximum pagination depth of 20 pages.\n- The last page of results contains no next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/publication-search",
+  "created_at": "2026-12-27T08:15:00.304Z"
+}

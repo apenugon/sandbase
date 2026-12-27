@@ -1,0 +1,157 @@
+# Wildberries Product Questions API: pricing, parameters and code examples
+
+`wildberries/questions` · data API · Wildberries · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/wildberries.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=wildberries%2Fquestions#inspect)
+
+**Price:** from $0.007249 per run, depending on parameters · **Modes:** sync
+
+List customer questions and seller answers for a specific Wildberries item using its product ID or URL.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.007249 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.007249)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "wildberries/questions", "product_id": "146972802"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('wildberries/questions', {'product_id': '146972802'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("wildberries/questions", {
+  "product_id": "146972802"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "wildberries/questions", sandbase.Params{
+	"product_id": "146972802",
+})
+```
+
+Same call via the path form: `POST /v1/api/wildberries/questions` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `page_token` | string |  | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no…  |
+| `product_id` | string | yes | Product number, such as 146972802, or the product's wildberries.ru link.  |
+
+## Details
+
+Retrieve buyer questions and corresponding seller replies for a single Wildberries listing. Supply a product ID number or a direct Wildberries product page URL. Responses return up to 20 records per call, with support for pagination to access older questions.
+
+### Use cases
+
+- Analyze recurring customer inquiries to identify missing product specifications on listing descriptions.
+- Monitor seller response times and support quality across competing merchandise.
+- Identify common product sizing or compatibility concerns raised by shoppers.
+- Track restock queries to estimate unmet consumer demand for out-of-stock items.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/wildberries/questions" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"product_id": "146972802"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `product_id` | string | Yes | Product number, such as 146972802, or the product's wildberries.ru link. |
+| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "questions",
+  "count": 20,
+  "next_page_token": "pt1.qDwCkHIgtssJWlJZO_H5IgOkfHbLPhwBZq2JOG48bbxE0truk0kNLBih_ngSV1OqfLe_Ox6scLqhwYjmvMziZRLqmh2ogcY8IBVAjWNtwWSLY4jramA-N_WnTYu1hDGwhcnzEkwwOk-ut2swSRG8g8wCA...",
+  "pagination": {
+    "has_more": true,
+    "page": 1,
+    "stop_reason": null
+  },
+  "platform": "wildberries",
+  "results": [
+    {
+      "answer_text": "Добрый день, данной модели больше не будет.",
+      "answered_at": "2025-08-13T14:15:38.531381+00:00",
+      "author_name": "Наталья",
+      "platform": "wildberries",
+      "posted_at": "2025-07-13T14:49:57.760029+00:00",
+      "product_id": "67508839",
+      "question_id": "UqRDBJgB9r9Nr8y2oT8e",
+      "text": "сколько вы ещё будете обещать поставку данной модели?",
+      "total_count": 771
+    }
+  ]
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of question records included in the current page. |
+| `next_page_token` | Token to pass in the subsequent request to fetch the next page of results. |
+| `pagination.has_more` | Flag indicating whether more pages of questions are available. |
+| `pagination.page` | Sequential index of the current results page. |
+| `results[].question_id` | Unique alphanumeric identifier for the question. |
+| `results[].text` | Text content of the question asked by the customer. |
+| `results[].author_name` | Name of the customer who posted the question. |
+| `results[].posted_at` | Timestamp when the question was originally submitted. |
+| `results[].answer_text` | Text of the seller's reply to the question. |
+| `results[].answered_at` | Timestamp when the seller replied to the question. |
+
+### Notes
+
+- Provide either a numeric product ID or a full wildberries.ru product URL in the request.
+- Each page delivers 20 items, with a maximum depth of 500 questions per listing.
+- Leave page_token empty for the initial request, then pass next_page_token exactly as received for successive requests.
+
+### Pricing
+
+$0.007249 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/wildberries/questions.json`](../../../catalog/models/wildberries/questions.json) · Store page: https://www.sandbase.ai/model/wildberries/questions

@@ -1,0 +1,102 @@
+{
+  "name": "flickr/user-posts",
+  "display_name": "Flickr User Posts",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "List uploaded photos and videos for a target Flickr account using its internal NSID.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sorts photos and videos in search (defaults to relevance) and user_posts (defaults to date-posted-desc). Supported values include relevance, interestingness-desc, interestingness-asc, date-posted-desc, date-posted-asc, date-taken-desc, and date-taken-asc. Upload dates (date-posted) and capture dates (date-taken) represent distinct attributes and cannot be used interchangeably."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 10). Billed per block of 10 rows."
+      },
+      "user_id": {
+        "type": "string",
+        "example": "35067687@N04",
+        "description": "Specifies the target Flickr user's NSID, such as 12345678@N04, which can be retrieved from the author_id field of search results. It does not accept display names, vanity profile aliases, or full profile URLs."
+      },
+      "username": {
+        "type": "string",
+        "description": "Acts as a compatibility alias for user_id in user_posts. It still requires a valid Flickr NSID rather than a human-readable display name, and public user_posts requests must still include the required user_id parameter."
+      },
+      "author_id": {
+        "type": "string",
+        "description": "Specifies the target Flickr NSID in the format 12345678@N04. This is an internal NSID—not a username—and should be extracted from the author_id field returned in search responses."
+      },
+      "media_type": {
+        "type": "string",
+        "description": "Filters media scope with allowed values: photos (photos only), videos (videos only), or all (all media). Defaults to photos in search and all in user_posts. This parameter controls query filtering and does not determine whether raw source files are downloaded."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 10) * 1.0)) / 10.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 10
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.18
+      }
+    ]
+  },
+  "readme": "# Flickr User Posts API\n\nThis endpoint returns media items uploaded by a specific Flickr user, providing image URLs, titles, upload dates, and capture dates. It requires the account's internal NSID rather than a screen name or profile URL. Callers can filter by media format, choose sort ordering, and traverse multiple pages using a cursor token.\n\n## Use cases\n\n- Retrieve photo and video archives from a specific photographer's Flickr profile.\n- Monitor new image uploads from institutional accounts like space agencies or museums.\n- Extract direct image links and capture timestamps for digital media collections.\n- Isolate and collect video assets uploaded by a target creator.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"35067687@N04\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Specifies the target Flickr user's NSID, such as 12345678@N04, which can be retrieved from the author_id field of search results. It does not accept display names, vanity profile aliases, or full profile URLs. |\n| `author_id` | string | No | Specifies the target Flickr NSID in the format 12345678@N04. This is an internal NSID—not a username—and should be extracted from the author_id field returned in search responses. |\n| `media_type` | string | No | Filters media scope with allowed values: photos (photos only), videos (videos only), or all (all media). Defaults to photos in search and all in user_posts. This parameter controls query filtering and does not determine whether raw source files are downloaded. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Sorts photos and videos in search (defaults to relevance) and user_posts (defaults to date-posted-desc). Supported values include relevance, interestingness-desc, interestingness-asc, date-posted-desc, date-posted-asc, date-taken-desc, and date-taken-asc. Upload dates (date-posted) and capture dates (date-taken) represent distinct attributes and cannot be used interchangeably. |\n| `username` | string | No | Acts as a compatibility alias for user_id in user_posts. It still requires a valid Flickr NSID rather than a human-readable display name, and public user_posts requests must still include the required user_id parameter. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 10). Billed per block of 10 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_posts\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.6UwVRri099X514dWg5D61AJBv62oSvogeyuxxIocq6PVcQLn2LEU6reaWZ3G8pk8__z4k-kSa6bE-kJW9kxzmmcRlp20m-xXZgaGgWwloaEmx34tBtAU8EdX0nXwy-eH3oDd9MvMtywx4SsSTGOfFv3SA...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_id\": \"35067687@N04\",\n      \"author_name\": \"NASA HQ PHOTO\",\n      \"id\": \"55706818220\",\n      \"image_url\": \"https://live.staticflickr.com/65535/55706818220_d982db2e76_b.jpg\",\n      \"media_type\": \"image\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2026-12-13T19:02:55+00:00\",\n      \"taken_at\": \"2026-12-13T10:45:04\",\n      \"title\": \"Republic of Kazakhstan Artemis Accords Signing (NHQ202612130012)\",\n      \"url\": \"https://www.flickr.com/photos/nasahqphoto/55706818220/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of media records returned in the current response page. |\n| `next_page_token` | Pagination token used to retrieve the next page of results. |\n| `pagination.has_more` | Boolean flag showing whether additional results remain. |\n| `results[].id` | Unique numeric identifier for the Flickr media item. |\n| `results[].title` | Title or headline assigned to the photo or video. |\n| `results[].image_url` | Direct link to the hosted static image file. |\n| `results[].media_type` | Format classification of the post, such as image or video. |\n| `results[].posted_at` | Timestamp indicating when the media was uploaded to Flickr. |\n| `results[].taken_at` | Timestamp indicating when the photo or video was originally captured. |\n| `results[].url` | Public web URL for the media post on Flickr. |\n\n## Notes\n\n- The user_id parameter requires a Flickr NSID format (e.g., 12345678@N04); standard display names and vanity profile URLs are not supported.\n- To paginate, pass the next_page_token string into page_token on subsequent requests with all other parameters unchanged.\n- Results can be restricted using media_type with values photos, videos, or all.\n- The limit parameter controls batch size from 1 to 50 items and defaults to 10.\n\n## Pricing\n\n$0.036 per block of 10 rows: the default 10 rows cost $0.036, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/user-posts",
+  "created_at": "2026-12-27T07:35:23.209Z"
+}

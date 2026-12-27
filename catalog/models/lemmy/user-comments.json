@@ -1,0 +1,70 @@
+{
+  "name": "lemmy/user-comments",
+  "display_name": "Lemmy User Comments",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "List comments submitted by a specified Lemmy user across federated communities. Takes a username with its server or a profile link.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/user-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: new (default), top, hot, old or controversial."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too."
+      },
+      "username": {
+        "type": "string",
+        "description": "User name with its server, such as throws_lemy@lemmy.nz, or the profile link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004188)",
+    "formula_variables": [],
+    "reference_price": 0.004188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004188
+      }
+    ]
+  },
+  "readme": "# Lemmy User Comments API\n\nThis endpoint returns comments authored by a specific Lemmy account, including comment text, target post titles, community identifiers, and vote metrics. It requires a username formatted with its instance domain or a full profile URL. Results can be filtered by sort order and navigated using page tokens.\n\n## Use cases\n\n- Track discussion history and community involvement for an individual account.\n- Monitor user sentiment and conversational feedback across federated forums.\n- Review historical user contributions for community moderation purposes.\n- Export top-rated user responses for cross-platform community research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/user-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"throws_lemy@lemmy.nz\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | User name with its server, such as throws_lemy@lemmy.nz, or the profile link. |\n| `instance` | string | No | Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: new (default), top, hot, old or controversial. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_comments\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.McghQNurnnlPJLzWncJSugg-Rgs3qUAja2jocQxGtJODA9E8TOsyGfQ2CU9SLE9rjZNd1v2zZC0XN73aSGub-j6EK647YAokp2BdE2t8pWOZqXNxS3OZtckekfXVbiS-P4WjNR9k35MBBE2ef7DsKKKxY...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lemmy\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.nz%2Fpictrs%2Fimage%2F5fbdb28d-1811-4bb3-a4f7-64533798157e.jpeg\",\n      \"author_id\": \"367334\",\n      \"author_name\": \"Lee Duna\",\n      \"author_url\": \"https://lemmy.nz/u/throws_lemy\",\n      \"author_username\": \"throws_lemy\",\n      \"community\": \"fuck_ai\",\n      \"depth\": 3,\n      \"downvote_count\": 0,\n      \"id\": \"31112418\",\n      \"instance\": \"lemmy.zip\",\n      \"origin_url\": \"https://lemmy.nz/comment/25572436\",\n      \"parent_comment_id\": \"31108386\",\n      \"platform\": \"lemmy\",\n      \"post_id\": \"77344998\",\n      \"post_title\": \"You made it all by yourself, did you?\",\n      \"posted_at\": \"2026-12-22T14:04:58+00:00\",\n      \"reply_count\": 0,\n      \"score\": 6,\n      \"text\": \"I had no idea that Noctalia came from a simple bar. It's a shame they turned to vibe coding.\",\n      \"upvote_count\": 6,\n      \"url\": \"https://lemmy.zip/comment/31112418\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier for the comment. |\n| `results[].text` | The textual body of the comment. |\n| `results[].post_title` | The title of the post containing the comment. |\n| `results[].community` | The name of the community where the discussion takes place. |\n| `results[].score` | The net score of the comment based on upvotes minus downvotes. |\n| `results[].posted_at` | The timestamp when the comment was submitted, formatted in ISO 8601. |\n| `results[].author_username` | The username of the comment author. |\n| `next_page_token` | A token passed into subsequent queries to fetch the next set of results. |\n\n## Notes\n\n- Supply the username in the format user@server or provide a complete user profile URL.\n- Each call retrieves up to 20 comments per page.\n- To access the next page, pass the exact next_page_token value into the page_token parameter with identical query parameters.\n- Valid sort options are new, top, hot, old, and controversial, with new being the default.\n\n## Pricing\n\n$0.004188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/user-comments",
+  "created_at": "2026-12-27T08:55:37.814Z"
+}

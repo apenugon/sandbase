@@ -1,0 +1,75 @@
+{
+  "name": "coupang/search",
+  "display_name": "Coupang Taiwan Product Search",
+  "type": "api",
+  "vendor": "Coupang",
+  "vendor_slug": "coupang",
+  "description": "Search product listings on Coupang Taiwan by keyword with pricing in New Taiwan dollars, product identifiers, images, and links.",
+  "tags": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coupang/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: relevance (default), price_asc or price_desc. With a price order the result is one page of 30."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "咖啡",
+        "description": "Search words, up to 100 characters; Chinese or brand names work best."
+      },
+      "max_price": {
+        "type": "integer",
+        "description": "Highest price in whole New Taiwan dollars. With it the result is one page of 30."
+      },
+      "min_price": {
+        "type": "integer",
+        "description": "Lowest price in whole New Taiwan dollars. With it the result is one page of 30."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0375)",
+    "formula_variables": [],
+    "reference_price": 0.0375,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0375
+      }
+    ]
+  },
+  "readme": "# Coupang Taiwan Product Search API\n\nThis endpoint retrieves product search results from Coupang Taiwan based on a keyword query. Each entry includes product and item identifiers, ranking, pricing in TWD, images, and URLs. Users can filter by price thresholds or sort listings by relevance or price.\n\n## Use cases\n\n- Track competitive pricing and product rank for specific brands across Coupang Taiwan.\n- Extract product identifiers and image URLs to build local e-commerce catalogs.\n- Monitor product availability and cost changes within targeted price bands.\n- Gather direct product URLs for market research and inventory benchmarking.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coupang/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"咖啡\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words, up to 100 characters; Chinese or brand names work best. |\n| `max_price` | integer | No | Highest price in whole New Taiwan dollars. With it the result is one page of 30. |\n| `min_price` | integer | No | Lowest price in whole New Taiwan dollars. With it the result is one page of 30. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: relevance (default), price_asc or price_desc. With a price order the result is one page of 30. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.fNdA3VzFPFc1M_5_uvraWTE66Zsr2AY4P89Iz5PBT15Ckll0Ks6I9S9qE8BToQZEsDDlwlohVltPgcNvSJeprdzoLyWxhbYwy1hN8gNCIN8dvv06GHcDafH5WktkmLtKrmkcJA4oFPNdn2AOBgnRD1KCU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"coupang\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:38:06+00:00\",\n      \"currency\": \"TWD\",\n      \"highest_price\": 0,\n      \"image_url\": \"https://img1a.coupangcdn.com/image/retail/images/512413894859186-66408227-4fe2-4035-a46e-59797170e717.png\",\n      \"is_offline\": false,\n      \"item_id\": \"471475479871503\",\n      \"lowest_price\": 0,\n      \"platform\": \"coupang\",\n      \"price\": 358,\n      \"product_id\": \"471475479855115\",\n      \"rank\": 1,\n      \"title\": \"不鏽鋼三葉咖啡布粉器 51mm 390g 黑色 1個\",\n      \"url\": \"https://www.tw.coupang.com/products/471475479855115?itemId=471475479871503&vendorItemId=471475479887883\",\n      \"vendor_item_id\": \"471475479887883\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of results returned in the current response. |\n| `next_page_token` | Token passed into subsequent calls to retrieve the next page of results. |\n| `results[].product_id` | Unique identifier of the product listing. |\n| `results[].item_id` | Unique identifier of the specific product item. |\n| `results[].vendor_item_id` | Vendor-specific item identifier on Coupang. |\n| `results[].title` | Display title of the listed product. |\n| `results[].price` | Current price of the item in New Taiwan dollars. |\n| `results[].rank` | Position of the product in the search results. |\n| `results[].url` | Direct web link to the product page on Coupang Taiwan. |\n\n## Notes\n\n- Set page_token using the next_page_token from the previous response to navigate across pages.\n- Applying min_price, max_price, or a price-based sort restricts the response to a single page of 30 items.\n- Search keywords accept up to 100 characters, with Chinese text or brand names providing the most accurate matches.\n\n## Pricing\n\n$0.0375 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coupang/search",
+  "created_at": "2026-12-27T07:03:15.302Z"
+}

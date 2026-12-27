@@ -1,0 +1,68 @@
+{
+  "name": "netease-music/mv-list",
+  "display_name": "NetEase Cloud Music Videos",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List music videos from NetEase Cloud Music with filters for artist region and video category, sorted by popularity or recency.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/mv-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "area": {
+        "type": "string",
+        "description": "Region of the artist: all (default), chinese, mainland, hong_kong_taiwan, western, japanese or korean."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order: rising (default), hot or newest."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      },
+      "video_type": {
+        "type": "string",
+        "description": "Kind of video: all (default), official, original_sound, live or netease (made by NetEase)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Videos API\n\nThis endpoint returns music video entries from the NetEase Cloud Music catalog, complete with artist metadata, play counts, runtimes, and cover art URLs. Callers can filter by geographical region and production category, as well as sort by rising, popular, or recent releases. Responses provide 30 items per request and support cursor-based pagination.\n\n## Use cases\n\n- Track trending music videos across regional markets such as Western, Japanese, or Korean releases.\n- Monitor play counts and rankings for specific artists over time.\n- Build feeds of live performances and official music videos for media libraries.\n- Collect video metadata including runtimes, titles, and cover art for music cataloging.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/mv-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area` | string | No | Region of the artist: all (default), chinese, mainland, hong_kong_taiwan, western, japanese or korean. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: rising (default), hot or newest. |\n| `video_type` | string | No | Kind of video: all (default), official, original_sound, live or netease (made by NetEase). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"mv_list\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.EjEqwKX6EYc3CujXM3dCQTGNfnIbaS8MeaO1XjuIaz8ER7R9UJSwqO2SnPROHkR1kin_cc1gl0g1oRgBuTZHo6Ubh4gXXl1F-RbeviPznQy5TuGXiwyh_DmHGLZG5_yZvjaNHp1V1koU424n-At_C-XsL...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"artist_id\": \"14486166\",\n      \"artist_name\": \"Ava Max\",\n      \"collected_at\": \"2026-12-27T09:05:24+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/hd-tl1mfW9WWitqv3gDzKw==/109951164905983653.jpg\",\n      \"duration_sec\": \"181\",\n      \"duration_seconds\": \"181\",\n      \"id\": \"10928178\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 3388854,\n      \"rank\": 1,\n      \"title\": \"Salt (歌词版)\",\n      \"url\": \"https://music.163.com/#/mv?id=10928178\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of video records returned in the current page. |\n| `next_page_token` | Pagination cursor string to pass in the subsequent call. |\n| `pagination.has_more` | Indicates whether additional pages exist. |\n| `results[].id` | Unique identifier of the music video. |\n| `results[].title` | Title of the music video. |\n| `results[].artist_name` | Name of the performing artist. |\n| `results[].play_count` | Total view count for the music video. |\n| `results[].duration_seconds` | Length of the video measured in seconds. |\n| `results[].rank` | Numerical rank of the video within the active sort order. |\n| `results[].url` | Web address of the video page on NetEase Cloud Music. |\n\n## Notes\n\n- Leave page_token empty for the first request, then pass next_page_token into page_token for subsequent pages alongside identical filter parameters.\n- Responses return 30 items per page, and the final page omits next_page_token.\n- The area parameter accepts all, chinese, mainland, hong_kong_taiwan, western, japanese, or korean.\n- The video_type parameter accepts all, official, original_sound, live, or netease.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/mv-list",
+  "created_at": "2026-12-27T08:59:53.695Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dailymotion/related-videos",
+  "display_name": "Dailymotion Related Videos",
+  "type": "api",
+  "vendor": "Dailymotion",
+  "vendor_slug": "dailymotion",
+  "description": "Get suggested videos associated with a specific Dailymotion video link or video ID.",
+  "tags": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dailymotion/related-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.dailymotion.com/video/x8due1z",
+        "description": "A video link such as https://www.dailymotion.com/video/x8hvlhs, or just the video ID."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004896)",
+    "formula_variables": [],
+    "reference_price": 0.004896,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004896
+      }
+    ]
+  },
+  "readme": "# Dailymotion Related Videos API\n\nThis endpoint returns the list of recommended videos that appear next to a target Dailymotion video. Provide a full video URL or a video identifier to retrieve up to 18 related results in one response. Each result includes video metadata, channel details, and viewing metrics.\n\n## Use cases\n\n- Build video recommendation carousels based on related content connections.\n- Track which competitor videos appear next to target content.\n- Discover related channels and tags across specific content categories.\n- Analyze viewing trends and ranking positions among suggested media.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dailymotion/related-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.dailymotion.com/video/x8due1z\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A video link such as https://www.dailymotion.com/video/x8hvlhs, or just the video ID. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"related_videos\",\n  \"count\": 18,\n  \"platform\": \"dailymotion\",\n  \"results\": [\n    {\n      \"category\": \"music\",\n      \"channel_id\": \"x2oxfve\",\n      \"channel_name\": \"Movies & songs\",\n      \"channel_url\": \"https://www.dailymotion.com/x2oxfve\",\n      \"country_code\": \"IN\",\n      \"created_at\": \"2022-09-24T02:26:18+00:00\",\n      \"description\": \"Arjit singh songs | latest song of arjit singh 2022<br />.<br />.<br /><br />#arjitsingh<br />#arjitsinghsong <br />#newsong <br />#bestofarjitsingh<br />#ne...\",\n      \"duration_sec\": 3607,\n      \"duration_seconds\": 3607,\n      \"id\": \"x8dxlf5\",\n      \"is_live\": false,\n      \"is_verified\": false,\n      \"language\": \"en\",\n      \"like_count\": 0,\n      \"platform\": \"dailymotion\",\n      \"rank\": 1,\n      \"tags\": [\n        \"Arjit singh\"\n      ],\n      \"thumbnail_url\": \"https://s2.dmcdn.net/v/UEZUn1gvGwCprqhEm/x480\",\n      \"title\": \"Bollywood songs ❤️ Arjit singh songs _ latest song of arjit singh 2022\",\n      \"url\": \"https://www.dailymotion.com/video/x8dxlf5\",\n      \"view_count\": 700\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the related video. |\n| `results[].title` | The title of the suggested video. |\n| `results[].url` | The direct web link to the related video. |\n| `results[].channel_name` | The display name of the channel that uploaded the video. |\n| `results[].channel_id` | The unique identifier of the channel. |\n| `results[].category` | The topic category assigned to the video. |\n| `results[].duration_seconds` | The total duration of the video in seconds. |\n| `results[].view_count` | The number of times the video has been viewed. |\n| `results[].rank` | The position of the video in the recommendation list. |\n\n## Notes\n\n- Accepts either a full Dailymotion video URL or a standalone video ID.\n- Returns up to approximately 18 related videos in a single call without pagination options.\n- The optional limit parameter restricts the count of returned items.\n\n## Pricing\n\n$0.004896 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dailymotion/related-videos",
+  "created_at": "2026-12-27T08:45:12.797Z"
+}

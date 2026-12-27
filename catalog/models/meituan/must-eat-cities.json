@@ -1,0 +1,56 @@
+{
+  "name": "meituan/must-eat-cities",
+  "display_name": "Meituan Must-Eat List Cities",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List all domestic and international cities featured on the current year's Meituan Must-Eat List along with their city identifiers and restaurant counts.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/must-eat-cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Meituan Must-Eat List Cities API\n\nRetrieve the complete directory of cities included in the current year's Meituan Must-Eat List, covering both domestic and overseas locations. Each record provides the Meituan city identifier, city names, pinyin, status flags, and the number of featured dining spots. Requests require no input by default, though an optional limit parameter can restrict the number of entries returned.\n\n## Use cases\n\n- Obtain Meituan city identifiers to query restaurant rankings for individual cities.\n- Track newly added or trending food destinations included in the latest annual guide.\n- Evaluate the geographic distribution of recognized dining establishments across different regions.\n- Map domestic versus international culinary hotspots recognized on the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/must-eat-cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_eat_cities\",\n  \"count\": 264,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:42:07+00:00\",\n      \"id\": \"319\",\n      \"is_hot\": false,\n      \"is_new\": true,\n      \"is_overseas\": false,\n      \"name\": \"阿坝\",\n      \"pinyin\": \"aba\",\n      \"platform\": \"meituan\",\n      \"rank\": 1,\n      \"shop_count\": 12,\n      \"year\": 2026\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of cities returned in the response. |\n| `results[].id` | Meituan city identifier used for city-specific restaurant queries. |\n| `results[].name` | City name in simplified Chinese. |\n| `results[].pinyin` | Romanized pinyin transcription of the city name. |\n| `results[].is_overseas` | True if the location is outside mainland China, which includes Hong Kong, Macau, and Taiwan. |\n| `results[].is_new` | True if the city is newly added to this year's list. |\n| `results[].is_hot` | True if the city is marked as a popular destination. |\n| `results[].shop_count` | Number of restaurants in this city featured on the current year's list. |\n| `results[].year` | Edition year of the Must-Eat List. |\n\n## Notes\n\n- Returns the complete list of roughly 260 cities in a single call without pagination.\n- Setting the optional limit parameter trims the output array to the specified count but does not fetch additional data.\n- City identifiers are specific to Meituan and serve as the city_id parameter for restaurant-level endpoints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/must-eat-cities",
+  "created_at": "2026-12-27T08:16:21.768Z"
+}

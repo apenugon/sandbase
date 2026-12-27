@@ -1,0 +1,87 @@
+{
+  "name": "alibaba-com/supplier-search",
+  "display_name": "Alibaba.com Seller Search",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Search Alibaba.com sellers and suppliers by English product terms or company names. Returns shop profiles, ratings, verification badges, factory metrics, and sample products.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/supplier-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "yoga mat",
+        "description": "Search words in English: a product word on search, a product word or company name on supplier_search, the first letters typed into the search box on search_suggest (leave it out for trending searches), a word to search one store on shop_products, and an optional filter on buying_requests."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products."
+      },
+      "shop_rating_min": {
+        "type": "string",
+        "description": "Keep sellers whose store rating out of 5 is at least this; the platform's steps on supplier_search are 4, 4.5 and 5."
+      },
+      "shop_is_verified": {
+        "type": "string",
+        "description": "Pass true to keep only Verified sellers (factory inspected)."
+      },
+      "shop_country_code": {
+        "type": "string",
+        "description": "Keep sellers in this country, as a two-letter code such as CN, US, IN or VN. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "shop_certification": {
+        "type": "string",
+        "description": "Keep sellers holding this management system certificate, such as ISO, BSCI, SEDEX or FSC."
+      },
+      "shop_is_verified_pro": {
+        "type": "string",
+        "description": "Pass true to keep only Verified PRO sellers."
+      },
+      "product_certification": {
+        "type": "string",
+        "description": "Keep products, or on supplier_search sellers, with this product certificate, such as CE, FCC, RoHS or UKCA."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025917)",
+    "formula_variables": [],
+    "reference_price": 0.025917,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025917
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Seller Search API\n\nThis API retrieves Alibaba.com suppliers matching a specified product term or company name. Results return company identifiers, store links, performance metrics, facility details, and representative product listings. Optional filters restrict matches by country code, minimum rating, verification tier, and certifications.\n\n## Use cases\n\n- Locate verified factories producing specific merchandise categories.\n- Evaluate manufacturer operational size using factory area and employee counts.\n- Filter international suppliers by ISO, BSCI, CE, or RoHS certifications.\n- Compare vendor reliability using store review scores and on-time delivery rates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/supplier-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"yoga mat\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words in English: a product word on search, a product word or company name on supplier_search, the first letters typed into the search box on search_suggest (leave it out for trending searches), a word to search one store on shop_products, and an optional filter on buying_requests. |\n| `page_token` | string | No | Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products. |\n| `product_certification` | string | No | Keep products, or on supplier_search sellers, with this product certificate, such as CE, FCC, RoHS or UKCA. |\n| `shop_certification` | string | No | Keep sellers holding this management system certificate, such as ISO, BSCI, SEDEX or FSC. |\n| `shop_country_code` | string | No | Keep sellers in this country, as a two-letter code such as CN, US, IN or VN. Any two-letter ISO 3166-1 country code is accepted. |\n| `shop_is_verified` | string | No | Pass true to keep only Verified sellers (factory inspected). |\n| `shop_is_verified_pro` | string | No | Pass true to keep only Verified PRO sellers. |\n| `shop_rating_min` | string | No | Keep sellers whose store rating out of 5 is at least this; the platform's steps on supplier_search are 4, 4.5 and 5. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"supplier_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.zxxkS0I_YJ4E55Yjwm41wrz1UqNgsbrFGF31BBcJtgXm0Lof1YRb-PlkpOU7M-tNNLn52hZg2SiKmaiC5qwJJb1ysx_0HQZ7s0j3dYLkVnbE0jrLgSAMBIWmrGcOpsJSsDR7eouH-dOFieC-vPbkKzhNP...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"ability_tags\": [\n        \"Cross-category consolidation\"\n      ],\n      \"certification_names\": [],\n      \"collected_at\": \"2026-12-27T09:02:16+00:00\",\n      \"company_id\": \"282993354\",\n      \"country_code\": \"CN\",\n      \"customization_options\": [\n        \"natural rubber\"\n      ],\n      \"employee_count\": 10,\n      \"employee_count_estimated\": true,\n      \"employee_count_label\": \"10+\",\n      \"factory_area_m2\": 160,\n      \"factory_area_m2_estimated\": true,\n      \"factory_area_m2_label\": \"160+\",\n      \"half_year_sales_amount_label\": \"$200K − $500K\",\n      \"image_urls\": [\n        \"https://s.alicdn.com/@sc04/kf/H1c4024b724104ca28e01a0427e22f8ece.jpg\"\n      ],\n      \"is_factory\": true,\n      \"is_gold_supplier\": true,\n      \"is_sponsored\": true,\n      \"is_verified\": true,\n      \"is_verified_pro\": false,\n      \"join_years\": 4,\n      \"location\": \"Fujian\",\n      \"logo_url\": \"https://sc02.alicdn.com/kf/Hec2dd23df4f244caac8db54391d14657s.jpg\",\n      \"main_products\": [\n        \"Yoga Mats\"\n      ],\n      \"on_time_delivery_rate\": 92,\n      \"platform\": \"alibaba_intl\",\n      \"products\": [\n        {\n          \"id\": \"1601850712104\",\n          \"image_url\": \"https://s.alicdn.com/@sc04/kf/H49d21f77550c48df8db46bc55115ee24X.jpg\",\n          \"min_order_quantity_label\": \"Min. order: 500 pieces\",\n          \"price_label\": \"$6.90-9.90\",\n          \"url\": \"https://www.alibaba.com/product-detail/Custom-Logo-Oval-Shaped-Arch-Custom_1601850712104.html\"\n        }\n      ],\n      \"rank\": 1,\n      \"rating\": 4.6,\n      \"rating_scale\": 5,\n      \"repurchase_rate\": 20,\n      \"response_time_label\": \"≤4h\",\n      \"review_count\": 11,\n      \"shop_id\": \"shengdeproduct\",\n      \"shop_name\": \"Fuqing Shengde Ruibo Technology Co., Ltd.\",\n      \"url\": \"https://shengdeproduct.en.alibaba.com/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_id` | The unique store handle used in the seller's storefront URL. |\n| `results[].shop_name` | The registered legal business name of the seller. |\n| `results[].country_code` | The two-letter ISO country code where the seller is based. |\n| `results[].is_verified` | Indicates whether the seller completed third-party facility inspection verification. |\n| `results[].rating` | The seller's aggregate store rating out of 5. |\n| `results[].on_time_delivery_rate` | The percentage of shipments delivered within the promised schedule. |\n| `results[].factory_area_m2` | The reported or estimated factory floor size in square meters. |\n| `results[].products[].id` | The platform identifier for a featured item from this seller. |\n| `next_page_token` | The cursor string to provide in page_token to retrieve the subsequent page of sellers. |\n\n## Notes\n\n- Responses return up to 20 sellers per call, with typical response times ranging from 10 to 35 seconds.\n- Pagination requires copying the next_page_token value into the page_token parameter for subsequent requests while keeping other parameters identical.\n- Minimum store ratings accept values of 4, 4.5, or 5 via shop_rating_min.\n- Country filtering accepts two-letter ISO 3166-1 alpha-2 codes via shop_country_code.\n\n## Pricing\n\n$0.025917 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/supplier-search",
+  "created_at": "2026-12-27T08:41:08.048Z"
+}

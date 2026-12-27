@@ -1,0 +1,79 @@
+{
+  "name": "ebay/seller-feedback",
+  "display_name": "eBay Seller Feedback",
+  "type": "api",
+  "vendor": "eBay",
+  "vendor_slug": "ebay",
+  "description": "Look up feedback comments, detailed seller ratings, and historical score metrics for an eBay seller by username.",
+  "tags": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ebay/seller-feedback"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page."
+      },
+      "username": {
+        "type": "string",
+        "example": "musicmagpie",
+        "description": "eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# eBay Seller Feedback API\n\nThis endpoint returns feedback comments, detailed performance ratings, and aggregate review counts across 1, 6, and 12 months for an eBay seller. It requires a seller username and provides cursor-based pagination to browse historical entries.\n\n## Use cases\n\n- Evaluate seller reliability and fulfillment quality before placing orders.\n- Monitor recent buyer sentiment and recurring product complaints for a competitor's store.\n- Track detailed ratings such as item description accuracy and shipping speed over time.\n- Audit automated versus manual feedback entries across a merchant's sales history.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ebay/seller-feedback\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"musicmagpie\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName. |\n| `cursor` | string | No | Pagination cursor: pass the previous response's nextCursor; omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"accurateDescriptionRating\": 4.9,\n    \"communicationRating\": 5,\n    \"items\": [\n      {\n        \"automated\": false,\n        \"comment\": \"Exciting and well produced. Very prompt delivry.\",\n        \"feedbackId\": \"3157173608019\",\n        \"from\": \"j***o\",\n        \"fromFeedbackScore\": 2392,\n        \"itemCurrency\": \"GBP\",\n        \"itemId\": \"301243682635\",\n        \"itemPrice\": 2.17,\n        \"itemTitle\": \"The Brave One DVD (2008) Jodie Foster, Jordan (DIR) cert 18 Fast and FREE P & P\",\n        \"rating\": \"positive\",\n        \"timeframe\": \"Past month\",\n        \"verifiedPurchase\": true\n      }\n    ],\n    \"negativeLast12Months\": 9077,\n    \"negativeLast6Months\": 5201,\n    \"negativeLastMonth\": 1145,\n    \"neutralLast12Months\": 13246,\n    \"neutralLast6Months\": 6715,\n    \"neutralLastMonth\": 1144,\n    \"nextCursor\": \"cur_KX0FXwTc6d0L5N5st5GvPA\",\n    \"positiveLast12Months\": 2472356,\n    \"positiveLast6Months\": 1557546,\n    \"positiveLastMonth\": 350256,\n    \"shippingCostRating\": 5,\n    \"shippingSpeedRating\": 4.9,\n    \"totalFeedback\": 21881315\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the seller account exists and feedback was retrieved. |\n| `data.totalFeedback` | Total count of all feedback ratings received by the seller. |\n| `data.accurateDescriptionRating` | Average seller score out of five for item description accuracy. |\n| `data.items[].comment` | Text of the review left for the transaction. |\n| `data.items[].rating` | Feedback rating classification, such as positive, neutral, or negative. |\n| `data.items[].itemTitle` | Title of the listing tied to the feedback entry. |\n| `data.items[].itemPrice` | Sale price of the listing tied to the feedback entry. |\n| `data.items[].automated` | Indicates whether the feedback was generated automatically by eBay. |\n| `data.nextCursor` | Pagination token to provide in subsequent requests for the next page of results. |\n\n## Notes\n\n- Supply the eBay username exactly as it appears in the seller profile URL.\n- Pass nextCursor from the previous response into the cursor parameter to retrieve the next page.\n- Results display in reverse chronological order, starting with the newest entries.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ebay/seller-feedback",
+  "created_at": "2026-12-27T04:25:01.813Z"
+}

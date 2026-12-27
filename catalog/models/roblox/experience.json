@@ -1,0 +1,60 @@
+{
+  "name": "roblox/experience",
+  "display_name": "Roblox Experience",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Stats and details for a specific Roblox game: how many are playing now, total visits, favorites, rating, who made it, when it was last updated.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/experience"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Experience link such as https://www.roblox.com/games/920587237/Adopt-Me. Pass exactly one of universe_id, place_id or url."
+      },
+      "place_id": {
+        "type": "number",
+        "example": 920587237,
+        "description": "Place id, the number in roblox.com/games/<place id>/<name>."
+      },
+      "universe_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Universe id, as returned by charts and search."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Experience API\n\nReturns profile details, engagement metrics, and server settings for a single Roblox experience. Requests require exactly one identifier: a place ID, a universe ID, or a full Roblox game URL.\n\n## Use cases\n\n- Monitor active concurrent players and total lifetime visits for a specific game over time.\n- Verify the creator identity, group status, and verification badge of an experience.\n- Retrieve game metadata including title, genre, subgenre, and icon asset URLs for an external catalog.\n- Calculate player sentiment by tracking upvotes, downvotes, and like ratios.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/experience\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": 920587237}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `place_id` | number | No | Place id, the number in roblox.com/games/<place id>/<name>. |\n| `universe_id` | number | No | Universe id, as returned by charts and search. |\n| `url` | string | No | Experience link such as https://www.roblox.com/games/920587237/Adopt-Me. Pass exactly one of universe_id, place_id or url. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"copying_allowed\": false,\n  \"created\": \"2017-07-14T19:26:21.347Z\",\n  \"creator\": {\n    \"id\": 295182,\n    \"name\": \"Uplift Games\",\n    \"type\": \"group\",\n    \"url\": \"https://www.roblox.com/communities/295182\",\n    \"verified\": true\n  },\n  \"description\": \"Adopt and raise 🐶🦄👶, trade and collect legendary pets, build your dream home, and roleplay with friends!\\n\\n🎄 Christmas Celebrations! 🎄\\n🦄 Adopt an Aurelicorn!\\n...\",\n  \"down_votes\": 1519989,\n  \"favorites\": 30076839,\n  \"genre\": \"Roleplay & Avatar Sim\",\n  \"icon_url\": \"https://tr.rbxcdn.com/180DAY-36b8b0ef2dc6037a4698801cc7ce4896/512/512/Image/Png/noFilter\",\n  \"like_ratio\": 86.5,\n  \"max_players\": 35,\n  \"name\": \"[🎄] Adopt Me!\",\n  \"observed_at_ms\": 1798333083624,\n  \"playing\": 368926,\n  \"price_robux\": null,\n  \"private_servers_allowed\": false,\n  \"root_place_id\": 920587237,\n  \"subgenre\": \"Pet Care\",\n  \"universe_id\": 383310974,\n  \"up_votes\": 9724163,\n  \"updated\": \"2026-12-26T18:00:02.014Z\",\n  \"url\": \"https://www.roblox.com/games/920587237\",\n  \"visits\": 46024423098\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `universe_id` | The unique numerical identifier for the overall game universe. |\n| `root_place_id` | The numerical ID of the primary starter place for the experience. |\n| `creator.type` | The account classification of the experience creator, such as 'group' or 'user'. |\n| `creator.verified` | Boolean indicating whether the creator account has a verified status badge. |\n| `playing` | The number of concurrent players active in the experience at the time of observation. |\n| `visits` | The total cumulative number of player sessions since creation. |\n| `like_ratio` | The percentage of total votes that are positive, expressed as a float. |\n| `price_robux` | The access price in Robux, or null if the experience is free to play. |\n| `max_players` | The maximum number of simultaneous players permitted in a single game server. |\n| `observed_at_ms` | Unix timestamp in milliseconds representing when the metrics were recorded. |\n\n## Notes\n\n- You must provide exactly one of place_id, universe_id, or url in the request body.\n- Timestamps in fields such as created and updated use ISO 8601 UTC format strings.\n- To find experiences by keyword or browse ranked lists, use [roblox/search](/apis/roblox/search) or [roblox/charts](/apis/roblox/charts).\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/experience",
+  "created_at": "2026-12-27T00:29:44.638Z"
+}

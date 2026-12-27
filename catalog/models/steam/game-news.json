@@ -1,0 +1,73 @@
+{
+  "name": "steam/game-news",
+  "display_name": "Steam Game News",
+  "type": "api",
+  "vendor": "Steam",
+  "vendor_slug": "steam",
+  "description": "Latest announcements or patch notes for a game.",
+  "tags": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/steam/game-news"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "appid"
+    ],
+    "properties": {
+      "appid": {
+        "type": "number",
+        "example": 1245620,
+        "description": "Steam application id, e.g. 1245620 for ELDEN RING."
+      },
+      "count": {
+        "type": "number",
+        "example": 3,
+        "description": "Items per page, 1 to 50. Default 10."
+      },
+      "before": {
+        "type": "number",
+        "example": 10,
+        "description": "Only items posted before this unix time (seconds); use next_before from the previous page."
+      },
+      "max_length": {
+        "type": "number",
+        "example": 500,
+        "description": "Maximum characters of contents per item; 0 returns full contents. Default 500."
+      },
+      "official_only": {
+        "type": "boolean",
+        "example": false,
+        "description": "Only steam_community_announcements (developer posts), dropping third-party feeds. Default false."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Steam Game News API\n\nReturns recent news entries, patch notes, and community announcements for a specific Steam application ID. It supports filtering for official developer announcements and provides truncated or full post contents. Pass an appid and optional pagination parameters like count and before to retrieve entries.\n\n## Use cases\n\n- Track the latest official game patch notes and developer announcements.\n- Aggregate gaming news and third-party feed updates for a title.\n- Build a changelog or updates feed inside a custom game tracker dashboard.\n- Archive historical announcements by paginating backwards through past posts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/steam/game-news\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"appid\": 1245620, \"count\": 3}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `appid` | number | Yes | Steam application id, e.g. 1245620 for ELDEN RING. |\n| `before` | number | No | Only items posted before this unix time (seconds); use next_before from the previous page. |\n| `count` | number | No | Items per page, 1 to 50. Default 10. |\n| `max_length` | number | No | Maximum characters of contents per item; 0 returns full contents. Default 500. |\n| `official_only` | boolean | No | Only steam_community_announcements (developer posts), dropping third-party feeds. Default false. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"appid\": 1245620,\n  \"count\": 3,\n  \"items\": [\n    {\n      \"author\": null,\n      \"contents\": \"Игра Elden Ring вернула себе первое место в еженедельном чарте самых продаваемых игр Steam (без учёта дохода от бесплатных проектов) за 52-ю неделю 2026 года...\",\n      \"date\": 1797952875,\n      \"feed_label\": \"PlayGround.ru - официальная группа\",\n      \"feed_name\": \"PlayGround.ru - официальная группа\",\n      \"feed_type\": 0,\n      \"gid\": \"1852363463751817\",\n      \"is_external_url\": true,\n      \"store_url\": \"https://store.steampowered.com/news/app/1245620/view/1852363463751817\",\n      \"title\": \"Elden Ring возглавила чарты Steam благодаря скидке\",\n      \"url\": \"https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1852363463751817\"\n    }\n  ],\n  \"next_before\": 1797929999,\n  \"observed_at_ms\": 1798333182129,\n  \"total\": 784\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `appid` | Steam application identifier for the queried game. |\n| `count` | Number of news items returned in the current response page. |\n| `total` | Total count of news items available for this application. |\n| `next_before` | Unix timestamp in seconds to supply to the before parameter for fetching the next page of older items. |\n| `observed_at_ms` | Timestamp when the response was generated, in milliseconds since the Unix epoch. |\n| `items[].gid` | Unique string identifier for the news post. |\n| `items[].title` | Headline of the news article or announcement. |\n| `items[].contents` | Body text or HTML snippet of the post, truncated according to the max_length parameter. |\n| `items[].date` | Publication timestamp in seconds since the Unix epoch. |\n| `items[].feed_name` | Identifier of the source feed, such as steam_community_announcements for official posts. |\n\n## Notes\n\n- Set official_only to true to restrict results to developer announcements and exclude external syndicated feeds.\n- Paginate backward through older news by passing the returned next_before timestamp into the before request parameter.\n- Control content length with max_length; setting it to 0 returns the full text without truncation.\n- To look up game IDs before fetching news, browse titles with [steam/browse-games](/apis/steam/browse-games).\n- Data comes from Steam and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/steam/game-news",
+  "created_at": "2026-12-27T00:35:52.089Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "hongguo/series-reviews",
+  "display_name": "Hongguo Short Drama Series Reviews",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Retrieve user reviews, ratings, and engagement metrics for a Hongguo drama series using its series ID or web link.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/series-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7703596559572667454",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Series Reviews API\n\nThis endpoint returns paginated user reviews for an entire Hongguo short drama series, sorted in platform order. It provides review text, user scores out of 10, like counts, and reply counts. A series ID, desktop URL, or mobile share link is required to query the data.\n\n## Use cases\n\n- Monitor audience sentiment and reception for specific drama titles over time.\n- Extract user rating scores to benchmark show performance across categories.\n- Identify top-liked user feedback and recurring viewer opinions for market research.\n- Track engagement volume by analyzing review counts, likes, and reply activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/series-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7703596559572667454\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series_reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.0ulw8_izLsdJL3BNFMdPXQyqfHONlEIc4B7e2G-eVIhBwU5yKmnfIMKwGjDKI7WVbyHeFP6U4NPV7YD0kuhvyDUAI7NrMXXyhS6lWTZDhMFQMN_srthR7rjK0BPo1Avm94GwK050klS850_0SRxFzkeRC...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/novel-pic/b059942819ca2abb6b0e38371613ba48~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800901348&x-sign...\",\n      \"author_name\": \"二狗子\",\n      \"collected_at\": \"2026-12-27T08:40:10+00:00\",\n      \"id\": \"7714199032513807166\",\n      \"like_count\": 454,\n      \"platform\": \"hongguo\",\n      \"posted_at\": \"2026-12-01T07:55:38+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 51,\n      \"score\": 10,\n      \"text\": \"别人修仙，是为了长生大道；我修仙，一开始只是为了冬天不露屁股，能有几亩地，再娶个腰粗腿壮、会干农活的媳妇。\\n十三岁那年，我穿着破草鞋、吃着猪食，在雪地里捡到一只黄皮葫芦。它能让种子发芽、粮食变香，却没直接把我变成神仙。被大伯一家赶出门后，我仍得自己搭草棚、烤稻穗、扛锄头。现在回头看，那只葫芦给我的不只是仙缘，更是...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the individual review. |\n| `results[].text` | Full text content of the user review. |\n| `results[].score` | Numerical rating given by the user on a scale out of 10. |\n| `results[].like_count` | Number of likes received by the review. |\n| `results[].reply_count` | Number of direct comments and replies on the review. |\n| `results[].posted_at` | Timestamp when the review was submitted, formatted in ISO 8601. |\n| `results[].author_name` | Display name of the user who submitted the review. |\n| `results[].author_avatar_url` | Direct URL to the review author's profile image. |\n| `next_page_token` | Cursor token to supply as page_token in the next request to fetch subsequent reviews. |\n| `pagination.has_more` | Boolean indicator showing whether additional pages of reviews are available. |\n\n## Notes\n\n- The url parameter accepts a numeric series ID, desktop drama URLs, or mobile app share links.\n- Responses contain up to 20 reviews per page in default platform ranking order.\n- To read subsequent pages, omit page_token on the first call and supply next_page_token on subsequent calls.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/series-reviews",
+  "created_at": "2026-12-27T07:57:51.312Z"
+}

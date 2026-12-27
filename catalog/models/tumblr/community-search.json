@@ -1,0 +1,63 @@
+{
+  "name": "tumblr/community-search",
+  "display_name": "Tumblr Community Search",
+  "type": "api",
+  "vendor": "Tumblr",
+  "vendor_slug": "tumblr",
+  "description": "Search Tumblr communities by keyword and retrieve matching groups alongside their member counts.",
+  "tags": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tumblr/community-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "art",
+        "description": "Words to find in communities, such as art, up to 100 characters."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002521)",
+    "formula_variables": [],
+    "reference_price": 0.002521,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002521
+      }
+    ]
+  },
+  "readme": "# Tumblr Community Search API\n\nThis API returns Tumblr communities matching a specified keyword query, including details such as member counts. It requires a keyword string of up to 100 characters and accepts an optional limit parameter to cap result size. Each query returns up to approximately 10 community matches.\n\n## Use cases\n\n- Discover niche Tumblr communities around specific hobbies or fandoms.\n- Track membership sizes across groups focused on designated topics.\n- Identify active communities for social audience research.\n- Monitor topic-based discussion groups across the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tumblr/community-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"art\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in communities, such as art, up to 100 characters. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Notes\n\n- The keyword parameter accepts query strings up to 100 characters in length.\n- Queries with no matching communities return an empty result list.\n- A single query yields up to approximately 10 matching communities.\n- Setting the limit parameter restricts the output count without altering retrieval behavior.\n\n## Pricing\n\n$0.002521 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tumblr/community-search",
+  "created_at": "2026-12-27T08:14:02.011Z"
+}

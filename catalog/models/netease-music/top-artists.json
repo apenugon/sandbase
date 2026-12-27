@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/top-artists",
+  "display_name": "NetEase Cloud Music Popular Artists",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List the top 100 popular artists on NetEase Cloud Music along with their ranking, song counts, and album counts. Accepts an optional pagination token to navigate through pages.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/top-artists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Popular Artists API\n\nThis endpoint returns the top 100 artists on NetEase Cloud Music ranked by popularity. Each record includes the artist's identifier, name, alternative names, image URL, and total catalog counts. Requests accept an optional page token to view results beyond the initial set.\n\n## Use cases\n\n- Track popular artist rankings to identify trending performers in Chinese streaming music.\n- Populate music discovery interfaces with leading artists and profile images.\n- Compare total catalog sizes by evaluating song and album counts for prominent performers.\n- Analyze alias usage and localized stage names for international artists.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/top-artists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"top_artists\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.0GF6TmbmRvxE1NFalxd1ANaqK5hqfDFNaY78P2wm5KUTRKdPnjrzjLPyoNzjmTtOvXAcrN7Sa8eiUrUJTuk1foibPY-ktAGHpg7ZZBQrPx7XS9P30j7G6oUQsrBhFBDhG5OX3g3K5Q6svQZGtpdMC4fh1...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_count\": 75,\n      \"aliases\": [\n        \"JJ Lin\"\n      ],\n      \"avatar_url\": \"https://p2.music.126.net/78q0jUUJ0h08GxAs2G-tCA==/109951168529051968.jpg\",\n      \"collected_at\": \"2026-12-27T09:05:13+00:00\",\n      \"display_name\": \"林俊杰\",\n      \"id\": \"3684\",\n      \"platform\": \"netease_music\",\n      \"rank\": 1,\n      \"song_count\": 605,\n      \"url\": \"https://music.163.com/#/artist?id=3684\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of artist records returned in the current page. |\n| `next_page_token` | The pagination token to pass in the next request to fetch the subsequent page. |\n| `pagination.has_more` | Indicates whether additional pages of results remain. |\n| `results[].rank` | The numerical popularity rank of the artist. |\n| `results[].id` | The unique identifier of the artist on NetEase Cloud Music. |\n| `results[].display_name` | The primary display name of the artist. |\n| `results[].aliases[]` | Alternative stage names or Romanized names associated with the artist. |\n| `results[].song_count` | The total number of tracks listed under the artist. |\n| `results[].album_count` | The total number of albums associated with the artist. |\n| `results[].avatar_url` | The direct web URL to the artist profile image. |\n\n## Notes\n\n- Omit page_token on the initial request to retrieve the first page.\n- Each page delivers 20 artists, covering up to 100 top artists across 5 pages.\n- Pass next_page_token directly into page_token for subsequent requests; the final page contains no next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/top-artists",
+  "created_at": "2026-12-27T09:00:17.284Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "hongguo/performer-profile",
+  "display_name": "Hongguo Short Drama Performer Profile",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Get profile information and audience engagement metrics for a Hongguo Short Drama actor or director using their profile link or ID.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/performer-profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/character/7410379519074260249",
+        "description": "The performer or director to read: the performer ID (a long digit string, the id of an entry in cast on series_detail) or a link such as https://hongguoduanju.com/character/7377326069864486169. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Performer Profile API\n\nThis endpoint returns public account details for an individual performer or director on Hongguo Short Drama. It outputs biographical text, role classification, avatar image links, and key engagement statistics such as follower and like counts. Queries accept either a direct profile link or the performer's numeric identifier.\n\n## Use cases\n\n- Track follower counts and aggregate likes for short drama actors over time.\n- Retrieve cast biographies and profile images to populate internal entertainment databases.\n- Verify the professional role and production credits of directors and cast members.\n- Evaluate performer popularity and audience reach for talent research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/performer-profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/character/7410379519074260249\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The performer or director to read: the performer ID (a long digit string, the id of an entry in cast on series_detail) or a link such as https://hongguoduanju.com/character/7377326069864486169. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"performer_profile\",\n  \"platform\": \"hongguo\",\n  \"results\": {\n    \"avatar_url\": \"https://p6-novel-sign.byteimg.com/novel-pic/1fb25707a221889db098da6456b60e4d~tplv-resize:200:0.image?lk3s=253f70db&x-expires=1806136248&x-signature=FkVeP%2Fj...\",\n    \"bio\": \"张旋，中国内地影视剧男演员，代表作有《世界的角落是晚餐》《天鹅湖之恋》《一路上有你》等。\",\n    \"collected_at\": \"2026-12-27T08:40:17+00:00\",\n    \"display_name\": \"张旋\",\n    \"follower_count\": 534925,\n    \"following_count\": 0,\n    \"headline\": \"男演员\",\n    \"id\": \"7410379519074260249\",\n    \"like_count\": 104039079,\n    \"platform\": \"hongguo\",\n    \"series_count\": 69,\n    \"url\": \"https://hongguoduanju.com/character/7410379519074260249\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier of the performer or director. |\n| `results.display_name` | Public stage or account name of the individual. |\n| `results.headline` | Professional role or title, such as actor or actress. |\n| `results.bio` | Biographical summary and notable work credits. |\n| `results.avatar_url` | URL pointing to the profile avatar image. |\n| `results.follower_count` | Total number of accounts following this profile. |\n| `results.like_count` | Total number of likes received across the individual's listed works. |\n| `results.series_count` | Number of listed short drama series associated with the individual. |\n\n## Notes\n\n- The input accepts either the raw numeric performer ID or a full URL formatted as https://hongguoduanju.com/character/<id>.\n- The platform limits the visible series catalog to 70 items, meaning a series_count of 70 may represent 70 or more total works.\n- Any input format other than the numeric ID or standard character URL is rejected.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/performer-profile",
+  "created_at": "2026-12-27T07:57:33.339Z"
+}

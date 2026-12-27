@@ -1,0 +1,58 @@
+{
+  "name": "amap/suggest-places",
+  "display_name": "AMap Suggest Places",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Start here to turn a place name, address or category word into POI ids and coordinates for `place_basic`, the route planners, `reverse_geocode` or `weather`.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/suggest-places"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "110000",
+        "description": "6-digit administrative code (adcode), e.g. 110000 Beijing, 110101 Dongcheng. Resolve with `cities` or `district`. Pattern: ^[0-9]{6}$."
+      },
+      "query": {
+        "type": "string",
+        "example": "故宫",
+        "description": "Place name, address or category keyword, normally Simplified Chinese (e.g. 天安门, 停车场, 北京南站)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Suggest Places API\n\nThe AMap Suggest Places API returns up to approximately 10 point-of-interest (POI) suggestions and matching locations for a search term. It requires a text query—such as a place name, address, or category keyword—and a 6-digit administrative city code (adcode). Each result includes identifiers, addresses, administrative district details, and GCJ-02 coordinates.\n\n## Use cases\n\n- Populate autocomplete search fields with place names and addresses as users type.\n- Resolve place names or street addresses into GCJ-02 latitude and longitude coordinates for map placement.\n- Retrieve unique POI IDs (`poiid`) to fetch comprehensive metadata using [amap/place-basic](/apis/amap/place-basic).\n- Find coordinates for category keywords like parking lots or restaurants to pass into routing APIs such as [amap/route-driving](/apis/amap/route-driving).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/suggest-places\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"110000\", \"query\": \"故宫\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | No | 6-digit administrative code (adcode), e.g. 110000 Beijing, 110101 Dongcheng. Resolve with `cities` or `district`. Pattern: ^[0-9]{6}$. |\n| `query` | string | Yes | Place name, address or category keyword, normally Simplified Chinese (e.g. 天安门, 停车场, 北京南站). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"city\": \"110000\",\n  \"count\": 10,\n  \"observed_at_ms\": 1798333407066,\n  \"query\": \"故宫\",\n  \"source_url\": \"https://www.amap.com/service/poiTips?words=%E6%95%85%E5%AE%AB&city=110000\",\n  \"suggestions\": [\n    {\n      \"adcode\": \"110101\",\n      \"address\": \"景山前街4号\",\n      \"category\": \"110201|140100\",\n      \"datatype\": \"0\",\n      \"district\": \"北京市东城区\",\n      \"kind\": \"poi\",\n      \"latitude\": 39.917839,\n      \"longitude\": 116.397029,\n      \"name\": \"故宫博物院\",\n      \"poiid\": \"B000A8UIN8\",\n      \"url\": \"https://www.amap.com/detail/B000A8UIN8\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `city` | The 6-digit administrative district code (adcode) of the city queried in the request. |\n| `count` | The total number of suggestions returned in the response list. |\n| `suggestions[].name` | The display name of the suggested location or point of interest. |\n| `suggestions[].poiid` | The unique alphanumeric identifier assigned to the point of interest by AMap. |\n| `suggestions[].address` | The detailed street address of the suggested location. |\n| `suggestions[].district` | The administrative district and city name where the location resides. |\n| `suggestions[].adcode` | The 6-digit administrative division code for the specific district of the place. |\n| `suggestions[].latitude` | The latitude of the location expressed in the GCJ-02 coordinate system. |\n| `suggestions[].longitude` | The longitude of the location expressed in the GCJ-02 coordinate system. |\n| `suggestions[].category` | Numeric classification codes for the POI category, joined by pipes when multiple apply. |\n\n## Notes\n\n- The `city` parameter requires a valid 6-digit administrative code (adcode); you can identify codes using [amap/cities](/apis/amap/cities) or [amap/district](/apis/amap/district).\n- The `query` parameter is typically submitted in Simplified Chinese and accepts specific business names, street addresses, or general category terms such as 停车场 (parking) or 餐厅 (restaurant).\n- Results return up to about 10 entries in the `suggestions` array, and the endpoint does not support offset-based pagination.\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/suggest-places",
+  "created_at": "2026-12-27T00:42:30.187Z"
+}

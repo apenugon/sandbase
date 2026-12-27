@@ -1,0 +1,59 @@
+{
+  "name": "alibaba-com/buying-request-detail",
+  "display_name": "Alibaba.com Buying Request Detail",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Retrieve full details for an Alibaba.com request for quotation (RFQ) using its RFQ page link or token.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/buying-request-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=ID1C58axw--dW5fGfTM4AnPnQlJKruyA7W9eWW0lDlPCxBo5fvCRJRR8GiNbwzLZRRn",
+        "description": "On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Buying Request Detail API\n\nThis endpoint extracts comprehensive information for an individual Alibaba.com buying request. It returns the title, item description, requested volume, buyer location, trade terms, and posting metadata. Supply the target RFQ URL or the string token from the link parameter to run the query.\n\n## Use cases\n\n- Evaluate RFQ terms such as required quantities and delivery deadlines for quoting opportunities.\n- Inspect buyer location and trade requirements like DDP terms for logistics planning.\n- Monitor active time remaining and buyer verification status on sourcing leads.\n- Categorize inbound sourcing demand by taxonomy label and product descriptions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/buying-request-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=ID1C58axw--dW5fGfTM4AnPnQlJKruyA7W9eWW0lDlPCxBo5fvCRJRR8GiNbwzLZRRn\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"buying_request_detail\",\n  \"platform\": \"alibaba_intl\",\n  \"results\": {\n    \"attachment_count\": 2,\n    \"buyer_country_code\": \"US\",\n    \"buyer_country_name\": \"United States\",\n    \"category_id\": \"201761801\",\n    \"category_name\": \"Animals & Dinosaurs\",\n    \"collected_at\": \"2026-12-27T09:02:23+00:00\",\n    \"description\": \"Hello,I’m interested in this product for an upcoming purchase.\\nwhat is MOQ and lead time\\nproduct: Plastic Key Chains\\nKeywords: Stress Relief Toy Keychain\\ncol...\",\n    \"destination_country_name\": \"United States\",\n    \"expected_delivery_at\": \"2027-01-11T00:00:00+00:00\",\n    \"has_attachments\": true,\n    \"id\": \"1685267199\",\n    \"image_url\": \"https://sc04.alicdn.com/kf/A40b9df6f1fdd4261b1eec8093b03a232p.png\",\n    \"is_buyer_email_verified\": true,\n    \"platform\": \"alibaba_intl\",\n    \"posted_at\": \"2026-12-12T00:00:00+00:00\",\n    \"quantity\": 1000,\n    \"quote_left_count\": 0,\n    \"star_level\": 3,\n    \"time_left_label\": \"12H 23M\",\n    \"title\": \"Mechanical Keyboard Fidget Clicker Custom Acrylic LED Light Keychain Fidget Toy for Stress\",\n    \"trade_term\": \"DDP\",\n    \"unit\": \"Piece/Pieces\",\n    \"url\": \"https://sourcing.alibaba.com/rfq_detail.htm?p=ID1jCMwu4X83EJRw9Jo6-fiXVXC2X0mw_8Izdcf56QLnNmOAobV5xlnb51I3W2H8sYx\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed by the endpoint. |\n| `platform` | The identifier of the platform where the request was posted. |\n| `results.id` | The unique numerical identifier of the buying request. |\n| `results.title` | The headline title of the buying request. |\n| `results.description` | The full text requirements and specifications provided by the buyer. |\n| `results.quantity` | The number of units requested by the buyer. |\n| `results.unit` | The measurement unit for the requested item quantity. |\n| `results.buyer_country_name` | The name of the country where the buyer is based. |\n| `results.trade_term` | The international commercial shipping term specified for the request. |\n| `results.is_buyer_email_verified` | Indicates whether the buyer has verified their email address on the platform. |\n\n## Notes\n\n- Pass either the full RFQ page URL (including the 'p=' query parameter) or only the token string found after 'p='.\n- Numeric row IDs are not accepted by the url parameter and will be rejected.\n- Buyer direct contact information is not included in the response.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/buying-request-detail",
+  "created_at": "2026-12-27T08:39:51.891Z"
+}

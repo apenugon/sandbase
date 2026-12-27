@@ -1,0 +1,22 @@
+# Discord API: 6 endpoints with pricing and code examples
+
+Call 6 Discord endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`discord/directory`](../models/discord/directory.md) | List discoverable public Discord servers filtered by category presets. Accepts an optional category filter, result limit, and pagination… | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`discord/search`](../models/discord/search.md) | Search public Discord servers by keyword to retrieve server details, member counts, online activity levels, and directory links. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`discord/search-users`](../models/discord/search-users.md) | Search for public Discord accounts matching a query by username or display name. Returns matching user profiles, identifiers, avatars, and… | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`discord/server`](../models/discord/server.md) | Retrieve public server metadata, member counts, and invite channel information using a Discord invite link or code. | from $0.002084 per run, depending on parameters |
+| [`discord/server-info`](../models/discord/server-info.md) | Look up public Discord server metadata and active member counts using an invite code, invite URL, or server ID. | from $0.001 per run, depending on parameters |
+| [`discord/server-widget`](../models/discord/server-widget.md) | Get public widget metadata for a Discord server using its numeric server ID. | from $0.004791 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "discord/directory"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

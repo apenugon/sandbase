@@ -1,0 +1,53 @@
+{
+  "name": "crossref/works-get",
+  "display_name": "Crossref Works Get",
+  "type": "api",
+  "vendor": "Crossref",
+  "vendor_slug": "crossref",
+  "description": "Verify a DOI and retrieve its canonical Crossref bibliographic metadata, authors, journal/container, references, funding awards, license URLs, and retraction or correction signals (Crossmark and Retraction Watch).",
+  "tags": [
+    "api",
+    "crossref",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "crossref",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crossref/works-get"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "doi"
+    ],
+    "properties": {
+      "doi": {
+        "type": "string",
+        "example": "10.1038/nature12373",
+        "description": "Digital Object Identifier (for example 10.1038/nature12373). Accepts a bare DOI, doi: prefix, or full https://doi.org/ URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Crossref Works Get API\n\nThis API retrieves normalized bibliographic metadata from Crossref for a specific Digital Object Identifier (DOI). It returns publication details, authors, citations, funding information, licensing conditions, and retraction or update flags. It requires a single DOI passed as a bare string, with a prefix, or as a full URL.\n\n## Use cases\n\n- Verify the publication status and check for retraction flags on a cited academic paper.\n- Extract structured author, journal, and citation references for automated bibliography generation.\n- Inspect license URLs to determine if a work allows text and data mining or open redistribution.\n- Retrieve publication metadata and linked funding sources for institutional compliance reporting.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crossref/works-get\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"doi\": \"10.1038/nature12373\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `doi` | string | Yes | Digital Object Identifier (for example 10.1038/nature12373). Accepts a bare DOI, doi: prefix, or full https://doi.org/ URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"abstract_license\": null,\n  \"abstract_stripped\": false,\n  \"attribution\": \"Bibliographic metadata from Crossref (https://api.crossref.org; factual bibliographic metadata is copyright-free / CC0). Abstracts are included only when the...\",\n  \"authors\": [\n    {\n      \"family\": \"Kucsko\",\n      \"given\": \"G.\",\n      \"sequence\": \"first\"\n    }\n  ],\n  \"container_title\": \"Nature\",\n  \"created_date\": \"2013-07-30\",\n  \"deposited_date\": \"2023-05-18\",\n  \"doi\": \"10.1038/nature12373\",\n  \"funders\": [],\n  \"is_open_license\": false,\n  \"is_referenced_by_count\": 1893,\n  \"is_retracted\": false,\n  \"issn\": [\n    \"0028-0836\"\n  ],\n  \"issue\": \"7460\",\n  \"language\": \"en\",\n  \"licenses\": [\n    {\n      \"content_version\": \"tdm\",\n      \"delay_in_days\": 0,\n      \"open_license_verified\": false,\n      \"start_date\": \"2013-07-31\",\n      \"url\": \"http://www.springer.com/tdm\"\n    }\n  ],\n  \"page\": \"54-58\",\n  \"published_date\": \"2013-07-31\",\n  \"published_year\": 2013,\n  \"publisher\": \"Springer Science and Business Media LLC\",\n  \"references\": [\n    {\n      \"doi\": \"10.3402/nano.v3i0.11586\",\n      \"key\": \"BFnature12373_CR1\",\n      \"unstructured\": \"Yue, Y. & Wang, X. Nanoscale thermal probing. Nano Rev. \\n                    http://dx.doi.org/10.3402/nano.v3i0.11586\\n                    \\n                 ...\"\n    }\n  ],\n  \"references_count\": 30,\n  \"short_container_title\": \"Nature\",\n  \"title\": \"Nanometre-scale thermometry in a living cell\",\n  \"type\": \"journal-article\",\n  \"update_to\": [],\n  \"updated_by\": [],\n  \"url\": \"https://doi.org/10.1038/nature12373\",\n  \"volume\": \"500\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `doi` | The canonical Digital Object Identifier of the work as a string. |\n| `title` | The primary title of the published work. |\n| `authors[].family` | The family or last name of a contributor. |\n| `authors[].sequence` | The contributor's authorship order, such as 'first' or 'additional'. |\n| `is_retracted` | A boolean indicating whether the work has been retracted according to Crossmark or Retraction Watch data. |\n| `abstract_stripped` | A boolean showing whether the publisher abstract was removed due to the absence of a verified CC0 or CC BY license. |\n| `references[].doi` | The DOI of an individual item cited in the work's reference list, if available. |\n| `references_count` | The total number of bibliographic references cited by this work. |\n| `licenses[].url` | The URL pointing to the terms or license agreement associated with the work. |\n| `published_date` | The formal publication date represented as an ISO 8601 string (YYYY-MM-DD). |\n\n## Notes\n\n- The `doi` parameter accepts a bare identifier (such as `10.1038/nature12373`), an identifier with a `doi:` prefix, or a full `https://doi.org/` URL.\n- Abstract text is omitted and `abstract_stripped` is set to true unless an active CC0 or CC BY license URL is verified for the work.\n- To look up works by metadata keywords or author names instead of an exact DOI, use the [crossref/works-search](/apis/crossref/works-search) API.\n- Detailed metadata for organizations listed in `funders` can be resolved using the [crossref/funders-get](/apis/crossref/funders-get) API.\n- Data comes from Crossref and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crossref/works-get",
+  "created_at": "2026-12-27T00:28:37.755Z"
+}

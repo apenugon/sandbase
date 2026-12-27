@@ -1,0 +1,60 @@
+{
+  "name": "dongchedi/new-cars",
+  "display_name": "Dongchedi New Car Launches",
+  "type": "api",
+  "vendor": "Dongchedi",
+  "vendor_slug": "dongchedi",
+  "description": "List newly launched or upcoming car models in China by month, including launch dates, series identifiers, and pricing ranges.",
+  "tags": [
+    "api",
+    "dongchedi",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "dongchedi",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dongchedi/new-cars"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "month": {
+        "type": "string",
+        "description": "Month as YYYYMM, such as 202611, or upcoming for cars about to launch; this month when left out."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.068042)",
+    "formula_variables": [],
+    "reference_price": 0.068042,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.068042
+      }
+    ]
+  },
+  "readme": "# Dongchedi New Car Launches API\n\nThis endpoint returns vehicles released in China during a specified month or marked as upcoming. Users can supply a target month in YYYYMM format or query future releases, with pagination supported across result pages.\n\n## Use cases\n\n- Track new automobile models entering the Chinese market each month.\n- Monitor upcoming vehicle releases and projected launch dates.\n- Analyze vehicle retail price spans across new automotive series.\n- Collect series identifiers and model images for automotive catalogs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dongchedi/new-cars\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `month` | string | No | Month as YYYYMM, such as 202611, or upcoming for cars about to launch; this month when left out. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"new_cars\",\n  \"count\": 12,\n  \"next_page_token\": \"pt1.Yfy8Cokv6MYkX-sD8VglkILt4khtLpra44XjjmND2Ntd2ibnvOkhuGtGNsoNR7ZogJmQQ_DXR_2E4N19I1YBsIxHYqfnMni5hbLAOEBxqpx_HQUdQxaXblEn0vREGpv2QlFaK0uf-vgQm6b16JPv9J2Lv...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"dongchedi\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T16:39:13+08:00\",\n      \"currency\": \"CNY\",\n      \"image_url\": \"https://p3-dcd.byteimg.com/tos-cn-i-dcdx/55a97dec2d964271b7c26799ae213896~tplv-resize:640:0.png?psm=motor.car_page.go_api\",\n      \"launch_date\": \"2026-12-25\",\n      \"name\": \"AION N60\",\n      \"platform\": \"dongchedi\",\n      \"price_max\": 129800,\n      \"price_min\": 109800,\n      \"price_text\": \"10.98-12.98万\",\n      \"rank\": 1,\n      \"series_id\": \"25878\",\n      \"tags\": [\n        \"新增车型\"\n      ],\n      \"total_count\": 57,\n      \"url\": \"https://www.dongchedi.com/auto/series/25878\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token used to retrieve the subsequent page of vehicle records. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n| `results[].name` | Name of the car model or series. |\n| `results[].launch_date` | Official release date of the vehicle in YYYY-MM-DD format. |\n| `results[].series_id` | Unique platform identifier for the vehicle series. |\n| `results[].price_min` | Minimum price for the vehicle series in the specified currency. |\n| `results[].price_max` | Maximum price for the vehicle series in the specified currency. |\n| `results[].currency` | Currency code for the price values, such as CNY. |\n| `results[].tags[]` | Labels classifying the launch status, such as new series or additional trims. |\n| `results[].image_url` | Direct URL to the vehicle display image. |\n\n## Notes\n\n- The month parameter accepts YYYYMM format or the string upcoming; omitting it defaults to the current month.\n- Data records begin from July 2026 onward.\n- Pagination uses next_page_token passed into page_token on subsequent calls, with the final page omitting next_page_token.\n\n## Pricing\n\n$0.068042 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dongchedi/new-cars",
+  "created_at": "2026-12-27T07:30:17.685Z"
+}

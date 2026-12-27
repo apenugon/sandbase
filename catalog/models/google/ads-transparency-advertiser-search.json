@@ -1,0 +1,79 @@
+{
+  "name": "google/ads-transparency-advertiser-search",
+  "display_name": "Google Ads Advertiser Search",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Search the Google Ads Transparency Center by company name or keyword. Returns matching advertiser identifiers, entity names, regions, and estimated ad counts.",
+  "tags": [
+    "api",
+    "google",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-advertiser-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "lululemon",
+        "description": "Advertiser name or keyword to search for (e.g. \"lululemon\")."
+      },
+      "region": {
+        "type": "string",
+        "description": "Two-letter country code to scope results (e.g. \"AU\", \"CA\"). Defaults to US."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0012
+  },
+  "readme": "# Google Ads Advertiser Search API\n\nThis API looks up advertisers in the Google Ads Transparency Center using a keyword query. It returns advertiser account identifiers, legal entity names, geographic regions, and estimated ad counts. Queries require a search term and accept an optional two-letter country code to narrow results.\n\n## Use cases\n\n- Find unique advertiser IDs for competitors across specific countries.\n- Check whether a company actively runs ad campaigns in a selected geographic market.\n- Estimate ad campaign volume for prospective business accounts.\n- Identify international subsidiaries managing advertising accounts under a parent brand.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-advertiser-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"lululemon\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Advertiser name or keyword to search for (e.g. \"lululemon\"). |\n| `region` | string | No | Two-letter country code to scope results (e.g. \"AU\", \"CA\"). Defaults to US. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"advertisers\": [\n      {\n        \"adsEstimate\": 5,\n        \"advertiserId\": \"AR01382517811867287553\",\n        \"name\": \"lululemon HK Limited\",\n        \"region\": \"HK\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the query returned matching advertiser records. |\n| `data` | Parent container object for the search results. |\n| `data.advertisers[]` | List of advertiser profiles matching the search criteria. |\n| `data.advertisers[].adsEstimate` | Estimated total number of advertisements associated with the advertiser. |\n| `data.advertisers[].advertiserId` | Unique alphanumeric identifier assigned to the advertiser. |\n| `data.advertisers[].name` | Registered name of the advertiser or business entity. |\n| `data.advertisers[].region` | Two-letter country code representing the advertiser's registered territory. |\n\n## Notes\n\n- The region parameter requires a two-letter ISO country code and defaults to US when omitted.\n- The adsEstimate value represents an approximation rather than an exact ad count.\n- When no advertisers match the query, found returns false and the advertisers list is empty.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0012 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-advertiser-search",
+  "created_at": "2026-12-27T04:29:35.774Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "flickr/photo-detail",
+  "display_name": "Flickr Photo Details and License",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "Get metadata, dimensions, direct image links, and license information for a single Flickr photo using its web URL or short link.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/photo-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.flickr.com/photos/kaymann/55722586735/",
+        "description": "A Flickr photo link such as https://www.flickr.com/photos/kaymann/55722586735/, or a flic.kr/p/ short link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Flickr Photo Details and License API\n\nThis endpoint retrieves metadata for an individual photo on Flickr. It provides image dimensions, direct file links, creator profile links, and legal licensing terms. The query requires a standard Flickr photo URL or a flic.kr short link.\n\n## Use cases\n\n- Verify image usage rights and licensing terms prior to displaying media in external projects.\n- Extract direct full-resolution image links and square thumbnail links for web embedding.\n- Inspect photo pixel dimensions to format responsive layout containers.\n- Attribute photographers accurately by retrieving their display names and profile links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/photo-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.flickr.com/photos/kaymann/55722586735/\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Flickr photo link such as https://www.flickr.com/photos/kaymann/55722586735/, or a flic.kr/p/ short link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"photo_detail\",\n  \"platform\": \"flickr\",\n  \"results\": {\n    \"author_name\": \"kaymann+l+woo\",\n    \"author_url\": \"https://www.flickr.com/photos/kaymann/\",\n    \"height\": 683,\n    \"id\": \"55722586735\",\n    \"image_url\": \"https://live.staticflickr.com/65535/55722586735_51ed1b1a8e_b.jpg\",\n    \"license\": \"All Rights Reserved\",\n    \"media_type\": \"image\",\n    \"platform\": \"flickr\",\n    \"short_url\": \"http://flic.kr/p/2sU1PG4\",\n    \"thumbnail_url\": \"https://live.staticflickr.com/65535/55722586735_51ed1b1a8e_q.jpg\",\n    \"title\": \"What are the cats plotting?  Ring Leader Maggie expression doesn’t look good\",\n    \"url\": \"https://www.flickr.com/photos/kaymann/55722586735/\",\n    \"width\": 1024\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the photo. |\n| `results.title` | The title of the photo provided by the photographer. |\n| `results.author_name` | The display name of the photo owner. |\n| `results.author_url` | The web profile link of the photographer on Flickr. |\n| `results.license` | The copyright or licensing terms applied to the image. |\n| `results.image_url` | The direct web address for the full-resolution image file. |\n| `results.thumbnail_url` | The direct web address for the square thumbnail image. |\n| `results.width` | The width of the retrieved image in pixels. |\n| `results.height` | The height of the retrieved image in pixels. |\n| `results.short_url` | The shortened flic.kr link pointing to the photo page. |\n\n## Notes\n\n- Accepts standard Flickr photo page URLs as well as flic.kr short links in the url parameter.\n- Dimensions reflect the width and height of the image accessible at image_url.\n- License values report exact legal rights, such as All Rights Reserved or specific Creative Commons terms.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/photo-detail",
+  "created_at": "2026-12-27T07:35:06.961Z"
+}

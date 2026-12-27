@@ -1,0 +1,74 @@
+{
+  "name": "makerworld/search-models",
+  "display_name": "MakerWorld Search Models",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "Start here to find design ids from a product description.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/search-models"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A pasted MakerWorld search URL (https://makerworld.com/en/search/models?keyword=...). Alternative to keyword."
+      },
+      "sort": {
+        "type": "string",
+        "example": "score",
+        "description": "MakerWorld orderBy: score (relevance), hotScore (trending), newUploads, downloadCount, likeCount."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Result offset; pass next_offset from the previous page."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "phone stand",
+        "description": "Search text, e.g. \"phone stand\"."
+      },
+      "printer": {
+        "type": "string",
+        "description": "Bambu device model code to restrict print profiles to (N2S = A1, N1 = A1 mini, C12 = P1S, BL-P001 = X1 Carbon, O1D = H2D). Pattern: ^[A-Za-z0-9-]{1,16}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld Search Models API\n\nReturns a paginated list of 3D model cards from MakerWorld matching a search term or search URL. Each result includes design identifiers, creator profiles, engagement counts, licensing details, and associated tags. It requires a text keyword or a MakerWorld search URL, with optional sorting and hardware printer filters.\n\n## Use cases\n\n- Search for specific printable designs by name or feature to retrieve their model IDs.\n- Filter searchable print profiles to those compatible with specific Bambu Lab 3D printers.\n- Discover trending or most-downloaded 3D models within a specific category or topic.\n- Fetch related search terms to offer auto-suggestions in a search interface.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/search-models\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"phone stand\", \"limit\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search text, e.g. \"phone stand\". |\n| `limit` | number | No | Limit. |\n| `offset` | number | No | Result offset; pass next_offset from the previous page. |\n| `printer` | string | No | Bambu device model code to restrict print profiles to (N2S = A1, N1 = A1 mini, C12 = P1S, BL-P001 = X1 Carbon, O1D = H2D). Pattern: ^[A-Za-z0-9-]{1,16}$. |\n| `sort` | string | No | MakerWorld orderBy: score (relevance), hotScore (trending), newUploads, downloadCount, likeCount. |\n| `url` | string | No | A pasted MakerWorld search URL (https://makerworld.com/en/search/models?keyword=...). Alternative to keyword. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"keyword\": \"phone stand\",\n  \"limit\": 5,\n  \"next_offset\": 5,\n  \"observed_at_ms\": 1798333159825,\n  \"offset\": 0,\n  \"printer\": null,\n  \"related_searches\": [\n    \"phone holder\"\n  ],\n  \"results\": [\n    {\n      \"boost_count\": 2208,\n      \"collection_count\": 98368,\n      \"comment_count\": 1289,\n      \"contest\": null,\n      \"cover\": \"https://makerworld.bblmw.com/makerworld/model/1369175920/US9ed59c39f449a5/5xhki0dlgd/design/ae364883d7e5cbe8.jpg\",\n      \"created_at\": \"2025-02-08T18:49:02Z\",\n      \"creator\": {\n        \"avatar\": \"https://makerworld.bblmw.com/makerworld/user/20260528/1369175920/a4169f920dde8528.png\",\n        \"certificated\": false,\n        \"handle\": \"mgm86\",\n        \"name\": \"mgm86\",\n        \"uid\": 1369175920,\n        \"url\": \"https://makerworld.com/en/@mgm86\"\n      },\n      \"design_type\": 0,\n      \"download_count\": 166798,\n      \"id\": 1087279,\n      \"is_exclusive\": true,\n      \"is_printable\": true,\n      \"is_staff_picked\": false,\n      \"license\": \"Standard Digital File License\",\n      \"like_count\": 32670,\n      \"nsfw\": false,\n      \"print_count\": 127236,\n      \"slug\": \"small-smartphone-stand-print-in-place-design\",\n      \"tags\": [\n        \"smartphone\"\n      ],\n      \"title\": \"Small smartphone stand  -  print in place design\",\n      \"url\": \"https://makerworld.com/en/models/1087279-small-smartphone-stand-print-in-place-design\"\n    }\n  ],\n  \"sort\": \"score\",\n  \"total\": 3523\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `total` | Total number of models matching the search criteria across all pages. |\n| `next_offset` | Offset number to pass in subsequent requests to retrieve the next page of results. |\n| `related_searches[]` | Suggested alternate search terms related to the submitted keyword. |\n| `results[].id` | Unique integer identifier for the 3D model design. |\n| `results[].title` | Title of the 3D model design as displayed by the creator. |\n| `results[].download_count` | Total number of times the model files have been downloaded. |\n| `results[].print_count` | Total number of successful prints recorded for this design. |\n| `results[].creator.uid` | Numeric user identifier for the designer who uploaded the model. |\n| `results[].license` | License classification governing the usage and distribution of the model files. |\n| `results[].tags[]` | User-defined keyword tag assigned to categorize the design. |\n\n## Notes\n\n- Pagination is controlled using the `offset` parameter, setting it to the returned `next_offset` value to fetch successive batches.\n- Filter results to specific Bambu Lab printer hardware profiles by setting `printer` to device codes such as `N2S` (A1), `N1` (A1 mini), `C12` (P1S), or `BL-P001` (X1 Carbon).\n- Pass a model's `results[].id` into [makerworld/get-model](/apis/makerworld/get-model) to view print profiles, slicing configurations, and printing time estimates.\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/search-models",
+  "created_at": "2026-12-27T00:33:45.269Z"
+}

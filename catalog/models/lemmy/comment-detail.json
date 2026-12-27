@@ -1,0 +1,63 @@
+{
+  "name": "lemmy/comment-detail",
+  "display_name": "Lemmy Comment Details",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "Get metadata and content for a single Lemmy comment using its ID or link. Returns the comment text, vote scores, reply counts, and author details.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/comment-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip."
+      },
+      "comment_id": {
+        "type": "string",
+        "example": "30561697",
+        "description": "The comment's numeric ID, or its link such as https://lemmy.zip/comment/30561697. The same comment has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Lemmy Comment Details API\n\nThis endpoint retrieves full details for an individual Lemmy comment, including its vote counts, text body, and hierarchy depth. It requires a numeric comment ID or a full comment link. When passing a numeric ID, provide the instance domain where that ID originates.\n\n## Use cases\n\n- Track upvotes, downvotes, and reply totals on a specific comment over time.\n- Retrieve the author username and instance profile link for a comment.\n- Check the nesting depth and parent post ID within a discussion thread.\n- Archive comment content and federation links across Lemmy servers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/comment-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"30561697\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The comment's numeric ID, or its link such as https://lemmy.zip/comment/30561697. The same comment has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_detail\",\n  \"platform\": \"lemmy\",\n  \"results\": {\n    \"author_id\": \"16290844\",\n    \"author_name\": \"Fiery\",\n    \"author_url\": \"https://lemmy.dbzer0.com/u/Fiery\",\n    \"author_username\": \"Fiery\",\n    \"community\": \"lemmyshitpost\",\n    \"depth\": 1,\n    \"downvote_count\": 5,\n    \"id\": \"30561697\",\n    \"instance\": \"lemmy.zip\",\n    \"origin_url\": \"https://lemmy.dbzer0.com/comment/29669848\",\n    \"platform\": \"lemmy\",\n    \"post_id\": \"75839401\",\n    \"post_title\": \"PSA\",\n    \"posted_at\": \"2026-11-28T23:07:08+00:00\",\n    \"reply_count\": 61,\n    \"score\": 277,\n    \"text\": \"I'd rather people vibecode a website for their event than have to go to a big social media platform controlled by a billionaire.\",\n    \"upvote_count\": 282,\n    \"url\": \"https://lemmy.zip/comment/30561697\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Numeric identifier of the comment on the queried server. |\n| `results.text` | Raw text content of the comment. |\n| `results.score` | Net vote score calculated by subtracting downvotes from upvotes. |\n| `results.upvote_count` | Total number of upvotes received by the comment. |\n| `results.downvote_count` | Total number of downvotes received by the comment. |\n| `results.reply_count` | Total count of direct and nested replies to this comment. |\n| `results.depth` | Nesting level of the comment in the discussion tree, where 1 indicates a top-level reply. |\n| `results.author_username` | Username of the account that authored the comment. |\n| `results.post_id` | Identifier of the post containing the comment. |\n\n## Notes\n\n- Pass either a numeric comment ID or a full URL link in the comment_id parameter.\n- A comment has different IDs across different servers; specify the originating instance when providing a standalone numeric ID.\n- Direct queries to servers such as lemmy.world, lemmy.ml, and sh.itjust.works are not supported; query their federated content through the default lemmy.zip instance.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/comment-detail",
+  "created_at": "2026-12-27T08:55:08.221Z"
+}

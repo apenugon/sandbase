@@ -1,0 +1,72 @@
+{
+  "name": "amap/route-transit",
+  "display_name": "AMap Route Transit",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Bus and metro routing inside mainland China, within one city or between nearby cities.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/route-transit"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "destination",
+      "origin"
+    ],
+    "properties": {
+      "origin": {
+        "type": "string",
+        "example": "116.397428,39.90923",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      },
+      "strategy": {
+        "type": "number",
+        "example": 0,
+        "description": "AMap transit strategy (type): 0 recommended, 1 cheapest, 2 fewest transfers, 3 least walking, 4 most comfortable, 5 no subway, ... as the site's planner exposes them."
+      },
+      "destination": {
+        "type": "string",
+        "example": "116.481488,39.990464",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      },
+      "origin_adcode": {
+        "type": "string",
+        "description": "City adcode of the origin; resolved from the coordinates when omitted. Pattern: ^[0-9]{6}$."
+      },
+      "destination_adcode": {
+        "type": "string",
+        "description": "City adcode of the destination; resolved from the coordinates when omitted. Pattern: ^[0-9]{6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Route Transit API\n\nThis API calculates public transit itineraries between two points in mainland China, including bus and metro connections, walking segments, estimated durations, and fares. It requires origin and destination coordinates formatted in the GCJ-02 spatial reference system, with optional city administrative codes and routing preferences.\n\n## Use cases\n\n- Displaying step-by-step bus and subway travel directions within Chinese cities.\n- Comparing transit travel times and transit fares against driving or cycling options.\n- Finding public transit routes that minimize transfers or eliminate subway segments.\n- Calculating estimated carbon footprints and walking distances for eco-friendly urban journeys.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/route-transit\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"destination\": \"116.481488,39.990464\", \"origin\": \"116.397428,39.90923\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `destination` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n| `destination_adcode` | string | No | City adcode of the destination; resolved from the coordinates when omitted. Pattern: ^[0-9]{6}$. |\n| `origin` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n| `origin_adcode` | string | No | City adcode of the origin; resolved from the coordinates when omitted. Pattern: ^[0-9]{6}$. |\n| `strategy` | number | No | AMap transit strategy (type): 0 recommended, 1 cheapest, 2 fewest transfers, 3 least walking, 4 most comfortable, 5 no subway, ... as the site's planner exposes them. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"destination\": \"116.481488,39.990464\",\n  \"destination_adcode\": \"110000\",\n  \"mode\": \"transit\",\n  \"observed_at_ms\": 1798333243427,\n  \"origin\": \"116.397428,39.90923\",\n  \"origin_adcode\": \"110000\",\n  \"routes\": [\n    {\n      \"carbon_g\": 5852,\n      \"currency\": \"元\",\n      \"distance_m\": 20012,\n      \"duration_s\": 5559,\n      \"fare_cny\": 5,\n      \"final_walk_m\": 1009,\n      \"final_walk_s\": 903,\n      \"index\": 0,\n      \"night\": false,\n      \"ride_distance_m\": 0,\n      \"route_type\": \"2\",\n      \"segments\": [\n        {\n          \"color\": \"CC0000\",\n          \"direction\": \"环球度假区\",\n          \"first_departure\": \"05:09\",\n          \"from_station\": \"天安门西\",\n          \"from_station_id\": \"110100023110015\",\n          \"from_station_poiid\": \"BS10012438\",\n          \"interval\": \"首站发车约6分钟/趟\",\n          \"last_departure\": \"22:47\",\n          \"line_id\": \"110100023110\",\n          \"line_name\": \"地铁1号线八通线(苹果园--环球度假区)\",\n          \"line_short_name\": \"地铁1号线八通线\",\n          \"price_cny\": 5,\n          \"ride_distance_m\": 7210,\n          \"ride_duration_s\": 1080,\n          \"stops_between\": 6,\n          \"to_station\": \"大望路\",\n          \"to_station_id\": \"110100023110022\",\n          \"to_station_poiid\": \"BS10026474\",\n          \"vehicle_type\": \"2\",\n          \"via_stations\": [\n            \"天安门东\"\n          ],\n          \"wait_s\": 180,\n          \"walk_to_station_m\": 2033,\n          \"walk_to_station_s\": 2057\n        }\n      ],\n      \"tags\": [\n        \"无堵车风险\"\n      ],\n      \"walk_distance_m\": 3345\n    }\n  ],\n  \"routing_date\": \"2026-12-27\",\n  \"same_city\": true,\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/getBusRoutePlan?x1=116.397428&y1=39.90923&x2=116.481488&y2=39.990464&ad1=110000&ad2=110000&type=0&dateTime=\",\n  \"straight_distance_m\": 16198,\n  \"strategy\": 0,\n  \"taxi_cost_cny\": null\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of suggested transit routes returned in the response. |\n| `same_city` | A boolean indicating whether the origin and destination coordinates reside within the same municipal administrative boundary. |\n| `routes[].distance_m` | Total traveling distance for the route in meters, combining transit rides and walking. |\n| `routes[].duration_s` | Total estimated trip duration in seconds, including wait times and transfers. |\n| `routes[].fare_cny` | Total estimated public transit ticket fare for the entire itinerary in Chinese Yuan (CNY). |\n| `routes[].carbon_g` | Estimated carbon emissions saved or generated by the trip in grams. |\n| `routes[].segments[].line_name` | The full display name and terminus direction of the transit service or metro line. |\n| `routes[].segments[].stops_between` | The count of intermediary stations or bus stops passed along this segment between boarding and alighting. |\n| `routes[].segments[].walk_to_station_m` | Walking distance in meters needed to reach the segment's boarding station from the prior point. |\n| `routes[].segments[].vehicle_type` | A numeric code indicating the vehicle category, such as bus or subway line. |\n\n## Notes\n\n- Coordinates must be supplied as GCJ-02 `longitude,latitude` strings rather than standard WGS-84 coordinates.\n- If `origin_adcode` or `destination_adcode` are omitted, six-digit city codes are automatically resolved from coordinates via [amap/reverse-geocode](/apis/amap/reverse-geocode).\n- The `strategy` parameter accepts integer codes from 0 to 5 to prioritize criteria like least transfers, lowest fare, or avoiding subways.\n- Alternative door-to-door ground options can be compared using [amap/route-driving](/apis/amap/route-driving) or [amap/route-walking](/apis/amap/route-walking).\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/route-transit",
+  "created_at": "2026-12-27T00:42:23.702Z"
+}

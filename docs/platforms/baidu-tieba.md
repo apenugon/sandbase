@@ -1,0 +1,19 @@
+# Baidu Tieba API: 3 endpoints with pricing and code examples
+
+Call 3 Baidu Tieba endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`tieba/comments`](../models/tieba/comments.md) | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. | from $0.024063 per run, depending on parameters |
+| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. | from $0.063063 per run, depending on parameters |
+| [`tieba/search`](../models/tieba/search.md) | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details,… | from $0.042063 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "tieba/comments", "post_id": "10707741591"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

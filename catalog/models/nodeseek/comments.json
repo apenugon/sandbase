@@ -1,0 +1,63 @@
+{
+  "name": "nodeseek/comments",
+  "display_name": "NodeSeek Post Comments",
+  "type": "api",
+  "vendor": "NodeSeek",
+  "vendor_slug": "nodeseek",
+  "description": "List replies from a NodeSeek post in chronological floor order using a post URL or post ID.",
+  "tags": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nodeseek/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.nodeseek.com/post-1098962-1",
+        "description": "A NodeSeek post link such as https://www.nodeseek.com/post-1098962-1, or just the post number 1098962. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for category_posts and comments. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. category_posts pages hold up to 30 posts and comments pages up to 10 replies; each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# NodeSeek Post Comments API\n\nThis endpoint returns reply comments associated with a single NodeSeek post, serving up to 10 replies per page. It requires a post URL or numeric post identifier, alongside an optional pagination token. The original opening post at floor 0 is excluded from this reply list.\n\n## Use cases\n\n- Track community reactions and discussion on a specific forum post.\n- Archive user replies and conversation flow for targeted topics.\n- Analyze user sentiment and engagement on technical forum threads.\n- Inspect floor-by-floor responses to evaluate community interaction.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nodeseek/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.nodeseek.com/post-1098962-1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A NodeSeek post link such as https://www.nodeseek.com/post-1098962-1, or just the post number 1098962. Other forms are rejected. |\n| `page_token` | string | No | Page token for category_posts and comments. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. category_posts pages hold up to 30 posts and comments pages up to 10 replies; each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 9,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"nodeseek\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://www.nodeseek.com/avatar/38328.png\",\n      \"author_id\": \"38328\",\n      \"author_username\": \"M1ssss\",\n      \"collected_at\": \"2026-12-27T08:42:02+00:00\",\n      \"floor_number\": 1,\n      \"id\": \"14644681\",\n      \"like_count\": 0,\n      \"platform\": \"nodeseek\",\n      \"post_id\": \"1098962\",\n      \"post_page_count\": 1,\n      \"post_url\": \"https://www.nodeseek.com/post-1098962-1\",\n      \"posted_at\": \"2026-12-01T20:13:33+00:00\",\n      \"rank\": 1,\n      \"text\": \"nb\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of reply items returned in the current response page. |\n| `next_page_token` | Token to pass as page_token for the next page, or null on the final page. |\n| `results[].id` | Unique numerical identifier of the reply comment. |\n| `results[].author_username` | Username of the account that posted the reply. |\n| `results[].author_id` | User account identifier of the reply author. |\n| `results[].floor_number` | Sequential floor position of the reply within the post thread. |\n| `results[].text` | Raw text content of the reply. |\n| `results[].posted_at` | Timestamp showing when the reply was posted. |\n| `results[].like_count` | Total count of likes received by the reply. |\n| `results[].post_page_count` | Total number of reply pages available for the parent post. |\n\n## Notes\n\n- The url parameter accepts either a full NodeSeek post URL or just the numeric post ID.\n- Floor 0 represents the opening post and is excluded from these results.\n- Each page contains up to 10 replies; pass next_page_token into page_token to fetch subsequent pages.\n- When the last page is reached, next_page_token is null and pagination.has_more is false.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nodeseek/comments",
+  "created_at": "2026-12-27T08:23:44.627Z"
+}

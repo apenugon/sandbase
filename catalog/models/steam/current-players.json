@@ -1,0 +1,53 @@
+{
+  "name": "steam/current-players",
+  "display_name": "Steam Current Players",
+  "type": "api",
+  "vendor": "Steam",
+  "vendor_slug": "steam",
+  "description": "How many people are playing a game right now.",
+  "tags": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/steam/current-players"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "appid"
+    ],
+    "properties": {
+      "appid": {
+        "type": "number",
+        "example": 1245620,
+        "description": "Steam application id, e.g. 1245620 for ELDEN RING."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Steam Current Players API\n\nThe Steam Current Players API returns the live concurrent player count for a specified game on Steam. It requires a single numeric Steam application ID (`appid`) as input. The response provides the active player count, the observation timestamp in milliseconds, and the official Steam store page URL.\n\n## Use cases\n\n- Display real-time player count counters on gaming dashboards, wiki pages, or community hubs.\n- Monitor player population changes during marketing campaigns, seasonal sales, and major content updates.\n- Track long-term player retention and decay by polling active user counts at set intervals.\n- Evaluate multiplayer server population and matchmaking health before starting games.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/steam/current-players\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"appid\": 1245620}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `appid` | number | Yes | Steam application id, e.g. 1245620 for ELDEN RING. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"appid\": 1245620,\n  \"observed_at_ms\": 1798333181294,\n  \"player_count\": 31068,\n  \"store_url\": \"https://store.steampowered.com/app/1245620/\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `appid` | The unique numeric identifier for the Steam application. |\n| `observed_at_ms` | Unix epoch timestamp in milliseconds when the concurrent player count was recorded. |\n| `player_count` | The total number of users currently playing the application on Steam. |\n| `store_url` | The direct HTTPS URL to the game's store page on Steam. |\n\n## Notes\n\n- The request requires an integer `appid` representing a valid Steam game (for example, `1245620` for Elden Ring).\n- Passing an invalid or unrecognized `appid` returns a `not_found` error.\n- To look up game IDs or review platform-wide player activity, see [steam/browse-games](/apis/steam/browse-games) and [steam/most-played](/apis/steam/most-played).\n- Data comes from Steam and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/steam/current-players",
+  "created_at": "2026-12-27T00:35:50.228Z"
+}

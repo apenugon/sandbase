@@ -1,0 +1,59 @@
+{
+  "name": "dailymotion/video",
+  "display_name": "Dailymotion Video Details",
+  "type": "api",
+  "vendor": "Dailymotion",
+  "vendor_slug": "dailymotion",
+  "description": "Get metadata, engagement metrics, and channel information for a Dailymotion video using its page URL.",
+  "tags": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dailymotion/video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.dailymotion.com/video/x8da13x",
+        "description": "Specifies the full Dailymotion web link corresponding to the requested action scope: a video page URL for video or comments, a channel page URL for channel or channel_videos, or a playlist page URL for playlist. Fetches video metadata or text comments without downloading video media or subtitle tracks."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Dailymotion Video Details API\n\nThis endpoint returns detailed metadata for a specific Dailymotion video given its web link. Output data includes titles, descriptions, categories, tags, runtimes, channel attribution, and engagement metrics such as views and likes. The request requires a full Dailymotion video URL.\n\n## Use cases\n\n- Track view and like counts on specific news and entertainment videos over time.\n- Collect video descriptions, tags, and category labels for content categorization workflows.\n- Extract channel identifiers and channel URLs to map video creators across platforms.\n- Retrieve video thumbnails and duration metrics for indexing video catalogs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dailymotion/video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.dailymotion.com/video/x8da13x\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full Dailymotion web link corresponding to the requested action scope: a video page URL for video or comments, a channel page URL for channel or channel_videos, or a playlist page URL for playlist. Fetches video metadata or text comments without downloading video media or subtitle tracks. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video\",\n  \"platform\": \"dailymotion\",\n  \"results\": {\n    \"category\": \"NEWS\",\n    \"channel_id\": \"xm13vs\",\n    \"channel_name\": \"euronews (in English)\",\n    \"channel_url\": \"https://www.dailymotion.com/euronews-en\",\n    \"comment_count\": 0,\n    \"created_at\": \"2022-08-26T16:58:28+00:00\",\n    \"description\": \"The Artemis 1 mission is a crucial unmanned test flight, which comes ahead of the crewed missions Artemis 2 and 3.\",\n    \"duration_sec\": 44,\n    \"duration_seconds\": 44,\n    \"id\": \"x8da13x\",\n    \"is_live\": false,\n    \"like_count\": 70,\n    \"platform\": \"dailymotion\",\n    \"tags\": [\n      \"NASA\"\n    ],\n    \"thumbnail_url\": \"https://s2.dmcdn.net/v/UAN4T1g3RdopsDgwB/x720\",\n    \"title\": \"Artemis 1: Everything you need to know about NASA’s first Moon mission launch in 50 years\",\n    \"url\": \"https://www.dailymotion.com/video/x8da13x\",\n    \"view_count\": 1615806\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the Dailymotion video. |\n| `results.title` | Title assigned to the video. |\n| `results.description` | Text description provided for the video content. |\n| `results.channel_name` | Display name of the channel hosting the video. |\n| `results.duration_seconds` | Total duration of the video expressed in seconds. |\n| `results.view_count` | Total number of views the video has accumulated. |\n| `results.like_count` | Total number of likes recorded for the video. |\n| `results.tags[]` | Topic keyword associated with the video. |\n| `results.thumbnail_url` | Direct link to the video preview image. |\n| `results.created_at` | Timestamp indicating when the video was uploaded. |\n\n## Notes\n\n- The input url must be a full Dailymotion video web link.\n- The comment_count field is only returned on a subset of requests.\n- This endpoint retrieves video metadata only and does not return media streams or subtitle tracks.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dailymotion/video",
+  "created_at": "2026-12-27T08:45:21.403Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dailymotion/user-playlists",
+  "display_name": "Dailymotion User Playlists",
+  "type": "api",
+  "vendor": "Dailymotion",
+  "vendor_slug": "dailymotion",
+  "description": "List public playlists for a designated Dailymotion user using their profile URL, username, or channel ID.",
+  "tags": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dailymotion/user-playlists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.dailymotion.com/x6vxt86",
+        "description": "A profile link such as https://www.dailymotion.com/euronews, or just the username or channel_id."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# Dailymotion User Playlists API\n\nThis endpoint returns public playlists belonging to a single Dailymotion channel, sorted from newest to oldest. It accepts a profile URL, channel ID, or username as input. Results are paginated, returning up to 20 items per call.\n\n## Use cases\n\n- Cataloging all curated video playlists from a target content creator.\n- Monitoring playlist additions from verified news organizations.\n- Indexing playlist URLs for video collection aggregators.\n- Auditing channel structure across public Dailymotion accounts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dailymotion/user-playlists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.dailymotion.com/x6vxt86\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A profile link such as https://www.dailymotion.com/euronews, or just the username or channel_id. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_playlists\",\n  \"count\": 0,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"dailymotion\",\n  \"refund\": {\n    \"credits\": 276,\n    \"status\": \"succeeded\"\n  },\n  \"results\": []\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Identifier of the API action executed. |\n| `count` | Number of playlists returned in the current page. |\n| `next_page_token` | Cursor token to request the next page of results, or null if no further pages exist. |\n| `pagination.has_more` | Boolean indicating whether additional pages of results are available. |\n| `pagination.page` | Current page number of the returned dataset. |\n| `pagination.stop_reason` | Reason the pagination sequence finished. |\n| `platform` | Target media platform name. |\n\n## Notes\n\n- The url field accepts a full profile link, a channel ID, or a standalone username.\n- Results return up to 20 playlists per page, ordered newest first.\n- To retrieve the next page, pass the next_page_token value into the page_token parameter.\n- When a user has no public playlists, count returns 0 and results is an empty array.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dailymotion/user-playlists",
+  "created_at": "2026-12-27T08:45:19.241Z"
+}

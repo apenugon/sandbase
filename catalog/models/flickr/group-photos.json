@@ -1,0 +1,63 @@
+{
+  "name": "flickr/group-photos",
+  "display_name": "Flickr Group Pool Photos",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "Get the newest photos added to a Flickr group pool using the group's NSID.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/group-photos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "group_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "group_id": {
+        "type": "string",
+        "example": "34427469792@N01",
+        "description": "The group's NSID, such as 34427469792@N01, not its short name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Flickr Group Pool Photos API\n\nThis endpoint retrieves the 20 most recent photos submitted to a specific Flickr group pool. It requires the group's NSID identifier, with an optional limit parameter to restrict the number of items returned. The response includes photo URLs, metadata, tags, and author information.\n\n## Use cases\n\n- Monitor fresh photo submissions to community photography groups.\n- Aggregate recent visual media for topic-specific photo galleries.\n- Track photo tagging patterns across specialized interest groups.\n- Analyze posting frequency and member participation in public group pools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/group-photos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"group_id\": \"34427469792@N01\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_id` | string | Yes | The group's NSID, such as 34427469792@N01, not its short name. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"group_photos\",\n  \"count\": 20,\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_id\": \"34462855@N03\",\n      \"author_name\": \"andy_AHG\",\n      \"id\": \"55730083053\",\n      \"image_url\": \"https://live.staticflickr.com/65535/55730083053_720390cdb5_b.jpg\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2026-12-27T08:30:30+00:00\",\n      \"tags\": [\n        \"hordronedge\"\n      ],\n      \"taken_at\": \"2009-06-09T15:11:11\",\n      \"thumbnail_url\": \"https://live.staticflickr.com/65535/55730083053_720390cdb5_q.jpg\",\n      \"title\": \"Hordron Edge Circle\",\n      \"url\": \"https://www.flickr.com/photos/andyhemingway/55730083053/in/pool-34427469792@N01\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the photo. |\n| `results[].title` | Title assigned to the photo. |\n| `results[].author_id` | Flickr NSID of the user who uploaded the photo. |\n| `results[].author_name` | Display name or username of the photo author. |\n| `results[].image_url` | Direct link to the standard image file. |\n| `results[].thumbnail_url` | Direct link to the square thumbnail version of the image. |\n| `results[].posted_at` | Timestamp indicating when the photo was uploaded or added. |\n| `results[].taken_at` | Timestamp indicating when the camera captured the photo. |\n| `results[].tags[]` | Keyword tag attached to the photo. |\n| `results[].url` | Web link to view the photo within the group pool context. |\n\n## Notes\n\n- The group_id parameter requires the group's NSID (e.g., 34427469792@N01) rather than its short name or URL alias.\n- Responses return a maximum of 20 items in a single call; there are no pagination tokens or subsequent pages.\n- Setting the limit parameter only truncates the returned list to at most that number of results.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/group-photos",
+  "created_at": "2026-12-27T07:35:01.54Z"
+}

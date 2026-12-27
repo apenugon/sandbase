@@ -1,0 +1,63 @@
+{
+  "name": "twitch/list-channel-clips",
+  "display_name": "Twitch List Channel Clips",
+  "type": "api",
+  "vendor": "Twitch",
+  "vendor_slug": "twitch",
+  "description": "To find notable moments of a channel; chain slug into get_clip for playable MP4 URLs.",
+  "tags": [
+    "api",
+    "twitch",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "twitch",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitch/list-channel-clips"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "login"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "login": {
+        "type": "string",
+        "example": "shroud",
+        "description": "Channel login (handle), case-insensitive; `www.twitch.tv/<login>`. Pattern: ^[A-Za-z0-9_]{1,25}$."
+      },
+      "period": {
+        "type": "string",
+        "example": "LAST_WEEK",
+        "description": "Period."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Twitch List Channel Clips API\n\nReturns the most viewed clips for a specified Twitch channel filtered by time period. It requires the channel's login handle and accepts parameters for limiting result counts and selecting the time range.\n\n## Use cases\n\n- Identify top-performing highlights from a channel's broadcasts over the past week or month.\n- Retrieve clip slugs to fetch direct MP4 download links using the [twitch/get-clip](/apis/twitch/get-clip) API.\n- Map clips back to their exact timestamps within source VODs using video IDs and offsets.\n- Monitor which games or categories generate the highest viewer engagement for a creator.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitch/list-channel-clips\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 5, \"login\": \"shroud\", \"period\": \"LAST_WEEK\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `login` | string | Yes | Channel login (handle), case-insensitive; `www.twitch.tv/<login>`. Pattern: ^[A-Za-z0-9_]{1,25}$. |\n| `period` | string | No | Period. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"channel\": {\n    \"display_name\": \"shroud\",\n    \"id\": \"37402112\",\n    \"login\": \"shroud\",\n    \"url\": \"https://www.twitch.tv/shroud\"\n  },\n  \"clips\": [\n    {\n      \"broadcaster\": {\n        \"display_name\": \"shroud\",\n        \"id\": \"37402112\",\n        \"login\": \"shroud\",\n        \"url\": \"https://www.twitch.tv/shroud\"\n      },\n      \"created_at\": \"2026-12-21T21:29:50Z\",\n      \"curator\": {\n        \"display_name\": \"Metal_Phantom\",\n        \"id\": \"136814767\",\n        \"login\": \"metal_phantom\",\n        \"url\": \"https://www.twitch.tv/metal_phantom\"\n      },\n      \"duration_seconds\": 57,\n      \"game\": {\n        \"display_name\": \"Path of Exile 2\",\n        \"id\": \"1702520304\",\n        \"slug\": \"path-of-exile-2\",\n        \"url\": \"https://www.twitch.tv/directory/category/path-of-exile-2\"\n      },\n      \"id\": \"1546736385\",\n      \"language\": \"EN\",\n      \"slug\": \"FrigidJollyStaplePJSalt-ixRiIMFH5WfmP8wz\",\n      \"thumbnail_url\": \"https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/29e03e34-5c89-4bd9-a8a3-13df0bd9e7cd/landscape/thumb/thumb-0000000000...\",\n      \"title\": \"shroud I have a date Yeah I said it\",\n      \"url\": \"https://www.twitch.tv/shroud/clip/FrigidJollyStaplePJSalt-ixRiIMFH5WfmP8wz\",\n      \"video_id\": \"2961366086\",\n      \"video_offset_seconds\": 12709,\n      \"view_count\": 96\n    }\n  ],\n  \"count\": 5,\n  \"has_more\": true,\n  \"observed_at_ms\": 1798333358947,\n  \"period\": \"LAST_WEEK\",\n  \"source\": \"twitch.tv\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `channel.id` | The unique numeric ID of the queried Twitch channel as a string. |\n| `clips[].slug` | The unique string identifier used in the clip's Twitch URL. |\n| `clips[].created_at` | The creation timestamp of the clip in ISO 8601 format. |\n| `clips[].duration_seconds` | The total playback length of the clip in seconds. |\n| `clips[].view_count` | The total number of views the clip has received. |\n| `clips[].curator.login` | The Twitch username of the user who created the clip. |\n| `clips[].game.display_name` | The name of the category or game broadcast when the clip was captured, or null if unset. |\n| `clips[].video_id` | The unique ID of the source broadcast VOD where the clip originated. |\n| `clips[].video_offset_seconds` | The timestamp offset in seconds from the start of the source VOD to the beginning of the clip. |\n| `has_more` | Boolean flag indicating whether additional clips exist beyond the current response. |\n\n## Notes\n\n- The `login` parameter must match the channel handle format (1 to 25 characters, alphanumeric and underscores).\n- Results return up to 100 clips on a single page, and deeper pages cannot be queried.\n- To obtain playable MP4 stream URLs for retrieved items, pass `clips[].slug` into [twitch/get-clip](/apis/twitch/get-clip).\n- Data comes from Twitch and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitch/list-channel-clips",
+  "created_at": "2026-12-27T00:43:51.082Z"
+}

@@ -1,0 +1,98 @@
+{
+  "name": "overture-maps/places-in-bbox",
+  "display_name": "Overture Maps Places In Bbox",
+  "type": "api",
+  "vendor": "Overture Maps",
+  "vendor_slug": "overture-maps",
+  "description": "Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a county page by page.",
+  "tags": [
+    "api",
+    "overture-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "overture-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/overture-maps/places-in-bbox"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "max_latitude",
+      "max_longitude",
+      "min_latitude",
+      "min_longitude"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Case-insensitive substring of the place name or brand name."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Maximum places per page. Default 100."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page (opaque). Pass the same box and filters as the first page."
+      },
+      "category": {
+        "type": "string",
+        "description": "Overture category code, or several separated by commas (any matches), matched against the basic category, the primary category, every level of its hierarchy and alternates (coffee_shop, restaurant, hotel, airport, hospital; top levels such as food_and_drink, lodging, shopping, health_care). Legacy top-level names such as accommodation map to the current code. Spaces and hyphens count as underscores; case-insensitive."
+      },
+      "open_only": {
+        "type": "boolean",
+        "example": false,
+        "description": "Drop places marked permanently or temporarily closed. Default false."
+      },
+      "max_latitude": {
+        "type": "number",
+        "example": 40.75,
+        "description": "North edge."
+      },
+      "min_latitude": {
+        "type": "number",
+        "example": 40.745,
+        "description": "South edge."
+      },
+      "max_longitude": {
+        "type": "number",
+        "example": -73.98,
+        "description": "East edge."
+      },
+      "min_longitude": {
+        "type": "number",
+        "example": -73.99,
+        "description": "West edge."
+      },
+      "min_confidence": {
+        "type": "number",
+        "example": 1,
+        "description": "Drop places whose confidence is below this (0 to 1). 0.7 keeps mostly verified places."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Overture Maps Places In Bbox API\n\nThis API returns points of interest located within a rectangular bounding box defined by minimum and maximum latitude and longitude coordinates. Queries can be filtered by category code, name substring, minimum confidence score, and operational status. Results are returned page by page with details including coordinates, addresses, contact information, and taxonomic categories.\n\n## Use cases\n\n- Collecting all restaurants and cafes within a specific city neighborhood.\n- Mapping every active gas station along a defined highway corridor.\n- Exporting local healthcare facilities across a designated county.\n- Populating a custom map viewport with verified commercial business listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/overture-maps/places-in-bbox\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 5, \"max_latitude\": 40.75, \"max_longitude\": -73.98, \"min_latitude\": 40.745, \"min_longitude\": -73.99}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Overture category code, or several separated by commas (any matches), matched against the basic category, the primary category, every level of its hierarchy and alternates (coffee_shop, restaurant, hotel, airport, hospital; top levels such as food_and_drink, lodging, shopping, health_care). Legacy top-level names such as accommodation map to the current code. Spaces and hyphens count as underscores; case-insensitive. |\n| `cursor` | string | No | next_cursor from the previous page (opaque). Pass the same box and filters as the first page. |\n| `limit` | number | No | Maximum places per page. Default 100. |\n| `max_latitude` | number | Yes | North edge. |\n| `max_longitude` | number | Yes | East edge. |\n| `min_confidence` | number | No | Drop places whose confidence is below this (0 to 1). 0.7 keeps mostly verified places. |\n| `min_latitude` | number | Yes | South edge. |\n| `min_longitude` | number | Yes | West edge. |\n| `name` | string | No | Case-insensitive substring of the place name or brand name. |\n| `open_only` | boolean | No | Drop places marked permanently or temporarily closed. Default false. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attribution\": \"© OpenStreetMap contributors, © Overture Maps Foundation. Places data is CDLA-Permissive-2.0, Foursquare-sourced records Apache-2.0; each record lists its so...\",\n  \"bbox\": [\n    -73.99\n  ],\n  \"count\": 5,\n  \"next_cursor\": \"323032362d31322d31362e307c2d37332e39393030302c34302e37343530302c2d37332e39383030302c34302e37353030307c307c35\",\n  \"observed_at_ms\": 1798333270388,\n  \"places\": [\n    {\n      \"addresses\": [\n        {\n          \"country\": \"US\",\n          \"freeform\": \"450 7th Ave Ste 1904\",\n          \"locality\": \"New York\",\n          \"postcode\": \"10123\",\n          \"region\": \"US-NY\"\n        }\n      ],\n      \"basic_category\": \"attorney_or_law_firm\",\n      \"brand\": null,\n      \"category\": \"estate_planning_law\",\n      \"category_hierarchy\": [\n        \"services_and_business\"\n      ],\n      \"confidence\": 0.9199122190475464,\n      \"emails\": [],\n      \"id\": \"fce0d008-04ef-44f9-9df3-8378d78c0d52\",\n      \"latitude\": 40.749716,\n      \"longitude\": -73.986949,\n      \"name\": \"Burner Prudenti Law, P.C.\",\n      \"operating_status\": \"open\",\n      \"phones\": [],\n      \"socials\": [],\n      \"sources\": [\n        {\n          \"dataset\": \"Microsoft\",\n          \"license\": \"CDLA-Permissive-2.0\",\n          \"property\": null,\n          \"record_id\": \"2251799818828334\",\n          \"update_time\": \"2025-09-25T12:29:42.660Z\"\n        }\n      ],\n      \"version\": 8,\n      \"websites\": [\n        \"https://burnerlaw.com/contact/new-york/\"\n      ]\n    }\n  ],\n  \"release\": \"2026-12-16.0\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_cursor` | Opaque pagination string to pass in the cursor parameter of the next request, or null when all results are retrieved. |\n| `count` | Number of place records returned in the current page. |\n| `places[].id` | Unique UUID identifying the place record. |\n| `places[].name` | Name or brand name of the place. |\n| `places[].latitude` | WGS 84 latitude coordinate in decimal degrees. |\n| `places[].longitude` | WGS 84 longitude coordinate in decimal degrees. |\n| `places[].category` | Specific Overture category code assigned to the place. |\n| `places[].category_hierarchy[]` | Hierarchical category chain ordered from broadest category down to the primary classification. |\n| `places[].confidence` | Calculated reliability score between 0 and 1, where higher values indicate verified or corroborated records. |\n| `places[].addresses[].freeform` | Full street address line, including building number, street name, and suite or unit number if present. |\n\n## Notes\n\n- Bounding boxes can be up to 100 km on a side; boxes crossing the 180-degree meridian must be divided into two separate requests.\n- Each call scans a bounded number of map tiles, which means a page in dense areas may return fewer places than the specified limit while still returning a valid next_cursor.\n- Requests return not_found if no places match, or invalid_input on the first page if the tile scan limit is reached without finding a match, which requires narrowing the box or loosening filters.\n- To search around a center point with a radius instead of a box, use [overture-maps/places-nearby](/apis/overture-maps/places-nearby).\n- Data comes from Overture Maps and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/overture-maps/places-in-bbox",
+  "created_at": "2026-12-27T00:44:52.745Z"
+}

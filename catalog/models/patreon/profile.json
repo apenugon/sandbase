@@ -1,0 +1,59 @@
+{
+  "name": "patreon/profile",
+  "display_name": "Patreon Creator Details",
+  "type": "api",
+  "vendor": "Patreon",
+  "vendor_slug": "patreon",
+  "description": "Look up public Patreon creator profile details using a creator handle, username slug, or profile URL.",
+  "tags": [
+    "api",
+    "patreon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "patreon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/patreon/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "kurzgesagt",
+        "description": "Specifies the creator vanity slug for the profile and user_posts actions. Accepts @slug, a raw handle, or a Patreon URL containing /c/slug. Only retrieves public creator profile information, tier structures, and public posts, without accessing gated subscriber-only content."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Patreon Creator Details API\n\nReturns public metadata for a Patreon creator page, including channel name, summary, post count, and campaign settings. It requires a creator handle, vanity slug, or full profile link. The endpoint delivers public campaign information without accessing gated patron content.\n\n## Use cases\n\n- Verify creator identities and public profiles when onboarding influencers.\n- Display Patreon campaign summaries on external creator directory pages.\n- Monitor total public post volume across different creator accounts.\n- Check campaign settings such as billing frequency and adult content flags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/patreon/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"kurzgesagt\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the creator vanity slug for the profile and user_posts actions. Accepts @slug, a raw handle, or a Patreon URL containing /c/slug. Only retrieves public creator profile information, tier structures, and public posts, without accessing gated subscriber-only content. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"patreon\",\n  \"results\": {\n    \"avatar_url\": \"https://c10.patreonusercontent.com/4/patreon-media/p/campaign/73401/a290f30a993d4c52b21f551a2639ddf0/eyJ3Ijo2MjB9/1.jpeg?token-hash=iZF8gIV7Syu9mw8hRPVFGbKHA...\",\n    \"cover_url\": \"https://c10.patreonusercontent.com/4/patreon-media/p/campaign/73401/e648561d635d45e7abf9a3cb68098e83/eyJ3IjoxOTIwLCJ3ZSI6MX0%3D/1.png?token-hash=No0AMEa3qQtV...\",\n    \"creation_name\": \"Creating Science Animation Videos\",\n    \"currency\": \"USD\",\n    \"id\": \"73401\",\n    \"is_monthly\": true,\n    \"is_nsfw\": false,\n    \"name\": \"Kurzgesagt – In a Nutshell\",\n    \"platform\": \"patreon\",\n    \"post_count\": 545,\n    \"published_at\": \"2013-08-30T16:09:54+00:00\",\n    \"summary\": \"Hello! We are kurzgesagt, one of the largest sciency channels on YouTube. We believe that nothing is boring if you tell a good story and we try to tell these...\",\n    \"url\": \"https://www.patreon.com/Kurzgesagt\",\n    \"vanity\": \"Kurzgesagt\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique campaign identifier for the creator. |\n| `results.name` | Display name of the creator or channel. |\n| `results.vanity` | Custom username slug used in the profile URL. |\n| `results.creation_name` | Description of what the creator produces. |\n| `results.summary` | Biography text and campaign overview provided by the creator. |\n| `results.post_count` | Total number of posts on the campaign. |\n| `results.is_monthly` | Boolean flag indicating whether the campaign charges on a monthly cycle. |\n| `results.is_nsfw` | Boolean flag indicating whether the profile contains adult material. |\n| `results.published_at` | Timestamp when the campaign first became publicly accessible. |\n\n## Notes\n\n- Accepts a raw handle, a slug with an @ prefix, or a full Patreon URL containing /c/slug.\n- Only public profile data and tier structures are returned; member-only posts are not included.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/patreon/profile",
+  "created_at": "2026-12-27T08:32:03.72Z"
+}

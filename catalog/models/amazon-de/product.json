@@ -1,0 +1,60 @@
+{
+  "name": "amazon-de/product",
+  "display_name": "Amazon Germany Product",
+  "type": "api",
+  "vendor": "Amazon Germany",
+  "vendor_slug": "amazon-de",
+  "description": "You have an ASIN or an amazon.de product URL and need the visible listing facts in one call.",
+  "tags": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-de/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "HTTPS amazon.de product URL (/dp/ASIN, /-/en/dp/ASIN, /gp/product/ASIN or /gp/aw/d/ASIN). Supply this or asin."
+      },
+      "asin": {
+        "type": "string",
+        "example": "B07CNDW1TW",
+        "description": "10-character Amazon ASIN. Pattern: ^[A-Za-z0-9]{10}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "de_DE",
+        "description": "Storefront copy language (amazon.de `language` parameter). Default German."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon Germany Product API\n\nReturns product listing details from amazon.de for a given ASIN or product URL. Data includes title, pricing, buy-box seller and fulfillment information, product specifications, images, bestseller ranks, review distributions, and variation options. Prices and availability reflect delivery to Berlin postcode 10115.\n\n## Use cases\n\n- Extract current buy-box price and fulfillment status for product monitoring.\n- Ingest product specifications, feature bullets, and images for catalog enrichment.\n- Track category bestseller rankings and review sentiment for competitive analysis.\n- Map ASIN variation matrices across attributes such as size or style.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-de/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asin\": \"B07CNDW1TW\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | No | 10-character Amazon ASIN. Pattern: ^[A-Za-z0-9]{10}$. |\n| `language` | string | No | Storefront copy language (amazon.de `language` parameter). Default German. |\n| `url` | string | No | HTTPS amazon.de product URL (/dp/ASIN, /-/en/dp/ASIN, /gp/product/ASIN or /gp/aw/d/ASIN). Supply this or asin. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asin\": \"B07CNDW1TW\",\n  \"availability_text\": null,\n  \"bestseller_ranks\": [\n    {\n      \"category\": \"Baumarkt\",\n      \"rank\": 49452,\n      \"url\": \"https://www.amazon.de/gp/bestsellers/diy/ref=pd_zg_ts_diy\"\n    }\n  ],\n  \"byline\": null,\n  \"delivery_location\": {\n    \"city\": \"Berlin\",\n    \"country\": \"DE\",\n    \"postcode\": \"10115\"\n  },\n  \"features\": [\n    \"Hohe Langlebigkeit: Beim Schleifen wird aufgrund der speziellen Klebkraft der Körnung Bruch und Verlust reduziert\"\n  ],\n  \"fulfilled_by_amazon\": true,\n  \"language\": \"de-de\",\n  \"marketplace\": \"amazon.de\",\n  \"observed_at_ms\": 1798333103083,\n  \"overview\": [\n    {\n      \"name\": \"Größe\",\n      \"value\": \"80\"\n    }\n  ],\n  \"package_contents\": [\n    \"1 x Schleifpapier C420 Standard for Wood and Paint – 230 x 280 mm, Körnung P80\"\n  ],\n  \"parent_asin\": \"B0H25PL212\",\n  \"photos\": [\n    {\n      \"thumbnail_url\": \"https://m.media-amazon.com/images/I/51P4tb33lqL._SX38_SY50_CR,0,0,38,50_.jpg\",\n      \"url\": \"https://m.media-amazon.com/images/I/A1GXsgco1FL._SL1500_.jpg\"\n    }\n  ],\n  \"price\": {\n    \"amount\": 0.28,\n    \"currency\": \"EUR\",\n    \"display\": \"0,28 €\"\n  },\n  \"review_summary\": {\n    \"count_text\": \"(84)\",\n    \"histogram\": [\n      {\n        \"percent\": 64,\n        \"stars\": 5\n      }\n    ],\n    \"rating\": 4.1,\n    \"rating_count\": 84,\n    \"rating_text\": \"4,1 von 5 Sternen\"\n  },\n  \"seller\": \"Amazon\",\n  \"seller_id\": null,\n  \"ships_from\": \"Amazon\",\n  \"sold_by_amazon\": true,\n  \"specifications\": [\n    {\n      \"name\": \"Marke\",\n      \"value\": \"Bosch\"\n    }\n  ],\n  \"title\": \"Bosch Professional 1x Schleifpapier C420 Standard for Wood and Paint (Holz und Farbe, 230 x 280 mm, Körnung P80, Zubehör Schwingschleifer)\",\n  \"url\": \"https://www.amazon.de/dp/B07CNDW1TW\",\n  \"variations\": {\n    \"dimensions\": [\n      {\n        \"key\": \"size_name\",\n        \"label\": \"Größe\",\n        \"values\": [\n          \"40\"\n        ]\n      }\n    ],\n    \"variants\": [\n      {\n        \"asin\": \"B07CNDVV31\",\n        \"attributes\": {\n          \"size_name\": \"180\",\n          \"style_name\": \"180\"\n        },\n        \"selected\": false,\n        \"url\": \"https://www.amazon.de/dp/B07CNDVV31\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `asin` | The 10-character Amazon Standard Identification Number for the listing. |\n| `price.amount` | Numeric price displayed on the buy-box in the specified currency. |\n| `price.currency` | Three-letter ISO currency code for the displayed price, such as EUR. |\n| `bestseller_ranks[].rank` | Numeric sales rank within the associated Amazon category. |\n| `bestseller_ranks[].category` | Category name for which the sales rank is measured. |\n| `review_summary.rating` | Average customer star rating out of 5.0. |\n| `review_summary.histogram[].percent` | Percentage share of total reviews corresponding to a specific star rating level. |\n| `variations.variants[].asin` | ASIN corresponding to an individual product variation option. |\n| `photos[].url` | Full-resolution URL of the product image. |\n| `specifications[].value` | Value for a specific product specification or technical attribute. |\n\n## Notes\n\n- Requests require either a 10-character `asin` matching `^[A-Za-z0-9]{10}$` or a valid amazon.de HTTPS product `url`.\n- All pricing, seller information, and delivery availability correspond specifically to delivery address postcode 10115 in Berlin, Germany.\n- Optional `language` parameter defaults to German (`de_DE`) but accepts standard storefront locale codes.\n- To view competing sellers and non-buy-box merchants, use [amazon-de/offers](/apis/amazon-de/offers).\n- Data comes from Amazon Germany and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-de/product",
+  "created_at": "2026-12-27T00:31:42.442Z"
+}

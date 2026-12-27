@@ -1,0 +1,67 @@
+{
+  "name": "flickr/tag",
+  "display_name": "Flickr Photos by Tag",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "Retrieve the latest public photos matching one or more tags on Flickr. Accepts up to ten comma-separated tags and an optional match mode.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/tag"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tag"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "example": "sunset",
+        "description": "One tag, such as sunset, or up to 10 separated by commas."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "match": {
+        "type": "string",
+        "description": "With several tags: all (default) or any."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Flickr Photos by Tag API\n\nThis endpoint returns the newest public photos tagged with specified terms on Flickr. Users can provide a single tag or up to ten comma-separated tags, matching either all or any of them. The output includes direct image links, titles, timestamps, and author identifiers.\n\n## Use cases\n\n- Monitor recent public photos tagged with specific locations or events.\n- Aggregate public imagery matching specific camera brands or gear tags.\n- Collect image and thumbnail links for topic-based visual galleries.\n- Discover active Flickr photographers based on specialized subject tags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/tag\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tag\": \"sunset\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tag` | string | Yes | One tag, such as sunset, or up to 10 separated by commas. |\n| `match` | string | No | With several tags: all (default) or any. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tag\",\n  \"count\": 20,\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_id\": \"51035555243@N01\",\n      \"author_name\": \"Thomas Hawk\",\n      \"id\": \"55730125329\",\n      \"image_url\": \"https://live.staticflickr.com/65535/55730125329_f8d4761ba9_b.jpg\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2026-12-27T08:01:28+00:00\",\n      \"tags\": [\n        \"america\"\n      ],\n      \"taken_at\": \"2014-11-14T18:11:13\",\n      \"thumbnail_url\": \"https://live.staticflickr.com/65535/55730125329_f8d4761ba9_q.jpg\",\n      \"title\": \"West Texas Sunsets\",\n      \"url\": \"https://www.flickr.com/photos/thomashawk/55730125329/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of photo entries returned in the response. |\n| `results[].id` | Unique identifier for the photo. |\n| `results[].author_name` | Screen name of the photographer or account owner. |\n| `results[].title` | Title of the photo. |\n| `results[].image_url` | Direct URL to the large resolution version of the image. |\n| `results[].thumbnail_url` | Direct URL to the square thumbnail version of the image. |\n| `results[].url` | Web page URL for the photo on Flickr. |\n| `results[].posted_at` | Date and time when the photo was added to Flickr, formatted in ISO 8601. |\n| `results[].tags[]` | Keyword tag attached to the photo. |\n\n## Notes\n\n- Supply up to 10 comma-separated tags in the tag field.\n- The match parameter defaults to 'all' and can be set to 'any' to widen results.\n- Returns up to 20 results in a single call without next-page pagination.\n- Setting limit only reduces the number of returned items and does not fetch extra items.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/tag",
+  "created_at": "2026-12-27T07:35:18.329Z"
+}

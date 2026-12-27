@@ -1,0 +1,69 @@
+{
+  "name": "maoyan/movie-cinema-filters",
+  "display_name": "Maoyan Cinema Filters for a Film",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "Get available cinema search filters for a specific film in a selected city and date. It returns counts and identifiers for cinema brands, districts, subway lines, hall types, services, formats, and languages.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/movie-cinema-filters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "movie_id",
+      "city_id"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "description": "The day, a Beijing-time date YYYY-MM-DD within 120 days from today; today when left out. show_dates lists the days with showtimes."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu."
+      },
+      "movie_id": {
+        "type": "string",
+        "example": "1474442",
+        "description": "A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Maoyan Cinema Filters for a Film API\n\nThis endpoint provides all available filtering criteria for cinemas screening a specific movie in a target city on a given date. It returns metadata for brands, administrative districts, subway stations, screening formats, hall types, and available services along with matched cinema counts. It requires a film ID or URL and a city ID, with an optional date parameter.\n\n## Use cases\n\n- Populate multi-category filter dropdowns in a movie ticket aggregation interface.\n- Identify which city districts or subway lines have theaters screening a specific film.\n- Check availability of premium auditorium types like IMAX or Dolby Atmos for a title.\n- Extract valid brand, format, and service IDs to feed downstream cinema search endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/movie-cinema-filters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"movie_id\": \"1474442\", \"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `movie_id` | string | Yes | A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge. |\n| `city_id` | string | Yes | A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu. |\n| `date` | string | No | The day, a Beijing-time date YYYY-MM-DD within 120 days from today; today when left out. show_dates lists the days with showtimes. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"movie_cinema_filters\",\n  \"platform\": \"maoyan\",\n  \"results\": {\n    \"brands\": [\n      {\n        \"cinema_count\": 18,\n        \"id\": \"188982\",\n        \"name\": \"万达影城\"\n      }\n    ],\n    \"cinema_count\": 283,\n    \"city_id\": \"1\",\n    \"city_name\": \"北京\",\n    \"collected_at\": \"2026-12-27T08:41:19+00:00\",\n    \"date\": \"2026-12-27\",\n    \"districts\": [\n      {\n        \"areas\": [\n          {\n            \"cinema_count\": 10,\n            \"id\": \"673\",\n            \"name\": \"望京\"\n          }\n        ],\n        \"cinema_count\": 76,\n        \"id\": \"14\",\n        \"name\": \"朝阳区\"\n      }\n    ],\n    \"formats\": [\n      {\n        \"id\": \"4D\",\n        \"name\": \"4D\"\n      }\n    ],\n    \"hall_types\": [\n      {\n        \"id\": \"2\",\n        \"name\": \"IMAX厅\"\n      }\n    ],\n    \"languages\": [\n      {\n        \"id\": \"原版\",\n        \"name\": \"原版\"\n      }\n    ],\n    \"movie_id\": \"1474442\",\n    \"platform\": \"maoyan\",\n    \"services\": [\n      {\n        \"cinema_count\": 273,\n        \"id\": \"3\",\n        \"name\": \"可改签\"\n      }\n    ],\n    \"subway_lines\": [\n      {\n        \"cinema_count\": 33,\n        \"id\": \"342\",\n        \"name\": \"1号线八通线\",\n        \"stations\": [\n          {\n            \"cinema_count\": 3,\n            \"id\": \"8204\",\n            \"name\": \"国贸\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.cinema_count` | Total count of cinemas screening the film in the specified city on the given date. |\n| `results.brands[].id` | Unique identifier for the cinema brand. |\n| `results.brands[].name` | Display name of the cinema brand. |\n| `results.districts[].areas[].id` | Unique identifier for a commercial or neighborhood shopping area within a district. |\n| `results.subway_lines[].stations[].name` | Name of the subway station near screening venues. |\n| `results.hall_types[].name` | Auditorium technology or theater type, such as IMAX or CGS. |\n| `results.formats[].id` | Screening visual format identifier, such as 2D, 3D, or 4D. |\n| `results.languages[].id` | Audio language track identifier, such as original version or Mandarin. |\n| `results.services[].name` | Customer service feature supported by the cinema, such as ticket refund or exchange. |\n\n## Notes\n\n- Accepts a numeric Maoyan film ID or full URLs matching mobile and desktop movie path formats.\n- The date parameter accepts YYYY-MM-DD format up to 120 days ahead and defaults to the current day in Beijing time.\n- When a film has no scheduled screenings for the chosen day and city, filter arrays are empty and cinema_count returns 0.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/movie-cinema-filters",
+  "created_at": "2026-12-27T08:12:04.487Z"
+}

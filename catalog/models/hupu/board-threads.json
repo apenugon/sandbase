@@ -1,0 +1,63 @@
+{
+  "name": "hupu/board-threads",
+  "display_name": "Hupu Board Threads",
+  "type": "api",
+  "vendor": "Hupu",
+  "vendor_slug": "hupu",
+  "description": "List discussion threads from a designated Hupu board using its board slug or link.",
+  "tags": [
+    "api",
+    "hupu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "hupu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hupu/board-threads"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "board_slug"
+    ],
+    "properties": {
+      "board_slug": {
+        "type": "string",
+        "example": "topic-daily-hot",
+        "description": "A board's address name, the part after bbs.hupu.com/, such as topic-daily-hot, or the board link. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Hupu Board Threads API\n\nThis endpoint retrieves a ranked list of discussion threads from a specified Hupu board. It provides thread titles, author names, view metrics, reply counts, and URLs. A board slug or full board URL is required as input, with pagination available through token parameters.\n\n## Use cases\n\n- Track trending sports and lifestyle topics across popular Hupu boards.\n- Monitor engagement metrics such as view counts and reply totals over time.\n- Harvest thread identifiers for subsequent retrieval of full thread bodies.\n- Analyze community activity levels and top contributors within specific forums.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hupu/board-threads\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"board_slug\": \"topic-daily-hot\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board_slug` | string | Yes | A board's address name, the part after bbs.hupu.com/, such as topic-daily-hot, or the board link. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_threads\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.A6awtQsR3QITjfUmszhJjrPn-v3GPw8Sku8h5RpZQFPV1mQUXA8W6vilx5dRrac1_9YvOL3Oh3eGzeQyaPv53R_Mehhq4CJamS1luwgypwMjOELxJVkBbEbby1uxblybTxqimorxURaq_578YSLLhPjjw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hupu\",\n  \"results\": [\n    {\n      \"author_username\": \"虎扑JR1702132662\",\n      \"board_name\": \"步行街主干道\",\n      \"collected_at\": \"2026-12-27T08:40:33+00:00\",\n      \"id\": \"644946464\",\n      \"light_count\": 50,\n      \"platform\": \"hupu\",\n      \"posted_at\": \"2026-12-26T17:01:36+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 2541,\n      \"title\": \"老哥们给看一下。急急急\",\n      \"url\": \"https://bbs.hupu.com/644946464.html\",\n      \"view_count\": 1548708\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the thread. |\n| `results[].title` | The headline or subject of the thread. |\n| `results[].author_username` | The username of the member who started the thread. |\n| `results[].board_name` | The human-readable name of the board containing the thread. |\n| `results[].rank` | The position of the thread in the board listing. |\n| `results[].reply_count` | The total number of replies submitted to the thread. |\n| `results[].view_count` | The total number of times the thread has been viewed. |\n| `results[].light_count` | The number of highlighted replies associated with the thread. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the thread was started. |\n| `next_page_token` | The cursor string to pass into page_token to retrieve the next page. |\n\n## Notes\n\n- Set board_slug to the path segment following bbs.hupu.com/ (for example, topic-daily-hot) or supply the full board URL.\n- Each page returns approximately 50 thread records.\n- Pass next_page_token from the response into page_token on subsequent calls while keeping board_slug unchanged.\n- The last page of results does not include a next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hupu/board-threads",
+  "created_at": "2026-12-27T08:00:28.45Z"
+}

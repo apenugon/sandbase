@@ -1,0 +1,72 @@
+{
+  "name": "iqiyi/library",
+  "display_name": "iQIYI Catalog Filter",
+  "type": "api",
+  "vendor": "iQIYI",
+  "vendor_slug": "iqiyi",
+  "description": "List titles from the iQIYI catalog filtered by category, release year, access tier, and sorting preference. Returns video metadata such as cast lists, episode counts, ratings, and streaming links.",
+  "tags": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/iqiyi/library"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "popular (default), newest or rating."
+      },
+      "year": {
+        "type": "string",
+        "description": "Keep one release year, four digits, such as 2026."
+      },
+      "access": {
+        "type": "string",
+        "description": "Who can watch: all (default), free, paid or vip."
+      },
+      "category": {
+        "type": "string",
+        "description": "tv_series (default), movie, documentary, animation, variety_shows or kids."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.061791)",
+    "formula_variables": [],
+    "reference_price": 0.061791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.061791
+      }
+    ]
+  },
+  "readme": "# iQIYI Catalog Filter API\n\nThis endpoint returns media titles available on iQIYI matching selected catalog criteria. Callers can filter items by genre category, release year, and viewing access level, with sorting options for popularity, recency, and rating. Responses provide details including episode availability, cast members, plot summaries, and cover artwork.\n\n## Use cases\n\n- Tracking new drama series and movie releases on iQIYI for specific release years.\n- Auditing free-to-watch versus VIP-gated catalog selections across genres.\n- Extracting cast listings and synopses to build third-party streaming guides.\n- Monitoring popular animation and variety show rankings across the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/iqiyi/library\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `access` | string | No | Who can watch: all (default), free, paid or vip. |\n| `category` | string | No | tv_series (default), movie, documentary, animation, variety_shows or kids. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | popular (default), newest or rating. |\n| `year` | string | No | Keep one release year, four digits, such as 2026. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"library\",\n  \"count\": 33,\n  \"next_page_token\": \"pt1.tCTebGz0pcF5BsT0IC6lHuRXPqJPXTzuMxtws8blXwh8RF6GFzpOSJC0OSoQccLdRC7so7kb6B6r1Du50SnP8AVB3GjHMmkcskcIP6diFDiEXUMzOaHneP6NVykvQDQrF2UuhDylUzMw7KMWyFKjyShcS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"iqiyi\",\n  \"results\": [\n    {\n      \"album_id\": \"2832146796149801\",\n      \"cast_names\": [\n        \"王阳\"\n      ],\n      \"category_id\": \"2\",\n      \"description\": \"冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到...\",\n      \"episode_available_count\": 20,\n      \"episode_count\": 30,\n      \"highlight\": \"辩非胜负 诉为人心\",\n      \"image_url\": \"https://pic6.iqiyipic.com/image/20261214/c3/5f/a_100598193_m_601_m7.jpg\",\n      \"is_vip\": false,\n      \"platform\": \"iqiyi\",\n      \"rank\": 1,\n      \"rating\": 0,\n      \"rating_scale\": 10,\n      \"release_date\": \"2026-12-23\",\n      \"title\": \"心诉\",\n      \"url\": \"https://www.iqiyi.com/v_1f4nyu05vso.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].album_id` | Unique platform identifier for the title or series. |\n| `results[].title` | Display name of the video or series. |\n| `results[].cast_names[]` | Name of an actor or performer featured in the title. |\n| `results[].episode_available_count` | Number of episodes currently accessible to viewers. |\n| `results[].episode_count` | Total planned or listed episode count for the series. |\n| `results[].is_vip` | Indicates whether viewing requires a VIP subscription tier. |\n| `results[].release_date` | Original release date formatted as YYYY-MM-DD. |\n| `results[].url` | Direct link to the title page on iQIYI. |\n| `next_page_token` | Cursor token to supply as page_token in the following call to retrieve subsequent results. |\n\n## Notes\n\n- To request subsequent pages, pass the returned next_page_token string into the page_token parameter while keeping all other parameters unchanged.\n- The year parameter accepts a single four-digit calendar year string.\n- The last page of results contains no next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.061791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/iqiyi/library",
+  "created_at": "2026-12-27T08:54:00.923Z"
+}

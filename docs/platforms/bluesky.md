@@ -1,11 +1,20 @@
-# Bluesky API: 3 endpoints with pricing and code examples
+# Bluesky API: 12 endpoints with pricing and code examples
 
-Call 3 Bluesky endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 12 Bluesky endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`bluesky/feed-posts`](../models/bluesky/feed-posts.md) | List posts from any public Bluesky custom feed using its URL or AT-URI. Returns post text, author profiles, and engagement statistics in… | about $0.00282 per call |
+| [`bluesky/followers`](../models/bluesky/followers.md) | List the accounts following a Bluesky user in reverse chronological order using their handle, DID, or profile URL. | about $0.00197 per call |
+| [`bluesky/following`](../models/bluesky/following.md) | List the accounts that a specific Bluesky user follows, ordered newest first. Accepts a Bluesky handle, DID, or profile URL with optional… | about $0.00197 per call |
 | [`bluesky/post`](../models/bluesky/post.md) | Get a single Bluesky post by URL - text, author handle, like, reply, and repost counts as clean JSON. | about $0.0011 per call |
+| [`bluesky/post-likes`](../models/bluesky/post-likes.md) | List user accounts that liked a specific Bluesky post using its post URL or AT URI. | about $0.00085 per call |
+| [`bluesky/post-quotes`](../models/bluesky/post-quotes.md) | List posts that quote a specific Bluesky post using its web URL or AT Protocol URI. | about $0.00085 per call |
+| [`bluesky/post-replies`](../models/bluesky/post-replies.md) | List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement metrics. | about $0.00085 per call |
+| [`bluesky/post-reposts`](../models/bluesky/post-reposts.md) | List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including handles, display names,… | about $0.00085 per call |
 | [`bluesky/profile`](../models/bluesky/profile.md) | Get a Bluesky user's public profile by handle - display name, bio, follower and post counts as clean JSON. | about $0.0011 per call |
+| [`bluesky/search`](../models/bluesky/search.md) | Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details, and counts for likes,… | about $0.00282 per call |
+| [`bluesky/search-users`](../models/bluesky/search-users.md) | Search Bluesky user accounts by matching query terms against display names, handles, and profile bios. | about $0.00197 per call |
 | [`bluesky/user-posts`](../models/bluesky/user-posts.md) | List a Bluesky account's recent posts (text, author handle, like, reply, and repost counts) by handle as clean JSON. | about $0.0011 per call |
 
 ## Quick start
@@ -13,7 +22,7 @@ Call 3 Bluesky endpoints through SandBase with one API key: no separate account,
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bluesky/post", "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l"}'
+  -d '{"model": "bluesky/feed-posts", "url": "https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/feed/whats-hot"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

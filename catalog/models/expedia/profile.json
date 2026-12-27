@@ -1,0 +1,59 @@
+{
+  "name": "expedia/profile",
+  "display_name": "Expedia Hotel Profile Details",
+  "type": "api",
+  "vendor": "Expedia",
+  "vendor_slug": "expedia",
+  "description": "Retrieve comprehensive hotel information, star classifications, guest review scores, and physical location data from an Expedia or Hotels.com property URL.",
+  "tags": [
+    "api",
+    "expedia",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "expedia",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/expedia/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information",
+        "description": "Accepts a single hotel page URL from Expedia or compatible Hotels.com links to fetch property profiles or reviews. It does not accept search result pages. Car rental queries must pass full search URLs via the keyword parameter instead."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Expedia Hotel Profile Details API\n\nThis endpoint extracts detailed property profiles from Expedia and compatible Hotels.com hotel pages. It accepts a specific hotel link and outputs structured data including guest ratings, street addresses, geographic coordinates, and review highlights. Search result URLs are not supported.\n\n## Use cases\n\n- Verify hotel star ratings and guest scores for hospitality research.\n- Extract standardized property addresses and coordinates for mapping tools.\n- Analyze category review ratings such as cleanliness and service quality.\n- Collect spoken staff languages and guest feedback summaries for travel planning tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/expedia/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Accepts a single hotel page URL from Expedia or compatible Hotels.com links to fetch property profiles or reviews. It does not accept search result pages. Car rental queries must pass full search URLs via the keyword parameter instead. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"expedia\",\n  \"results\": {\n    \"address\": {\n      \"city\": \"Tokyo\",\n      \"country\": \"JPN\",\n      \"postal_code\": \"163-1055\",\n      \"region\": \"Tokyo-to\",\n      \"street\": \"3-7-1-2 Nishi Shinjuku\"\n    },\n    \"category_ratings\": [\n      {\n        \"label\": \"Cleanliness\",\n        \"percent\": 98\n      }\n    ],\n    \"hotel_id\": \"969939\",\n    \"hotel_name\": \"Park Hyatt Tokyo\",\n    \"hotel_url\": \"https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information\",\n    \"languages\": [\n      \"Chinese (Mandarin), Dutch, English, French, German, Hindi, Japanese, Korean, Portuguese, Russian, Spanish, Ukrainian\"\n    ],\n    \"latitude\": 35.685197,\n    \"longitude\": 139.69013,\n    \"platform\": \"expedia\",\n    \"property_type\": \"Hotel\",\n    \"provider\": \"expedia\",\n    \"rating\": 9.6,\n    \"rating_label\": \"Exceptional\",\n    \"rating_scale\": 10,\n    \"review_count\": 944,\n    \"review_summary\": [\n      {\n        \"category\": \"What guests liked\",\n        \"mentions\": 8,\n        \"text\": \"Breakfast was a highlight with a huge selection of food items and exceptional service.\"\n      }\n    ],\n    \"star_rating\": 5\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.hotel_id` | The unique identifier assigned to the hotel by Expedia. |\n| `results.hotel_name` | The official name of the accommodation. |\n| `results.address.street` | The street address of the property location. |\n| `results.rating` | The overall guest review score on the property profile. |\n| `results.star_rating` | The official star rating classification of the accommodation. |\n| `results.category_ratings[].label` | The specific feature evaluated by guests, such as cleanliness or staff service. |\n| `results.category_ratings[].percent` | The satisfaction score percentage for the corresponding evaluation category. |\n| `results.review_summary[].text` | A summary excerpt highlighting recurring guest feedback themes. |\n\n## Notes\n\n- The url input accepts direct property profile links from Expedia or Hotels.com, not search results pages.\n- Geographic coordinates are returned as decimal latitude and longitude numbers.\n- Languages spoken at the property are provided within a string array.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/expedia/profile",
+  "created_at": "2026-12-27T07:33:39.337Z"
+}

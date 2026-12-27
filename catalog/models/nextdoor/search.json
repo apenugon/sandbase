@@ -1,0 +1,97 @@
+{
+  "name": "nextdoor/search",
+  "display_name": "Nextdoor Local Business Search",
+  "type": "api",
+  "vendor": "Nextdoor",
+  "vendor_slug": "nextdoor",
+  "description": "Search local businesses on Nextdoor by city and category to retrieve contact details, physical addresses, and profile links.",
+  "tags": [
+    "api",
+    "nextdoor",
+    "local-business"
+  ],
+  "capabilities": [
+    "api",
+    "nextdoor",
+    "local-business"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nextdoor/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city",
+      "query"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "austin--tx",
+        "description": "Nextdoor city slug, lowercase, with the city and its state or region joined by two hyphens, e.g. \"austin--tx\" or \"york--england\"."
+      },
+      "limit": {
+        "type": "integer",
+        "example": 5,
+        "maximum": 20,
+        "minimum": 1,
+        "description": "Maximum number of businesses to return (1-20, default 20). You are billed per result returned, so a lower limit costs less."
+      },
+      "query": {
+        "type": "string",
+        "example": "plumber",
+        "description": "Business category to look for in that city, e.g. \"plumber\", \"bakery\", \"electrician\"."
+      },
+      "market": {
+        "enum": [
+          "us",
+          "gb",
+          "ca"
+        ],
+        "type": "string",
+        "description": "Nextdoor market the city belongs to: \"us\" (nextdoor.com), \"gb\" (nextdoor.co.uk), or \"ca\" (ca.nextdoor.com). Defaults to \"us\"."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0648
+  },
+  "readme": "# Nextdoor Local Business Search API\n\nThis endpoint returns business profiles from Nextdoor for a designated city and category query. It accepts a double-hyphenated city slug, a category keyword, an optional market code, and an item limit. Results include trade classifications, phone numbers, email addresses, coordinates, and operating status.\n\n## Use cases\n\n- Collect contact details for home service providers in a specific city.\n- Map local retail and trade density using latitude and longitude coordinates.\n- Enrich internal merchant databases with public Nextdoor profile links.\n- Analyze trade category coverage across designated regional markets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nextdoor/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"austin--tx\", \"limit\": 5, \"query\": \"plumber\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | Yes | Nextdoor city slug, lowercase, with the city and its state or region joined by two hyphens, e.g. \"austin--tx\" or \"york--england\". |\n| `query` | string | Yes | Business category to look for in that city, e.g. \"plumber\", \"bakery\", \"electrician\". |\n| `limit` | integer | No | Maximum number of businesses to return (1-20, default 20). You are billed per result returned, so a lower limit costs less. |\n| `market` | string | No | Nextdoor market the city belongs to: \"us\" (nextdoor.com), \"gb\" (nextdoor.co.uk), or \"ca\" (ca.nextdoor.com). Defaults to \"us\". |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"address\": \"3500 Oakmont Boulevard, STE 200, Austin, TX, 78731, US\",\n        \"addressLine\": \"3500 Oakmont Boulevard\",\n        \"addressUnit\": \"STE 200\",\n        \"categories\": [\n          \"Plumber\"\n        ],\n        \"city\": \"Austin\",\n        \"country\": \"US\",\n        \"email\": \"christina@megadraincorp.com\",\n        \"faveCount\": 0,\n        \"hideAddress\": false,\n        \"id\": \"business_126071364\",\n        \"latitude\": 30.308817,\n        \"locationStatus\": \"OPEN\",\n        \"longitude\": -97.754762,\n        \"name\": \"Mega Drain Corporation\",\n        \"postalCode\": \"78731\",\n        \"slug\": \"mega-drain-corporation-austin-tx\",\n        \"state\": \"TX\",\n        \"url\": \"https://nextdoor.com/pages/mega-drain-corporation-austin-tx/\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the search returned matching business records. |\n| `data.items[].id` | Unique identifier for the Nextdoor business listing. |\n| `data.items[].name` | Public operating name of the business. |\n| `data.items[].categories[]` | Trade or industry classification assigned to the business. |\n| `data.items[].address` | Full street address including unit, city, state, and postal code. |\n| `data.items[].email` | Contact email address listed for the business. |\n| `data.items[].phone` | Contact phone number formatted with country calling code. |\n| `data.items[].latitude` | Geographic latitude coordinate of the business location. |\n| `data.items[].longitude` | Geographic longitude coordinate of the business location. |\n| `data.items[].url` | Canonical web address of the Nextdoor business page. |\n\n## Notes\n\n- The city parameter requires a lowercase slug joining the city and region with two hyphens, such as \"austin--tx\" or \"york--england\".\n- The limit parameter accepts an integer between 1 and 20, defaulting to 20.\n- The market parameter defaults to \"us\", with \"gb\" and \"ca\" available for United Kingdom and Canadian listings.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0648 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nextdoor/search",
+  "created_at": "2026-12-27T04:32:22.628Z"
+}

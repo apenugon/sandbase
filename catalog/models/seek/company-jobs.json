@@ -1,0 +1,71 @@
+{
+  "name": "seek/company-jobs",
+  "display_name": "SEEK Jobs by Employer",
+  "type": "api",
+  "vendor": "SEEK",
+  "vendor_slug": "seek",
+  "description": "List active job openings for a specific employer on SEEK using their numeric advertiser ID. Retrieve position details, compensation ranges, and employment terms filtered by country market.",
+  "tags": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/seek/company-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "advertiser_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "relevance (default) or newest."
+      },
+      "country": {
+        "type": "string",
+        "description": "The employer's market, as a full lowercase name: australia (default), new zealand, hongkong, indonesia, malaysia, philippines, singapore or thailand. The wrong market returns an empty result."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "advertiser_id": {
+        "type": "string",
+        "example": "39631435",
+        "description": "The employer's numeric ID, the advertiser_id on search or job_detail rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# SEEK Jobs by Employer API\n\nThis endpoint returns open job listings posted by a single employer on SEEK. It requires the employer's numeric advertiser ID and accepts an optional country parameter to match specific regional markets. Responses include job titles, locations, compensation details, and short summaries.\n\n## Use cases\n\n- Track open positions at target companies for recruitment and talent mapping.\n- Monitor competitor hiring activity across specific regional markets.\n- Aggregate an organization's active vacancies into internal career dashboards.\n- Audit salary ranges and work arrangements across an employer's job listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/seek/company-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"advertiser_id\": \"39631435\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `advertiser_id` | string | Yes | The employer's numeric ID, the advertiser_id on search or job_detail rows. |\n| `country` | string | No | The employer's market, as a full lowercase name: australia (default), new zealand, hongkong, indonesia, malaysia, philippines, singapore or thailand. The wrong market returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | relevance (default) or newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_jobs\",\n  \"count\": 1,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"seek\",\n  \"results\": [\n    {\n      \"advertiser_id\": \"39631435\",\n      \"apply_url\": \"https://www.seek.com.au/job/96529607/apply\",\n      \"category\": \"Information & Communication Technology\",\n      \"company_name\": \"Daitum Pty Ltd\",\n      \"country_code\": \"AU\",\n      \"employment_type\": \"Full time\",\n      \"id\": \"96529607\",\n      \"is_featured\": false,\n      \"location\": \"Adelaide SA\",\n      \"platform\": \"seek\",\n      \"posted_at\": \"2026-12-17T06:12:35+00:00\",\n      \"salary\": \"$70,000 – $95,000 + equity\",\n      \"salary_currency\": \"AUD\",\n      \"salary_max\": 95000,\n      \"salary_min\": 70000,\n      \"subcategory\": \"Engineering - Software\",\n      \"text\": \"Grow your career with innovative software solutions. Competitive pay, Employee Share Options and incentive schemes.\",\n      \"title\": \"Software Engineer\",\n      \"total_count\": 1,\n      \"url\": \"https://www.seek.com.au/job/96529607\",\n      \"work_arrangement\": \"Remote\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of job listings returned in the current page. |\n| `next_page_token` | Token to fetch the next page of results, or null if no further pages exist. |\n| `pagination.has_more` | Indicates whether additional pages of job listings are available. |\n| `results[].id` | Unique identifier for the job listing. |\n| `results[].title` | Job title of the open position. |\n| `results[].company_name` | Name of the hiring employer. |\n| `results[].location` | City, state, or regional location for the role. |\n| `results[].salary` | Text description of the salary range and compensation structure. |\n| `results[].text` | Short summary description of the job opening. |\n\n## Notes\n\n- Obtain advertiser_id from job search or job detail responses and provide the matching country value.\n- Selecting a country market that does not match the employer's listings returns an empty result set.\n- Paginate through listings by passing next_page_token as page_token in the next request while keeping other parameters identical.\n- Each page returns up to 20 job listings.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/seek/company-jobs",
+  "created_at": "2026-12-27T08:07:06.057Z"
+}

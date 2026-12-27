@@ -1,0 +1,64 @@
+{
+  "name": "korea-law/versions",
+  "display_name": "Korean Law Versions",
+  "type": "api",
+  "vendor": "Korean Law Information Center",
+  "vendor_slug": "korea-law",
+  "description": "Tracing how a Korean law changed, or getting the id of an older or upcoming version.",
+  "tags": [
+    "api",
+    "korea-law",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "korea-law",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/korea-law/versions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "One exact version, from search or versions, e.g. law-286771-20261210, rule-2100000286714 or ordinance-2164527."
+      },
+      "url": {
+        "type": "string",
+        "description": "A law.go.kr page address, e.g. https://www.law.go.kr/법령/근로기준법 or .../LSW/lsInfoP.do?lsiSeq=286771&efYd=20261210."
+      },
+      "name": {
+        "type": "string",
+        "example": "근로기준법",
+        "description": "The full title exactly as the site writes it, e.g. 근로기준법 시행령; only spaces are ignored. A national law may also be named by its official short title, e.g. 자본시장법. Texts in force only. Keywords go to search."
+      },
+      "type": {
+        "type": "string",
+        "example": "national_law",
+        "description": "What name is: national_law (acts, decrees, ministry rules; the default), administrative_rule (고시, 훈령, 예규, 공고) or local_ordinance (조례, 규칙). Leave out with id or url."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Korean Law Versions API\n\nThis API returns the complete revision history of a Korean national law, administrative rule, or local ordinance, ordered from newest to oldest. Requests require identifying the target legislation using an exact title in the name parameter, a specific version id, or an official law.go.kr url.\n\n## Use cases\n\n- Track upcoming legislative amendments and their scheduled effective dates for regulatory compliance.\n- Retrieve version identifiers for older statutes to audit legal obligations as they existed in the past.\n- Identify the enactment number and revision category for a specific change to an ordinance or decree.\n- Determine which version identifier currently corresponds to the law in force.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/korea-law/versions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"근로기준법\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | No | One exact version, from search or versions, e.g. law-286771-20261210, rule-2100000286714 or ordinance-2164527. |\n| `name` | string | No | The full title exactly as the site writes it, e.g. 근로기준법 시행령; only spaces are ignored. A national law may also be named by its official short title, e.g. 자본시장법. Texts in force only. Keywords go to search. |\n| `type` | string | No | What name is: national_law (acts, decrees, ministry rules; the default), administrative_rule (고시, 훈령, 예규, 공고) or local_ordinance (조례, 규칙). Leave out with id or url. |\n| `url` | string | No | A law.go.kr page address, e.g. https://www.law.go.kr/법령/근로기준법 or .../LSW/lsInfoP.do?lsiSeq=286771&efYd=20261210. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 52,\n  \"in_force_id\": \"law-286771-20261210\",\n  \"observed_at_ms\": 1798333187320,\n  \"source\": \"법제처 국가법령정보센터 (Ministry of Government Legislation, Korean Law Information Center)\",\n  \"type\": \"national_law\",\n  \"versions\": [\n    {\n      \"effective_date\": \"2027-06-10\",\n      \"id\": \"law-286771-20270610\",\n      \"law_type\": \"법률\",\n      \"number\": \"21784\",\n      \"page_url\": \"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286771&efYd=20270610&ancYnChk=0\",\n      \"promulgation_date\": \"2026-06-09\",\n      \"revision\": \"일부개정\",\n      \"status\": \"upcoming\",\n      \"title\": \"근로기준법\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total count of all recorded historical, current, and upcoming versions for this legislation. |\n| `in_force_id` | Identifier of the version that is currently in effect. |\n| `observed_at_ms` | Unix timestamp in milliseconds when this version data was recorded. |\n| `versions[].id` | Unique identifier for the specific version, used to request its full text. |\n| `versions[].status` | Enforcement status of the version, such as upcoming, in force, superseded, or repealed. |\n| `versions[].effective_date` | Date the version takes or took effect, formatted as YYYY-MM-DD. |\n| `versions[].promulgation_date` | Official publication date of the enactment, formatted as YYYY-MM-DD. |\n| `versions[].revision` | Type of legislative revision in Korean, such as partial amendment (일부개정) or revision by other law (타법개정). |\n| `versions[].number` | Official decree, act, or ordinance number assigned upon promulgation. |\n\n## Notes\n\n- When providing a name, match the full official Korean title; spaces are ignored, but partial keyword matching is not supported.\n- Set the type parameter to administrative_rule or local_ordinance if querying non-national laws by name; defaults to national_law.\n- To find matching laws by keyword before requesting version history, call [korea-law/search](/apis/korea-law/search).\n- To retrieve the actual article text for any version listed in the response, pass its version identifier to [korea-law/law](/apis/korea-law/law).\n- Data comes from Korean Law and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/korea-law/versions",
+  "created_at": "2026-12-27T00:36:50.096Z"
+}

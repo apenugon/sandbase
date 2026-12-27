@@ -1,0 +1,63 @@
+{
+  "name": "vk/community-posts",
+  "display_name": "VK Community Wall Posts",
+  "type": "api",
+  "vendor": "VK",
+  "vendor_slug": "vk",
+  "description": "List the latest posts from a public VK community wall using its numeric identifier or link. Returns up to 10 recent entries with text, media classifications, and image links.",
+  "tags": [
+    "api",
+    "vk",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "vk",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vk/community-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "community_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "community_id": {
+        "type": "string",
+        "example": "22822305",
+        "description": "A public VK community: its number such as 22822305, the forms club22822305 or public22822305, or a link such as https://vk.com/club22822305. Short names like vk.com/durov cannot be turned into a number and are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# VK Community Wall Posts API\n\nThis endpoint retrieves up to 10 of the most recent wall entries from a single public VK community. It requires a numeric community ID, standard prefixed format, or direct URL. Results provide post text, media details, and community subscriber totals without engagement metrics.\n\n## Use cases\n\n- Monitor fresh announcements from public VK brand pages.\n- Archive recent media attachments and text entries from public groups.\n- Track subscriber count changes alongside recent community activity.\n- Ingest public group updates into news feeds or dashboard readers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vk/community-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"community_id\": \"22822305\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `community_id` | string | Yes | A public VK community: its number such as 22822305, the forms club22822305 or public22822305, or a link such as https://vk.com/club22822305. Short names like vk.com/durov cannot be turned into a number and are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"community_posts\",\n  \"count\": 10,\n  \"platform\": \"vk\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:47:02+00:00\",\n      \"community_id\": \"22822305\",\n      \"community_name\": \"ВКонтакте\",\n      \"id\": \"-22822305_1743994\",\n      \"image_count\": 0,\n      \"image_urls\": [],\n      \"media_type\": \"video\",\n      \"platform\": \"vk\",\n      \"posted_at_label\": \"1 декабря 2026 в 8:05\",\n      \"rank\": 1,\n      \"subscriber_count\": 14210937,\n      \"text\": \"Встречайте совершенно новый ВКонтакте — это наше самое масштабное обновление. Пробуйте смело — на первом этапе вы сможете переключаться на прежний дизайн и о...\",\n      \"url\": \"https://vk.com/wall-22822305_1743994\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of post objects returned in the results array. |\n| `results[].community_id` | The numeric identifier of the VK community that owns the wall. |\n| `results[].community_name` | The display name of the community. |\n| `results[].subscriber_count` | The total number of followers subscribed to the community. |\n| `results[].id` | The unique identifier of the post on VK. |\n| `results[].posted_at_label` | The human-readable relative or absolute date string displayed by VK in Russian. |\n| `results[].text` | The plain text body of the post. |\n| `results[].media_type` | The primary media format attached to the entry, such as image, video, audio, or text. |\n| `results[].image_urls` | A list of direct image URLs attached to the entry. |\n| `results[].url` | The direct web link to the post on VK. |\n\n## Notes\n\n- Accepts numeric IDs (e.g. 22822305), prefixed strings (club22822305, public22822305), or full links, but rejects alphanumeric vanity screen names.\n- Returns at most 10 recent posts per call; older entries and pagination are not available.\n- Post timestamps are provided only as Russian display strings without standardized ISO date fields.\n- Entries exclude engagement counts such as likes, reposts, comments, and view totals.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vk/community-posts",
+  "created_at": "2026-12-27T08:18:42.664Z"
+}

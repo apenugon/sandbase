@@ -1,0 +1,59 @@
+{
+  "name": "trendyol/product-detail",
+  "display_name": "Trendyol Product Details",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "Look up full Trendyol product specifications, pricing, seller information, and customer review metrics using a product link or identifier.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417",
+        "description": "A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Trendyol Product Details API\n\nThis endpoint returns detailed listing data from Trendyol, including titles, prices, attributes, images, and category paths. It also delivers seller details such as merchant ratings, official company names, and alternate seller counts. Queries accept either a full item URL or a standalone numeric product ID.\n\n## Use cases\n\n- Monitor competitor pricing and promotional discounts across specific Trendyol listings.\n- Collect technical specifications, brand data, and variant labels for catalog enrichment.\n- Evaluate merchant reliability and competing seller counts on shared product pages.\n- Track customer sentiment trends through average rating scores and review totals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"trendyol\",\n  \"results\": {\n    \"attributes\": [\n      {\n        \"name\": \"Garanti Süresi\",\n        \"value\": \"2 Yıl\"\n      }\n    ],\n    \"barcode\": \"8681438104229\",\n    \"basket_count_label\": \"2,6B\",\n    \"bookmark_count_label\": \"177,7B\",\n    \"brand_id\": \"25496\",\n    \"brand_name\": \"Kiwi\",\n    \"category_id\": \"847\",\n    \"category_ids\": [\n      \"1071\"\n    ],\n    \"category_name\": \"Mikser & Mikser Seti\",\n    \"category_names\": [\n      \"Elektronik\"\n    ],\n    \"collected_at\": \"2026-12-27T08:46:02+00:00\",\n    \"comment_count\": 8215,\n    \"currency\": \"TRY\",\n    \"id\": \"33126417\",\n    \"image_url\": \"https://cdn.dsmcdn.com/ty1000424/product/media/images/prod/PIM/20260812/07/63de258f-9d64-4edb-974c-d9ed1aeab105/1_org_zoom.jpg\",\n    \"image_urls\": [\n      \"https://cdn.dsmcdn.com/ty1000424/product/media/images/prod/PIM/20260812/07/63de258f-9d64-4edb-974c-d9ed1aeab105/1_org_zoom.jpg\"\n    ],\n    \"is_free_shipping\": true,\n    \"is_in_stock\": true,\n    \"original_price\": 679,\n    \"other_seller_count\": 22,\n    \"platform\": \"trendyol\",\n    \"price\": 679,\n    \"product_code\": \"935\",\n    \"promotions\": [\n      \"350 TL ve Üzeri Kargo Bedava (Satıcı Karşılar)\"\n    ],\n    \"rating_score\": 4.29,\n    \"review_count\": 16920,\n    \"shop_id\": \"120843\",\n    \"shop_location\": \"İstanbul, Türkiye\",\n    \"shop_logo_url\": \"https://cdn.dsmcdn.com/seller-store/uploads/120843/b5a23e63-1565-4d31-9e85-24883925b937.jpeg\",\n    \"shop_name\": \"ONUR MARKET\",\n    \"shop_official_name\": \"ÖZEN INTERNATIONAL İÇ VE DIŞ TİCARET ANONİM ŞİRKETİ\",\n    \"shop_rating_score\": 9.3,\n    \"shop_url\": \"https://www.trendyol.com/sr?mid=120843\",\n    \"spu_id\": \"28087553\",\n    \"storefront_code\": \"TR\",\n    \"title\": \"Kmx-3608 El Mikseri\",\n    \"url\": \"https://www.trendyol.com/p-33126417\",\n    \"variant_labels\": [\n      \"DsmColor: BEYAZ\"\n    ],\n    \"web_brand_id\": \"108839\",\n    \"web_category_id\": \"101510\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The headline title of the product listing. |\n| `results.price` | The current selling price in the store currency. |\n| `results.original_price` | The baseline or pre-discount price of the item. |\n| `results.attributes[]` | List of key-value pairs detailing product specifications and warranty terms. |\n| `results.image_urls[]` | Array of full-resolution product image links. |\n| `results.rating_score` | The average customer rating score on a 5-point scale. |\n| `results.review_count` | The total count of submitted customer reviews. |\n| `results.shop_name` | The public marketplace name of the primary seller. |\n| `results.other_seller_count` | The number of alternate merchants offering this item. |\n| `results.is_in_stock` | Boolean flag indicating whether the item is available for order. |\n\n## Notes\n\n- Accepts either a full Trendyol product URL or just the numeric product ID.\n- The storefront_code indicates the local market domain, commonly TR with currency in TRY.\n- Counts for bookmarks and basket additions are delivered as abbreviated text labels.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/product-detail",
+  "created_at": "2026-12-27T08:11:27.354Z"
+}

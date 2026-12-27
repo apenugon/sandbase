@@ -1,0 +1,71 @@
+{
+  "name": "trendyol/category-rankings",
+  "display_name": "Trendyol Category Rankings",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "List the top 100 products in a Trendyol category ranked by sales, views, saves, or reviews.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/category-rankings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "gender": {
+        "type": "string",
+        "description": "women or men. It matters only in categories that have both, such as clothing and shoes; leave it out there and you get the women's list."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "82",
+        "description": "A category number such as 164462: the id on categories rows, the value_id of a category row in search_facets, or web_category_id in product_detail. In category_products give this, brand_id or both."
+      },
+      "ranking_type": {
+        "type": "string",
+        "description": "Which list: best_seller (default), top_viewed, most_favourite (most saved) or most_rated (most reviewed)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# Trendyol Category Rankings API\n\nThis endpoint returns the top 100 ranked products for a specified category, organized in pages of 20 items. It requires a category identifier and allows selection between best-selling, most viewed, most favorited, or most reviewed ranking criteria. An optional gender filter can narrow down results for dual-gender categories like clothing and shoes.\n\n## Use cases\n\n- Track leading products within target product categories over time.\n- Identify trending items gaining position based on views and favorites.\n- Analyze price points and discounts among the top-selling category items.\n- Monitor customer review volumes and ratings for top-ranked competitors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/category-rankings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"82\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A category number such as 164462: the id on categories rows, the value_id of a category row in search_facets, or web_category_id in product_detail. In category_products give this, brand_id or both. |\n| `gender` | string | No | women or men. It matters only in categories that have both, such as clothing and shoes; leave it out there and you get the women's list. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `ranking_type` | string | No | Which list: best_seller (default), top_viewed, most_favourite (most saved) or most_rated (most reviewed). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_rankings\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.CXZJBs0x22sWdk3q8G2-9toI3BOeKZhtcv9e7YzUtwTWACCj9RE-lt-Me0sTkkwFHUmIAogXTXtuclVaWPxM6t88DVKa1b_O_25O9ZFX9EPn2YEB-u_uHWW0yHwWHL2L2c9Wg09efx0JCCfBXZblY4Le5...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"brand_id\": \"108614\",\n      \"brand_name\": \"Bianco Lucci\",\n      \"category_id\": \"82\",\n      \"category_name\": \"Giyim\",\n      \"collected_at\": \"2026-12-27T08:46:19+00:00\",\n      \"currency\": \"TRY\",\n      \"id\": \"1137687464\",\n      \"image_url\": \"https://cdn.dsmcdn.com/ty2004/prod/QC_ENRICHMENT/20261103/17/07db95f7-aa34-3f84-87c7-8fa3515c2386/1_org_zoom.jpg\",\n      \"image_urls\": [\n        \"https://cdn.dsmcdn.com/ty2004/prod/QC_ENRICHMENT/20261103/17/07db95f7-aa34-3f84-87c7-8fa3515c2386/1_org_zoom.jpg\"\n      ],\n      \"is_fast_delivery\": false,\n      \"is_free_shipping\": true,\n      \"is_in_stock\": true,\n      \"original_price\": 678.82,\n      \"platform\": \"trendyol\",\n      \"price\": 665.24,\n      \"rank\": 1,\n      \"ranking_type\": \"best_seller\",\n      \"rating_score\": 4.34,\n      \"review_count\": 172,\n      \"shop_id\": \"107584\",\n      \"title\": \"Kadın Siyah Bisiklet Yaka Dantel Kollu Oversize Pamuklu Bluz 1049 60286075\",\n      \"total_count\": 100,\n      \"url\": \"https://www.trendyol.com/bianco-lucci/kadin-siyah-bisiklet-yaka-dantel-kollu-oversize-pamuklu-bluz-1049-60286075-p-1137687464\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | The product's numerical position on the category ranking list. |\n| `results[].id` | The unique product identifier. |\n| `results[].title` | The full title of the product. |\n| `results[].brand_name` | The name of the product's brand. |\n| `results[].price` | The current selling price of the item. |\n| `results[].original_price` | The price prior to discount, present only when the item is discounted. |\n| `results[].rating_score` | The average customer rating score for the item. |\n| `results[].review_count` | The total number of customer reviews for the product. |\n| `results[].badges[]` | Badges highlighting product status, such as popular or rank increase indicators. |\n| `next_page_token` | The cursor string required to fetch the next page of results. |\n\n## Notes\n\n- Rankings are capped at 100 total products, delivered across 5 pages of 20 items each.\n- Pass next_page_token into page_token to retrieve subsequent pages until no token is returned.\n- In categories separated by gender such as apparel, omitting the gender parameter returns the women's list by default.\n- The original_price field is omitted from product objects that do not have an active discount.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/category-rankings",
+  "created_at": "2026-12-27T08:11:21.813Z"
+}

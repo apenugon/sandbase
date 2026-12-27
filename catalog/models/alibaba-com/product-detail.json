@@ -1,0 +1,59 @@
+{
+  "name": "alibaba-com/product-detail",
+  "display_name": "Alibaba.com Product Details",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Retrieve comprehensive product specifications, volume tiered pricing, supplier metrics, and SKU variations using an Alibaba.com product ID or URL.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.alibaba.com/product-detail/_1601725735477.html",
+        "description": "On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Product Details API\n\nThis endpoint returns full listing details for an individual Alibaba.com product, including pricing tiers, minimum order quantities, lead times, and SKU variations. It also provides the supplier profile, manufacturing certifications, and fulfillment metrics. Input requires a numeric product identifier or a product detail web link.\n\n## Use cases\n\n- Analyze wholesale quantity tiers and unit costs across global manufacturing suppliers.\n- Evaluate supplier reliability using on-time delivery rates, review counts, and factory inspection records.\n- Extract product dimensions, weight specifications, and package details to estimate freight logistics.\n- Audit available customization levels and production lead times for supply chain planning.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.alibaba.com/product-detail/_1601725735477.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"alibaba_intl\",\n  \"results\": {\n    \"attributes\": [\n      {\n        \"name\": \"Compatible Brand\",\n        \"value\": \"For Iphone\"\n      }\n    ],\n    \"category_id\": \"380230\",\n    \"category_ids\": [\n      \"44\"\n    ],\n    \"category_names\": [\n      \"Consumer Electronics\"\n    ],\n    \"certifications\": [\n      {\n        \"image_urls\": [\n          \"https://sc04.alicdn.com/kf/H54a0e78aceed48279094450b93b24863U.png\"\n        ],\n        \"name\": \"SVHC\",\n        \"number\": \"CANEC25029403502\",\n        \"owner_type\": \"Supplier-owned\",\n        \"type\": \"INSPECTION_REPORT\",\n        \"valid_period_label\": \"02/15/2026 - 10/30/2027\"\n      }\n    ],\n    \"collected_at\": \"2026-12-27T09:02:00+00:00\",\n    \"company_id\": \"236131232\",\n    \"currency\": \"USD\",\n    \"customization_options\": [\n      \"Minor customization\"\n    ],\n    \"description\": \"Shockproof Protection: Provides robust defense against drops and impacts.\\n\\nMagnetic Ring Compatibility: Securely attaches to magnetic chargers for convenient...\",\n    \"description_image_urls\": [\n      \"https://sc04.alicdn.com/kf/H95bbffec540a4030a94d7fcb8bd3ebe7U.jpg\"\n    ],\n    \"description_style\": \"structured\",\n    \"dispatch_days\": 7,\n    \"faqs\": [\n      {\n        \"answer\": \"a.Over 14 years of experience specializing in mobile phone accessories\\nb. Factory Direct Sales, Offering You More Competitive Prices  \\nc. Support for Amazon ...\",\n        \"question\": \"Why buy from Saiboro?\"\n      }\n    ],\n    \"has_fast_customization\": false,\n    \"has_sample\": false,\n    \"id\": \"1601725735477\",\n    \"image_urls\": [\n      \"https://sc04.alicdn.com/kf/Hdd66cc41eb35470793aa6199f90b9d57B.jpg\"\n    ],\n    \"is_tradable\": false,\n    \"lead_times\": [\n      {\n        \"days\": 7,\n        \"max_quantity\": 100,\n        \"min_quantity\": 1\n      }\n    ],\n    \"listed_at\": \"2026-03-25T00:00:00+00:00\",\n    \"main_video_id\": \"6000326660765\",\n    \"min_order_quantity\": 10,\n    \"package_size_label\": \"20X11X2 cm\",\n    \"package_weight_kg\": 0.1,\n    \"platform\": \"alibaba_intl\",\n    \"price\": 0.69,\n    \"price_label\": \"$0.69-0.77\",\n    \"price_max\": 0.77,\n    \"price_min\": 0.69,\n    \"price_tiers\": [\n      {\n        \"max_quantity\": 499,\n        \"min_quantity\": 10,\n        \"price\": 0.77,\n        \"price_label\": \"$0.77\"\n      }\n    ],\n    \"price_type\": \"tiered\",\n    \"rating\": 4.9,\n    \"rating_scale\": 5,\n    \"review_count\": 24,\n    \"sales_count\": 17856,\n    \"sales_count_label\": \"17856 sold\",\n    \"seller_id\": \"2500000568745\",\n    \"ship_from_country_code\": \"CN\",\n    \"ship_from_country_codes\": [\n      \"CN\"\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Full title of the product listing. |\n| `results.min_order_quantity` | Lowest unit volume required to place an order. |\n| `results.price_tiers[]` | Quantity ranges and their corresponding unit price values. |\n| `results.lead_times[]` | Expected fulfillment duration in days based on order quantity brackets. |\n| `results.skus[]` | Specific SKU variants along with their mapped option values. |\n| `results.variant_options[]` | Available variation categories such as color, package type, and model compatibility. |\n| `results.certifications[]` | Official inspection reports and regulatory standard certificates tied to the listing. |\n| `results.shop_name` | Official business name of the supplier or manufacturer. |\n| `results.shop_on_time_delivery_rate` | Percentage of past supplier dispatches executed within the stated timeline. |\n\n## Notes\n\n- The url parameter accepts a raw numeric product ID or a standard Alibaba.com product detail link.\n- Direct supplier contact channels are not included in the response.\n- Invalid URL structures or unsupported parameter tokens result in an immediate rejection.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/product-detail",
+  "created_at": "2026-12-27T08:40:29.914Z"
+}

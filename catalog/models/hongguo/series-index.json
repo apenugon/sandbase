@@ -1,0 +1,56 @@
+{
+  "name": "hongguo/series-index",
+  "display_name": "Hongguo Short Drama Series Index",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List all series on Hongguo with their identifiers, web links, and platform modification timestamps using cursor pagination.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/series-index"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Series Index API\n\nThis API returns the complete catalog of short drama series on Hongguo at 500 records per page. Requests require no parameters for the initial call and accept a page token to retrieve subsequent segments. Output rows provide series IDs, destination URLs, partition positions, and timestamp metadata.\n\n## Use cases\n\n- Build a local catalog database of every short drama listed on Hongguo.\n- Detect newly modified series by monitoring platform timestamp values.\n- Harvest direct detail page links to feed downstream metadata scrapers.\n- Measure the total size and partition structure of Hongguo drama inventory.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/series-index\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series_index\",\n  \"count\": 500,\n  \"next_page_token\": \"pt1.uPe9Mwvlulk0xJiSCM6v4bhBjhXdRmF3dZ3ek_uw6jgOIMUv1HV7p4yI4_5EJk9I4YoyVuk1_FKHqDBNk2-V2ck6ja5c1vBMiAt-s_K6bUv-UjMcP3XYlm6rRpfoyZrgxigj4QL15PGM7uMMWvaM3OKaa...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:40:21+00:00\",\n      \"id\": \"7619636995282701336\",\n      \"index_part\": 1,\n      \"index_part_count\": 32,\n      \"index_snapshot_at\": \"2026-12-24T13:23:28+00:00\",\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"updated_at\": \"2026-12-23T02:18:56+00:00\",\n      \"url\": \"https://hongguoduanju.com/detail?series_id=7619636995282701336\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of series entries returned in the current response page. |\n| `next_page_token` | The pagination token required to retrieve the next page of catalog entries. |\n| `pagination.has_more` | Indicates whether additional pages remain in the catalog. |\n| `results[].id` | The unique identifier of the short drama series. |\n| `results[].url` | The direct web address for the series detail page on Hongguo. |\n| `results[].updated_at` | The timestamp indicating when the platform last modified the series. |\n| `results[].index_part` | The partition index number containing the series record. |\n| `results[].index_part_count` | The total count of partitions that form the complete catalog snapshot. |\n| `results[].index_snapshot_at` | The timestamp when the current partition snapshot was taken. |\n\n## Notes\n\n- Omit page_token for the initial query, then supply the exact next_page_token value from the response to fetch subsequent pages.\n- Each call returns up to 500 series records.\n- Deduplicate records by series id, as records may repeat across daily snapshot transitions.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/series-index",
+  "created_at": "2026-12-27T07:57:50.038Z"
+}

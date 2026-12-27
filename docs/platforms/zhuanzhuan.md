@@ -1,0 +1,37 @@
+# Zhuanzhuan API: 21 endpoints with pricing and code examples
+
+Call 21 Zhuanzhuan endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`zhuanzhuan/bestsellers`](../models/zhuanzhuan/bestsellers.md) | Retrieve the top-selling product models over the trailing 30 days across categories on Zhuanzhuan, along with sub-rank identifiers and… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/categories`](../models/zhuanzhuan/categories.md) | List categories, brands, or device models across the Zhuanzhuan catalog based on the selected hierarchy level. | from $0.0045 per run, depending on parameters |
+| [`zhuanzhuan/gold-price`](../models/zhuanzhuan/gold-price.md) | Get the current gold trade-in valuation and approximately 30 days of daily historical rates from Zhuanzhuan. This endpoint requires no… | from $0.025001 per run, depending on parameters |
+| [`zhuanzhuan/item-detail`](../models/zhuanzhuan/item-detail.md) | Look up complete product specifications, pricing, seller statistics, and quality inspection reports for a Zhuanzhuan listing using an item… | from $0.025001 per run, depending on parameters |
+| [`zhuanzhuan/market-price`](../models/zhuanzhuan/market-price.md) | Look up second-hand market valuations, active listing ranges, and weekly pricing trends for a specific product model ID. | from $0.025001 per run, depending on parameters |
+| [`zhuanzhuan/model-deals`](../models/zhuanzhuan/model-deals.md) | List recent completed buyer transactions for a specific device model using its model identifier. Returns transaction amounts, hardware… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/model-reviews`](../models/zhuanzhuan/model-reviews.md) | Get buyer reviews and satisfaction ratings for a specific product model on Zhuanzhuan by model ID. | from $0.025001 per run, depending on parameters |
+| [`zhuanzhuan/new-arrivals`](../models/zhuanzhuan/new-arrivals.md) | List newly listed secondhand merchandise across Zhuanzhuan or within a specific category, returning item details, condition ratings, and… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/product-offers`](../models/zhuanzhuan/product-offers.md) | Look up and compare active listings of the same model on Zhuanzhuan using an item identifier or link. Returns up to ten comparable items… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/qc-records`](../models/zhuanzhuan/qc-records.md) | List recent quality check records and inspection outcomes for a specific device model using its model ID. | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/recycle-deals`](../models/zhuanzhuan/recycle-deals.md) | List recent trade-in transactions and seller reviews across Zhuanzhuan using pagination tokens. | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/recycle-market`](../models/zhuanzhuan/recycle-market.md) | List trade-in market valuations and demand metrics for device models ordered by popularity. Filter listings by category and brand… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/recycle-models`](../models/zhuanzhuan/recycle-models.md) | Search Zhuanzhuan's trade-in device catalog by keyword to retrieve matching device models, identifiers, and maximum trade-in quotes. | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/recycle-price-table`](../models/zhuanzhuan/recycle-price-table.md) | List trade-in valuation records for device models within a Zhuanzhuan product category. Filter by category ID or brand ID to inspect model… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/recycle-quote`](../models/zhuanzhuan/recycle-quote.md) | Look up trade-in valuation, price trends, configuration options, and recent completed transactions for a specific device model on… | from $0.025001 per run, depending on parameters |
+| [`zhuanzhuan/recycle-rankings`](../models/zhuanzhuan/recycle-rankings.md) | List popular trade-in device models and price-reducing defect rankings on Zhuanzhuan by board category. | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/reviews`](../models/zhuanzhuan/reviews.md) | List buyer reviews for a specific Zhuanzhuan item listing using an item URL or ID. Includes review text, ratings, tags, condition grades,… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/search`](../models/zhuanzhuan/search.md) | Search Zhuanzhuan's officially inspected listings by keyword, category, price range, and item condition. | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/seller-info`](../models/zhuanzhuan/seller-info.md) | Look up public profile metrics and account metadata for a Zhuanzhuan seller using a numeric seller ID or profile URL. Returns verification… | from $0.009 per run, depending on parameters |
+| [`zhuanzhuan/seller-items`](../models/zhuanzhuan/seller-items.md) | List inspected items currently listed for sale by a specific Zhuanzhuan seller. Accepts a seller ID or profile URL with optional price… | from $0.045 per run, depending on parameters |
+| [`zhuanzhuan/trending-searches`](../models/zhuanzhuan/trending-searches.md) | List ranked search box keywords and suggested terms for a specific Zhuanzhuan category. | from $0.0045 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "zhuanzhuan/bestsellers"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

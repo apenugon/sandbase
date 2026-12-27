@@ -1,0 +1,53 @@
+{
+  "name": "firecrawl/research-inspect",
+  "display_name": "Firecrawl Research Inspect",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Read a paper's metadata and abstract without retrieving full text.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/research-inspect"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "paperId"
+    ],
+    "properties": {
+      "paperId": {
+        "type": "string",
+        "example": "arxiv:1706.03762",
+        "description": "Indexed paperId returned by search. web: IDs cannot be inspected or read."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
+  },
+  "readme": "# Firecrawl Research Inspect API\n\nThe Firecrawl Research Inspect API returns canonical metadata and the abstract for an indexed research paper without fetching the full document text. It requires a single paper identifier, such as an arXiv ID or internal ID obtained from search results.\n\n## Use cases\n\n- Displaying paper summaries, publication dates, and author lists in an academic search dashboard.\n- Verifying a paper's category classifications before categorizing it in an internal library.\n- Previewing paper abstracts before deciding whether to extract full article contents.\n- Looking up canonical external identifiers, such as arXiv IDs, using an internal indexed paper ID.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/research-inspect\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"paperId\": \"arxiv:1706.03762\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `paperId` | string | Yes | Indexed paperId returned by search. web: IDs cannot be inspected or read. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"paper\": {\n    \"abstract\": \"The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best perfo...\",\n    \"authors\": \"Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin\",\n    \"categories\": [\n      \"cs.CL\"\n    ],\n    \"createdDate\": \"2017-06-12\",\n    \"ids\": {\n      \"arxiv\": [\n        \"1706.03762\"\n      ]\n    },\n    \"paperId\": \"8319239866974784291\",\n    \"title\": \"Attention Is All You Need\",\n    \"updateDate\": \"2023-08-03\"\n  },\n  \"success\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `paper.paperId` | The unique internal identifier assigned to the indexed paper. |\n| `paper.title` | The title of the academic paper. |\n| `paper.abstract` | The text of the paper's abstract. |\n| `paper.authors` | A comma-separated string listing the authors of the paper. |\n| `paper.categories[]` | Subject category codes assigned to the paper, such as arXiv classification tags. |\n| `paper.createdDate` | The initial publication date of the paper in YYYY-MM-DD format. |\n| `paper.updateDate` | The date when the paper record was last modified in YYYY-MM-DD format. |\n| `paper.ids.arxiv[]` | The external arXiv accession identifiers associated with the paper. |\n| `success` | A boolean indicating whether the metadata lookup completed successfully. |\n\n## Notes\n\n- The paperId parameter accepts indexed paper IDs or prefixed external IDs (such as arxiv:1706.03762), but IDs with the web: prefix cannot be inspected.\n- Use [firecrawl/research-search](/apis/firecrawl/research-search) to find valid paper IDs based on keyword queries.\n- If you need the full body text instead of just the abstract and metadata, use [firecrawl/research-read](/apis/firecrawl/research-read).\n- Data comes from Firecrawl Research and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/research-inspect",
+  "created_at": "2026-12-27T00:46:32.496Z"
+}

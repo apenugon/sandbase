@@ -1,0 +1,86 @@
+{
+  "name": "vk/video-search",
+  "display_name": "VK Video Search",
+  "type": "api",
+  "vendor": "VK",
+  "vendor_slug": "vk",
+  "description": "Search for videos on VK using text queries and retrieve video metadata, metrics, and owner details.",
+  "tags": [
+    "api",
+    "vk",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "vk",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/vk/video-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 10). Billed per block of 10 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "уроки гитары",
+        "description": "Specifies the search query for the video_search action. This parameter only searches videos; it does not perform general text searches across wall posts, groups, or user profiles."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 10) * 1.0)) / 10.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.024
+      },
+      {
+        "params": {
+          "limit": 10
+        },
+        "usd": 0.024
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.12
+      }
+    ]
+  },
+  "readme": "# VK Video Search API\n\nThis API queries VK's video library using a search keyword and returns matching video records. Each result contains video titles, descriptions, runtimes, viewer statistics, and URLs. It requires a search keyword and supports cursor-based pagination.\n\n## Use cases\n\n- Track video engagement metrics such as views, likes, and reposts for specific topics.\n- Monitor competitor video uploads and educational content across VK.\n- Gather video links and preview images for media monitoring dashboards.\n- Discover relevant video creators and communities based on topic keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/vk/video-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"уроки гитары\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies the search query for the video_search action. This parameter only searches videos; it does not perform general text searches across wall posts, groups, or user profiles. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 10). Billed per block of 10 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video_search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.YrHl0CGbaXUK1KYBdfilQmzD9Pm48UrTfBuy-XkoSKlNfstaP_KvLq6u5--MQZczfZDYQ8jRl25Rom6cX9QTblYMMxck_UvSYi_QTmUpx-Q0pSeh6HVFn6HPY1qSJ_cDcjsFIs-m8pv78k2OmtZX-FgCd...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"vk\",\n  \"results\": [\n    {\n      \"cover_image_url\": \"https://iv.okcdn.ru/getVideoPreview?id=3009706396385&idx=7&type=39&tkn=avK7VS7EaO9xK4NB_m-bglzA5VE&fn=vid_w\",\n      \"duration_sec\": 1076,\n      \"duration_seconds\": 1076,\n      \"id\": \"456241902\",\n      \"like_count\": 2642,\n      \"media_type\": \"video\",\n      \"owner_id\": \"-23832558\",\n      \"owner_url\": \"https://vk.com/club23832558\",\n      \"platform\": \"vk\",\n      \"posted_at\": \"2022-11-12T01:00:27+00:00\",\n      \"repost_count\": 1084,\n      \"text\": \"НАУЧУ ТЕБЯ ИГРАТЬ КЛАССНО: http://arslanmusic.ru/courses/guitarking/\\n\\nС этого выпуска для ВАС начинаю снимать Полный Курс Быстрого Обучения Игре на Гитаре с ...\",\n      \"title\": \"Уроки Гитары/ Уроки Игры на Гитаре - Быстрое Обучение Игре на ГИТАРЕ с Нуля [1 часть] (Постановка Рук) Уроки Игры на Гитаре Онлайн\",\n      \"url\": \"https://vk.com/video-23832558_456241902\",\n      \"view_count\": 380822\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the video. |\n| `results[].title` | Headline or title of the video. |\n| `results[].text` | Accompanying text description posted with the video. |\n| `results[].duration_seconds` | Total duration of the video expressed in seconds. |\n| `results[].view_count` | Total number of recorded views for the video. |\n| `results[].like_count` | Number of user likes received by the video. |\n| `results[].repost_count` | Number of times the video has been shared. |\n| `results[].owner_url` | Web address of the profile or community that uploaded the video. |\n| `results[].url` | Direct web link to watch the video on VK. |\n| `next_page_token` | Pagination token used to request the subsequent page of video results. |\n\n## Notes\n\n- The keyword parameter only queries video content, excluding general wall posts, profiles, and communities.\n- The limit parameter controls row count per response, accepting values from 1 to 50 with a default of 10.\n- Pass the next_page_token into the page_token field of subsequent requests to view additional pages.\n- Each page token remains active for 24 hours and will be absent on the final page of results.\n\n## Pricing\n\n$0.024 per block of 10 rows: the default 10 rows cost $0.024, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/vk/video-search",
+  "created_at": "2026-12-27T08:18:52.152Z"
+}

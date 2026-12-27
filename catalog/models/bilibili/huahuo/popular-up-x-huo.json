@@ -1,0 +1,67 @@
+{
+  "name": "bilibili/huahuo/popular-up-x-huo",
+  "display_name": "Bilibili X-Huo Creator Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve Bilibili X-Huo creator rankings and commercial performance metrics by industry ID and evaluation period.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/popular-up-x-huo"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "x_huo_industry_id"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "title": "Page",
+        "example": 1,
+        "description": "Page."
+      },
+      "rank_date": {
+        "type": "string",
+        "title": "Rank Date",
+        "description": "Rank date."
+      },
+      "rank_date_type": {
+        "type": "integer",
+        "title": "Rank Date Type",
+        "example": 1,
+        "description": "Rank date type."
+      },
+      "x_huo_industry_id": {
+        "type": "integer",
+        "title": "X Huo Industry Id",
+        "example": 1,
+        "description": "X huo industry id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili X-Huo Creator Rankings API\n\nThis endpoint returns creator rankings, audience metrics, content tags, and commercial collaboration rates for Bilibili creators. It requires an industry identifier and accepts parameters for ranking interval, target period, and page number.\n\n## Use cases\n\n- Identify high-performing video creators within specific commercial industry sectors.\n- Evaluate commercial rates and estimated CPM ranges across ranked creator profiles.\n- Benchmark creator follower counts and content category tags across top accounts.\n- Track monthly or quarterly ranking shifts across industry categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/popular-up-x-huo\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"x_huo_industry_id\": 1}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `x_huo_industry_id` | integer | Yes | X huo industry id. |\n| `rank_date_type` | integer | No | Rank date type. |\n| `rank_date` | string | No | Rank date. |\n| `page` | integer | No | Page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"cpm_median\": \"10-50\",\n      \"face\": \"https://i2.hdslb.com/bfs/face/f917e85ab03124c6bb4381ecb3be0e6e01b0306e.jpg\",\n      \"fans_num\": 75582,\n      \"gender\": 0,\n      \"is_collected\": 0,\n      \"is_mcn_upper\": 0,\n      \"log_date\": null,\n      \"mapping_id\": 128806,\n      \"mcn_id\": 207450595,\n      \"nickname\": \"鱼羊阿\",\n      \"partition_name\": \"科技\",\n      \"pay_cost_median\": \"50-100\",\n      \"price_infos\": [\n        {\n          \"cooperation_type\": 2,\n          \"cooperation_type_desc\": \"定制视频\",\n          \"creative_skill\": [],\n          \"custom_creative_skill\": \"\",\n          \"custom_include_content\": \"\",\n          \"custom_right_desc\": \"\",\n          \"discount_price\": 6000.0,\n          \"discount_rate\": 1.0,\n          \"huahuo_plus_cur_price\": 300.0,\n          \"huahuo_plus_original_price\": 300.0,\n          \"include_content\": [],\n          \"is_selected\": 0,\n          \"platform_price\": 6000.0,\n          \"price_control_status\": 1,\n          \"price_right\": [\n            \"show_in_video_first_1p3\"\n          ]\n        }\n      ],\n      \"ranking\": 1,\n      \"ratio\": 98.4,\n      \"representative_cover\": \"http://i2.hdslb.com/bfs/archive/e2c54fb199d35e94b001bc0c00677dc977e4a526.jpg\",\n      \"state_types\": [\n        4\n      ],\n      \"tags\": [\n        \"游戏攻略\"\n      ],\n      \"upper_mid\": 328419674,\n      \"upper_type\": 3\n    }\n  ],\n  \"page\": 1,\n  \"total\": 50\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].ranking` | Numerical rank position within the selected industry and period. |\n| `data[].upper_mid` | Unique numerical identifier for the Bilibili creator account. |\n| `data[].nickname` | Display username of the creator. |\n| `data[].fans_num` | Total number of followers subscribed to the creator. |\n| `data[].partition_name` | Primary content category or channel assigned to the creator. |\n| `data[].cpm_median` | Median cost-per-mille range for advertising placements. |\n| `data[].ratio` | Influence or industry relevance score. |\n| `data[].tags` | List of content topic tags associated with the creator. |\n| `data[].price_infos[].platform_price` | Listed base platform rate for a specific cooperation format. |\n| `total` | Total number of creator records matching the query criteria across all pages. |\n\n## Notes\n\n- The x_huo_industry_id parameter is required; select second-level industry IDs when available.\n- Set rank_date_type to 1 for monthly rankings or 2 for quarterly rankings.\n- Pass rank_date in YYYY-MM format, or omit it to default to the latest completed period.\n- Use page for 1-based pagination through the result set.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/popular-up-x-huo",
+  "created_at": "2026-12-27T04:19:03.614Z"
+}

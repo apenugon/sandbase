@@ -1,0 +1,59 @@
+{
+  "name": "deviantart/artwork-detail",
+  "display_name": "DeviantArt Artwork Details",
+  "type": "api",
+  "vendor": "DeviantArt",
+  "vendor_slug": "deviantart",
+  "description": "Get detailed metadata, media links, artist information, and engagement counts for a DeviantArt artwork using its web address.",
+  "tags": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/deviantart/artwork-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.deviantart.com/yuumei/art/Star-Projector-Kickstarter-now-live%21-1322836704",
+        "description": "A DeviantArt artwork link such as https://www.deviantart.com/yuumei/art/Star-Projector-Kickstarter-now-live%21-1322836704 (the page address contains /art/). Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003605)",
+    "formula_variables": [],
+    "reference_price": 0.003605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003605
+      }
+    ]
+  },
+  "readme": "# DeviantArt Artwork Details API\n\nThis endpoint retrieves submission data for a single DeviantArt post. Returned data includes image dimensions, direct media links, artist profile details, content maturity ratings, and metrics such as views and favorites. The request requires a valid DeviantArt artwork URL containing '/art/' in the path.\n\n## Use cases\n\n- Extract image URLs and dimension specifications for digital asset indexing.\n- Monitor engagement metrics such as view, favorite, and comment counts on specific pieces.\n- Filter visual content into databases according to maturity ratings and tags.\n- Retrieve artist usernames and profile URLs for creator discovery tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/deviantart/artwork-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.deviantart.com/yuumei/art/Star-Projector-Kickstarter-now-live%21-1322836704\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A DeviantArt artwork link such as https://www.deviantart.com/yuumei/art/Star-Projector-Kickstarter-now-live%21-1322836704 (the page address contains /art/). Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artwork_detail\",\n  \"platform\": \"deviantart\",\n  \"results\": {\n    \"author_url\": \"https://www.deviantart.com/yuumei\",\n    \"author_username\": \"yuumei\",\n    \"collected_at\": \"2026-12-27T09:03:28+00:00\",\n    \"comment_count\": 20,\n    \"content_rating\": \"nonadult\",\n    \"download_count\": 15,\n    \"height\": 1095,\n    \"id\": \"1322836704\",\n    \"image_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/454c2ed9-5cc2-484f-8449-167203bd7623/dlvkzc0-39f6cc21-7be0-450a-9b2f-b7fcff50fbc7.jpg/v1/fill/w_730...\",\n    \"like_count\": 458,\n    \"platform\": \"deviantart\",\n    \"published_at\": \"2026-04-17T11:27:35-07:00\",\n    \"tags\": [\n      \"magic\"\n    ],\n    \"thumbnail_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/454c2ed9-5cc2-484f-8449-167203bd7623/dlvkzc0-39f6cc21-7be0-450a-9b2f-b7fcff50fbc7.jpg/v1/fit/w_300,...\",\n    \"title\": \"Star Projector Kickstarter now live!\",\n    \"url\": \"https://www.deviantart.com/yuumei/art/Star-Projector-Kickstarter-now-live%21-1322836704\",\n    \"view_count\": 91033,\n    \"width\": 730\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier of the submission. |\n| `results.title` | Title assigned to the artwork. |\n| `results.author_username` | Username of the artist who posted the piece. |\n| `results.image_url` | Direct URL to the full-size image file. |\n| `results.content_rating` | Maturity classification flag, returned as nonadult or adult. |\n| `results.tags[]` | Tag keyword attached to the artwork post. |\n| `results.view_count` | Total view count accumulated by the submission. |\n| `results.like_count` | Total number of favorites or likes recorded for the piece. |\n\n## Notes\n\n- The input url must be a valid DeviantArt page link containing '/art/' in the address.\n- Optional properties such as the description and author avatar URL only appear when visible on the source page.\n- Image width and height represent the pixel dimensions of the main visual asset.\n\n## Pricing\n\n$0.003605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/deviantart/artwork-detail",
+  "created_at": "2026-12-27T08:48:29.376Z"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "mastodon/posts-batch",
+  "display_name": "Mastodon Posts by ID",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Retrieve full post details, engagement statistics, and author information for up to 20 Mastodon post IDs from a specific server instance.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/posts-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_ids"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Mastodon server the post IDs belong to, such as mastodon.social (default). IDs differ between servers."
+      },
+      "post_ids": {
+        "type": "string",
+        "description": "1 to 20 numeric post IDs, as an array or separated by commas."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005021)",
+    "formula_variables": [],
+    "reference_price": 0.005021,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005021
+      }
+    ]
+  },
+  "readme": "# Mastodon Posts by ID API\n\nThis endpoint returns post data including text content, author profiles, and interaction metrics such as likes and boosts. It requires 1 to 20 numeric post IDs and accepts an optional server instance domain. Results reflect the data stored on the designated Mastodon server.\n\n## Use cases\n\n- Retrieve current engagement statistics such as likes, replies, and reblogs for specific posts.\n- Display embedded post content and author metadata in external dashboards.\n- Audit stored post references to verify visibility status and content sensitivity flags.\n- Extract mentioned accounts and hashtags from a selected set of statuses.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/posts-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_ids\": \"117711464952153091\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_ids` | string | Yes | 1 to 20 numeric post IDs, as an array or separated by commas. |\n| `instance` | string | No | Mastodon server the post IDs belong to, such as mastodon.social (default). IDs differ between servers. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"posts_batch\",\n  \"count\": 1,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png\",\n      \"author_id\": \"13179\",\n      \"author_name\": \"Mastodon\",\n      \"author_url\": \"https://mastodon.social/@Mastodon\",\n      \"author_username\": \"Mastodon\",\n      \"comment_count\": 32,\n      \"hashtags\": [],\n      \"id\": \"117711464952153091\",\n      \"instance\": \"mastodon.social\",\n      \"is_nsfw\": false,\n      \"is_reblog\": false,\n      \"is_reply\": false,\n      \"language\": \"en\",\n      \"like_count\": 1186,\n      \"mentions\": [\n        {\n          \"acct\": \"EUCommission@ec.social-network.europa.eu\",\n          \"id\": \"112451713680179619\",\n          \"url\": \"https://ec.social-network.europa.eu/@EUCommission\"\n        }\n      ],\n      \"platform\": \"mastodon\",\n      \"posted_at\": \"2026-12-01T14:13:33+00:00\",\n      \"quote_count\": 17,\n      \"reblog_count\": 1082,\n      \"text\": \"The @EUCommission has proposed the KIDS Act, a law meant to protect young people from harmful social media platforms. In practice it will fall short of that ...\",\n      \"url\": \"https://mastodon.social/@Mastodon/117711464952153091\",\n      \"visibility\": \"public\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of posts returned in the current response. |\n| `results[].id` | The unique numeric identifier of the post on the queried instance. |\n| `results[].author_username` | The username of the account that authored the post. |\n| `results[].text` | The plain text body of the post. |\n| `results[].like_count` | The total number of favorites or likes the post has received. |\n| `results[].reblog_count` | The number of times the post has been reblogged or boosted. |\n| `results[].comment_count` | The total number of direct replies to the post. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the post appeared. |\n| `results[].mentions[].acct` | The username or federated account handle of a user tagged in the post. |\n\n## Notes\n\n- Accepts 1 to 20 post IDs as an array or as a comma-separated string.\n- Post IDs are specific to each instance; the query defaults to mastodon.social if no instance is specified.\n- The limit parameter caps the maximum count of returned results in the response.\n\n## Pricing\n\n$0.005021 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/posts-batch",
+  "created_at": "2026-12-27T08:57:23.532Z"
+}

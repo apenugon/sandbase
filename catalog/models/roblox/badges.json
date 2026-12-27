@@ -1,0 +1,69 @@
+{
+  "name": "roblox/badges",
+  "display_name": "Roblox Badges",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Which badges a Roblox game awards and how many players earned each, as a proxy for player progress and engagement.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/badges"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Experience link such as https://www.roblox.com/games/920587237/Adopt-Me. Pass exactly one of universe_id, place_id or url."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Badges per page; defaults to 25."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page."
+      },
+      "place_id": {
+        "type": "number",
+        "example": 920587237,
+        "description": "Place id, the number in roblox.com/games/<place id>/<name>."
+      },
+      "universe_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Universe id, as returned by charts and search."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Badges API\n\nThis API returns the list of badges configured for a Roblox experience along with award statistics such as all-time completions, daily completions, and win-rate rarity. Requests require exactly one identifier: a universe ID, a place ID, or an experience URL. Results can be paginated up to 100 badges per page.\n\n## Use cases\n\n- Analyze player progression milestones by tracking all-time completion counts across game achievements.\n- Measure recent player activity and retention by monitoring badges awarded over the past 24 hours.\n- Audit an experience's active badge catalog to verify which achievements are currently enabled.\n- Compare difficulty curves across experiences by evaluating badge win-rate percentages.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/badges\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": 920587237}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page. |\n| `limit` | number | No | Badges per page; defaults to 25. |\n| `place_id` | number | No | Place id, the number in roblox.com/games/<place id>/<name>. |\n| `universe_id` | number | No | Universe id, as returned by charts and search. |\n| `url` | string | No | Experience link such as https://www.roblox.com/games/920587237/Adopt-Me. Pass exactly one of universe_id, place_id or url. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"experience_name\": \"[🎄] Adopt Me!\",\n  \"has_more\": true,\n  \"next_cursor\": \"eyJrZXkiOiJpZF8ycXpCOGRWTnpVSFZET21GRHp3QUFBWThfcHMycHp3QUFxQ2FTbEFiVSIsInNvcnRPcmRlciI6IkFzYyIsInBhZ2luZ0RpcmVjdGlvbiI6IkZvcndhcmQiLCJwYWdlTnVtYmVyIjoyLCJka...\",\n  \"observed_at_ms\": 1798333080671,\n  \"records\": [\n    {\n      \"awarded_count\": 1571114,\n      \"awarded_past_day\": 111,\n      \"created\": \"2018-10-17T12:43:51.29+00:00\",\n      \"description\": \"You managed to conquer the hardest obby in all of Adopt Me, very well done!\",\n      \"enabled\": true,\n      \"icon_image_id\": 2494940857,\n      \"id\": 2124439922,\n      \"name\": \"Tiny Isles\",\n      \"updated\": \"2018-10-17T12:43:51.29+00:00\",\n      \"url\": \"https://www.roblox.com/badges/2124439922\",\n      \"win_rate_percent\": 0\n    }\n  ],\n  \"universe_id\": 383310974\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `experience_name` | The display name of the target Roblox experience. |\n| `universe_id` | The unique numerical universe identifier for the experience. |\n| `has_more` | Indicates whether additional pages of badge records are available. |\n| `next_cursor` | The pagination token to supply in the cursor parameter for the subsequent page request. |\n| `records[].id` | The unique numerical identifier for the badge. |\n| `records[].name` | The display title of the badge. |\n| `records[].enabled` | Whether the badge is currently active and can be earned by players. |\n| `records[].awarded_count` | Total all-time number of times this badge has been awarded. |\n| `records[].awarded_past_day` | The number of times players earned this badge in the preceding 24 hours. |\n| `records[].win_rate_percent` | Roblox's calculated win-rate percentage indicating the badge's rarity. |\n\n## Notes\n\n- You must pass exactly one identifier per request: place_id, universe_id, or url.\n- Page size is controlled by the limit parameter (defaults to 25, up to 100), and subsequent pages are fetched by passing next_cursor into cursor.\n- To retrieve general metadata for an experience or its monetization passes, use [roblox/experience](/apis/roblox/experience) or [roblox/game-passes](/apis/roblox/game-passes).\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/badges",
+  "created_at": "2026-12-27T00:29:33.514Z"
+}

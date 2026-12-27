@@ -1,0 +1,21 @@
+# SEEK API: 5 endpoints with pricing and code examples
+
+Call 5 SEEK endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`seek/company`](../models/seek/company.md) | Look up an employer profile on SEEK using a company identifier or page URL to retrieve company size, industry, review ratings, and… | from $0.001 per run, depending on parameters |
+| [`seek/company-jobs`](../models/seek/company-jobs.md) | List active job openings for a specific employer on SEEK using their numeric advertiser ID. Retrieve position details, compensation… | from $0.00575 per run, depending on parameters |
+| [`seek/company-reviews`](../models/seek/company-reviews.md) | List employee reviews, overall ratings, pros, and cons for an employer using its SEEK profile identifier or company URL. | from $0.013437 per run, depending on parameters |
+| [`seek/job-detail`](../models/seek/job-detail.md) | Look up detailed information for a single job posting on SEEK, Jobstreet, or JobsDB using its URL or job ID. | from $0.001 per run, depending on parameters |
+| [`seek/search`](../models/seek/search.md) | Search job listings across supported SEEK regional markets using keywords and location filters. Returns posting details, compensation… | from $0.002084 to $0.02084 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "seek/company", "company_id": "432303"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

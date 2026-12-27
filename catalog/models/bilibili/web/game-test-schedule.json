@@ -1,0 +1,54 @@
+{
+  "name": "bilibili/web/game-test-schedule",
+  "display_name": "Bilibili Game Test Schedule",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List upcoming game testing dates, testing phases, and game metadata using pagination parameters.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/game-test-schedule"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_num": {
+        "type": "integer",
+        "title": "Page Num",
+        "example": 1,
+        "description": "One-based page number"
+      },
+      "page_size": {
+        "type": "integer",
+        "title": "Page Size",
+        "example": 20,
+        "description": "Items per page"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Test Schedule API\n\nRetrieve a paginated schedule of upcoming video game tests on Bilibili, including test types and launch timestamps. The endpoint accepts a page number and page size to navigate through scheduled events. Each entry supplies game titles, developer and operator details, user ratings, and associated tags.\n\n## Use cases\n\n- Track scheduled open or closed beta testing windows for mobile and PC games.\n- Populate a gaming calendar with upcoming public testing launch dates.\n- Analyze developer and operator activity across upcoming gaming titles.\n- Monitor user review scores and genre classifications for titles entering testing phases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/game-test-schedule\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_num` | integer | No | One-based page number |\n| `page_size` | integer | No | Items per page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": [\n    {\n      \"android_book_link\": \"\",\n      \"android_game_status\": 1,\n      \"android_game_version\": \"\",\n      \"android_latest_update_time\": \"\",\n      \"android_pkg_name\": \"\",\n      \"android_sign\": \"\",\n      \"authority\": \"https://app.biligame.com/access_detail?id=120985\",\n      \"button_link\": \"\",\n      \"button_status\": 1,\n      \"category\": {\n        \"name\": \"模拟经营\",\n        \"tag_id\": \"101492584663127463\"\n      },\n      \"category_name\": \"模拟经营\",\n      \"developer_name\": \"鹿鸣游戏\",\n      \"download_status\": 1,\n      \"establisher_name\": \"深圳雷霆信息技术有限公司\",\n      \"expanded_name\": \"\",\n      \"game_base_id\": 120985,\n      \"game_desc\": \"公测定档12月29日！入宫首月领500抽！ \\n原班人马代言！甄上瘾的宫廷模拟经营！\\n\\n全新正版授权的宫廷模拟经营手游《甄嬛传》，你可以选择重走甄嬛的晋升路，组建后宫人脉群、拉拢各方势力、打造专属宫廷造型，亲手改写自己的宫斗剧本；也可以选择后宫的另一种活法，经营御膳舫、太医院甚至是种田，开创宫里事业，享受轻松经营的...\",\n      \"game_detail_link\": \"https://www.biligame.com/detail/?id=120985&sourceType=adPut&sourceFrom=1112\",\n      \"game_name\": \"甄嬛传\",\n      \"game_name_v2\": \"甄嬛传\",\n      \"grade\": 4.9,\n      \"icon\": \"//i0.hdslb.com/bfs/game/0c41e51f62a5131c9d5ab463c520ad91073ab43c.jpg\",\n      \"ios_book_link\": \"\",\n      \"ios_game_status\": 0,\n      \"ios_game_version\": \"\",\n      \"ios_latest_update_time\": \"\",\n      \"is_android_book\": false,\n      \"is_android_online\": true,\n      \"is_ios_online\": true,\n      \"is_pay_game\": false,\n      \"is_pc_online\": true,\n      \"is_precise_time\": 2,\n      \"is_show_pc_sub_title\": 0,\n      \"operator_name\": \"雷霆游戏\",\n      \"pc_background\": \"//i0.hdslb.com/bfs/game/0885390d07dd8f82555c68fbe14c5e1f3499b70d.jpg\",\n      \"pc_book_link\": \"\",\n      \"pc_download_link\": \"\",\n      \"pc_download_link2\": \"\",\n      \"pc_game_status\": 0,\n      \"pc_logo\": \"//i0.hdslb.com/bfs/game/ac01fd3cfc5af903acf20bbcc53ad5a554e1be62.png\"\n    }\n  ],\n  \"message\": \"成功\",\n  \"request_id\": \"082747fde230422d8024e4dd0be43c45\",\n  \"ts\": 1798346886400\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].game_base_id` | Unique numeric identifier for the game. |\n| `data[].game_name` | Title of the game scheduled for testing. |\n| `data[].start_test_time` | Unix millisecond timestamp indicating when the test begins. |\n| `data[].start_test_type` | Phase or type of the test, such as an open beta. |\n| `data[].category_name` | Primary genre classification of the game. |\n| `data[].developer_name` | Company or studio that developed the game. |\n| `data[].operator_name` | Operating or distributing entity for the game. |\n| `data[].grade` | Average user review score for the title. |\n| `data[].tag_names[]` | Descriptive keyword label applied to the game. |\n\n## Notes\n\n- Pagination uses one-based indexing via the page_num parameter.\n- The page_size parameter determines the maximum number of titles returned per request.\n- Time values like start_test_time and ts are formatted as Unix millisecond timestamps.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/game-test-schedule",
+  "created_at": "2026-12-27T04:19:39.18Z"
+}

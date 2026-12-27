@@ -1,0 +1,21 @@
+# Amazon Germany API: 5 endpoints with pricing and code examples
+
+Call 5 Amazon Germany endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`amazon-de/offers`](../models/amazon-de/offers.md) | You need who sells and ships an ASIN and at what displayed price; the seller set depends on the delivery location amazon.de derives from… | about $0.01 per call |
+| [`amazon-de/product`](../models/amazon-de/product.md) | You have an ASIN or an amazon.de product URL and need the visible listing facts in one call. | about $0.01 per call |
+| [`amazon-de/search`](../models/amazon-de/search.md) | You need ASINs for a keyword; then call product or offers on a result. | about $0.01 per call |
+| [`amazon-de/suggestions`](../models/amazon-de/suggestions.md) | You want the storefront's own query completions for a partial keyword before searching. | about $0.01 per call |
+| [`amazon-de/variations`](../models/amazon-de/variations.md) | You need the colour/size/style siblings of an ASIN; call product on a sibling for its price and stock. | about $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "amazon-de/offers", "asin": "B07CNDW1TW"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

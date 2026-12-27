@@ -1,0 +1,59 @@
+{
+  "name": "dianping/shop-detail",
+  "display_name": "Dianping Shop Details",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "Retrieve comprehensive shop profile data, ratings, business hours, and popular dishes from Dianping using a shop URL or identifier.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/shop-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.dianping.com/shop/57770318",
+        "description": "On shop_detail: a shop ID such as 57770318 or a shop link such as https://www.dianping.com/shop/57770318. On note_detail: a note ID (digits) or a note link such as https://m.dianping.com/discovery/2414585861. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Dianping Shop Details API\n\nThis endpoint extracts full profile details for a specific Dianping business listing. It returns ratings, category labels, location coordinates, operating hours, and top dish recommendations. Queries accept either a direct Dianping shop URL or a numerical shop identifier.\n\n## Use cases\n\n- Extract structured business information and operating hours for local commercial venues.\n- Track customer review scores across categories like taste, environment, and service.\n- Gather top-rated dish recommendations and menu photos for restaurant analysis.\n- Map store locations using geographic coordinates in the GCJ-02 format.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/shop-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.dianping.com/shop/57770318\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On shop_detail: a shop ID such as 57770318 or a shop link such as https://www.dianping.com/shop/57770318. On note_detail: a note ID (digits) or a note link such as https://m.dianping.com/discovery/2414585861. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_detail\",\n  \"platform\": \"dianping\",\n  \"results\": {\n    \"address_label\": \"李纲中路2******\",\n    \"avg_price\": 26,\n    \"avg_price_label\": \"¥26/人\",\n    \"branch_count\": 0,\n    \"branch_shop_ids\": [],\n    \"business_status_label\": \"营业中\",\n    \"category\": \"快餐简餐\",\n    \"category_id\": \"210\",\n    \"city_id\": \"1004\",\n    \"collected_at\": \"2026-12-27T08:38:26+00:00\",\n    \"currency\": \"CNY\",\n    \"deal_count\": 2,\n    \"detail_source\": \"dianping_page\",\n    \"full_name\": \"阿东永安粿条\",\n    \"has_deals\": true,\n    \"has_queue\": false,\n    \"has_takeaway\": true,\n    \"id\": \"57770318\",\n    \"image_url\": \"http://p0.meituan.net/biztone/741b66cd9f7ab02003fe4db6c4d5d1f5390596.jpg%40750w_1e_1l%7Cwatermark%3D0.webp\",\n    \"latitude\": 26.393961,\n    \"longitude\": 117.791512,\n    \"menu_image_count\": 7,\n    \"menu_image_urls\": [\n      \"https://p0.meituan.net/ugcshaitu/78299b4763b5106cbfea68587e4170b9741379.jpg\"\n    ],\n    \"name\": \"阿东永安粿条\",\n    \"neighborhood\": \"金鼎城/步行街\",\n    \"opening_hours_label\": \"周一至周日\\n07:30-03:00\",\n    \"phone_label\": \"13*****\",\n    \"phones\": [],\n    \"photo_count\": 1260,\n    \"photo_count_label\": \"1260\",\n    \"platform\": \"dianping\",\n    \"rank_label\": \"2026年上榜餐厅\",\n    \"rating\": 4,\n    \"rating_categories\": [\n      {\n        \"name\": \"口味\",\n        \"rating\": 4\n      }\n    ],\n    \"rating_scale\": 5,\n    \"rating_star_label\": \"4星\",\n    \"recommended_dish_count\": 93,\n    \"recommended_dishes\": [\n      {\n        \"dish_id\": \"658682733\",\n        \"image_url\": \"https://qcloud.dpfile.com/pc/F5n_0yfIqXrtqJCdHbBlOoaXK-c8BbeewyJ_h3z-5TGFff-3Vpg1uQyjg14tVv6erN2OTQBCkke2ZGfpZ5SDFFEuLYk00OmSS1IdNpm8K8sG4JN9RIm2mTKcbLtc2o2v...\",\n        \"name\": \"活肉\",\n        \"recommend_count\": 18\n      }\n    ],\n    \"url\": \"https://www.dianping.com/shop/57770318\",\n    \"video_count\": 228\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique identifier of the Dianping shop. |\n| `results.name` | The primary business name displayed on the shop listing. |\n| `results.category` | The primary business category classification assigned to the venue. |\n| `results.rating` | The overall customer rating score out of five. |\n| `results.rating_categories[]` | Category-specific review scores covering aspects like taste, environment, and service. |\n| `results.avg_price` | The estimated average spend per customer in Chinese Yuan. |\n| `results.latitude` | The latitude coordinate of the shop location based on the GCJ-02 coordinate system. |\n| `results.longitude` | The longitude coordinate of the shop location based on the GCJ-02 coordinate system. |\n| `results.recommended_dishes[]` | Top recommended menu items including dish names, IDs, recommendation counts, and images. |\n| `results.detail_source` | The origin of the detail data, indicating whether it came from Dianping or Meituan. |\n\n## Notes\n\n- Accepts a shop ID string or full URL from dianping.com desktop or mobile links.\n- Visitor views contain partially masked phone numbers and street addresses.\n- Closed locations return missing rating and pricing data, and individual user reviews are not provided.\n- Hotels sourced from must_stay_list do not have standard shop pages and return empty results.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/shop-detail",
+  "created_at": "2026-12-27T07:16:30.596Z"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "threads/web/search-profiles-v2",
+  "display_name": "Threads Profile Search",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Search Threads profiles by keyword. Returns matching user accounts with their profile identifiers, display names, verification status, and avatar image URLs.",
+  "tags": [
+    "api",
+    "threads"
+  ],
+  "capabilities": [
+    "api",
+    "threads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/web/search-profiles-v2"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query",
+        "example": "jlo",
+        "description": "Search query"
+      },
+      "end_cursor": {
+        "type": "string",
+        "title": "End Cursor",
+        "description": "Pagination cursor"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.004
+  },
+  "readme": "# Threads Profile Search API\n\nThis endpoint returns Threads user profiles matching a search query. It provides core profile metadata such as usernames, display names, account identifiers, and profile image URLs. Pagination allows browsing through matching profiles using an optional cursor.\n\n## Use cases\n\n- Find creator, celebrity, or brand profiles on Threads by keyword.\n- Verify account handles and official verification marks for specific names.\n- Power user search interfaces inside social discovery tools.\n- Retrieve unique account identifiers required for subsequent profile data requests.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/web/search-profiles-v2\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"jlo\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Search query |\n| `end_cursor` | string | No | Pagination cursor |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"has_more\": false,\n  \"next_cursor\": null,\n  \"results\": [\n    {\n      \"full_name\": \"Jennifer Lopez\",\n      \"has_onboarded_to_text_post_app\": true,\n      \"id\": \"63166822761\",\n      \"is_verified\": true,\n      \"pk\": \"63166822761\",\n      \"profile_pic_url\": \"https://scontent-ord5-1.cdninstagram.com/v/t51.82787-19/941023665_17994209871110762_8238617066467863235_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=ur...\",\n      \"username\": \"jlo\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `has_more` | Indicates whether additional pages of matching profiles are available. |\n| `next_cursor` | Cursor value to supply on the next request to fetch the next page, or null on the final page. |\n| `results[]` | List of user profiles matching the search criteria. |\n| `results[].id` | Unique numeric identifier for the account as a string. |\n| `results[].pk` | Primary key identifier for the user account. |\n| `results[].username` | Unique account handle on Threads. |\n| `results[].full_name` | Display name configured on the user profile. |\n| `results[].is_verified` | Indicates whether the account has a verified badge. |\n| `results[].profile_pic_url` | Direct URL to the account avatar image. |\n\n## Notes\n\n- Omit end_cursor on the initial request, then pass the next_cursor value from the previous page to advance pagination.\n- Each page yields up to 20 deduplicated profiles.\n- Pagination results remain valid for one hour before a new search query is required.\n\n## Pricing\n\n$0.004 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/web/search-profiles-v2",
+  "created_at": "2026-12-27T04:35:29.535Z"
+}

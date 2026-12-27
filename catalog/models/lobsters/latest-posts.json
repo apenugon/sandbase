@@ -1,0 +1,56 @@
+{
+  "name": "lobsters/latest-posts",
+  "display_name": "Lobsters Latest Posts",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "List recent story submissions from the Lobsters newest feed in chronological site order using optional pagination tokens.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/latest-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token for trending, latest_posts and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping tag the same on tag_posts. Pages hold up to 25 stories and each is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Lobsters Latest Posts API\n\nThis endpoint returns recent submissions from the Lobsters newest page, returning 25 stories per call. Each entry includes submission titles, external links, discussion URLs, net votes, comments count, submitter usernames, and topic tags. The first call accepts an empty object, and subsequent calls use a page token to load older stories.\n\n## Use cases\n\n- Monitor fresh developer discussions and link submissions in real time.\n- Archive newly posted software engineering articles and associated metadata.\n- Aggregate external engineering blog links into an automated reading list.\n- Track submission frequency across specific topic tags as posts appear.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/latest-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token for trending, latest_posts and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping tag the same on tag_posts. Pages hold up to 25 stories and each is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"latest_posts\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.vrEL95k5GpnstynsyyZ_C85AkaOenOGv6LU9Ier6WnCGaP5-OF_Kl6K-6ZHnBuCFc2_eEs4VXxlR7mMbsJtAicuFyIhlVacpkxO-oBX2zOrPSK-F2lmwDibKoClotdmJHcoYWXQeHpcQO0za00kGVJk_6...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lobsters\",\n  \"results\": [\n    {\n      \"author_username\": \"herabit\",\n      \"collected_at\": \"2026-12-27T08:40:50+00:00\",\n      \"comment_count\": 0,\n      \"id\": \"e7py4w\",\n      \"links\": [\n        \"https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/\"\n      ],\n      \"platform\": \"lobsters\",\n      \"posted_at\": \"2026-12-27T08:19:01+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"ai\"\n      ],\n      \"title\": \"Rust’s LLM policy doesn’t work\",\n      \"upvote_count\": 1,\n      \"url\": \"https://lobste.rs/s/e7py4w/rust_s_llm_policy_doesn_t_work\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of story results returned on the current page. |\n| `next_page_token` | Opaque string token to provide as page_token in the subsequent call to load the next page. |\n| `pagination.has_more` | Boolean indicator showing if more pages of stories are available. |\n| `results[].id` | Unique short identifier of the Lobsters story. |\n| `results[].title` | Headline title of the submission. |\n| `results[].url` | Direct URL to the story's comment and discussion thread on Lobsters. |\n| `results[].links[]` | External web addresses submitted with the story. |\n| `results[].author_username` | Username of the Lobsters account that submitted the story. |\n| `results[].upvote_count` | Net score calculated by subtracting downvotes from upvotes. |\n| `results[].tags[]` | Categorical labels applied to the submission. |\n\n## Notes\n\n- Leave out page_token for the initial request to start from the newest stories.\n- Pass next_page_token back as page_token to fetch following pages; the final page excludes this token.\n- Each response contains up to 25 story records.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/latest-posts",
+  "created_at": "2026-12-27T08:08:51.232Z"
+}

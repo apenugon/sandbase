@@ -1,0 +1,20 @@
+# StepStone API: 4 endpoints with pricing and code examples
+
+Call 4 StepStone endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`stepstone/company`](../models/stepstone/company.md) | Fetch company profile details from StepStone using a company page URL, slug, or company identifier. | from $0.001 per run, depending on parameters |
+| [`stepstone/company-jobs`](../models/stepstone/company-jobs.md) | List active job postings for a specific company on StepStone using a company URL, slug, or ID. Returns up to 25 job listings per page with… | from $0.0075 per run, depending on parameters |
+| [`stepstone/job-detail`](../models/stepstone/job-detail.md) | Look up full job posting details from StepStone Germany or Austria using a job ID or URL. | from $0.001 per run, depending on parameters |
+| [`stepstone/search`](../models/stepstone/search.md) | Search job listings on StepStone by job title or skill keyword and optional location. Returns matching postings with company names,… | from $0.002084 to $0.02084 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "stepstone/company", "company": "https://www.stepstone.de/cmp/de/lekker-Energie-GmbH-19266/jobs.html"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

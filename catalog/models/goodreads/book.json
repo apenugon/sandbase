@@ -1,0 +1,53 @@
+{
+  "name": "goodreads/book",
+  "display_name": "Goodreads Book",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "Ratings, genres, series and identifiers for one book.",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/book"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "book"
+    ],
+    "properties": {
+      "book": {
+        "type": "string",
+        "example": "5907",
+        "description": "A Goodreads book id (`5907`, `5907.The_Hobbit`), a book URL (`https://www.goodreads.com/book/show/5907.The_Hobbit`, `/book/isbn/<isbn>`) or an ISBN-10/ISBN-13 (Goodreads resolves an ISBN to that edition's page)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Book API\n\nThis API retrieves metadata, community ratings, and related literary details for a single Goodreads book. It accepts a Goodreads book ID, full book URL, or an ISBN-10/ISBN-13 string to locate the edition.\n\n## Use cases\n\n- Displaying book details such as title, description, cover image, and page count on a book catalog page.\n- Retrieving community rating statistics, including average score and star distributions, for review aggregators.\n- Mapping books to their series name and entry position for reading-order trackers.\n- Collecting literary awards, character lists, and publication history for editorial or research databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/book\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"book\": \"5907\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `book` | string | Yes | A Goodreads book id (`5907`, `5907.The_Hobbit`), a book URL (`https://www.goodreads.com/book/show/5907.The_Hobbit`, `/book/isbn/<isbn>`) or an ISBN-10/ISBN-13 (Goodreads resolves an ISBN to that edition's page). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asin\": \"B0DN8P5BQF\",\n  \"authors\": [\n    {\n      \"author_id\": 656983,\n      \"name\": \"J.R.R. Tolkien\",\n      \"role\": \"Author\",\n      \"url\": \"https://www.goodreads.com/author/show/656983.J_R_R_Tolkien\"\n    }\n  ],\n  \"awards\": [\n    {\n      \"category\": null,\n      \"designation\": \"WINNER\",\n      \"name\": \"Keith Barker Millennium Book Award\",\n      \"url\": \"https://www.goodreads.com/award/show/3054-keith-barker-millennium-book-award\",\n      \"year\": 2000\n    }\n  ],\n  \"book_id\": 5907,\n  \"characters\": [\n    {\n      \"name\": \"Gandalf\",\n      \"url\": \"https://www.goodreads.com/characters/17-gandalf\"\n    }\n  ],\n  \"currently_reading_count\": 121404,\n  \"description\": \"In a hole in the ground there lived a hobbit. Not a nasty, dirty, wet hole, filled with the ends of worms and an oozy smell, nor yet a dry, bare, sandy hole ...\",\n  \"discussions_count\": 848,\n  \"discussions_url\": \"https://www.goodreads.com/topic/list_book/5907\",\n  \"format\": \"Paperback\",\n  \"genres\": [\n    \"Fantasy\"\n  ],\n  \"image_url\": \"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907.jpg\",\n  \"isbn\": null,\n  \"isbn13\": null,\n  \"language\": \"English\",\n  \"observed_at_ms\": 1798333216969,\n  \"pages\": 366,\n  \"places\": [],\n  \"published_date\": \"2002-08-15\",\n  \"publisher\": \"Houghton Mifflin\",\n  \"questions_count\": 116,\n  \"questions_url\": \"https://www.goodreads.com/book/5907/questions\",\n  \"quotes_count\": 933,\n  \"quotes_url\": \"https://www.goodreads.com/work/quotes/1540236\",\n  \"rating\": {\n    \"average\": 4.3,\n    \"count\": 4696233,\n    \"distribution\": [\n      {\n        \"count\": 2545684,\n        \"percent\": 54.2,\n        \"stars\": 5\n      }\n    ],\n    \"text_reviews_count\": 97340\n  },\n  \"review_languages\": [\n    {\n      \"count\": 81613,\n      \"language\": \"en\"\n    }\n  ],\n  \"series\": [\n    {\n      \"position\": \"1\",\n      \"series_id\": 66175,\n      \"title\": \"Middle Earth\",\n      \"url\": \"https://www.goodreads.com/series/66175-middle-earth\"\n    }\n  ],\n  \"title\": \"The Hobbit, or There and Back Again\",\n  \"title_complete\": \"The Hobbit, or There and Back Again\",\n  \"url\": \"https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again\",\n  \"want_to_read_count\": 1418319,\n  \"work\": {\n    \"editions_url\": \"https://www.goodreads.com/work/editions/1540236\",\n    \"first_published_date\": \"1937-09-21\",\n    \"original_title\": \"The Hobbit\",\n    \"url\": \"https://www.goodreads.com/work/1540236-the-hobbit\",\n    \"work_id\": 1540236\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `book_id` | The unique numerical identifier for the book edition on Goodreads. |\n| `title` | The title of the specific book edition. |\n| `authors[].name` | The full name of a contributor or author. |\n| `authors[].role` | The role of the contributor, such as Author, Editor, or Illustrator. |\n| `rating.average` | The average community rating score on a 5-point scale. |\n| `rating.distribution[].stars` | The star tier represented in the rating breakdown, from 1 to 5. |\n| `series[].position` | The position or entry number of the book within the series as a string. |\n| `work.first_published_date` | The original publication date of the underlying work in YYYY-MM-DD format. |\n| `review_languages[].language` | The ISO 639-1 two-letter code for the language of the community reviews. |\n\n## Notes\n\n- Accepts a Goodreads numeric ID (e.g., `5907`), a slugged ID (`5907.The_Hobbit`), a full Goodreads URL, or an ISBN string.\n- Identifiers like `isbn` and `isbn13` return `null` if the edition uses an `asin` instead.\n- To fetch full user review texts, query [goodreads/book-reviews](/apis/goodreads/book-reviews); to retrieve the complete list of books in a sequence, use [goodreads/series](/apis/goodreads/series).\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/book",
+  "created_at": "2026-12-27T00:40:40.721Z"
+}

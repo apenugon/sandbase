@@ -1,0 +1,56 @@
+{
+  "name": "maoyan/cities",
+  "display_name": "Maoyan Cinema Cities",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "List all cities with cinema listings on Maoyan ordered by popularity, with an optional result limit.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Maoyan Cinema Cities API\n\nThis endpoint returns every city where Maoyan lists cinemas, ordered with the most popular locations first. Each record provides the city identifier, localized name, pinyin spelling, and rank. You can provide an optional limit to cap the number of returned records.\n\n## Use cases\n\n- Map city names and pinyin representations to Maoyan city identifiers for subsequent cinema lookups.\n- Populate city selection menus in regional film and box office dashboards.\n- Identify top Chinese theatrical markets sorted by city popularity ranking.\n- Standardize geographic location datasets against Maoyan cinema catalog entries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cities\",\n  \"count\": 1173,\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T04:50:47+00:00\",\n      \"id\": \"1\",\n      \"name\": \"北京\",\n      \"pinyin\": \"beijing\",\n      \"platform\": \"maoyan\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed query action. |\n| `count` | The total number of city records included in the results. |\n| `platform` | The platform identifier for the source service. |\n| `results[]` | The array of city objects ordered by popularity rank. |\n| `results[].id` | The unique city identifier required as an input parameter by other city-specific endpoints. |\n| `results[].name` | The Chinese name of the city. |\n| `results[].pinyin` | The romanized pinyin name of the city. |\n| `results[].rank` | The popularity rank of the city, where 1 represents the highest market volume. |\n| `results[].collected_at` | The UTC timestamp indicating when the record was captured. |\n\n## Notes\n\n- Omitting the limit parameter returns the entire list of over one thousand cities in one response.\n- The endpoint does not use pagination.\n- The limit parameter must be an integer of 1 or greater and only caps the maximum records returned.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/cities",
+  "created_at": "2026-12-27T08:11:47.605Z"
+}

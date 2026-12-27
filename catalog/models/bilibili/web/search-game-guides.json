@@ -1,0 +1,62 @@
+{
+  "name": "bilibili/web/search-game-guides",
+  "display_name": "Bilibili Game Guide Search",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Search game guides and strategy articles on Bilibili using keywords. Returns matching guides with author details, categorization, and engagement statistics.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/search-game-guides"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "title": "Keyword",
+        "example": "原神",
+        "description": "Search keyword"
+      },
+      "page_num": {
+        "type": "integer",
+        "title": "Page Num",
+        "example": 1,
+        "description": "One-based page number"
+      },
+      "page_size": {
+        "type": "integer",
+        "title": "Page Size",
+        "example": 20,
+        "description": "Items per page"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Guide Search API\n\nThis API retrieves a paginated list of Bilibili game guides matching a text keyword query. Each result includes article metadata such as title, summary, cover image, and category, alongside the associated game name and ID. It also supplies author information and metrics like view and upvote counts.\n\n## Use cases\n\n- Monitor community strategies and patch notes for specific video games.\n- Track engagement levels such as views and upvotes across gaming guides.\n- Index Bilibili gaming articles by keyword for discovery feeds or portals.\n- Identify top guide authors and content creators covering a specific title.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/search-game-guides\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"原神\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search keyword |\n| `page_num` | integer | No | One-based page number |\n| `page_size` | integer | No | Items per page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": [\n    {\n      \"aid\": 7995495,\n      \"article_id\": \"1602991987478027\",\n      \"article_title\": \"《原神》更新说明\",\n      \"content_type\": 1,\n      \"cover_image\": \"//i0.hdslb.com/bfs/article/dae56a208d65096a793f4da8cebcf2f9b6b8805d.png\",\n      \"game_base_id\": 103496,\n      \"game_name\": \"原神\",\n      \"publish_time\": 1603076032000,\n      \"strategy_category\": \"游戏资讯\",\n      \"strategy_summary\": \"亲爱的旅行者，《原神》全球同步公测（PS4、iOS、Android、PC）现已开启。「闪焰的驻足」祈愿即将开启！「闪焰的驻足」祈愿即将开启，「逃跑的太阳·可莉(火)」概率UP！亲爱的旅行者：活动祈愿「闪焰的驻足」即将开启，旅行者可以在这里获得更多角色与武器，组建强大的队伍！活动祈愿「闪焰的驻足」即将开启（祈愿解锁...\",\n      \"up_count\": 3,\n      \"user_avatar\": \"//i2.hdslb.com/bfs/face/853c4a846793dfbdafd8f16a40d6d8065bdb7c6f.jpg\",\n      \"user_id\": 401742377,\n      \"user_name\": \"原神\",\n      \"view_count\": 8492\n    }\n  ],\n  \"message\": \"成功\",\n  \"request_id\": \"814147b42535448aab84d3da71be5348\",\n  \"ts\": 1798346883224\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `code` | Response status code, where 0 indicates success. |\n| `data[].aid` | Archive identifier for the guide article. |\n| `data[].article_title` | Headline title of the game guide. |\n| `data[].game_name` | Name of the video game associated with the guide. |\n| `data[].publish_time` | Publication timestamp in milliseconds since the Unix epoch. |\n| `data[].strategy_category` | Classification tag for the guide, such as beginner guide or news. |\n| `data[].strategy_summary` | Short text excerpt summarizing the guide content. |\n| `data[].up_count` | Total number of likes or upvotes received by the guide. |\n| `data[].user_name` | Display name of the author who posted the guide. |\n| `data[].view_count` | Total number of views accumulated by the guide. |\n\n## Notes\n\n- The keyword parameter specifies the search term used to match relevant game guides.\n- Pagination is controlled using one-based page_num and page_size parameters.\n- Timestamps such as publish_time and ts are represented as millisecond Unix integers.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/search-game-guides",
+  "created_at": "2026-12-27T04:19:42.735Z"
+}

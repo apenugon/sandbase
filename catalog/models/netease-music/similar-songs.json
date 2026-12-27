@@ -1,0 +1,63 @@
+{
+  "name": "netease-music/similar-songs",
+  "display_name": "NetEase Cloud Music Similar Songs",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List recommended similar tracks for a given NetEase Cloud Music song ID or song URL. Returns track metadata including title, artist names, album info, and popularity score.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/similar-songs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "song_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "song_id": {
+        "type": "string",
+        "example": "347230",
+        "description": "NetEase Cloud Music song ID, such as 186016, or the song's link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Similar Songs API\n\nThis endpoint returns song recommendations associated with a specified NetEase Cloud Music track. It requires a valid song ID or link and returns up to five recommended songs with artist, album, and playback metadata. An optional limit parameter can restrict the number of items returned.\n\n## Use cases\n\n- Building automated playback queues based on the currently playing track.\n- Displaying related track recommendations on music detail pages.\n- Exploring musical connections and artist overlaps across related songs.\n- Powering personalized discovery feeds in third-party media players.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/similar-songs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"song_id\": \"347230\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `song_id` | string | Yes | NetEase Cloud Music song ID, such as 186016, or the song's link. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"similar_songs\",\n  \"count\": 5,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_id\": \"19209\",\n      \"album_name\": \"Merry Christmas I Love You\",\n      \"aliases\": [],\n      \"artist_ids\": [\n        \"6460\"\n      ],\n      \"artists\": [\n        \"张学友\"\n      ],\n      \"collected_at\": \"2026-12-27T09:05:01+00:00\",\n      \"cover_url\": \"https://p2.music.126.net/81gu1_frstdo21eFUPYwSQ==/27487790706423.jpg\",\n      \"duration_ms\": 264405,\n      \"fee_code\": 8,\n      \"id\": \"190112\",\n      \"is_explicit\": false,\n      \"is_vip\": false,\n      \"platform\": \"netease_music\",\n      \"popularity_score\": 100,\n      \"rank\": 1,\n      \"title\": \"Merry Christmas I Love You (Christmas Version)\",\n      \"url\": \"https://music.163.com/#/song?id=190112\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of similar songs returned in the response. |\n| `results[].id` | The unique NetEase Cloud Music identifier for the recommended song. |\n| `results[].title` | The title of the recommended track. |\n| `results[].artists` | The names of the artists credited on the track. |\n| `results[].album_name` | The name of the album containing the track. |\n| `results[].duration_ms` | The total playback length of the track in milliseconds. |\n| `results[].popularity_score` | The platform popularity or heat score assigned to the track. |\n| `results[].rank` | The position of the track within the recommendation results. |\n\n## Notes\n\n- Accepts either a raw numeric song ID or a complete NetEase Cloud Music track link.\n- The platform returns at most 5 recommendations per song.\n- Some tracks return an empty results list if no recommendations exist.\n- Setting the limit parameter truncates the results list and does not fetch additional items.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/similar-songs",
+  "created_at": "2026-12-27T09:00:13.071Z"
+}

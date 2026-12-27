@@ -1,0 +1,63 @@
+{
+  "name": "v2ex/node-posts",
+  "display_name": "V2EX Node Topics",
+  "type": "api",
+  "vendor": "V2EX",
+  "vendor_slug": "v2ex",
+  "description": "List the newest topics from a specific V2EX node using its short name identifier.",
+  "tags": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/v2ex/node-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "node"
+    ],
+    "properties": {
+      "node": {
+        "type": "string",
+        "example": "python",
+        "description": "A V2EX node's short name, the part after /go/ in its link, such as python, jobs, make or apple. Case does not matter."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# V2EX Node Topics API\n\nThis endpoint returns the latest discussions from a specified V2EX node, ordered from newest to oldest. It requires the node's short name and accepts an optional limit parameter to cap the number of returned items. Each entry provides the topic title, full text content, author details, timestamps, and reply counts.\n\n## Use cases\n\n- Track community discussions and technical questions within specific programming language nodes.\n- Monitor hiring announcements and job listings in recruitment-focused nodes.\n- Analyze user sentiment and feedback on specific hardware or developer tools.\n- Aggregate recent community posts into internal developer notification feeds.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/v2ex/node-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"node\": \"python\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `node` | string | Yes | A V2EX node's short name, the part after /go/ in its link, such as python, jobs, make or apple. Case does not matter. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"node_posts\",\n  \"count\": 10,\n  \"platform\": \"v2ex\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdn.v2ex.com/gravatar/4dae02ea3d84a8c34fec215b261bfb5f?s=73&d=retro\",\n      \"author_id\": \"36993\",\n      \"author_username\": \"julyclyde\",\n      \"category\": \"Python\",\n      \"category_id\": \"python\",\n      \"collected_at\": \"2026-12-27T08:46:50+00:00\",\n      \"comment_count\": 18,\n      \"edited_at\": \"2026-12-25T05:00:31+00:00\",\n      \"id\": \"1267548\",\n      \"platform\": \"v2ex\",\n      \"posted_at\": \"2026-12-25T05:00:31+00:00\",\n      \"rank\": 1,\n      \"text\": \"story：\\r\\n在做一个从 UGC 里删除广告的文字过滤器，输入是 json 的，为了方便处理就用 json.loads()处理成 dict，此时有一步 logger.debug(str(dict))作为记录。之所以不直接把 json 发给 logger 是因为 json 里汉字都是 escape 过的，而 di...\",\n      \"title\": \"dict 转 str 的时候怎么控制很细节的具体行为？\",\n      \"url\": \"https://www.v2ex.com/t/1267548\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of topic records returned in the response. |\n| `results[].id` | The unique numerical identifier of the V2EX topic. |\n| `results[].title` | The title of the topic. |\n| `results[].url` | The direct URL to the discussion topic on V2EX. |\n| `results[].text` | The full body text content of the topic. |\n| `results[].category_id` | The short name identifier of the node. |\n| `results[].author_username` | The username of the member who posted the topic. |\n| `results[].comment_count` | The number of replies associated with the topic. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the topic was posted. |\n\n## Notes\n\n- The node parameter accepts the URL segment following /go/ in a V2EX link and ignores letter case.\n- This endpoint returns approximately 10 newest topics per request and does not provide pagination.\n- Setting the limit parameter only truncates the returned list to at most that number of items.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/v2ex/node-posts",
+  "created_at": "2026-12-27T08:13:45.676Z"
+}

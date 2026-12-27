@@ -1,0 +1,19 @@
+# Graded Cards API: 3 endpoints with pricing and code examples
+
+Call 3 Graded Cards endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`graded-cards/graded-cert`](../models/graded-cards/graded-cert.md) | Look up trading card details, grades, population counts, valuation estimates, and recent sales by certificate number and grading company. | about $0.00338 per call |
+| [`graded-cards/population`](../models/graded-cards/population.md) | Get graded card population counts, gem rates, and grade distributions across grading companies using a card ID. | about $0.00338 per call |
+| [`graded-cards/population-search`](../models/graded-cards/population-search.md) | Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem… | about $0.00225 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "graded-cards/graded-cert", "certNumber": "0011562845", "gradingCompany": "BGS"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

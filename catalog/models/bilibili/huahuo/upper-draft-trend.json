@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/huahuo/upper-draft-trend",
+  "display_name": "Bilibili Creator Video Metric Trends",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get metric trend statistics and video performance history for a specific Bilibili creator using their user ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-draft-trend"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "upper_mid"
+    ],
+    "properties": {
+      "upper_mid": {
+        "type": "integer",
+        "title": "Upper Mid",
+        "example": 359844033,
+        "description": "Upper mid."
+      },
+      "trend_type": {
+        "type": "integer",
+        "title": "Trend Type",
+        "example": 3,
+        "description": "Trend type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Video Metric Trends API\n\nThis endpoint returns video performance trends—such as view counts, likes, comments, danmaku counts, or watch duration—for a designated Bilibili creator. It provides aggregate summary numbers including minimum, maximum, and median metrics alongside detailed records for individual videos. Requests require the creator numeric ID (`upper_mid`) and an optional metric category identifier (`trend_type`).\n\n## Use cases\n\n- Track view and engagement changes across an uploader's recent video releases.\n- Evaluate whether a newly released video outperforms the creator's historical median metric.\n- Assess audience interaction by checking trends in danmaku and comment volume over time.\n- Benchmark individual video performance counts against creator-level minimum and maximum values.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-draft-trend\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"upper_mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `upper_mid` | integer | Yes | Upper mid. |\n| `trend_type` | integer | No | Trend type. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"max_cnt\": 7351286,\n  \"median\": 3123701.5,\n  \"min_cnt\": 1027675,\n  \"upper_draft_trend_info_vos\": [\n    {\n      \"av_id\": \"117216754470608\",\n      \"bv_id\": \"BV13Rty6pEeB\",\n      \"cover\": \"http://i2.hdslb.com/bfs/archive/64acf77193875d8af5a4f7c7876cd9c0f560c31a.jpg\",\n      \"history_rank\": 0,\n      \"is_current_high_interact\": 1,\n      \"is_history_explode\": 1,\n      \"is_history_hot\": 1,\n      \"is_spark_avid\": 1,\n      \"play\": 1827070,\n      \"pub_date\": \"2026-09-05 17:33:45\",\n      \"title\": \"【4k超清】《乾乾特工·西部篇》牛仔回归……\",\n      \"trend_cnt\": 1827070\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `max_cnt` | The highest count recorded for the requested metric across the analyzed videos. |\n| `median` | The median count for the requested metric across the analyzed videos. |\n| `min_cnt` | The lowest count recorded for the requested metric across the analyzed videos. |\n| `upper_draft_trend_info_vos[]` | List of individual video records included in the trend analysis. |\n| `upper_draft_trend_info_vos[].bv_id` | The alphanumeric BV identifier for the video. |\n| `upper_draft_trend_info_vos[].title` | The title of the video. |\n| `upper_draft_trend_info_vos[].pub_date` | The timestamp indicating when the video became available. |\n| `upper_draft_trend_info_vos[].play` | The total play count for the video. |\n| `upper_draft_trend_info_vos[].trend_cnt` | The recorded count for the video matching the requested metric type. |\n| `upper_draft_trend_info_vos[].is_history_hot` | Flag indicating whether the video historically qualified as a hot video. |\n\n## Notes\n\n- The upper_mid parameter requires the target Bilibili creator's numeric account ID.\n- The trend_type parameter accepts integer values: 3 for views, 4 for likes, 5 for comments, 6 for danmaku comments, and 7 for watch time.\n- If trend_type is omitted, the query defaults to views (type 3).\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-draft-trend",
+  "created_at": "2026-12-27T04:19:15.65Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "hupu/thread-detail",
+  "display_name": "Hupu Thread Details",
+  "type": "api",
+  "vendor": "Hupu",
+  "vendor_slug": "hupu",
+  "description": "Get content, author information, and engagement statistics for a single Hupu forum thread using its URL or thread ID.",
+  "tags": [
+    "api",
+    "hupu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "hupu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hupu/thread-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bbs.hupu.com/644373697.html",
+        "description": "A Hupu thread link such as https://bbs.hupu.com/644373697.html, or just the thread ID 644373697. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Hupu Thread Details API\n\nThis endpoint returns the primary post content, author metadata, and performance metrics for a specific Hupu discussion thread. It requires a full thread URL or a numeric thread ID. It provides the initial post body and does not include user replies.\n\n## Use cases\n\n- Track view counts, replies, and light votes to gauge audience interest on forum discussions.\n- Monitor user sentiment and community topics within specific Hupu boards.\n- Extract initial post text and author IP locations for demographic and regional discourse analysis.\n- Archive forum discussion metadata and author profiles for research or compliance.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hupu/thread-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bbs.hupu.com/644373697.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Hupu thread link such as https://bbs.hupu.com/644373697.html, or just the thread ID 644373697. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"thread_detail\",\n  \"platform\": \"hupu\",\n  \"results\": {\n    \"author_id\": \"100444964\",\n    \"author_username\": \"金牌在腰骑马带刀\",\n    \"board_name\": \"步行街主干道\",\n    \"collected_at\": \"2026-12-27T08:40:34+00:00\",\n    \"id\": \"644373697\",\n    \"ip_location\": \"湖北\",\n    \"light_count\": 50,\n    \"platform\": \"hupu\",\n    \"posted_at\": \"2026-12-02T12:16:18+00:00\",\n    \"recommend_count\": 469,\n    \"reply_count\": 709,\n    \"text\": \"越南这是怎么了……\",\n    \"title\": \"越南这是怎么了……\",\n    \"url\": \"https://bbs.hupu.com/644373697.html\",\n    \"view_count\": 1021581\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the thread. |\n| `results.title` | The headline of the thread. |\n| `results.text` | The main plain text content of the thread post. |\n| `results.author_username` | The username of the account that submitted the thread. |\n| `results.author_id` | The unique numeric account identifier of the thread author. |\n| `results.board_name` | The name of the forum section where the thread is located. |\n| `results.ip_location` | The regional location of the author as displayed on Hupu. |\n| `results.view_count` | The total number of views the thread has accumulated. |\n| `results.reply_count` | The total number of replies on the thread. |\n| `results.light_count` | The count of light votes awarded to the thread. |\n\n## Notes\n\n- Accepts either a full thread link such as https://bbs.hupu.com/644373697.html or simply the numeric thread ID.\n- This endpoint returns only the main post data; comment lists must be fetched via the separate replies endpoint.\n- Input strings that do not match the expected URL format or numeric ID are rejected.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hupu/thread-detail",
+  "created_at": "2026-12-27T08:00:31.516Z"
+}

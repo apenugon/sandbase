@@ -1,6 +1,6 @@
-# SandBase api · `weibo/app/search-all` to `xiaohongshu/pgy-v2/data-v3-notes-rate`
+# SandBase api · `similarweb/traffic-engagement` to `tiktok-shop/categories`
 
-Page 19 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
+Page 19 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
@@ -8,155 +8,155 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`weibo/app/search-all`](../models/weibo/app/search-all.md) | 0.001 / call | sync | Returns comprehensive search results from Weibo for a specified keyword. Supports pagination and filtering by search… |
-| [`weibo/app/status-comments`](../models/weibo/app/status-comments.md) | 0.001 / call | sync | Returns the first-level comments for a designated post or video on Weibo. Supports sorting options and cursor-based… |
-| [`weibo/app/status-detail`](../models/weibo/app/status-detail.md) | 0.001 / call (free quota) | sync | Returns detailed post information from the Weibo app based on a specified post identifier. Use this endpoint to… |
-| [`weibo/app/status-likes`](../models/weibo/app/status-likes.md) | 0.001 / call (free quota) | sync | Returns the list of likes for a specified Weibo post or video. Supports filtering reactions using an attitude type… |
-| [`weibo/app/status-reposts`](../models/weibo/app/status-reposts.md) | 0.001 / call | sync | Returns a list of reposts for a specified Weibo post or video. Output includes repost details and engagement metrics… |
-| [`weibo/app/user-album`](../models/weibo/app/user-album.md) | 0.001 / call | sync | Returns the photo and media album content of a specified Weibo user. Supports cursor-based pagination using the… |
-| [`weibo/app/user-articles`](../models/weibo/app/user-articles.md) | 0.001 / call | sync | Returns a list of articles released by a specified Weibo user. Supports pagination via a cursor parameter. |
-| [`weibo/app/user-following`](../models/weibo/app/user-following.md) | 0.001 / call | sync | Get user following on Weibo. Returns the platform data as structured JSON. |
-| [`weibo/app/user-info`](../models/weibo/app/user-info.md) | 0.001 / call | sync | Returns basic profile information for a Weibo user, including nickname, avatar, biography, follower counts, and… |
-| [`weibo/app/user-info-detail`](../models/weibo/app/user-info-detail.md) | 0.001 / call | sync | Returns comprehensive profile information for a Weibo user, including verification status, account level, and tags… |
-| [`weibo/app/user-profile-feed`](../models/weibo/app/user-profile-feed.md) | 0.001 / call | sync | Retrieves the profile feed cards for a specified user on Weibo. Query by target user identifier with support for… |
-| [`weibo/app/user-super-topics`](../models/weibo/app/user-super-topics.md) | 0.001 / call | sync | Returns the list of super topics that a specified Weibo user has joined or participated in, with optional pagination… |
-| [`weibo/app/user-timeline`](../models/weibo/app/user-timeline.md) | 0.001 / call (free quota) | sync | Get the posts on a Weibo user's timeline: text, publish time, region, images and repost, comment and like counts, with… |
-| [`weibo/app/user-videos`](../models/weibo/app/user-videos.md) | 0.001 / call | sync | Returns the video feed for a specified Weibo user in a waterfall layout. Accepts a user identifier and an optional… |
-| [`weibo/app/video-detail`](../models/weibo/app/video-detail.md) | 0.001 / call (free quota) | sync | Retrieves detailed information for a single Weibo video, including playback URLs and metadata, based on a specified… |
-| [`weibo/app/video-featured-feed`](../models/weibo/app/video-featured-feed.md) | 0.001 / call | sync | Returns featured video feed cards from the Weibo video section. Supports pagination using page numbers to browse… |
-| [`weibo/fans`](../models/weibo/fans.md) | 0.014286 / call | sync | Get a page of fan accounts that follow a Weibo user identified by UID. Use it to browse the account's follower… |
-| [`weibo/followers`](../models/weibo/followers.md) | 0.014286 / call | sync | Get a page of accounts followed by a Weibo user identified by UID. Use it to examine the account's outgoing follow… |
-| [`weibo/hot-search`](../models/weibo/hot-search.md) | 0.014286 / call | sync | Get the current Weibo hot-search ranking. Use it to identify trending topics for newsroom monitoring, content… |
-| [`weibo/post-comments`](../models/weibo/post-comments.md) | 0.014286 / call | sync | Get comments for a Weibo post identified by MID, with optional maxId cursor pagination and time or hot sorting. |
-| [`weibo/search-all`](../models/weibo/search-all.md) | 0.014286 / call | sync | Search Weibo posts by keyword within a required day-and-hour time range, with page-based pagination, hot or time… |
-| [`weibo/tv-component`](../models/weibo/tv-component.md) | 0.014286 / call | sync | Get Weibo TV video details for a colon-delimited object ID (OID). Use it to look up a known TV video for content… |
-| [`weibo/user-detail`](../models/weibo/user-detail.md) | 0.014286 / call | sync | Get a Weibo user profile identified by UID. Use it to look up a known account for creator research, profile review, or… |
-| [`weibo/user-post`](../models/weibo/user-post.md) | 0.014286 / call | sync | Get posts published by a Weibo user identified by UID, using page numbers and a required sinceId cursor after the… |
-| [`weibo/user-video-list`](../models/weibo/user-video-list.md) | 0.014286 / call | sync | Get a Weibo user's video waterfall feed by UID, with an optional cursor from a prior response. Use it to browse videos… |
-| [`weibo/web-v2/advanced-search`](../models/weibo/web-v2/advanced-search.md) | 0.001 / call (free quota) | sync | Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type… |
-| [`weibo/web-v2/ai-related-search`](../models/weibo/web-v2/ai-related-search.md) | 0.001 / call | sync | Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and… |
-| [`weibo/web-v2/ai-search`](../models/weibo/web-v2/ai-search.md) | 0.001 / call | sync | Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic… |
-| [`weibo/web-v2/all-groups`](../models/weibo/web-v2/all-groups.md) | 0.001 / call | sync | Retrieves complete group information on the Weibo platform. Returns details for both default system groups and… |
-| [`weibo/web-v2/check-allow-comment-with-pic`](../models/weibo/web-v2/check-allow-comment-with-pic.md) | 0.001 / call | sync | Checks whether a specific Weibo post permits image attachments in user comments. Returns the image comment eligibility… |
-| [`weibo/web-v2/city-list`](../models/weibo/web-v2/city-list.md) | 0.001 / call | sync | Returns a directory of provinces and cities on Weibo. Supports toggling a normalized data structure via the normalized… |
-| [`weibo/web-v2/entertainment-ranking`](../models/weibo/web-v2/entertainment-ranking.md) | 0.001 / call | sync | Returns Weibo entertainment ranking data across entertainment, film, television, and variety shows. Provides current… |
-| [`weibo/web-v2/hot-ranking-timeline`](../models/weibo/web-v2/hot-ranking-timeline.md) | 0.001 / call | sync | Returns popular posts from Weibo hot rankings based on a specified ranking type. Supports pagination using cursor and… |
-| [`weibo/web-v2/hot-search`](../models/weibo/web-v2/hot-search.md) | 0.001 / call (free quota) | sync | Get the Weibo real-time hot search ranking: trending keywords with rank, heat value and labels such as new or hot. |
-| [`weibo/web-v2/hot-search-index`](../models/weibo/web-v2/hot-search-index.md) | 0.001 / call | sync | Returns the top 10 hot search ranking items currently trending on Weibo. It delivers active search topics without… |
-| [`weibo/web-v2/hot-search-summary`](../models/weibo/web-v2/hot-search-summary.md) | 0.0015 / call (free quota) | sync | Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each… |
-| [`weibo/web-v2/life-ranking`](../models/weibo/web-v2/life-ranking.md) | 0.001 / call | sync | Returns Weibo life ranking data across categories such as food, travel, health, and fashion. Retrieves trending… |
-| [`weibo/web-v2/pic-search`](../models/weibo/web-v2/pic-search.md) | 0.001 / call | sync | Returns picture content and associated post details matching a search query on Weibo. Results include image URLs, post… |
-| [`weibo/web-v2/post-comments`](../models/weibo/web-v2/post-comments.md) | 0.001 / call (free quota) | sync | Get the first-level comments on a Weibo post: comment text, author, time, likes and reply counts, with cursor… |
-| [`weibo/web-v2/post-detail`](../models/weibo/web-v2/post-detail.md) | 0.001 / call (free quota) | sync | Get the full data of a single Weibo post by its ID: text (including long posts), author, publish time, location and… |
-| [`weibo/web-v2/post-sub-comments`](../models/weibo/web-v2/post-sub-comments.md) | 0.001 / call (free quota) | sync | Returns the list of sub-comments or replies for a specific Weibo comment. Supports pagination cursors and adjustable… |
-| [`weibo/web-v2/realtime-search`](../models/weibo/web-v2/realtime-search.md) | 0.001 / call (free quota) | sync | Search the latest Weibo posts for a keyword, sorted by time: post text, author, publish time and interaction counts. |
-| [`weibo/web-v2/search-user-posts`](../models/weibo/web-v2/search-user-posts.md) | 0.001 / call (free quota) | sync | Returns posts from a specified Weibo user matching optional search keywords. Supports filtering by post types such as… |
-| [`weibo/web-v2/similar-search`](../models/weibo/web-v2/similar-search.md) | 0.001 / call | sync | Returns related search keyword recommendations and hot query suggestions based on a target query. Supports topic tag… |
-| [`weibo/web-v2/social-ranking`](../models/weibo/web-v2/social-ranking.md) | 0.001 / call | sync | Returns Weibo social ranking data covering current affairs, social hotspots, and livelihood topics. Call this endpoint… |
-| [`weibo/web-v2/topic-search`](../models/weibo/web-v2/topic-search.md) | 0.001 / call | sync | Searches Weibo topics matching a keyword and returns topic names, URLs, discussion counts, and read metrics across… |
-| [`weibo/web-v2/user-basic-info`](../models/weibo/web-v2/user-basic-info.md) | 0.001 / call | sync | Returns lightweight basic profile information for a specified Weibo user. Provide the target account identifier to… |
-| [`weibo/web-v2/user-fans`](../models/weibo/web-v2/user-fans.md) | 0.001 / call | sync | Returns a paginated list of accounts following a specified Weibo user profile by ID, including follower metrics and… |
-| [`weibo/web-v2/user-following`](../models/weibo/web-v2/user-following.md) | 0.001 / call | sync | Returns the list of accounts that a specified Weibo user follows. Accepts a user identifier and supports page-based… |
-| [`weibo/web-v2/user-info`](../models/weibo/web-v2/user-info.md) | 0.001 / call (free quota) | sync | Returns detailed Weibo user profile information including nickname, avatar, bio, following count, and followers count… |
-| [`weibo/web-v2/user-original-posts`](../models/weibo/web-v2/user-original-posts.md) | 0.001 / call | sync | Returns original posts shared by a specified user, excluding reposts. Results support pagination by page number or… |
-| [`weibo/web-v2/user-posts`](../models/weibo/web-v2/user-posts.md) | 0.001 / call (free quota) | sync | Get the posts published by a Weibo user: text, publish time, images, videos and repost, comment and like counts, with… |
-| [`weibo/web-v2/user-recommend-timeline`](../models/weibo/web-v2/user-recommend-timeline.md) | 0.001 / call | sync | Returns recommended timeline posts from the Weibo homepage feed. Supports filtering by group ID or container ID,… |
-| [`weibo/web-v2/user-search`](../models/weibo/web-v2/user-search.md) | 0.001 / call | sync | Search Weibo users using keywords or profile attributes such as company, school, tags, gender, age range, and… |
-| [`weibo/web-v2/user-video-collection-detail`](../models/weibo/web-v2/user-video-collection-detail.md) | 0.001 / call | sync | Retrieves detailed information and video listings for a specified Weibo video collection. Supports sorting by default,… |
-| [`weibo/web-v2/user-video-collection-list`](../models/weibo/web-v2/user-video-collection-list.md) | 0.001 / call | sync | Returns the video collection list belonging to a specified Weibo user. Provide the target account identifier using the… |
-| [`weibo/web-v2/user-video-list`](../models/weibo/web-v2/user-video-list.md) | 0.001 / call | sync | Retrieves a waterfall list of videos posted by a specified user. Supports pagination via cursor parameters to browse… |
-| [`weibo/web-v2/video-search`](../models/weibo/web-v2/video-search.md) | 0.001 / call | sync | Searches Weibo video posts by keyword with sorting options for popular or all results, returning matching posts, user… |
-| [`wellfound/company-jobs`](../models/wellfound/company-jobs.md) | 0.02 / call | async | List all open job positions at a specific company. Returns job listings with title, compensation, location, and job… |
-| [`wellfound/company-profile`](../models/wellfound/company-profile.md) | 0.02 / call | async | Retrieve a company profile by slug, including description, size, badges, and basic info. Returns stale_input if the… |
-| [`wellfound/job-autocomplete-roles`](../models/wellfound/job-autocomplete-roles.md) | 0.01 / call | async | Get a list of common job role slugs available on Wellfound. These slugs can be used to construct Wellfound role search… |
-| [`wellfound/trending-jobs`](../models/wellfound/trending-jobs.md) | 0.01 / call | async | Fetch featured/trending jobs from the Wellfound homepage, organized by category (trending, engineering, product,… |
-| [`wellfound/trending-startups`](../models/wellfound/trending-startups.md) | 0.02 / call | async | Fetch trending startups currently hiring from the Wellfound homepage. Returns a curated list of startups that… |
-| [`whole-foods/product`](../models/whole-foods/product.md) | 0.00015 / call | async | Get a Whole Foods Market product by URL with name, brand, price, size, ingredients, nutrition and dietary labels. |
-| [`whole-foods/search`](../models/whole-foods/search.md) | 0.00015 / call | async | Search Whole Foods Market grocery products by keyword with name, brand, price, size and product URL, optionally for a… |
-| [`wikipedia/reference-languages`](../models/wikipedia/reference-languages.md) | ~0.001 | sync | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or… |
-| [`wikipedia/reference-projects`](../models/wikipedia/reference-projects.md) | ~0.001 | sync | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such… |
-| [`wikipedia/wikidata-item`](../models/wikipedia/wikidata-item.md) | ~0.002 | sync | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with… |
-| [`wikipedia/wikidata-labels`](../models/wikipedia/wikidata-labels.md) | ~0.002 | sync | Get the name of a Wikidata item or property in every language, keyed by language code. |
-| [`wikipedia/wikidata-property`](../models/wikipedia/wikidata-property.md) | ~0.002 | sync | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. |
-| [`wipo/get-coverage`](../models/wipo/get-coverage.md) | ~0.01 | sync | To list the office codes accepted by search_trademarks and see how fresh each collection is. |
-| [`wipo/get-database-stats`](../models/wipo/get-database-stats.md) | ~0.01 | sync | For the size of the database and the distribution of records by office or country. |
-| [`wipo/get-trademark`](../models/wipo/get-trademark.md) | ~0.01 | sync | After search_trademarks, with a result's st13. |
-| [`wipo/search-trademarks`](../models/wipo/search-trademarks.md) | ~0.01 | sync | Start here to find trademark records and their st13 identifiers; pass an st13 to get_trademark for the full record. |
-| [`wipo/suggest-terms`](../models/wipo/suggest-terms.md) | ~0.01 | sync | To expand a goods/services keyword before search_trademarks. |
-| [`workable/board-job`](../models/workable/board-job.md) | ~0.01 | sync | Full text of a posting found with search. |
-| [`workable/company-jobs`](../models/workable/company-jobs.md) | ~0.01 | sync | List every board posting of an employer found through search (pass its company.id) or from a pasted… |
-| [`workable/employer`](../models/workable/employer.md) | ~0.01 | sync | Resolve a careers URL or slug to the employer and learn which country/city, worktype and workplace values… |
-| [`workable/employer-job`](../models/workable/employer-job.md) | ~0.01 | sync | Full text, application link and application questions for a job listed by employer_jobs. |
-| [`workable/employer-jobs`](../models/workable/employer-jobs.md) | ~0.01 | sync | List an employer's open roles when you know its Workable account slug or careers URL. |
-| [`workable/search`](../models/workable/search.md) | ~0.002 | sync | Discovery across employers. |
-| [`workday-jobs/get-job`](../models/workday-jobs/get-job.md) | ~0.01 | sync | With a pasted Workday posting URL, or career_site plus an external_path from search_jobs. |
-| [`world-bank/concept-values`](../models/world-bank/concept-values.md) | ~0.01 | sync | Enumerate what a source can be queried by, e.g. |
-| [`world-bank/countries`](../models/world-bank/countries.md) | ~0.01 | sync | Resolve country codes for `data`, or enumerate the members of a region or income group. |
-| [`world-bank/country`](../models/world-bank/country.md) | ~0.01 | sync | Confirm a code and read its region, income level and lending type before querying data. |
-| [`world-bank/data`](../models/world-bank/data.md) | ~0.01 | sync | Fetch the actual numbers once you know the indicator id(s) and country code(s). |
-| [`world-bank/indicator`](../models/world-bank/indicator.md) | ~0.01 | sync | You have an indicator id and need its definition or its source before calling `data`. |
-| [`world-bank/indicators`](../models/world-bank/indicators.md) | ~0.01 | sync | Discover indicator ids for `indicator` and `data`; browse a topic (see `reference` kind topic) or a database. |
-| [`world-bank/metadata`](../models/world-bank/metadata.md) | ~0.01 | sync | Read the definition, license or methodology notes behind a series, or an economy's statistical profile. |
-| [`world-bank/reference`](../models/world-bank/reference.md) | ~0.01 | sync | Find valid `topic_id`, `region`, `income_level` or `lending_type` codes. |
-| [`world-bank/source-concepts`](../models/world-bank/source-concepts.md) | ~0.01 | sync | Before `concept_values` or `source_data` on an unfamiliar source. |
-| [`world-bank/source-data`](../models/world-bank/source-data.md) | ~0.01 | sync | Use for IDS (source 6) series, or when you want the dimension-keyed form of a series from any source. |
-| [`world-bank/sources`](../models/world-bank/sources.md) | ~0.01 | sync | Start here to find the source id of a database (2 WDI, 6 IDS, 15 GEM) or to read its vintage. |
-| [`x-rates/24h-percent-changes`](../models/x-rates/24h-percent-changes.md) | 0.03 / call | sync | Extracts the 'Percent Change in the Last 24 Hours' widget data for major currency pairs from the homepage. Returns ~8… |
-| [`x-rates/convert-currency`](../models/x-rates/convert-currency.md) | 0.03 / call | sync | Performs a currency conversion from one currency to another for a given amount. Returns the converted value and a text… |
-| [`x-rates/current-rates-table`](../models/x-rates/current-rates-table.md) | 0.03 / call | sync | Fetches the current exchange rates table for a given base currency against all other supported currencies. Returns… |
-| [`x-rates/graph-data`](../models/x-rates/graph-data.md) | 0.03 / call | sync | Returns exchange rate trend data points for a currency pair for the current year, suitable for generating graphs. Each… |
-| [`x-rates/historical-rates-table`](../models/x-rates/historical-rates-table.md) | 0.03 / call | sync | Fetches historical exchange rates for a base currency against all supported currencies on a specific date. The date… |
-| [`x-rates/monthly-average`](../models/x-rates/monthly-average.md) | 0.03 / call | sync | Retrieves monthly average exchange rates for a specific currency pair for a given year. Returns up to 12 monthly data… |
-| [`x-rates/supported-currencies`](../models/x-rates/supported-currencies.md) | 0.03 / call | sync | Retrieves the full list of supported currencies and their codes from x-rates.com. Returns approximately 54 currencies… |
-| [`xe/all-rates`](../models/xe/all-rates.md) | 0.06 / call | sync | Get all mid-market exchange rates relative to USD. Returns a timestamp and a rates object mapping every supported… |
-| [`xe/convert`](../models/xe/convert.md) | ~0.01 | sync | A single pair's current rate or a converted amount. |
-| [`xe/convert-currency`](../models/xe/convert-currency.md) | 0.03 / call | sync | Convert a specific amount from source to target currency. Returns the same structure as get_live_exchange_rate with… |
-| [`xe/currency-details`](../models/xe/currency-details.md) | 0.03 / call | sync | Get the ISO 2-letter country code associated with a specific currency. Useful for mapping currencies to their issuing… |
-| [`xe/currency-profile`](../models/xe/currency-profile.md) | ~0.01 | sync | Reference facts about a currency. |
-| [`xe/currency-symbols`](../models/xe/currency-symbols.md) | 0.03 / call | sync | Get metadata and classification for all supported currencies. Each currency includes flags for obsolete status, crypto… |
-| [`xe/historical-chart-data`](../models/xe/historical-chart-data.md) | 0.03 / call | sync | Retrieve historical exchange rate data points for a currency pair. Returns multiple time-series batches at different… |
-| [`xe/historical-table`](../models/xe/historical-table.md) | ~0.01 | sync | What a rate was on a given day, or a whole day's table. |
-| [`xe/list-currencies`](../models/xe/list-currencies.md) | ~0.01 | sync | Discover valid codes and slugs before calling the other functions. |
-| [`xe/live-exchange-rate`](../models/xe/live-exchange-rate.md) | 0.03 / call | sync | Get the live mid-market exchange rate for a specific currency pair. Computes the cross-rate from USD-based rates. When… |
-| [`xe/live-rates`](../models/xe/live-rates.md) | ~0.01 | sync | Many rates against one base in one call. |
-| [`xe/popular-currency-pairings`](../models/xe/popular-currency-pairings.md) | 0.03 / call | sync | Get popular currency pairings for a base currency with real-time rates and trend data including rate change,… |
-| [`xe/rate-history`](../models/xe/rate-history.md) | ~0.01 | sync | Charting or trend analysis of one pair. |
-| [`xianyu/item/detail`](../models/xianyu/item/detail.md) | 0.028571 / call | sync | Get a Xianyu (Goofish) second-hand listing by item ID: title, price, description, images, seller and location. |
-| [`xianyu/search/items`](../models/xianyu/search/items.md) | 0.028571 / call | sync | Search Xianyu (Goofish) second-hand listings by keyword, sorted by activity, recency, seller credit or price. |
-| [`xiaohongshu/app-v2/creator-hot-inspiration-feed`](../models/xiaohongshu/app-v2/creator-hot-inspiration-feed.md) | 0.01 / call | sync | Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks. Supports… |
-| [`xiaohongshu/app-v2/creator-inspiration-feed`](../models/xiaohongshu/app-v2/creator-inspiration-feed.md) | 0.01 / call | sync | Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED). Supports cursor-based… |
-| [`xiaohongshu/app-v2/image-note-detail`](../models/xiaohongshu/app-v2/image-note-detail.md) | 0.01 / call | sync | Returns detailed information for a Xiaohongshu image note. Queries accept a specific note identifier or a post sharing… |
-| [`xiaohongshu/app-v2/note-comments`](../models/xiaohongshu/app-v2/note-comments.md) | 0.01 / call | sync | Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor… |
-| [`xiaohongshu/app-v2/product-detail`](../models/xiaohongshu/app-v2/product-detail.md) | 0.01 / call | sync | Returns detailed product information for a specified SKU on Xiaohongshu (RED). Supply a product SKU identifier along… |
-| [`xiaohongshu/app-v2/product-recommendations`](../models/xiaohongshu/app-v2/product-recommendations.md) | 0.01 / call | sync | Returns a list of recommended products based on a specified product SKU ID. Supports region-based filtering and cursor… |
-| [`xiaohongshu/app-v2/product-review-overview`](../models/xiaohongshu/app-v2/product-review-overview.md) | 0.01 / call | sync | Returns product review statistics and feedback details for a specific item on Xiaohongshu (RED), filtered by SKU… |
-| [`xiaohongshu/app-v2/product-reviews`](../models/xiaohongshu/app-v2/product-reviews.md) | 0.01 / call | sync | Returns customer reviews for a specified Xiaohongshu e-commerce SKU. Supports pagination, sorting strategy selection,… |
-| [`xiaohongshu/app-v2/search-groups`](../models/xiaohongshu/app-v2/search-groups.md) | 0.01 / call | sync | Searches Xiaohongshu community groups by keyword with support for pagination, recommendation flags, and search filters. |
-| [`xiaohongshu/app-v2/search-images`](../models/xiaohongshu/app-v2/search-images.md) | 0.01 / call | sync | Returns image notes and matching post metadata for a specified search keyword. Results include image URLs, engagement… |
-| [`xiaohongshu/app-v2/search-notes`](../models/xiaohongshu/app-v2/search-notes.md) | 0.01 / call | sync | Search Xiaohongshu (RED / Little Red Book) notes by keyword and get titles, authors, cover images and like, collect,… |
-| [`xiaohongshu/app-v2/search-products`](../models/xiaohongshu/app-v2/search-products.md) | 0.01 / call | sync | Returns Xiaohongshu product search results based on a target keyword. Includes product card details, goods… |
-| [`xiaohongshu/app-v2/search-users`](../models/xiaohongshu/app-v2/search-users.md) | 0.01 / call | sync | Returns Xiaohongshu user profiles matching a specified query term. Includes user identifiers, verification details,… |
-| [`xiaohongshu/app-v2/topic-feed`](../models/xiaohongshu/app-v2/topic-feed.md) | 0.01 / call | sync | Returns a list of notes listed under a specified topic page on Xiaohongshu (RED). Supports sorting options and cursor… |
-| [`xiaohongshu/app-v2/topic-info`](../models/xiaohongshu/app-v2/topic-info.md) | 0.01 / call | sync | Returns topic page details such as topic name, view count, discussion count, and share info by topic page ID. Supports… |
-| [`xiaohongshu/app-v2/user-faved-notes`](../models/xiaohongshu/app-v2/user-faved-notes.md) | 0.01 / call | sync | Returns a paginated list of notes favorited by a specified Xiaohongshu (RED) user. Supports querying by user ID or… |
-| [`xiaohongshu/app-v2/user-info`](../models/xiaohongshu/app-v2/user-info.md) | 0.01 / call | sync | Returns detailed profile data for a Xiaohongshu user. Look up accounts by providing either a specific user identifier… |
-| [`xiaohongshu/app-v2/user-posted-notes`](../models/xiaohongshu/app-v2/user-posted-notes.md) | 0.01 / call | sync | Retrieves a list of notes posted by a specific Xiaohongshu user with cursor pagination. Query by providing a user… |
-| [`xiaohongshu/app-v2/video-note-detail`](../models/xiaohongshu/app-v2/video-note-detail.md) | 0.01 / call | sync | Returns detailed metadata for a video note on Xiaohongshu (RED) using an identifier or a share link. |
-| [`xiaohongshu/creator-hot-inspiration-feed`](../models/xiaohongshu/creator-hot-inspiration-feed.md) | 0.021429 / call | sync | Get the Xiaohongshu (RedNote) creator center hot inspiration feed with cursor pagination. Use it to discover… |
-| [`xiaohongshu/ec/product-detail`](../models/xiaohongshu/ec/product-detail.md) | 0.028571 / call | sync | Get a Xiaohongshu (RedNote) shop product by SKU ID, with title, price, images, specifications, seller and sales… |
-| [`xiaohongshu/ec/search-products`](../models/xiaohongshu/ec/search-products.md) | 0.028571 / call | sync | Search products sold in Xiaohongshu (RedNote) shops by keyword, with price, sales and shop info. |
-| [`xiaohongshu/hot-search`](../models/xiaohongshu/hot-search.md) | 0.021429 / call | sync | Search Xiaohongshu (RedNote) hot-content entries with optional keyword, content-category path, pagination, ranking… |
-| [`xiaohongshu/note-comment`](../models/xiaohongshu/note-comment.md) | 0.021429 / call | sync | Get comments for a Xiaohongshu (RedNote) note with cursor pagination and normal, latest, or like-count sorting. Use it… |
-| [`xiaohongshu/note-detail`](../models/xiaohongshu/note-detail.md) | 0.021429 / call | sync | Get Xiaohongshu (RedNote) details for a note identified by a note ID or supported explore URL. Use it to perform… |
-| [`xiaohongshu/pgy-v2/blogger-user-id`](../models/xiaohongshu/pgy-v2/blogger-user-id.md) | 0.021429 / call | sync | Get a Xiaohongshu Pugongying creator profile and cooperation quote information for a known user ID. Use it to review a… |
-| [`xiaohongshu/pgy-v2/blogger-v2`](../models/xiaohongshu/pgy-v2/blogger-v2.md) | 0.071429 / call | sync | Search Xiaohongshu Pugongying creators with campaign filters and sorting by followers, daily-note median reads or… |
-| [`xiaohongshu/pgy-v2/content-square-search-note-v2`](../models/xiaohongshu/pgy-v2/content-square-search-note-v2.md) | 0.021429 / call | sync | Search Xiaohongshu Pugongying Content Square notes by keyword or browse all notes, with business-category, ranking,… |
-| [`xiaohongshu/pgy-v2/data-core-data`](../models/xiaohongshu/pgy-v2/data-core-data.md) | 0.021429 / call | sync | Get Xiaohongshu Pugongying core data for a creator with business, note-type, date-range, and advertisement filters.… |
-| [`xiaohongshu/pgy-v2/data-v2-cost-effective`](../models/xiaohongshu/pgy-v2/data-v2-cost-effective.md) | 0.021429 / call | sync | Get the Xiaohongshu Pugongying cost-effectiveness analysis for a known creator. Use it to assess cooperation… |
-| [`xiaohongshu/pgy-v2/data-v2-kol-content-tags`](../models/xiaohongshu/pgy-v2/data-v2-kol-content-tags.md) | 0.021429 / call | sync | Content category tags of a Xiaohongshu (RedNote) Pugongying creator by user ID, showing which subjects the creator… |
-| [`xiaohongshu/pgy-v2/data-v2-notes-detail`](../models/xiaohongshu/pgy-v2/data-v2-notes-detail.md) | 0.021429 / call | sync | Get a paginated Xiaohongshu Pugongying creator note list with advertisement, sort-order, note-type, and third-platform… |
-| [`xiaohongshu/pgy-v2/data-v3-data-summary`](../models/xiaohongshu/pgy-v2/data-v3-data-summary.md) | 0.021429 / call | sync | Get the Xiaohongshu Pugongying data summary for a creator's daily or cooperation notes. Use it to compare aggregate… |
-| [`xiaohongshu/pgy-v2/data-v3-fans-summary`](../models/xiaohongshu/pgy-v2/data-v3-fans-summary.md) | 0.021429 / call | sync | Get the Xiaohongshu Pugongying follower summary for a known creator. Use it to review the account's aggregate audience… |
-| [`xiaohongshu/pgy-v2/data-v3-notes-rate`](../models/xiaohongshu/pgy-v2/data-v3-notes-rate.md) | 0.021429 / call | sync | Get Xiaohongshu Pugongying aggregate note performance metrics for a creator with business, note-type, date-range, and… |
+| [`similarweb/traffic-engagement`](../models/similarweb/traffic-engagement.md) | ~0.075 | sync | Get a website's traffic and engagement metrics month by month: visits, page views, visit duration, bounce rate and more. |
+| [`similarweb/website-top-geographies`](../models/similarweb/website-top-geographies.md) | ~0.225 | sync | Get the countries a website's traffic comes from, with share and visits for each country. |
+| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | ~0.01 | sync | Details and the credit line for a model found with search_models or pasted from sketchfab.com. |
+| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | ~0.01 | sync | Who made a model, or how active a creator or institution (e.g. |
+| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | ~0.01 | sync | Find a usable 3D asset, e.g. |
+| [`skills-sh/get-skill`](../models/skills-sh/get-skill.md) | ~0.002 | sync | Inspecting a specific agent skill's instructions, description, and CLI install command. |
+| [`skills-sh/list-leaderboard`](../models/skills-sh/list-leaderboard.md) | ~0.002 | sync | Discovering the most-installed agent skills on skills.sh. |
+| [`skills-sh/search-skills`](../models/skills-sh/search-skills.md) | ~0.002 | sync | Finding reusable AI agent skills by framework, tool, or capability. |
+| [`slickdeals/deal`](../models/slickdeals/deal.md) | ~0.00213 | sync | Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and… |
+| [`slickdeals/search`](../models/slickdeals/search.md) | ~0.00213 | sync | Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list… |
+| [`smartrecruiters/find-companies`](../models/smartrecruiters/find-companies.md) | ~0.01 | sync | When you know an employer's name but not its SmartRecruiters identifier. |
+| [`smartrecruiters/get-job`](../models/smartrecruiters/get-job.md) | ~0.01 | sync | For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>,… |
+| [`smartrecruiters/list-company-jobs`](../models/smartrecruiters/list-company-jobs.md) | ~0.01 | sync | To enumerate a company's openings, e.g. |
+| [`smartrecruiters/search-jobs`](../models/smartrecruiters/search-jobs.md) | ~0.01 | sync | Start here for a keyword or cross-company search, or for a company's newest openings. |
+| [`snapchat/profile`](../models/snapchat/profile.md) | ~0.0011 | sync | Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content. |
+| [`snapchat/spotlight`](../models/snapchat/spotlight.md) | ~0.0012 | sync | Get metadata, engagement statistics, and media links for a public Snapchat Spotlight post using its URL or video… |
+| [`soundcloud/track`](../models/soundcloud/track.md) | 0.00015 / call | async | Get a SoundCloud track by artist and track slug with title, duration, plays, likes, reposts, comments, genre, artwork… |
+| [`spotify/album`](../models/spotify/album.md) | ~0.0012 | sync | Fetch a Spotify album's tracklist, play counts, label, and release details by album URL or ID. |
+| [`spotify/artist`](../models/spotify/artist.md) | ~0.0012 | sync | Fetch a Spotify artist's discography (albums, singles, top tracks) and metadata by artist URL or ID. |
+| [`spotify/play-count`](../models/spotify/play-count.md) | ~0.0022 | sync | Fetch stream counts and stats for a Spotify track, album, or artist URL. |
+| [`spotify/podcast`](../models/spotify/podcast.md) | ~0.0012 | sync | Fetch a Spotify podcast show's name, publisher, description, rating, and topics by show URL or ID. |
+| [`spotify/podcast-episodes`](../models/spotify/podcast-episodes.md) | ~0.0012 | sync | List a Spotify podcast show's episodes with titles, durations, descriptions, and release dates by show URL or ID. |
+| [`spotify/search`](../models/spotify/search.md) | ~0.0012 | sync | Search Spotify for matching tracks, albums, artists, podcasts, and playlists by keyword. |
+| [`spotify/track`](../models/spotify/track.md) | ~0.0012 | sync | Fetch a Spotify track's play count, popularity, duration, and album details by track URL or ID. |
+| [`sprouts/product`](../models/sprouts/product.md) | 0.00015 / call | async | Get a Sprouts Farmers Market product by URL with name, price, size, description and store availability. |
+| [`sprouts/search`](../models/sprouts/search.md) | 0.00015 / call | async | Search Sprouts Farmers Market grocery products by keyword with name, price, size and product URL, optionally for a… |
+| [`sspai/feed`](../models/sspai/feed.md) | 0.012 | sync | List recommended articles from the SSPAI front page with metadata including title, author, summary, and engagement… |
+| [`sspai/post-detail`](../models/sspai/post-detail.md) | 0.025001 | sync | Retrieve full article text and metadata from SSPAI using an article link or post ID. |
+| [`sspai/search`](../models/sspai/search.md) | 0.045 | sync | Search SSPAI articles with titles matching a given keyword. Returns up to 20 article summaries per page along with… |
+| [`sspai/tag-posts`](../models/sspai/tag-posts.md) | 0.045 | sync | List SSPAI articles filed under a specific tag in reverse chronological order. Accepts a tag name and returns article… |
+| [`stackoverflow/answers`](../models/stackoverflow/answers.md) | 0.019188 | sync | List answers for a specific Stack Overflow or Stack Exchange question by providing its link or numeric ID. Each entry… |
+| [`stackoverflow/post-detail`](../models/stackoverflow/post-detail.md) | 0.001 | sync | Get full question details from Stack Overflow or Stack Exchange sites using a question URL or ID. Returns the… |
+| [`stackoverflow/profile`](../models/stackoverflow/profile.md) | 0.009 | sync | Get public profile details for a Stack Overflow or Stack Exchange user using their account ID or profile link. |
+| [`stackoverflow/search`](../models/stackoverflow/search.md) | 0.006 | sync | Search questions across Stack Overflow or other Stack Exchange communities using keywords and optional tag filters.… |
+| [`stackoverflow/trending`](../models/stackoverflow/trending.md) | 0.006 | sync | List hot, top-voted, or recently active questions from Stack Overflow and other Stack Exchange sites, with optional… |
+| [`statcan/changed-tables`](../models/statcan/changed-tables.md) | ~0.01 | sync | To see what was published on a given day, or to check whether a table was refreshed before re-reading it. |
+| [`statcan/daily-release`](../models/statcan/daily-release.md) | ~0.01 | sync | To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it. |
+| [`statcan/daily-releases`](../models/statcan/daily-releases.md) | ~0.01 | sync | To see what Statistics Canada released most recently. |
+| [`statcan/search-tables`](../models/statcan/search-tables.md) | ~0.01 | sync | Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a… |
+| [`statcan/table-data`](../models/statcan/table-data.md) | ~0.01 | sync | To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts. |
+| [`statcan/table-metadata`](../models/statcan/table-metadata.md) | ~0.01 | sync | After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table… |
+| [`statcan/vector-data`](../models/statcan/vector-data.md) | ~0.01 | sync | When a vector id is already known (from table_data, a StatCan page or a citation), e.g. |
+| [`steam/app`](../models/steam/app.md) | 0.00015 / call | async | Get a Steam game or app by app ID with title, price, discount, release date, developer, publisher, genres, review… |
+| [`steam/app-reviews`](../models/steam/app-reviews.md) | 0.03 / call | sync | Get user reviews for a Steam product with filtering and cursor-based pagination. Returns reviews with author info… |
+| [`steam/browse-games`](../models/steam/browse-games.md) | ~0.01 | sync | Free games feed (filter free) or a deal feed (filter discounted, optionally min_discount_percent). |
+| [`steam/current-players`](../models/steam/current-players.md) | ~0.01 | sync | How many people are playing a game right now. |
+| [`steam/featured`](../models/steam/featured.md) | 0.03 / call | sync | Get featured, special, trending, and top-selling products from the Steam store. Returns products grouped by category… |
+| [`steam/game-news`](../models/steam/game-news.md) | ~0.01 | sync | Latest announcements or patch notes for a game. |
+| [`steam/game-prices`](../models/steam/game-prices.md) | ~0.01 | sync | Compare prices or discounts for a batch of known appids in one storefront country. |
+| [`steam/most-played`](../models/steam/most-played.md) | ~0.01 | sync | What is being played right now. |
+| [`steam/search`](../models/steam/search.md) | 0.00015 / call | async | Search the Steam store by keyword and get games and apps with app ID, title, price, discount, release date and review… |
+| [`steam/top-sellers`](../models/steam/top-sellers.md) | ~0.01 | sync | Best-selling games this week in a country, with prices. |
+| [`stepstone/company`](../models/stepstone/company.md) | 0.001 | sync | Fetch company profile details from StepStone using a company page URL, slug, or company identifier. |
+| [`stepstone/company-jobs`](../models/stepstone/company-jobs.md) | 0.0075 | sync | List active job postings for a specific company on StepStone using a company URL, slug, or ID. Returns up to 25 job… |
+| [`stepstone/job-detail`](../models/stepstone/job-detail.md) | 0.001 | sync | Look up full job posting details from StepStone Germany or Austria using a job ID or URL. |
+| [`stepstone/search`](../models/stepstone/search.md) | 0.002084–0.02084 | sync | Search job listings on StepStone by job title or skill keyword and optional location. Returns matching postings with… |
+| [`stockanalysis/market-movers-premarket`](../models/stockanalysis/market-movers-premarket.md) | 0.01 / call | async | Top gainers, losers, and most active stocks in the pre-market session. Each category contains query metadata and a… |
+| [`stockanalysis/search-stocks`](../models/stockanalysis/search-stocks.md) | 0.01 / call | async | Full-text search for stocks and ETFs by company name or ticker symbol. Returns matches across multiple global… |
+| [`stockanalysis/stock-financials-income`](../models/stockanalysis/stock-financials-income.md) | 0.01 / call | async | Detailed income statement for a stock. Returns annual financial data including revenue, gross profit, operating… |
+| [`stockanalysis/stock-list`](../models/stockanalysis/stock-list.md) | 0.01 / call | async | Stocks from a curated stock list by URL slug. Returns the list title, description, stock count, and an array of stock… |
+| [`stockanalysis/stock-overview`](../models/stockanalysis/stock-overview.md) | 0.01 / call | async | Real-time quote overview for a stock symbol. Returns current price, change, volume, exchange, market status, 52-week… |
+| [`stockanalysis/stock-statistics`](../models/stockanalysis/stock-statistics.md) | 0.01 / call | async | Comprehensive statistics for a stock organized into categorized sections. Each section contains a text summary and a… |
+| [`stockx/browse-options`](../models/stockx/browse-options.md) | ~0.01 | sync | Look up valid sort ids and brand aliases before calling search_products or browse_products. |
+| [`stockx/browse-products`](../models/stockx/browse-products.md) | ~0.01 | sync | Walk a catalogue slice by category, brand, size, price range or gender instead of free text. |
+| [`stockx/get-price-levels`](../models/stockx/get-price-levels.md) | ~0.01 | sync | Market depth for a product or one size variant. |
+| [`stockx/get-product`](../models/stockx/get-product.md) | ~0.01 | sync | Price and market check for one known product. |
+| [`stockx/get-sales`](../models/stockx/get-sales.md) | ~0.01 | sync | Recent sale prices for a product or one size. |
+| [`stockx/search-products`](../models/stockx/search-products.md) | ~0.01 | sync | Find products and their url_key by keyword. |
+| [`stubhub/search`](../models/stubhub/search.md) | ~0.01 | sync | Search public StubHub events by keywords such as an artist, team, venue or city. |
+| [`substack/posts`](../models/substack/posts.md) | ~0.0444 | sync | Pull posts from any Substack publication by its URL, or pass a single post URL (…/p/slug) to fetch just that one… |
+| [`successfactors/get-job`](../models/successfactors/get-job.md) | ~0.01 | sync | With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs… |
+| [`successfactors/search-jobs`](../models/successfactors/search-jobs.md) | ~0.01 | sync | Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets,… |
+| [`sunbiz/entity`](../models/sunbiz/entity.md) | ~0.01 | sync | Look up a Florida corporate registration by document number. |
+| [`sunbiz/fictitious-name`](../models/sunbiz/fictitious-name.md) | ~0.01 | sync | Resolve a DBA registration number from fictitious_names or fictitious_names_by_owner to its owning entity or individual. |
+| [`sunbiz/fictitious-name-events`](../models/sunbiz/fictitious-name-events.md) | ~0.01 | sync | Inspect the amendments filed against a DBA registration; the detail function's events_filed says whether any exist. |
+| [`sunbiz/fictitious-names`](../models/sunbiz/fictitious-names.md) | ~0.01 | sync | Find a Florida trade name / DBA and the registration number behind it; then call fictitious_name for the owner entity. |
+| [`sunbiz/fictitious-names-by-owner`](../models/sunbiz/fictitious-names-by-owner.md) | ~0.01 | sync | Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under. |
+| [`sunbiz/search`](../models/sunbiz/search.md) | ~0.01 | sync | Browse the official alphabetical entity name list from a query. |
+| [`taobao/item/description-images`](../models/taobao/item/description-images.md) | 0.021429 / call | sync | Get the description HTML and the list of description images for a Taobao or Tmall product by item ID, for catalog… |
+| [`taobao/item/detail`](../models/taobao/item/detail.md) | 0.021429 / call | sync | Get a Taobao or Tmall product by item ID: title, images, price, SKU options, delivery and seller details. |
+| [`taobao/item/detail-v2`](../models/taobao/item/detail-v2.md) | 0.02 / call | sync | Get a Taobao or Tmall product by item ID: title, images, video, prices, attributes, SKU options with stock, shop and… |
+| [`taobao/item/questions`](../models/taobao/item/questions.md) | 0.021429 / call | sync | Get buyer questions and answers for a Taobao or Tmall product by item ID, page by page. |
+| [`taobao/item/reviews`](../models/taobao/item/reviews.md) | 0.028571 / call | sync | Get Taobao and Tmall product reviews by item ID with pagination, sorted by latest or default, for customer feedback… |
+| [`taobao/search/items`](../models/taobao/search/items.md) | 0.028571 / call | sync | Search Taobao and Tmall products by keyword with titles, prices, images, sales and shop info. Sort by sales or price,… |
+| [`taobao/shop-item-list`](../models/taobao/shop-item-list.md) | 0.028571 / call | sync | Get products from a Taobao or Tmall shop using both seller or user ID and shop ID, with page-based pagination and… |
+| [`taobao/shop/detail`](../models/taobao/shop/detail.md) | 0.021429 / call | sync | Get a Taobao or Tmall shop's homepage info, shop categories and default product listing by seller ID and shop ID. Use… |
+| [`taobao/shop/items`](../models/taobao/shop/items.md) | 0.021429 / call | sync | List products in a Taobao or Tmall shop by seller ID and shop ID, with optional keyword search, shop-category filter,… |
+| [`taptap/app-detail`](../models/taptap/app-detail.md) | 0.002313 | sync | Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link. |
+| [`taptap/reviews`](../models/taptap/reviews.md) | 0.022563 | sync | Get player reviews for a TapTap game by providing a game ID or page link. Returns review text, scores, playtime,… |
+| [`taptap/top-chart`](../models/taptap/top-chart.md) | 0.012063 | sync | List top-ranking games from TapTap charts based on hot downloads, pre-registrations, player count, or new releases. |
+| [`target/product`](../models/target/product.md) | ~0.00085 | sync | Fetch a Target.com product by URL and get title, price, brand, rating, description, and images in one normalized… |
+| [`target/reviews`](../models/target/reviews.md) | ~0.00085 | sync | Pull a page of 10 customer reviews for any Target.com product by URL, newest first or by helpfulness or rating:… |
+| [`target/search`](../models/target/search.md) | 0.015 / call | async | Search Target products by keyword with TCIN, brand, price, sale price, rating, reviews and pickup, delivery and… |
+| [`tavily/extract`](../models/tavily/extract.md) | ~0.0016 | sync | Extracts clean text content from specified web pages using their URLs. Supports basic or advanced extraction depth and… |
+| [`tavily/map`](../models/tavily/map.md) | ~0.04 | sync | Discovers the URL structure of a target website without extracting full page content. Accepts a starting URL, maximum… |
+| [`tavily/search`](../models/tavily/search.md) | 0.008–0.016 | sync | AI-optimized web search for agents and RAG: ranked results with titles, URLs and relevant content, depth control, news… |
+| [`telegram/web/batch-channel-info`](../models/telegram/web/batch-channel-info.md) | 0.008 / call | sync | Returns basic channel profile details including title, description, and verified status for multiple public Telegram… |
+| [`telegram/web/channel-info`](../models/telegram/web/channel-info.md) | 0.001 / call | sync | Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the… |
+| [`telegram/web/channel-posts`](../models/telegram/web/channel-posts.md) | 0.001 / call (free quota) | sync | Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and… |
+| [`telegram/web/channel-search`](../models/telegram/web/channel-search.md) | 0.001 / call | sync | Returns messages matching a search keyword from a specific Telegram channel. Filter results using channel username,… |
+| [`telegram/web/post-comments`](../models/telegram/web/post-comments.md) | 0.001 / call (free quota) | sync | Returns comments from the linked discussion group of a specified Telegram channel post. Filters include the channel… |
+| [`telegram/web/post-detail`](../models/telegram/web/post-detail.md) | 0.001 / call | sync | Retrieves details for a single public Telegram channel post parsed from the web embed view. Provide the channel… |
+| [`telegram/web/similar-channels`](../models/telegram/web/similar-channels.md) | 0.001 / call | sync | Returns Telegram's official similar channel recommendations based on a specified channel username for channel… |
+| [`temu/batch-get-products`](../models/temu/batch-get-products.md) | 0.03 / call | sync | Batch fetch product data for multiple product IDs in one call (up to 40). For each product ID, returns both raw API… |
+| [`temu/batch-get-stores`](../models/temu/batch-get-stores.md) | 0.03 / call | sync | Batch fetch store products for multiple mall IDs in one call (up to 20). |
+| [`temu/continue-batch-store-session`](../models/temu/continue-batch-store-session.md) | 0.03 / call | sync | Continue paginated store sessions started by batch_get_stores. Accepts an array of opaque session tokens (from… |
+| [`temu/continue-search-session`](../models/temu/continue-search-session.md) | 0.03 / call | sync | Continue a paginated search session started by start_search_session. |
+| [`temu/homepage-featured`](../models/temu/homepage-featured.md) | 0.03 / call | sync | Retrieve featured/trending products from the Temu homepage. |
+| [`temu/product-details`](../models/temu/product-details.md) | 0.03 / call | sync | Retrieve product details for a specific product by its numeric ID, including variant/SKU data. |
+| [`temu/product-images`](../models/temu/product-images.md) | 0.03 / call | sync | Retrieve product image URLs for one or more products by their numeric IDs (up to 40 per request). |
+| [`temu/search-products`](../models/temu/search-products.md) | 0.03 / call | sync | Full-text search over Temu's product catalog by keyword. |
+| [`temu/start-search-session`](../models/temu/start-search-session.md) | 0.03 / call | sync | Start a paginated search session over Temu's product catalog. |
+| [`temu/store-products`](../models/temu/store-products.md) | 0.03 / call | sync | Retrieve products listed by a specific store/seller on Temu, identified by mall_id. |
+| [`tencent-huxuan/finder-publisher-rank-finder-content`](../models/tencent-huxuan/finder-publisher-rank-finder-content.md) | 0.042857 / call | sync | List QQ Huxuan hot Video Account content by month and creator category, with six descending sort metrics and… |
+| [`tencent-huxuan/finder-publisher-search`](../models/tencent-huxuan/finder-publisher-search.md) | 0.071429 / call | sync | Search or browses QQ Huxuan Video Account creators by optional nickname keyword with page-number pagination. Use it to… |
+| [`tencent-huxuan/mp-publisher-search`](../models/tencent-huxuan/mp-publisher-search.md) | 0.071429 / call | sync | Search or browses QQ Huxuan Official Account creators by optional nickname or account keyword with page-number… |
+| [`tendata/company/search`](../models/tendata/company/search.md) | 0 | async | Fuzzy-match a company name to trade company IDs, optionally filtered by ISO3 country code, for use in other customs… |
+| [`tendata/trade/destination-countries`](../models/tendata/trade/destination-countries.md) | ~0.016 | async | Break down the customs records that match a trade query by destination country, with weight, USD value and shipment… |
+| [`tendata/trade/exporter-names`](../models/tendata/trade/exporter-names.md) | ~0.0016 | async | List the names of exporters that match a customs trade query, without aggregates, as a low-cost way to build a… |
+| [`tendata/trade/exporters`](../models/tendata/trade/exporters.md) | ~0.019 | async | Rank exporters that match a customs trade query (HS code, product, countries, ports, date window), with aggregated… |
+| [`tendata/trade/exporters-summary`](../models/tendata/trade/exporters-summary.md) | ~0.064 | async | Get one aggregate summary of the exporters that match a customs trade query: exporter count, total weight, USD value… |
+| [`tendata/trade/hs-codes`](../models/tendata/trade/hs-codes.md) | ~0.016 | async | Break down the customs records that match a trade query by HS code, with weight, USD value and shipment count for each… |
+| [`tendata/trade/importer-names`](../models/tendata/trade/importer-names.md) | ~0.0016 | async | List the names of importers that match a customs trade query, without aggregates, as a low-cost way to build a… |
+| [`tendata/trade/importers`](../models/tendata/trade/importers.md) | ~0.019 | async | Rank importers that match a customs trade query (HS code, product, countries, ports, date window), with aggregated… |
+| [`tendata/trade/importers-summary`](../models/tendata/trade/importers-summary.md) | ~0.064 | async | Get one aggregate summary of the importers that match a customs trade query: importer count, total weight, USD value… |
+| [`tendata/trade/origin-countries`](../models/tendata/trade/origin-countries.md) | ~0.016 | async | Break down the customs records that match a trade query by country of origin, with weight, USD value and shipment… |
+| [`tendata/trade/record-count`](../models/tendata/trade/record-count.md) | 0 | async | Count the customs records that match a trade query before paying for rows, to check that filters are narrow enough. |
+| [`tendata/trade/volume-trend`](../models/tendata/trade/volume-trend.md) | ~0.019 | async | Get the weight, USD value and shipment count of the customs records that match a trade query for each month or year in… |
+| [`threads/web/post-detail`](../models/threads/web/post-detail.md) | 0.002 / call | sync | Returns detailed information for a specific Threads post using its numeric ID. Call this endpoint to inspect post… |
+| [`threads/web/post-detail-v2`](../models/threads/web/post-detail-v2.md) | 0.002 / call | sync | Returns detailed information for a specific Threads post. Queries can be performed using either a full post link or a… |
+| [`threads/web/post-detail-v3`](../models/threads/web/post-detail-v3.md) | 0.002 / call | sync | Get core text content and engagement metrics for a Threads post using its full URL. Returns flat fields including… |
+| [`threads/web/post-detail-v4`](../models/threads/web/post-detail-v4.md) | 0.002 / call | sync | Get comprehensive data for a public Threads post by providing its numeric ID, short code, or web URL. The response… |
+| [`threads/web/search-posts-v2`](../models/threads/web/search-posts-v2.md) | 0.004 / call | sync | Search top posts on Threads by keyword, exact phrase, and custom timestamp ranges. |
+| [`threads/web/search-profiles`](../models/threads/web/search-profiles.md) | 0.003 / call | sync | Searches Threads user profiles based on a specified text query string. Returns matching user accounts and profile… |
+| [`threads/web/search-profiles-v2`](../models/threads/web/search-profiles-v2.md) | 0.004 / call | sync | Search Threads profiles by keyword. Returns matching user accounts with their profile identifiers, display names,… |
+| [`threads/web/search-recent`](../models/threads/web/search-recent.md) | 0.002 / call (free quota) | sync | Searches recent public Threads posts matching a specified keyword or hashtag. |
+| [`threads/web/search-recent-v2`](../models/threads/web/search-recent-v2.md) | 0.004 / call | sync | Search recent Threads posts grouped into thread structures using keywords or exact phrases. Returns thread items, post… |
+| [`threads/web/search-top-v2`](../models/threads/web/search-top-v2.md) | 0.004 / call | sync | Search top Threads posts grouped by conversation thread using keywords and time filters. |
+| [`threads/web/user-info`](../models/threads/web/user-info.md) | 0.002 / call (free quota) | sync | Get a Threads (Meta) user profile by username: name, bio, follower count and verification status. |
+| [`threads/web/user-info-by-id`](../models/threads/web/user-info-by-id.md) | 0.002 / call (free quota) | sync | Returns detailed Threads user profile information based on a specified user ID. Ideal for retrieving public account… |
+| [`threads/web/user-posts`](../models/threads/web/user-posts.md) | 0.002 / call (free quota) | sync | Returns a list of posts from a specified Threads account. Accepts a user identifier and an optional pagination cursor… |
+| [`threads/web/user-replies`](../models/threads/web/user-replies.md) | 0.002 / call | sync | Returns a list of replies posted by a specific Threads user. Query replies using a target user identifier and an… |
+| [`threads/web/user-reposts`](../models/threads/web/user-reposts.md) | 0.002 / call | sync | Returns a list of reposted threads for a specified Threads user account. Requires the user ID and supports pagination… |
+| [`tieba/comments`](../models/tieba/comments.md) | 0.024063 | sync | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. |
+| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | 0.063063 | sync | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. |
+| [`tieba/search`](../models/tieba/search.md) | 0.042063 | sync | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text… |
+| [`tiktok-ads-library/ad-details`](../models/tiktok-ads-library/ad-details.md) | 0.03 / call | sync | Get detailed information about a specific ad including advertiser info, targeting (location, age, gender), and… |
+| [`tiktok-ads-library/search-ads`](../models/tiktok-ads-library/search-ads.md) | 0.06 / call | sync | Search the TikTok Ad Library for ads matching a query (advertiser name or keyword). |
+| [`tiktok-ads-library/supported-regions`](../models/tiktok-ads-library/supported-regions.md) | 0.03 / call | sync | Get the list of supported regions/countries available for filtering in the TikTok Ad Library. Returns European region… |
+| [`tiktok-shop/categories`](../models/tiktok-shop/categories.md) | ~0.0012 | sync | List the TikTok Shop category tree for a market: top-level categories with ids, slugs, and images, each with its child… |
 
-Page 19 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
+Page 19 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)

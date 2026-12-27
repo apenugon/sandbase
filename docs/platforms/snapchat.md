@@ -1,10 +1,11 @@
-# Snapchat API: 1 endpoints with pricing and code examples
+# Snapchat API: 2 endpoints with pricing and code examples
 
-Call 1 Snapchat endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 2 Snapchat endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`snapchat/profile`](../models/snapchat/profile.md) | Fetch a Snapchat user's public profile by username: display name, bio, subscriber count, and recent public content. | about $0.0011 per call |
+| [`snapchat/spotlight`](../models/snapchat/spotlight.md) | Get metadata, engagement statistics, and media links for a public Snapchat Spotlight post using its URL or video identifier. | about $0.0012 per call |
 
 ## Quick start
 

@@ -1,0 +1,72 @@
+{
+  "name": "china-gov-procurement/tenders",
+  "display_name": "China Government Procurement Notices by Category",
+  "type": "api",
+  "vendor": "China Government Procurement",
+  "vendor_slug": "china-gov-procurement",
+  "description": "List government procurement notices across China sorted by newest first, filtered by category, province, and keyword.",
+  "tags": [
+    "api",
+    "china-gov-procurement",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "china-gov-procurement",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/china-gov-procurement/tenders"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "scope": {
+        "type": "string",
+        "description": "Which bodies: local (default) or central government."
+      },
+      "region": {
+        "type": "string",
+        "description": "Keep only one province, its name written in Chinese as on the notice, up to 20 characters. In tenders it filters within each page."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Keep only notices with this word in the title or the buyer's name, in Chinese, up to 100 characters. In tenders it filters the 20 notices of each page, not the whole site: a page can hold fewer and is still charged as one call; with none, there is no charge."
+      },
+      "category": {
+        "type": "string",
+        "description": "Notice category: gkzb open tender, zbgg tender award, cjgg deal closed, jzxcs competitive consultation, jzxtpgg competitive negotiation, dylygg single source, xjgg request for quotation, gzgg correction, fblbgg termination, zgysgg prequalification, yqzbgg invited tender or qtgg other. Default gkzb."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# China Government Procurement Notices by Category API\n\nThis endpoint returns Chinese government procurement notices including tender titles, buyer names, locations, and direct links. Users can filter results by procurement category, government level, province, or specific keywords in Chinese. Results return up to 20 notices per page across up to 25 pages.\n\n## Use cases\n\n- Track open tender announcements across specific Chinese provinces.\n- Monitor contract awards and closed deals for competitive intelligence.\n- Filter public procurement opportunities matching targeted keywords or buyer names.\n- Collect official tender documents and links for central and local government bids.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/china-gov-procurement/tenders\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Notice category: gkzb open tender, zbgg tender award, cjgg deal closed, jzxcs competitive consultation, jzxtpgg competitive negotiation, dylygg single source, xjgg request for quotation, gzgg correction, fblbgg termination, zgysgg prequalification, yqzbgg invited tender or qtgg other. Default gkzb. |\n| `keyword` | string | No | Keep only notices with this word in the title or the buyer's name, in Chinese, up to 100 characters. In tenders it filters the 20 notices of each page, not the whole site: a page can hold fewer and is still charged as one call; with none, there is no charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `region` | string | No | Keep only one province, its name written in Chinese as on the notice, up to 20 characters. In tenders it filters within each page. |\n| `scope` | string | No | Which bodies: local (default) or central government. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tenders\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.12BkG40iYLMtm1ybIQNOhDrNxwyi615GQJpBJc5gem0Bt3k3HZ_HD7ydpezaKRQOwlng_DZ0okGEYNhBQpEUP_SwATx058-NHl3TiUIuhtFnhKks2lSOQBMS5pfsaMcZCWAFRHciIbyk5_H4TuHUWy1m8...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"cn_tender\",\n  \"results\": [\n    {\n      \"buyer_name\": \"黄冈市政务服务和大数据管理局本级\",\n      \"category\": \"gkzb\",\n      \"notice_id\": \"t20261227_27952851\",\n      \"notice_type\": \"公开招标\",\n      \"platform\": \"cn_tender\",\n      \"published_at\": \"2026-12-27T08:19:00+00:00\",\n      \"region\": \"湖北\",\n      \"scope\": \"local\",\n      \"source\": \"ccgp\",\n      \"title\": \"黄冈市政务服务和大数据管理局本级黄冈市12345政务服务便民热线智能化平台升级改造项目第二次招标公告\",\n      \"url\": \"http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261227_27952851.htm\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of procurement records returned in the current page. |\n| `next_page_token` | Token used to retrieve the subsequent page of results. |\n| `pagination.has_more` | Boolean indicator showing whether additional pages of notices exist. |\n| `results[].buyer_name` | Name of the government entity or purchasing organization. |\n| `results[].category` | Procurement classification code, such as open tender or deal closed. |\n| `results[].notice_type` | Official notice classification label in Chinese. |\n| `results[].published_at` | Timestamp when the tender notice appeared online, formatted in ISO 8601. |\n| `results[].region` | Province name associated with the procurement notice. |\n| `results[].title` | Full title of the procurement announcement. |\n| `results[].url` | Direct link to the original procurement notice webpage. |\n\n## Notes\n\n- To view subsequent pages, pass next_page_token into page_token while leaving all other parameters identical.\n- The keyword and region parameters filter within the 20 items of each page, which can yield fewer than 20 results in a response.\n- Chinese characters must be used when submitting keyword or region values.\n- The final page of results contains no next_page_token.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/china-gov-procurement/tenders",
+  "created_at": "2026-12-27T07:01:35.608Z"
+}

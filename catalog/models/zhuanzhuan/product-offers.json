@@ -1,0 +1,62 @@
+{
+  "name": "zhuanzhuan/product-offers",
+  "display_name": "Zhuanzhuan Same Model Listings Comparison",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Look up and compare active listings of the same model on Zhuanzhuan using an item identifier or link. Returns up to ten comparable items alongside price differences, condition ratings, and inventory metrics.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/product-offers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Same Model Listings Comparison API\n\nThis endpoint retrieves alternative listings for the same product model on Zhuanzhuan, starting with the reference item itself. Users supply a product link, raw item identifier, or shared text string to fetch comparative price and condition data. It provides up to ten competing listings per call without pagination.\n\n## Use cases\n\n- Track price spreads across different conditions for a specific product model.\n- Identify cheaper alternative listings for a target secondhand item.\n- Evaluate market inventory levels and review counts for a specific hardware model.\n- Benchmark seller pricing against competing units of the same model.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/product-offers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"2135567616778997761\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_offers\",\n  \"count\": 10,\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"category_id\": \"101\",\n      \"collected_at\": \"2026-12-27T08:47:58+00:00\",\n      \"condition\": \"9成新\",\n      \"currency\": \"CNY\",\n      \"image_url\": \"https://pic3.zhuanstatic.com/zhuanzh/21efed68-9d71-4d81-8cc4-cdb74e2f147d.jpg\",\n      \"in_stock_count\": 8313,\n      \"is_current\": true,\n      \"item_id\": \"2135567616778997761\",\n      \"model_id\": \"129387\",\n      \"platform\": \"zhuanzhuan\",\n      \"price\": 3048,\n      \"price_diff_label\": \"当前商品\",\n      \"rank\": 1,\n      \"satisfaction_label\": \"好评率 99.8%\",\n      \"satisfaction_rate\": 99.8,\n      \"total_reviews\": 410234,\n      \"url\": \"https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2135567616778997761\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of listing objects returned in the response array. |\n| `results[].item_id` | The unique numerical identifier for the specific item listing. |\n| `results[].price` | The listing price in Chinese yuan. |\n| `results[].condition` | The cosmetic condition grade assigned to the listed unit. |\n| `results[].price_diff_label` | The price variation relative to the queried item or a label indicating it is the current item. |\n| `results[].is_current` | A flag indicating whether this entry represents the reference item provided in the request. |\n| `results[].in_stock_count` | The total quantity of units of this model currently listed for sale. |\n| `results[].satisfaction_rate` | The percentage score representing positive customer ratings for the offering. |\n| `results[].total_reviews` | The aggregate count of customer reviews associated with the product model. |\n\n## Notes\n\n- Accepts a full Zhuanzhuan item link, a raw numeric item identifier, or a shared message text in the url parameter.\n- Returns up to ten listings per query with the requested item ranked first; no pagination is supported.\n- Returns an empty results array if no other units of the model are currently listed.\n- The optional limit parameter restricts the number of returned entries but does not fetch additional records beyond the default set.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/product-offers",
+  "created_at": "2026-12-27T08:21:35.342Z"
+}

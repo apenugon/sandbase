@@ -1,0 +1,78 @@
+{
+  "name": "korea-law/search",
+  "display_name": "Korean Law Search",
+  "type": "api",
+  "vendor": "Korean Law Information Center",
+  "vendor_slug": "korea-law",
+  "description": "Finding a Korean law's exact title or id from a keyword, or browsing laws on a topic.",
+  "tags": [
+    "api",
+    "korea-law",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "korea-law",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/korea-law/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "50 results per page."
+      },
+      "type": {
+        "type": "string",
+        "example": "national_law",
+        "description": "national_law (default) covers act (법률), enforcement_decree (대통령령) and enforcement_rule (총리령, 부령). administrative_rule: 고시, 훈령, 예규, 공고. local_ordinance: 조례, 규칙."
+      },
+      "query": {
+        "type": "string",
+        "example": "근로기준법",
+        "description": "Korean keywords, matched by the site itself, e.g. 개인정보 보호. Put a region in region, an id in law."
+      },
+      "region": {
+        "type": "string",
+        "example": "서울특별시",
+        "description": "Province or metropolitan city, local_ordinance only. Put a district such as 수성구 in query."
+      },
+      "versions": {
+        "type": "string",
+        "example": "in_force",
+        "description": "in_force (default). in_force_and_upcoming adds promulgated versions not in force yet, national laws only. past searches the site's history list, repealed laws included, by title only."
+      },
+      "search_in": {
+        "type": "string",
+        "example": "title",
+        "description": "title (default) or the full text."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Korean Law Search API\n\nThe Korean Law Search API queries South Korean statutes, decrees, administrative rules, and municipal ordinances on law.go.kr. It accepts Korean search keywords and optional filters for law category, jurisdiction, and active status. Results return up to 50 items per page with identifiers, dates, issuing bodies, and official source links.\n\n## Use cases\n\n- Find the official identifier and title of a national law using Korean keywords.\n- Look up local municipal ordinances by filtering for specific provinces or cities.\n- Search historical or repealed legislation by setting the version filter to past records.\n- Monitor newly promulgated decrees and rules that are scheduled to take effect in the future.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/korea-law/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"근로기준법\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | 50 results per page. |\n| `query` | string | Yes | Korean keywords, matched by the site itself, e.g. 개인정보 보호. Put a region in region, an id in law. |\n| `region` | string | No | Province or metropolitan city, local_ordinance only. Put a district such as 수성구 in query. |\n| `search_in` | string | No | title (default) or the full text. |\n| `type` | string | No | national_law (default) covers act (법률), enforcement_decree (대통령령) and enforcement_rule (총리령, 부령). administrative_rule: 고시, 훈령, 예규, 공고. local_ordinance: 조례, 규칙. |\n| `versions` | string | No | in_force (default). in_force_and_upcoming adds promulgated versions not in force yet, national laws only. past searches the site's history list, repealed laws included, by title only. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 3,\n  \"next_page\": null,\n  \"observed_at_ms\": 1798333187059,\n  \"page\": 1,\n  \"query\": \"근로기준법\",\n  \"results\": [\n    {\n      \"effective_date\": \"2026-12-10\",\n      \"id\": \"law-286771-20261210\",\n      \"issuer\": \"고용노동부\",\n      \"law_type\": \"법률\",\n      \"number\": \"21784\",\n      \"page_url\": \"https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286771&efYd=20261210&ancYnChk=0\",\n      \"promulgation_date\": \"2026-06-09\",\n      \"revision\": \"일부개정\",\n      \"status\": \"in_force\",\n      \"title\": \"근로기준법\",\n      \"type\": \"national_law\"\n    }\n  ],\n  \"source\": \"법제처 국가법령정보센터 (Ministry of Government Legislation, Korean Law Information Center)\",\n  \"total_count\": 3\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of law records returned in the current page. |\n| `next_page` | Next page number for pagination, or null if no further pages exist. |\n| `total_count` | Total count of matching law records across all pages. |\n| `results[].id` | Unique law version identifier combining law sequence and effective date. |\n| `results[].title` | Official Korean title of the law, decree, or ordinance. |\n| `results[].law_type` | Specific statutory classification in Korean, such as act (법률) or presidential decree (대통령령). |\n| `results[].number` | Official proclamation number assigned to this statutory instrument. |\n| `results[].effective_date` | Date the law revision takes effect, formatted as YYYY-MM-DD. |\n| `results[].promulgation_date` | Date the law was promulgated and published, formatted as YYYY-MM-DD. |\n| `results[].page_url` | Direct URL to view the statute on the law.go.kr portal. |\n\n## Notes\n\n- Searches default to titles of in-force national laws; set `search_in` to `full text` or `versions` to `past` to search body content or repealed records.\n- The `region` parameter applies only when `type` is set to `local_ordinance`, using province or metropolitan city names.\n- Each page returns a maximum of 50 records, navigable via the `page` parameter.\n- Once you retrieve a law's exact identifier or title, use [korea-law/law](/apis/korea-law/law) to fetch its full statutory text or [korea-law/versions](/apis/korea-law/versions) to inspect its revision history.\n- Data comes from Korean Law and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/korea-law/search",
+  "created_at": "2026-12-27T00:36:47.746Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "lobsters/profile",
+  "display_name": "Lobsters User Profile Details",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "Get public profile information for a Lobsters user using their username or profile URL.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "jcs",
+        "description": "A Lobsters username such as jcs, or a profile link such as https://lobste.rs/u/jcs. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Lobsters User Profile Details API\n\nThis endpoint returns public account details for an individual Lobsters user, including their display name, avatar, and profile link. Optional fields such as biography, join date, and post count appear when visible on the user's public profile. Requests require a single username or profile URL.\n\n## Use cases\n\n- Verify identity and display public account details for Lobsters community members.\n- Enrich user profiles in developer community directories with Lobsters avatars and links.\n- Check account registration metadata and community activity levels.\n- Standardize Lobsters user handles and profile URLs across internal databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"jcs\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Lobsters username such as jcs, or a profile link such as https://lobste.rs/u/jcs. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"lobsters\",\n  \"results\": {\n    \"avatar_url\": \"https://lobste.rs/avatars/jcs-100.png\",\n    \"collected_at\": \"2026-12-27T08:40:54+00:00\",\n    \"display_name\": \"jcs\",\n    \"platform\": \"lobsters\",\n    \"url\": \"https://lobste.rs/u/jcs\",\n    \"username\": \"jcs\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The category of operation performed by the platform. |\n| `platform` | The name of the target platform. |\n| `results.avatar_url` | The direct URL to the user's public profile avatar image. |\n| `results.collected_at` | The ISO 8601 timestamp indicating when the profile data was retrieved. |\n| `results.display_name` | The public display name shown on the user's account. |\n| `results.platform` | The platform identifier associated with the user record. |\n| `results.url` | The canonical URL to the user's public profile page. |\n| `results.username` | The unique handle identifying the user on Lobsters. |\n\n## Notes\n\n- Accepts either a standard username (such as jcs) or a full profile link (such as https://lobste.rs/u/jcs).\n- Fields such as bio, joined_at, and post_count appear in the results object only when publicly exposed by the user.\n- Input formats other than the username string or direct profile URL result in an error.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/profile",
+  "created_at": "2026-12-27T08:09:02.313Z"
+}

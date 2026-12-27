@@ -1,0 +1,68 @@
+{
+  "name": "flipp/search-deals",
+  "display_name": "Flipp Search Deals",
+  "type": "api",
+  "vendor": "Flipp",
+  "vendor_slug": "flipp",
+  "description": "Comparing who has an item on sale this week near a location, or finding coupons for a brand.",
+  "tags": [
+    "api",
+    "flipp",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "flipp",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flipp/search-deals"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "postal_code",
+      "query"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 25,
+        "description": "Maximum items per list (weekly-ad items, online items, coupons)."
+      },
+      "query": {
+        "type": "string",
+        "example": "milk",
+        "description": "Product, brand or keyword."
+      },
+      "merchant": {
+        "type": "string",
+        "description": "Retailer name to keep, matched case- and punctuation-insensitively as a substring (cvs matches CVS Pharmacy)."
+      },
+      "postal_code": {
+        "type": "string",
+        "example": "10001",
+        "description": "US ZIP code (10001, ZIP+4 accepted) or Canadian postal code (M5V 2T6); the format picks the US or Canadian Flipp catalogue."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Flipp Search Deals API\n\nThis API searches weekly circulars, online promotions, and digital coupons near a US ZIP code or Canadian postal code for a product, brand, or keyword. It returns matching flyer items with sale prices and valid date ranges, online listings with ratings, digital coupons, and retailer aggregate counts. Requests require a postal code and search query, with optional parameters to limit result counts or filter by a specific merchant.\n\n## Use cases\n\n- Compare weekly circular prices for grocery staples across local supermarkets.\n- Find digital manufacturer coupons and redemption terms for a target brand.\n- Filter discounted products to a specific retailer to build an in-store shopping list.\n- Retrieve flyer identifiers for on-sale items to inspect full circulars via [flipp/get-flyer](/apis/flipp/get-flyer).\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flipp/search-deals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"postal_code\": \"10001\", \"query\": \"milk\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Maximum items per list (weekly-ad items, online items, coupons). |\n| `merchant` | string | No | Retailer name to keep, matched case- and punctuation-insensitively as a substring (cvs matches CVS Pharmacy). |\n| `postal_code` | string | Yes | US ZIP code (10001, ZIP+4 accepted) or Canadian postal code (M5V 2T6); the format picks the US or Canadian Flipp catalogue. |\n| `query` | string | Yes | Product, brand or keyword. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"coupon_total\": 3,\n  \"coupons\": [\n    {\n      \"coupon_id\": 4889653,\n      \"disclaimer\": \"This eCoupon can be redeemed once per transaction.\",\n      \"products\": [\n        {\n          \"name\": \"Weis Quality\",\n          \"required_quantity\": 1\n        }\n      ],\n      \"title\": \"Save $0.50\"\n    }\n  ],\n  \"flyer_item_total\": 43,\n  \"flyer_items\": [\n    {\n      \"category\": \"Beverages\",\n      \"flyer_id\": 8291123,\n      \"image_url\": \"https://f.wishabi.net/page_items/444328239/1797867616/extra_large.jpg\",\n      \"item_id\": 1062759976,\n      \"merchant\": \"C Town\",\n      \"merchant_id\": 2383,\n      \"name\": \"FARMLAND ORGANIC MILK\",\n      \"original_price\": null,\n      \"post_price_text\": null,\n      \"pre_price_text\": null,\n      \"price\": 4.99,\n      \"sale_story\": null,\n      \"valid_from\": \"2026-12-25T05:00:00+00:00\",\n      \"valid_to\": \"2027-01-01T04:59:59+00:00\"\n    }\n  ],\n  \"locale\": \"en-us\",\n  \"merchant\": null,\n  \"merchants\": [\n    {\n      \"count\": 3,\n      \"merchant_id\": 2365,\n      \"name\": \"Acme Markets\"\n    }\n  ],\n  \"observed_at_ms\": 1798333203369,\n  \"online_item_total\": 49,\n  \"online_items\": [\n    {\n      \"image_url\": \"https://flipp-image-retrieval.flipp.com/api/aHR0cHM6Ly9mLndpc2hhYmkubmV0L2l0ZW0tYXNzZXRzLzIyNjQvZThmYjU2NjA2MmIxODZkNDBkMGFmNDRkMWExZjYxY2Yvb3JpZ2luYWwucG5n?...\",\n      \"item_id\": \"513912\",\n      \"merchant\": \"CVS Pharmacy\",\n      \"merchant_id\": 2264,\n      \"name\": \"Well Market Waffle Cones filled w Milk Choc 4.23Z\",\n      \"original_price\": 5.99,\n      \"price\": 3.99,\n      \"rating\": null,\n      \"review_count\": 0\n    }\n  ],\n  \"postal_code\": \"10001\",\n  \"query\": \"milk\",\n  \"source_url\": \"https://backflipp.wishabi.com/flipp/items/search?locale=en-us&postal_code=10001&q=milk\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `flyer_items[].name` | Product title as printed in the weekly flyer. |\n| `flyer_items[].price` | Advertised sale price in local currency. |\n| `flyer_items[].valid_to` | Expiration date and time for the circular offer in ISO 8601 format. |\n| `flyer_items[].flyer_id` | Identifier for the source flyer, which can be passed to [flipp/get-flyer](/apis/flipp/get-flyer). |\n| `online_items[].original_price` | Regular non-sale price of the online item, or null if no markdown is listed. |\n| `coupons[].title` | Discount offer or savings amount headline. |\n| `coupons[].disclaimer` | Terms and usage restrictions for the digital coupon. |\n| `merchants[].count` | Total number of matching deals found for the retailer in the search area. |\n\n## Notes\n\n- Postal codes accept standard 5-digit US ZIPs, ZIP+4 formats, and Canadian postal codes (such as M5V 2T6), which determine whether the US or Canadian store catalogue is searched.\n- The API returns up to 150 items per section (flyer items, online items, and coupons); use the `limit` parameter to restrict the length of each list.\n- The `merchant` filter matches retailer names as a case-insensitive and punctuation-insensitive substring.\n- Use the `flyer_id` from `flyer_items[]` with [flipp/get-flyer](/apis/flipp/get-flyer) to load the complete weekly ad.\n- Data comes from Flipp and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flipp/search-deals",
+  "created_at": "2026-12-27T00:39:37.586Z"
+}

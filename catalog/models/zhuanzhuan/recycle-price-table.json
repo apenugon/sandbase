@@ -1,0 +1,64 @@
+{
+  "name": "zhuanzhuan/recycle-price-table",
+  "display_name": "Zhuanzhuan Trade-In Price Table",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "List trade-in valuation records for device models within a Zhuanzhuan product category. Filter by category ID or brand ID to inspect model hierarchies, trade-in rankings, and valuation labels.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/recycle-price-table"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "brand_id": {
+        "type": "string",
+        "description": "A brand ID such as 10530 (Apple): the id on brand rows of categories. Leave it out for every brand; in categories it works only when level is models."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Trade-In Price Table API\n\nThis endpoint returns device trade-in valuation data across hardware categories or specific brands on Zhuanzhuan. It supplies model IDs, series associations, brand names, and trade-in rank data in a single response. Calls accept an optional category ID, brand ID, and result limit.\n\n## Use cases\n\n- Track trade-in valuation benchmarks across smartphone and laptop catalogs.\n- Map device model IDs to brand and series hierarchies for catalog indexing.\n- Compare trade-in premium percentages across hardware models.\n- Filter recycling table entries for a specific manufacturer.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/recycle-price-table\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `brand_id` | string | No | A brand ID such as 10530 (Apple): the id on brand rows of categories. Leave it out for every brand; in categories it works only when level is models. |\n| `category_id` | string | No | A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recycle_price_table\",\n  \"count\": 4010,\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"brand_id\": \"10530\",\n      \"brand_name\": \"苹果\",\n      \"category_id\": \"101\",\n      \"collected_at\": \"2026-12-27T08:48:12+00:00\",\n      \"extra_sell_label\": \"比回收多卖\",\n      \"extra_sell_pct\": 35,\n      \"letter\": \"I\",\n      \"model\": \"iPhone 5\",\n      \"model_id\": \"2205\",\n      \"platform\": \"zhuanzhuan\",\n      \"price_label\": \"最高可卖\",\n      \"rank\": 1,\n      \"series_id\": \"99\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of model entries returned in the response. |\n| `results[].brand_id` | The unique identifier of the brand. |\n| `results[].brand_name` | The localized name of the manufacturer or brand. |\n| `results[].category_id` | The identifier of the product category. |\n| `results[].model` | The commercial name of the hardware model. |\n| `results[].model_id` | The unique identifier assigned to the device model. |\n| `results[].series_id` | The identifier grouping related models into a product series. |\n| `results[].rank` | The positional ranking of the device within the trade-in list. |\n| `results[].extra_sell_pct` | The additional percentage margin achieved over standard trade-in recycling. |\n\n## Notes\n\n- The category_id defaults to 101 (phones) when left empty.\n- The brand_id parameter restricts the response to a single manufacturer.\n- Results return in a single call without pagination controls.\n- Setting limit truncates the returned item list to the specified maximum count.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/recycle-price-table",
+  "created_at": "2026-12-27T08:21:42.552Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "ptt/board-posts",
+  "display_name": "PTT Board Posts",
+  "type": "api",
+  "vendor": "PTT",
+  "vendor_slug": "ptt",
+  "description": "List posts from a specified PTT board in reverse chronological order. It takes a board name or link and returns post metadata including titles, authors, categories, and push scores.",
+  "tags": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ptt/board-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "board"
+    ],
+    "properties": {
+      "board": {
+        "type": "string",
+        "example": "Stock",
+        "description": "A board name such as Stock or Gossiping, in any case, or a board link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019188)",
+    "formula_variables": [],
+    "reference_price": 0.019188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.019188
+      }
+    ]
+  },
+  "readme": "# PTT Board Posts API\n\nThis API retrieves recent posts from a designated PTT board, sorted newest first. It requires a board name or board URL and returns approximately 20 posts per page. For older posts, pagination relies on passing the returned token back to subsequent calls.\n\n## Use cases\n\n- Monitor breaking news discussions and community reactions on boards like Stock or Gossiping.\n- Track trending discussion topics and user engagement metrics over time.\n- Collect post titles, authors, and timestamps for natural language processing datasets.\n- Feed an external reader or alert system with new threads from specific boards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ptt/board-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"board\": \"Stock\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board` | string | Yes | A board name such as Stock or Gossiping, in any case, or a board link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"board_posts\",\n  \"count\": 19,\n  \"next_page_token\": \"pt1.NaMUELwsE_9w7bedHwAZZk1LAO4GBfC6gL36kTbfDyFxNw5KdL6yGIYM238Fwe8gmeJgAlkKdRCAymllpMS_Wx2itNBfGv0UMgvsK_uM4RTljHUbarr-XM_svbYw25pdFzWErB0KG5EF9Hl9hZHBHiFlr...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ptt\",\n  \"results\": [\n    {\n      \"author_id\": \"wangrg\",\n      \"community_name\": \"Stock\",\n      \"id\": \"M.1798357777.A.22C\",\n      \"is_pinned\": false,\n      \"is_reply\": true,\n      \"platform\": \"ptt\",\n      \"posted_at\": \"2026-12-27T07:49:37+00:00\",\n      \"posted_date_label\": \"12/27\",\n      \"push_score\": 14,\n      \"push_score_label\": \"14\",\n      \"rank\": 1,\n      \"title\": \"Re: [新聞] 晶片管制可讓美AI領先中國8個月 專家:問題\",\n      \"title_category\": \"新聞\",\n      \"url\": \"https://www.ptt.cc/bbs/Stock/M.1798357777.A.22C.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the post. |\n| `results[].title` | Full title text of the post. |\n| `results[].title_category` | Bracketed tag categorized at the start of the title, such as news or discussion tags. |\n| `results[].author_id` | User account ID of the post author. |\n| `results[].posted_at` | Time the post was submitted, formatted in UTC. |\n| `results[].push_score` | Net interaction score representing pushes minus boos as displayed on the board. |\n| `results[].url` | Canonical web link pointing to the post. |\n| `next_page_token` | Cursor token to supply in the subsequent request to fetch older posts. |\n\n## Notes\n\n- Input the board parameter as a case-insensitive board name or as a full board URL.\n- Leave page_token empty for the first page, then pass next_page_token to retrieve the next batch of older posts.\n- Pages generally return around 20 items, but the first page may contain pinned posts and vary in length.\n- Post bodies and comment replies are not included in this listing.\n\n## Pricing\n\n$0.019188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ptt/board-posts",
+  "created_at": "2026-12-27T08:06:48.902Z"
+}

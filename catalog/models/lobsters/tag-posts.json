@@ -1,0 +1,63 @@
+{
+  "name": "lobsters/tag-posts",
+  "display_name": "Lobsters Tag Posts",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "List stories from Lobsters assigned to a specific tag in site display order. Requires a tag name and supports pagination tokens for additional pages.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/tag-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tag"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "example": "programming",
+        "description": "A Lobsters tag name such as programming or rust, the part after /t/ in a tag page link. Case does not matter."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for trending, latest_posts and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping tag the same on tag_posts. Pages hold up to 25 stories and each is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Lobsters Tag Posts API\n\nThis endpoint retrieves stories cataloged under a designated Lobsters tag, ordered according to the platform's default sorting. It requires a tag name such as programming or rust, with an optional pagination token to load subsequent pages. Responses contain story titles, destination URLs, scores, submission times, tags, and comment counts.\n\n## Use cases\n\n- Track newly submitted stories and discussions around a specific programming language.\n- Aggregate topic-specific developer articles into an internal dashboard or news feed.\n- Analyze community engagement metrics such as net upvotes and comment volumes across tags.\n- Archive historical posts and external article links filed under niche technology tags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/tag-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tag\": \"programming\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tag` | string | Yes | A Lobsters tag name such as programming or rust, the part after /t/ in a tag page link. Case does not matter. |\n| `page_token` | string | No | Page token for trending, latest_posts and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping tag the same on tag_posts. Pages hold up to 25 stories and each is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tag_posts\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.kDSztez4LoSbkJg_oK5y6ywfgDQjAU-nL-NEuxAKf-u4QhsMY_Lz44bdDCnzhrfqfFzgoShVUN7wooMwfZnmPA_nmvFGdC6xuF2IyZ12xQ74cJo_ZIO7ZiiiSFXrxe2A7MfWVKL1u9YIX5sIK6uO3d8_F...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lobsters\",\n  \"results\": [\n    {\n      \"author_username\": \"azhenley\",\n      \"collected_at\": \"2026-12-27T08:40:51+00:00\",\n      \"comment_count\": 0,\n      \"id\": \"qfjprq\",\n      \"links\": [\n        \"https://stevekrouse.com/fabric\"\n      ],\n      \"platform\": \"lobsters\",\n      \"posted_at\": \"2026-12-26T19:28:34+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"programming\"\n      ],\n      \"title\": \"A protocol for malleable software\",\n      \"upvote_count\": 8,\n      \"url\": \"https://lobste.rs/s/qfjprq/protocol_for_malleable_software\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of story results returned in the current page. |\n| `next_page_token` | Token used to retrieve the subsequent page of stories, omitted on the final page. |\n| `results[].id` | Unique identifier for the story on Lobsters. |\n| `results[].title` | Headline text of the submitted story. |\n| `results[].url` | Full URL pointing to the discussion page on Lobsters. |\n| `results[].links[]` | External web addresses associated with the story submission. |\n| `results[].upvote_count` | Net score calculated by subtracting downvotes from upvotes. |\n| `results[].comment_count` | Total number of comments left on the story discussion. |\n| `results[].author_username` | Username of the member who submitted the story. |\n| `results[].posted_at` | Timestamp indicating when the story was submitted, formatted in ISO 8601. |\n\n## Notes\n\n- Pass the tag name matching the slug after /t/ on Lobsters; letter casing is ignored.\n- Responses return up to 25 stories per call.\n- To retrieve the next page, provide next_page_token as the page_token parameter while keeping the tag parameter identical.\n- Stories without body content omit the text field entirely.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/tag-posts",
+  "created_at": "2026-12-27T08:09:05.901Z"
+}

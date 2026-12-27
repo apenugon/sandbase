@@ -1,0 +1,73 @@
+{
+  "name": "roblox/creator",
+  "display_name": "Roblox Creator",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Who is behind a Roblox game or studio: a creator's or group's profile, member count, and the list of experiences they published with live player counts and visits.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/creator"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Profile or community link (roblox.com/users/1/profile, roblox.com/communities/295182). Pass exactly one of user_id, group_id, username or url."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Experiences per page; defaults to 10."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page."
+      },
+      "user_id": {
+        "type": "number",
+        "example": 10,
+        "description": "User id."
+      },
+      "group_id": {
+        "type": "number",
+        "example": 295182,
+        "description": "Group (community) id, as in roblox.com/communities/<id>."
+      },
+      "username": {
+        "type": "string",
+        "description": "Roblox username such as builderman."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Creator API\n\nThe Roblox Creator API retrieves public profile details and published experiences for a specific user or group. It accepts an identifier via a user ID, group ID, username, or profile URL. The response includes creator metadata, member counts, ownership details, and paginated game metrics such as active players and visits.\n\n## Use cases\n\n- Identify the studio or individual user behind a specific Roblox experience.\n- Monitor active player counts and total visits across all games published by a developer.\n- Track community size and membership distributions across group roles for Roblox studios.\n- Verify whether a creator account holds an official verified badge on the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/creator\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"group_id\": 295182}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page. |\n| `group_id` | number | No | Group (community) id, as in roblox.com/communities/<id>. |\n| `limit` | number | No | Experiences per page; defaults to 10. |\n| `url` | string | No | Profile or community link (roblox.com/users/1/profile, roblox.com/communities/295182). Pass exactly one of user_id, group_id, username or url. |\n| `user_id` | number | No | User id. |\n| `username` | string | No | Roblox username such as builderman. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"banned\": false,\n  \"created\": null,\n  \"description\": \"Welcome to Uplift Games, the studio behind Adopt Me!\",\n  \"display_name\": null,\n  \"experiences\": [\n    {\n      \"created\": \"2024-10-28T18:40:53.83Z\",\n      \"favorites\": 825,\n      \"genre\": \"All\",\n      \"name\": \"r0\",\n      \"playing\": 0,\n      \"root_place_id\": 94821415554462,\n      \"universe_id\": 6731755890,\n      \"updated\": \"2026-12-24T15:42:36.57Z\",\n      \"url\": \"https://www.roblox.com/games/94821415554462\",\n      \"visits\": 106347\n    }\n  ],\n  \"has_more\": false,\n  \"id\": 295182,\n  \"member_count\": 15054088,\n  \"name\": \"Uplift Games\",\n  \"next_cursor\": null,\n  \"observed_at_ms\": 1798333080056,\n  \"owner\": {\n    \"user_id\": 13953438,\n    \"username\": \"NewFissy\"\n  },\n  \"roles\": [\n    {\n      \"id\": 1680415,\n      \"member_count\": 0,\n      \"name\": \"Guest\",\n      \"rank\": 0\n    }\n  ],\n  \"type\": \"group\",\n  \"url\": \"https://www.roblox.com/communities/295182\",\n  \"verified\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `type` | Indicates whether the entity is an individual user or a group. |\n| `verified` | Boolean indicating whether the creator has an official Roblox verified badge. |\n| `member_count` | Total number of members belonging to the group, or null for individual users. |\n| `owner.username` | The Roblox username of the user who owns the group. |\n| `roles[].member_count` | Number of group members assigned to a specific role tier. |\n| `experiences[].universe_id` | Unique numeric identifier for the experience's overarching universe. |\n| `experiences[].playing` | Number of users actively playing the experience at the time of observation. |\n| `experiences[].visits` | Total cumulative player visits recorded for the experience. |\n| `observed_at_ms` | Timestamp in Unix milliseconds indicating when the creator data was recorded. |\n\n## Notes\n\n- Pass exactly one identifier: `user_id`, `group_id`, `username`, or `url`.\n- Experiences are paginated; pass the string returned in `next_cursor` into the `cursor` parameter for the next page.\n- Page sizes can be configured via `limit` to 10, 25, or 50 items per request, defaulting to 10.\n- To look up detailed information on a single game found in the list, query [roblox/experience](/apis/roblox/experience).\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/creator",
+  "created_at": "2026-12-27T00:29:39.756Z"
+}

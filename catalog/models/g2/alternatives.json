@@ -1,0 +1,75 @@
+{
+  "name": "g2/alternatives",
+  "display_name": "G2 Product Alternatives",
+  "type": "api",
+  "vendor": "G2",
+  "vendor_slug": "g2",
+  "description": "List alternative software products ranked by G2 for a specified product slug or URL.",
+  "tags": [
+    "api",
+    "g2",
+    "software-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "g2",
+    "software-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/g2/alternatives"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product"
+    ],
+    "properties": {
+      "product": {
+        "type": "string",
+        "example": "slack",
+        "description": "G2 product slug or URL (e.g. slack or https://www.g2.com/products/slack)."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# G2 Product Alternatives API\n\nThis endpoint returns competing software products ranked on G2 for a target application. It provides ratings, total review counts, shared categories, and direct comparison statements from reviewer feedback. The request requires a single G2 product slug or complete product URL.\n\n## Use cases\n\n- Identify primary competitors and alternative solutions for a target software platform.\n- Extract comparative feedback points highlighting strengths and drawbacks against competitors.\n- Benchmark software ratings and review volumes against category peers.\n- Map out category overlap between competing vendor offerings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/g2/alternatives\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product\": \"slack\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product` | string | Yes | G2 product slug or URL (e.g. slack or https://www.g2.com/products/slack). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"description\": \"ClickUp is one app to replace them all. It's the future of work. More than just task management - ClickUp offers docs, reminders, goals, calendars, and even ...\",\n        \"image\": \"https://images.g2crowd.com/uploads/product/image/thumb/thumb_a05e90757d45fd56faa93611eb55814d/clickup.png\",\n        \"name\": \"ClickUp\",\n        \"position\": 1,\n        \"rating\": 4.6,\n        \"reviewCount\": 16405,\n        \"reviewersSay\": [\n          \"More expensive\"\n        ],\n        \"sharedCategories\": [\n          \"Project Collaboration\"\n        ],\n        \"slug\": \"clickup\",\n        \"url\": \"https://www.g2.com/products/clickup/reviews\",\n        \"vendorName\": \"ClickUp\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested product was located. |\n| `data.items[].name` | Display name of the alternative software product. |\n| `data.items[].position` | Rank order of the alternative relative to the target product. |\n| `data.items[].rating` | Average user rating on a five-point scale. |\n| `data.items[].reviewCount` | Total count of reviews recorded for the alternative. |\n| `data.items[].reviewersSay[]` | Common comparative feedback phrases submitted by users. |\n| `data.items[].sharedCategories[]` | G2 market categories shared between the target product and the alternative. |\n| `data.items[].vendorName` | Name of the company or developer offering the software. |\n| `data.items[].url` | Web address for the alternative product profile on G2. |\n\n## Notes\n\n- The product parameter accepts either a short slug or a full G2 URL.\n- Items are ordered sequentially by alternative rank position.\n- An invalid or missing product identifier yields a found value of false.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/g2/alternatives",
+  "created_at": "2026-12-27T04:27:56.731Z"
+}

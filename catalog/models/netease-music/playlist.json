@@ -1,0 +1,86 @@
+{
+  "name": "netease-music/playlist",
+  "display_name": "NetEase Cloud Music Playlist Tracks",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Retrieve tracks, rankings, and metadata from a NetEase Cloud Music playlist using its numeric ID or URL.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/playlist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "playlist_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      },
+      "playlist_id": {
+        "type": "string",
+        "example": "3778678",
+        "description": "Specifies the NetEase Cloud Music playlist ID for the playlist action. Accepts either a numeric playlist ID or a URL containing playlist?id= or /playlist/ID. This parameter is distinct from song IDs and is not used by the toplist action."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.005
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Playlist Tracks API\n\nThis endpoint returns the list of tracks contained within a NetEase Cloud Music playlist or chart, along with playlist-level statistics and individual track attributes. It accepts a playlist ID or web link, with optional pagination controls. Results include album details, artist identifiers, track durations, and popularity scores.\n\n## Use cases\n\n- Export track listings and metadata from top NetEase Cloud Music charts.\n- Monitor playlist metrics including play counts and subscriber totals over time.\n- Extract song URLs, album cover art, and artist IDs for music catalog matching.\n- Track the ranking positions and popularity scores of trending tracks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/playlist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"playlist_id\": \"3778678\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `playlist_id` | string | Yes | Specifies the NetEase Cloud Music playlist ID for the playlist action. Accepts either a numeric playlist ID or a URL containing playlist?id= or /playlist/ID. This parameter is distinct from song IDs and is not used by the toplist action. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlist\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.iIdtBHNOtaZPpMqljkvC3mZL1Dmi8xtPunUOx8YeTa-_cavHeXRuzoxDaaAw3W5CN-Tnek4r0ZbDsSiexc2awhKOOAW7xHMRnPNysqm9CCtDSRXXSmrRHD0uCbSQNYxXAVqoHwdr9aPU2xkbHwRA5z3Wk...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_cover_url\": \"https://p2.music.126.net/INQSTFWmsDYIQ7ldCT1HmQ==/109951174509404446.jpg\",\n      \"album_id\": \"415077889\",\n      \"album_name\": \"因为你还喜欢\",\n      \"artist_ids\": \"34515052\",\n      \"artists\": \"知晏\",\n      \"duration_ms\": 188823,\n      \"is_explicit\": false,\n      \"platform\": \"netease_music\",\n      \"playlist_cover_url\": \"https://p1.music.126.net/0SUEG8yDACfx0Bw2MYFv4Q==/109951170048519512.jpg\",\n      \"playlist_id\": \"3778678\",\n      \"playlist_name\": \"热歌榜\",\n      \"playlist_play_count\": 14314062848,\n      \"playlist_subscribed_count\": 13292290,\n      \"playlist_track_count\": 200,\n      \"playlist_type\": \"toplist\",\n      \"playlist_updated_at\": \"2026-12-27T00:51:09+00:00\",\n      \"popularity_score\": 75,\n      \"published_at\": \"2026-12-22T16:00:00+00:00\",\n      \"rank\": 1,\n      \"snapshotted_at\": \"2026-12-27T09:04:57+00:00\",\n      \"track_alias\": \"网易云音乐2026年度听歌报告主题曲\",\n      \"track_id\": \"3472139655\",\n      \"track_name\": \"因为你还喜欢\",\n      \"track_url\": \"https://music.163.com/song?id=3472139655\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].playlist_name` | The title of the NetEase Cloud Music playlist. |\n| `results[].playlist_play_count` | Total number of times the playlist has been played. |\n| `results[].rank` | The numeric position of the track within the playlist or chart. |\n| `results[].track_id` | The unique identifier for the song on NetEase Cloud Music. |\n| `results[].track_name` | The title of the track. |\n| `results[].artists` | Names of the artists associated with the track. |\n| `results[].album_name` | The name of the album containing the track. |\n| `results[].duration_ms` | The length of the track expressed in milliseconds. |\n| `results[].popularity_score` | The popularity rating of the track on the platform. |\n| `next_page_token` | Cursor string passed to retrieve the subsequent page of results. |\n\n## Notes\n\n- The playlist_id parameter accepts either a raw numeric ID or a full URL containing playlist?id= or /playlist/ID.\n- The limit parameter controls the number of returned rows from 1 to 100, defaulting to 20.\n- For pagination, pass the next_page_token value into page_token on subsequent calls with other parameters unchanged.\n- Page tokens remain valid for 24 hours, and the final page omits the next_page_token field.\n\n## Pricing\n\n$0.001 per block of 20 rows: the default 20 rows cost $0.001, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/playlist",
+  "created_at": "2026-12-27T08:59:59.351Z"
+}

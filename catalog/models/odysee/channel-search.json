@@ -1,0 +1,63 @@
+{
+  "name": "odysee/channel-search",
+  "display_name": "Odysee Channel Search",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "Search Odysee channels matching a keyword to retrieve channel profiles, follower counts, and descriptions. Each query returns up to 20 ranked channels per page.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/channel-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "linux",
+        "description": "Words to find in channel names and descriptions, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# Odysee Channel Search API\n\nSearch Odysee channels matching a specified query term across channel names and descriptions. The response supplies profile details, follower counts, thumbnails, and direct links. Requests accept an optional page token to iterate through subsequent result pages.\n\n## Use cases\n\n- Discover relevant channels across specific topics or niches on Odysee.\n- Track follower numbers and rankings for competing channels in a target category.\n- Index channel profile links and bios into a centralized media directory.\n- Monitor brand name mentions and new channel appearances over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/channel-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"linux\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in channel names and descriptions, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"channel_search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.5SX4U3v2qizAuIxfnoNdC3fcz2iSX2yF-N5jGO3neeGZ4Tblga4fBKaZ6djPSEzafvputkHqHhuJupWigIuueoBDe9RI2xT4Eailtz2B8V7mS-0HDeNO2QIfz5wX4-bQ4B6IQOx57MpFAQLB_ch-149sU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"channel_name\": \"@Linux\",\n      \"created_at\": \"2023-01-26T19:50:41+00:00\",\n      \"description\": \"Linux / free software related material +more.\\n\\nLinux PC operating systems are an excellent choice switching away from Microsoft Windows or Apple's macOS.\\n\\nLi...\",\n      \"follower_count\": 854,\n      \"id\": \"180135708f623e05571c70bd79dfa751c4ed5981\",\n      \"platform\": \"odysee\",\n      \"rank\": 1,\n      \"thumbnail_url\": \"https://spee.ch/9/63a3ad14-e08c-411e-91e1-75e4f9cad896.jpg\",\n      \"title\": \"Linux\",\n      \"url\": \"https://odysee.com/@Linux:180135708f623e05571c70bd79dfa751c4ed5981\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of channel results returned in the current page. |\n| `next_page_token` | Cursor string to provide as page_token in the subsequent call for the next page of results. |\n| `pagination.has_more` | Boolean indicating whether additional result pages remain available. |\n| `results[].channel_name` | Handle of the channel, including the leading symbol. |\n| `results[].title` | Display title of the channel. |\n| `results[].follower_count` | Total number of followers associated with the channel. |\n| `results[].description` | Channel bio or description text. |\n| `results[].created_at` | Timestamp indicating when the channel was established. |\n| `results[].url` | Direct URL pointing to the channel page on Odysee. |\n\n## Notes\n\n- Keywords can contain up to 100 characters.\n- Each call returns up to 20 channels.\n- To retrieve subsequent pages, supply the next_page_token from the previous response as page_token.\n- The last page of results contains no next_page_token.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/channel-search",
+  "created_at": "2026-12-27T08:27:31.928Z"
+}

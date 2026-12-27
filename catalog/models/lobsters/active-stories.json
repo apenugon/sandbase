@@ -1,0 +1,56 @@
+{
+  "name": "lobsters/active-stories",
+  "display_name": "Lobsters Active Stories",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "List active stories from Lobsters sorted by recent comments. Accepts an optional pagination token to retrieve subsequent pages.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/active-stories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 25 stories per page, in the active page's order; each page counts as one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Lobsters Active Stories API\n\nThis API returns stories from the Lobsters active page, ordered by recent comment activity. Each story includes its title, discussion URL, submitted external links, net score, comment count, and tags. Requests take an optional page token to browse through pages of 25 stories each.\n\n## Use cases\n\n- Track ongoing technical discussions with fresh comments across software engineering topics.\n- Aggregate popular programming links and reader commentary into a developer feed.\n- Monitor community interest in specific technologies by inspecting tags on active discussions.\n- Identify trending open-source tools and articles receiving community engagement in real time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/active-stories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 25 stories per page, in the active page's order; each page counts as one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"active_stories\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.GAzOPRnk6vOayFJvMPKa6QdhE1MIVtyM4DPh-h19zdaGLoDoO9PeLEqwSCarbVcamciaBco62OI6Mn-pMyxlKwbIr_Tx34wK_g0fSI86NbWtAHrbuEIiNEA5nBGEKQp_WnuB1Yem6lir_ynj5IVPJ-wDy...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lobsters\",\n  \"results\": [\n    {\n      \"author_username\": \"jaypatelani\",\n      \"collected_at\": \"2026-12-27T08:40:54+00:00\",\n      \"comment_count\": 1,\n      \"id\": \"cqrtcv\",\n      \"links\": [\n        \"https://yespress.io/netbsd\"\n      ],\n      \"platform\": \"lobsters\",\n      \"posted_at\": \"2026-12-27T08:03:08+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"netbsd\"\n      ],\n      \"title\": \"NetBSD The operating system that refuses to retire\",\n      \"upvote_count\": 0,\n      \"url\": \"https://lobste.rs/s/cqrtcv/netbsd_operating_system_refuses_retire\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The headline or title of the story. |\n| `results[].url` | The URL of the story discussion page on Lobsters. |\n| `results[].links[]` | External URLs linked within the story submission. |\n| `results[].author_username` | The username of the account that posted the story. |\n| `results[].comment_count` | The total number of comments on the story. |\n| `results[].upvote_count` | The net score calculated as upvotes minus downvotes. |\n| `results[].tags[]` | Category tags assigned to the story. |\n| `results[].posted_at` | An ISO 8601 timestamp recording when the story was posted. |\n| `next_page_token` | A token string passed back to request the next page of stories. |\n\n## Notes\n\n- Omit the page_token parameter on the initial request to fetch the first page.\n- Each response returns up to 25 stories sorted in the platform's active order.\n- Pass the next_page_token value into page_token for subsequent requests; the final page omits this token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/active-stories",
+  "created_at": "2026-12-27T08:08:39.336Z"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "mastodon/post-edits",
+  "display_name": "Mastodon Post Edit History",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Get the complete revision history for a Mastodon post, ordered from oldest to newest version. Accepts a numeric post ID or a direct post URL along with the server instance domain.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/post-edits"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "post_id": {
+        "type": "string",
+        "description": "The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005021)",
+    "formula_variables": [],
+    "reference_price": 0.005021,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005021
+      }
+    ]
+  },
+  "readme": "# Mastodon Post Edit History API\n\nThis endpoint retrieves every revision of a specific post in chronological order, with unedited posts returning a single record. It requires a post identifier, provided either as a full URL or as a numeric ID paired with its originating instance domain. You can optionally restrict the maximum number of returned versions using a limit parameter.\n\n## Use cases\n\n- Track changes made to public announcements or statements over time.\n- Verify whether a specific post contains original or modified wording.\n- Audit historical versions of posts for research and fact-checking.\n- Archive text revisions and attachment counts across federated servers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/post-edits\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"117711464952153091\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_edits\",\n  \"count\": 1,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"author_name\": \"Mastodon\",\n      \"author_username\": \"Mastodon\",\n      \"id\": \"mdrev_39ff96d2bf5dc56d\",\n      \"instance\": \"mastodon.social\",\n      \"is_nsfw\": false,\n      \"media_count\": 0,\n      \"platform\": \"mastodon\",\n      \"post_id\": \"117711464952153091\",\n      \"posted_at\": \"2026-12-01T14:13:33+00:00\",\n      \"text\": \"The @EUCommission@ec.social-network.europa.eu has proposed the KIDS Act, a law meant to protect young people from harmful social media platforms. In practice...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of revision entries returned in the response. |\n| `results[].id` | Unique identifier for this specific revision. |\n| `results[].post_id` | Identifier of the post on the specified instance. |\n| `results[].author_username` | Username handle of the account that authored the post. |\n| `results[].instance` | Domain of the Mastodon server hosting the post. |\n| `results[].is_nsfw` | True if the revision marked the content as sensitive, otherwise false. |\n| `results[].media_count` | Number of media attachments included in this revision. |\n| `results[].posted_at` | Timestamp in ISO 8601 format indicating when this revision appeared. |\n| `results[].text` | Text content of the post at this revision point. |\n\n## Notes\n\n- When providing a numeric post ID, specify the instance it belongs to, because post IDs vary between Mastodon servers.\n- Passing a full post link as post_id automatically extracts the server and post ID, making the instance parameter unnecessary.\n- The limit parameter accepts positive integers (>= 1) and only truncates the returned list to that count.\n\n## Pricing\n\n$0.005021 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/post-edits",
+  "created_at": "2026-12-27T08:57:20.957Z"
+}

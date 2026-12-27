@@ -1,0 +1,63 @@
+{
+  "name": "pinduoduo/channel-feed",
+  "display_name": "Pinduoduo Channel Section Products",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List product listings from a specific Pinduoduo channel section using its channel identifier. Returns paginated product details including pricing tiers, category tags, images, and sales count text.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/channel-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "channel"
+    ],
+    "properties": {
+      "channel": {
+        "type": "string",
+        "example": "TFRQ0v00000Y_137709",
+        "description": "A channel section: the id on a channels row, such as TFRQ0v00000Y_137709 (food in the Ten Billion Subsidy). Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for home_feed and channel_feed. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds about 20 products and counts as one call; home_feed runs to 80 to 90 products in all, and channel_feed accepts only the last 3 page tokens. The last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Channel Section Products API\n\nThis endpoint returns paginated product feeds for a selected Pinduoduo channel section, such as food categories within promotional programs. It requires a valid channel identifier string and accepts an optional page token for navigating subsequent batches of results. Each response yields approximately 20 ranked product items alongside prices in CNY, sales tags, and media links.\n\n## Use cases\n\n- Monitor product recommendations and ranking positions within specific promotional channels.\n- Track price changes and multi-tier pricing structures across subsidized channel sections.\n- Extract product imagery and category metadata for catalog benchmarking.\n- Evaluate channel-level brand presence and promotional sales badges over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/channel-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"channel\": \"TFRQ0v00000Y_137709\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `channel` | string | Yes | A channel section: the id on a channels row, such as TFRQ0v00000Y_137709 (food in the Ten Billion Subsidy). Other forms are rejected. |\n| `page_token` | string | No | Page token for home_feed and channel_feed. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds about 20 products and counts as one call; home_feed runs to 80 to 90 products in all, and channel_feed accepts only the last 3 page tokens. The last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"channel_feed\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.25AMehyoG-mlmQWfnxEbElKS7hqZ6382V8-E-lz0HyztYOItfTz_xuWZsHsD1u2WXCGhfU4L4csojdq2mSicxwRLHzcbHsFDqpZpyGyOku4LOFV9D27dQIfcX5T5h67OXz2ALt4EIBxs7Dzk8AqzyYtER...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"brand_id\": \"104663\",\n      \"category_ids\": [\n        \"6758\"\n      ],\n      \"collected_at\": \"2026-12-27T08:42:55+00:00\",\n      \"currency\": \"CNY\",\n      \"group_price\": 699,\n      \"id\": \"242320024935\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/mms-goods-image/2026-12-17/c6ff5952-330f-4e14-90d3-b72fe4292404.jpeg\"\n      ],\n      \"original_price\": 701,\n      \"platform\": \"pinduoduo\",\n      \"price\": 248,\n      \"rank\": 1,\n      \"sales_count_label\": \"本店已拼10.3万+件\",\n      \"single_buy_price\": 700,\n      \"tags\": [\n        \"分期付款\"\n      ],\n      \"title\": \"贵州鸭溪窖酒醇酿 52度500ml*6瓶浓香型白酒整箱纯粮食酒浓头酱尾\",\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=242320024935\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique product identifier. |\n| `results[].title` | The title of the product listing. |\n| `results[].price` | The current selling price in CNY, reflecting the cheapest option available for multi-option products. |\n| `results[].group_price` | The group-buy price in CNY before promotional discounts. |\n| `results[].sales_count_label` | The promotional sales count text as displayed on the platform, typically aggregated for the shop. |\n| `results[].rank` | The sequential rank position of the item within the channel feed across pages. |\n| `results[].category_ids` | A list of category identifiers assigned to the product. |\n| `results[].image_urls` | An array of direct URLs to the product images. |\n| `next_page_token` | A token passed back into subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- The channel parameter requires an exact section identifier format, such as TFRQ0v00000Y_137709.\n- To retrieve subsequent pages, supply next_page_token into page_token without changing other parameters.\n- Only the last 3 page tokens remain valid; older tokens result in an error.\n- The last page of results omits the next_page_token field.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/channel-feed",
+  "created_at": "2026-12-27T08:33:09.673Z"
+}

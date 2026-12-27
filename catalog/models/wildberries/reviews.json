@@ -1,0 +1,70 @@
+{
+  "name": "wildberries/reviews",
+  "display_name": "Wildberries Product Reviews",
+  "type": "api",
+  "vendor": "Wildberries",
+  "vendor_slug": "wildberries",
+  "description": "List customer reviews for a Wildberries item using its product identifier or URL. Returns review scores, text feedback, pros and cons, variant selections, and helpfulness counts.",
+  "tags": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wildberries/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: newest (default), oldest, rating_desc, rating_asc or helpful."
+      },
+      "rating": {
+        "type": "integer",
+        "description": "Only reviews with this many stars, 1 to 5."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "product_id": {
+        "type": "string",
+        "description": "Product number, such as 146972802, or the product's wildberries.ru link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007249)",
+    "formula_variables": [],
+    "reference_price": 0.007249,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007249
+      }
+    ]
+  },
+  "readme": "# Wildberries Product Reviews API\n\nThis endpoint returns buyer reviews for a specific product listed on Wildberries. Requests require a product ID or product URL and support optional filters for star ratings and sorting methods. Each page provides up to 20 review entries with pagination tokens for retrieving additional pages.\n\n## Use cases\n\n- Analyze common customer complaints and positive feedback for competitor products.\n- Track sizing accuracy and fit feedback across different apparel product variants.\n- Monitor newly posted customer ratings to identify quality issues quickly.\n- Extract reviews filtered by low star scores to identify opportunities for item improvements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wildberries/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"146972802\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Product number, such as 146972802, or the product's wildberries.ru link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `rating` | integer | No | Only reviews with this many stars, 1 to 5. |\n| `sort` | string | No | Order: newest (default), oldest, rating_desc, rating_asc or helpful. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.jqFDIfJbQiPTXolCGmBP2ns78BUokSVVBElf2suyFBxVT_1x5wWXUdJ96uJR2asTW8YFygbBUlWsa_fS5qdzsieYm90ZaH4jp50an_iJlaDfzCksRh-gXJr2Ih8P_ghJB1-3vPk4YtXVjmY7Pzwk6N6HQ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"wildberries\",\n  \"results\": [\n    {\n      \"author_country\": \"ru\",\n      \"author_name\": \"Елена\",\n      \"color\": \"Изумрудный, черный, синий\",\n      \"helpful_count\": 0,\n      \"platform\": \"wildberries\",\n      \"posted_at\": \"2026-12-05T13:57:43.307000+00:00\",\n      \"product_id\": \"237040982\",\n      \"rating\": 3,\n      \"rating_scale\": 5,\n      \"review_id\": \"RtNeK1j2odw5XLA5FCGC\",\n      \"size\": \"56-58\",\n      \"text\": \"Мне не очень нравится, тянется материал,\",\n      \"total_count\": 94993,\n      \"unhelpful_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of review records returned in the current page. |\n| `next_page_token` | Cursor string to pass into the page_token parameter on the next call. |\n| `pagination.has_more` | Boolean indicator showing if more review pages exist. |\n| `results[].review_id` | Unique identifier for the individual product review. |\n| `results[].rating` | Numeric score assigned to the item by the customer, usually from 1 to 5. |\n| `results[].posted_at` | Timestamp marking when the review was submitted in ISO 8601 format. |\n| `results[].text` | Primary text feedback submitted by the reviewer. |\n| `results[].text_positive` | Positive aspects or pros noted separately by the reviewer. |\n| `results[].text_negative` | Negative aspects or cons noted separately by the reviewer. |\n| `results[].color` | Color variation of the specific item variant examined by the reviewer. |\n\n## Notes\n\n- The product_id parameter accepts either the numeric Wildberries catalog ID or a wildberries.ru product link.\n- Pagination returns up to 20 reviews per call; pass next_page_token as page_token with unchanged parameters to retrieve the next set.\n- The rating parameter can filter results to a specific score between 1 and 5.\n- Results can be sorted by newest, oldest, rating_desc, rating_asc, or helpful.\n\n## Pricing\n\n$0.007249 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wildberries/reviews",
+  "created_at": "2026-12-27T08:20:02.735Z"
+}

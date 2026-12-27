@@ -1,0 +1,88 @@
+{
+  "name": "bluesky/search",
+  "display_name": "Bluesky Post Search",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details, and counts for likes, replies, reposts, and quotes.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "sort": {
+        "enum": [
+          "latest",
+          "top"
+        ],
+        "type": "string",
+        "default": "latest",
+        "description": "latest (newest first, the default) or top (Bluesky's ranking)."
+      },
+      "query": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Words to search for in posts, e.g. \"coffee\"."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00282
+  },
+  "readme": "# Bluesky Post Search API\n\nThis endpoint retrieves public Bluesky posts matching a given search query. It outputs message text, timestamps, author metadata, and interaction metrics. Users can specify sorting preferences and navigate result sets using pagination tokens.\n\n## Use cases\n\n- Track brand mentions and discussions across public conversations on Bluesky.\n- Collect real-time public commentary on breaking news and trending topics.\n- Identify influential accounts discussing specific keywords based on post interaction metrics.\n- Gather text datasets for natural language processing and social sentiment analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Words to search for in posts, e.g. \"coffee\". |\n| `sort` | string | No | latest (newest first, the default) or top (Bluesky's ranking). |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur_WJjWKp9E59xKolxun4o6ZA\",\n    \"posts\": [\n      {\n        \"authorHandle\": \"coffeelabadvisor.bsky.social\",\n        \"authorId\": \"did:plc:e2v5lqjh2gnw2gweuezbzd5l\",\n        \"authorImage\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:e2v5lqjh2gnw2gweuezbzd5l/bafkreia2esxpt3k4mogsonrytsmaqwxv2w7qmnzzhxnftjrhusr7mzqr4i\",\n        \"authorName\": \"CoffeeLabAdvisor\",\n        \"createdUtc\": 1798346573,\n        \"id\": \"3n5msserywv2o\",\n        \"likes\": 0,\n        \"quotes\": 0,\n        \"replies\": 0,\n        \"reposts\": 0,\n        \"text\": \"Cuban coffee — café cubano, or cafecito — is espresso-style coffee sweetened by whipping sugar with the first drops of the brew into espumita.\\nMore on this 👉...\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the search request returned matching posts. |\n| `data.nextCursor` | Opaque cursor string used to fetch the subsequent page of results. |\n| `data.posts[].id` | Unique identifier of the post. |\n| `data.posts[].text` | Raw text content of the post. |\n| `data.posts[].createdUtc` | Unix timestamp in seconds recording when the post appeared. |\n| `data.posts[].authorHandle` | Bluesky handle of the post's author. |\n| `data.posts[].authorId` | Decentralized identifier (DID) corresponding to the post author. |\n| `data.posts[].likes` | Total count of likes accumulated by the post. |\n| `data.posts[].replies` | Total count of replies to the post. |\n| `data.posts[].reposts` | Total count of times the post has been reposted. |\n\n## Notes\n\n- Sort order defaults to 'latest' for newest posts first, but accepts 'top' to rank by Bluesky's relevance algorithm.\n- Omit the 'cursor' parameter on the first query and pass 'nextCursor' from the response into 'cursor' for subsequent pages.\n- When no posts match the query criteria, 'found' returns false and the posts array is empty.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00282 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/search",
+  "created_at": "2026-12-27T04:21:53.152Z"
+}

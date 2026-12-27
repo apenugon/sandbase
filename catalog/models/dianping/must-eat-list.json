@@ -1,0 +1,67 @@
+{
+  "name": "dianping/must-eat-list",
+  "display_name": "Dianping City Must-Eat List",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "List all restaurants featured on the Dianping Must-Eat List for a specified city and year. Requires a city identifier and accepts an optional historical list year.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/must-eat-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "year": {
+        "type": "integer",
+        "description": "Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "Dianping city ID, digits, from id on the matching city list (must_eat_cities, must_play_cities or must_stay_cities), such as 1 for Shanghai or 2 for Beijing. A city with no list returns an empty result and is not charged."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Dianping City Must-Eat List API\n\nThis endpoint returns the complete Must-Eat List of dining establishments for a chosen city. Each entry includes restaurant names, ratings, pricing, categories, tags, and years featured on the list. Requests require a numeric city ID and support selecting historical list years.\n\n## Use cases\n\n- Identify top-rated restaurants across various dining categories in a target Chinese city.\n- Track multi-year dining trends by comparing which venues remain on the annual list over time.\n- Gather average meal costs and neighborhood locations to analyze regional food scenes.\n- Feed curated culinary recommendations into local travel guides and itinerary planners.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/must-eat-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | Dianping city ID, digits, from id on the matching city list (must_eat_cities, must_play_cities or must_stay_cities), such as 1 for Shanghai or 2 for Beijing. A city with no list returns an empty result and is not charged. |\n| `year` | integer | No | Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_eat_list\",\n  \"count\": 157,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"avg_price\": 112,\n      \"category\": \"农家菜\",\n      \"category_id\": \"25474\",\n      \"city\": \"上海\",\n      \"city_id\": \"1\",\n      \"collected_at\": \"2026-12-27T08:38:33+00:00\",\n      \"currency\": \"CNY\",\n      \"has_details\": true,\n      \"image_urls\": [\n        \"https://p0.meituan.net/travelcube/1cf848049d41fa7489d413680db52c4e105616.jpg%40690w_389h_1e_1c_1l%7Cwatermark%3D0\"\n      ],\n      \"landmarks\": [],\n      \"neighborhood\": \"松江镇\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"rating\": 4.7,\n      \"rating_scale\": 5,\n      \"recommend_reasons\": [\n        \"亭台阁楼内品正宗农家味，菜品现烧锅气十足\"\n      ],\n      \"shop_id\": \"18691561\",\n      \"shop_name\": \"筱爷叔·上海传统手工菜（松江旗舰店）\",\n      \"shop_url\": \"https://www.dianping.com/shop/18691561\",\n      \"star_rating\": 4.5,\n      \"tags\": [\n        \"5174人推荐\\\"招牌酱烧勾魂鱼\\\"\"\n      ],\n      \"year\": 2026,\n      \"years_on_list\": 1,\n      \"years_on_list_label\": \"2026年新上榜\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of restaurants returned in the list for the specified city. |\n| `results[].shop_id` | Unique identifier for the shop on Dianping. |\n| `results[].shop_name` | Full business name of the restaurant. |\n| `results[].avg_price` | Average spend per customer in Chinese Yuan (CNY). |\n| `results[].rating` | Overall user rating score on a 5-point scale. |\n| `results[].category` | Primary cuisine or dining category of the establishment. |\n| `results[].neighborhood` | Commercial area or district where the shop is located. |\n| `results[].years_on_list` | Total number of years the restaurant has appeared on the list. |\n| `results[].has_details` | Indicates whether full restaurant attributes are present in the current response. |\n\n## Notes\n\n- Valid values for the optional year parameter are 2026, 2024, 2022, and 2021; year 2025 is not accepted.\n- The endpoint returns the entire city list in a single response without pagination.\n- If a shop item returns has_details as false, it contains only the shop_id and fills in on a subsequent call.\n- A city without an active list for the selected year returns an empty results array.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/must-eat-list",
+  "created_at": "2026-12-27T07:16:12.781Z"
+}

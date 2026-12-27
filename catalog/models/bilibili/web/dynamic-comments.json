@@ -1,0 +1,70 @@
+{
+  "name": "bilibili/web/dynamic-comments",
+  "display_name": "Bilibili Dynamic Comments",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieves comments and discussion threads from Bilibili image and text dynamic posts. Requires either a dynamic post ID or a comment-section target ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/dynamic-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "oid": {
+        "type": "string",
+        "title": "Oid",
+        "description": "Comment-section ID; provide either oid or dynamic_id"
+      },
+      "mode": {
+        "type": "integer",
+        "title": "Mode",
+        "example": 3,
+        "description": "Sort: 3 hot, 2 time"
+      },
+      "dynamic_id": {
+        "type": "string",
+        "title": "Dynamic Id",
+        "description": "Dynamic ID; provide either dynamic_id or oid"
+      },
+      "comment_type": {
+        "type": "integer",
+        "title": "Comment Type",
+        "example": 1,
+        "description": "Only with oid; defaults to 11 (image posts)"
+      },
+      "pagination_str": {
+        "type": "string",
+        "title": "Pagination Str",
+        "example": "{\"offset\":\"\"}",
+        "description": "Pagination JSON; leave empty for the first page"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Dynamic Comments API\n\nFetch comments, replies, and pinned threads for image or text dynamics on Bilibili. Requests require either a dynamic ID or a target comment section ID (oid) with its corresponding comment type. Output includes comment content, author details, like counts, and pagination cursor tokens.\n\n## Use cases\n\n- Analyze audience feedback and sentiment on Bilibili creator text posts.\n- Monitor user interactions and like counts across image dynamic updates.\n- Extract top-rated community discussions for audience trend reporting.\n- Archive dynamic comment threads for community moderation records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/dynamic-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"oid\": \"117790535126639\", \"comment_type\": 1}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `dynamic_id` | string | No | Dynamic ID; provide either dynamic_id or oid |\n| `oid` | string | No | Comment-section ID; provide either oid or dynamic_id |\n| `comment_type` | integer | No | Only with oid; defaults to 11 (image posts) |\n| `mode` | integer | No | Sort: 3 hot, 2 time |\n| `pagination_str` | string | No | Pagination JSON; leave empty for the first page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": {\n    \"assist\": 0,\n    \"blacklist\": 0,\n    \"callbacks\": {},\n    \"config\": {\n      \"read_only\": false,\n      \"show_up_flag\": true,\n      \"showtopic\": 1\n    },\n    \"control\": {\n      \"answer_guide_android_url\": \"https://www.bilibili.com/h5/newbie/entry?navhide=1&re_src=6\",\n      \"answer_guide_icon_url\": \"http://i0.hdslb.com/bfs/emote/96940d16602cacbbac796245b7bb99fa9b5c970c.png\",\n      \"answer_guide_ios_url\": \"https://www.bilibili.com/h5/newbie/entry?navhide=1&re_src=12\",\n      \"answer_guide_text\": \"需要升级成为lv2会员后才可以评论，先去答题转正吧！\",\n      \"bg_text\": \"\",\n      \"child_input_text\": \"轻轻敲醒沉睡的心灵，让我看看你的点评\",\n      \"disable_jump_emote\": false,\n      \"empty_page\": null,\n      \"enable_charged\": false,\n      \"enable_cm_biz_helper\": false,\n      \"giveup_input_text\": \"不发没关系，请继续友善哦~\",\n      \"input_disable\": false,\n      \"preload_resources\": null,\n      \"root_input_text\": \"轻轻敲醒沉睡的心灵，让我看看你的点评\",\n      \"screenshot_icon_state\": 1,\n      \"show_text\": \"\",\n      \"show_type\": 1,\n      \"upload_picture_icon_state\": 1,\n      \"web_selection\": false\n    },\n    \"cursor\": {\n      \"all_count\": 1975,\n      \"is_begin\": true,\n      \"is_end\": false,\n      \"mode\": 3,\n      \"mode_text\": \"\",\n      \"name\": \"热门评论\",\n      \"next\": 0,\n      \"pagination_reply\": {\n        \"next_offset\": \"CAESEDE4NDE1MDc3NzE5MTczMzYiAggB\"\n      },\n      \"prev\": 0,\n      \"session_id\": \"1841507771917336\",\n      \"support_mode\": [\n        2\n      ]\n    },\n    \"effects\": {\n      \"preloading\": \"\"\n    },\n    \"note\": 1,\n    \"replies\": [\n      {\n        \"action\": 0,\n        \"assist\": 0,\n        \"attr\": 134217728,\n        \"content\": {\n          \"emote\": {\n            \"[doge]\": \"...\"\n          },\n          \"jump_url\": {},\n          \"max_line\": 6,\n          \"members\": [],\n          \"message\": \"[doge]\",\n          \"picture_scale\": 1.2,\n          \"pictures\": [\n            \"...\"\n          ]\n        },\n        \"count\": 15,\n        \"ctime\": 1797420691,\n        \"dialog\": 0,\n        \"dialog_str\": \"0\",\n        \"dynamic_id\": 1282401179331985414,\n        \"dynamic_id_str\": \"1282401179331985414\",\n        \"fansgrade\": 0,\n        \"folder\": {\n          \"has_folded\": false,\n          \"is_folded\": false,\n          \"rule\": \"\"\n        },\n        \"invisible\": false,\n        \"like\": 53,\n        \"member\": {\n          \"avatar\": \"https://i2.hdslb.com/bfs/face/70e9f15344e6521faefc14305ff9293f4c3c9a67.jpg\",\n          \"avatar_item\": {\n            \"container_size\": \"...\",\n            \"fallback_layers\": \"...\",\n            \"mid\": \"3546569896888586\"\n          },\n          \"contract_desc\": \"\",\n          \"face_nft_new\": 0,\n          \"fans_detail\": null,\n          \"handle\": \"\",\n          \"is_contractor\": false,\n          \"is_senior_member\": 0,\n          \"level_info\": {\n            \"current_exp\": 0,\n            \"current_level\": 5,\n            \"current_min\": 0,\n            \"next_exp\": 0\n          },\n          \"mid\": \"3546569896888586\",\n          \"nameplate\": {\n            \"condition\": \"\",\n            \"image\": \"\",\n            \"image_small\": \"\",\n            \"level\": \"\",\n            \"name\": \"\",\n            \"nid\": 0\n          },\n          \"nft_interaction\": null,\n          \"official_verify\": {\n            \"desc\": \"\",\n            \"type\": -1\n          },\n          \"pendant\": {\n            \"expire\": 0,\n            \"image\": \"https://i2.hdslb.com/bfs/garb/item/0688b6bcc9e5e96a19a2b91594774e71b0cf9d2a.png\",\n            \"image_enhance\": \"https://i2.hdslb.com/bfs/garb/item/0688b6bcc9e5e96a19a2b91594774e71b0cf9d2a.png\",\n            \"image_enhance_frame\": \"\",\n            \"n_pid\": 1887,\n            \"name\": \"公主连结佩可莉姆\",\n            \"pid\": 1887\n          },\n          \"rank\": \"10000\",\n          \"senior\": {},\n          \"sex\": \"男\",\n          \"sign\": \"\",\n          \"tribee\": null,\n          \"uname\": \"用户205675860\"\n        },\n        \"mid\": 3546569896888586,\n        \"mid_str\": \"3546569896888586\",\n        \"note_cvid_str\": \"0\",\n        \"oid\": 117790535126639,\n        \"oid_str\": \"117790535126639\"\n      }\n    ],\n    \"top\": {\n      \"admin\": null,\n      \"upper\": null,\n      \"vote\": null\n    },\n    \"top_replies\": [],\n    \"upper\": {\n      \"mid\": 2\n    },\n    \"vote\": 0\n  },\n  \"message\": \"OK\",\n  \"ttl\": 1\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `code` | Response status code, where 0 indicates success. |\n| `data.cursor.all_count` | Total number of comments associated with the post. |\n| `data.cursor.is_end` | Boolean indicating whether the final page of comments has been reached. |\n| `data.cursor.pagination_reply.next_offset` | Pagination token required to retrieve the subsequent page of comments. |\n| `data.replies[].content.message` | Plain text content of the dynamic comment. |\n| `data.replies[].like` | Total count of likes received by the comment. |\n| `data.replies[].ctime` | Unix timestamp indicating when the comment was submitted. |\n| `data.replies[].member.uname` | Display username of the comment author. |\n| `data.replies[].member.mid` | Unique user ID of the comment author. |\n\n## Notes\n\n- Provide exactly one target identifier: either dynamic_id or oid.\n- When providing oid, set comment_type to 11 for image posts or 17 for text posts; comment_type must be omitted when dynamic_id is used.\n- To paginate, pass the string from data.cursor.pagination_reply.next_offset into pagination_str as {\"offset\":\"<next_offset>\"} until is_end is true.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/dynamic-comments",
+  "created_at": "2026-12-27T04:19:27.39Z"
+}

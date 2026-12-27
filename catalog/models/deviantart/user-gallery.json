@@ -1,0 +1,63 @@
+{
+  "name": "deviantart/user-gallery",
+  "display_name": "DeviantArt Creator Gallery",
+  "type": "api",
+  "vendor": "DeviantArt",
+  "vendor_slug": "deviantart",
+  "description": "List artwork submissions from a DeviantArt creator's public gallery using a username or profile URL. Returns up to 60 items per page sorted in reverse chronological order with image URLs and dimensions.",
+  "tags": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/deviantart/user-gallery"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "yuumei",
+        "description": "A DeviantArt username such as yuumei, or a profile link such as https://www.deviantart.com/yuumei. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.216)",
+    "formula_variables": [],
+    "reference_price": 0.216,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.216
+      }
+    ]
+  },
+  "readme": "# DeviantArt Creator Gallery API\n\nThis endpoint returns public gallery items from a specified DeviantArt creator, ordered from newest to oldest. Requests require a DeviantArt username or profile URL. Pagination tokens allow sequential traversal through pages of up to 60 items each.\n\n## Use cases\n\n- Index an artist's complete portfolio history for an external creative archive.\n- Track newly posted visual items and artwork descriptions from followed illustrators.\n- Extract image URLs and pixel dimensions for dataset curation.\n- Audit maturity ratings across an artist's public collection.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/deviantart/user-gallery\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"yuumei\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A DeviantArt username such as yuumei, or a profile link such as https://www.deviantart.com/yuumei. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_gallery\",\n  \"count\": 60,\n  \"next_page_token\": \"pt1.97ZEdP8mqH8WWRb9xmA7TjisDt2mtiTMSkwLngDOF_A-aG8SssBp_E5-o3obds9VrIuLgewGw5RUZI9a1-tO8cDQ-IDLf2zkzWs2nH5HuAYxDNNh9_j5fnB6SMAsN7KcLTKJWKObFDMN_pRdDuZSxtnPI...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"deviantart\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://a.deviantart.net/avatars/y/u/yuumei.jpg?6\",\n      \"author_url\": \"https://www.deviantart.com/yuumei\",\n      \"author_username\": \"yuumei\",\n      \"collected_at\": \"2026-12-27T09:03:26+00:00\",\n      \"content_rating\": \"nonadult\",\n      \"description\": \"The long awaited Star Projector and Star Lanterns Kickstarter is finally live! Get your stars here Kickstarter.com/projects/yuumei/star-projector-and-lantern...\",\n      \"height\": 1095,\n      \"id\": \"1322836704\",\n      \"image_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/454c2ed9-5cc2-484f-8449-167203bd7623/dlvkzc0-39f6cc21-7be0-450a-9b2f-b7fcff50fbc7.jpg/v1/fill/w_730...\",\n      \"platform\": \"deviantart\",\n      \"published_at\": \"2026-04-17T18:27:35+00:00\",\n      \"rank\": 1,\n      \"tags\": [],\n      \"thumbnail_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/454c2ed9-5cc2-484f-8449-167203bd7623/dlvkzc0-39f6cc21-7be0-450a-9b2f-b7fcff50fbc7.jpg/v1/fill/w_133...\",\n      \"title\": \"Star Projector Kickstarter now live!\",\n      \"url\": \"https://www.deviantart.com/yuumei/art/Star-Projector-Kickstarter-now-live%21-1322836704\",\n      \"width\": 730\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the artwork item. |\n| `results[].title` | The title assigned to the artwork. |\n| `results[].url` | Direct web link to the artwork submission page on DeviantArt. |\n| `results[].content_rating` | Maturity classification indicating nonadult or adult status. |\n| `results[].image_url` | Direct URL pointing to the hosted artwork image file. |\n| `results[].width` | Width of the artwork image in pixels. |\n| `results[].height` | Height of the artwork image in pixels. |\n| `results[].rank` | Position index of the artwork in the response list, starting at 1. |\n| `next_page_token` | Pagination token to pass into subsequent requests for the next batch of results. |\n\n## Notes\n\n- Accepts either a DeviantArt username string or a full profile URL.\n- Returns up to 60 submissions per page sorted from newest to oldest.\n- Pass next_page_token into page_token to fetch subsequent pages; the final page omits this token.\n\n## Pricing\n\n$0.216 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/deviantart/user-gallery",
+  "created_at": "2026-12-27T08:48:56.877Z"
+}

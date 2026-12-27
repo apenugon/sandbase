@@ -1,0 +1,67 @@
+{
+  "name": "dianping/must-play-list",
+  "display_name": "Dianping City Must-Play List",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "Get the complete Dianping Must-Play List for a target city and year, including venue ratings, categories, neighborhoods, average prices, and recommendation reasons.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/must-play-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "year": {
+        "type": "integer",
+        "description": "Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "2",
+        "description": "Dianping city ID, digits, from id on the matching city list (must_eat_cities, must_play_cities or must_stay_cities), such as 1 for Shanghai or 2 for Beijing. A city with no list returns an empty result and is not charged."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Dianping City Must-Play List API\n\nThis API retrieves all venues featured on Dianping's annual Must-Play List for a specified city. Provide a numeric city ID and an optional list year to obtain venue details such as ratings, ranks, prices, and category tags. The response returns all entries in a single payload without pagination.\n\n## Use cases\n\n- Identify top-ranked entertainment venues and tourist attractions across major Chinese cities.\n- Track venue retention and multi-year streaks on Dianping's annual curated activity lists.\n- Enrich travel itinerary builders with neighborhood locations, ratings, and average spending estimates.\n- Benchmark commercial activity categories and recreation pricing across regional markets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/must-play-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"2\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | Dianping city ID, digits, from id on the matching city list (must_eat_cities, must_play_cities or must_stay_cities), such as 1 for Shanghai or 2 for Beijing. A city with no list returns an empty result and is not charged. |\n| `year` | integer | No | Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_play_list\",\n  \"count\": 101,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"avg_price\": 68,\n      \"category\": \"咖啡\",\n      \"category_id\": \"132\",\n      \"city\": \"北京\",\n      \"city_id\": \"2\",\n      \"collected_at\": \"2026-12-27T08:38:40+00:00\",\n      \"currency\": \"CNY\",\n      \"has_details\": true,\n      \"image_urls\": [\n        \"https://p0.meituan.com/ugcpic/ed495e88ca2103ed53804e2123be1279%40690w_389h_1e_1c_1l%7Cwatermark%3D0.webp\"\n      ],\n      \"landmarks\": [],\n      \"neighborhood\": \"朝阳公园/团结湖\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"rating\": 4.4,\n      \"rating_scale\": 5,\n      \"recommend_reasons\": [\n        \"日咖夜酒模式, 超大户外草坪宠物友好\"\n      ],\n      \"shop_id\": \"1623349946\",\n      \"shop_name\": \"ONSITEEE （星火西路店）\",\n      \"shop_url\": \"https://www.dianping.com/shop/1623349946\",\n      \"star_rating\": 4,\n      \"tags\": [],\n      \"year\": 2026,\n      \"years_on_list\": 2,\n      \"years_on_list_label\": \"连续2年上榜\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_id` | Unique numeric identifier for the venue on Dianping. |\n| `results[].shop_name` | Name of the attraction or entertainment venue. |\n| `results[].rank` | Platform display order of the venue within the list. |\n| `results[].category` | Primary category or activity type assigned to the venue. |\n| `results[].neighborhood` | District or commercial area where the venue is located. |\n| `results[].avg_price` | Average spending per person in CNY, which is omitted for most sights and parks. |\n| `results[].rating` | Review score on a five-point scale. |\n| `results[].recommend_reasons[]` | Curated highlight explaining why the venue is featured. |\n| `results[].years_on_list` | Number of years the venue has been included on the list. |\n| `results[].has_details` | Boolean flag indicating if full details are populated or if only the shop ID is returned. |\n\n## Notes\n\n- The complete city list returns in a single response without pagination.\n- First-time requests for a specific city and year can take between 10 and 40 seconds.\n- Accepted values for the year parameter are 2026, 2025, or 2021.\n- A city without a list for the specified year returns an empty results array.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/must-play-list",
+  "created_at": "2026-12-27T07:16:18.721Z"
+}

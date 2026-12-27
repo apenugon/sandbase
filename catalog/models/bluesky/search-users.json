@@ -1,0 +1,79 @@
+{
+  "name": "bluesky/search-users",
+  "display_name": "Bluesky User Search",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "Search Bluesky user accounts by matching query terms against display names, handles, and profile bios.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/search-users"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Words to match against account names, handles and bios, e.g. \"coffee\"."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00197
+  },
+  "readme": "# Bluesky User Search API\n\nThis endpoint returns matching Bluesky accounts based on a text query. Each result includes the user's decentralized identifier (DID), handle, display name, profile bio, avatar image link, and registration timestamp. Requests require a query string and optionally accept a pagination cursor.\n\n## Use cases\n\n- Find relevant creator profiles on Bluesky matching specific topic keywords.\n- Locate user accounts by exact or partial handle names.\n- Discover niche communities and accounts mentioning targeted terms in their profile bios.\n- Extract account metadata including profile descriptions and avatars for directory listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/search-users\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Words to match against account names, handles and bios, e.g. \"coffee\". |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur__C6jiS3Escy8RDrAJygc5w\",\n    \"users\": [\n      {\n        \"avatarUrl\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:moqrpvw3s7l3eh7bjfmnkkwm/bafkreig5oexf57gjmcaza4lgbyxrx6vochpvzgljmkyh7da6pbah6ahmxu\",\n        \"createdUtc\": 1690221911,\n        \"description\": \"🔞NSFW🔞 (They, Them)\\nNSFW art so 18+ Only. Minors will be blocked.\\n☆.｡• http://patreon.com/CoffeeSoda ｡•.☆\\n\\n-ˋˏ https://coffeesoda.art ˎˊ-\\n\\n- Coffee Sex Toy! ...\",\n        \"displayName\": \"CoffeeSoda\",\n        \"handle\": \"coffeesoda.art\",\n        \"id\": \"did:plc:moqrpvw3s7l3eh7bjfmnkkwm\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether matching accounts were returned. |\n| `data.nextCursor` | Pagination token used to retrieve the next page of results. |\n| `data.users[].id` | The decentralized identifier (DID) of the user account. |\n| `data.users[].handle` | The account handle on Bluesky. |\n| `data.users[].displayName` | The display name shown on the user's profile. |\n| `data.users[].description` | The bio or description text from the user's profile. |\n| `data.users[].avatarUrl` | Direct URL pointing to the user's avatar image. |\n| `data.users[].createdUtc` | Account registration time as a Unix epoch timestamp in seconds. |\n\n## Notes\n\n- Provide search terms in the query parameter to match against names, handles, and profile descriptions.\n- Omit the cursor parameter for the initial request, then pass the returned nextCursor value to fetch subsequent pages.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00197 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/search-users",
+  "created_at": "2026-12-27T04:21:57.013Z"
+}

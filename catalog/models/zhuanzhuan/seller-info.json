@@ -1,0 +1,58 @@
+{
+  "name": "zhuanzhuan/seller-info",
+  "display_name": "Zhuanzhuan Seller Profile",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Look up public profile metrics and account metadata for a Zhuanzhuan seller using a numeric seller ID or profile URL. Returns verification tags, trade volume, review counts, and recent activity status.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/seller-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller_id"
+    ],
+    "properties": {
+      "seller_id": {
+        "type": "string",
+        "description": "A numeric seller ID (the seller_id returned by item_detail and seller_items), or a seller profile link with userUid=. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Seller Profile API\n\nThis endpoint returns public profile details for a Zhuanzhuan merchant or user, including account age, follower counts, trade history, and rating scores. It requires either a numeric seller ID or a profile link containing the userUid parameter. Data fields not displayed on the platform's public profile are omitted from the response.\n\n## Use cases\n\n- Assess seller credibility by reviewing trade volume, rating scores, and positive review counts.\n- Inspect seller verification status and registration duration prior to entering agreements.\n- Monitor merchant activity through platform-reported last active labels.\n- Track seller catalog size and follower count shifts over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/seller-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller_id\": \"428519868712155904\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller_id` | string | Yes | A numeric seller ID (the seller_id returned by item_detail and seller_items), or a seller profile link with userUid=. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seller_info\",\n  \"platform\": \"zhuanzhuan\",\n  \"results\": {\n    \"active_label\": \"刚刚来过\",\n    \"collected_at\": \"2026-12-27T08:47:40+00:00\",\n    \"follower_count\": 1,\n    \"following_count\": 0,\n    \"is_verified\": false,\n    \"medal_count\": 0,\n    \"negative_review_count\": 0,\n    \"platform\": \"zhuanzhuan\",\n    \"positive_review_count\": 103,\n    \"product_count\": 87,\n    \"rating_score\": 80,\n    \"registered_days\": 2183,\n    \"seller_avatar_url\": \"https://pic5.zhuanstatic.com/zhuanzh/b10bb2e0-7edf-4d0b-b7f9-c2b21637eece.png\",\n    \"seller_bio\": \"加入转转2183天。\",\n    \"seller_id\": \"428519868712155904\",\n    \"seller_name\": \"用户vAmwC8\",\n    \"seller_url\": \"https://act.zhuanzhuan.com/platform/zz-platform-pages/profilePage?userUid=428519868712155904&jumpFrom=appshare\",\n    \"trade_count\": 71\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.seller_id` | Unique numeric identifier of the seller account. |\n| `results.seller_name` | Public display name of the seller as rendered on the platform. |\n| `results.active_label` | Platform text string describing when the seller was most recently active. |\n| `results.registered_days` | Total number of days elapsed since the account was registered. |\n| `results.trade_count` | Total number of completed transactions recorded on the account. |\n| `results.positive_review_count` | Count of positive reviews received by the seller. |\n| `results.product_count` | Total number of items listed under the seller profile. |\n| `results.rating_score` | Overall performance rating score assigned by the platform. |\n| `results.is_verified` | Boolean indicator showing if the seller completed official identity verification. |\n\n## Notes\n\n- The seller_id parameter accepts either a pure numeric string or a full profile link containing userUid=.\n- Invalid input formats are rejected prior to execution.\n- Attributes hidden or unpopulated on the seller's public profile are excluded from the results object.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/seller-info",
+  "created_at": "2026-12-27T08:21:51.573Z"
+}

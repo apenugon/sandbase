@@ -11,6 +11,7 @@ Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native visio
 ## Pricing
 
 - Input **$0.5** / output **$3** per 1M tokens (USD)
+- cache read multiplier: 0.1
 - cache write multiplier: 1.25
 
 ## Call it

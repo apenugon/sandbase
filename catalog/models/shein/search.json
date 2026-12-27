@@ -1,0 +1,81 @@
+{
+  "name": "shein/search",
+  "display_name": "SHEIN Product Search by Keyword",
+  "type": "api",
+  "vendor": "SHEIN",
+  "vendor_slug": "shein",
+  "description": "Search the SHEIN US catalog by keyword to retrieve product listings with prices, stock status, ratings, and image links.",
+  "tags": [
+    "api",
+    "shein",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shein",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shein/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "description": "1-based results page of up to 100 products. An empty page means the list has ended. Each page is billed as one request."
+      },
+      "query": {
+        "type": "string",
+        "example": "summer dress",
+        "description": "Search keywords, e.g. \"summer dress\"."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0048
+  },
+  "readme": "# SHEIN Product Search by Keyword API\n\nThis API retrieves search results from the SHEIN US store for any search term. Responses include product IDs, titles, brands, current and original prices, ratings, review counts, and image galleries. Requests require a query string and accept an optional page number for pagination.\n\n## Use cases\n\n- Track price reductions by comparing current and original prices across product listings.\n- Monitor stock availability for apparel items under specific search terms.\n- Benchmark customer sentiment by collecting ratings and review counts across competing brands.\n- Collect product image galleries and category classifications for catalog research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shein/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"summer dress\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Search keywords, e.g. \"summer dress\". |\n| `page` | integer | No | 1-based results page of up to 100 products. An empty page means the list has ended. Each page is billed as one request. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"hasMore\": true,\n    \"items\": [\n      {\n        \"brand\": \"Aloruh\",\n        \"category\": \"Women Mini Dresses\",\n        \"currency\": \"USD\",\n        \"image\": \"https://img.ltwebstatic.com/v4/j/pi/2026/07/29/74/1785289984e4e049d57902907b109afc6ded082fae_thumbnail_405x552.jpg\",\n        \"images\": [\n          \"https://img.ltwebstatic.com/v4/j/pi/2026/07/29/de/1785289988b521431e5befb08ee7dc9d35a8489aa6_thumbnail_405x552.jpg\"\n        ],\n        \"inStock\": true,\n        \"originalPrice\": 17.79,\n        \"price\": 15.21,\n        \"productId\": \"532398496\",\n        \"rating\": 4.65,\n        \"reviewsCount\": 1001,\n        \"title\": \"Aloruh Women's Solid Color One Shoulder Mini Dress Tropical\",\n        \"url\": \"https://us.shein.com/Aloruh-Women-s-Solid-Color-One-Shoulder-Mini-Dress-Tropical-p-532398496.html\"\n      }\n    ],\n    \"totalResults\": 19563\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.hasMore` | Indicates whether additional pages of search results are available. |\n| `data.totalResults` | Total count of products matching the search query. |\n| `data.items[].productId` | Unique numeric identifier for the product listing. |\n| `data.items[].title` | Full display title of the product. |\n| `data.items[].brand` | Brand name associated with the product. |\n| `data.items[].price` | Current listing price of the item. |\n| `data.items[].originalPrice` | Original price of the item before any discounts. |\n| `data.items[].inStock` | Boolean flag indicating whether the item is available in stock. |\n| `data.items[].rating` | Average user rating score for the item. |\n| `data.items[].images[]` | URL link to a product image in the gallery. |\n\n## Notes\n\n- The page parameter starts at 1 and returns up to 100 products per request.\n- An empty items list indicates that all available search results have been retrieved.\n- Check data.hasMore to determine if further pages exist for the current query.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0048 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shein/search",
+  "created_at": "2026-12-27T04:34:13.975Z"
+}

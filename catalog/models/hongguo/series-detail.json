@@ -1,0 +1,59 @@
+{
+  "name": "hongguo/series-detail",
+  "display_name": "Hongguo Short Drama Series Details",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Retrieve metadata, performance metrics, episode counts, and cast information for a Hongguo short drama using its series ID or URL.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/series-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7713932101447322649",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Series Details API\n\nThis endpoint returns detailed information for a single Hongguo short drama, including episode counts, ratings, hot scores, tags, and cast lists. Users supply a numeric series identifier, a website link, or an app share link. Shows still in reservation status return an empty result.\n\n## Use cases\n\n- Track engagement metrics such as hot scores, bookmark counts, and ratings for specific short dramas over time.\n- Extract cast lists and character roles to map actor appearances across different productions.\n- Verify regulatory license numbers and completion status for content catalog management.\n- Index short drama plot summaries, tags, and cover images for search and discovery directories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/series-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7713932101447322649\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series_detail\",\n  \"platform\": \"hongguo\",\n  \"results\": {\n    \"accessible_episode_count\": 5,\n    \"bookmark_count\": 301423,\n    \"cast\": [],\n    \"collected_at\": \"2026-12-27T08:40:00+00:00\",\n    \"cover_url\": \"https://p3-reading-sign.fqnovelpic.com/novel-pic/afdcc3be55a57b57a836b852b554f41b~tplv-81nmtwyey9-superreso-aifit:1200:0.image?lk3s=253f70db&x-expires=180354...\",\n    \"description\": \"顾景远在调查中发现王楚楚身世并不简单，立誓要守护她。明星表弟封路耍横、混混上门围堵，他沉着反击、震退对手。生意场上他从餐饮行业做到算力中心，与资本几番较量，一次次击败对手。顾景远打算前往瀛州，存真的师父留下预警——这盘大棋，他要怎么落子？\",\n    \"episode_count\": 119,\n    \"hot_score\": 46667742,\n    \"hot_score_label\": \"4666万热度\",\n    \"id\": \"7713932101447322649\",\n    \"is_finished\": true,\n    \"is_paid\": false,\n    \"license_no\": \"（番茄）微短剧备字（2026）第412420号\",\n    \"like_count\": 554000,\n    \"like_count_estimated\": true,\n    \"platform\": \"hongguo\",\n    \"rank_labels\": [],\n    \"rating\": 9,\n    \"rating_count\": 3833,\n    \"rating_scale\": 10,\n    \"released_at\": \"2026-12-04T01:58:13+00:00\",\n    \"review_count\": 477,\n    \"season_count\": 5,\n    \"season_id\": \"7688284511422909464\",\n    \"status_label\": \"全119集\",\n    \"tags\": [\n      \"反转\"\n    ],\n    \"title\": \"他只做创一代第五季\",\n    \"updated_episode_count\": 119,\n    \"url\": \"https://hongguoduanju.com/detail?series_id=7713932101447322649\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the short drama series. |\n| `results.description` | The plot summary or synopsis of the series. |\n| `results.hot_score` | The platform popularity score for the drama. |\n| `results.rating` | The average viewer rating score on a scale of ten. |\n| `results.rating_count` | The number of users who rated the series. |\n| `results.bookmark_count` | The total number of users who saved or bookmarked the drama. |\n| `results.episode_count` | The total number of episodes planned for the series. |\n| `results.is_finished` | A boolean indicating whether all episodes of the drama have concluded. |\n| `results.tags[]` | A genre or thematic label assigned to the series. |\n| `results.license_no` | The official regulatory filing or permit number for the short drama. |\n\n## Notes\n\n- Accepts a raw series ID, web links from hongguoduanju.com, or mobile share links from novelquickapp.com.\n- Animated and AI-generated short dramas typically return an empty cast array.\n- Series that are currently in reservation status return an empty result.\n- Producer information is not provided by the platform.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/series-detail",
+  "created_at": "2026-12-27T07:57:46.785Z"
+}

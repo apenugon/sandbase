@@ -1,0 +1,83 @@
+{
+  "name": "zhuanzhuan/search",
+  "display_name": "Zhuanzhuan Inspected Item Search",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Search Zhuanzhuan's officially inspected listings by keyword, category, price range, and item condition.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of the results: default (the default), price_asc for lowest price first or price_desc for highest price first. In reviews: default or newest."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "iPhone 15 Pro",
+        "description": "Search words: for search, item words such as iPhone 15 Pro, MacBook or Switch; for recycle_models, model words such as iPhone 15 or Mate 60. Up to 80 characters."
+      },
+      "condition": {
+        "type": "string",
+        "description": "Condition filter for search: 99 for 99% new, 95 for 95% new, 90 for 90% new, 80 for 80% new or 70 for 70% new. Left out, every condition is included. It applies to categories graded by percentage, such as phones, tablets, laptops, cameras and luxury goods; game consoles and other items graded A or B return no results with it. Other values are rejected before any charge."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Highest final price in yuan (filters on final_price), 0 or more."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Lowest final price in yuan (filters on final_price), 0 or more."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Inspected Item Search API\n\nReturns inspected second-hand listings matching a search keyword with pricing, condition ratings, and technical specifications. Users can narrow results by category ID, condition percentage, and price limits, or sort by listed amount. Results provide up to 16 items per page with token-based pagination.\n\n## Use cases\n\n- Track second-hand smartphone pricing and inventory levels across condition grades.\n- Compare official inspection condition ratings and hardware specs for specific electronics models.\n- Find listings within specific price thresholds for consumer electronics.\n- Monitor available inventory and promotional discount amounts for popular gadgets.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"iPhone 15 Pro\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words: for search, item words such as iPhone 15 Pro, MacBook or Switch; for recycle_models, model words such as iPhone 15 or Mate 60. Up to 80 characters. |\n| `category_id` | string | No | A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models. |\n| `condition` | string | No | Condition filter for search: 99 for 99% new, 95 for 95% new, 90 for 90% new, 80 for 80% new or 70 for 70% new. Left out, every condition is included. It applies to categories graded by percentage, such as phones, tablets, laptops, cameras and luxury goods; game consoles and other items graded A or B return no results with it. Other values are rejected before any charge. |\n| `max_price` | string | No | Highest final price in yuan (filters on final_price), 0 or more. |\n| `min_price` | string | No | Lowest final price in yuan (filters on final_price), 0 or more. |\n| `page_token` | string | No | Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10. |\n| `sort` | string | No | Order of the results: default (the default), price_asc for lowest price first or price_desc for highest price first. In reviews: default or newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 16,\n  \"next_page_token\": \"pt1.L4wHf5au1J50Ffie_bFTia1Stngijj2jb3tC0ETRBAgS0y7TJipEp3jRQqr5qnLk0ABZEnBuLl1Fl5jktdsynDKoeuWAN402zd_omMUVjNa7ODgu5_az0VJqYmWWJteFbWs042ALHansfeo3AH7TIiQz8...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"brand_id\": \"10530\",\n      \"category_id\": \"101\",\n      \"category_ids\": [\n        \"101\"\n      ],\n      \"collected_at\": \"2026-12-27T08:47:37+00:00\",\n      \"condition\": \"9成新\",\n      \"currency\": \"CNY\",\n      \"discount_amount\": 140,\n      \"final_price\": 3398,\n      \"image_url\": \"https://pic2.zhuanstatic.com/zhuanzh/d95c4e06-da12-4303-b643-6a54135c6a70.jpg\",\n      \"images\": [\n        \"https://pic2.zhuanstatic.com/zhuanzh/d95c4e06-da12-4303-b643-6a54135c6a70.jpg\"\n      ],\n      \"is_in_stock\": true,\n      \"is_sold\": false,\n      \"item_id\": \"2137103830121518085\",\n      \"location\": \"青岛 黄岛\",\n      \"model_id\": \"129388\",\n      \"platform\": \"zhuanzhuan\",\n      \"price\": 3538,\n      \"rank\": 1,\n      \"specs\": {\n        \"CPU\": \"苹果 A17 Pro\",\n        \"充电功率\": \"27W\",\n        \"刷新率\": \"120Hz\",\n        \"电池容量\": \"3274mAh\"\n      },\n      \"status_code\": \"1\",\n      \"tags\": [\n        \"电池健康95%+\"\n      ],\n      \"title\": \"iPhone 15 Pro 256G 原色钛金属 国行 全网通\",\n      \"total_count\": 7240,\n      \"url\": \"https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2137103830121518085\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token to pass as page_token in the next request to fetch the subsequent page of results. |\n| `results[].item_id` | Unique identifier for the inspected listing. |\n| `results[].title` | Full title of the listing, including model, storage, and color attributes. |\n| `results[].price` | Listed price of the item in Chinese Yuan before platform promotions. |\n| `results[].final_price` | Net price in Chinese Yuan after applying platform discounts. |\n| `results[].condition` | Descriptive condition grade assigned to the item, such as 9成新 or 7成新. |\n| `results[].specs` | Key technical specifications extracted for the item, such as processor and battery capacity. |\n| `results[].is_in_stock` | Boolean flag indicating whether the item is currently available. |\n| `results[].total_count` | Total number of inspected listings matching the search criteria. |\n\n## Notes\n\n- Each page yields up to 16 listings; pagination requires passing the next_page_token as page_token with other parameters unchanged.\n- The condition filter accepts values 99, 95, 90, 80, or 70 for percentage-graded categories, but returns no rows for letter-graded items such as game consoles.\n- Price filtering parameters min_price and max_price evaluate against the final_price attribute.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/search",
+  "created_at": "2026-12-27T08:21:50.121Z"
+}

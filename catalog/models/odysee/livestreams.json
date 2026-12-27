@@ -1,0 +1,56 @@
+{
+  "name": "odysee/livestreams",
+  "display_name": "Odysee Live Channels",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "List active live streams on Odysee sorted by current viewer count in descending order. Takes an optional page token to navigate additional pages.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/livestreams"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# Odysee Live Channels API\n\nThis endpoint returns channels currently broadcasting live on Odysee, ordered from most viewers to least. Each response delivers up to 20 streams with channel handles, viewer numbers, and direct stream links. An optional page token allows retrieval of subsequent pages.\n\n## Use cases\n\n- Track concurrent viewer counts across active Odysee broadcasts.\n- Discover the most popular live streams on Odysee in real time.\n- Extract direct HLS stream links for media playback.\n- Monitor active broadcasts and identify when specific channels are live.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/livestreams\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"livestreams\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.5SARLG-d9sj12JIGDTTj7eedCe_CYYwTb5Lqdu6Y_J-T5-UmTpIRz8SyTmDkREJAlPjph8IyS--XRV20UvG9Pb_WCOagkeXj2ZBE5K1Xz-WSUETWY7x-dyJqUYEt7Bsg0CC9d472ef2oMRztWP7dE0PH-...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"channel_id\": \"b541d03b30c3fea017280d8ae1758a9f2035f44f\",\n      \"channel_name\": \"@Blackpilled\",\n      \"id\": \"da7c85ced06b27cbe1d7fa8a1c52b03a30b9eb3e\",\n      \"is_protected\": false,\n      \"platform\": \"odysee\",\n      \"rank\": 1,\n      \"started_at\": \"2026-12-27T06:01:58+00:00\",\n      \"stream_url\": \"https://cloud.odysee.live/content/b541d03b30c3fea017280d8ae1758a9f2035f44f/master.m3u8\",\n      \"url\": \"https://odysee.com/@Blackpilled:b/INSOMNIA-STREAM--SNOWMANNING-EDITION:d\",\n      \"viewer_count\": 58\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Pagination token to pass into subsequent calls to fetch the next set of results. |\n| `results[].channel_id` | Unique identifier of the channel hosting the live stream. |\n| `results[].channel_name` | Channel handle or name of the broadcaster. |\n| `results[].rank` | Position of the stream in the viewer count ranking. |\n| `results[].started_at` | Timestamp showing when the live broadcast began. |\n| `results[].stream_url` | Direct HLS manifest URL for the live video feed. |\n| `results[].url` | Web address of the live stream on the Odysee website. |\n| `results[].viewer_count` | Current number of concurrent viewers on the stream. |\n\n## Notes\n\n- Omit page_token on the initial request, then pass the previous next_page_token value to fetch following pages.\n- Each page contains up to 20 live streams ordered by viewer count.\n- The final page of results will not include a next_page_token.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/livestreams",
+  "created_at": "2026-12-27T08:27:36.664Z"
+}

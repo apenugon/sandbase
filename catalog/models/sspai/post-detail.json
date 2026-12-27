@@ -1,0 +1,59 @@
+{
+  "name": "sspai/post-detail",
+  "display_name": "SSPAI Article Details",
+  "type": "api",
+  "vendor": "SSPAI",
+  "vendor_slug": "sspai",
+  "description": "Retrieve full article text and metadata from SSPAI using an article link or post ID.",
+  "tags": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sspai/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://sspai.com/post/120610",
+        "description": "An sspai article link such as https://sspai.com/post/120610, or just the number 120610. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# SSPAI Article Details API\n\nThis endpoint extracts article metadata along with the complete plain-text body from SSPAI. It accepts either a direct article web link or a numeric post identifier. For members-only entries, it returns only the publicly accessible preview text.\n\n## Use cases\n\n- Archive long-form technology and productivity articles into an offline database.\n- Ingest plain-text article bodies into local search and retrieval-augmented generation systems.\n- Aggregate article summaries and cover images into an RSS reader or news dashboard.\n- Analyze author contributions across specific tech topics and productivity categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sspai/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://sspai.com/post/120610\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | An sspai article link such as https://sspai.com/post/120610, or just the number 120610. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"sspai\",\n  \"results\": {\n    \"author_avatar_url\": \"https://cdnfile.sspai.com/2023/05/22/f3186d6308632cb52db0a49100cc0770.JPG\",\n    \"author_name\": \"Microhoo\",\n    \"author_slug\": \"Microhoo\",\n    \"collected_at\": \"2026-12-27T08:45:24+00:00\",\n    \"cover_image\": \"https://cdnfile.sspai.com/2026/12/13/article/936c9cfd-05ac-a04c-3453-daf7e0cbcd9d.jpeg\",\n    \"id\": \"120610\",\n    \"platform\": \"sspai\",\n    \"published_at\": \"2026-12-14T02:00:14+00:00\",\n    \"summary\": \"常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作空间里的「风水」，他认为光线是最容易操控的元素，可以用来营造舒适感，而演员一旦因此和空间有了默契，动 ...\",\n    \"text\": \"常年与王家卫合作的摄影指导杜可风，在接受《Film and Digital Times》采访时，把灯光比作空间里的「风水」，他认为光线是最容易操控的元素，可以用来营造舒适感，而演员一旦因此和空间有了默契，动作自然就会松弛流畅起来。甚至在早年拍摄时因为条件有限，杜可风常常「偷」街头的霓虹灯当光源，他说「霓虹像女人的...\",\n    \"title\": \"不靠摆拍留住氛围，vivo S70 旗舰版用「光」重塑人像质感\",\n    \"url\": \"https://sspai.com/post/120610\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier of the post. |\n| `results.title` | Headline of the article. |\n| `results.summary` | Brief summary or excerpt of the article. |\n| `results.text` | Complete plain-text body of the article, or public preview text for members-only posts. |\n| `results.cover_image` | URL to the primary cover illustration of the article. |\n| `results.author_name` | Display name of the author. |\n| `results.author_avatar_url` | Direct link to the author profile picture. |\n| `results.published_at` | Timestamp indicating when the article became publicly available. |\n| `results.url` | Canonical web link to the article. |\n\n## Notes\n\n- Accepts either a standard URL such as https://sspai.com/post/120610 or the raw numeric ID alone.\n- Restricted members-only entries contain only the public preview snippet in the text field.\n- Fields such as like_count, comment_count, and is_free can be omitted from the results object.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sspai/post-detail",
+  "created_at": "2026-12-27T08:08:39.693Z"
+}

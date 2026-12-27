@@ -1,0 +1,17 @@
+# Ground Travel API: 1 endpoints with pricing and code examples
+
+Call 1 Ground Travel endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`ground-travel/search`](../models/ground-travel/search.md) | Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations,… | about $0.00085 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "ground-travel/search", "origin": "Berlin", "destination": "Prague", "date": "2027-01-26"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

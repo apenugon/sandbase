@@ -1,0 +1,68 @@
+{
+  "name": "naver/place-visitor-reviews",
+  "display_name": "Naver Place Visitor Reviews",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "The review feed of one place.",
+  "tags": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/place-visitor-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A Naver Place URL instead of place_id."
+      },
+      "size": {
+        "type": "number",
+        "example": 10,
+        "description": "Reviews per page (the page loads 10)."
+      },
+      "place_id": {
+        "type": "string",
+        "description": "Naver Place business id. Pattern: ^[0-9]{1,20}$."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "next_cursor from the previous page. Cursors are bound to the request that produced them: resend the same place_id, business_type and size."
+      },
+      "business_type": {
+        "type": "string",
+        "example": "place",
+        "description": "Place vertical (place works for every business; restaurant, cafe ... as the page uses). Pattern: ^[a-z]{1,30}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Naver Place Visitor Reviews API\n\nReturns receipt-verified visitor reviews for a Naver Place ordered from newest to oldest. Each review includes the star rating, text body, visit timestamps, author profile, attached media, voted keyword tags, and business owner replies. Requests require either a numeric Naver Place ID or a full Place URL.\n\n## Use cases\n\n- Monitor customer sentiment and track recent visitor feedback for a specific venue.\n- Verify customer dining trends through tagged menu items and voted keyword badges.\n- Track store management responsiveness by analyzing business owner review replies.\n- Audit repeat visitation rates using visitor check-in counts and visit category codes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/place-visitor-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": \"1501340733\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `business_type` | string | No | Place vertical (place works for every business; restaurant, cafe ... as the page uses). Pattern: ^[a-z]{1,30}$. |\n| `continuation` | string | No | next_cursor from the previous page. Cursors are bound to the request that produced them: resend the same place_id, business_type and size. |\n| `place_id` | string | No | Naver Place business id. Pattern: ^[0-9]{1,20}$. |\n| `size` | number | No | Reviews per page (the page loads 10). |\n| `url` | string | No | A Naver Place URL instead of place_id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"business_type\": \"place\",\n  \"count\": 10,\n  \"next_cursor\": \"dm5Od0ZXelRWMjdrcWhMZERxaVd0YWsxWjFoeDdRSElEc1BGZUhTRHRlSDB3bDFkWG9SK3FRWlAxRHh1TFZNTFptbUN5cmxIcWJXR3FGdzMybjhFaGVKR2JkUDF0OTIvWllXTXllamJia05aZ3RYMzFDaFMza...\",\n  \"observed_at_ms\": 1798333144463,\n  \"place_id\": \"1501340733\",\n  \"place_name\": \"생활생돈 선릉본점\",\n  \"reviews\": [\n    {\n      \"author\": {\n        \"avg_rating\": 5,\n        \"from\": \"NAVER\",\n        \"id\": \"~1~xZ82r9L927O2EFAFqqEJIA\",\n        \"image_count\": 6,\n        \"image_url\": null,\n        \"nickname\": \"pet****\",\n        \"review_count\": 41,\n        \"url\": \"https://m.place.naver.com/my/5bc84451acd05ced685e10f9/review?v=2\"\n      },\n      \"body\": \"기분 좋은 참숯 불향이 가득 베어든 양념 돼지갈비 덕분에 오랜만에 포식했습니다 아이 동반 식사에도 추천하고 싶어요\",\n      \"booking_item_name\": \"\",\n      \"business_name\": \"생활생돈 선릉본점\",\n      \"created\": \"12.27.일\",\n      \"cursor\": \"c25jdXo3d2dhRk44Y2dYTHZyUDBOVnVyV1FPVjdBT3FlT2JEVzBvQWJzOExSdFZzWHV3Sit6bEN4aGhhZG5RMCtLZmQ4MDEvb09DZEttLzh4RG1aVThpZXd5VTZ3ZzNqYS9tS2ljUzJYWEV5THVxTHU1aHNFa...\",\n      \"id\": \"6b30623f6a59f744910049b6\",\n      \"item\": {\n        \"code\": null,\n        \"name\": \"차돌박이\",\n        \"options\": null\n      },\n      \"language\": \"ko\",\n      \"media\": [],\n      \"origin_type\": \"영수증\",\n      \"rating\": 5,\n      \"reactions\": {\n        \"counts\": {\n          \"cool\": 0,\n          \"fun\": 0,\n          \"helpful\": 0,\n          \"wannago\": 0\n        },\n        \"total\": 0\n      },\n      \"receipt_info_url\": \"https://m.place.naver.com/my/review/6b30623f6a59f744910049b6/paymentInfo\",\n      \"reply\": null,\n      \"representative_visit_datetime\": \"2026-12-27T00:00:00.000Z\",\n      \"review_id\": \"6b30623f6a59f744910049be\",\n      \"status\": \"ACTIVE\",\n      \"tags\": null,\n      \"view_count\": 0,\n      \"visit_categories\": [\n        {\n          \"code\": \"v_no_reservation\",\n          \"keywords\": [\n            {\n              \"code\": \"예약 없이 이용\",\n              \"name\": \"예약 없이 이용\"\n            }\n          ],\n          \"name\": \"\"\n        }\n      ],\n      \"visit_count\": 1,\n      \"visited\": \"12.27.일\",\n      \"voted_keywords\": [\n        {\n          \"code\": \"store_clean\",\n          \"icon_code\": \"sparkles\",\n          \"name\": \"매장이 청결해요\"\n        }\n      ]\n    }\n  ],\n  \"source_url\": \"https://pcmap.place.naver.com/place/1501340733/review/visitor\",\n  \"total\": 790\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `total` | The total number of public visitor reviews available for the place. |\n| `next_cursor` | Opaque pagination token to supply in the continuation field of the subsequent request. |\n| `reviews[].review_id` | Unique alphanumeric identifier for the individual review. |\n| `reviews[].rating` | Numerical rating given by the reviewer, typically on a 1 to 5 scale. |\n| `reviews[].body` | The full text content of the visitor review. |\n| `reviews[].representative_visit_datetime` | Timestamp representing the confirmed visit date in ISO 8601 UTC format. |\n| `reviews[].visit_count` | Number of times this author has verified visits to this business. |\n| `reviews[].author.nickname` | Partially masked display name of the review author. |\n| `reviews[].voted_keywords[].name` | Label of the predefined review attribute chosen by the reviewer (e.g. friendly service or clean store). |\n| `reviews[].reply.body` | Response text posted by the business owner, or null if no reply exists. |\n\n## Notes\n\n- Identify the target venue using either 'place_id' (1 to 20 digits) or a direct Naver Place 'url'.\n- Paginate by setting 'continuation' to the 'next_cursor' value returned in the previous response, keeping 'place_id', 'business_type', and 'size' identical.\n- Use 'business_type' to define the category vertical (defaults to 'place' for general venues).\n- To obtain aggregate review distributions and metrics instead of the review feed, call [naver/place-review-stats](/apis/naver/place-review-stats).\n- Data comes from Naver Place and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/place-visitor-reviews",
+  "created_at": "2026-12-27T00:55:56.304Z"
+}

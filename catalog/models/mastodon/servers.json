@@ -1,0 +1,64 @@
+{
+  "name": "mastodon/servers",
+  "display_name": "Mastodon Server Directory",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "List Mastodon instances listed in the project directory filtered by category, language, or search terms.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/servers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Words in the server's domain or description; leave it out for all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only servers of one kind, such as tech, art, regional or games; leave it out for all."
+      },
+      "language": {
+        "type": "string",
+        "description": "Only servers in one language, a two-letter code such as en, de or ja; leave it out for all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012605)",
+    "formula_variables": [],
+    "reference_price": 0.012605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012605
+      }
+    ]
+  },
+  "readme": "# Mastodon Server Directory API\n\nThis endpoint returns public Mastodon servers along with metrics such as total user count, weekly active users, and registration requirements. You can filter instances using keywords, content categories, or two-letter language codes, or retrieve the general list by submitting an empty request.\n\n## Use cases\n\n- Find active Mastodon communities focused on specific topics like gaming or technology.\n- Identify regional servers supporting a designated language.\n- Compare activity levels and user counts across public instances.\n- Filter instances based on whether new account sign-ups require moderator approval.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/servers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Only servers of one kind, such as tech, art, regional or games; leave it out for all. |\n| `keyword` | string | No | Words in the server's domain or description; leave it out for all. |\n| `language` | string | No | Only servers in one language, a two-letter code such as en, de or ja; leave it out for all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"servers\",\n  \"count\": 96,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"categories\": [\n        \"general\"\n      ],\n      \"category\": \"general\",\n      \"description\": \"The original server of Mastodon, operated by Mastodon GmbH for the common good.\",\n      \"domain\": \"mastodon.social\",\n      \"is_approval_required\": false,\n      \"language\": \"en\",\n      \"languages\": [\n        \"en\"\n      ],\n      \"platform\": \"mastodon\",\n      \"rank\": 1,\n      \"thumbnail_url\": \"https://proxy.joinmastodon.org/de816a7e564f2dfeca7582c83a7ad365a6a7d210/68747470733a2f2f66696c65732e6d6173746f646f6e2e736f6369616c2f736974655f75706c6f6164732...\",\n      \"user_count\": 921100,\n      \"version\": \"5.0.4\",\n      \"weekly_active_user_count\": 306587\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of servers returned in the response. |\n| `results[].domain` | The domain name of the Mastodon instance. |\n| `results[].description` | A summary describing the instance and its community focus. |\n| `results[].category` | The primary category assigned to the instance. |\n| `results[].language` | The primary two-letter language code used on the instance. |\n| `results[].is_approval_required` | Indicates whether new accounts require moderator review before joining. |\n| `results[].user_count` | Total number of registered accounts on the instance. |\n| `results[].weekly_active_user_count` | Number of unique accounts active on the instance over the previous seven days. |\n| `results[].version` | The release version of the Mastodon software running on the server. |\n\n## Notes\n\n- Omit all parameters to retrieve the default directory listing.\n- Language filters require a two-letter code such as en, de, or ja.\n- Category filters accept standard directory classifications such as tech, art, regional, or games.\n\n## Pricing\n\n$0.012605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/servers",
+  "created_at": "2026-12-27T08:57:30.229Z"
+}

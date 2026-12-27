@@ -1,0 +1,94 @@
+{
+  "name": "dribbble/shots",
+  "display_name": "Dribbble Shot Search",
+  "type": "api",
+  "vendor": "Dribbble",
+  "vendor_slug": "dribbble",
+  "description": "Search design shots on Dribbble using keywords to retrieve project previews, designer information, and engagement metrics.",
+  "tags": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dribbble/shots"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sorts design work lists in shots actions; allowed values are popular, newest, and most_viewed. When passed to profile actions, this parameter has no verified sorting effect on user objects and should not be relied upon."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 24,
+        "maximum": 60,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 60 (default 24). Billed per block of 24 rows."
+      },
+      "query": {
+        "type": "string",
+        "description": "Alias for search terms in shots actions. The keyword parameter takes precedence and remains required; this field is not used for category selection in designer directory searches."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Serves as the design work search term in shots queries, or as the fallback designer category in search queries when category is omitted. Can be left empty when only browsing the designer directory."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(60.0, Math.max(1.0, (params.limit ?? 24) * 1.0)) / 24.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 24
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 60
+        },
+        "usd": 0.006252
+      }
+    ]
+  },
+  "readme": "# Dribbble Shot Search API\n\nThis endpoint returns design works and portfolio shots from Dribbble matching specified search keywords. It provides shot titles, image links, author details, tags, and engagement counts. Users can customize results using sort modes and page size limits.\n\n## Use cases\n\n- Collect inspiration and reference designs matching specific UI or branding keywords.\n- Track view counts and likes across top design projects in distinct categories.\n- Discover active designers and studios producing popular visual work.\n- Aggregate project preview images and links for creative moodboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dribbble/shots\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Serves as the design work search term in shots queries, or as the fallback designer category in search queries when category is omitted. Can be left empty when only browsing the designer directory. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `query` | string | No | Alias for search terms in shots actions. The keyword parameter takes precedence and remains required; this field is not used for category selection in designer directory searches. |\n| `sort` | string | No | Sorts design work lists in shots actions; allowed values are popular, newest, and most_viewed. When passed to profile actions, this parameter has no verified sorting effect on user objects and should not be relied upon. |\n| `limit` | integer | No | Rows to return, 1 to 60 (default 24). Billed per block of 24 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shots\",\n  \"count\": 24,\n  \"next_page_token\": \"pt1.4U9qRcr7orHkyuTk0lLr1MlRvsZmht7uFaseIsLCae5-e4cKD-lr5u9Y6KBCi4qtsEBXMI19zIQzwklly64UqU1ufyaXU5isFBI1e43Aoj8pKyOF8wBUI-bL-3vCos2qZCicebBOrVjoRnTipr4_YiaUT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"dribbble\",\n  \"results\": [\n    {\n      \"author_name\": \"Wells Collins Studio\",\n      \"author_url\": \"https://dribbble.com/wellscollins\",\n      \"image_url\": \"https://cdn.dribbble.com/userupload/47676851/file/145208b9de1e816e21f55f82863ff5df.jpg?resize=400x0\",\n      \"is_animated\": false,\n      \"is_pro\": true,\n      \"like_count\": 80,\n      \"platform\": \"dribbble\",\n      \"shot_id\": \"27361617\",\n      \"tags\": [\n        \"coffee\"\n      ],\n      \"title\": \"The Wager Coffee Shop Identity\",\n      \"url\": \"https://dribbble.com/shots/27361617-The-Wager-Coffee-Shop-Identity\",\n      \"view_count\": 21200,\n      \"view_count_display\": \"21.2k\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shot_id` | Unique identifier for the design shot. |\n| `results[].title` | Title of the design work. |\n| `results[].author_name` | Display name of the designer or team who posted the shot. |\n| `results[].author_url` | Web address of the designer or team profile. |\n| `results[].image_url` | Direct URL linking to the shot image preview. |\n| `results[].like_count` | Total count of likes received by the shot. |\n| `results[].view_count` | Total number of views accumulated by the shot. |\n| `results[].tags[]` | Keyword labels and categories assigned to the project. |\n| `next_page_token` | Pagination token used to retrieve the next set of results. |\n\n## Notes\n\n- Provide the next_page_token string into page_token to fetch subsequent pages without changing other parameters.\n- Results can be ordered using the sort parameter with values popular, newest, or most_viewed.\n- The limit parameter controls the number of results returned, ranging between 1 and 60 with a default of 24.\n\n## Pricing\n\n$0.002084 per block of 24 rows: the default 24 rows cost $0.002084, up to 60 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dribbble/shots",
+  "created_at": "2026-12-27T07:32:44.373Z"
+}

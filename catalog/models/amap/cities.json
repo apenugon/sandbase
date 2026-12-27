@@ -1,0 +1,55 @@
+{
+  "name": "amap/cities",
+  "display_name": "AMap Cities",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Discover the adcode of a province or city before calling `suggest_places`, `weather`, `district` or `route_transit`.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "level": {
+        "type": "string",
+        "example": "province",
+        "description": "Return only provinces (incl. municipalities and SARs) or only cities."
+      },
+      "query": {
+        "type": "string",
+        "description": "Case-insensitive match on name, label, pinyin, English name or adcode prefix (e.g. 北京, beijing, 1100). Omit for the whole list (about 380 rows)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Cities API\n\nThis API returns a list of mainland China provinces, municipalities, and prefecture-level cities with administrative division codes (adcodes), geographic coordinates, names in Chinese and English, pinyin, and landline telephone area codes. It accepts optional filter parameters for administrative level and text search across names or codes. Sending an empty payload retrieves the complete dataset of approximately 380 divisions.\n\n## Use cases\n\n- Look up a region's 6-digit administrative code (adcode) by its Chinese name, English name, or pinyin.\n- Populate cascading province and city dropdown menus in user interfaces.\n- Retrieve center point latitude and longitude coordinates for map centering at the city or province level.\n- Obtain prerequisite adcodes to target queries in downstream endpoints like weather forecasting or transit routing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `level` | string | No | Return only provinces (incl. municipalities and SARs) or only cities. |\n| `query` | string | No | Case-insensitive match on name, label, pinyin, English name or adcode prefix (e.g. 北京, beijing, 1100). Omit for the whole list (about 380 rows). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cities\": [\n    {\n      \"adcode\": \"110000\",\n      \"area_code\": \"010\",\n      \"hot\": true,\n      \"index_letter\": \"B\",\n      \"label\": \"北京市\",\n      \"latitude\": 39.904179,\n      \"level\": \"province\",\n      \"longitude\": 116.407387,\n      \"name\": \"北京\",\n      \"name_en\": \"Beijing\",\n      \"parent_adcode\": null,\n      \"pinyin\": \"BeiJingShi\",\n      \"short\": \"BJ\"\n    }\n  ],\n  \"count\": 379,\n  \"observed_at_ms\": 1798333236648,\n  \"query\": null,\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/getCityList?version=\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `cities[].adcode` | Six-digit administrative division code identifying the province or city. |\n| `cities[].name` | Short name of the administrative division in simplified Chinese. |\n| `cities[].label` | Full formal name of the administrative division in simplified Chinese, including province or city suffixes. |\n| `cities[].name_en` | English name of the province or city. |\n| `cities[].pinyin` | Pinyin romanization of the administrative division's full label. |\n| `cities[].area_code` | Telephone landline area code, or null for province-level entries. |\n| `cities[].latitude` | Latitude of the division's administrative center in the GCJ-02 coordinate system. |\n| `cities[].longitude` | Longitude of the division's administrative center in the GCJ-02 coordinate system. |\n| `cities[].level` | Administrative tier of the entry, such as \"province\". |\n| `count` | Total number of administrative divisions returned in the cities array. |\n\n## Notes\n\n- Omitting the query parameter returns all provinces and cities without pagination.\n- The query parameter performs a case-insensitive prefix and substring match against Chinese names, pinyin, English names, and numeric adcode prefixes.\n- Coordinate pairs use the GCJ-02 datum standard for mainland China.\n- Obtained adcodes can be passed directly into [amap/weather](/apis/amap/weather) and [amap/suggest-places](/apis/amap/suggest-places) to restrict query boundaries.\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/cities",
+  "created_at": "2026-12-27T00:42:02.154Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dianping/hot-rank-list",
+  "display_name": "Dianping Hot Rankings",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "List ranked venues from a Dianping category hot ranking leaderboard using a ranking key or shared link.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/hot-rank-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "rank_key"
+    ],
+    "properties": {
+      "rank_key": {
+        "type": "string",
+        "example": "5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d",
+        "description": "Which hot ranking: the rank_key from shop_detail or hot_rank_areas, a key of 16 to 128 letters and digits, or a ranking link containing rankKey=. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for hot_rank_list, the only paged action. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same rank_key. Each page holds 18 shops and counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Dianping Hot Rankings API\n\nThis endpoint returns shops listed on a specific Dianping hot ranking leaderboard in numerical rank order. Each record includes the shop identifier, ranking position, star ratings, average spend, categories, and bookmark counts. Requests require a ranking key or a direct ranking link.\n\n## Use cases\n\n- Track top-performing restaurants and venues across specific city districts or neighborhoods.\n- Monitor competitor positions and check-in volume labels on local popularity boards.\n- Gather average spend, review scores, and bookmark metrics for regional market research.\n- Extract trending dining spots to populate local travel guides and discovery applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/hot-rank-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"rank_key\": \"5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `rank_key` | string | Yes | Which hot ranking: the rank_key from shop_detail or hot_rank_areas, a key of 16 to 128 letters and digits, or a ranking link containing rankKey=. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token for hot_rank_list, the only paged action. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same rank_key. Each page holds 18 shops and counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hot_rank_list\",\n  \"count\": 18,\n  \"next_page_token\": \"pt1.Gjxb9iCScYEYMHWPXfxSGsJYTynWY2UA3BatJlzvBz4l8UnJFKimXc-IQKAbLfSeQ-y1gZ17quY2vFfK6ALcUX8kGcmj-UTKJai6Jrb20qzBwwYAMwGu54-gZ5DY3Nm5DF03DP1jJKEuMCCZ0ux76mMJP...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"avg_price\": 83,\n      \"bookmark_count\": 109556,\n      \"category\": \"重庆火锅\",\n      \"collected_at\": \"2026-12-27T08:38:51+00:00\",\n      \"currency\": \"CNY\",\n      \"image_url\": \"https://img.meituan.net/content/643123403dfe6c971c2840d02962b36c147105.jpg%40200w_200h_0e_1l_100q\",\n      \"is_closed\": false,\n      \"neighborhood\": \"东中街\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"rank_basis_label\": \"近7日800+人打卡\",\n      \"rating\": 4.7,\n      \"rating_scale\": 5,\n      \"recommend_reasons\": [\n        \"菜品丰富 环境舒适 服务态度好 性价比高\"\n      ],\n      \"shop_id\": \"1017683353\",\n      \"shop_name\": \"萍姐火锅·公路夜市（中街大悦城店）\",\n      \"shop_url\": \"https://www.dianping.com/shop/1017683353\",\n      \"star_rating\": 4.5\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_id` | Unique identifier for the shop on Dianping. |\n| `results[].shop_name` | Full business name, including the branch location. |\n| `results[].rank` | Numerical position of the shop on the leaderboard. |\n| `results[].rating` | Overall customer rating score. |\n| `results[].avg_price` | Average expenditure per person in Chinese Yuan (CNY). |\n| `results[].rank_basis_label` | Text explaining the metric behind the rank, such as recent check-in counts. |\n| `results[].bookmark_count` | Total count of user bookmarks for the venue. |\n| `results[].recommend_reasons[]` | User-generated highlights or popular dish mentions. |\n| `next_page_token` | Cursor token passed into subsequent requests to retrieve the following page. |\n\n## Notes\n\n- The rank_key parameter accepts a 16-to-128 character identifier or a full ranking URL containing rankKey=.\n- Each page yields up to 18 shops, with complete rankings typically containing around 100 shops.\n- For subsequent pages, provide the next_page_token value as the page_token parameter alongside the original rank_key.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/hot-rank-list",
+  "created_at": "2026-12-27T07:16:08.101Z"
+}

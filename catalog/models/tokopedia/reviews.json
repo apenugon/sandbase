@@ -1,0 +1,66 @@
+{
+  "name": "tokopedia/reviews",
+  "display_name": "Tokopedia Product Buyer Reviews",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "List buyer reviews, rating scores, review media, and variant tags for a Tokopedia listing using its product ID.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "product_id": {
+        "type": "string",
+        "description": "A product number such as 100520424370, the id on product rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007791)",
+    "formula_variables": [],
+    "reference_price": 0.007791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007791
+      }
+    ]
+  },
+  "readme": "# Tokopedia Product Buyer Reviews API\n\nThis endpoint returns buyer reviews for a single Tokopedia product, including ratings, feedback text, masked author names, and attached photos. Each call delivers up to 20 reviews along with engagement metrics and pagination tokens. A numeric product ID is required, with optional parameters to sort and paginate through results.\n\n## Use cases\n\n- Analyze customer satisfaction and common quality concerns on individual product listings.\n- Inspect customer feedback and satisfaction levels across specific product variants.\n- Collect buyer-submitted photos to review real-world product appearance and packaging.\n- Track rating trends over time by sorting reviews from newest to oldest.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"100520424370\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | A product number such as 100520424370, the id on product rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1._Z7OdK4r_vrEP0mmrQmoStHmgOUOvxiNyxK0iRPCsIWRF9OcIHI4teVgEzjsvcetTWjcprkL7pUWpVF6T3QQvuU3iMmN8icGzkndjfS8MF2c8m--bxtW8qlZo1Noq_UNKbPUuTwxNm9d9c_gX9g8ZpGZD...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://images.tokopedia.net/img/cache/100-square/default_v3-usrnophoto.png\",\n      \"author_name\": \"H***s\",\n      \"collected_at\": \"2026-12-27T08:45:42+00:00\",\n      \"id\": \"2072250452\",\n      \"image_urls\": [\n        \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/465cdd6078c8472ba2b93ae400adc0d8~tplv-aphluv4xwc-resize-jpeg:600:0.jpeg?lk3s=fddc9f...\"\n      ],\n      \"is_anonymous\": true,\n      \"like_count\": 0,\n      \"platform\": \"tokopedia\",\n      \"posted_at\": \"2026-04-30T03:17:12+00:00\",\n      \"posted_at_label\": \"8 bulan lalu\",\n      \"product_id\": \"100520424370\",\n      \"rank\": 1,\n      \"rating_score\": 5,\n      \"text\": \"Performa: Bagus banget cepet banget terkoneksinya dan juga pelayanan nya jika terjadi apa-apa bisa konfirmasi sama cs nya dan kualitas bagus dengan harga ter...\",\n      \"total_reviews\": 10000,\n      \"variant_label\": \"Merah Muda\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the review. |\n| `results[].author_name` | Platform-masked name of the reviewer. |\n| `results[].rating_score` | Numerical score assigned by the buyer out of 5. |\n| `results[].text` | Body text of the customer feedback. |\n| `results[].image_urls[]` | URL pointing to an image attached to the review. |\n| `results[].variant_label` | Selected product variant purchased by the reviewer. |\n| `results[].posted_at` | ISO 8601 timestamp indicating when the review was posted. |\n| `results[].like_count` | Number of users who marked the review as helpful. |\n| `results[].total_reviews` | Total count of reviews on the listing, displaying 10000 for totals of 10,000 or greater. |\n| `next_page_token` | Token to supply in the subsequent call to fetch the next batch of reviews. |\n\n## Notes\n\n- Omit page_token on the initial request and provide next_page_token unchanged on subsequent calls for up to 100 pages.\n- Supported values for sort are helpful (default), newest, rating_desc, and rating_asc.\n- The total_reviews field caps at 10000 when a product has 10,000 or more total reviews.\n\n## Pricing\n\n$0.007791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/reviews",
+  "created_at": "2026-12-27T08:11:55.305Z"
+}

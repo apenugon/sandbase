@@ -1,0 +1,75 @@
+{
+  "name": "g2/vendor",
+  "display_name": "G2 Vendor Details",
+  "type": "api",
+  "vendor": "G2",
+  "vendor_slug": "g2",
+  "description": "Look up G2 seller profile information, overall ratings, and listed products using a vendor slug or URL.",
+  "tags": [
+    "api",
+    "g2",
+    "software-reviews"
+  ],
+  "capabilities": [
+    "api",
+    "g2",
+    "software-reviews"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/g2/vendor"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "vendor"
+    ],
+    "properties": {
+      "vendor": {
+        "type": "string",
+        "example": "salesforce",
+        "description": "G2 seller slug or URL (e.g. salesforce or https://www.g2.com/sellers/salesforce)."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00213
+  },
+  "readme": "# G2 Vendor Details API\n\nThis API retrieves company-level metadata from G2, including overall review scores, product counts, headquarters location, and founding year. It also returns a list of products associated with the seller along with individual review metrics. The request requires either a G2 vendor slug or a complete seller profile URL.\n\n## Use cases\n\n- Analyze vendor performance by tracking aggregate ratings and review totals across software catalogs.\n- Enrich company records in internal databases with verified founding years, headquarters, and official websites.\n- Map competitor product portfolios and category footprints across the B2B software ecosystem.\n- Assess vendor maturity and market presence during procurement evaluations using review volumes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/g2/vendor\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"vendor\": \"salesforce\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `vendor` | string | Yes | G2 seller slug or URL (e.g. salesforce or https://www.g2.com/sellers/salesforce). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"categoryCount\": 178,\n    \"description\": \"Salesforce is a customer relationship management solution that brings customers and companies together. It's one integrated CRM platform that gives all your ...\",\n    \"founded\": 1999,\n    \"headquarters\": \"San Francisco, CA\",\n    \"name\": \"Salesforce\",\n    \"productCount\": 34,\n    \"products\": [\n      {\n        \"description\": \"Slack brings all your communication together in one place. It’s real-time messaging, archiving and search for modern teams.\",\n        \"name\": \"Slack\",\n        \"reviewCount\": 40921,\n        \"slug\": \"slack\"\n      }\n    ],\n    \"rating\": 4.4,\n    \"reviewCount\": 110388,\n    \"slug\": \"salesforce\",\n    \"url\": \"https://www.g2.com/sellers/salesforce\",\n    \"website\": \"https://www.salesforce.com/\"\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.name` | Name of the software vendor. |\n| `data.rating` | Average user rating across all products listed by the vendor. |\n| `data.reviewCount` | Total count of reviews submitted across all products by this vendor. |\n| `data.productCount` | Number of distinct products listed under this vendor profile. |\n| `data.categoryCount` | Number of G2 software categories the vendor operates within. |\n| `data.headquarters` | City and state or country of the company headquarters. |\n| `data.founded` | Year the vendor was established. |\n| `data.products[].name` | Title of an individual product owned by the vendor. |\n| `data.products[].reviewCount` | Total number of user reviews for the specific product. |\n| `found` | Boolean indicating whether the vendor profile was located. |\n\n## Notes\n\n- The vendor parameter accepts either a bare slug or a full G2 seller URL.\n- The found field indicates false when the requested vendor slug does not match an existing profile.\n- Product lists include summary metrics such as individual review counts and URL slugs for deeper lookup.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00213 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/g2/vendor",
+  "created_at": "2026-12-27T04:28:01.18Z"
+}

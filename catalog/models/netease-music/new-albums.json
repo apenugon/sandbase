@@ -1,0 +1,60 @@
+{
+  "name": "netease-music/new-albums",
+  "display_name": "NetEase Cloud Music New Albums",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List newly released albums on NetEase Cloud Music filtered by regional market. Returns album titles, artists, record labels, release timestamps, and track counts with token-based pagination.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/new-albums"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "area": {
+        "type": "string",
+        "description": "Music from: all (default), chinese, western, japanese or korean."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music New Albums API\n\nThis endpoint lists new music albums and singles on NetEase Cloud Music. It accepts an optional regional filter to isolate Chinese, Western, Japanese, or Korean releases, along with a pagination token for retrieving subsequent pages. Each record provides metadata including artist names, record labels, track totals, and cover artwork links.\n\n## Use cases\n\n- Track newly released music across specific regional markets like Korean or Japanese music.\n- Monitor new releases from specific record labels and distribution companies.\n- Populate music discovery feeds with the latest album and single releases.\n- Build automated catalogs of new releases and their associated artist identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/new-albums\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area` | string | No | Music from: all (default), chinese, western, japanese or korean. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"new_albums\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.BhOewz-pW6YWmazU-RJTw7_hqwMx3I8aHL6z1AP8KqKX4T08KOnI21HnrcDWH3YPDI_7AEa4FU34HLxF0NVmxlBM-VG6CnQsI1fftPsx2XwiKnEZxqFcYwqYP6NIvFSe2tPMMMrK4Ul8msg8cs5lU6-oQ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_type\": \"专辑\",\n      \"artist_ids\": [\n        \"131577051\"\n      ],\n      \"artists\": [\n        \"Yokoò\"\n      ],\n      \"collected_at\": \"2026-12-27T09:05:21+00:00\",\n      \"company\": \"华纳音乐\",\n      \"cover_url\": \"https://p1.music.126.net/pahVqmUNkgm79t5kVns5-g==/109951174516010888.jpg\",\n      \"id\": \"617377082\",\n      \"platform\": \"netease_music\",\n      \"published_at\": \"2027-01-08T16:00:00+00:00\",\n      \"rank\": 1,\n      \"sub_type\": \"录音室版\",\n      \"title\": \"Reflections from the Winter Belvedere\",\n      \"track_count\": 65,\n      \"url\": \"https://music.163.com/#/album?id=617377082\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Opaque token to supply in the next request to fetch the following page. |\n| `results[].id` | Unique identifier for the album. |\n| `results[].title` | Title of the album or single. |\n| `results[].artists[]` | Names of artists credited on the release. |\n| `results[].artist_ids[]` | Unique identifiers corresponding to the credited artists. |\n| `results[].company` | Record company or label associated with the release. |\n| `results[].published_at` | ISO 8601 timestamp indicating when the release became available. |\n| `results[].track_count` | Total count of tracks included in the release. |\n| `results[].cover_url` | Direct URL to the album cover image. |\n\n## Notes\n\n- The area parameter accepts all, chinese, western, japanese, or korean, defaulting to all.\n- Each page yields 20 album records.\n- To access subsequent pages, supply the next_page_token string into the page_token parameter while retaining identical filter values.\n- The final page omits the next_page_token field.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/new-albums",
+  "created_at": "2026-12-27T08:59:56.569Z"
+}

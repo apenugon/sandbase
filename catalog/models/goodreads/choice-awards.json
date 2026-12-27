@@ -1,0 +1,56 @@
+{
+  "name": "goodreads/choice-awards",
+  "display_name": "Goodreads Choice Awards",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "Readers' book-of-the-year picks by genre.",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/choice-awards"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "year": {
+        "type": "number",
+        "example": 2024,
+        "description": "Award year; default last year. Ignored when `category` is given."
+      },
+      "category": {
+        "type": "string",
+        "example": "readers-favorite-fiction-books-2024",
+        "description": "A category slug from the year listing (`readers-favorite-fiction-books-2024`) or its URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Choice Awards API\n\nThis API returns Goodreads Choice Awards categories, winning titles, and nominees. Querying by `year` outputs all categories for that year and their winning books, while querying by `category` slug returns detailed nominees and vote totals.\n\n## Use cases\n\n- Listing annual community-voted book winners across literary genres.\n- Retrieving category slugs for a specific year to inspect nominee vote breakdowns.\n- Displaying annual book-of-the-year covers and titles on reading portals.\n- Collecting historical book award winners to enhance catalog recommendation algorithms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/choice-awards\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"year\": 2024}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | A category slug from the year listing (`readers-favorite-fiction-books-2024`) or its URL. |\n| `year` | number | No | Award year; default last year. Ignored when `category` is given. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    {\n      \"category\": \"readers-favorite-fiction-books-2024\",\n      \"name\": \"Fiction\",\n      \"url\": \"https://www.goodreads.com/choiceawards/readers-favorite-fiction-books-2024\",\n      \"winner\": {\n        \"book_id\": 198902277,\n        \"image_url\": \"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759683499l/198902277._SY475_.jpg\",\n        \"title\": \"The Wedding People\",\n        \"url\": \"https://www.goodreads.com/book/show/198902277\"\n      }\n    }\n  ],\n  \"observed_at_ms\": 1798333219202,\n  \"url\": \"https://www.goodreads.com/choiceawards/best-books-2024\",\n  \"year\": 2024\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `year` | The award year as an integer. |\n| `url` | The web URL for the general awards page for that year. |\n| `observed_at_ms` | Unix timestamp in milliseconds recording when the data was fetched. |\n| `categories[]` | List of genre categories included in the specified awards year. |\n| `categories[].category` | The unique category slug, which can be passed to the `category` request parameter. |\n| `categories[].name` | The display name of the award category. |\n| `categories[].winner.book_id` | The unique numeric identifier for the winning book on Goodreads. |\n| `categories[].winner.title` | The title of the winning book. |\n| `categories[].winner.image_url` | Direct URL to the cover image of the winning book. |\n\n## Notes\n\n- If omitted, the `year` parameter defaults to the previous calendar year.\n- The `year` parameter is ignored when a `category` slug is provided.\n- Use the returned `winner.book_id` with [goodreads/book](/apis/goodreads/book) to retrieve full metadata and author details for a winning title.\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/choice-awards",
+  "created_at": "2026-12-27T00:40:47.253Z"
+}

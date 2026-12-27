@@ -1,0 +1,56 @@
+{
+  "name": "mastodon/fediverse-stats",
+  "display_name": "Mastodon Fediverse Statistics",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Retrieve network-wide metrics for Mastodon, including server counts, total accounts, and active users over time or broken down by category and language.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/fediverse-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "kind": {
+        "type": "string",
+        "description": "What to count: daily (default, the last 30 days), categories or languages."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Mastodon Fediverse Statistics API\n\nThis endpoint returns aggregate statistics across the Mastodon ecosystem. Callers can inspect daily totals for the previous 30 days or inspect breakdowns by server categories and languages using the optional kind parameter. Each entry provides account and instance counts to measure network growth.\n\n## Use cases\n\n- Track 30-day active user trends across the Mastodon ecosystem.\n- Monitor total server growth to measure network federation expansion.\n- Analyze instance adoption by language or topical category.\n- Power community dashboards displaying decentralized social network adoption.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/fediverse-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `kind` | string | No | What to count: daily (default, the last 30 days), categories or languages. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"fediverse_stats\",\n  \"count\": 30,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"active_user_count\": 679986,\n      \"key\": \"2026-11-27\",\n      \"kind\": \"statistics\",\n      \"label\": \"2026-11-27\",\n      \"platform\": \"mastodon\",\n      \"rank\": 1,\n      \"server_count\": 7070,\n      \"user_count\": 10250537\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of entries returned in the results list. |\n| `platform` | The social network platform name associated with the dataset. |\n| `results[].key` | The unique identifier or date key for the metric entry. |\n| `results[].label` | The human-readable label for the entry, such as the calendar date. |\n| `results[].rank` | The numeric position of the record in the sequence. |\n| `results[].server_count` | The count of active servers recorded for that interval or group. |\n| `results[].user_count` | The total number of registered accounts recorded. |\n| `results[].active_user_count` | The number of active users recorded for the entry. |\n\n## Notes\n\n- The kind parameter accepts 'daily', 'categories', or 'languages', defaulting to 'daily'.\n- Daily requests return records covering the last 30 days.\n- An empty request body applies default settings and returns daily metrics.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/fediverse-stats",
+  "created_at": "2026-12-27T08:57:09.144Z"
+}

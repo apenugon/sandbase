@@ -1,0 +1,55 @@
+{
+  "name": "makerworld/get-model",
+  "display_name": "MakerWorld Get Model",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "After search_models, related_models or list_category returned a design id, or when the user pastes a https://makerworld.com/{locale}/models/{id}-{slug} URL.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/get-model"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A MakerWorld model URL, e.g. https://makerworld.com/en/models/2151198-pads-swabs-holder. Alternative to design_id."
+      },
+      "design_id": {
+        "type": "number",
+        "example": 2151198,
+        "description": "MakerWorld design id, e.g. 2151198."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld Get Model API\n\nReturns comprehensive details for a single MakerWorld 3D model, including its creator, tags, license, raw model files, and complete print profiles. The endpoint requires either a numeric design ID or a full MakerWorld model URL.\n\n## Use cases\n\n- Load complete design specifications and images after selecting an item from search_models.\n- Resolve pasted MakerWorld URLs into structured model data and print configurations.\n- Inspect print profiles to compare filament usage, printing times, and printer compatibility.\n- Retrieve raw 3MF and STL file metadata along with commercial license conditions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/get-model\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"design_id\": 2151198}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `design_id` | number | No | MakerWorld design id, e.g. 2151198. |\n| `url` | string | No | A MakerWorld model URL, e.g. https://makerworld.com/en/models/2151198-pads-swabs-holder. Alternative to design_id. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"allow_recreation\": false,\n  \"bill_of_materials\": [],\n  \"boost_count\": 246,\n  \"categories\": [\n    {\n      \"id\": 401,\n      \"name\": \"Decor\"\n    }\n  ],\n  \"collection_count\": 60018,\n  \"comment_count\": 2161,\n  \"contest\": null,\n  \"cover\": \"https://makerworld.bblmw.com/makerworld/model/US74983ca0969eee/design/eae747d4a1440993.jpg\",\n  \"created_at\": \"2025-12-23T19:24:46Z\",\n  \"creator\": {\n    \"avatar\": \"https://public-cdn.bblmw.com/avatar/3599505738/2025-01-06_bea807ce70a77.webp\",\n    \"certificated\": false,\n    \"fan_count\": 2181,\n    \"handle\": \"3d.man\",\n    \"level\": 21,\n    \"name\": \"3D Man\",\n    \"uid\": 3599505738,\n    \"url\": \"https://makerworld.com/en/@3d.man\"\n  },\n  \"customized_by_makerlab\": false,\n  \"default_print_profile_id\": 2331307,\n  \"design_type\": 0,\n  \"download_count\": 43465,\n  \"id\": 2151198,\n  \"is_exclusive\": true,\n  \"is_official\": false,\n  \"is_printable\": true,\n  \"is_staff_picked\": false,\n  \"license\": \"Standard Digital File License\",\n  \"license_title\": \"This user content is licensed under a Standard Digital File License.\",\n  \"like_count\": 17245,\n  \"model_files\": [\n    {\n      \"name\": \"wattepad.3mf\",\n      \"size_bytes\": 386128,\n      \"thumbnail\": null,\n      \"type\": \"3mf\",\n      \"updated_at\": \"2025-12-23T19:09:54.594Z\"\n    }\n  ],\n  \"model_id\": \"US74983ca0969eee\",\n  \"nsfw\": false,\n  \"observed_at_ms\": 1798333156000,\n  \"pictures\": [\n    {\n      \"name\": \"bild 3.png\",\n      \"url\": \"https://makerworld.bblmw.com/makerworld/model/US74983ca0969eee/design/2025-12-23_4bd01bea6bea3.png\"\n    }\n  ],\n  \"print_count\": 34980,\n  \"print_profiles\": [\n    {\n      \"compatible_printers\": [\n        {\n          \"model_code\": \"N9\",\n          \"name\": \"A2L\",\n          \"nozzle_mm\": 0.4\n        }\n      ],\n      \"cover\": \"https://makerworld.bblmw.com/makerworld/model/US74983ca0969eee/533405142/instance/2025-12-23_540b5b91677ea8.png\",\n      \"created_at\": \"2025-12-23T19:24:47Z\",\n      \"creator\": {\n        \"certificated\": false,\n        \"handle\": \"3d.man\",\n        \"level\": 21,\n        \"name\": \"3D Man\",\n        \"uid\": 3599505738,\n        \"url\": \"https://makerworld.com/en/@3d.man\"\n      },\n      \"download_count\": 42526,\n      \"filament_weight_g\": 96,\n      \"filaments\": [\n        {\n          \"color\": \"#F7F3F0\",\n          \"type\": \"PLA\",\n          \"used_g\": 96,\n          \"used_m\": 31.37\n        }\n      ],\n      \"has_zip_stl\": true,\n      \"id\": 2331307,\n      \"is_default\": false,\n      \"is_official\": false,\n      \"labels\": [\n        \"good_rate\"\n      ],\n      \"material_color_count\": 1,\n      \"material_count\": 1,\n      \"needs_ams\": false,\n      \"plates\": [\n        {\n          \"filament_weight_g\": 96,\n          \"filaments\": [\n            {\n              \"color\": \"#F7F3F0\",\n              \"type\": \"PLA\",\n              \"used_g\": 96,\n              \"used_m\": 31.37\n            }\n          ],\n          \"index\": 1,\n          \"name\": null,\n          \"print_time_seconds\": 13796,\n          \"thumbnail\": \"https://makerworld.bblmw.com/makerworld/model/US74983ca0969eee/533405142/instance/plate_1.png\"\n        }\n      ],\n      \"print_count\": 29016,\n      \"print_time_seconds\": 13796,\n      \"printer\": {\n        \"model_code\": \"C12\",\n        \"name\": \"P1S\",\n        \"nozzle_mm\": 0.4\n      },\n      \"profile_id\": 533405142,\n      \"published_at\": \"2025-12-23T19:32:54Z\",\n      \"rating\": {\n        \"average\": 4.946698970321018,\n        \"count\": 1651,\n        \"quality_score\": 0.9991638608835616,\n        \"score_total\": 8167\n      },\n      \"settings\": {\n        \"layer_height\": \"0.2\",\n        \"sparse_infill_density\": \"10%\",\n        \"wall_loops\": \"2\"\n      },\n      \"summary_html\": \"<p>Dieses Profil ist optimiert für einen <strong>ausgewogenen Druck</strong> mit folgenden Merkmalen:</p><ul><li><strong>Auflösung:</strong> <strong>0,20 mm<...\",\n      \"title\": \"0.2mm layer, 2 walls, 10% infill\",\n      \"title_translated\": null\n    }\n  ],\n  \"raw_model_file_download_count\": 6834,\n  \"slug\": \"pads-swabs-holder-ribbed-bath-organizer\",\n  \"summary_html\": \"<commercialme><commercialtitle>Membership</commercialtitle><commercialcontent>Hey, Wenn du meine Designs kommerziell nutzen oder verkaufen willst – oder mich...\",\n  \"tags\": [\n    \"bathroom\"\n  ],\n  \"title\": \"Pads & Swabs Holder Ribbed Bath Organizer\",\n  \"title_translated\": null,\n  \"updated_at\": \"2026-12-27T00:58:38Z\",\n  \"url\": \"https://makerworld.com/en/models/2151198-pads-swabs-holder-ribbed-bath-organizer\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | Unique integer identifier for the MakerWorld model design. |\n| `creator.handle` | MakerWorld username handle for the designer. |\n| `license` | Legal usage license assigned to the digital model files. |\n| `model_files[].size_bytes` | File size of the design asset in bytes. |\n| `print_profiles[].printer.model_code` | Hardware model identifier of the target 3D printer for the profile. |\n| `print_profiles[].print_time_seconds` | Estimated print duration for the profile in seconds. |\n| `print_profiles[].filaments[].used_g` | Expected filament consumption for that material in grams. |\n| `print_profiles[].plates[].thumbnail` | URL to the preview image of a specific build plate layout. |\n| `print_profiles[].rating.average` | Average user rating score for the print profile on a 5-point scale. |\n\n## Notes\n\n- Pass either `design_id` as an integer or `url` as a full MakerWorld model URL string.\n- Obtain valid design IDs using [makerworld/search-models](/apis/makerworld/search-models) or [makerworld/list-category](/apis/makerworld/list-category).\n- To retrieve user reviews and feedback for the model, use [makerworld/get-model-reviews](/apis/makerworld/get-model-reviews).\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/get-model",
+  "created_at": "2026-12-27T00:33:31.262Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/podcast-ranking",
+  "display_name": "NetEase Cloud Music Podcast Rankings",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List the rising or most popular podcast charts from NetEase Cloud Music with heat scores and ranking history.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/podcast-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "list_type": {
+        "type": "string",
+        "description": "Which chart: rising (default) or popular."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Podcast Rankings API\n\nThis endpoint returns podcast leaderboard rankings from NetEase Cloud Music for up to 100 entries. It accepts a parameter to select between the rising chart and the popular chart. Each entry includes performance statistics such as play count, bookmark count, category information, and rank changes.\n\n## Use cases\n\n- Track ranking shifts and momentum for trending audio programs over time.\n- Analyze top-performing podcast categories and audience engagement levels.\n- Benchmark host performance by comparing play counts and subscriber bookmarks.\n- Display podcast leaderboards inside external audio curation dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/podcast-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `list_type` | string | No | Which chart: rising (default) or popular. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"podcast_ranking\",\n  \"count\": 64,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"bookmark_count\": 455486,\n      \"category_id\": \"2001\",\n      \"category_name\": \"创作翻唱\",\n      \"collected_at\": \"2026-12-27T09:05:30+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/iRkVEquf5YAkzIILGyM_lg==/109951163905919405.jpg\",\n      \"created_at\": \"2019-03-05T11:39:27+00:00\",\n      \"creator_id\": \"454519979\",\n      \"creator_name\": \"一条小团团OvO\",\n      \"description\": \"可神经可温柔的宝藏女声\",\n      \"episode_count\": 56,\n      \"heat_score\": 116563,\n      \"id\": \"792868378\",\n      \"is_paid\": false,\n      \"platform\": \"netease_music\",\n      \"play_count\": 131883612,\n      \"previous_rank\": 3,\n      \"rank\": 1,\n      \"title\": \"一条小团团OvO的翻唱合集\",\n      \"url\": \"https://music.163.com/#/djradio?id=792868378\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of podcast records returned in the response list. |\n| `results[].rank` | The current position of the podcast on the chart. |\n| `results[].previous_rank` | The position of the podcast on the preceding chart calculation. |\n| `results[].heat_score` | The platform popularity metric calculated for the podcast. |\n| `results[].title` | The name of the podcast. |\n| `results[].creator_name` | The display name of the podcast host or producer. |\n| `results[].play_count` | The total number of audio plays accumulated by the podcast. |\n| `results[].bookmark_count` | The number of users who saved or favorited the podcast. |\n| `results[].episode_count` | The total number of episodes released under the podcast. |\n\n## Notes\n\n- The list_type parameter accepts either rising or popular.\n- Leaving list_type empty defaults to the rising chart.\n- The chart returns up to 100 items per response.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/podcast-ranking",
+  "created_at": "2026-12-27T09:00:06.862Z"
+}

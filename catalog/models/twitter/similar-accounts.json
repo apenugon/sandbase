@@ -1,0 +1,75 @@
+{
+  "name": "twitter/similar-accounts",
+  "display_name": "Twitter Similar Accounts",
+  "type": "api",
+  "vendor": "Twitter",
+  "vendor_slug": "twitter",
+  "description": "List accounts that X recommends as similar to a specified public profile by username.",
+  "tags": [
+    "api",
+    "twitter",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "twitter",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitter/similar-accounts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "nasa",
+        "description": "The X (Twitter) username, without the @ prefix (e.g. nasa)."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0012
+  },
+  "readme": "# Twitter Similar Accounts API\n\nThis endpoint retrieves accounts recommended as similar to a specified public X user. It requires a single username without the leading symbol. Responses provide profile metadata for each account, including follower metrics, verification status, and bio details.\n\n## Use cases\n\n- Discover competing or related brands within the same niche.\n- Identify relevant content creators and influencers in a specific domain.\n- Map out account clusters and audience overlaps across topics.\n- Suggest related profiles inside social media research tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitter/similar-accounts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"nasa\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The X (Twitter) username, without the @ prefix (e.g. nasa). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"avatarUrl\": \"https://pbs.twimg.com/profile_images/1879013694367252480/Gxa-Pspq.jpg\",\n        \"bio\": \"Sharing things I'm learning through my foundation work and other interests.\",\n        \"createdUtc\": 1245869050,\n        \"followers\": 65148894,\n        \"following\": 578,\n        \"id\": \"50393960\",\n        \"location\": \"Seattle, WA\",\n        \"name\": \"Bill Gates\",\n        \"username\": \"BillGates\",\n        \"verified\": true\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the target user profile was located. |\n| `data.items[]` | List of user accounts suggested as similar to the requested profile. |\n| `data.items[].id` | The unique numerical identifier of the suggested account. |\n| `data.items[].username` | The X handle of the suggested account without the '@' prefix. |\n| `data.items[].name` | The display name of the suggested account. |\n| `data.items[].bio` | The biography text displayed on the user's profile. |\n| `data.items[].followers` | The total number of accounts following this user. |\n| `data.items[].following` | The total number of accounts this user follows. |\n| `data.items[].verified` | Whether the account has verified status. |\n| `data.items[].createdUtc` | The Unix timestamp in seconds representing when the account was registered. |\n\n## Notes\n\n- Provide the username parameter without the leading '@' symbol.\n- Returns a single page containing usually 10 to 20 accounts.\n- If no similar accounts exist for the profile, the items list returns empty.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0012 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitter/similar-accounts",
+  "created_at": "2026-12-27T04:36:37.906Z"
+}

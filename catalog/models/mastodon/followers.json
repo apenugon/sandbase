@@ -1,0 +1,66 @@
+{
+  "name": "mastodon/followers",
+  "display_name": "Mastodon Account Followers",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "List accounts following a designated Mastodon profile along with their account metadata and metrics. Supply an account username, handle, or profile link.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/followers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. Not needed when the account name already includes its server."
+      },
+      "username": {
+        "type": "string",
+        "description": "An account name such as Mastodon or Mastodon@mastodon.social, or a profile link. A name that includes its server is looked up there."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005)",
+    "formula_variables": [],
+    "reference_price": 0.005,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005
+      }
+    ]
+  },
+  "readme": "# Mastodon Account Followers API\n\nThis endpoint returns public follower profiles for a specified Mastodon user in sets of 20 accounts per page. Requests accept an account name, a federated handle, or a profile link, alongside an optional instance domain. Output data includes user handles, follower and following counts, post totals, profile text, and bot indicators.\n\n## Use cases\n\n- Analyze the audience composition and follower demographics of public profiles.\n- Audit audience lists to detect automated bot accounts across federated servers.\n- Identify industry influencers and active users who track a specific organization.\n- Export follower profiles to map federated social connection networks.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/followers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"Mastodon@mastodon.social\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | An account name such as Mastodon or Mastodon@mastodon.social, or a profile link. A name that includes its server is looked up there. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. Not needed when the account name already includes its server. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"followers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.VZtw_l0Axp57iDzwmrF5d9lauZM1yBuZX038Se-NQVtHWKtuYIZKsjlssvO6yRvAnwNr0jK6GhwD_eikcRCfSNolCZTvEp2hgmGUrvtzhotQTtgaZmxo0tJnXUfBB_jLAgDR8gAJWeeYyP102QxZ5UKrL...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://files.mastodon.social/accounts/avatars/117/857/397/800/730/250/original/4c8290eb11d8938c.png\",\n      \"banner_url\": \"https://files.mastodon.social/accounts/headers/117/857/397/800/730/250/original/f21d3addfbb1e67e.jpg\",\n      \"bio\": \"Sagar Digital Tech is a digital marketing brand sharing insights on SEO, Digital Marketing, Local SEO, Social Media Marketing, Website Development, GEO, AEO,...\",\n      \"created_at\": \"2026-12-27T00:00:00+00:00\",\n      \"display_name\": \"Sagar Digital Tech\",\n      \"follower_count\": 0,\n      \"following_count\": 23,\n      \"handle\": \"@sagardigitaltech@mastodon.social\",\n      \"id\": \"117857397800730250\",\n      \"instance\": \"mastodon.social\",\n      \"is_bot\": false,\n      \"is_discoverable\": true,\n      \"is_locked\": false,\n      \"platform\": \"mastodon\",\n      \"post_count\": 0,\n      \"url\": \"https://mastodon.social/@sagardigitaltech\",\n      \"username\": \"sagardigitaltech\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].handle` | Full federated handle of the follower account. |\n| `results[].display_name` | Public display name set by the user. |\n| `results[].bio` | Profile biography text of the follower. |\n| `results[].follower_count` | Total count of accounts following this profile. |\n| `results[].following_count` | Total count of accounts this profile follows. |\n| `results[].post_count` | Number of public posts associated with the account. |\n| `results[].is_bot` | Boolean flag indicating whether the profile is labeled as an automated account. |\n| `pagination.has_more` | Boolean indicating whether further pages of followers exist. |\n| `next_page_token` | Token required in page_token to fetch the next page of followers. |\n\n## Notes\n\n- The username parameter accepts a bare account name, a handle including the server (such as Mastodon@mastodon.social), or a profile URL.\n- The instance parameter defaults to mastodon.social and is not required if the username already specifies a domain.\n- Each page yields up to 20 accounts; pass the next_page_token value into page_token to fetch subsequent items.\n- Target accounts that hide their followers return an empty results list.\n\n## Pricing\n\n$0.005 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/followers",
+  "created_at": "2026-12-27T08:57:10.43Z"
+}

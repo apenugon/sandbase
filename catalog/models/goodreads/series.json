@@ -1,0 +1,53 @@
+{
+  "name": "goodreads/series",
+  "display_name": "Goodreads Series",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "Reading order and ratings across a series.",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/series"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "series"
+    ],
+    "properties": {
+      "series": {
+        "type": "string",
+        "example": "66175",
+        "description": "A Goodreads series id (`66175`, `66175-middle-earth`) or series URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Series API\n\nReturns metadata and the reading order for a Goodreads book series. Given a series identifier or URL, the response includes series-level work counts and descriptions alongside an ordered list of books with their position labels, author details, and rating statistics.\n\n## Use cases\n\n- Displaying the recommended reading order for a book franchise in a catalog or reading tracker.\n- Analyzing rating and review volume trends across installments in a series.\n- Distinguishing core main-line novels from companion novellas and short story prequels using position labels.\n- Extracting individual book IDs across a series to look up full metadata using the book endpoint.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/series\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"series\": \"66175\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `series` | string | Yes | A Goodreads series id (`66175`, `66175-middle-earth`) or series URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"books\": [\n    {\n      \"author\": {\n        \"author_id\": 656983,\n        \"name\": \"J.R.R. Tolkien\",\n        \"url\": \"https://www.goodreads.com/author/show/656983.J_R_R_Tolkien\"\n      },\n      \"average_rating\": 4.05,\n      \"book_id\": 7332,\n      \"description\": \"The Silmarillion is an account of the Elder Days, of the First Age of Tolkien’s world. It is the ancient drama to which the characters in The Lord of the Rin...\",\n      \"editions_count\": 652,\n      \"image_url\": \"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1610045590i/7332._SX120_.jpg\",\n      \"pages\": 386,\n      \"position\": \"0.5\",\n      \"published_year\": 1977,\n      \"ratings_count\": 355283,\n      \"text_reviews_count\": 17890,\n      \"title\": \"The Silmarillion\",\n      \"url\": \"https://www.goodreads.com/book/show/7332.The_Silmarillion\",\n      \"work_id\": 4733799\n    }\n  ],\n  \"description\": \"See also:\\n* Unfinished Tales\\n* The History of Middle-Earth\\n\\nThe Lord of the Rings is an epic high fantasy trilogy written by English philologist and Universi...\",\n  \"observed_at_ms\": 1798333229436,\n  \"primary_works_count\": 4,\n  \"series_id\": 66175,\n  \"title\": \"Middle Earth Series\",\n  \"total_works_count\": 17,\n  \"url\": \"https://www.goodreads.com/series/66175\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `series_id` | Unique Goodreads identifier for the series. |\n| `title` | Name of the series. |\n| `primary_works_count` | Number of core or primary entries in the series. |\n| `total_works_count` | Total count of all works in the series, including novellas, companions, and omnibuses. |\n| `books[].position` | Order label for the work in the series sequence, returned as a string to support decimals (such as '0.5') or ranges (such as '1-3'). |\n| `books[].book_id` | Unique Goodreads identifier for the specific book edition. |\n| `books[].average_rating` | Average user rating on a 5-point scale. |\n| `books[].ratings_count` | Total count of user ratings submitted for the book. |\n| `books[].published_year` | Four-digit year the book was originally published. |\n| `books[].author.name` | Full display name of the primary author. |\n\n## Notes\n\n- The `series` parameter accepts a raw numeric ID (`66175`), a slugged ID (`66175-middle-earth`), or a full Goodreads series URL.\n- Position values in `books[].position` are strings because series frequently assign fractional positions to prequels (e.g., '0.5') or side stories (e.g., '1.5').\n- Individual book IDs (`books[].book_id`) can be passed to [goodreads/book](/apis/goodreads/book) to retrieve full edition metadata, genres, and community reviews.\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/series",
+  "created_at": "2026-12-27T00:40:55.702Z"
+}

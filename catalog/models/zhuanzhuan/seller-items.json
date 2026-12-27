@@ -1,0 +1,66 @@
+{
+  "name": "zhuanzhuan/seller-items",
+  "display_name": "Zhuanzhuan Seller Items on Sale",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "List inspected items currently listed for sale by a specific Zhuanzhuan seller. Accepts a seller ID or profile URL with optional price sorting.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/seller-items"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of the results: default (the default), price_asc for lowest price first or price_desc for highest price first. In reviews: default or newest."
+      },
+      "seller_id": {
+        "type": "string",
+        "description": "A numeric seller ID (the seller_id returned by item_detail and seller_items), or a seller profile link with userUid=. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Seller Items on Sale API\n\nThis endpoint returns inspected active listings from a targeted seller on Zhuanzhuan. Each response provides product details, cosmetic conditions, hardware specs, and pricing information. Callers supply a seller identifier and can paginate through items or order them by price.\n\n## Use cases\n\n- Track inventory changes and pricing strategies for specific merchants on the platform.\n- Monitor second-hand device stock levels and condition grades across targeted storefronts.\n- Collect listing links and hardware specifications for competitor catalog analysis.\n- Aggregate active promotional discounts offered across a seller's catalog.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/seller-items\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller_id\": \"428519868712155904\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller_id` | string | Yes | A numeric seller ID (the seller_id returned by item_detail and seller_items), or a seller profile link with userUid=. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10. |\n| `sort` | string | No | Order of the results: default (the default), price_asc for lowest price first or price_desc for highest price first. In reviews: default or newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seller_items\",\n  \"count\": 16,\n  \"next_page_token\": \"pt1.IGAMBxaTFdFSGVjk6oVMRX13lID6XC2OKeG6xCIslVGJXHggef1OiSloVgC2c8eQ72cRPd6-iP8hkYx20eaiJChOCcXHgIOaIGfIoTONNcmIxl9TN5YvGhgp-xgxIJows2j6-8eycTuYD31p0OlLxwCkW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"brand_id\": \"18472\",\n      \"category_id\": \"101\",\n      \"category_ids\": [\n        \"101\"\n      ],\n      \"collected_at\": \"2026-12-27T08:47:43+00:00\",\n      \"condition\": \"8成新\",\n      \"currency\": \"CNY\",\n      \"discount_amount\": 40,\n      \"discount_label\": \"满500减40\",\n      \"final_price\": 478,\n      \"image_url\": \"https://pic2.zhuanstatic.com/zhuanzh/ec81f1af-a963-41fe-be52-ea877b52af3c.jpg\",\n      \"images\": [\n        \"https://pic2.zhuanstatic.com/zhuanzh/ec81f1af-a963-41fe-be52-ea877b52af3c.jpg\"\n      ],\n      \"is_in_stock\": true,\n      \"is_sold\": false,\n      \"item_id\": \"2135686057260142592\",\n      \"location\": \"杭州 拱墅\",\n      \"model_id\": \"203118\",\n      \"platform\": \"zhuanzhuan\",\n      \"price\": 518,\n      \"rank\": 1,\n      \"seller_id\": \"428519868712155904\",\n      \"specs\": {\n        \"CPU\": \"联发科 天玑6100+\",\n        \"刷新率\": \"90Hz\",\n        \"电池容量\": \"5000mAh\"\n      },\n      \"status_code\": \"1\",\n      \"tags\": [\n        \"机身无痕\"\n      ],\n      \"title\": \"红米 13C 5G 4G+128G 星岩黑 国行 全网通\",\n      \"total_count\": 87,\n      \"url\": \"https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2135686057260142592\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of product items returned in the current page. |\n| `next_page_token` | Pagination token to provide in subsequent requests to retrieve the next page of results. |\n| `results[].item_id` | Unique numeric identifier for the listed item. |\n| `results[].title` | Listing title displaying product name, configuration, and regional specs. |\n| `results[].condition` | Inspected cosmetic condition grade of the product. |\n| `results[].price` | Listed base price of the item before applicable store discounts. |\n| `results[].final_price` | Calculated price after applying available discounts. |\n| `results[].specs` | Key-value map containing technical specifications such as processor, refresh rate, and battery capacity. |\n| `results[].total_count` | Total number of items listed across the seller's active catalog. |\n| `results[].url` | Direct URL to the mobile item details page. |\n\n## Notes\n\n- The seller_id parameter accepts either a numeric merchant identifier or a profile URL containing userUid=.\n- Results return up to 16 items per page; pass next_page_token into page_token to fetch subsequent sets.\n- The sort parameter supports default, price_asc (low to high), and price_desc (high to low).\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/seller-items",
+  "created_at": "2026-12-27T08:21:53.069Z"
+}

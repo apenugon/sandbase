@@ -1,0 +1,73 @@
+{
+  "name": "baidu-maps/search",
+  "display_name": "Baidu Maps Place Search",
+  "type": "api",
+  "vendor": "Baidu Maps",
+  "vendor_slug": "baidu-maps",
+  "description": "Search Baidu Maps for businesses and locations by city and keyword. Returns names, addresses, phone numbers, categories, opening hours, and geographic coordinates.",
+  "tags": [
+    "api",
+    "baidu-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "baidu-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/baidu-maps/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city",
+      "keyword"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "广州",
+        "description": "City in China, written in Chinese characters; county-level cities work too."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "美容",
+        "description": "What to look for, written in Chinese characters, such as the words for beauty salon or Starbucks, up to 200 characters."
+      },
+      "district": {
+        "type": "string",
+        "description": "Only one district of the city, written in Chinese characters. Leave it out for the whole city."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007209)",
+    "formula_variables": [],
+    "reference_price": 0.007209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007209
+      }
+    ]
+  },
+  "readme": "# Baidu Maps Place Search API\n\nThis endpoint returns place and merchant details from Baidu Maps matching a query keyword within a specified city. Results contain location names, street addresses, phone numbers, business categories, operating hours, photos, and coordinates in GCJ-02 and BD-09 formats. Searches can also be narrowed to a specific municipal district.\n\n## Use cases\n\n- Extract merchant addresses and contact numbers for local market research across Chinese cities.\n- Locate commercial venues and amenities within a selected city district.\n- Map business locations using GCJ-02 and BD-09 spatial coordinates.\n- Collect business operating hours and category tags for point-of-interest databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/baidu-maps/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"广州\", \"keyword\": \"美容\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city` | string | Yes | City in China, written in Chinese characters; county-level cities work too. |\n| `keyword` | string | Yes | What to look for, written in Chinese characters, such as the words for beauty salon or Starbucks, up to 200 characters. |\n| `district` | string | No | Only one district of the city, written in Chinese characters. Leave it out for the whole city. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Notes\n\n- Input values for city, keyword, and district must be entered in Chinese characters.\n- Each call returns up to 10 results per page, reaching up to roughly 200 results per search query.\n- For pagination, supply the next_page_token from the previous response into the page_token parameter without modifying any other parameters.\n- The last page of results does not include a next_page_token value.\n\n## Pricing\n\n$0.007209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/baidu-maps/search",
+  "created_at": "2026-12-27T06:54:21.848Z"
+}

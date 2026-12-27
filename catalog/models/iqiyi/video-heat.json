@@ -1,0 +1,67 @@
+{
+  "name": "iqiyi/video-heat",
+  "display_name": "iQIYI Video and Album Heat Scores",
+  "type": "api",
+  "vendor": "iQIYI",
+  "vendor_slug": "iqiyi",
+  "description": "Look up iQIYI popularity heat scores for specified video and album identifiers.",
+  "tags": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/iqiyi/video-heat"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "targets"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows."
+      },
+      "targets": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "An array of 1 to 20 numeric album or video IDs, without repeats: the album_id or id on toplist, hot_lists or library rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.max(1.0, len(params.targets ?? []) * 1.0))",
+    "formula_variables": [
+      "params.targets"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# iQIYI Video and Album Heat Scores API\n\nRetrieve official iQIYI heat index scores for specific video or album IDs. The endpoint accepts an array of unique numeric IDs and returns the corresponding engagement score for each found title. Values represent iQIYI's platform heat metric rather than direct view counts.\n\n## Use cases\n\n- Compare audience engagement metrics across multiple iQIYI drama series.\n- Track popularity changes for specific show episodes over time.\n- Verify the trending status of newly released streaming titles.\n- Populate internal media analytics dashboards with official platform heat indicators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/iqiyi/video-heat\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"targets\": [\"5585179985456401\", \"2832146796149801\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `targets` | array<string> | Yes | An array of 1 to 20 numeric album or video IDs, without repeats: the album_id or id on toplist, hot_lists or library rows. |\n| `limit` | integer | No | The most rows to return in this call, an integer of 1 or more. The default applies when you leave it out, and a call can return fewer rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video_heat\",\n  \"count\": 2,\n  \"platform\": \"iqiyi\",\n  \"results\": [\n    {\n      \"heat_count\": 7299,\n      \"id\": \"5585179985456401\",\n      \"platform\": \"iqiyi\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of action executed for the query. |\n| `count` | The total number of matching items returned in the response. |\n| `platform` | The streaming platform name for the overall response. |\n| `results` | A list of records containing heat scores for each found ID. |\n| `results[].heat_count` | The numeric heat score assigned by iQIYI. |\n| `results[].id` | The unique numeric video or album identifier. |\n| `results[].platform` | The platform associated with the individual result item. |\n\n## Notes\n\n- The targets array accepts between 1 and 20 unique numeric album or video IDs.\n- Identifiers that have no heat score recorded are omitted from the results array.\n- The limit parameter restricts the maximum number of rows returned in the response.\n\n## Pricing\n\n$0.001 per item in `targets`. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/iqiyi/video-heat",
+  "created_at": "2026-12-27T08:54:20.123Z"
+}

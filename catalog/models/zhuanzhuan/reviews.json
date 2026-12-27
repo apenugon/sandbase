@@ -1,0 +1,74 @@
+{
+  "name": "zhuanzhuan/reviews",
+  "display_name": "Zhuanzhuan Item Page Reviews",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "List buyer reviews for a specific Zhuanzhuan item listing using an item URL or ID. Includes review text, ratings, tags, condition grades, and media attachments.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order of the results: default (the default), price_asc for lowest price first or price_desc for highest price first. In reviews: default or newest."
+      },
+      "has_images": {
+        "type": "string",
+        "description": "Set to true to keep only reviews with photos."
+      },
+      "has_videos": {
+        "type": "string",
+        "description": "Set to true to keep only reviews with videos."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Item Page Reviews API\n\nRetrieve buyer reviews displayed on a Zhuanzhuan item page, covering units of the same product type. Input an item link or item ID, with options to filter for entries containing images or videos. Each review record provides text feedback, masked buyer names, SKU condition grades, and media links.\n\n## Use cases\n\n- Analyze customer feedback and satisfaction for specific second-hand electronics models.\n- Inspect actual product condition photos uploaded by buyers across different condition grades.\n- Track recurring product tags and positive or negative themes on specific merchant listings.\n- Audit buyer satisfaction across distinct storage capacities and color configurations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"2135567616778997761\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge. |\n| `has_images` | string | No | Set to true to keep only reviews with photos. |\n| `has_videos` | string | No | Set to true to keep only reviews with videos. |\n| `page_token` | string | No | Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10. |\n| `sort` | string | No | Order of the results: default (the default), price_asc for lowest price first or price_desc for highest price first. In reviews: default or newest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 22,\n  \"next_page_token\": \"pt1.5fvDxVZzwfW6DgoGLVUc8nREoJdmtfPMrC_WAg6mIP-dovU3JxMJFOmX2tbT54AT8_OkJXxg8-QO3QapW-e4TCvtvUzhH5nlZkvl-WRDf6balLHaNz317RFuwMCo14YikdUJJNwUAOYnBAxd4nOa4G-kT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://pic1.zhuanstatic.com/zhuanzh/3792a7c3-9569-44db-b796-40063709d3c3.jpeg\",\n      \"author_name\": \"垃**圾\",\n      \"collected_at\": \"2026-12-27T08:48:01+00:00\",\n      \"id\": \"2133884494997164033\",\n      \"image_urls\": [\n        \"https://pic2.zhuanstatic.com/zhuanzh/4fea61e0-672d-4c99-bf3a-ad67429db9a9.jpg\"\n      ],\n      \"item_id\": \"2110088371392287232\",\n      \"like_count\": 7,\n      \"order_id\": \"2133430787421862271\",\n      \"platform\": \"zhuanzhuan\",\n      \"posted_at\": \"2026-12-18\",\n      \"rank\": 1,\n      \"sku_label\": \"95C·256G蓝色\",\n      \"sku_params\": [\n        \"95\"\n      ],\n      \"tags\": [\n        \"堪比新机\"\n      ],\n      \"text\": \"本人真的很喜欢第一次用苹果成色非常好直接给到一个夯!\",\n      \"total_reviews\": 1163,\n      \"video_urls\": []\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the review entry. |\n| `results[].item_id` | Identifier of the specific unit received by the reviewer. |\n| `results[].author_name` | Masked display name of the reviewer as shown on the platform. |\n| `results[].text` | Written review content from the buyer. |\n| `results[].sku_label` | Product configuration and condition grade evaluated by the reviewer. |\n| `results[].tags` | Structured feedback tags assigned to the review, such as service or hardware quality. |\n| `results[].image_urls` | Array of URLs pointing to images uploaded by the reviewer. |\n| `results[].like_count` | Number of helpful votes or likes the review received. |\n| `results[].total_reviews` | Total count of reviews matching the selected filter criteria for the listing. |\n\n## Notes\n\n- Accepts a full Zhuanzhuan item URL, a numeric item ID, or a raw share text message in the url parameter.\n- Pagination uses next_page_token passed back into page_token on subsequent requests.\n- Results can be limited to reviews with media attachments by setting has_images or has_videos to true.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/reviews",
+  "created_at": "2026-12-27T08:21:46.85Z"
+}

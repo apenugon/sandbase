@@ -1,0 +1,59 @@
+{
+  "name": "baidu-maps/place-detail",
+  "display_name": "Baidu Maps Place Details",
+  "type": "api",
+  "vendor": "Baidu Maps",
+  "vendor_slug": "baidu-maps",
+  "description": "Get detailed information about a single place on Baidu Maps using its 24-character identifier or URL.",
+  "tags": [
+    "api",
+    "baidu-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "baidu-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/baidu-maps/place-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "place_id"
+    ],
+    "properties": {
+      "place_id": {
+        "type": "string",
+        "example": "3d23d6ea66a11855c17da23a",
+        "description": "The 24-character place_id returned by search, or a map.baidu.com link of the place."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014125)",
+    "formula_variables": [],
+    "reference_price": 0.014125,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014125
+      }
+    ]
+  },
+  "readme": "# Baidu Maps Place Details API\n\nThis endpoint returns comprehensive profile data for a Baidu Maps venue, including its name, address, category, phone number, opening hours, photos, and dual coordinate systems. It also includes up to 10 recent public user reviews. Requests require either a valid 24-character place ID or a direct Baidu Maps link.\n\n## Use cases\n\n- Verify business contact numbers and operating schedules for local directory services.\n- Extract location coordinates in both GCJ-02 and BD-09 formats for spatial analysis.\n- Collect recent customer reviews to assess service quality at specific venues.\n- Enrich travel apps with photos and categorization for points of interest across China.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/baidu-maps/place-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": \"3d23d6ea66a11855c17da23a\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `place_id` | string | Yes | The 24-character place_id returned by search, or a map.baidu.com link of the place. |\n\n## Notes\n\n- Accepts either a 24-character place ID string or a full map.baidu.com URL.\n- Includes coordinates in both GCJ-02 and BD-09 spatial reference systems.\n- Limits review data to a maximum of 10 recent public reviews.\n\n## Pricing\n\n$0.014125 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/baidu-maps/place-detail",
+  "created_at": "2026-12-27T06:54:19.232Z"
+}

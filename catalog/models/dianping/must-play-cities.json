@@ -1,0 +1,60 @@
+{
+  "name": "dianping/must-play-cities",
+  "display_name": "Dianping Must-Play List Cities",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "List destination cities included in Dianping's Must-Play List along with their city identifiers and featured venue counts.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/must-play-cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "year": {
+        "type": "integer",
+        "description": "Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Dianping Must-Play List Cities API\n\nThis endpoint returns all cities featured on Dianping's Must-Play List for attractions, sights, and leisure spots. It supplies city IDs, Chinese names, pinyin, and the count of recognized venues for each city. Users can optionally request previous list years or restrict the number of entries returned.\n\n## Use cases\n\n- Retrieve valid city IDs required to query specific venues on Dianping's Must-Play List.\n- Compare the count of featured attractions and activities across different cities.\n- Identify which destinations are categorized as overseas or domestic on the platform.\n- Analyze annual destination additions by comparing city counts across supported years.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/must-play-cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `year` | integer | No | Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_play_cities\",\n  \"count\": 230,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:38:36+00:00\",\n      \"id\": \"57\",\n      \"is_hot\": false,\n      \"is_new\": false,\n      \"is_overseas\": false,\n      \"name\": \"阿拉善\",\n      \"pinyin\": \"alashan\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"shop_count\": 4,\n      \"year\": 2026\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of cities returned in the response. |\n| `results[].id` | The unique city identifier used to query city-level lists. |\n| `results[].name` | The standard name of the city in Chinese. |\n| `results[].pinyin` | The romanized pinyin name of the city. |\n| `results[].is_overseas` | Whether Dianping classifies the city as an overseas destination, which includes Hong Kong, Macau, and Taiwan. |\n| `results[].shop_count` | The total number of attractions or venues included on the Must-Play List for that city. |\n| `results[].rank` | The display order index of the city, sorted alphabetically by pinyin. |\n| `results[].year` | The release year of the Must-Play List edition. |\n\n## Notes\n\n- The optional year parameter only accepts 2026, 2025, or 2021 for this endpoint.\n- One call returns every city on the list for the given year without pagination.\n- Setting limit truncates the returned array to that maximum count.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/must-play-cities",
+  "created_at": "2026-12-27T07:16:15.119Z"
+}

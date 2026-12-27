@@ -1,0 +1,69 @@
+{
+  "name": "netease-music/comment-replies",
+  "display_name": "NetEase Cloud Music Comment Replies",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List replies under a specific comment on a NetEase Cloud Music song using the song ID and comment ID.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id",
+      "song_id"
+    ],
+    "properties": {
+      "song_id": {
+        "type": "string",
+        "example": "347230",
+        "description": "Number of the song the comment is on, such as 347230."
+      },
+      "comment_id": {
+        "type": "string",
+        "example": "5031795",
+        "description": "Number of the comment, such as 5031795, from the comment_id of comments."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Comment Replies API\n\nThis endpoint returns paginated reply threads beneath a designated song comment on NetEase Cloud Music. Each item includes reply text, like counts, posting timestamps, and author metadata. Queries require both the song ID and the parent comment ID.\n\n## Use cases\n\n- Track user discussions beneath popular comments on trending songs.\n- Analyze sentiment and reactions to top-voted feedback within music communities.\n- Extract author metadata and timestamps from discussion threads for community research.\n- Monitor follow-up remarks and debate around notable track reviews.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"5031795\", \"song_id\": \"347230\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | Number of the comment, such as 5031795, from the comment_id of comments. |\n| `song_id` | string | Yes | Number of the song the comment is on, such as 347230. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_replies\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Hb7AbMXUtT6EDxuaK_-UOevlXAh-gXHpndp-0gM-0J8oea2oq-_dcCMUWz2IgRIi_XW_4mpCgnTArSWIeIk94aAF8kyFXrXVC0KQOMTdfqNh-blE3zOwRDLAnlBPU2yzzkKpxevGFrJWOclURyRXHBzTH...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://p2.music.126.net/SxW4UeF25-P4hYy3gMgYTg==/109951166594242518.jpg\",\n      \"author_id\": \"1490997821\",\n      \"author_name\": \"热敏电阻R\",\n      \"collected_at\": \"2026-12-27T09:05:33+00:00\",\n      \"comment_id\": \"1334833781\",\n      \"is_hot\": false,\n      \"like_count\": 5847,\n      \"platform\": \"netease_music\",\n      \"posted_at\": \"2018-12-22T14:08:38+00:00\",\n      \"rank\": 1,\n      \"reply_to_id\": \"5031795\",\n      \"song_id\": \"347230\",\n      \"text\": \"莫名想到鲁迅\",\n      \"total_count\": 75\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].comment_id` | Unique identifier for the reply. |\n| `results[].reply_to_id` | Identifier of the parent comment receiving the reply. |\n| `results[].text` | Text content of the reply. |\n| `results[].like_count` | Total number of likes on the reply. |\n| `results[].posted_at` | Timestamp indicating when the reply was posted in UTC. |\n| `results[].author_name` | Display username of the commenter. |\n| `results[].author_id` | User identifier of the commenter. |\n| `next_page_token` | Token to pass into page_token on the next call to retrieve subsequent replies. |\n| `pagination.has_more` | Boolean indicating if additional pages of replies exist. |\n\n## Notes\n\n- Each page returns up to 20 replies.\n- Omit page_token on the initial call, then pass back next_page_token to retrieve subsequent pages.\n- The final page sets pagination.has_more to false and leaves next_page_token unset.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/comment-replies",
+  "created_at": "2026-12-27T08:59:43.8Z"
+}

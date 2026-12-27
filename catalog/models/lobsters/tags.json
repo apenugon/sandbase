@@ -1,0 +1,56 @@
+{
+  "name": "lobsters/tags",
+  "display_name": "Lobsters Tag Directory",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "List all topic tags on Lobsters with metadata including descriptions, categories, and permission flags. An optional limit parameter truncates the number of returned records.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/tags"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Lobsters Tag Directory API\n\nThis endpoint returns every topic tag registered on Lobsters along with its classification, web address, and system flags. Requests require no parameters by default and return the full collection of tags. An optional limit parameter can restrict the number of entries returned.\n\n## Use cases\n\n- Discover active topic tags to filter story feeds or search queries.\n- Group community discussions by broad categories such as languages, culture, and genres.\n- Identify privileged or media-only tags to handle specialized story types.\n- Populate tag selection menus in external Lobsters reader applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/tags\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tags\",\n  \"count\": 117,\n  \"platform\": \"lobsters\",\n  \"results\": [\n    {\n      \"category\": \"languages\",\n      \"collected_at\": \"2026-12-27T08:40:56+00:00\",\n      \"description\": \"Ruby programming\",\n      \"id\": \"ruby\",\n      \"is_active\": true,\n      \"is_media\": false,\n      \"is_privileged\": false,\n      \"name\": \"ruby\",\n      \"platform\": \"lobsters\",\n      \"rank\": 1,\n      \"url\": \"https://lobste.rs/t/ruby\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of tags returned in the response. |\n| `results[].id` | Unique slug identifier for the tag. |\n| `results[].name` | Tag name used for tag-based query filtering. |\n| `results[].description` | Brief summary of topics covered by the tag. |\n| `results[].category` | Classification category assigned to the tag. |\n| `results[].is_active` | Flag indicating whether the tag is currently available for use. |\n| `results[].is_media` | Flag indicating if the tag is designated for media links. |\n| `results[].is_privileged` | Flag indicating whether the tag requires special account privileges. |\n| `results[].rank` | Numerical sort order position of the tag. |\n| `results[].url` | Web address of the tag's dedicated page on Lobsters. |\n\n## Notes\n\n- Omitting the limit parameter returns every tag in a single call.\n- If specified, limit must be an integer of 1 or greater and only truncates the returned list.\n- The name field matches the exact string accepted by tag-specific post endpoints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/tags",
+  "created_at": "2026-12-27T08:09:09.547Z"
+}

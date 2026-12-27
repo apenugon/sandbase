@@ -1,0 +1,62 @@
+{
+  "name": "bilibili/web/game-comments",
+  "display_name": "Bilibili Game Comments",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List user reviews, ratings, and discussion threads for a specified Bilibili game ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/game-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_base_id"
+    ],
+    "properties": {
+      "page_num": {
+        "type": "integer",
+        "title": "Page Num",
+        "example": 1,
+        "description": "One-based page number"
+      },
+      "page_size": {
+        "type": "integer",
+        "title": "Page Size",
+        "example": 5,
+        "description": "Comments per page"
+      },
+      "game_base_id": {
+        "type": "integer",
+        "title": "Game Base Id",
+        "example": 103496,
+        "description": "Game ID from the detail URL"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Comments API\n\nRetrieve paginated game reviews, user ratings, and nested replies from Bilibili. The endpoint requires a game base identifier, along with optional controls for page number and page size. The response list is empty when querying past the final page or when a title has no reviews.\n\n## Use cases\n\n- Analyze player sentiment and feedback trends for specific mobile or PC titles.\n- Track user ratings alongside recorded gameplay duration over time.\n- Collect community discussions and nested user responses for game research.\n- Feed a review aggregator dashboard displaying top comments and upvote counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/game-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_base_id\": 103496, \"page_size\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_base_id` | integer | Yes | Game ID from the detail URL |\n| `page_num` | integer | No | One-based page number |\n| `page_size` | integer | No | Comments per page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": {\n    \"current_type_total\": 576837,\n    \"is_bgc_game\": false,\n    \"list\": [\n      {\n        \"comment_no\": \"CM2102989541098000384\",\n        \"content\": \"看到好多人都在写日记呀，我也想写一写[原神_哇]\\n本人是一个60级已经有两个小萌新的佬萌新[原神_欸嘿]喜欢:芙宁娜(推) 蓝砚 千织 伊斯塔露(总结喜欢小女孩[原神_欸嘿]) \\nUID:533840857有需要可以加，都会同意的[原神_喝茶]但是工作日和版本更新后几天或者说快要下线了的时候世界不放人进，还请多多...\",\n        \"device_type\": \"\",\n        \"down_count\": 13,\n        \"emotes\": {\n          \"[原神_哇]\": {\n            \"size\": 1,\n            \"text\": \"[原神_哇]\",\n            \"url\": \"https://i0.hdslb.com/bfs/emote/8188ddf95bace929d382c7a83214afde79d83bfc.png\"\n          },\n          \"[原神_哼]\": {\n            \"size\": 1,\n            \"text\": \"[原神_哼]\",\n            \"url\": \"https://i0.hdslb.com/bfs/emote/91ed33b74bc36873c3ac8b2648f70d7ab6d8ab78.png\"\n          },\n          \"[原神_喝茶]\": {\n            \"size\": 1,\n            \"text\": \"[原神_喝茶]\",\n            \"url\": \"https://i0.hdslb.com/bfs/emote/1de5789fbb3526ef7823c54db7081790a38e7044.png\"\n          },\n          \"[原神_嗯]\": {\n            \"size\": 1,\n            \"text\": \"[原神_嗯]\",\n            \"url\": \"https://i0.hdslb.com/bfs/emote/8b0a87e414f453a29730b6e0f45ca61f2f898688.png\"\n          },\n          \"[原神_欸嘿]\": {\n            \"size\": 1,\n            \"text\": \"[原神_欸嘿]\",\n            \"url\": \"https://i0.hdslb.com/bfs/emote/8fba438fcbe0550877b04efd768d857082307c5e.png\"\n          },\n          \"[原神_生气]\": {\n            \"size\": 1,\n            \"text\": \"[原神_生气]\",\n            \"url\": \"https://i0.hdslb.com/bfs/emote/90a38c34742899f8e84138ed55f56cad3ba611fb.png\"\n          },\n          \"[原神表情包_纠结]\": {\n            \"size\": 2,\n            \"text\": \"[原神表情包_纠结]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/4334ef5c8b3f7de27b88483b3c93d2f7818ce96c.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_不要]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_不要]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/ca1320c939bc34cc380711eccb38036cfd37c7fd.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_嘻嘻]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_嘻嘻]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/b7e5b01587d87dbafcf6911a9b94e22d9599dab5.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_大哭]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_大哭]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/e16dc0c1272a6a6659f963a973f6117ab75510f1.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_忧伤]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_忧伤]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/9cb2e0c2c0e2d3f742a4e8159fd2e3fc8a5b1248.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_思考]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_思考]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/74d6ed01319acfc642e6e7bdad9118594ee98ffe.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_感动]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_感动]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/c040aca8e5c46eb10cdbcc90a8e25208487ffa90.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_拥抱]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_拥抱]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/e89488737cbdfd7f01157d5d63b31eba9ba37f4f.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_求求]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_求求]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/033d28b7710cb85fefcd300b25ee6f4f9bb284d8.png\"\n          },\n          \"[洛天依14周年·纯蓝幻乐 静态表情包_送花]\": {\n            \"size\": 2,\n            \"text\": \"[洛天依14周年·纯蓝幻乐 静态表情包_送花]\",\n            \"url\": \"https://i0.hdslb.com/bfs/garb/b27d5be46236cd9f2bdcca16dac6ff6a117f67ca.png\"\n          }\n        },\n        \"evaluate_status\": 0,\n        \"game_base_id\": 103496,\n        \"grade\": 10,\n        \"hot_recall\": false,\n        \"jump_urls\": {},\n        \"mark_hot_list\": [],\n        \"play_duration\": 387,\n        \"play_duration_text\": \"游戏时长387天\",\n        \"publish_time\": \"2026-12-27 09:18:57\",\n        \"rating_only\": 0,\n        \"reply_count\": 27,\n        \"reply_list\": [\n          {\n            \"comment_no\": \"CM2102989541098000384\",\n            \"content\": \"写的好长呀，在这里蹲一下吧，等待一下明天的[蹲蹲]\",\n            \"emotes\": {\n              \"[蹲蹲]\": {\n                \"size\": 1,\n                \"text\": \"[蹲蹲]\",\n                \"url\": \"https://i0.hdslb.com/bfs/emote/878f1dfac79622050f730d1fee5f7b1a55951c74.png\"\n              }\n            },\n            \"evaluate_status\": 0,\n            \"is_official_reply\": false,\n            \"jump_urls\": {},\n            \"publish_time\": \"2026-11-04 23:51:34\",\n            \"reply_no\": \"RP2118008259372781568\",\n            \"reply_type\": 1,\n            \"report_status\": 0,\n            \"uid\": 3546786260060513,\n            \"up_count\": 3,\n            \"user_face\": \"//i2.hdslb.com/bfs/face/95226aea1c4aefa2c58f848d7326944b5cd604a8.jpg\",\n            \"user_level\": 2,\n            \"user_name\": \"洪璋\",\n            \"user_official_verify_desc\": \"\",\n            \"user_official_verify_type\": -1\n          }\n        ],\n        \"report_status\": 0,\n        \"uid\": 3546793275034568,\n        \"up_count\": 157,\n        \"user_face\": \"//i2.hdslb.com/bfs/face/c515d4e9ed98f9663fea3e9bb68895289df9e3ea.jpg\",\n        \"user_level\": 4,\n        \"user_name\": \"偷藏tt\",\n        \"user_official_verify_desc\": \"\",\n        \"user_official_verify_type\": -1\n      }\n    ],\n    \"only_score_total\": 0,\n    \"page_count\": 115368,\n    \"page_number\": 1,\n    \"page_size\": 5,\n    \"show_only_score\": false\n  },\n  \"message\": \"成功\",\n  \"request_id\": \"4ERLF6wRRhWKgx4a6wGF0ZzXJz9jBkim\",\n  \"ts\": 1798346876084\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.current_type_total` | Total count of comments available for the game. |\n| `data.list[].comment_no` | Unique string identifier for the comment. |\n| `data.list[].content` | Text body of the comment. |\n| `data.list[].grade` | Numerical rating score assigned by the user. |\n| `data.list[].play_duration` | Recorded gameplay duration in days. |\n| `data.list[].up_count` | Number of upvotes received by the comment. |\n| `data.list[].down_count` | Number of downvotes received by the comment. |\n| `data.list[].reply_count` | Total number of replies attached to the comment. |\n| `data.list[].user_name` | Display username of the commenter. |\n| `data.list[].reply_list[].content` | Text body of an individual reply. |\n\n## Notes\n\n- Pagination starts at 1 for page_num.\n- The list array returns empty past the last page or when a game has no feedback.\n- Use comment_no to handle deduplication across paginated requests.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/game-comments",
+  "created_at": "2026-12-27T04:19:31.619Z"
+}

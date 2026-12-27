@@ -1,0 +1,56 @@
+{
+  "name": "pinduoduo/live-ranking",
+  "display_name": "Pinduoduo Live Channel Rooms",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List currently active broadcast rooms on the Pinduoduo live channel with viewer metrics and shop identifiers.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/live-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Live Channel Rooms API\n\nThis endpoint returns a real-time list of broadcast rooms appearing on the public Pinduoduo live channel. It delivers room metadata including titles, cover images, current live status, viewer statistics, and associated shop identifiers. An optional limit parameter controls the maximum number of items returned in the response.\n\n## Use cases\n\n- Monitor top-ranked merchant broadcasts on the Pinduoduo live channel.\n- Extract shop identifiers to query detailed store information.\n- Track live broadcast titles and promotional cover artwork.\n- Analyze viewer volume trends among concurrent platform streams.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/live-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_ranking\",\n  \"count\": 16,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://t16img.yangkeduo.com/pdd_ims/img_check/v2/F3E6FF9A2BE40120200112154811880/9b9c4e9fff104b4e8610e8ed61b064ec.png\",\n      \"author_name\": \"薛博供应链\",\n      \"collected_at\": \"2026-12-27T08:42:44+00:00\",\n      \"cover_url\": \"https://commimg.pddpic.com/live-cover-image/2026-12-16/42e61eeb-c096-44a5-90ee-f2efc17efd62_1024x1536.png\",\n      \"id\": \"1103847474\",\n      \"is_live\": true,\n      \"live_room_id\": \"1103847474\",\n      \"platform\": \"pinduoduo\",\n      \"rank\": 1,\n      \"shop_id\": \"637418781\",\n      \"title\": \"羊年精品挂件！9.9一对\",\n      \"total_viewer_count\": 7290000,\n      \"total_viewer_count_estimated\": true,\n      \"total_viewer_count_label\": \"729万观看\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of live stream records returned in the response. |\n| `results[].live_room_id` | Unique identifier assigned to the broadcast room. |\n| `results[].title` | Title of the live broadcast stream. |\n| `results[].cover_url` | Direct URL of the broadcast cover image. |\n| `results[].is_live` | Boolean flag indicating whether the stream is actively broadcasting. |\n| `results[].author_name` | Display name of the host or shop broadcasting. |\n| `results[].shop_id` | Unique identifier of the host shop. |\n| `results[].total_viewer_count` | Numeric count of cumulative viewers for the broadcast. |\n| `results[].total_viewer_count_label` | Localized text label representing the viewer count as shown on the platform. |\n| `results[].rank` | Rank position of the live room in the channel listing. |\n\n## Notes\n\n- The channel listing is universal across all visitors and does not support filtering or personalization.\n- Pagination is not supported; each request returns a fixed batch of approximately 16 rooms.\n- Setting the limit parameter only trims the returned list and will not fetch further rooms.\n- In-stream product catalogs, replay recordings, and live video stream URLs are not provided.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/live-ranking",
+  "created_at": "2026-12-27T08:33:19.564Z"
+}

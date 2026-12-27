@@ -1,0 +1,67 @@
+{
+  "name": "zhuanzhuan/recycle-quote",
+  "display_name": "Zhuanzhuan Model Trade-In Quotes",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Look up trade-in valuation, price trends, configuration options, and recent completed transactions for a specific device model on Zhuanzhuan.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/recycle-quote"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_id"
+    ],
+    "properties": {
+      "days": {
+        "type": "integer",
+        "description": "How many days heat_trend covers, a whole number from 7 to 365; 30 when left out."
+      },
+      "attrs": {
+        "type": "string",
+        "description": "The configuration to price, such as 10491:678741 (128 GB): attr_pair values from filter_groups, separated by commas. Options you leave out use their defaults; without attrs you get the model's reference price."
+      },
+      "model_id": {
+        "type": "string",
+        "example": "129387",
+        "description": "A model ID such as 129387 (iPhone 15), from the model_id on recycle_models, search or item_detail rows. The id on model rows of categories works too."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Model Trade-In Quotes API\n\nThis endpoint returns current trade-in pricing metrics, 16-week price histories, daily popularity indices, and recent deal records for a device model on Zhuanzhuan. Pass a model identifier to inspect base valuations, or supply custom attribute pairs to evaluate a specific hardware configuration. Models that lack an active recycling market return empty results.\n\n## Use cases\n\n- Track weekly trade-in valuation changes for specific smartphone models.\n- Evaluate how different storage or regional options affect buyback value.\n- Audit recent completed recycling deals and seller transaction timestamps.\n- Monitor consumer device demand and liquidity using daily heat trend scores.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/recycle-quote\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model_id\": \"129387\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `model_id` | string | Yes | A model ID such as 129387 (iPhone 15), from the model_id on recycle_models, search or item_detail rows. The id on model rows of categories works too. |\n| `attrs` | string | No | The configuration to price, such as 10491:678741 (128 GB): attr_pair values from filter_groups, separated by commas. Options you leave out use their defaults; without attrs you get the model's reference price. |\n| `days` | integer | No | How many days heat_trend covers, a whole number from 7 to 365; 30 when left out. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recycle_quote\",\n  \"platform\": \"zhuanzhuan\",\n  \"results\": {\n    \"applied_attrs\": [\n      {\n        \"key\": \"10491\",\n        \"value\": \"678742\"\n      }\n    ],\n    \"collected_at\": \"2026-12-27T08:48:10+00:00\",\n    \"condition_distribution\": [\n      {\n        \"item_name\": \"机身外壳、边框\",\n        \"percent\": 65,\n        \"top_answer\": \"外壳完美，无瑕疵【几乎未使用】\"\n      }\n    ],\n    \"currency\": \"CNY\",\n    \"filter_groups\": [\n      {\n        \"key\": \"10491\",\n        \"name\": \"存储容量\",\n        \"options\": [\n          {\n            \"attr_pair\": \"10491:1080730\",\n            \"enabled\": true,\n            \"name\": \"512G\",\n            \"selected\": false,\n            \"value\": \"1080730\"\n          }\n        ]\n      }\n    ],\n    \"heat_change_ratio\": 0.001094,\n    \"heat_index\": 7367.7,\n    \"heat_trend\": [\n      {\n        \"date\": \"2026-11-27\",\n        \"heat_index\": 7359.66\n      }\n    ],\n    \"image_url\": \"https://pic1.zhuanstatic.com/zhuanzh/1b489595-f788-4e52-a570-6cb5bd5841c8.jpg\",\n    \"lead_pct\": 99.7,\n    \"model\": \"iPhone 15\",\n    \"model_id\": \"129387\",\n    \"platform\": \"zhuanzhuan\",\n    \"price_change_ratio\": -0.019937,\n    \"price_explanation\": \"最近4个完整自然周，成交总额/成交单量加权；2026-11-23至2026-12-20，覆盖4/4周（实际28日）\",\n    \"price_trend\": [\n      {\n        \"end_date\": \"2026-09-06\",\n        \"price\": 2548.2,\n        \"price_max\": 3026,\n        \"price_min\": 2253,\n        \"start_date\": \"2026-08-31\"\n      }\n    ],\n    \"recent_deals\": [\n      {\n        \"currency\": \"CNY\",\n        \"dealt_at\": \"2026-12-27T02:57:11+00:00\",\n        \"price\": 1751,\n        \"seller_name\": \"纳***舞\"\n      }\n    ],\n    \"reference_price\": 1970.39,\n    \"updated_date\": \"2026-12-26\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.reference_price` | The weighted average trade-in price in yuan over the last 4 full calendar weeks. |\n| `results.price_change_ratio` | The fractional change in reference price compared to the preceding period. |\n| `results.price_trend[]` | Weekly price statistics covering average, minimum, and maximum valuations over 16 weeks. |\n| `results.heat_index` | The current platform popularity score for the model. |\n| `results.heat_trend[].heat_index` | The daily popularity score recorded for a specific date. |\n| `results.filter_groups[].options[].attr_pair` | The key-value identifier pair representing a specific hardware attribute like storage capacity or color. |\n| `results.applied_attrs[]` | The active configuration attributes used to calculate the returned quote. |\n| `results.condition_distribution[].top_answer` | The most common wear or cosmetic condition reported for a device component. |\n| `results.recent_deals[].price` | The completed transaction amount in yuan for a recent recycling deal. |\n\n## Notes\n\n- Supply attr_pair values as comma-separated strings in attrs to price non-default configurations.\n- The days parameter accepts an integer from 7 to 365 and defaults to 30 for the heat trend series.\n- Models without an active trade-in market, such as standalone cameras, return an empty result set.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/recycle-quote",
+  "created_at": "2026-12-27T08:21:43.964Z"
+}

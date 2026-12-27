@@ -1,0 +1,65 @@
+{
+  "name": "roblox/charts",
+  "display_name": "Roblox Charts",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Which Roblox games are the most played, trending, top earning or top rated right now, with live player counts, overall or for one country or device.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/charts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "chart": {
+        "type": "string",
+        "example": "top-playing-now",
+        "description": "Which chart; defaults to top-playing-now (sorted by concurrent players)."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Experiences to return; defaults to 50."
+      },
+      "device": {
+        "type": "string",
+        "example": "all",
+        "description": "Device filter; defaults to all."
+      },
+      "country": {
+        "type": "string",
+        "description": "Two-letter country code (us, br, ph) or all; defaults to all."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Charts API\n\nThis API returns real-time Roblox chart rankings such as Top Playing Now, Top Trending, and Top Earning. It accepts optional filters for chart type, country, device platform, and the maximum number of experiences to retrieve. Each entry provides rank, identifiers, live concurrent player count, ratings, and genre metadata.\n\n## Use cases\n\n- Monitor which Roblox games have the highest concurrent player counts globally or by country.\n- Track breakout games appearing on the Top Trending or Up-and-Coming charts.\n- Analyze genre distribution and maturity ratings among the top-earning experiences.\n- Identify platform-specific gameplay trends by filtering charts by device type.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/charts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `chart` | string | No | Which chart; defaults to top-playing-now (sorted by concurrent players). |\n| `country` | string | No | Two-letter country code (us, br, ph) or all; defaults to all. |\n| `device` | string | No | Device filter; defaults to all. |\n| `limit` | number | No | Experiences to return; defaults to 50. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"chart\": \"top-playing-now\",\n  \"chart_name\": \"Top Playing Now\",\n  \"country\": \"all\",\n  \"description\": \"Top experiences sorted by the number of concurrent users.\",\n  \"device\": \"all\",\n  \"observed_at_ms\": 1798333079659,\n  \"records\": [\n    {\n      \"content_maturity\": \"minimal\",\n      \"down_votes\": 20575,\n      \"genre\": \"RPG\",\n      \"is_sponsored\": false,\n      \"like_ratio\": 92.7,\n      \"name\": \"Anime Pixel Legends\",\n      \"playing\": 1193270,\n      \"rank\": 1,\n      \"root_place_id\": 127888232241302,\n      \"universe_id\": 10774764208,\n      \"up_votes\": 262412,\n      \"url\": \"https://www.roblox.com/games/127888232241302\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `chart` | Identifier slug of the returned chart, such as top-playing-now. |\n| `observed_at_ms` | Unix timestamp in milliseconds representing when the chart data was recorded. |\n| `records[].rank` | Numerical rank of the experience within the specified chart, starting at 1. |\n| `records[].name` | Display title of the Roblox experience. |\n| `records[].universe_id` | Unique numeric identifier for the experience's universe. |\n| `records[].root_place_id` | Numeric ID of the primary starting place within the experience. |\n| `records[].playing` | Current number of concurrent active players in the experience. |\n| `records[].like_ratio` | Percentage of positive player votes, represented as a float from 0 to 100. |\n| `records[].genre` | Assigned gameplay genre category, such as RPG or Simulation. |\n| `records[].content_maturity` | Content maturity rating assigned to the experience, such as minimal or mild. |\n\n## Notes\n\n- Country filters accept a two-letter lowercase code (e.g., 'us', 'br') or 'all'.\n- The 'limit' parameter defaults to 50 items and can return up to 100 entries depending on chart availability.\n- Use the 'universe_id' field with [roblox/experience](/apis/roblox/experience) to look up detailed metadata for an individual game.\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/charts",
+  "created_at": "2026-12-27T00:29:36.167Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "lobsters/domain-stories",
+  "display_name": "Lobsters Stories by Domain",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "List Lobsters stories linking to a specific web domain, ordered from newest to oldest.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/domain-stories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "domain"
+    ],
+    "properties": {
+      "domain": {
+        "type": "string",
+        "example": "github.com",
+        "description": "The source site for domain_stories, such as github.com, arxiv.org or blog.cloudflare.com; a link with https:// also works, and only its host name is used, without www.."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 25 stories per page, newest first; keep domain the same; each page counts as one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Lobsters Stories by Domain API\n\nThis endpoint returns submissions on Lobsters that link to a designated source domain. Provide the target domain name to retrieve up to 25 stories per page, ordered newest first. Pass pagination tokens back to view additional pages of results.\n\n## Use cases\n\n- Track community discussions and submissions pointing to an organization's engineering blog.\n- Monitor which open-source GitHub repositories appear on Lobsters over time.\n- Aggregate historical community reactions and scores for articles from specific news domains.\n- Analyze submission frequency for technical research papers hosted on domains like arxiv.org.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/domain-stories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"domain\": \"github.com\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `domain` | string | Yes | The source site for domain_stories, such as github.com, arxiv.org or blog.cloudflare.com; a link with https:// also works, and only its host name is used, without www.. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 25 stories per page, newest first; keep domain the same; each page counts as one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"domain_stories\",\n  \"count\": 0,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"lobsters\",\n  \"refund\": {\n    \"credits\": 2160,\n    \"status\": \"succeeded\"\n  },\n  \"results\": []\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the query action executed. |\n| `count` | Number of story records returned in the current response. |\n| `next_page_token` | Opaque pagination token to provide as page_token in the following request, or null if no further pages exist. |\n| `pagination.has_more` | Boolean flag indicating whether more results are available. |\n| `pagination.page` | Sequential index number of the current results page. |\n| `pagination.stop_reason` | Status explanation describing why pagination stopped. |\n| `platform` | Source platform name. |\n\n## Notes\n\n- Provide the domain as a bare hostname like github.com or as a complete URL; leading www prefixes are ignored.\n- Each page returns up to 25 stories ordered from newest to oldest.\n- Pass next_page_token into page_token on subsequent calls while keeping domain unchanged to fetch the next set of stories.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/domain-stories",
+  "created_at": "2026-12-27T08:08:47.314Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "odysee/video",
+  "display_name": "Odysee Video Details",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "Look up metadata and channel information for a single Odysee video using its web link or LBRY address.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://odysee.com/@AlphaNerd:8/managing-processes-on-linux:3",
+        "description": "The video's Odysee link, such as https://odysee.com/@Lilllyu:2/FortuneSeller:a, or its lbry:// address."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Odysee Video Details API\n\nRetrieve metadata for an individual Odysee video by providing its web link or LBRY URI. The response includes details such as title, description, duration, tags, and channel information. View counts are not included in this endpoint.\n\n## Use cases\n\n- Extract video duration, tags, and descriptions for cataloging media.\n- Identify the channel name and channel ID associated with a specific Odysee link.\n- Retrieve thumbnail URLs and media specifications for external player embeddings.\n- Verify licensing terms and tagged topics for content classification.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://odysee.com/@AlphaNerd:8/managing-processes-on-linux:3\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The video's Odysee link, such as https://odysee.com/@Lilllyu:2/FortuneSeller:a, or its lbry:// address. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video\",\n  \"platform\": \"odysee\",\n  \"results\": {\n    \"channel_id\": \"8d497e7e96c789364c56aea7a35827d2dc1eea65\",\n    \"channel_name\": \"@AlphaNerd\",\n    \"description\": \"In this video I demonstrate the power and granular control of managing processes on Linux and compare it to the limited power that Windows 11 task manager an...\",\n    \"duration_sec\": 884,\n    \"duration_seconds\": 884,\n    \"id\": \"3eaba2ceee58d11cd44b719e7e74c53e8a5f0c28\",\n    \"is_paid\": false,\n    \"languages\": [\n      \"en\"\n    ],\n    \"license\": \"Copyrighted (contact publisher)\",\n    \"media_type\": \"video/mp4\",\n    \"platform\": \"odysee\",\n    \"published_at\": \"2026-11-21T00:00:00+00:00\",\n    \"repost_count\": 0,\n    \"support_amount\": 0,\n    \"tags\": [\n      \"technology\"\n    ],\n    \"thumbnail_url\": \"https://thumbnails.lbry.com/QPLI-iWNTdw\",\n    \"title\": \"Managing Processes On Linux\",\n    \"url\": \"https://odysee.com/@AlphaNerd:8/managing-processes-on-linux:3\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the video claim. |\n| `results.title` | Title of the video. |\n| `results.description` | Text description of the video content. |\n| `results.channel_id` | Identifier of the channel hosting the video. |\n| `results.channel_name` | Handle of the channel hosting the video. |\n| `results.duration_seconds` | Total duration of the video in seconds. |\n| `results.tags[]` | Topic tag attached to the video. |\n| `results.thumbnail_url` | Direct link to the video thumbnail image. |\n| `results.published_at` | Timestamp indicating when the video became publicly accessible. |\n\n## Notes\n\n- Input accepts either standard Odysee web URLs or lbry:// URI schemes.\n- View counts are omitted from this response.\n- Returns a single results object for the requested video address.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/video",
+  "created_at": "2026-12-27T08:28:26.761Z"
+}

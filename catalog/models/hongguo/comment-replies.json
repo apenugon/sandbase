@@ -1,0 +1,66 @@
+{
+  "name": "hongguo/comment-replies",
+  "display_name": "Hongguo Short Drama Comment Replies",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List replies under a Hongguo series review or episode comment using its comment ID. Returns up to 20 replies per page with text, author profiles, and engagement metrics.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "The comment to read replies under: the id of a series_reviews or episode_comments row."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      },
+      "comment_type": {
+        "type": "string",
+        "description": "What kind of comment comment_id is: review (a series review, the default) or episode_comment (a comment on one episode)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Comment Replies API\n\nThis endpoint returns a flat list of replies associated with a specific series review or episode comment on Hongguo. It requires a comment identifier and optionally accepts a comment type to differentiate reviews from episode comments. Each response includes the reply text, author details, like counts, and pagination tokens.\n\n## Use cases\n\n- Retrieve discussion threads beneath popular series reviews.\n- Monitor user debates and reactions to specific drama episodes.\n- Evaluate audience sentiment regarding ongoing story plots and character arcs.\n- Extract engagement metrics like counts on community feedback.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"7713759679256462142\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The comment to read replies under: the id of a series_reviews or episode_comments row. |\n| `comment_type` | string | No | What kind of comment comment_id is: review (a series review, the default) or episode_comment (a comment on one episode). |\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_replies\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.5so0izX98iVAukH3VSIKk2PikZ2zFjRwMCB6_xRKGIrYZA9RlG5IAaefpmm8MFO0lzd9uFt2SEIuwZ83Z823N_QgbREIX1BK3pLtNPtJJ62xgUfCUH67UoIco5NgUZpVclKLExH_qa2GyB-My9DQpNOwT...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://p3-novel.byteimg.com/img/novel-static/1437c63bc45b464bb1cc6cd6a7b0d4f1~tplv-1yzifmftcy-expand:200:0:0.png\",\n      \"author_name\": \"魔改纯爱苟都不看\",\n      \"collected_at\": \"2026-12-27T08:40:12+00:00\",\n      \"comment_id\": \"7713759679256462142\",\n      \"id\": \"7716191424854344473\",\n      \"like_count\": 12,\n      \"parent_id\": \"7713759679256462142\",\n      \"platform\": \"hongguo\",\n      \"posted_at\": \"2026-12-06T15:12:57+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"text\": \"后续别魔改，一定要是后宫啊\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the reply. |\n| `results[].comment_id` | Identifier of the top-level review or episode comment holding this thread. |\n| `results[].parent_id` | Identifier of the immediate comment or reply that this item responds to. |\n| `results[].text` | Body text of the reply. |\n| `results[].author_name` | Display name of the user who posted the reply. |\n| `results[].author_avatar_url` | URL link to the author profile photo. |\n| `results[].like_count` | Number of likes received on the reply. |\n| `results[].posted_at` | Timestamp indicating when the reply appeared on the platform. |\n| `next_page_token` | Opaque string token to pass as page_token to fetch the next page of replies. |\n| `pagination.has_more` | Boolean flag indicating whether more pages of replies are available. |\n\n## Notes\n\n- Set comment_type to review for series reviews or episode_comment for episode comments.\n- All reply levels are returned together in a single flat list.\n- For pagination, pass next_page_token as the page_token in the next request with all other parameters unchanged.\n- Providing a comment_id that does not exist returns an empty results array.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/comment-replies",
+  "created_at": "2026-12-27T07:57:20.339Z"
+}

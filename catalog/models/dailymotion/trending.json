@@ -1,0 +1,68 @@
+{
+  "name": "dailymotion/trending",
+  "display_name": "Dailymotion Trending Videos",
+  "type": "api",
+  "vendor": "Dailymotion",
+  "vendor_slug": "dailymotion",
+  "description": "List trending videos on Dailymotion filtered by country, language, or content category.",
+  "tags": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dailymotion/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Trending in one country, by two-letter code such as US or FR. With neither country nor language, it is US."
+      },
+      "category": {
+        "type": "string",
+        "description": "One category: animals, auto, creation, fun, lifestyle, music, news, people, school, shortfilms, sport, tech, travel, tv or videogames."
+      },
+      "language": {
+        "type": "string",
+        "description": "Only videos in one language, by two-letter code such as en or fr."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00575)",
+    "formula_variables": [],
+    "reference_price": 0.00575,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00575
+      }
+    ]
+  },
+  "readme": "# Dailymotion Trending Videos API\n\nThis endpoint retrieves trending video lists from Dailymotion with 20 entries per page. You can filter results using country codes, language codes, or specific content categories. Without country or language parameters, the endpoint defaults to United States rankings.\n\n## Use cases\n\n- Track top-ranking video content within specific regions like the United States or France.\n- Monitor high-performing video categories such as news, music, or videogames.\n- Identify breakout channels gaining rapid visibility on the platform.\n- Surface popular media for localized content feeds and external media dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dailymotion/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | One category: animals, auto, creation, fun, lifestyle, music, news, people, school, shortfilms, sport, tech, travel, tv or videogames. |\n| `country` | string | No | Trending in one country, by two-letter code such as US or FR. With neither country nor language, it is US. |\n| `language` | string | No | Only videos in one language, by two-letter code such as en or fr. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.fFTEPCVM-LpYOEiDnDZhp-EuItwqtc5z8NNCk0m3B2jUSodD_GPyb9x5LfZJ07i22WAuB5q323ZOhBGg59CBhdH94ttefdUFQ-RK1nTpZbuOpAoujAYfL9-tqF_-hYWkZJ5JZPYRLCgZoO-yK2YMHENb_...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"dailymotion\",\n  \"results\": [\n    {\n      \"category\": \"news\",\n      \"channel_id\": \"x2okddp\",\n      \"channel_name\": \"Meteored\",\n      \"channel_url\": \"https://www.dailymotion.com/x2okddp\",\n      \"country_code\": \"US\",\n      \"created_at\": \"2026-12-23T14:38:47+00:00\",\n      \"description\": \"The persistence of the phenomenon made it possible to observe how lightning illuminated the sky again and again, creating a natural spectacle of great intens...\",\n      \"duration_sec\": 40,\n      \"duration_seconds\": 40,\n      \"id\": \"xc7rb3e\",\n      \"is_live\": false,\n      \"is_verified\": true,\n      \"language\": \"en\",\n      \"like_count\": 0,\n      \"platform\": \"dailymotion\",\n      \"rank\": 1,\n      \"tags\": [\n        \"storm\"\n      ],\n      \"thumbnail_url\": \"https://s2.dmcdn.net/v/i1eVg1hBDTQPZIw5U/x480\",\n      \"title\": \"Storms are lighting up the sky across several regions of Argentina. Electrical activity persisted for hours, creating striking scenes.\",\n      \"url\": \"https://www.dailymotion.com/video/xc7rb3e\",\n      \"view_count\": 5011\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token used to retrieve the subsequent page of trending items. |\n| `pagination.has_more` | Indicates whether additional pages of results remain available. |\n| `results[].id` | Unique identifier of the video. |\n| `results[].title` | Title of the video. |\n| `results[].url` | Direct link to the video on Dailymotion. |\n| `results[].channel_name` | Name of the channel that uploaded the video. |\n| `results[].rank` | Numerical position of the video in the trending list. |\n| `results[].view_count` | Total view count for the video. |\n\n## Notes\n\n- Each page returns up to 20 videos.\n- Country and language parameters require two-letter codes, such as US or en.\n- To retrieve subsequent pages, pass next_page_token as page_token without modifying other parameters.\n- When neither country nor language is specified, results default to US trending videos.\n\n## Pricing\n\n$0.00575 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dailymotion/trending",
+  "created_at": "2026-12-27T08:45:17.098Z"
+}

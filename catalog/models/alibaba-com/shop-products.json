@@ -1,0 +1,71 @@
+{
+  "name": "alibaba-com/shop-products",
+  "display_name": "Alibaba.com Seller Store Products",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "List products listed in a specific Alibaba.com seller store using the shop subdomain or URL. Results provide product identifiers, pricing ranges, order minimums, and images.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/shop-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search words in English: a product word on search, a product word or company name on supplier_search, the first letters typed into the search box on search_suggest (leave it out for trending searches), a word to search one store on shop_products, and an optional filter on buying_requests."
+      },
+      "shop_id": {
+        "type": "string",
+        "example": "gzsaiboro",
+        "description": "The seller's store subdomain, such as gzsaiboro for gzsaiboro.en.alibaba.com (a store at xxx.trustpass.alibaba.com is written xxx.trustpass), as found in shop_id on product and seller rows, or a store link. The numeric company_id is not accepted here."
+      },
+      "group_id": {
+        "type": "string",
+        "description": "A product group of the store, the id of an entry in product_groups on shop_info; without it, all products. Give group_id or keyword, not both."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.020729)",
+    "formula_variables": [],
+    "reference_price": 0.020729,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.020729
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Seller Store Products API\n\nThis endpoint returns product listings from an individual Alibaba.com store, sorted with newest items first and 16 items per page. Requests require a seller store subdomain or store link, with optional filtering by product category group or English search terms. Successive pages are retrieved using cursor tokens.\n\n## Use cases\n\n- Cataloging inventory from target suppliers to track inventory additions over time.\n- Monitoring minimum order quantities and wholesale price tiers across a vendor's catalog.\n- Extracting product images and descriptions for competitor supplier benchmarking.\n- Filtering a supplier's merchandise by keyword to evaluate their offerings in specific niches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/shop-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"gzsaiboro\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | The seller's store subdomain, such as gzsaiboro for gzsaiboro.en.alibaba.com (a store at xxx.trustpass.alibaba.com is written xxx.trustpass), as found in shop_id on product and seller rows, or a store link. The numeric company_id is not accepted here. |\n| `group_id` | string | No | A product group of the store, the id of an entry in product_groups on shop_info; without it, all products. Give group_id or keyword, not both. |\n| `keyword` | string | No | Search words in English: a product word on search, a product word or company name on supplier_search, the first letters typed into the search box on search_suggest (leave it out for trending searches), a word to search one store on shop_products, and an optional filter on buying_requests. |\n| `page_token` | string | No | Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_products\",\n  \"count\": 16,\n  \"next_page_token\": \"pt1.eiS1KTStlyJlgHI2cxO8U9O3ueJ8Pphlb1GeZfs9LUI5fFpRkOXrn6tLFmbbxyLv8sehymnIBgNHc1HJEETHR2-FN3bjzhDDqURfFkD5qqQwejFeHrBuI_jVt_UvkDlipBlDmfr0wlhruTkKGmItolI-R...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T09:02:08+00:00\",\n      \"currency\": \"USD\",\n      \"group_id\": \"967685398\",\n      \"half_year_sales_count\": 0,\n      \"id\": \"1602069300875\",\n      \"image_urls\": [\n        \"https://sc04.alicdn.com/kf/H39dc9a54aefa4add8c7c65bdb4feee18K/INS-Style-Polka-Dot-Floral-Magnetic-Phone.jpg\"\n      ],\n      \"is_ready_to_ship\": true,\n      \"min_order_quantity\": 20,\n      \"min_order_quantity_label\": \"20 pieces\",\n      \"platform\": \"alibaba_intl\",\n      \"price\": 2.03,\n      \"price_label\": \"$2.03-2.11\",\n      \"price_max\": 2.11,\n      \"price_min\": 2.03,\n      \"rank\": 1,\n      \"title\": \"INS Style Polka Dot Floral Magnetic Phone Case for iPhone 17 18 13 14 15 16 Pro Shockproof Protective Stylish Luxury Cover\",\n      \"unit\": \"piece\",\n      \"url\": \"https://www.alibaba.com/product-detail/INS-Style-Polka-Dot-Floral-Magnetic_1602069300875.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor token passed into page_token to fetch the next batch of items. |\n| `pagination.has_more` | Indicates whether additional pages of products exist for the query. |\n| `results[].id` | Unique product identifier. |\n| `results[].title` | Full title of the product listing. |\n| `results[].price` | Base unit price in the reported currency. |\n| `results[].price_label` | Formatted price range string showing minimum and maximum price boundaries. |\n| `results[].min_order_quantity` | Lowest item count required to place an order. |\n| `results[].is_ready_to_ship` | State showing whether the item is in stock and prepared for direct dispatch. |\n| `results[].image_urls[]` | Direct URL for a product image. |\n\n## Notes\n\n- shop_id accepts store subdomains (such as gzsaiboro or xxx.trustpass), full store URLs, or identifiers from product rows, but does not accept numeric company IDs.\n- Narrow listings by either group_id or keyword, but do not provide both parameters in the same request.\n- Each request returns 16 products; pass next_page_token into page_token to fetch following pages until next_page_token is absent.\n\n## Pricing\n\n$0.020729 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/shop-products",
+  "created_at": "2026-12-27T08:41:02.072Z"
+}

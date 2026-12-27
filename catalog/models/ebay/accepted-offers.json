@@ -1,0 +1,119 @@
+{
+  "name": "ebay/accepted-offers",
+  "display_name": "eBay Accepted Offer Prices",
+  "type": "api",
+  "vendor": "eBay",
+  "vendor_slug": "ebay",
+  "description": "Retrieve completed eBay sales and accepted Best Offer amounts for a search keyword.",
+  "tags": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ebay/accepted-offers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "1-based results page (e.g. 2); leave it out for the first page. Use with hasMore in the output to paginate, and keep query, dates, filters, and limit the same while walking pages, because limit sets the page size. Paging needs a limit of at least 10."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 240,
+        "example": 10,
+        "maximum": 240,
+        "minimum": 1,
+        "description": "Maximum number of sales to return (1-240, default 240). It is also the page size when you pass page. Sales without a listing title or image are left out, so a page can hold fewer."
+      },
+      "query": {
+        "type": "string",
+        "example": "Gibson Les Paul Standard 60s",
+        "description": "Search keyword for completed eBay sales (e.g. Gibson Les Paul Standard 60s)."
+      },
+      "endDate": {
+        "type": "string",
+        "format": "date",
+        "description": "Last sale day to include, as YYYY-MM-DD (e.g. 2026-10-31)."
+      },
+      "maxPrice": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Optional maximum price paid, in USD (e.g. 2000). It trims the returned page; it does not search all history for sales at that price."
+      },
+      "minPrice": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Optional minimum price paid, in USD (e.g. 200). It trims the returned page; it does not search all history for sales at that price."
+      },
+      "condition": {
+        "enum": [
+          "any",
+          "new",
+          "used"
+        ],
+        "type": "string",
+        "default": "any",
+        "example": "used",
+        "description": "Item condition filter (e.g. used)."
+      },
+      "startDate": {
+        "type": "string",
+        "format": "date",
+        "description": "First sale day to include, as YYYY-MM-DD (e.g. 2026-10-01). History is available back to December 2023. With neither date set, the last 90 days are searched."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.003
+  },
+  "readme": "# eBay Accepted Offer Prices API\n\nThis endpoint returns completed eBay transactions matching a keyword search, including the final amount settled for accepted Best Offers. Results include item condition, shipping charges, listing format, and sale timestamps. Requests require a search query and accept optional date boundaries, item condition, and price filters.\n\n## Use cases\n\n- Track historical secondary market valuation for musical instruments or collectibles.\n- Identify the discount margin sellers accept on fixed-price listings with Best Offer enabled.\n- Compare final transaction amounts against active asking prices to guide resale pricing strategies.\n- Audit transaction volumes and realized prices across specific historical date windows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ebay/accepted-offers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 10, \"query\": \"Gibson Les Paul Standard 60s\", \"condition\": \"used\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Search keyword for completed eBay sales (e.g. Gibson Les Paul Standard 60s). |\n| `page` | integer | No | 1-based results page (e.g. 2); leave it out for the first page. Use with hasMore in the output to paginate, and keep query, dates, filters, and limit the same while walking pages, because limit sets the page size. Paging needs a limit of at least 10. |\n| `limit` | integer | No | Maximum number of sales to return (1-240, default 240). It is also the page size when you pass page. Sales without a listing title or image are left out, so a page can hold fewer. |\n| `endDate` | string | No | Last sale day to include, as YYYY-MM-DD (e.g. 2026-10-31). |\n| `maxPrice` | number | No | Optional maximum price paid, in USD (e.g. 2000). It trims the returned page; it does not search all history for sales at that price. |\n| `minPrice` | number | No | Optional minimum price paid, in USD (e.g. 200). It trims the returned page; it does not search all history for sales at that price. |\n| `condition` | string | No | Item condition filter (e.g. used). |\n| `startDate` | string | No | First sale day to include, as YYYY-MM-DD (e.g. 2026-10-01). History is available back to December 2023. With neither date set, the last 90 days are searched. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"hasMore\": true,\n    \"items\": [\n      {\n        \"bestOfferAccepted\": false,\n        \"condition\": \"used\",\n        \"image\": \"https://i.ebayimg.com/00/s/MTA4MFg4MTA=/z/y4EAAeSwRYlrDB0X/$_1.JPG\",\n        \"itemId\": \"800980914793\",\n        \"listingType\": \"Fixed price\",\n        \"shippingCost\": \"$0\",\n        \"soldCurrency\": \"USD\",\n        \"soldPrice\": 2108.85,\n        \"soldUtc\": 1798309140,\n        \"title\": \"Gibson Les Paul Standard 60s Unburst 2022 Flame Maple Top Guitar USA w/ Case\",\n        \"url\": \"https://www.ebay.com/itm/800980914793\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.hasMore` | Indicates whether additional pages of matching sales records are available. |\n| `data.items[].bestOfferAccepted` | Indicates whether the transaction completed through an accepted Best Offer negotiation. |\n| `data.items[].condition` | The condition of the sold merchandise, such as new or used. |\n| `data.items[].itemId` | The unique eBay listing identifier. |\n| `data.items[].listingType` | The format of the original listing, such as Fixed price. |\n| `data.items[].shippingCost` | The shipping cost associated with the transaction. |\n| `data.items[].soldPrice` | The final item price settled at the close of the sale. |\n| `data.items[].soldUtc` | The Unix epoch timestamp in seconds marking when the transaction occurred. |\n| `data.items[].title` | The headline title of the eBay listing. |\n| `found` | Indicates whether any matching historical sales were found for the query. |\n\n## Notes\n\n- Date parameters must use YYYY-MM-DD format, with searchable records extending back to December 2023.\n- Omitting startDate and endDate automatically limits the search to the preceding 90 days.\n- Pagination requires setting limit to at least 10 and incrementing the page parameter while hasMore remains true.\n- Results sort newest first, with page capacity capped between 1 and 240 items.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.003 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ebay/accepted-offers",
+  "created_at": "2026-12-27T04:24:56.929Z"
+}

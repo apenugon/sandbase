@@ -1,0 +1,60 @@
+{
+  "name": "coupang/best-sellers",
+  "display_name": "Coupang Taiwan Best Sellers",
+  "type": "api",
+  "vendor": "Coupang",
+  "vendor_slug": "coupang",
+  "description": "List top-ranked products in specific Coupang Taiwan categories along with pricing, stock status, and Rocket delivery indicators.",
+  "tags": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coupang/best-sellers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category": {
+        "type": "string",
+        "description": "Category of Coupang Taiwan, such as food, beauty, baby or pets; mobile when left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.042605)",
+    "formula_variables": [],
+    "reference_price": 0.042605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.042605
+      }
+    ]
+  },
+  "readme": "# Coupang Taiwan Best Sellers API\n\nThis endpoint retrieves top-selling items from Coupang Taiwan for a chosen department, such as mobile, food, or beauty. Each result provides product identifiers, titles, sales ranks, prices, and stock availability. Requests accept an optional category identifier and a limit to restrict the number of items returned.\n\n## Use cases\n\n- Track top-ranked consumer electronics and mobile accessories in Taiwan.\n- Monitor stock availability and sold-out states for trending retail goods.\n- Audit which top-selling items qualify for Coupang Rocket delivery.\n- Analyze competitor product positioning across specific marketplace categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coupang/best-sellers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Category of Coupang Taiwan, such as food, beauty, baby or pets; mobile when left out. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"best_sellers\",\n  \"count\": 30,\n  \"platform\": \"coupang\",\n  \"results\": [\n    {\n      \"category_code\": \"MOBILE\",\n      \"category_title\": \"手機\",\n      \"collected_at\": \"2026-12-27T08:38:07+00:00\",\n      \"currency\": \"TWD\",\n      \"image_url\": \"https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/38928291234569-f9148b3f-a789-4b0c-a175-2d17e16966f4.jpg\",\n      \"is_global\": false,\n      \"is_rocket\": true,\n      \"is_sold_out\": false,\n      \"is_sponsored\": false,\n      \"item_id\": \"491825643028488\",\n      \"platform\": \"coupang\",\n      \"price\": 130,\n      \"product_id\": \"687884264652839\",\n      \"rank\": 1,\n      \"title\": \"POLYWELL 寶利威爾 Type-C-Type-C 60W PD編織快充線 2m 灰白色 1條 PW15-W45-M804\",\n      \"url\": \"https://www.tw.coupang.com/products/687884264652839?itemId=491825643028488&vendorItemId=491825643044870\",\n      \"vendor_item_id\": \"491825643044870\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of products returned in the current response. |\n| `results[].rank` | Position of the product on the category best-seller leaderboard. |\n| `results[].title` | Product title as displayed on Coupang Taiwan. |\n| `results[].price` | Current listing price of the item. |\n| `results[].currency` | Three-letter currency code for the price, such as TWD. |\n| `results[].is_rocket` | Indicates whether the product qualifies for Coupang Rocket fast delivery. |\n| `results[].is_sold_out` | Indicates whether the item is currently out of stock. |\n| `results[].product_id` | Unique platform identifier for the product. |\n| `results[].url` | Direct link to the product listing on Coupang Taiwan. |\n\n## Notes\n\n- Omitting the category parameter defaults the query to the mobile category.\n- A standard call returns approximately 30 best-selling items.\n- The limit parameter only trims the results returned from the single call and does not paginate or fetch additional records.\n\n## Pricing\n\n$0.042605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coupang/best-sellers",
+  "created_at": "2026-12-27T07:02:59.698Z"
+}

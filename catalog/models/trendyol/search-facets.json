@@ -1,0 +1,80 @@
+{
+  "name": "trendyol/search-facets",
+  "display_name": "Trendyol Search Filters",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "Get available search filters and associated product counts for any search keyword on Trendyol. Filter options include brands, categories, price bands, ratings, and seller types.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/search-facets"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 200,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 200). Billed per block of 200 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "iphone",
+        "description": "Search words in Turkish or English, such as kahve makinesi, up to 100 characters. In shop_products it searches inside the store. In categories it searches category names."
+      },
+      "facet_type": {
+        "type": "string",
+        "description": "Keep one kind of filter: all (default), brand, category, price, rating, seller, color or tag."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 200) * 1.0)) / 200.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Trendyol Search Filters API\n\nThis endpoint returns search filters and item counts for a given search query on Trendyol. Users must supply a keyword, with optional parameters to restrict the output to specific facet types or adjust the row limit. Returned category and brand identifiers can be used to query specific catalog listings.\n\n## Use cases\n\n- Identify top categories and brands associated with high-volume search terms.\n- Retrieve brand and category IDs to construct targeted catalog requests.\n- Evaluate product distribution across different seller types and delivery options.\n- Analyze available price tiers and rating thresholds for specific product niches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/search-facets\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"iphone\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words in Turkish or English, such as kahve makinesi, up to 100 characters. In shop_products it searches inside the store. In categories it searches category names. |\n| `facet_type` | string | No | Keep one kind of filter: all (default), brand, category, price, rating, seller, color or tag. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 200). Billed per block of 200 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_facets\",\n  \"count\": 50,\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:46:08+00:00\",\n      \"facet_title\": \"Uyumlu Marka\",\n      \"facet_type\": \"other\",\n      \"is_popular\": false,\n      \"platform\": \"trendyol\",\n      \"product_count\": 1951680,\n      \"rank\": 1,\n      \"raw_type\": \"DEFAULT\",\n      \"slug\": \"apple-uyumlu\",\n      \"value_id\": \"1200132\",\n      \"value_name\": \"Apple Uyumlu\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of filter rows returned in the response. |\n| `results[].facet_title` | The display name of the filter category or group. |\n| `results[].facet_type` | The category classification of the filter, such as category, brand, or other. |\n| `results[].product_count` | The total number of products matched under this specific filter value. |\n| `results[].rank` | The sort order rank of the filter value within its group. |\n| `results[].slug` | The URL-friendly identifier string for the filter option. |\n| `results[].value_id` | The unique identifier for the filter value, usable in downstream product queries. |\n| `results[].value_name` | The display label of the filter value. |\n\n## Notes\n\n- The keyword parameter accepts Turkish or English search text up to 100 characters.\n- The endpoint does not support pagination and returns a maximum of 200 filter rows per request.\n- Price band filters only show product counts when numerical data is supplied by the platform.\n- The value_id field from category and brand results can be used directly as an input parameter in category product searches.\n\n## Pricing\n\n$0.0045 per block of 200 rows: the default 200 rows cost $0.0045, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/search-facets",
+  "created_at": "2026-12-27T08:11:44.41Z"
+}

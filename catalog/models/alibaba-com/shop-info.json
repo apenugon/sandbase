@@ -1,0 +1,59 @@
+{
+  "name": "alibaba-com/shop-info",
+  "display_name": "Alibaba.com Store Details",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Look up supplier profiles, factory verification badges, operational performance metrics, and product group trees for an Alibaba.com seller using a store identifier or link.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "shop_id": {
+        "type": "string",
+        "example": "gzsaiboro",
+        "description": "The seller's store subdomain, such as gzsaiboro for gzsaiboro.en.alibaba.com (a store at xxx.trustpass.alibaba.com is written xxx.trustpass), as found in shop_id on product and seller rows, or a store link. The numeric company_id is not accepted here."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001437)",
+    "formula_variables": [],
+    "reference_price": 0.001437,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001437
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Store Details API\n\nThis endpoint returns profile details for an Alibaba.com seller, including business registration data, verification badges, performance ratings, and full product category hierarchies. It requires a store subdomain, TrustPass identifier, or shop URL. Direct contact details are excluded.\n\n## Use cases\n\n- Verify supplier credentials such as inspection agency reports, gold supplier status, and onsite check records.\n- Evaluate supplier reliability using historical repurchase rates, on-time delivery percentages, and average response times.\n- Assess manufacturing scale through factory floor area, export history, and employee headcount.\n- Extract category group IDs to look up specific product subsets from the seller.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"gzsaiboro\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | The seller's store subdomain, such as gzsaiboro for gzsaiboro.en.alibaba.com (a store at xxx.trustpass.alibaba.com is written xxx.trustpass), as found in shop_id on product and seller rows, or a store link. The numeric company_id is not accepted here. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"alibaba_intl\",\n  \"results\": {\n    \"ability_tags\": [\n      \"Total floorspace (3,000㎡)\"\n    ],\n    \"business_type\": \"Manufacturer, Trading Company\",\n    \"certifications\": [\n      {\n        \"description\": \"Clear hybrid magnet case\",\n        \"image_urls\": [\n          \"https://sc04.alicdn.com/kf/H553c053a81674d088dbb140825b819aat.png\"\n        ],\n        \"issued_by\": \"SGS\",\n        \"name\": \"SVHC\",\n        \"number\": \"CANEC25029403502\",\n        \"type\": \"INSPECTION_REPORT\",\n        \"valid_period_label\": \"02/15/2026 - 10/29/2027\"\n      }\n    ],\n    \"collected_at\": \"2026-12-27T09:02:07+00:00\",\n    \"company_id\": \"239812020\",\n    \"country_code\": \"CN\",\n    \"employee_count\": 83,\n    \"export_years\": 12,\n    \"factory_area_m2\": 3000,\n    \"founded_year\": 2014,\n    \"half_year_order_count\": 220,\n    \"half_year_sales_amount_label\": \"200,000+\",\n    \"identity_label\": \"Custom Manufacturer\",\n    \"inspection_company\": \"SGS Group\",\n    \"is_business_type_verified\": true,\n    \"is_gold_supplier\": true,\n    \"is_onsite_checked\": true,\n    \"is_verified\": true,\n    \"join_years\": 10,\n    \"location\": \"Guangdong, China\",\n    \"logo_url\": \"https://sc04.alicdn.com/kf/HTB1OmztPFXXXXaMXVXXq6xXFXXXE.jpg\",\n    \"main_customer_types\": [\n      \"Brand business\"\n    ],\n    \"main_markets\": [\n      \"North America\"\n    ],\n    \"main_markets_detail\": [\n      {\n        \"name\": \"North America\",\n        \"revenue_percent\": 35\n      }\n    ],\n    \"main_products\": [\n      \"Phone Cases\"\n    ],\n    \"on_time_delivery_rate\": 100,\n    \"platform\": \"alibaba_intl\",\n    \"product_count\": 809,\n    \"product_groups\": [\n      {\n        \"children\": [\n          {\n            \"children\": [],\n            \"id\": \"940958726\",\n            \"name\": \"BD\",\n            \"url\": \"https://gzsaiboro.en.alibaba.com/productgrouplist-940958726/BD.html\"\n          }\n        ],\n        \"id\": \"818623615\",\n        \"name\": \"TOP SELLING\",\n        \"url\": \"https://gzsaiboro.en.alibaba.com/productgrouplist-818623615/TOP_SELLING.html\"\n      }\n    ],\n    \"rank_label\": \"#20 top-selling supplier in Mobile Phone Cases\",\n    \"rating\": 4.8,\n    \"rating_count\": 92,\n    \"rating_details\": [\n      {\n        \"dimension\": \"supplierServices\",\n        \"rating\": 4.7,\n        \"star_counts\": {\n          \"1\": 2,\n          \"2\": 0,\n          \"3\": 3,\n          \"4\": 9,\n          \"5\": 78\n        }\n      }\n    ],\n    \"rating_label\": \"Very satisfied\",\n    \"rating_scale\": 5,\n    \"repurchase_rate\": 28,\n    \"response_time_label\": \"≤4h\",\n    \"seller_id\": \"3172971229\",\n    \"shop_id\": \"gzsaiboro\",\n    \"shop_name\": \"Guangzhou Saiboro Electronic Technology Co., Ltd.\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.shop_name` | The official business name of the store. |\n| `results.company_id` | The platform's numeric company identifier. |\n| `results.is_verified` | Indicates whether the seller has completed platform verification. |\n| `results.repurchase_rate` | The percentage of buyers who placed repeated orders with this supplier. |\n| `results.on_time_delivery_rate` | The percentage of shipments dispatched within the agreed lead time. |\n| `results.product_groups[].id` | The unique identifier for a root product category group. |\n| `results.product_groups[].children[].id` | The unique identifier for a subgroup category. |\n| `results.certifications[].issued_by` | The testing agency or organization that issued the compliance report. |\n| `results.rating_details[].dimension` | The specific evaluation metric, such as product quality or shipping time. |\n\n## Notes\n\n- Accepts a store subdomain (such as gzsaiboro), a TrustPass string (such as xxx.trustpass), or a full shop URL as the shop_id.\n- Numeric company identifiers cannot be passed into the shop_id parameter.\n- Direct contact details like phone numbers and email addresses are omitted by the platform.\n- Category group IDs found in product_groups can be used to filter store inventory on catalog endpoints.\n\n## Pricing\n\n$0.001437 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/shop-info",
+  "created_at": "2026-12-27T08:40:59.509Z"
+}

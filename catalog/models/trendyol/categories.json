@@ -1,0 +1,68 @@
+{
+  "name": "trendyol/categories",
+  "display_name": "Trendyol Category Tree",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "List Trendyol product categories, inspect subcategory hierarchies, or search category names across the catalog tree.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words in Turkish or English, such as kahve makinesi, up to 100 characters. In shop_products it searches inside the store. In categories it searches category names."
+      },
+      "max_depth": {
+        "type": "integer",
+        "description": "Add this many levels below each category in children, a whole number from 1 to 6. Leave it out for no lower levels."
+      },
+      "parent_id": {
+        "type": "string",
+        "description": "List what is directly under one category, such as 82 (Giyim, clothing): the id on categories rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Trendyol Category Tree API\n\nThis endpoint returns Trendyol product categories, including category identifiers, depth levels, and direct child counts. By default it outputs top-level categories, but users can supply a parent_id to inspect subcategories, a keyword to search category names, or a max_depth to nest children. Category identifiers from this response link directly to category product and ranking endpoints.\n\n## Use cases\n\n- Mapping category identifiers to query category product listings or rankings.\n- Replicating the full Trendyol category hierarchy for catalog navigation.\n- Searching specific category branches using Turkish or English keywords.\n- Navigating subcategories under a specific root department like apparel or cosmetics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search words in Turkish or English, such as kahve makinesi, up to 100 characters. In shop_products it searches inside the store. In categories it searches category names. |\n| `max_depth` | integer | No | Add this many levels below each category in children, a whole number from 1 to 6. Leave it out for no lower levels. |\n| `parent_id` | string | No | List what is directly under one category, such as 82 (Giyim, clothing): the id on categories rows. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"categories\",\n  \"count\": 19,\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"child_count\": 20,\n      \"children\": [],\n      \"collected_at\": \"2026-12-27T08:46:20+00:00\",\n      \"has_children\": true,\n      \"id\": \"27\",\n      \"level\": 0,\n      \"name\": \"Aksesuar\",\n      \"platform\": \"trendyol\",\n      \"rank\": 1,\n      \"ranking_types\": [\n        \"best_seller\"\n      ],\n      \"url\": \"https://www.trendyol.com/aksesuar\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action name associated with the endpoint response. |\n| `count` | Total number of category records returned in the response. |\n| `results[].id` | Unique identifier for the category used as category_id in product endpoints. |\n| `results[].name` | Display name of the category in Turkish. |\n| `results[].level` | Hierarchy depth of the category starting at 0 for root categories. |\n| `results[].has_children` | Flag indicating whether this category has subcategories underneath it. |\n| `results[].child_count` | Total count of direct child categories under this category. |\n| `results[].children` | Array of nested subcategory objects populated when max_depth is specified. |\n| `results[].ranking_types[]` | Available ranking metric types supported by the category. |\n| `results[].url` | Web address of the category page on Trendyol. |\n\n## Notes\n\n- Requests with no parameters return the 19 root-level categories.\n- This endpoint does not support pagination.\n- The max_depth parameter accepts integer values from 1 to 6 to embed nested descendants within children.\n- Category id values can be passed directly into category product and ranking endpoints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/categories",
+  "created_at": "2026-12-27T08:11:13.908Z"
+}

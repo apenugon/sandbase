@@ -1,0 +1,59 @@
+{
+  "name": "bilibili/web/game-ranking",
+  "display_name": "Bilibili Game Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve game leaderboard rankings from Bilibili by category, including popular titles, top-rated releases, reservations, and PC clients.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/game-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_num": {
+        "type": "integer",
+        "title": "Page Num",
+        "example": 1,
+        "description": "One-based page number"
+      },
+      "page_size": {
+        "type": "integer",
+        "title": "Page Size",
+        "example": 20,
+        "description": "Items per page"
+      },
+      "ranking_type": {
+        "type": "integer",
+        "title": "RankingType",
+        "description": "Ranking type."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Rankings API\n\nThis API retrieves curated game rankings across multiple categories on Bilibili. Callers supply a ranking category code alongside pagination parameters to browse leaderboard entries. The response returns game details such as developer names, community ratings, genres, and package download links.\n\n## Use cases\n\n- Track trending mobile and PC games across Bilibili leaderboards.\n- Monitor community review volumes and rating scores for popular releases.\n- Collect version numbers and direct Android package URLs for cataloged games.\n- Identify upcoming titles with high pre-registration and reservation activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/game-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ranking_type` | integer | No | Ranking type. |\n| `page_num` | integer | No | One-based page number |\n| `page_size` | integer | No | Items per page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": {\n    \"hot_list\": [\n      {\n        \"android_book_link\": \"\",\n        \"android_download_link\": \"https://pkg.biligame.com/games/byzc_1.0.0.0_20261202_031910_59fe1.apk\",\n        \"android_download_link2\": \"https://pkgdl.biligame.net/games/byzc_1.0.0.0_20261202_031910_59fe1.apk\",\n        \"android_game_status\": 2,\n        \"android_game_version\": \"1.0.0.0\",\n        \"android_latest_update_time\": \"2026-12-11 09:49:32\",\n        \"android_pkg_name\": \"com.happyelements.silverpalace.bilibili\",\n        \"android_pkg_size\": 507997553,\n        \"android_pkg_version\": 52,\n        \"android_sign\": \"9befb76e52bf02e06802b8cd192ea516\",\n        \"authority\": \"https://app.biligame.com/access_detail?id=114678\",\n        \"button_link\": \"\",\n        \"button_status\": 2,\n        \"category\": {\n          \"name\": \"角色扮演\",\n          \"tag_id\": \"101484810399608196\"\n        },\n        \"category_name\": \"角色扮演\",\n        \"developer_name\": \"乐元素\",\n        \"download_status\": 1,\n        \"establisher_name\": \"上海乐元素世界科技有限公司\",\n        \"expanded_name\": \"\",\n        \"game_base_id\": 114678,\n        \"game_desc\": \"\\\"《白银之城》是乐元素自主研发的侦探推理主题大世界动作冒险RPG。故事发生在繁华之下暗流涌动的「白银城」。一座城市，两面虚实，千变局势。\\n你将在游戏中调查光怪陆离的案件，结识形形色色的同伴，成为地产大亨或咖啡馆常客，在白银城中交际、侦察、判断、战斗，经历全新的奇遇与冒险。\\n\\n菲莉亚娜3年，侦探回归此处。\\n白银城处...\",\n        \"game_detail_link\": \"https://www.biligame.com/detail/?id=114678&sourceType=adPut&sourceFrom=1112\",\n        \"game_name\": \"白银之城\",\n        \"game_name_v2\": \"白银之城\",\n        \"grade\": 8.3,\n        \"icon\": \"//i0.hdslb.com/bfs/game/e3429389eb93d7adbeb747343e525023d5f8e885.jpg\",\n        \"ios_book_link\": \"\",\n        \"ios_game_status\": 0,\n        \"ios_game_version\": \"\",\n        \"ios_latest_update_time\": \"\",\n        \"is_android_book\": false,\n        \"is_android_online\": true,\n        \"is_ios_online\": true,\n        \"is_pay_game\": false,\n        \"is_pc_online\": true,\n        \"is_show_pc_sub_title\": 1,\n        \"operator_name\": \"乐元素\",\n        \"pc_background\": \"//i0.hdslb.com/bfs/game/dcaa5e90911a08a214b2a77bf6558cc157ae47bb.jpg\",\n        \"pc_book_link\": \"\",\n        \"pc_download_link\": \"\"\n      }\n    ]\n  },\n  \"message\": \"成功\",\n  \"request_id\": \"dcf32c39ff2a426487465d026fff05ff\",\n  \"ts\": 1798346885246\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.hot_list[].game_base_id` | Unique numeric identifier for the game. |\n| `data.hot_list[].game_name` | Title of the game. |\n| `data.hot_list[].grade` | Community rating score on a ten-point scale. |\n| `data.hot_list[].category_name` | Primary genre or classification of the game. |\n| `data.hot_list[].developer_name` | Name of the game developer studio. |\n| `data.hot_list[].valid_comment_number` | Total count of approved user reviews. |\n| `data.hot_list[].android_game_version` | Current build version string for Android. |\n| `data.hot_list[].android_download_link` | Direct URL to download the Android installation package. |\n| `data.hot_list[].game_desc` | Text description outlining the premise and gameplay. |\n\n## Notes\n\n- Supported `ranking_type` values include 1 (hot), 2 (reputation), 5 (reservations), 6 (new games), 7 (B-index), and 11 (PC).\n- The list field name in `data` changes based on `ranking_type`, matching `hot_list`, `good_commend_list`, `order_list`, `new_game_list`, `bindex_list`, or `client_game_list`.\n- Pagination is one-based using `page_num` and `page_size`.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/game-ranking",
+  "created_at": "2026-12-27T04:19:36.213Z"
+}

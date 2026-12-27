@@ -1,0 +1,66 @@
+{
+  "name": "mastodon/reposters",
+  "display_name": "Mastodon Post Rebloggers",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "List Mastodon accounts that boosted or reblogged a specific post using its ID or direct link.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/reposters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "description": "The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005)",
+    "formula_variables": [],
+    "reference_price": 0.005,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005
+      }
+    ]
+  },
+  "readme": "# Mastodon Post Rebloggers API\n\nThis endpoint returns profile details for accounts that boosted or reblogged a specific Mastodon post. Queries require either a full post link or a numeric post ID paired with the instance domain. Responses return up to 20 accounts per call.\n\n## Use cases\n\n- Analyze the audience amplifying an announcement or discussion thread.\n- Track engagement and sharing patterns across federated instances.\n- Identify influential accounts that shared a specific status.\n- Collect profile statistics for users sharing topic-specific content.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/reposters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"117711464952153091\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reposters\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.tDXUtNWmP9Z5v1nC6jXYEY8VMQ498dTR3luUDjWbBJ7ABCU0Si68f2wgS0OWpBaApMr5zyoMqrMwo8aTFXY_K-qBFnFtlo1bdYE-bkcVBAntMKe3RfC3fF5Gp1BPf30HwxAoBkCU8eai7Wh8wHtfGwWlF...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://files.mastodon.social/accounts/avatars/115/946/346/685/883/365/original/d6261aeeeadc4188.png\",\n      \"banner_url\": \"https://files.mastodon.social/accounts/headers/115/946/346/685/883/365/original/95466cc6fb29ebd4.jpg\",\n      \"bio\": \"Just a one guy out of 5 milion that lives in Slovakia.\\n\\n#RustLang programmer and a constant #NixOS configurator.\\n\\nMay have subpar English and unpopular opini...\",\n      \"created_at\": \"2026-01-23T00:00:00+00:00\",\n      \"display_name\": \"Matúš\",\n      \"follower_count\": 33,\n      \"following_count\": 44,\n      \"handle\": \"@dasmatus@mastodon.social\",\n      \"id\": \"115946346685883365\",\n      \"instance\": \"mastodon.social\",\n      \"is_bot\": false,\n      \"is_discoverable\": true,\n      \"is_locked\": false,\n      \"last_post_at\": \"2026-12-26T00:00:00+00:00\",\n      \"platform\": \"mastodon\",\n      \"post_count\": 213,\n      \"profile_fields\": [\n        {\n          \"name\": \"My blog\",\n          \"value\": \"https://dasmat.us\"\n        }\n      ],\n      \"url\": \"https://mastodon.social/@dasmatus\",\n      \"username\": \"dasmatus\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of reblogging accounts returned in the current response page. |\n| `next_page_token` | Opaque pagination token required to request the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of accounts exist. |\n| `results[].id` | Unique account identifier on the specified instance. |\n| `results[].handle` | Full federated handle of the user including their home server. |\n| `results[].follower_count` | Total number of accounts following this user. |\n| `results[].following_count` | Total number of accounts this user follows. |\n| `results[].post_count` | Total number of statuses posted by this account. |\n| `results[].url` | Web address of the account's profile page. |\n\n## Notes\n\n- Pass a full post link to query without specifying an instance, or provide a numeric post ID along with its originating instance domain.\n- Responses return up to 20 accounts per call; supply next_page_token as page_token in subsequent calls to fetch later pages.\n- The final page omits next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.005 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/reposters",
+  "created_at": "2026-12-27T08:57:27.452Z"
+}

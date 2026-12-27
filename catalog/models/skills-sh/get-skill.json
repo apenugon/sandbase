@@ -1,0 +1,55 @@
+{
+  "name": "skills-sh/get-skill",
+  "display_name": "skills.sh Get Skill",
+  "type": "api",
+  "vendor": "skills.sh",
+  "vendor_slug": "skills-sh",
+  "description": "Inspecting a specific agent skill's instructions, description, and CLI install command.",
+  "tags": [
+    "api",
+    "skills-sh",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "skills-sh",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skills-sh/get-skill"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "vercel-labs/agent-skills/vercel-react-best-practices",
+        "description": "Skill identifier in '<source>/<skill_id>' form (for example, 'vercel-labs/agent-skills/vercel-react-best-practices')."
+      },
+      "url": {
+        "type": "string",
+        "description": "Full skills.sh URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# skills.sh Get Skill API\n\nThis API retrieves full documentation, metadata, and CLI setup commands for a specific agent skill on skills.sh. Requests require either a skill identifier in `<source>/<skill_id>` format or a complete skills.sh URL.\n\n## Use cases\n\n- Displaying installation commands and prerequisites inside a developer tool or skill registry.\n- Injecting raw skill documentation and guidelines into an agent's runtime context.\n- Auditing the source repository and publisher details for an agent skill before deployment.\n- Extracting documentation section headings to build a table of contents for an agent skill.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skills-sh/get-skill\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"vercel-labs/agent-skills/vercel-react-best-practices\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | No | Skill identifier in '<source>/<skill_id>' form (for example, 'vercel-labs/agent-skills/vercel-react-best-practices'). |\n| `url` | string | No | Full skills.sh URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"content_text\": \"▣Secure Skills - Our commitment to the security of the Skills registry. Read moreSkillsTopicsOfficialAuditsDocsNavigateTopicsOfficialAuditsDocs{\\\"@context\\\":\\\"h...\",\n  \"description\": \"React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js…\",\n  \"headings\": [\n    \"When to Apply\"\n  ],\n  \"id\": \"vercel-labs/agent-skills/vercel-react-best-practices\",\n  \"install_command\": \"npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices\",\n  \"skill_id\": \"vercel-react-best-practices\",\n  \"source\": \"vercel-labs/agent-skills\",\n  \"title\": \"vercel-react-best-practices\",\n  \"url\": \"https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | The unique skill identifier formatted as `<source>/<skill_id>`. |\n| `skill_id` | The specific slug name identifying the skill within its source repository. |\n| `source` | The organization or repository path that hosts the skill. |\n| `title` | The display name or title of the skill. |\n| `description` | A summary explaining what the skill does and when to apply it. |\n| `install_command` | The exact shell command executed to install the skill via the skills CLI. |\n| `content_text` | The complete extracted documentation and guideline text for the skill. |\n| `headings[]` | A section heading string extracted from the skill's documentation text. |\n| `url` | The canonical web URL of the skill page on skills.sh. |\n\n## Notes\n\n- Provide either `id` (e.g., `vercel-labs/agent-skills/vercel-react-best-practices`) or `url` to identify the skill.\n- To look up skill IDs by keyword, use [skills-sh/search-skills](/apis/skills-sh/search-skills).\n- To browse trending and top-ranked skills, use [skills-sh/list-leaderboard](/apis/skills-sh/list-leaderboard).\n- Data comes from skills.sh and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skills-sh/get-skill",
+  "created_at": "2026-12-27T00:37:48.401Z"
+}

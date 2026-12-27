@@ -1,0 +1,63 @@
+{
+  "name": "mastodon/poll-detail",
+  "display_name": "Mastodon Poll Results",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Get voting tallies, option breakdowns, voter counts, and expiration data for a specific Mastodon poll using its poll ID.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/poll-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "poll_id"
+    ],
+    "properties": {
+      "poll_id": {
+        "type": "string",
+        "example": "1872340",
+        "description": "Numeric poll ID, such as 1872340, from poll.id in post_detail."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Mastodon server the poll was read from, such as mastodon.social (default). Poll IDs differ between servers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Mastodon Poll Results API\n\nThis endpoint returns detailed voting statistics for a Mastodon poll, including counts for each individual choice, total voters, and expiration time. It requires a poll ID and an optional instance domain name. If omitted, the instance defaults to mastodon.social.\n\n## Use cases\n\n- Track vote distribution changes on active public surveys across Mastodon communities.\n- Archive final voting counts and choice tallies after a poll has expired.\n- Display real-time community survey results inside external dashboards.\n- Analyze audience participation and voter engagement rates on specific topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/poll-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"poll_id\": \"1872340\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `poll_id` | string | Yes | Numeric poll ID, such as 1872340, from poll.id in post_detail. |\n| `instance` | string | No | Mastodon server the poll was read from, such as mastodon.social (default). Poll IDs differ between servers. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"poll_detail\",\n  \"platform\": \"mastodon\",\n  \"results\": {\n    \"expires_at\": \"2026-12-23T03:06:31+00:00\",\n    \"id\": \"1872340\",\n    \"instance\": \"mastodon.social\",\n    \"is_expired\": true,\n    \"is_multiple\": false,\n    \"options\": [\n      {\n        \"title\": \"Microsoft\",\n        \"vote_count\": 677\n      }\n    ],\n    \"platform\": \"mastodon\",\n    \"vote_count\": 4737,\n    \"voter_count\": 4737\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The numeric identifier of the poll. |\n| `results.instance` | The Mastodon server domain where the poll is hosted. |\n| `results.expires_at` | The ISO 8601 timestamp indicating when voting closes. |\n| `results.is_expired` | Whether the poll has ended and no longer accepts votes. |\n| `results.is_multiple` | Whether voters can choose multiple options instead of a single choice. |\n| `results.options[].title` | The text label for a poll choice. |\n| `results.options[].vote_count` | The number of votes cast for this specific option. |\n| `results.vote_count` | The total number of votes submitted across all options. |\n| `results.voter_count` | The total count of unique users who participated in the poll. |\n\n## Notes\n\n- The poll_id parameter must be a numeric string obtained from a post detail lookup.\n- Poll IDs are unique to their specific server, so provide the matching instance parameter if the poll is not on mastodon.social.\n- The instance parameter defaults to mastodon.social when not specified.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/poll-detail",
+  "created_at": "2026-12-27T08:57:18.29Z"
+}

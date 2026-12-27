@@ -1,0 +1,63 @@
+{
+  "name": "makerworld/get-model-reviews",
+  "display_name": "MakerWorld Get Model Reviews",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "After get_model, to read what makers who printed the model report.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/get-model-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "design_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Offset."
+      },
+      "design_id": {
+        "type": "number",
+        "example": 2151198,
+        "description": "Design id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld Get Model Reviews API\n\nThis API retrieves user reviews, print ratings, and comments for a specified MakerWorld design, ordered newest first. It requires a numeric design ID and supports pagination via limit and offset parameters. Responses include user comments, optional machine translations, photos, nested replies, and print-profile ratings.\n\n## Use cases\n\n- Monitor user feedback and print success rates across specific model profiles.\n- Display community comments, user photos, and review scores on model detail pages.\n- Analyze common print defects by aggregating low_score_reasons reported by users.\n- Track community Q&A and maker interactions within nested comment replies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/get-model-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"design_id\": 2151198, \"limit\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `design_id` | number | Yes | Design id. |\n| `limit` | number | No | Limit. |\n| `offset` | number | No | Offset. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"design_id\": 2151198,\n  \"items\": [\n    {\n      \"author\": {\n        \"certificated\": false,\n        \"handle\": \"ClaudiaMarkus94\",\n        \"level\": 26,\n        \"name\": \"CD Creations\",\n        \"uid\": 1609988099,\n        \"url\": \"https://makerworld.com/en/@ClaudiaMarkus94\"\n      },\n      \"content\": \"Der Druck lief absolut problemlos und das Ergebnis ist sauber geworden. Die gerippte Struktur kommt mit dem matten Schwarz von Bambu Lab richtig gut zur Gelt...\",\n      \"content_translated\": \"The print ran absolutely without problems and the result was clean. The ribbed structure really shows off well with the matte black from Bambu Lab, combined ...\",\n      \"created_at\": \"2026-06-15T19:42:50Z\",\n      \"edited\": false,\n      \"id\": 228856707,\n      \"images\": [\n        \"https://makerworld.bblmw.com/makerworld/comment/20260616/1609988099/c59df6f7dc2cc901.jpg\"\n      ],\n      \"like_count\": 24,\n      \"rating\": {\n        \"low_score_reasons\": [\n          \"Support Issue\"\n        ],\n        \"pinned\": false,\n        \"print_profile_id\": 2331307,\n        \"print_profile_title\": \"0.2mm layer, 2 walls, 10% infill\",\n        \"score\": 5,\n        \"success_printed\": true\n      },\n      \"replies\": [\n        {\n          \"author\": {\n            \"certificated\": false,\n            \"handle\": \"DeMoK_187\",\n            \"level\": 9,\n            \"name\": \"DeMoK_187\",\n            \"uid\": 3266711759,\n            \"url\": \"https://makerworld.com/en/@DeMoK_187\"\n          },\n          \"content\": \"sieht sehr geil aus\\n\",\n          \"content_translated\": \"looks very cool\",\n          \"created_at\": \"2026-06-21T15:55:01Z\",\n          \"id\": 2682507,\n          \"like_count\": 2\n        }\n      ],\n      \"reply_count\": 9,\n      \"type\": \"rating\"\n    }\n  ],\n  \"limit\": 5,\n  \"next_offset\": 5,\n  \"observed_at_ms\": 1798333156259,\n  \"offset\": 0,\n  \"total\": 2131\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `items[].type` | Indicates whether the entry is a 'rating' with a profile score or a general 'comment'. |\n| `items[].author.handle` | The unique username handle of the user who posted the review or comment. |\n| `items[].content_translated` | The machine-translated text of the comment into English, or null if no translation is available. |\n| `items[].images[]` | URLs pointing to photo attachments uploaded by the user with their review. |\n| `items[].rating.score` | The numerical score given to the model, on a scale of 1 to 5 stars. |\n| `items[].rating.print_profile_id` | The unique ID of the specific print profile evaluated in the review. |\n| `items[].rating.low_score_reasons[]` | Predefined issue tags associated with the review, such as bed adhesion or support issues. |\n| `items[].replies[].content` | The raw text message of a reply directed at the parent comment or review. |\n| `next_offset` | The offset value to pass into the next request to fetch the subsequent page of reviews. |\n| `total` | The total number of comments and reviews available for the given design ID. |\n\n## Notes\n\n- To paginate through results, pass the returned 'next_offset' as the 'offset' parameter in subsequent requests.\n- Print profiles referenced in 'items[].rating.print_profile_id' correspond to profiles returned by [makerworld/get-model](/apis/makerworld/get-model).\n- General comments have a 'rating' value of null and a 'type' of 'comment', whereas print reviews set 'type' to 'rating'.\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/get-model-reviews",
+  "created_at": "2026-12-27T00:33:34.215Z"
+}

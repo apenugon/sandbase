@@ -1,0 +1,67 @@
+{
+  "name": "stepstone/company-jobs",
+  "display_name": "StepStone Jobs at One Company",
+  "type": "api",
+  "vendor": "StepStone",
+  "vendor_slug": "stepstone",
+  "description": "List active job postings for a specific company on StepStone using a company URL, slug, or ID. Returns up to 25 job listings per page with job titles, locations, summaries, and dates.",
+  "tags": [
+    "api",
+    "stepstone",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "stepstone",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stepstone/company-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "domain": {
+        "type": "string",
+        "description": "Which site a bare number or short name belongs to: stepstone.de (default) or stepstone.at. A link already says it."
+      },
+      "company": {
+        "type": "string",
+        "example": "https://www.stepstone.de/cmp/de/HAPEKO-Deutschland-GmbH-22545/jobs.html",
+        "description": "The company page link, the company_url from search or job_detail, or its short name with the number, such as lekker-energie-gmbh-19266."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0075)",
+    "formula_variables": [],
+    "reference_price": 0.0075,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0075
+      }
+    ]
+  },
+  "readme": "# StepStone Jobs at One Company API\n\nThis endpoint returns current job vacancies listed by an employer on StepStone. Users provide a company profile link, slug, or identifier, along with an optional domain. Responses provide up to 25 job postings per page alongside pagination tokens.\n\n## Use cases\n\n- Monitor open positions and recruitment activity for target competitors.\n- Track hiring surges across specific employer locations and roles.\n- Aggregate job opening summaries from individual corporate hiring pages.\n- Collect direct links to StepStone job application postings for an employer.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stepstone/company-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"https://www.stepstone.de/cmp/de/HAPEKO-Deutschland-GmbH-22545/jobs.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The company page link, the company_url from search or job_detail, or its short name with the number, such as lekker-energie-gmbh-19266. |\n| `domain` | string | No | Which site a bare number or short name belongs to: stepstone.de (default) or stepstone.at. A link already says it. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_jobs\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.8yVZi3jq6sn14OLs0MyTvsLNnWNEOKqR1wMAoB6fyHdbSpxdtiPhzKs7L5mYZaZOvhGlQlEY3q8Hp6oyOLBUm-_4pG0MrE3GAY8-Qh0D6lTlRszF6KcFFeCALy3fMsgjMj0AWqHaO_V6ugPuBRTuxq0HN...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"stepstone\",\n  \"results\": [\n    {\n      \"company_id\": \"22545\",\n      \"company_logo_url\": \"https://www.stepstone.de/upload_DE/logo/F/logoHAPEKO-Hanseatisches-Personalkontor-GmbH-22545DE-2207151306.gif\",\n      \"company_name\": \"HAPEKO Deutschland GmbH\",\n      \"company_slug\": \"hapeko-deutschland-gmbh-22545\",\n      \"company_url\": \"https://www.stepstone.de/cmp/de/hapeko-deutschland-gmbh-22545/jobs\",\n      \"domain\": \"stepstone.de\",\n      \"expires_at\": \"2027-01-22T09:33:22+00:00\",\n      \"id\": \"14932522\",\n      \"is_sponsored\": false,\n      \"is_top_job\": false,\n      \"labels\": [\n        \"Anschreiben nicht erforderlich\"\n      ],\n      \"location\": \"Mannheim\",\n      \"platform\": \"stepstone\",\n      \"posted_at\": \"2026-12-23T09:33:22+00:00\",\n      \"text\": \"Der Mandant ist ein spezialisiertes Unternehmen für industrielle Rohrleitungs- und Metallverarbeitung im Raum Mannheim. Gesucht wird ein Anlagenmechaniker (m...\",\n      \"title\": \"Anlagenmechaniker (m/w/d)\",\n      \"total_count\": 258,\n      \"url\": \"https://www.stepstone.de/stellenangebote--Anlagenmechaniker-m-w-d-Mannheim-HAPEKO-Deutschland-GmbH--14932522-inline.html?cs=true&rltr=1_1_25_crl_m_1_0_0_0_0_0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of job listings returned in the current response page. |\n| `next_page_token` | Token used as page_token in the next request to retrieve subsequent results. |\n| `pagination.has_more` | Boolean indicating whether additional pages of job listings exist. |\n| `results[].id` | Unique StepStone identifier for the job posting. |\n| `results[].title` | Job title of the vacancy. |\n| `results[].location` | Geographic work locations specified for the position. |\n| `results[].posted_at` | Timestamp indicating when the job was posted. |\n| `results[].expires_at` | Timestamp indicating when the job listing will expire. |\n| `results[].text` | Short summary text describing the job position. |\n| `results[].total_count` | Total count of active job listings associated with the company. |\n\n## Notes\n\n- The company parameter accepts full StepStone company URLs, slugs, or short names containing the numeric company ID.\n- The domain parameter defaults to stepstone.de, but can be set to stepstone.at when specifying bare IDs or slugs.\n- Pagination yields up to 25 results per call; pass next_page_token into page_token to fetch following pages until next_page_token is missing.\n\n## Pricing\n\n$0.0075 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stepstone/company-jobs",
+  "created_at": "2026-12-27T08:09:28.579Z"
+}

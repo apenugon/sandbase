@@ -1,0 +1,59 @@
+{
+  "name": "meituan/shop-detail",
+  "display_name": "Meituan Shop Page Details",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "Retrieve profile details, locations, operational hours, ratings, vouchers, and active deals for a Meituan shop using its URL or shop ID.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/shop-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.meituan.com/shop/1017683353",
+        "description": "The shop: its Meituan shop ID, a digit string such as 1017683353 (the shop_id on must_eat_list and must_play_list rows), or a Meituan shop link such as https://www.meituan.com/shop/1017683353 or https://i.meituan.com/poi/1017683353. Links from other sites and other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Meituan Shop Page Details API\n\nThis API returns detailed venue information for any business listed on Meituan, including restaurants, cinemas, and hotels. It extracts operational hours, geographic coordinates, average spend per person, and current promotions. Input a numeric Meituan shop ID or a full shop URL to query the data.\n\n## Use cases\n\n- Track active promotional vouchers and group deal prices across restaurant chains.\n- Map store locations and service amenities such as parking and Wi-Fi across cities.\n- Monitor review counts, average spend, and user ratings for competitive benchmarking.\n- Extract structured business addresses, telephone numbers, and operating schedules.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/shop-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.meituan.com/shop/1017683353\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The shop: its Meituan shop ID, a digit string such as 1017683353 (the shop_id on must_eat_list and must_play_list rows), or a Meituan shop link such as https://www.meituan.com/shop/1017683353 or https://i.meituan.com/poi/1017683353. Links from other sites and other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_detail\",\n  \"platform\": \"meituan\",\n  \"results\": {\n    \"address\": \"大东区大什字街107号（大悦城B/E馆南侧50米,天宝国际酒店楼下）\",\n    \"attributes\": [\n      {\n        \"name\": \"停车位\",\n        \"value\": \"有停车位\"\n      }\n    ],\n    \"avg_price\": 84,\n    \"branch_name\": \"中街大悦城店\",\n    \"category_ids\": [\n      \"1\"\n    ],\n    \"channel\": \"food\",\n    \"city\": \"沈阳\",\n    \"city_id\": \"66\",\n    \"collected_at\": \"2026-12-27T08:27:34+00:00\",\n    \"currency\": \"CNY\",\n    \"deal_count\": 15,\n    \"deals\": [\n      {\n        \"currency\": \"CNY\",\n        \"id\": \"1244658607\",\n        \"image_url\": \"https://p0.meituan.net/200.0/deal/b4d1ae411f66e67663b364c6390337ee206510.jpg@364_0_938_938a%7C267h_267w_2e_90Q\",\n        \"original_price\": 200,\n        \"price\": 182,\n        \"title\": \"200元代金券1张，可叠加\",\n        \"type_label\": \"代金券\",\n        \"url\": \"https://i.meituan.com/deal/1244658607.html\"\n      }\n    ],\n    \"full_name\": \"萍姐火锅·公路夜市（中街大悦城店）\",\n    \"has_takeaway\": false,\n    \"id\": \"1017683353\",\n    \"image_url\": \"https://img.meituan.net/440.0/content/643123403dfe6c971c2840d02962b36c147105.jpg\",\n    \"latitude\": 41.800989,\n    \"longitude\": 123.468292,\n    \"name\": \"萍姐火锅·公路夜市\",\n    \"neighborhood\": \"东中街\",\n    \"neighborhood_id\": \"6609\",\n    \"opening_hours_label\": \"周一至周日 10:30-24:00 2027-02-05至2027-02-07 休息\",\n    \"past_deal_count\": 65,\n    \"phones\": [\n      \"13204025296\"\n    ],\n    \"platform\": \"meituan\",\n    \"rating\": 4.7,\n    \"rating_scale\": 5,\n    \"review_count\": 5988,\n    \"review_snippets\": [\n      \"嘎嘎好吃，\"\n    ],\n    \"url\": \"https://www.meituan.com/shop/1017683353\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.full_name` | Complete commercial name of the merchant including its branch designation. |\n| `results.category_ids[]` | List of Meituan category identifiers classifying the business type. |\n| `results.avg_price` | Average spend per customer calculated in Chinese Yuan (CNY). |\n| `results.latitude` | North-south geographical coordinate formatted in the GCJ-02 coordinate system. |\n| `results.longitude` | East-west geographical coordinate formatted in the GCJ-02 coordinate system. |\n| `results.rating` | Customer rating score evaluated against the 5-point scale. |\n| `results.deals[].title` | Promotional title describing the specific voucher or group dining package. |\n| `results.attributes[].name` | Descriptor for an on-site amenity or service feature, such as parking availability or Wi-Fi. |\n| `results.review_snippets[]` | Excerpts from user reviews highlighted directly on the merchant page. |\n\n## Notes\n\n- Accepts a standalone numeric shop ID string or Meituan web links such as desktop /shop/ or mobile /poi/ URLs.\n- Geographical coordinates use the GCJ-02 standard common to Chinese mapping services.\n- Supplying a shop ID that does not exist yields an empty result set.\n- Returns selected review highlights from the shop profile, not the complete user review history.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/shop-detail",
+  "created_at": "2026-12-27T08:16:33.136Z"
+}

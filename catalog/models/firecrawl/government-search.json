@@ -1,0 +1,83 @@
+{
+  "name": "firecrawl/government-search",
+  "display_name": "Firecrawl Government Search",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Use first for any US government, legal, tax, court, permit, statute, regulation, grant or procurement question, before web search: what a city's zoning or planning code allows at an address, which business licence,…",
+  "tags": [
+    "api",
+    "firecrawl",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/government-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "cites": {
+        "type": "string",
+        "description": "Keep only pages that cite this law or case. A printed citation such as '42 U.S.C. § 1983', '40 CFR part 60', '88 FR 1234', 'Pub. L. 111-148' or '5 U.S. 137', or an id from a result's cites or cited_as such as 'us:usc:42:1983'. Finds the rules, guidance and decisions that apply or interpret a provision."
+      },
+      "court": {
+        "type": "string",
+        "description": "Keep only pages labeled for one court, by CourtListener court id, for example 'scotus', 'ca9' or 'nysd'."
+      },
+      "query": {
+        "type": "string",
+        "example": "form 1040 instructions 2025",
+        "description": "What to find, in plain words or the words a page would use: 'form 1040 instructions 2025', 'Travis County food truck permit'. Name the agency, state or city when the caller does."
+      },
+      "top_k": {
+        "type": "number",
+        "example": 5,
+        "description": "Pages to return, 1 to 10. Default 10."
+      },
+      "domain": {
+        "type": "string",
+        "description": "Restrict results to one site, for example irs.gov or texas.gov."
+      },
+      "court_type": {
+        "type": "string",
+        "description": "Keep only pages from one type of court: federal-supreme, federal-appellate, federal-district, federal-bankruptcy, federal-special, military, state-supreme, state-appellate, state-trial, state-special, state-attorney-general."
+      },
+      "full_content": {
+        "type": "boolean",
+        "example": false,
+        "description": "Also return each page's main text as content. Default false. Tens of kilobytes per page; enable only when the pages will be read rather than cited."
+      },
+      "jurisdiction": {
+        "type": "string",
+        "description": "Keep only pages of one jurisdiction: 'us' for federal, 'us-' plus a state's or territory's two-letter code, for example 'us-ca' or 'us-dc'."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
+  },
+  "readme": "# Firecrawl Government Search API\n\nThe Firecrawl Government Search API searches an index of over 30 million US federal, state, and local government web pages. It requires a text search query and accepts optional filters for specific jurisdictions, domains, courts, and legal citations. Results include page titles, canonical URLs, text snippets, crawl timestamps, and legal references.\n\n## Use cases\n\n- Find municipal zoning requirements, permit steps, and fee schedules for opening a business at a local address.\n- Retrieve official IRS tax forms, instructions, and regulatory notices for a specific tax year.\n- Locate administrative decisions, federal rules, and court opinions that cite a specific statute or regulation.\n- Look up official Social Security Administration program policies, life tables, and annual cost-of-living adjustments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/government-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"form 1040 instructions 2025\", \"top_k\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | What to find, in plain words or the words a page would use: 'form 1040 instructions 2025', 'Travis County food truck permit'. Name the agency, state or city when the caller does. |\n| `top_k` | number | No | Pages to return, 1 to 10. Default 10. |\n| `domain` | string | No | Restrict results to one site, for example irs.gov or texas.gov. |\n| `full_content` | boolean | No | Also return each page's main text as content. Default false. Tens of kilobytes per page; enable only when the pages will be read rather than cited. |\n| `cites` | string | No | Keep only pages that cite this law or case. A printed citation such as '42 U.S.C. § 1983', '40 CFR part 60', '88 FR 1234', 'Pub. L. 111-148' or '5 U.S. 137', or an id from a result's cites or cited_as such as 'us:usc:42:1983'. Finds the rules, guidance and decisions that apply or interpret a provision. |\n| `jurisdiction` | string | No | Keep only pages of one jurisdiction: 'us' for federal, 'us-' plus a state's or territory's two-letter code, for example 'us-ca' or 'us-dc'. |\n| `court` | string | No | Keep only pages labeled for one court, by CourtListener court id, for example 'scotus', 'ca9' or 'nysd'. |\n| `court_type` | string | No | Keep only pages from one type of court: federal-supreme, federal-appellate, federal-district, federal-bankruptcy, federal-special, military, state-supreme, state-appellate, state-trial, state-special, state-attorney-general. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"cites\": [\n        \"us:irb:2006-40:596\"\n      ],\n      \"jurisdiction\": \"us\",\n      \"lang\": \"en\",\n      \"snippet\": \": 61,450 | : 61,500 | And your filing status is–: 0 | And your filing status is–: 17 | And your filing status is–: 0 | And your filing status is–: 622 | And ...\",\n      \"source\": \"index\",\n      \"title\": \"1040 (2025) | Internal Revenue Service\",\n      \"updated_at\": 1797252091000,\n      \"url\": \"https://www.irs.gov/instructions/i1040gi\"\n    }\n  ],\n  \"results\": 5\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results` | The count of result items returned in the response. |\n| `data[]` | List of matching government web pages, ordered with the best matches first. |\n| `data[].title` | The title of the indexed page or document. |\n| `data[].url` | The canonical web URL for the government page or document. |\n| `data[].snippet` | An excerpt of page text centered around the matched search terms. |\n| `data[].jurisdiction` | The jurisdiction tag assigned to the page, such as 'us' for federal or state codes like 'us-ca'. |\n| `data[].cites[]` | Identifiers for statutes, regulations, court cases, or administrative notices cited on the page. |\n| `data[].updated_at` | The timestamp when the page was last crawled, represented as Unix epoch milliseconds. |\n| `data[].lang` | The primary language code of the page content, such as 'en'. |\n\n## Notes\n\n- The `top_k` parameter accepts an integer between 1 and 10 to limit result count (defaults to 10).\n- Setting `full_content` to `true` appends the complete extracted page text to each result item, significantly increasing payload size.\n- Filtering by `cites`, `jurisdiction`, or `court` only matches pages with matching index metadata; a zero-result response does not guarantee that no relevant documents exist.\n- Results represent raw crawled page text rather than structured database records, so check `updated_at` and on-page dates when citing specific figures.\n- Data comes from Firecrawl Government and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/government-search",
+  "created_at": "2026-12-27T00:45:47.076Z"
+}

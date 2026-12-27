@@ -1,0 +1,19 @@
+# Hupu API: 3 endpoints with pricing and code examples
+
+Call 3 Hupu endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`hupu/board-threads`](../models/hupu/board-threads.md) | List discussion threads from a designated Hupu board using its board slug or link. | from $0.045 per run, depending on parameters |
+| [`hupu/thread-detail`](../models/hupu/thread-detail.md) | Get content, author information, and engagement statistics for a single Hupu forum thread using its URL or thread ID. | from $0.025001 per run, depending on parameters |
+| [`hupu/thread-replies`](../models/hupu/thread-replies.md) | List paginated replies from a specific Hupu forum thread using its URL or thread ID. | from $0.045 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "hupu/board-threads", "board_slug": "topic-daily-hot"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

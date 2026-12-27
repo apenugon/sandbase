@@ -1,9 +1,14 @@
-# Internet Archive API: 3 endpoints with pricing and code examples
+# Internet Archive API: 8 endpoints with pricing and code examples
 
-Call 3 Internet Archive endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 8 Internet Archive endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`internet-archive/get-audio`](../models/internet-archive/get-audio.md) | After search_audio, or for a pasted archive.org/details/... | about $0.01 per call |
+| [`internet-archive/get-text`](../models/internet-archive/get-text.md) | After search_text, or for a pasted archive.org/details/... | about $0.01 per call |
+| [`internet-archive/search-audio`](../models/internet-archive/search-audio.md) | Find recordings on archive.org: "CC-BY field recordings of rain from radio aporee", "public-domain 78rpm jazz", "live recordings of a band". | about $0.01 per call |
+| [`internet-archive/search-collections`](../models/internet-archive/search-collections.md) | Discover where recordings live: "field recordings collections", "old-time radio", "netlabels". | about $0.01 per call |
+| [`internet-archive/search-text`](../models/internet-archive/search-text.md) | Find where words or a phrase appear inside scanned texts: "Melody Maker interview 1995 Oasis", "a review of a 1966 album in music… | about $0.01 per call |
 | [`wayback-machine/content`](../models/wayback-machine/content.md) | Retrieve readable static text and title from an exact archived HTML capture, or the verbatim text of a plain-text, XML/RSS or JSON… | about $0.01 per call |
 | [`wayback-machine/history`](../models/wayback-machine/history.md) | Oldest indexed snapshots (default 5, maximum 20), or the snapshot closest to midnight UTC on date YYYYMMDD; earlier wins ties. | about $0.01 per call |
 | [`wayback-machine/oldest`](../models/wayback-machine/oldest.md) | Find when a website first appeared in the Internet Archive, or get its oldest archived page. | about $0.01 per call |
@@ -13,7 +18,7 @@ Call 3 Internet Archive endpoints through SandBase with one API key: no separate
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "wayback-machine/content", "timestamp": "20240413234824", "url": "https://www.firecrawl.dev/"}'
+  -d '{"model": "internet-archive/get-audio"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

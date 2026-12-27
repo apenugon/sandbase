@@ -1,0 +1,63 @@
+{
+  "name": "seek/company-reviews",
+  "display_name": "SEEK Company Reviews",
+  "type": "api",
+  "vendor": "SEEK",
+  "vendor_slug": "seek",
+  "description": "List employee reviews, overall ratings, pros, and cons for an employer using its SEEK profile identifier or company URL.",
+  "tags": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/seek/company-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company_id"
+    ],
+    "properties": {
+      "company_id": {
+        "type": "string",
+        "example": "432303",
+        "description": "The company's numeric profile ID, the company_id from job_detail, or a company page link such as https://www.seek.com.au/companies/anz-432303."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.013437)",
+    "formula_variables": [],
+    "reference_price": 0.013437,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.013437
+      }
+    ]
+  },
+  "readme": "# SEEK Company Reviews API\n\nThis endpoint returns employee feedback for an employer, including individual scores, reviewer job titles, locations, pros, and cons. It also provides the employer's overall rating and total review count across all submissions. Requests require a numeric company ID, an ID from job details, or a SEEK company page link.\n\n## Use cases\n\n- Evaluating employer reputation and workplace sentiment across specific job functions.\n- Comparing employee satisfaction ratings and common complaints across competing firms.\n- Tracking changes in employee sentiment and feedback over time.\n- Aggregating pros and cons data to audit workplace culture strengths and weaknesses.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/seek/company-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company_id\": \"432303\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company_id` | string | Yes | The company's numeric profile ID, the company_id from job_detail, or a company page link such as https://www.seek.com.au/companies/anz-432303. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_reviews\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.jH8zbxJsTaXmPMGQcSiC2JGF_mn8BM0iAx3aUxKqERCANH3nQCL4qGA20hjwjn3BSwgnqjk82IXp2JetR6LCCmWXYQ3ofpujMnhv_kYDZ9ijYW6NusQrwiIO5Y4V33dkOpDEvTnMwho6ZptoSR-7dNDUX...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"seek\",\n  \"results\": [\n    {\n      \"company_id\": \"432303\",\n      \"company_name\": \"ANZ\",\n      \"company_rating\": 3.3,\n      \"cons\": \"Everything went downhill the moment we were sold to ANZ. It was hard to get necessary supplies to run a branch, HR cannot be contacted & when you managed to ...\",\n      \"id\": \"178528543531664\",\n      \"job_title\": \"Personal Banker\",\n      \"location\": \"Sydney NSW 2000\",\n      \"platform\": \"seek\",\n      \"posted_at\": \"2026-07-29T00:37:15+00:00\",\n      \"pros\": \"It was great when Suncorp Bank was still under the Suncorp Group. Great work life balance, good rewards for those who do the right thing and the Group was ve...\",\n      \"rating\": 1,\n      \"rating_scale\": 5,\n      \"total_count\": 701\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].company_name` | Name of the reviewed employer. |\n| `results[].company_rating` | Overall average score for the employer across all submitted reviews. |\n| `results[].total_count` | Total count of reviews recorded for the employer. |\n| `results[].rating` | Score assigned by the employee for this specific review. |\n| `results[].job_title` | Role or position held by the reviewer. |\n| `results[].pros` | Positive workplace aspects shared by the employee. |\n| `results[].cons` | Negative workplace aspects shared by the employee. |\n| `results[].posted_at` | Timestamp indicating when the review was submitted. |\n| `next_page_token` | Token passed to retrieve the subsequent page of results. |\n\n## Notes\n\n- The company_id parameter accepts a numeric company ID, an ID from job details, or a full SEEK company URL.\n- Each response yields up to 10 reviews per call, with a cap of 50 pages total.\n- To retrieve subsequent results, pass next_page_token into page_token while keeping other parameters identical.\n\n## Pricing\n\n$0.013437 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/seek/company-reviews",
+  "created_at": "2026-12-27T08:07:08.383Z"
+}

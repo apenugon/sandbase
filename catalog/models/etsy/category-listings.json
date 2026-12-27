@@ -1,0 +1,81 @@
+{
+  "name": "etsy/category-listings",
+  "display_name": "Etsy Category Listings",
+  "type": "api",
+  "vendor": "Etsy",
+  "vendor_slug": "etsy",
+  "description": "List product listings from a specified Etsy category path. Returns item titles, URLs, current and original pricing, shop identifiers, images, and advertising status.",
+  "tags": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "etsy",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/etsy/category-listings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "maximum": 250,
+        "minimum": 1,
+        "description": "Page of the category, from 1 (Etsy serves at most 250)."
+      },
+      "category": {
+        "type": "string",
+        "example": "jewelry/necklaces",
+        "description": "Etsy category path, as in https://www.etsy.com/c/<category>, e.g. jewelry/necklaces."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00107
+  },
+  "readme": "# Etsy Category Listings API\n\nThis endpoint retrieves product listings found within a specific Etsy category path. It requires the category slug and accepts an optional page number between 1 and 250. Returned data includes item details, shop information, image URLs, and ad indicators.\n\n## Use cases\n\n- Monitor discounted items and price changes across specific product categories.\n- Track competitor shops and their listed items within an Etsy category.\n- Aggregate category catalog data for market research and product demand analysis.\n- Identify sponsored listings to analyze advertising activity within specific categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/etsy/category-listings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"jewelry/necklaces\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | Etsy category path, as in https://www.etsy.com/c/<category>, e.g. jewelry/necklaces. |\n| `page` | integer | No | Page of the category, from 1 (Etsy serves at most 250). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"currency\": \"USD\",\n        \"image\": \"https://i.etsystatic.com/48147131/r/il/4e4f90/9067562765/il_fullxfull.9067562765_3imc.jpg\",\n        \"isAd\": true,\n        \"listingId\": \"4637462521\",\n        \"originalPrice\": 96,\n        \"price\": 72,\n        \"shopId\": \"48147131\",\n        \"shopName\": \"NavyGems\",\n        \"title\": \"Resilience Necklace, Natural Moonstone Encouragement Gift for Friend, Strength & Courage Crystal Jewelry, New Year Reminder Stone Pendant\",\n        \"url\": \"https://www.etsy.com/listing/4637462521/resilience-necklace-natural-moonstone\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the category query returned results. |\n| `data.items[]` | List of items found on the requested category page. |\n| `data.items[].listingId` | Unique numeric identifier for the Etsy listing. |\n| `data.items[].title` | Title of the product listing. |\n| `data.items[].price` | Current selling price of the item. |\n| `data.items[].originalPrice` | Base price of the item prior to discounts. |\n| `data.items[].currency` | Currency code associated with the listed prices. |\n| `data.items[].isAd` | Indicates whether the listing is a paid advertisement. |\n| `data.items[].shopName` | Name of the seller shop. |\n| `data.items[].url` | Direct URL to the item page on Etsy. |\n\n## Notes\n\n- The category parameter accepts the path following 'https://www.etsy.com/c/', such as 'jewelry/necklaces'.\n- Pagination is controlled via the page parameter, with supported values ranging from 1 to 250.\n- The found attribute indicates whether items were successfully retrieved for the given category.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00107 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/etsy/category-listings",
+  "created_at": "2026-12-27T04:26:22.411Z"
+}

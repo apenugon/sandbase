@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/web/game-detail",
+  "display_name": "Bilibili Game Details",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get game metadata, user ratings, community engagement counts, and installation links using a game base identifier.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/game-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_base_id"
+    ],
+    "properties": {
+      "game_base_id": {
+        "type": "integer",
+        "title": "Game Base Id",
+        "example": 103496,
+        "description": "Game ID from the detail URL"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Details API\n\nThis endpoint returns detailed profile information for a Bilibili game listing, including developer credits, descriptions, category tags, and media assets. It also delivers community performance indicators such as average rating, comment totals, download metrics, and follower numbers. Requests require a single integer representing the target game base ID.\n\n## Use cases\n\n- Track user ratings, comment counts, and download figures for game market research.\n- Display media assets, trailer videos, and game descriptions in gaming content catalogs.\n- Extract package links and version numbers for Android and PC game monitoring.\n- Map cross-platform releases by evaluating linked mobile and PC game entries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/game-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_base_id\": 103496}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_base_id` | integer | Yes | Game ID from the detail URL |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": {\n    \"android_book_link\": \"\",\n    \"android_download_link\": \"https://pkg.biligame.com/games/ys_7.3.0_49735282_49816948_20261208_124500_cee17.apk\",\n    \"android_download_link2\": \"https://pkgdl.biligame.net/games/ys_7.3.0_49735282_49816948_20261208_124500_cee17.apk\",\n    \"android_game_status\": 0,\n    \"android_game_status_v2\": 2,\n    \"android_pkg_name\": \"com.miHoYo.ys.bilibili\",\n    \"android_pkg_size\": 534685797,\n    \"android_pkg_ver\": 1277,\n    \"android_sign\": \"1937a8f6076eedb1212a4a1d608f7635\",\n    \"authority\": \"https://app.biligame.com/access_detail?id=103496\",\n    \"comment_number\": 576837,\n    \"desc\": \"在七种元素交汇的大陆——「提瓦特」，每个人都可以成为神。\\n\\n你从世界之外漂流而来，降临大地。在这广阔的世界中，你自由旅行、结识同伴、寻找掌控尘世元素的七神，直到与分离的血亲重聚，在终点见证一切旅途的沉淀。\\n\\n维系者正在死去，创造者尚未到来。面对无法掌控的境遇，人类总会喟叹自身的无力……\\n但在人生最陡峭的转折处，若...\",\n    \"developer_name\": \"上海米哈游影铁科技有限公司\",\n    \"download_count\": 40694669,\n    \"download_status\": 1,\n    \"establisher_name\": \"上海米哈游影铁科技有限公司\",\n    \"expanded_name\": \"\",\n    \"expended_name\": \"\",\n    \"follow_num\": 17833492,\n    \"forum_link\": \"\",\n    \"game_base_id\": 103496,\n    \"game_detail_link\": \"https://www.biligame.com/detail/?id=103496&sourceType=adPut&sourceFrom=1112\",\n    \"game_name_v2\": \"原神\",\n    \"game_rank\": 4,\n    \"grade\": 6.5,\n    \"icon\": \"//i0.hdslb.com/bfs/game/c94f11ebc80e85bac4cc5efcfb8354371d217641.png\",\n    \"ios_book_link\": \"\",\n    \"ios_download_link\": \"\",\n    \"ios_game_status\": 7,\n    \"ios_game_status_v2\": 0,\n    \"is_android_online\": true,\n    \"is_followed\": false,\n    \"is_ios_online\": true,\n    \"is_main_game\": true,\n    \"is_pc_online\": true,\n    \"is_show_android\": 1,\n    \"is_show_ios\": 1,\n    \"is_show_pc\": 1,\n    \"is_show_pc_sub_title\": 0,\n    \"is_show_same_server_tag\": false\n  },\n  \"message\": \"成功\",\n  \"request_id\": \"ab6a924df41e4bb5a60b96cad2a91643\",\n  \"ts\": 1798346872573\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.game_base_id` | Unique numeric identifier for the game entry. |\n| `data.game_name_v2` | Primary title of the game. |\n| `data.grade` | Community rating score out of 10. |\n| `data.comment_number` | Total count of user comments on the game listing. |\n| `data.download_count` | Total number of recorded downloads on the platform. |\n| `data.follow_num` | Total number of users following the game page. |\n| `data.developer_name` | Name of the development studio or company. |\n| `data.android_download_link` | Direct URL to the Android installation package. |\n| `data.tag_list[].name` | Category or genre label assigned to the game. |\n| `data.video_list[].bvid` | Bilibili video identifier for associated preview or trailer media. |\n\n## Notes\n\n- The game_base_id parameter matches the numeric ID present in the game detail web URL.\n- Boolean flags indicate platform availability across Android, iOS, and PC releases.\n- Related PC editions and cross-platform counterparts appear under related_pc_game and multiple_ends_switch_tab_list.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/game-detail",
+  "created_at": "2026-12-27T04:19:34.734Z"
+}

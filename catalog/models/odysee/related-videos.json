@@ -1,0 +1,69 @@
+{
+  "name": "odysee/related-videos",
+  "display_name": "Odysee Related Videos",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "Get a list of up to 30 videos related to a target video using its ID and title. Results include video metadata, channel information, and view counts.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/related-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video_id",
+      "title"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "title": {
+        "type": "string",
+        "example": "Managing Processes On Linux",
+        "description": "The title of the same video, from the same row as video_id."
+      },
+      "video_id": {
+        "type": "string",
+        "example": "3eaba2ceee58d11cd44b719e7e74c53e8a5f0c28",
+        "description": "The 40-character ID of the video, the id on search, category_videos or video results."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.027)",
+    "formula_variables": [],
+    "reference_price": 0.027,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.027
+      }
+    ]
+  },
+  "readme": "# Odysee Related Videos API\n\nThis endpoint returns recommendations and related videos for an Odysee video. Queries require both the 40-character video ID and the matching video title. An optional limit parameter restricts the number of returned items.\n\n## Use cases\n\n- Build automated recommendation sidebars for video viewing interfaces.\n- Discover adjacent content topics and related channels for audience research.\n- Track view counts and engagement on videos suggested alongside a specific title.\n- Construct content graphs showing relationships between different videos on Odysee.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/related-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"video_id\": \"3eaba2ceee58d11cd44b719e7e74c53e8a5f0c28\", \"title\": \"Managing Processes On Linux\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `video_id` | string | Yes | The 40-character ID of the video, the id on search, category_videos or video results. |\n| `title` | string | Yes | The title of the same video, from the same row as video_id. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"related_videos\",\n  \"count\": 13,\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"channel_id\": \"8d497e7e96c789364c56aea7a35827d2dc1eea65\",\n      \"channel_name\": \"@AlphaNerd\",\n      \"description\": \"In this video I review \\\"Anonymous OS\\\" an Ubuntu based pentesting/hacktivist distro using the name of the most well known hacking group but not officially aff...\",\n      \"duration_sec\": 1409,\n      \"duration_seconds\": 1409,\n      \"fee_amount\": 0,\n      \"id\": \"e52f51704fa535f84b908711061fca7ec7f84ed4\",\n      \"platform\": \"odysee\",\n      \"published_at\": \"2026-12-13T00:00:00+00:00\",\n      \"rank\": 1,\n      \"thumbnail_url\": \"https://thumbnails.lbry.com/GlupTd2uEB0\",\n      \"title\": \"I Tried This \\\"Hacker\\\" Distro So You Don't Have To\",\n      \"url\": \"https://odysee.com/@AlphaNerd:8/i-tried-this-hacker-distro-so-you-don't:e\",\n      \"view_count\": 0\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of related video results returned in the response. |\n| `results[].id` | The unique 40-character identifier of the related video. |\n| `results[].title` | The title of the related video. |\n| `results[].channel_id` | The unique identifier of the channel that uploaded the video. |\n| `results[].channel_name` | The display handle or name of the channel. |\n| `results[].duration_seconds` | The total runtime of the video measured in seconds. |\n| `results[].view_count` | The total recorded view count for the video. |\n| `results[].rank` | The position rank of the video in the related recommendations list. |\n| `results[].url` | The direct web link to the video on Odysee. |\n\n## Notes\n\n- Both video_id and title must match the exact values from a prior video query.\n- Returns up to 30 related videos per call.\n- The limit parameter accepts positive integers (≥1) to trim the number of items returned in the results array.\n\n## Pricing\n\n$0.027 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/related-videos",
+  "created_at": "2026-12-27T08:27:41.343Z"
+}

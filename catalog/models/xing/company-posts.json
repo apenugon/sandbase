@@ -1,0 +1,76 @@
+{
+  "name": "xing/company-posts",
+  "display_name": "XING Company Posts",
+  "type": "api",
+  "vendor": "XING",
+  "vendor_slug": "xing",
+  "description": "List recent feed posts from a designated organization's XING profile page. Takes a company slug or page URL and returns post text, timestamps, and company identifiers.",
+  "tags": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xing/company-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 20,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 20 (default 20). Billed per block of 20 rows."
+      },
+      "company": {
+        "type": "string",
+        "example": "https://www.xing.com/pages/sap",
+        "description": "A company short name or XING page link, such as sap or https://www.xing.com/pages/sap; company_directory gives short names in slug."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045 * Math.ceil(Math.min(20.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.045
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# XING Company Posts API\n\nThis API retrieves the most recent feed posts from a specific company page on XING. It requires a company short name or full profile URL, along with an optional row limit. Results include post text content, timestamps, and organizational details.\n\n## Use cases\n\n- Monitor competitor activity and corporate announcements on XING.\n- Aggregate business feed updates into central company intelligence dashboards.\n- Track recruitment marketing messages and talent acquisition campaigns.\n- Analyze topic frequency and engagement themes across corporate profiles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xing/company-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"https://www.xing.com/pages/sap\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | A company short name or XING page link, such as sap or https://www.xing.com/pages/sap; company_directory gives short names in slug. |\n| `limit` | integer | No | Rows to return, 1 to 20 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_posts\",\n  \"count\": 10,\n  \"platform\": \"xing\",\n  \"results\": [\n    {\n      \"company_name\": \"SAP\",\n      \"company_slug\": \"sap\",\n      \"company_url\": \"https://www.xing.com/pages/sap\",\n      \"id\": \"38368835.83d76f\",\n      \"platform\": \"xing\",\n      \"posted_at\": \"2024-12-19T06:52:07+00:00\",\n      \"text\": \"Neues Jahr, neue Kanäle – ab sofort finden Sie alle unsere Neuigkeiten auf LinkedIn (https://sap.to/6001QFxqz) und im SAP News Center (https://sap.to/6008QFx...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of posts returned in the response. |\n| `results[].id` | The unique identifier for the specific post. |\n| `results[].company_name` | The display name of the company. |\n| `results[].company_slug` | The short name identifier used in the company profile path. |\n| `results[].company_url` | The web address of the company profile page hosting the post. |\n| `results[].posted_at` | The date and time when the post appeared, in ISO 8601 format. |\n| `results[].text` | The full text body and links contained in the post. |\n\n## Notes\n\n- Accepts either a company slug (such as 'sap') or a full URL (such as 'https://www.xing.com/pages/sap').\n- Returns up to 20 posts in a single response, with no subsequent page tokens available.\n- Individual posts do not have direct standalone links, so company_url points to the parent profile page.\n\n## Pricing\n\n$0.045 per block of 20 rows: the default 20 rows cost $0.045, up to 20 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xing/company-posts",
+  "created_at": "2026-12-27T08:19:14.153Z"
+}

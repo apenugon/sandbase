@@ -1,0 +1,73 @@
+{
+  "name": "threads/web/search-posts-v2",
+  "display_name": "Threads Post Search V2",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Search top posts on Threads by keyword, exact phrase, and custom timestamp ranges.",
+  "tags": [
+    "api",
+    "threads"
+  ],
+  "capabilities": [
+    "api",
+    "threads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/web/search-posts-v2"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query",
+        "example": "bitcoin",
+        "description": "Search query"
+      },
+      "end_time": {
+        "type": "integer",
+        "title": "End Time",
+        "example": 1735775999,
+        "description": "End time in Unix seconds"
+      },
+      "end_cursor": {
+        "type": "string",
+        "title": "End Cursor",
+        "description": "Pagination cursor"
+      },
+      "start_time": {
+        "type": "integer",
+        "title": "Start Time",
+        "example": 1735689600,
+        "description": "Start time in Unix seconds"
+      },
+      "exact_match": {
+        "type": "boolean",
+        "title": "Exact Match",
+        "example": false,
+        "description": "Match the exact phrase"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.004
+  },
+  "readme": "# Threads Post Search V2 API\n\nSearch Threads posts matching specified keywords or exact phrases. The endpoint supports filtering by Unix timestamp ranges and returns matching post captions, engagement metrics, and author profiles. Use the returned cursor to step through subsequent result pages.\n\n## Use cases\n\n- Track public sentiment and brand mentions across top Threads discussions.\n- Monitor engagement metrics such as likes, reposts, and replies for trending industry keywords.\n- Analyze historical post discussions within specific Unix timestamp intervals.\n- Collect verified creator posts and profile details around targeted subject matters.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/web/search-posts-v2\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"bitcoin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Search query |\n| `end_cursor` | string | No | Pagination cursor |\n| `exact_match` | boolean | No | Match the exact phrase |\n| `start_time` | integer | No | Start time in Unix seconds |\n| `end_time` | integer | No | End time in Unix seconds |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"has_more\": false,\n  \"next_cursor\": null,\n  \"results\": [\n    {\n      \"post\": {\n        \"accessibility_caption\": null,\n        \"canonical_url\": null,\n        \"caption\": {\n          \"pk\": \"18196026040408797\",\n          \"text\": \"Before you make fun of a kid for believing in Santa, just remember grown adults believed bitcoin was going to $200,000 this year.\"\n        },\n        \"caption_is_edited\": false,\n        \"carousel_media\": [],\n        \"code\": \"DhVoDe4keQ3\",\n        \"detected_language\": \"en\",\n        \"has_audio\": null,\n        \"id\": \"4059326800324584503_63447210123\",\n        \"image_versions2\": {\n          \"candidates\": []\n        },\n        \"like_count\": 21675,\n        \"media_type\": 19,\n        \"original_height\": 612,\n        \"original_width\": 612,\n        \"permalink\": \"https://www.threads.com/@dougboneparth/post/DhVoDe4keQ3\",\n        \"pk\": \"4059326800324584503\",\n        \"product_type\": \"text_post\",\n        \"taken_at\": 1798129485,\n        \"text_post_app_info\": {\n          \"direct_reply_count\": 198,\n          \"is_reply\": false,\n          \"quote_count\": 17,\n          \"reply_control\": \"everyone\",\n          \"repost_count\": 466,\n          \"reshare_count\": 271\n        },\n        \"user\": {\n          \"full_name\": \"Douglas A. Boneparth\",\n          \"id\": \"63447210123\",\n          \"is_verified\": true,\n          \"pk\": \"63447210123\",\n          \"profile_pic_url\": \"https://scontent-ord5-2.cdninstagram.com/v/t51.2885-19/357784319_1011146510320454_5740602991252157055_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlg...\",\n          \"username\": \"dougboneparth\"\n        },\n        \"video_versions\": null\n      },\n      \"user\": {\n        \"full_name\": \"Douglas A. Boneparth\",\n        \"id\": \"63447210123\",\n        \"is_verified\": true,\n        \"pk\": \"63447210123\",\n        \"profile_pic_url\": \"https://scontent-ord5-2.cdninstagram.com/v/t51.2885-19/357784319_1011146510320454_5740602991252157055_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlg...\",\n        \"username\": \"dougboneparth\"\n      }\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `has_more` | Indicates whether more result pages are available. |\n| `next_cursor` | Cursor token to request the next page of search results, or null when on the final page. |\n| `results[].post.pk` | Unique numeric identifier for the post. |\n| `results[].post.caption.text` | Full text body of the post. |\n| `results[].post.like_count` | Total count of likes received on the post. |\n| `results[].post.taken_at` | Unix timestamp in seconds indicating when the post occurred. |\n| `results[].post.text_post_app_info.direct_reply_count` | Count of direct replies to the post. |\n| `results[].post.text_post_app_info.repost_count` | Total number of reposts for the post. |\n| `results[].user.username` | Threads handle of the account authoring the post. |\n| `results[].user.is_verified` | Boolean flag indicating whether the post author has a verified account. |\n\n## Notes\n\n- Leave end_cursor empty for the first request, then pass next_cursor from the preceding response to paginate.\n- Pagination cursors remain valid for one hour.\n- When providing time filters, use integer Unix timestamps in seconds where end_time must be greater than or equal to start_time.\n\n## Pricing\n\n$0.004 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/web/search-posts-v2",
+  "created_at": "2026-12-27T04:35:26.973Z"
+}

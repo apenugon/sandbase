@@ -1,0 +1,50 @@
+{
+  "name": "douyin/web/multi-video-play-count",
+  "display_name": "Douyin Batch Video Play Counts",
+  "type": "api",
+  "vendor": "Douyin",
+  "vendor_slug": "douyin",
+  "description": "Get public play counts and engagement metrics for multiple Douyin videos using a list of video IDs.",
+  "tags": [
+    "api",
+    "douyin"
+  ],
+  "capabilities": [
+    "api",
+    "douyin"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyin/web/multi-video-play-count"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "aweme_ids"
+    ],
+    "properties": {
+      "aweme_ids": {
+        "type": "string",
+        "title": "Aweme Ids",
+        "example": "7512756548356492544,7695699449444816817",
+        "description": "Comma-separated video ids, up to 20"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Douyin Batch Video Play Counts API\n\nThis endpoint returns play counts, like counts, and release timestamps for up to 20 Douyin videos per query. It accepts a comma-separated string of video identifiers. Each entry in the response indicates data availability and execution status.\n\n## Use cases\n\n- Track viewing velocity across multiple video campaigns at regular intervals.\n- Compare view-to-like engagement ratios across competitor clips.\n- Monitor performance metrics for newly posted clips on a creator profile.\n- Audit active video IDs to identify private, missing, or unavailable posts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyin/web/multi-video-play-count\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"aweme_ids\": \"7512756548356492544,7695699449444816817\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `aweme_ids` | string | Yes | Comma-separated video ids, up to 20 |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"failed_count\": 0,\n  \"success_count\": 2,\n  \"total\": 2,\n  \"videos\": [\n    {\n      \"aweme_id\": \"7512756548356492544\",\n      \"digg_count\": 190201,\n      \"is_available\": true,\n      \"play_count\": 2268312,\n      \"publish_time\": 1749199950,\n      \"success\": true\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `total` | Total number of unique video IDs evaluated in the request. |\n| `success_count` | Number of video queries that completed successfully. |\n| `failed_count` | Number of video queries that failed. |\n| `videos[].aweme_id` | Unique identifier of the Douyin video. |\n| `videos[].success` | Status flag indicating whether the lookup succeeded for this specific video. |\n| `videos[].is_available` | Indicates whether play counts can be viewed for this post. |\n| `videos[].play_count` | Total public play count for the video. |\n| `videos[].digg_count` | Total number of likes on the video. |\n| `videos[].publish_time` | Unix timestamp in seconds indicating when the video was released. |\n\n## Notes\n\n- Accepts up to 20 comma-separated video IDs in the aweme_ids parameter.\n- Duplicate video IDs in the input string are filtered out automatically.\n- The is_available field returns false and play_count returns 0 for image posts, live photos, private videos, and missing content.\n- A failure on an individual video ID does not interrupt the retrieval of the remaining videos in the batch.\n\n## Pricing\n\n$0.02 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyin/web/multi-video-play-count",
+  "created_at": "2026-12-27T04:23:11.287Z"
+}

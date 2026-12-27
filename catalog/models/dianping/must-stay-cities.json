@@ -1,0 +1,56 @@
+{
+  "name": "dianping/must-stay-cities",
+  "display_name": "Dianping Must-Stay List Cities",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "List all cities featured on Dianping's Must-Stay hotel list along with city identifiers, hotel counts, and platform rankings.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/must-stay-cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Dianping Must-Stay List Cities API\n\nThis endpoint returns the 33 cities included in Dianping's 2021 Must-Stay List for hotels. Each entry provides the city name, identifier, pinyin transliteration, and total count of featured hotels. An optional limit parameter can be provided to restrict the number of results.\n\n## Use cases\n\n- Retrieve city identifiers required to query specific Dianping Must-Stay hotel rankings.\n- Compare total featured hotel counts across participating cities on Dianping.\n- Filter cities by domestic or overseas classification for regional travel research.\n- Map Chinese city names to their standardized pinyin transliterations and platform IDs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/must-stay-cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_stay_cities\",\n  \"count\": 33,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:38:44+00:00\",\n      \"id\": \"2\",\n      \"is_hot\": false,\n      \"is_new\": false,\n      \"is_overseas\": false,\n      \"name\": \"北京\",\n      \"pinyin\": \"beijing\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"shop_count\": 47,\n      \"year\": 2021\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of city records returned in the response. |\n| `results[].id` | Unique Dianping identifier for the city used in city-specific list queries. |\n| `results[].name` | Name of the city in Simplified Chinese. |\n| `results[].pinyin` | Romanized pinyin transcription of the city name. |\n| `results[].is_overseas` | Indicates whether Dianping classifies the location as overseas, including Hong Kong, Macau, and Taiwan. |\n| `results[].rank` | Platform sort order of the city, ordered alphabetically by pinyin. |\n| `results[].shop_count` | Number of hotels from this city selected for the list. |\n| `results[].year` | Year of the Must-Stay List edition. |\n\n## Notes\n\n- Returns all 33 cities in a single response with no pagination required.\n- Set the optional limit parameter to cap the number of returned entries.\n- The dataset reflects the 2021 edition of the Must-Stay List.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/must-stay-cities",
+  "created_at": "2026-12-27T07:16:21.021Z"
+}

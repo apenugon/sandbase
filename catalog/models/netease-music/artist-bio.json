@@ -1,0 +1,59 @@
+{
+  "name": "netease-music/artist-bio",
+  "display_name": "NetEase Cloud Music Artist Biography",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Get the detailed biography, structured profile sections, and related topic articles for an artist on NetEase Cloud Music using their artist ID.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/artist-bio"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "artist_id"
+    ],
+    "properties": {
+      "artist_id": {
+        "type": "string",
+        "example": "6452",
+        "description": "NetEase Cloud Music artist ID, such as 6452, or the artist's link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Artist Biography API\n\nThis endpoint returns an artist's biographical information from NetEase Cloud Music, including a main summary, achievements, notable works, and background descriptions. It also provides related articles and stories associated with the artist. The request accepts either a numeric artist ID or an artist profile URL.\n\n## Use cases\n\n- Displaying comprehensive musician profiles and discography highlights inside music streaming interfaces.\n- Cataloging musician career milestones and awards for entertainment research databases.\n- Aggregating curated editorial stories and background articles linked to specific artists.\n- Powering automated artist information cards in cultural encyclopedias and fan portals.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/artist-bio\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"artist_id\": \"6452\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist_id` | string | Yes | NetEase Cloud Music artist ID, such as 6452, or the artist's link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_bio\",\n  \"platform\": \"netease_music\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T09:05:07+00:00\",\n    \"id\": \"6452\",\n    \"platform\": \"netease_music\",\n    \"sections\": [\n      {\n        \"content\": \"获得十五座金曲奖\\n两届台湾金曲奖最佳国语男歌手奖\\n四届世界音乐大奖最畅销中华区艺人奖\\n两届MTV亚洲大奖最受欢迎艺人奖\\n四届新加坡金曲奖最受欢迎男歌手奖\\nMTV日本录影带奖亚洲杰出艺人奖\\n两次获得台湾金曲奖最佳年度歌曲奖\\n四次获得台湾金曲奖最佳国语专辑奖\\n大中华区8次年度唱片销量冠军\\n连续7年获得IFPI香港唱片...\",\n        \"title\": \"主要成就\"\n      }\n    ],\n    \"summary\": \"周杰伦（Jay Chou），1979年1月18日出生于台湾省新北市，祖籍福建省永春县，华语流行乐男歌手、音乐人、演员、导演，毕业于淡江中学 。\\n2000年，发行个人首张音乐专辑《Jay》 ，并在华语乐坛获得广泛关注 。2001年，凭借音乐专辑《范特西》奠定其在乐坛的地位 ，并获得三座台湾金曲奖 [38]。2003...\",\n    \"topic_count\": 4,\n    \"topics\": [\n      {\n        \"category\": \"幕后故事\",\n        \"id\": \"18476099\",\n        \"title\": \"金曲奖前瞻：喜得贵子的周杰伦和他的床边故事\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique NetEase Cloud Music identifier for the artist. |\n| `results.summary` | The introductory biographical text summarizing the artist's background and career. |\n| `results.sections[].title` | The heading of a specific biography segment, such as major achievements or representative works. |\n| `results.sections[].content` | The detailed textual information contained within the biography segment. |\n| `results.topic_count` | The total number of related articles and topic discussions linked to the artist. |\n| `results.topics[].id` | The identifier of a related topic article. |\n| `results.topics[].title` | The headline of the related topic article. |\n| `results.topics[].category` | The editorial section or tag assigned to the topic article, when available. |\n\n## Notes\n\n- The artist_id parameter accepts either a numeric ID string or a full NetEase Cloud Music artist URL.\n- The topics array lists associated editorial articles, but its length can be less than topic_count.\n- The category field inside topics is optional and may be omitted for certain articles.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/artist-bio",
+  "created_at": "2026-12-27T08:59:35.334Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "maoyan/cinema-filters",
+  "display_name": "Maoyan Cinema Filters",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "Retrieve cinema filter options for a specified city, including brands, administrative districts, subway stations, hall formats, and theater amenities.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/cinema-filters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Maoyan Cinema Filters API\n\nThis endpoint provides navigation filter attributes for a designated city. The response groups options by theater chains, districts, metro lines, auditorium types, and customer services, along with matching cinema counts where available. Queries require a numeric Maoyan city identifier.\n\n## Use cases\n\n- Populate location and chain selection menus in movie discovery interfaces.\n- Inspect theater availability across specific subway lines and transit stops.\n- Analyze the geographic concentration of cinemas across municipal districts and shopping areas.\n- Discover filter IDs for screening formats like IMAX and Dolby Atmos to apply in theater searches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/cinema-filters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cinema_filters\",\n  \"platform\": \"maoyan\",\n  \"results\": {\n    \"brands\": [\n      {\n        \"cinema_count\": 18,\n        \"id\": \"188982\",\n        \"name\": \"万达影城\"\n      }\n    ],\n    \"cinema_count\": 323,\n    \"city_id\": \"1\",\n    \"city_name\": \"北京\",\n    \"collected_at\": \"2026-12-27T08:41:08+00:00\",\n    \"districts\": [\n      {\n        \"areas\": [\n          {\n            \"cinema_count\": 10,\n            \"id\": \"673\",\n            \"name\": \"望京\"\n          }\n        ],\n        \"cinema_count\": 83,\n        \"id\": \"14\",\n        \"name\": \"朝阳区\"\n      }\n    ],\n    \"hall_types\": [\n      {\n        \"id\": \"2\",\n        \"name\": \"IMAX厅\"\n      }\n    ],\n    \"platform\": \"maoyan\",\n    \"services\": [\n      {\n        \"cinema_count\": 291,\n        \"id\": \"3\",\n        \"name\": \"可改签\"\n      }\n    ],\n    \"subway_lines\": [\n      {\n        \"cinema_count\": 49,\n        \"id\": \"342\",\n        \"name\": \"1号线八通线\",\n        \"stations\": [\n          {\n            \"cinema_count\": 4,\n            \"id\": \"8391\",\n            \"name\": \"东单\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.cinema_count` | Total count of indexed cinemas operating across the selected city. |\n| `results.brands[].name` | Display name of the cinema brand or theater chain. |\n| `results.districts[].cinema_count` | Number of cinemas located within the administrative district. |\n| `results.districts[].areas[].id` | Identifier for the commercial zone or neighborhood within a district. |\n| `results.subway_lines[].stations[].name` | Name of the metro station situated near indexed cinemas. |\n| `results.hall_types[].name` | Name of the projection format or auditorium configuration. |\n| `results.services[].cinema_count` | Total number of cinemas supporting the specified customer service option. |\n\n## Notes\n\n- The city_id parameter expects a string containing digits representing a Maoyan city ID, such as \"1\" for Beijing.\n- The subway_lines array returns empty for cities that do not operate an underground transit system.\n- Items inside hall_types provide identifiers and labels but do not include cinema counts.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/cinema-filters",
+  "created_at": "2026-12-27T08:11:40.174Z"
+}

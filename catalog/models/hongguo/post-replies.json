@@ -1,0 +1,71 @@
+{
+  "name": "hongguo/post-replies",
+  "display_name": "Hongguo Short Drama Post Comment Replies",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Fetch threaded replies under a specific comment on a Hongguo Short Drama post or fan-made video. Requires a comment ID and optionally accepts the post URL and type.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/post-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/community/pugc/7696732123104824382",
+        "description": "Optional: the post or fan-made video the comment is on, written as for post_comments."
+      },
+      "post_type": {
+        "type": "string",
+        "description": "post (a post, the default) or video (a fan-made video), as on post_comments."
+      },
+      "comment_id": {
+        "type": "string",
+        "description": "The comment whose replies you want: the id of a post_comments row."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 5 to 10 replies per page; under a fan-made video only the first page is shown. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Post Comment Replies API\n\nThis endpoint retrieves replies posted under a specific Hongguo community comment, returning between 5 and 10 items per page. Requests require the comment identifier and can optionally include the parent content URL and content type. Pagination tokens allow stepping through subsequent pages of conversation threads.\n\n## Use cases\n\n- Track ongoing community conversations and discussions under specific Hongguo drama comments.\n- Analyze user engagement and reaction patterns within comment threads.\n- Identify influential commenters and monitor sub-replies for audience feedback.\n- Archive nested responses under popular community discussion points.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/post-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"7706904781206881049\", \"url\": \"https://hongguoduanju.com/community/pugc/7696732123104824382\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The comment whose replies you want: the id of a post_comments row. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 5 to 10 replies per page; under a fan-made video only the first page is shown. Each page is one call; the last page has no next_page_token. |\n| `post_type` | string | No | post (a post, the default) or video (a fan-made video), as on post_comments. |\n| `url` | string | No | Optional: the post or fan-made video the comment is on, written as for post_comments. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_replies\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.JDkIjlKgTawOmdeZdf8xLsm5AkDBt7GU-3-bj_LtqlssCFtXMuHs13Pbvb6rsXWyqH5XkTYXVFXuIKm3kG2oif7Lzk8nLlSkH1FyQzJpgRh_1kj_x8ntsQSOVNbbDZMH7voNJ2S2bnHxu-hyF1TF7e3tc...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://p3-novel.byteimg.com/img/novel-static/1437c63bc45b464bb1cc6cd6a7b0d4f1~tplv-1yzifmftcy-expand:200:0:0.png\",\n      \"author_id\": \"3952120543061923\",\n      \"author_name\": \"喜欢水金凤的那祖龙\",\n      \"collected_at\": \"2026-12-27T08:40:30+00:00\",\n      \"id\": \"7716607667518702361\",\n      \"like_count\": 0,\n      \"parent_id\": \"7706904781206881049\",\n      \"platform\": \"hongguo\",\n      \"post_id\": \"7696732123104824382\",\n      \"posted_at\": \"2026-12-07T18:18:54+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"text\": \".....一\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action name executed by this request. |\n| `count` | The number of reply records returned in the current page. |\n| `next_page_token` | The continuation token to supply in the page_token field for the next page of replies. |\n| `pagination.has_more` | Indicates whether additional pages of replies exist. |\n| `results[].id` | The unique identifier of the reply. |\n| `results[].parent_id` | The identifier of the top-level comment that this reply belongs to. |\n| `results[].text` | The text content of the reply. |\n| `results[].author_name` | The screen name of the user who posted the reply. |\n| `results[].like_count` | The total number of likes received by the reply. |\n| `results[].posted_at` | The timestamp indicating when the reply was posted. |\n\n## Notes\n\n- Fan-made video comments only return the first page of replies.\n- Each page yields between 5 and 10 replies; pass next_page_token as page_token to fetch subsequent items.\n- Leave page_token empty on the initial request and keep all other parameters unchanged across paginated calls.\n- The last page of replies does not return a next_page_token.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/post-replies",
+  "created_at": "2026-12-27T07:57:40.303Z"
+}

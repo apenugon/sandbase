@@ -1,0 +1,60 @@
+{
+  "name": "douyu/live-categories",
+  "display_name": "Douyu Live Categories",
+  "type": "api",
+  "vendor": "Douyu",
+  "vendor_slug": "douyu",
+  "description": "List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display names, image links, and web URLs.",
+  "tags": [
+    "api",
+    "douyu",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "douyu",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyu/live-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Part of a category's Chinese name or code. Leave it out for all categories."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Douyu Live Categories API\n\nThis endpoint returns live stream categories available on Douyu, including category IDs, codes, names, and images. You can retrieve all categories or filter by entering a keyword matching category names or codes. Results are delivered in pages of 100 items.\n\n## Use cases\n\n- Look up valid category codes to pass as filters in live room queries.\n- Search for specific gaming or entertainment sections using Chinese keywords.\n- Build directory navigation menus displaying category names and icon URLs.\n- Track the total number of available streaming categories across the platform.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyu/live-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Part of a category's Chinese name or code. Leave it out for all categories. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_categories\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.zAAAQzn6XZzjJC3HL7y6E9Xsa0CQQ17QoGAlKN7crGrnCGpj_wI4rReUDrgNW7ruoZijVo3-KdGXS7I-L8Wnki3YmVC1-JBOVBbpZ7CJoCejXJu412z8kTxG642xIrBlIPwdDNZWc0Sh5fLPKmeNlOhe3...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"douyu\",\n  \"results\": [\n    {\n      \"category_code\": \"LOL\",\n      \"category_id\": \"1\",\n      \"icon_url\": \"https://sta-op.douyucdn.cn/dycatr/1de1ea5215b513cf4f5b3c326f5f9657.png\",\n      \"image_url\": \"https://sta-op.douyucdn.cn/dycatr/f72ebc4febe52280ef460494e3026459.png\",\n      \"name\": \"英雄联盟\",\n      \"platform\": \"douyu\",\n      \"total_count\": 3228,\n      \"url\": \"http://www.douyu.com/directory/game/LOL\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of categories returned in the current page. |\n| `next_page_token` | Token to pass into page_token to fetch the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n| `results[].category_code` | Short text identifier for the category, used as an input parameter for room listings. |\n| `results[].category_id` | Unique numeric identifier for the category. |\n| `results[].name` | Official Chinese display name of the category. |\n| `results[].icon_url` | Direct URL to the category icon image. |\n| `results[].image_url` | Direct URL to the category cover image banner. |\n| `results[].url` | Web link to the category directory page on Douyu. |\n\n## Notes\n\n- Leave keyword empty to list all categories in standard order.\n- Each call returns up to 100 category entries.\n- Pass next_page_token into page_token with all other parameters unchanged to access the next page; the final page returns no next_page_token.\n- The returned category_code maps directly to the category filter used by live room endpoints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyu/live-categories",
+  "created_at": "2026-12-27T07:31:54.803Z"
+}

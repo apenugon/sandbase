@@ -1,0 +1,20 @@
+# Juejin API: 4 endpoints with pricing and code examples
+
+Call 4 Juejin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`juejin/article-detail`](../models/juejin/article-detail.md) | Get full article content, metadata, and author information from Juejin using an article URL or ID. | from $0.025001 per run, depending on parameters |
+| [`juejin/articles`](../models/juejin/articles.md) | List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based pagination. | from $0.021584 per run, depending on parameters |
+| [`juejin/comments`](../models/juejin/comments.md) | List comments from a Juejin article by providing the article URL or article ID. | from $0.025001 per run, depending on parameters |
+| [`juejin/search`](../models/juejin/search.md) | Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance, latest, or popular. | from $0.024 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "juejin/article-detail", "url": "https://juejin.cn/post/7714118505072017408"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

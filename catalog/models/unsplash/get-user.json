@@ -1,0 +1,53 @@
+{
+  "name": "unsplash/get-user",
+  "display_name": "Unsplash Get User",
+  "type": "api",
+  "vendor": "Unsplash",
+  "vendor_slug": "unsplash",
+  "description": "Creator details for attribution or to check whether a photographer is for hire.",
+  "tags": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "capabilities": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/unsplash/get-user"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "timmossholder",
+        "description": "Username (budsilva or @budsilva) or https://unsplash.com/@{username} URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Unsplash Get User API\n\nThis API retrieves a creator's public Unsplash profile, including biographical information, social media links, availability for hire, and content statistics. It requires a single parameter containing the user's handle or profile URL.\n\n## Use cases\n\n- Display photographer attribution, avatars, and portfolio links alongside imported Unsplash images.\n- Verify whether a photographer is available for hire before contacting them for commercial assignments.\n- Monitor creator statistics such as total uploads, promoted photos, and collection counts.\n- Map Unsplash creators to their associated Instagram and Twitter accounts for cross-platform matching.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/unsplash/get-user\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"timmossholder\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Username (budsilva or @budsilva) or https://unsplash.com/@{username} URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"downloads\": 0,\n  \"first_name\": \"Tim\",\n  \"for_hire\": true,\n  \"id\": \"PvjW2sBV594\",\n  \"instagram_username\": \"timmossholder\",\n  \"last_name\": \"Mossholder\",\n  \"location\": \"Santa Maria, California\",\n  \"name\": \"Tim Mossholder\",\n  \"observed_at_ms\": 1798333052763,\n  \"portfolio_url\": \"http://timmossholder.com\",\n  \"profile_image\": {\n    \"large\": \"https://images.unsplash.com/profile-1770439285364-57d514c38e94image?ixlib=rb-4.1.0&crop=faces&fit=crop&w=128&h=128\",\n    \"medium\": \"https://images.unsplash.com/profile-1770439285364-57d514c38e94image?ixlib=rb-4.1.0&crop=faces&fit=crop&w=64&h=64\",\n    \"small\": \"https://images.unsplash.com/profile-1770439285364-57d514c38e94image?ixlib=rb-4.1.0&crop=faces&fit=crop&w=32&h=32\"\n  },\n  \"tags\": {\n    \"aggregated\": [\n      \"abstract\"\n    ],\n    \"custom\": [\n      \"random things that capture my attention\"\n    ]\n  },\n  \"total_collections\": 41,\n  \"total_free_photos\": 2823,\n  \"total_illustrations\": 0,\n  \"total_likes\": 5227,\n  \"total_photos\": 2860,\n  \"total_promoted_photos\": 813,\n  \"twitter_username\": \"timmossholder\",\n  \"url\": \"https://unsplash.com/@timmossholder\",\n  \"username\": \"timmossholder\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | Unique alphanumeric identifier for the Unsplash user account. |\n| `for_hire` | Boolean flag indicating if the creator is publicly open to work or freelance hire. |\n| `location` | Self-reported geographic location string of the user. |\n| `portfolio_url` | Web address of the creator's personal website or external portfolio. |\n| `profile_image.large` | Direct URL to the user's profile image rendered at 128x128 pixels. |\n| `tags.aggregated[]` | Platform-aggregated topical keyword describing the themes found in the creator's work. |\n| `total_photos` | Total count of all photos uploaded by the user. |\n| `total_promoted_photos` | Total count of the user's photos that were selected for editorial promotion. |\n| `observed_at_ms` | Unix epoch timestamp in milliseconds when the profile data was captured. |\n\n## Notes\n\n- The `username` parameter accepts a raw handle (e.g., `timmossholder`), an `@`-prefixed handle (`@timmossholder`), or a complete profile URL (`https://unsplash.com/@timmossholder`).\n- This endpoint returns aggregate content metrics only; it does not return photo lists or image assets directly.\n- To inspect individual images created by a user, retrieve the specific image ID and query [unsplash/get-photo](/apis/unsplash/get-photo).\n- Data comes from Unsplash and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/unsplash/get-user",
+  "created_at": "2026-12-27T00:27:33.765Z"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/web/related-games",
+  "display_name": "Bilibili Related Games",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List related games for a specified game ID along with metadata, ratings, and download links.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/related-games"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_base_id"
+    ],
+    "properties": {
+      "game_base_id": {
+        "type": "integer",
+        "title": "Game Base Id",
+        "example": 103496,
+        "description": "Game ID from the detail URL"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Related Games API\n\nRetrieve games related to a target title on Bilibili Game Center using its base identifier. The response includes titles, package details, developer information, ratings, and tags for each associated title. It also provides identifiers that connect directly to individual game detail endpoints.\n\n## Use cases\n\n- Populate recommended game sections based on a selected title.\n- Retrieve associated game identifiers to query detailed game profile endpoints.\n- Analyze genre tags and shared audiences across interconnected titles.\n- Extract package names and direct installation URLs for related Android releases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/related-games\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_base_id\": 103496}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_base_id` | integer | Yes | Game ID from the detail URL |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": [\n    {\n      \"android_download_link\": \"https://pkg.biligame.com/games/xlzl_4.3.0_20261125_105234_14561.apk\",\n      \"android_download_link2\": \"https://pkgdl.biligame.net/games/xlzl_4.3.0_20261125_105234_14561.apk\",\n      \"android_game_status\": 2,\n      \"android_game_version\": \"4.3.0\",\n      \"android_latest_update_time\": \"2026-12-07 10:49:36\",\n      \"android_pkg_name\": \"com.migu.mgxlzl.bilibili\",\n      \"android_pkg_size\": 887094375,\n      \"android_pkg_version\": 430,\n      \"android_sign\": \"daa043c06b8bdeb6e9410b7a7975e9d7\",\n      \"authority\": \"https://app.biligame.com/access_detail?id=118721\",\n      \"button_status\": 2,\n      \"developer_name\": \"上海歆瑷网络科技有限公司\",\n      \"download_status\": 1,\n      \"establisher_name\": \"咪咕互动娱乐有限公司\",\n      \"expanded_name\": \"\",\n      \"expended_name\": \"\",\n      \"game_base_id\": 118721,\n      \"game_detail_link\": \"https://www.biligame.com/detail/?id=118721&sourceType=adPut&sourceFrom=1112\",\n      \"game_name\": \"驯龙之旅\",\n      \"game_name_v2\": \"驯龙之旅\",\n      \"grade\": 8.8,\n      \"grade_status\": 2,\n      \"icon\": \"//i0.hdslb.com/bfs/game/3dabb95caca1e54d7977fb61d15f34cfbcc4f806.jpg\",\n      \"ios_game_status\": 0,\n      \"is_android_book\": false,\n      \"is_android_online\": true,\n      \"is_ios_online\": true,\n      \"is_pc_online\": true,\n      \"operator_name\": \"咪咕互动娱乐有限公司\",\n      \"order\": 1,\n      \"pc_background\": \"//i0.hdslb.com/bfs/game/3a30807a69ca2c0b98bbdb6e039f81a8a766917a.jpg\",\n      \"pc_book_link\": \"\",\n      \"pc_download_link\": \"\",\n      \"pc_download_link2\": \"\",\n      \"pc_game_status\": 3,\n      \"pc_logo\": \"//i0.hdslb.com/bfs/game/8f610bdb579a908a139e9f85ee4a2a38568d44a0.png\",\n      \"platform\": \"Android\",\n      \"postfix_list\": [],\n      \"privacy_policy_link\": \"https://xlzl.migufun.com:8443/privacy.html\",\n      \"purchase_type\": 0\n    }\n  ],\n  \"message\": \"成功\",\n  \"request_id\": \"08b25cf7a4a24bcb8ae24ec927338646\",\n  \"ts\": 1798346880289\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `code` | Response status code where 0 indicates success. |\n| `data[].game_base_id` | Unique numeric identifier of the related game. |\n| `data[].game_name` | Title of the related game. |\n| `data[].grade` | User rating score of the game out of 10. |\n| `data[].developer_name` | Name of the studio or entity that produced the game. |\n| `data[].android_pkg_name` | Android application package name. |\n| `data[].android_download_link` | Direct URL to download the game installation package. |\n| `data[].tags[].name` | Genre or topic label assigned to the title. |\n| `data[].related_pc_game.game_base_id` | Identifier for the corresponding desktop edition when available. |\n\n## Notes\n\n- Requires a valid integer game_base_id from the Bilibili game detail page URL.\n- Returns a list under the data key without pagination parameters.\n- Related PC edition details are nested inside the related_pc_game object when applicable.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/related-games",
+  "created_at": "2026-12-27T04:19:41.21Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "xing/company-directory",
+  "display_name": "XING Company Directory Listings",
+  "type": "api",
+  "vendor": "XING",
+  "vendor_slug": "xing",
+  "description": "List curated company directory entries or industries from XING based on the chosen section.",
+  "tags": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xing/company-directory"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "section": {
+        "type": "string",
+        "description": "Which part: top (default), industries, most_visited or city_top."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.017084)",
+    "formula_variables": [],
+    "reference_price": 0.017084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.017084
+      }
+    ]
+  },
+  "readme": "# XING Company Directory Listings API\n\nThis endpoint returns entries from the XING company directory, including top companies, most visited profiles, regional selections, or industry totals. Users select a directory section and can optionally cap the number of returned records.\n\n## Use cases\n\n- Discover prominent XING company slugs for downstream profile lookups.\n- Track ranked enterprise profiles across top and most visited directory categories.\n- Retrieve industry categories alongside total company counts.\n- Gather directory rankings and official profile links for competitive benchmarking.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xing/company-directory\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `section` | string | No | Which part: top (default), industries, most_visited or city_top. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_directory\",\n  \"count\": 10,\n  \"platform\": \"xing\",\n  \"results\": [\n    {\n      \"id\": \"78992.5658d7\",\n      \"logo_url\": \"https://www.xing.com/imagecache/public/scaled_original_image/eyJ1dWlkIjoiZTQ3ODJkYzUtYmI3ZS00YTk4LWJhZTItZTdjMmE3OGQ4YmY0IiwiYXBwX2NvbnRleHQiOiJlbnRpdHktcGFn...\",\n      \"name\": \"HAMBURG WASSER\",\n      \"platform\": \"xing\",\n      \"rank\": 1,\n      \"section\": \"top\",\n      \"slug\": \"hamburgwasser\",\n      \"url\": \"https://www.xing.com/pages/hamburgwasser\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The internal directory action name executed for the request. |\n| `count` | The number of items returned in the results array. |\n| `platform` | The source platform identifier. |\n| `results[].id` | The unique identifier of the company directory entry. |\n| `results[].name` | The official name of the company. |\n| `results[].rank` | The ranking position of the company within the specified directory section. |\n| `results[].section` | The directory section corresponding to this record. |\n| `results[].slug` | The unique URL handle for the company page on XING. |\n| `results[].url` | The public web address of the company profile. |\n| `results[].logo_url` | The public image link to the company profile logo. |\n\n## Notes\n\n- Supported sections are top (default), industries, most_visited, and city_top.\n- The limit parameter must be an integer of 1 or greater and only trims the available response without fetching additional pages.\n- Results from the city_top section do not contain slug or url values.\n\n## Pricing\n\n$0.017084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xing/company-directory",
+  "created_at": "2026-12-27T08:19:11.856Z"
+}

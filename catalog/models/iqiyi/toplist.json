@@ -1,0 +1,73 @@
+{
+  "name": "iqiyi/toplist",
+  "display_name": "iQIYI Popularity Rankings",
+  "type": "api",
+  "vendor": "iQIYI",
+  "vendor_slug": "iqiyi",
+  "description": "List ranked video titles from the iQIYI live popularity chart based on category and row count.",
+  "tags": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/iqiyi/toplist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 50). Billed per block of 50 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "all (default) for the overall chart, or movie, tv_series, documentary, animation, variety_shows or kids."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.054 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 50) * 1.0)) / 50.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.054,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.054
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.054
+      }
+    ]
+  },
+  "readme": "# iQIYI Popularity Rankings API\n\nThis endpoint returns real-time popularity rankings for video content on iQIYI, including title metadata, rank positions, and heat scores. Users can filter by content categories such as movies or TV series and specify a row limit up to 50.\n\n## Use cases\n\n- Track trending Chinese drama and variety show rankings over time.\n- Compare popularity scores across different media categories on iQIYI.\n- Populate external entertainment dashboards with current top-charting streaming titles.\n- Analyze audience engagement metrics such as danmaku and discussion activity for leading programs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/iqiyi/toplist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | all (default) for the overall chart, or movie, tv_series, documentary, animation, variety_shows or kids. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 50). Billed per block of 50 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"toplist\",\n  \"count\": 25,\n  \"platform\": \"iqiyi\",\n  \"results\": [\n    {\n      \"album_id\": \"2832146796149801\",\n      \"danmaku_text\": \"超100万条弹幕\",\n      \"description\": \"冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到...\",\n      \"discussion_text\": \"超50万讨论\",\n      \"heat_count\": 8614,\n      \"highlight\": \"辩非胜负 诉为人心\",\n      \"id\": \"5075002510159700\",\n      \"image_url\": \"https://pic6.iqiyipic.com/image/20261214/c3/5f/a_100598193_m_601_m7.jpg\",\n      \"platform\": \"iqiyi\",\n      \"rank\": 1,\n      \"tags_text\": \"电视剧 / 2026 / 罪案 犯罪 / 王阳 孙千\",\n      \"title\": \"心诉\",\n      \"url\": \"https://www.iqiyi.com/v_1f4nyu05vso.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of titles returned in the response. |\n| `results[].rank` | Numerical position of the title on the popularity chart. |\n| `results[].title` | Name of the video or series. |\n| `results[].heat_count` | Platform engagement index score representing popularity rather than raw views. |\n| `results[].album_id` | Identifier for the video album. |\n| `results[].danmaku_text` | Text summary of viewer on-screen comment volume. |\n| `results[].discussion_text` | Text summary of user comment and discussion counts. |\n| `results[].tags_text` | Category tags covering media type, release year, genres, and cast members. |\n| `results[].url` | Direct web address to the video page on iQIYI. |\n\n## Notes\n\n- The category parameter accepts all, movie, tv_series, documentary, animation, variety_shows, or kids.\n- The limit parameter accepts integer values from 1 to 50 and defaults to 50.\n- The heat_count value reflects an internal platform score rather than unique view numbers.\n\n## Pricing\n\n$0.054 per block of 50 rows: the default 50 rows cost $0.054, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/iqiyi/toplist",
+  "created_at": "2026-12-27T08:54:11.315Z"
+}

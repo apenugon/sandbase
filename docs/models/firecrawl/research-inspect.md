@@ -1,0 +1,146 @@
+# Firecrawl Research Inspect API: pricing, parameters and code examples
+
+`firecrawl/research-inspect` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/firecrawl.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=firecrawl%2Fresearch-inspect#inspect)
+
+**Price:** about $0.001 per call · **Modes:** sync
+
+Read a paper's metadata and abstract without retrieving full text.
+
+## Pricing
+
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "firecrawl/research-inspect", "paperId": "arxiv:1706.03762"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('firecrawl/research-inspect', {'paperId': 'arxiv:1706.03762'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("firecrawl/research-inspect", {
+  "paperId": "arxiv:1706.03762"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "firecrawl/research-inspect", sandbase.Params{
+	"paperId": "arxiv:1706.03762",
+})
+```
+
+Same call via the path form: `POST /v1/api/firecrawl/research-inspect` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `paperId` | string | yes | Indexed paperId returned by search. web: IDs cannot be inspected or read.  |
+
+## Details
+
+The Firecrawl Research Inspect API returns canonical metadata and the abstract for an indexed research paper without fetching the full document text. It requires a single paper identifier, such as an arXiv ID or internal ID obtained from search results.
+
+### Use cases
+
+- Displaying paper summaries, publication dates, and author lists in an academic search dashboard.
+- Verifying a paper's category classifications before categorizing it in an internal library.
+- Previewing paper abstracts before deciding whether to extract full article contents.
+- Looking up canonical external identifiers, such as arXiv IDs, using an internal indexed paper ID.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/firecrawl/research-inspect" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"paperId": "arxiv:1706.03762"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `paperId` | string | Yes | Indexed paperId returned by search. web: IDs cannot be inspected or read. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "paper": {
+    "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best perfo...",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+    "categories": [
+      "cs.CL"
+    ],
+    "createdDate": "2017-06-12",
+    "ids": {
+      "arxiv": [
+        "1706.03762"
+      ]
+    },
+    "paperId": "8319239866974784291",
+    "title": "Attention Is All You Need",
+    "updateDate": "2023-08-03"
+  },
+  "success": true
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `paper.paperId` | The unique internal identifier assigned to the indexed paper. |
+| `paper.title` | The title of the academic paper. |
+| `paper.abstract` | The text of the paper's abstract. |
+| `paper.authors` | A comma-separated string listing the authors of the paper. |
+| `paper.categories[]` | Subject category codes assigned to the paper, such as arXiv classification tags. |
+| `paper.createdDate` | The initial publication date of the paper in YYYY-MM-DD format. |
+| `paper.updateDate` | The date when the paper record was last modified in YYYY-MM-DD format. |
+| `paper.ids.arxiv[]` | The external arXiv accession identifiers associated with the paper. |
+| `success` | A boolean indicating whether the metadata lookup completed successfully. |
+
+### Notes
+
+- The paperId parameter accepts indexed paper IDs or prefixed external IDs (such as arxiv:1706.03762), but IDs with the web: prefix cannot be inspected.
+- Use [firecrawl/research-search](/apis/firecrawl/research-search) to find valid paper IDs based on keyword queries.
+- If you need the full body text instead of just the abstract and metadata, use [firecrawl/research-read](/apis/firecrawl/research-read).
+- Data comes from Firecrawl Research and is returned as the source publishes it.
+
+### Pricing
+
+$0.001 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/firecrawl/research-inspect.json`](../../../catalog/models/firecrawl/research-inspect.json) · Store page: https://www.sandbase.ai/model/firecrawl/research-inspect

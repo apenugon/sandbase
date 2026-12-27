@@ -1,9 +1,14 @@
-# Twitch API: 3 endpoints with pricing and code examples
+# Twitch API: 8 endpoints with pricing and code examples
 
-Call 3 Twitch endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 8 Twitch endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`twitch/get-clip`](../models/twitch/get-clip.md) | When you have a clip slug from list_channel_clips or a pasted twitch.tv/<login>/clip/<slug> or clips.twitch.tv/<slug> URL. | about $0.01 per call |
+| [`twitch/get-video`](../models/twitch/get-video.md) | When you have a video id or a twitch.tv/videos/<id> URL and need its metadata and timeline before fetching playback. | about $0.01 per call |
+| [`twitch/get-video-chat`](../models/twitch/get-video-chat.md) | To read what chat said at a moment of an archived broadcast, or to walk the whole replay offset by offset. | about $0.01 per call |
+| [`twitch/list-channel-clips`](../models/twitch/list-channel-clips.md) | To find notable moments of a channel; chain slug into get_clip for playable MP4 URLs. | about $0.01 per call |
+| [`twitch/list-channel-videos`](../models/twitch/list-channel-videos.md) | Start here for "what did this channel stream and when": pass a login (or a twitch.tv/<login>/videos URL) and chain the returned ids into… | about $0.01 per call |
 | [`twitch/live-streams`](../models/twitch/live-streams.md) | Get currently live streams, optionally filtered by game/category. Returns streams sorted by relevance or viewer count with broadcaster… | $0.03 per call |
 | [`twitch/search-streamers`](../models/twitch/search-streamers.md) | Search for Twitch channels/streamers by query. Returns matching channels with live status, follower counts, and current stream info.… | $0.03 per call |
 | [`twitch/streamer-profile`](../models/twitch/streamer-profile.md) | Get detailed profile information for a Twitch streamer including followers, description, partner status, social links, and current live… | $0.03 per call |
@@ -13,7 +18,7 @@ Call 3 Twitch endpoints through SandBase with one API key: no separate account, 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "twitch/live-streams"}'
+  -d '{"model": "twitch/get-clip"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

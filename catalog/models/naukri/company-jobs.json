@@ -1,0 +1,94 @@
+{
+  "name": "naukri/company-jobs",
+  "display_name": "Naukri Company Jobs",
+  "type": "api",
+  "vendor": "Naukri",
+  "vendor_slug": "naukri",
+  "description": "List active job listings from a specific employer profile on Naukri or Naukrigulf using the company URL.",
+  "tags": [
+    "api",
+    "naukri",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "naukri",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naukri/company-jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.naukri.com/cognizant-overview-4156?tab=jobs",
+        "description": "Specifies the full company page URL on Naukri or Naukrigulf for company_jobs. Automatically appends tab=jobs if no tab query parameter is present while preserving existing tab parameters; provide direct job page links to avoid landing on non-job sections."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Sets job listing sorting in company_jobs to newest or relevance. Standard search actions are restricted to relevance sorting."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "date_range": {
+        "type": "string",
+        "description": "Filters job publishing dates for company_jobs using any_time, last_24_hours, last_7_days, last_30_days, or last_90_days. These filters are not supported on standard search actions."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.01042
+      }
+    ]
+  },
+  "readme": "# Naukri Company Jobs API\n\nThis endpoint returns job postings listed under an employer's profile on Naukri or Naukrigulf. It requires the company page URL, with optional parameters to filter by posting date, sort by recency or relevance, and adjust page limits. Each response provides job titles, locations, required experience, skill tags, and vacancy figures.\n\n## Use cases\n\n- Track open positions at target enterprises for competitive recruitment intelligence.\n- Aggregate technology requirements from job listings to monitor corporate tool adoption.\n- Monitor employer vacancy counts to evaluate corporate expansion across regions.\n- Collect direct job links and requirements to populate candidate matching pipelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naukri/company-jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.naukri.com/cognizant-overview-4156?tab=jobs\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full company page URL on Naukri or Naukrigulf for company_jobs. Automatically appends tab=jobs if no tab query parameter is present while preserving existing tab parameters; provide direct job page links to avoid landing on non-job sections. |\n| `date_range` | string | No | Filters job publishing dates for company_jobs using any_time, last_24_hours, last_7_days, last_30_days, or last_90_days. These filters are not supported on standard search actions. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Sets job listing sorting in company_jobs to newest or relevance. Standard search actions are restricted to relevance sorting. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company_jobs\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.7pvaTV1qLTp33EAbo0MmcvwOIqRyGzhur3c4rtEzFnsV0vbQPtEzP_eJmSwAk3JmJsKgiUwWT5v0YivmqfELi4qX0hiGtthwOD8NNUZYmlg-8aqgwSs7Ik6ZOpqUX2M-BRwadlhdUW5HZICt-yqlZpQk8...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"naukri\",\n  \"results\": [\n    {\n      \"apply_count\": 13,\n      \"company_name\": \"Capgemini\",\n      \"company_url\": \"https://www.naukri.com/capgemini-overview-1288\",\n      \"currency\": \"INR\",\n      \"employment_type\": \"Full Time, Permanent\",\n      \"experience\": \"10-20 Yrs\",\n      \"functional_area\": \"Consulting\",\n      \"id\": \"181126021430\",\n      \"industry\": \"IT Services & Consulting\",\n      \"job_role\": \"Functional Consultant\",\n      \"location\": \"Pune, Bengaluru, Mumbai (All Areas)\",\n      \"platform\": \"naukri\",\n      \"posted_at\": \"2026-12-25T22:15:55+00:00\",\n      \"salary\": \"Not Disclosed\",\n      \"skills\": [\n        \"SAP Customer Service\"\n      ],\n      \"text\": \"4-6 years experience in SAP SD with expertise in SAP CS and integration with MM, FI modules|Configure and support SAP SD and CS modules, handle Order-to-Cash...\",\n      \"title\": \"Sap Sd Cs Functional Consultant\",\n      \"url\": \"https://www.naukri.com/job-listings-sap-sd-cs-functional-consultant-capgemini-pune-bengaluru-mumbai-all-areas-10-to-20-years-181126021430\",\n      \"vacancy\": 5,\n      \"view_count\": 2576,\n      \"work_mode\": \"Hybrid\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Job title for the opening. |\n| `results[].company_name` | Name of the hiring organization. |\n| `results[].location` | Cities and regions where the position is located. |\n| `results[].experience` | Required range of work experience for the role. |\n| `results[].skills[]` | Key technical and functional skills tagged for the opening. |\n| `results[].posted_at` | Timestamp indicating when the job was posted. |\n| `results[].work_mode` | Workplace arrangement type, such as Hybrid or Work from office. |\n| `results[].vacancy` | Number of open positions for the specific role. |\n| `next_page_token` | Token to supply in subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Provide a full Naukri or Naukrigulf company profile URL; tab=jobs is appended automatically if omitted.\n- Pagination uses next_page_token supplied via page_token with other parameters held constant, and each token remains valid for 24 hours.\n- Optional date filtering accepts any_time, last_24_hours, last_7_days, last_30_days, or last_90_days.\n- The limit parameter controls the number of results returned per request, accepting integers from 1 to 100 with a default of 20.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naukri/company-jobs",
+  "created_at": "2026-12-27T08:21:33.761Z"
+}

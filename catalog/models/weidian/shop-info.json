@@ -1,0 +1,58 @@
+{
+  "name": "weidian/shop-info",
+  "display_name": "Weidian Shop Profile Details",
+  "type": "api",
+  "vendor": "Weidian",
+  "vendor_slug": "weidian",
+  "description": "Get public profile details for a Weidian shop using its numeric shop ID or store URL, including store metadata, notices, and buyer tags.",
+  "tags": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weidian/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "shop_id": {
+        "type": "string",
+        "description": "Shop number, such as 1291401858, or the shop's weidian.com link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Weidian Shop Profile Details API\n\nThis endpoint returns public profile data for a specific Weidian merchant store. It provides store names, avatar images, banner URLs, shop notices, geographic locations, registration dates, and buyer-submitted tags. Requests require a Weidian shop ID or direct store link.\n\n## Use cases\n\n- Verify merchant identity and registration history before partnering with a vendor.\n- Aggregate customer reputation tags and sentiment summaries for e-commerce sellers.\n- Extract merchant notices and policy text for platform compliance monitoring.\n- Track store branding assets such as logos and banner covers over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weidian/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"1291401858\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | Shop number, such as 1291401858, or the shop's weidian.com link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"weidian\",\n  \"results\": {\n    \"avatar_url\": \"https://si.geilicdn.com/bj-wd-1291401858-1534833874550-1154808673_250_250.jpg?w=250&h=250\",\n    \"collected_at\": \"2026-12-27T16:47:08+08:00\",\n    \"cover_url\": \"https://si.geilicdn.com/bj-wd-1291401858-1536130326959-990620630_640_320.jpg?w=640&h=330&cp=1\",\n    \"created_at\": \"2018-05-07T17:53:54+08:00\",\n    \"credit_level\": \"微店等级评分\",\n    \"location\": \"中国-浙江-杭州\",\n    \"name\": \"DEER鹿 外贸家居\",\n    \"notice\": \"小店为方便代理下单店铺。和专柜不同随意退，非质量问题不作退换。质量问题请在第一时间联系客服（纯原尾单，微小瑕疵不作为质量问题）！\",\n    \"platform\": \"weidian\",\n    \"seller_id\": \"1291401858\",\n    \"shop_id\": \"1291401858\",\n    \"tags\": [\n      {\n        \"count\": 127,\n        \"tag\": \"值得信赖\"\n      }\n    ],\n    \"url\": \"https://weidian.com/?userid=1291401858\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The public display name of the shop. |\n| `results.shop_id` | The unique numeric identifier of the shop. |\n| `results.created_at` | The timestamp indicating when the shop opened. |\n| `results.location` | The geographic region or city where the merchant is registered. |\n| `results.notice` | The public announcement or return policy text provided by the shop owner. |\n| `results.avatar_url` | The direct URL to the shop logo or avatar image. |\n| `results.cover_url` | The direct URL to the shop banner or cover image. |\n| `results.tags[].tag` | The text label of a buyer review tag assigned to the store. |\n| `results.tags[].count` | The total number of buyers who selected the associated tag. |\n\n## Notes\n\n- Accepts either a numeric shop ID or a complete weidian.com store link as the shop_id parameter.\n- Timestamps use ISO 8601 formatting and include timezone offsets.\n- Buyer tags list aggregated positive reputation feedback alongside their count totals.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weidian/shop-info",
+  "created_at": "2026-12-27T08:17:54.774Z"
+}

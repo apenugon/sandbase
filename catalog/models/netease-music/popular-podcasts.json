@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/popular-podcasts",
+  "display_name": "NetEase Cloud Music Popular Podcasts",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List popular podcasts on NetEase Cloud Music, including host details, category tags, episode counts, and play statistics.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/popular-podcasts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Popular Podcasts API\n\nRetrieve ranked popular podcasts from NetEase Cloud Music along with host profiles and performance metrics. The endpoint accepts an optional pagination token to browse through multiple pages of results.\n\n## Use cases\n\n- Track trending podcast shows and their ranking movements over time.\n- Identify top podcast hosts across categories such as music and talk shows.\n- Monitor bookmark counts and total plays for audio market research.\n- Discover audio programs to populate podcast recommendation feeds.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/popular-podcasts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"popular_podcasts\",\n  \"count\": 29,\n  \"next_page_token\": \"pt1.XS31S8OvP310G9XTrxW0vyoXJzwN8ib_NIx1E3eAzbS3dlOI84fHLG1fcxd7JIT1NFAVeqjI5UbJOGkTdBtSrYAHrQu-lgEfFwHUcQgyfyILLpdd1IsQewPk--UDvCa49b4oZQ8jubIwa61CWNCsCCIUx...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"bookmark_count\": 243092,\n      \"category_id\": \"2001\",\n      \"category_name\": \"创作翻唱\",\n      \"collected_at\": \"2026-12-27T09:05:29+00:00\",\n      \"cover_url\": \"https://p2.music.126.net/Dk8SWIUBmiiutKNK3rXRYw==/109951163773467863.jpg\",\n      \"created_at\": \"2019-01-05T05:08:03+00:00\",\n      \"creator_id\": \"426366432\",\n      \"creator_name\": \"四十只烤翅\",\n      \"description\": \"四合院现场，粗粝而动人\",\n      \"episode_count\": 33,\n      \"id\": \"792544462\",\n      \"is_paid\": false,\n      \"platform\": \"netease_music\",\n      \"play_count\": 187599280,\n      \"rank\": 1,\n      \"title\": \"四只烤翅\",\n      \"url\": \"https://music.163.com/#/djradio?id=792544462\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the podcast. |\n| `results[].title` | The title of the podcast show. |\n| `results[].rank` | The current position on the popularity leaderboard. |\n| `results[].creator_name` | The display name of the podcast host or channel owner. |\n| `results[].category_name` | The genre or category name assigned to the podcast. |\n| `results[].play_count` | The total number of times episodes from this podcast have been played. |\n| `results[].bookmark_count` | The total number of subscribers who bookmarked the podcast. |\n| `results[].episode_count` | The total number of episodes available in the podcast. |\n| `next_page_token` | The cursor string used to request the subsequent page of podcasts. |\n\n## Notes\n\n- Leave out page_token on the initial request to fetch the first page.\n- Supply next_page_token from the previous response as page_token to fetch the next page.\n- Each page returns up to roughly 30 podcast entries.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/popular-podcasts",
+  "created_at": "2026-12-27T09:00:08.291Z"
+}

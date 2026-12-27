@@ -1,0 +1,72 @@
+{
+  "name": "keeta/restaurants",
+  "display_name": "Keeta Delivery Restaurants",
+  "type": "api",
+  "vendor": "Keeta",
+  "vendor_slug": "keeta",
+  "description": "List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center.",
+  "tags": [
+    "api",
+    "keeta",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "keeta",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/keeta/restaurants"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "lat": {
+        "type": "string",
+        "description": "Latitude of the delivery address, together with lng. Leave both out for the center of the region's main city."
+      },
+      "lng": {
+        "type": "string",
+        "description": "Longitude of the delivery address, together with lat."
+      },
+      "region": {
+        "type": "string",
+        "description": "Where: hk Hong Kong (default), sa Saudi Arabia, ae United Arab Emirates, qa Qatar, kw Kuwait or bh Bahrain."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language of names and labels, such as en or zh-HK; zh-HK in Hong Kong and en elsewhere when left out."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Keeta Delivery Restaurants API\n\nThis endpoint lists merchants providing delivery services on Keeta, complete with delivery fees, estimated arrival times, distance, ratings, and promotional offers. It accepts optional latitude and longitude coordinates or defaults to the center of the selected region's main city. Results return in pages of 18 items using cursor tokens.\n\n## Use cases\n\n- Compare delivery fees and estimated arrival times for merchants near specific coordinates.\n- Track active merchant discounts and delivery fee promotions across target neighborhoods.\n- Catalog cuisine categories and merchant ratings available in different regional markets.\n- Analyze restaurant density and price level distributions across supported cities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/keeta/restaurants\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `language` | string | No | Language of names and labels, such as en or zh-HK; zh-HK in Hong Kong and en elsewhere when left out. |\n| `lat` | string | No | Latitude of the delivery address, together with lng. Leave both out for the center of the region's main city. |\n| `lng` | string | No | Longitude of the delivery address, together with lat. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `region` | string | No | Where: hk Hong Kong (default), sa Saudi Arabia, ae United Arab Emirates, qa Qatar, kw Kuwait or bh Bahrain. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"restaurants\",\n  \"count\": 18,\n  \"next_page_token\": \"pt1.Xdxun_jjJ3A7nMKvK-YLpO1JF_-MFncZr4k1YvbGEZtyF0oU-QcrxhYbRv3Kal1k4ZEGfFolyKpWU45-FeDNVxRKosa5h59fwZv7yUL55NYl6afpY7kPUjfVwLaHolcj6aX_WLapRDeIFQH3cvJlQOcuW...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"keeta\",\n  \"results\": [\n    {\n      \"brand_id\": \"1109\",\n      \"category\": \"粉麵\",\n      \"city_id\": \"810001\",\n      \"currency\": \"HKD\",\n      \"delivery_fee\": 10,\n      \"delivery_time\": \"20 min\",\n      \"distance\": \"0.7 km\",\n      \"image_url\": \"https://img-ap-hongkong.mykeeta.net/sailorfempcpublic/9c8a8bdc5b8338909de73b4ab026796b285361.jpg\",\n      \"is_quick_delivery\": false,\n      \"name\": \"田記碧街【Ricky帶路🏆🐮馳名牛腩🥇 魚蛋🐟】\",\n      \"original_delivery_fee\": 25,\n      \"parent_category\": \"快餐小食\",\n      \"platform\": \"keeta\",\n      \"price_level\": \"$$\",\n      \"promotion\": \"即減運費$15\",\n      \"rating\": 4.8,\n      \"rating_scale\": 5,\n      \"region\": \"HK\",\n      \"shop_id\": \"389138\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].shop_id` | Unique identifier for the merchant on the platform. |\n| `results[].name` | Display name of the restaurant or store. |\n| `results[].category` | Specific cuisine or item category assigned to the merchant. |\n| `results[].delivery_fee` | Current delivery fee amount in the local currency. |\n| `results[].delivery_time` | Estimated duration for delivery to the target location. |\n| `results[].distance` | Distance between the target location and the merchant. |\n| `results[].rating` | Customer rating score on a 5-point scale. |\n| `results[].price_level` | Relative price tier of the merchant indicated by dollar signs. |\n| `results[].promotion` | Promotional offers and delivery discounts currently active for the store. |\n| `next_page_token` | Opaque token to pass into page_token for retrieving the next page of results. |\n\n## Notes\n\n- Omit lat and lng to target the center of the region's primary city, or supply both together for a custom coordinate.\n- Supported regions include hk for Hong Kong, sa for Saudi Arabia, ae for the UAE, qa for Qatar, kw for Kuwait, and bh for Bahrain.\n- Responses return 18 records per page; pass next_page_token into page_token on the next request while keeping all other parameters identical.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/keeta/restaurants",
+  "created_at": "2026-12-27T08:06:45.841Z"
+}

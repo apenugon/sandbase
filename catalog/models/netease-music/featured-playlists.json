@@ -1,0 +1,60 @@
+{
+  "name": "netease-music/featured-playlists",
+  "display_name": "NetEase Cloud Music Featured Playlists",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List editor-curated playlists from NetEase Cloud Music for all music or filtered by category.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/featured-playlists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "category": {
+        "type": "string",
+        "description": "Tag, written in Chinese as on NetEase Cloud Music; playlist_tags lists them all. Leave it out for all music."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Featured Playlists API\n\nThis endpoint returns high-quality playlists selected by platform editors, complete with curator details, play counts, bookmark totals, and tags. Requests can retrieve all genres or filter by a single Chinese category name. Responses deliver 20 playlists per page using token-based pagination.\n\n## Use cases\n\n- Discover editor-endorsed playlists across specific music styles and genres.\n- Track engagement metrics like play counts and bookmarks for popular music collections.\n- Display curated music recommendations and cover art in third-party applications.\n- Analyze common tags and track quantities among top-ranked community playlists.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/featured-playlists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Tag, written in Chinese as on NetEase Cloud Music; playlist_tags lists them all. Leave it out for all music. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"featured_playlists\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Q1dTIFW5G_C0QgbrB-rn_1yvtRb4UM2oc2PTEgKZnNq-rES2Dz6aJi9ROMNaWi2G1bzzPT-C0ySISQO0yH5qq3LFZVYydR57LUJ05aIlBStPqasONcvxZJ49da3n_95Y3Po-3HY9BGbd7gFQkWWVyBJ6n...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"bookmark_count\": 81792,\n      \"collected_at\": \"2026-12-27T09:05:16+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/3DUsQdgYRUwlxzVrd11DIg==/109951165850294731.jpg\",\n      \"creator_id\": \"1650191296\",\n      \"creator_name\": \"蜜糖男孩\",\n      \"description\": \"节奏布鲁斯（英语：Rhythm and Blues，简称：R&B或RnB，或作节奏蓝调 ），又称节奏怨曲，起源于20世纪40年代的非裔美国人社区。这个音乐术语最早由公告牌杂志（Billboard）于1940年代末提出。\\n\\n在近70年的发展里，它不断与各音乐元素交流融合，进而演变成当今乐坛最潮流的模样。\\n\\n不知道从...\",\n      \"id\": \"2936255937\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 10856873,\n      \"rank\": 1,\n      \"tags\": [\n        \"欧美\"\n      ],\n      \"title\": \"倾吐隐秘情绪｜百位R&B歌手精选\",\n      \"track_count\": 300,\n      \"updated_at\": \"2026-10-16T08:04:38+00:00\",\n      \"url\": \"https://music.163.com/#/playlist?id=2936255937\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token passed into page_token on the next request to fetch the subsequent page. |\n| `results[].id` | Unique identifier of the playlist. |\n| `results[].title` | Title of the playlist. |\n| `results[].creator_name` | Display name of the playlist curator. |\n| `results[].play_count` | Total lifetime plays accumulated by the playlist. |\n| `results[].bookmark_count` | Total number of user favorites or saves for the playlist. |\n| `results[].track_count` | Number of songs contained in the playlist. |\n| `results[].tags[]` | Category and genre labels assigned to the playlist. |\n| `results[].cover_url` | URL for the playlist cover image. |\n\n## Notes\n\n- Specify the category parameter in Chinese as labeled on NetEase Cloud Music, or omit it to browse all music.\n- Each call returns 20 results per page.\n- Provide next_page_token as page_token on the next call to fetch subsequent items with identical filters.\n- The last page of results omits next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/featured-playlists",
+  "created_at": "2026-12-27T08:59:50.856Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "zhuanzhuan/model-reviews",
+  "display_name": "Zhuanzhuan Model Buyer Reviews",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Get buyer reviews and satisfaction ratings for a specific product model on Zhuanzhuan by model ID.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/model-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_id"
+    ],
+    "properties": {
+      "model_id": {
+        "type": "string",
+        "example": "129387",
+        "description": "A model ID such as 129387 (iPhone 15), from the model_id on recycle_models, search or item_detail rows. The id on model rows of categories works too."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Model Buyer Reviews API\n\nThis endpoint returns buyer reviews, numerical ratings, sentiment flags, and detailed service breakdown scores for a specific device model. It requires a model_id and optionally accepts a category_id. Results include user feedback, associated product titles, review tags, and pagination tokens.\n\n## Use cases\n\n- Evaluate customer satisfaction and common condition complaints for specific second-hand phone models.\n- Track sentiment and quality feedback on refurbished devices across different hardware specifications.\n- Analyze logistics and product description accuracy scores across models.\n- Aggregate authentic user photos and feedback tags for market research on used electronics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/model-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model_id\": \"129387\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `model_id` | string | Yes | A model ID such as 129387 (iPhone 15), from the model_id on recycle_models, search or item_detail rows. The id on model rows of categories works too. |\n| `category_id` | string | No | A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models. |\n| `page_token` | string | No | Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"model_reviews\",\n  \"count\": 23,\n  \"next_page_token\": \"pt1.nTRGLCn45Dgu_KSIrTNIo05obkwvIBSLK10Sa2IXm9s_VgW--hoyMQJN7HRvgqlKMm-kYThtA258r3JfpXp3FWx0-eZaxEiFDzRSOY6ERQYPevQsDdQrE6JcKS6jG7-TShpmGYTNODoEwo2p9HUinhctU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://pic5.zhuanstatic.com/zhuanzh/b10bb2e0-7edf-4d0b-b7f9-c2b21637eece.png\",\n      \"author_name\": \"靓**8\",\n      \"collected_at\": \"2026-12-27T08:47:55+00:00\",\n      \"id\": \"1619825\",\n      \"image_urls\": [\n        \"https://pic1.zhuanstatic.com/zljb2c/46c6413d-0575-411b-b4c9-b6c49a9a740a.jpg\"\n      ],\n      \"is_positive\": true,\n      \"like_count\": 76,\n      \"model_id\": \"129387\",\n      \"model_rating_score\": 5,\n      \"platform\": \"zhuanzhuan\",\n      \"posted_at\": \"2023-11-28T00:00:00+00:00\",\n      \"product_title\": \"全新仅拆封 iPhone 15 128G 黑色\",\n      \"rank\": 1,\n      \"rating_score\": 5,\n      \"review_count_label\": \"1.04W+\",\n      \"score_detail\": [\n        {\n          \"name\": \"物流\",\n          \"score\": 5\n        }\n      ],\n      \"tags\": [\n        \"堪比新机\"\n      ],\n      \"text\": \"非常不错\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of review items returned in the current response page. |\n| `next_page_token` | The cursor string to pass in the next request to fetch the subsequent page of reviews. |\n| `pagination.has_more` | Indicates whether more pages of reviews are available to query. |\n| `results[].id` | The unique identifier of the review record. |\n| `results[].product_title` | The title and configuration of the specific product item reviewed by the buyer. |\n| `results[].is_positive` | Boolean flag indicating whether the review is classified as positive. |\n| `results[].score_detail[].name` | The label for the specific rating dimension, such as logistics, description, or service. |\n| `results[].score_detail[].score` | The numerical rating assigned to a specific service or transaction dimension. |\n| `results[].review_count_label` | The total review count label for the model, which includes unwritten default ratings. |\n\n## Notes\n\n- The first page returns 23 reviews, while subsequent pages return approximately 20 reviews.\n- To retrieve the next page, pass the next_page_token value into the page_token parameter unchanged.\n- Invalid model IDs or models with no written reviews return an empty results list.\n- The total count in review_count_label includes default ratings without text, meaning paginated results will end before reaching that total.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/model-reviews",
+  "created_at": "2026-12-27T08:21:32.445Z"
+}

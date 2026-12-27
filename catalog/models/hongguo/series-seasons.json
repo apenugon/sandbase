@@ -1,0 +1,62 @@
+{
+  "name": "hongguo/series-seasons",
+  "display_name": "Hongguo Short Drama Series Seasons",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List all available seasons of a Hongguo short drama series ordered by season number using any season ID or series link.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/series-seasons"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Any season of the series: its series ID (a long digit string, the id on search and toplist rows) or a series link such as https://hongguoduanju.com/detail?series_id=<ID>."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Series Seasons API\n\nThis endpoint returns the complete list of released seasons associated with a Hongguo short drama franchise. It accepts a series ID, web URL, or mobile share link from any single season within the series. Each entry includes metadata, platform heat scores, ratings, engagement counts, and completion status.\n\n## Use cases\n\n- Navigate through all sequential releases of a multi-season short drama.\n- Track engagement score trends and ratings across subsequent seasons of a title.\n- Catalog episode counts and descriptions across an entire franchise archive.\n- Identify whether a standalone drama entry belongs to an ongoing multi-season production.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/series-seasons\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"7694297771116858393\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Any season of the series: its series ID (a long digit string, the id on search and toplist rows) or a series link such as https://hongguoduanju.com/detail?series_id=<ID>. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series_seasons\",\n  \"count\": 7,\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"bookmark_count\": 1425000,\n      \"bookmark_count_estimated\": true,\n      \"collected_at\": \"2026-12-27T08:40:31+00:00\",\n      \"cover_url\": \"https://p3-reading-sign.fqnovelpic.com/novel-pic/e71f972ebc1632eaa0e037e22c070ab3~tplv-81nmtwyey9-superreso-aifit:1200:0.image?lk3s=253f70db&x-expires=180354...\",\n      \"description\": \"国公府的少年素来行事张扬，常惹出诸多风波。他头脑机敏，善于琢磨生计，机缘之下涉足酿酒行当，凭独到手艺创出名号，在市井间闯出一番局面。周旋于权贵同辈与各方势力之间，他屡屡应对各类纷争，在是非纠葛中跌撞成长，于时代浪潮里找寻属于自己的立足之道。\",\n      \"episode_count\": 691,\n      \"hot_score\": 45176140,\n      \"hot_score_label\": \"4517万热度\",\n      \"id\": \"7685711786045082648\",\n      \"is_finished\": true,\n      \"is_paid\": false,\n      \"license_no\": \"（番茄）网微剧备字（2026）第964531号\",\n      \"like_count\": 5729000,\n      \"like_count_estimated\": true,\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"rating\": 8,\n      \"rating_scale\": 10,\n      \"season_id\": \"7688244456272694296\",\n      \"season_number\": 1,\n      \"status_label\": \"全691集\",\n      \"tags\": [\n        \"古装\"\n      ],\n      \"title\": \"执掌京师书院誉满国子监\",\n      \"url\": \"https://hongguoduanju.com/detail?series_id=7685711786045082648\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique series ID for the specific season entry. |\n| `results[].season_id` | Identifier shared across all seasons belonging to the same franchise. |\n| `results[].season_number` | Sequential chronological order of the season. |\n| `results[].title` | Title of the specific season. |\n| `results[].hot_score` | Platform heat index score indicating popularity. |\n| `results[].rating` | User rating scored out of 10. |\n| `results[].episode_count` | Total count of episodes released in this season. |\n| `results[].bookmark_count_estimated` | Boolean indicating whether the bookmark count was rounded by the platform. |\n| `results[].is_finished` | Boolean flag indicating if the season has concluded. |\n\n## Notes\n\n- Accepts a series ID string, standard browser URL, or mobile app share link.\n- Results return unpaginated; series with seven or more seasons return only the first few seasons alongside the queried season.\n- Series consisting of only one season return a single item containing their own details.\n- Unreleased future seasons are excluded from the output.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/series-seasons",
+  "created_at": "2026-12-27T07:57:52.604Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "pinduoduo/category-products",
+  "display_name": "Pinduoduo Category Products",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List Pinduoduo products within a designated category, returning pricing tiers, sales metrics, and merchant details.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/category-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order: relevance (the platform's default order, used when left out), popular (best-selling first) or price_asc (lowest price after discounts first). There is no price-descending order. The finest categories of the tree ignore the sort and come in the platform's order."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page, each page counts as one call; the finest (third-level) categories of the tree have only one page."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "9975",
+        "description": "The category: an id from categories at any level (such as 9975 for food or 22311 for farm machinery parts) or from selection_categories (such as 15 for household goods, -1 for the featured picks or 1 for food). Integers only, negative ones included; an ID in neither list returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Category Products API\n\nThis endpoint retrieves paginated product listings associated with a specific category ID on Pinduoduo. Results include titles, group and single prices, available coupons, sales labels, and seller ratings. Requests require a category ID and accept optional sorting and pagination tokens.\n\n## Use cases\n\n- Track category-level pricing trends across standard, group, and single-buyer rates.\n- Monitor best-selling items and merchant performance metrics within specific niches.\n- Identify active promotional discounts and coupon availability across category catalogs.\n- Collect product and shop identifiers to feed into downstream item-detail lookups.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/category-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"9975\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | The category: an id from categories at any level (such as 9975 for food or 22311 for farm machinery parts) or from selection_categories (such as 15 for household goods, -1 for the featured picks or 1 for food). Integers only, negative ones included; an ID in neither list returns an empty result. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page, each page counts as one call; the finest (third-level) categories of the tree have only one page. |\n| `sort` | string | No | Sort order: relevance (the platform's default order, used when left out), popular (best-selling first) or price_asc (lowest price after discounts first). There is no price-descending order. The finest categories of the tree ignore the sort and come in the platform's order. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.bnXc0nejoCNSsmFl26d8SiDMxbVYQ7VsmNa7BxeXQ4AWuVX2zLdljuwis01yff7eoQCjMchp1sRKsUzm3w2hCeVqhmd4KNK1jRJWG48IkbS7TaUr301rhso5KN8XoxnIO1M5yM8U06AFkDmPK_5EnEBo5...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"6883\"\n      ],\n      \"collected_at\": \"2026-12-27T08:43:07+00:00\",\n      \"coupon_discount\": 200,\n      \"coupon_price\": 99,\n      \"currency\": \"CNY\",\n      \"desc_rating_level\": \"高\",\n      \"display_price\": 99,\n      \"display_sales_count\": 10000,\n      \"display_sales_count_estimated\": true,\n      \"has_coupon\": true,\n      \"id\": \"620417259910\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/mms-goods-image/2026-07-31/d83b44d9-c52a-4432-894b-1a53f9d8b5d4.jpeg.a.jpeg\"\n      ],\n      \"logistics_rating_level\": \"高\",\n      \"original_price\": 701,\n      \"platform\": \"pinduoduo\",\n      \"price\": 299,\n      \"rank\": 1,\n      \"sales_count_label\": \"1万+\",\n      \"service_rating_level\": \"高\",\n      \"shop_id\": \"159705831\",\n      \"shop_name\": \"官栈滋补旗舰店\",\n      \"shop_sn\": \"CgI2WRIIS0xJNU5SeWUaEMQUxQZasiXD9zEYnZhkn88iENLZtTPMSalI/iIMWJ21CuQoAjAC\",\n      \"single_buy_price\": 309,\n      \"title\": \"【新年礼盒】官栈胶原花胶即食鱼胶原蛋白营养品滋补送礼客户长辈\",\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=620417259910\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier. |\n| `results[].title` | Full display title of the product listing. |\n| `results[].price` | Group-order price shown on the platform in CNY. |\n| `results[].single_buy_price` | Price in CNY when buying the item individually without joining a group. |\n| `results[].display_price` | Final price shown after applying subsidies, discounts, and claimable coupons. |\n| `results[].has_coupon` | Indicates whether a claimable coupon is available for the listing. |\n| `results[].sales_count_label` | Raw text label displaying sales volume as displayed on the platform. |\n| `results[].shop_id` | Identifier of the merchant shop, which may be missing for items sold directly by the platform. |\n| `results[].category_ids[]` | Internal taxonomy identifiers assigned to the individual product. |\n| `next_page_token` | Cursor token passed into subsequent calls to retrieve the next page of results. |\n\n## Notes\n\n- Input category IDs must match an ID from categories or selection_categories; any other value returns an empty result.\n- Each page yields up to 20 products; pass next_page_token into page_token while keeping other parameters identical to advance.\n- Third-level leaf categories return a single page of 20 items in default platform order, ignoring the sort parameter and omitting shop attributes.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/category-products",
+  "created_at": "2026-12-27T08:33:07.319Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/huahuo/popular-goods-industry-up-list",
+  "display_name": "Bilibili Industry Commerce Creator Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "List Bilibili creators with strong commerce performance ranked by product industry. Retrieves performance metrics and rank positions based on an industry identifier.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/popular-goods-industry-up-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "x_huo_industry_id"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "title": "Page",
+        "example": 1,
+        "description": "Page."
+      },
+      "x_huo_industry_id": {
+        "type": "integer",
+        "title": "X Huo Industry Id",
+        "example": 1,
+        "description": "X huo industry id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Industry Commerce Creator Rankings API\n\nThis API returns commerce performance rankings and profile metrics for Bilibili creators in a specified product industry. Requests require an industry identifier obtained from the industry dropdown endpoint and accept an optional page number. Responses provide creator performance data alongside total count figures for pagination.\n\n## Use cases\n\n- Identify high-converting Bilibili influencers for product endorsement partnerships in specific retail sectors.\n- Evaluate commerce performance benchmarks among top-ranked content accounts within a given industry.\n- Discover emerging video talent driving sales in niche merchandise categories.\n- Monitor industry-specific influencer rankings to optimize e-commerce marketing allocations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/popular-goods-industry-up-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"x_huo_industry_id\": 1}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `x_huo_industry_id` | integer | Yes | X huo industry id. |\n| `page` | integer | No | Page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [],\n  \"page\": 1,\n  \"total\": 50\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data` | List of commerce creator records and performance metrics for the selected industry. |\n| `page` | Current page number of the returned result set. |\n| `total` | Total number of commerce creators available in the selected industry ranking. |\n\n## Notes\n\n- The x_huo_industry_id parameter is required and corresponds to a product-ranking industry ID.\n- Pagination uses the page parameter with one-based indexing.\n- The data array returns empty when no creator records match the selected industry.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/popular-goods-industry-up-list",
+  "created_at": "2026-12-27T04:18:57.696Z"
+}

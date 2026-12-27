@@ -1,0 +1,56 @@
+{
+  "name": "sspai/feed",
+  "display_name": "SSPAI Homepage Recommended Feed",
+  "type": "api",
+  "vendor": "SSPAI",
+  "vendor_slug": "sspai",
+  "description": "List recommended articles from the SSPAI front page with metadata including title, author, summary, and engagement counts. Accepts an optional pagination token to browse through older entries.",
+  "tags": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sspai/feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token for feed, search and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. feed pages hold about 10 articles and the others up to 20; each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# SSPAI Homepage Recommended Feed API\n\nThis endpoint returns front-page recommended articles from SSPAI, ordered as displayed on the site. Each entry includes metadata such as titles, URLs, summaries, author details, like counts, and comment counts. Use the optional pagination token to retrieve subsequent batches of articles.\n\n## Use cases\n\n- Monitor trending technology articles and editorial picks from the SSPAI homepage.\n- Track engagement metrics like comments and likes for front-page featured content.\n- Discover new authors and topics appearing across SSPAI recommendations.\n- Extract article URLs for retrieval through detail endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sspai/feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token for feed, search and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. feed pages hold about 10 articles and the others up to 20; each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"feed\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.w6ejD8sul9BVwSE9XX1xXk75lffJfP_BtmU2yXrAZwHUfdmGm7ienxuInua2TcuTW6pTz2tthL5p3vbRownj6N_YMs-doMe2PHLIS_iRuEGhtkzxtvwsJe79JkpnTZrQjJ2GXXuoAxcqAGbONLOXoSbpU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"sspai\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdnfile.sspai.com/article/02c1b4c9-ffb3-b89b-9fe1-bdc9abbc5d43.jpeg\",\n      \"author_name\": \"玉树芝兰\",\n      \"author_slug\": \"a5xddvxl\",\n      \"collected_at\": \"2026-12-27T08:45:23+00:00\",\n      \"comment_count\": 1,\n      \"cover_image\": \"https://cdnfile.sspai.com/2026/12/24/cd84818b646c7161bc9753f772c7f2da.png\",\n      \"id\": \"121442\",\n      \"is_free\": true,\n      \"like_count\": 4,\n      \"platform\": \"sspai\",\n      \"published_at\": \"2026-12-27T07:30:07+00:00\",\n      \"rank\": 1,\n      \"summary\": \"AI 会变成一个越来越大的乘数；而决定这道乘法最终能把你带向何方的，终究是乘号另一边的那个你自己\",\n      \"title\": \"都在劝你「睡大觉」等更强的 AI，年轻人真能躺平吗？\",\n      \"total_count\": 20705,\n      \"url\": \"https://sspai.com/post/121442\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Opaque token used as the page_token input to retrieve the next page of results. |\n| `pagination.has_more` | Boolean indicating whether additional pages of articles remain. |\n| `results[].id` | Unique numeric identifier for the article. |\n| `results[].title` | Headline of the recommended article. |\n| `results[].url` | Direct URL to view the article on SSPAI. |\n| `results[].summary` | Brief excerpt or synopsis of the article text. |\n| `results[].author_name` | Display name of the author. |\n| `results[].is_free` | Boolean flag indicating whether the article is publicly accessible or restricted to members. |\n| `results[].like_count` | Total number of likes received by the article. |\n| `results[].comment_count` | Total number of comments left on the article. |\n\n## Notes\n\n- Leave page_token empty for the first page, and supply next_page_token from the previous response for subsequent pages.\n- Each page yields approximately 10 articles in recommendation order.\n- This endpoint provides summaries and cover image links, but full body content requires fetching the specific article detail.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sspai/feed",
+  "created_at": "2026-12-27T08:08:37.55Z"
+}

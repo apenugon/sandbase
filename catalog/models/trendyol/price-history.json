@@ -1,0 +1,66 @@
+{
+  "name": "trendyol/price-history",
+  "display_name": "Trendyol Daily Price History",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "Get daily historical listed prices and discount window statistics for a Trendyol product by link or ID.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/price-history"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "listing_id": {
+        "type": "string",
+        "description": "Another seller's offer: the 32-character listing_id on a product_offers row. Leave it out for the seller the product page shows by default."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Trendyol Daily Price History API\n\nThis endpoint returns daily historical prices across an 11-, 15-, or 31-day promotional tracking window for a Trendyol item. It requires a product URL or numeric product ID, with an optional merchant listing identifier to view alternative offers. Each record reports the daily catalog price along with minimum, maximum, and latest price benchmarks.\n\n## Use cases\n\n- Track short-term discount cycles and price fluctuations across recent weeks.\n- Verify the accuracy of lowest-price promotional badges displayed on product pages.\n- Compare daily pricing trends between default featured sellers and competitor listings.\n- Detect automated price changes to time product acquisitions effectively.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/price-history\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"1180737858\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge. |\n| `listing_id` | string | No | Another seller's offer: the 32-character listing_id on a product_offers row. Leave it out for the seller the product page shows by default. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"price_history\",\n  \"count\": 15,\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"change_percent\": -10.71,\n      \"collected_at\": \"2026-12-27T08:46:15+00:00\",\n      \"currency\": \"TRY\",\n      \"date\": \"2026-12-13\",\n      \"days_count\": 15,\n      \"latest_price\": 3876.75,\n      \"listing_id\": \"f15bebc0ad64ff7f87b9085698753b6b\",\n      \"max_price\": 4341.96,\n      \"min_price\": 3876.75,\n      \"platform\": \"trendyol\",\n      \"price\": 4341.96,\n      \"product_id\": \"1180737858\",\n      \"product_title\": \"Kadın Ayarlanabilir Yazılı Deri Fermuar Kapama Siyah Çanta\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of daily price entries included in the response. |\n| `results[].date` | The calendar date for the recorded price. |\n| `results[].price` | The listed product price in Turkish lira on that date, excluding voucher and cart deductions. |\n| `results[].min_price` | The lowest listed price recorded during the tracking window. |\n| `results[].max_price` | The highest listed price recorded during the tracking window. |\n| `results[].latest_price` | The most recent listed price for the item. |\n| `results[].change_percent` | The percentage change in price across the tracking window. |\n| `results[].days_count` | The total number of days comprising the promotional history window. |\n\n## Notes\n\n- Accepts either a standard Trendyol product URL or the standalone numeric product identifier.\n- Only products currently offered below their crossed-out reference price provide a history; items without an active discount return an empty array.\n- No pagination is available; the limit parameter truncates the output array without altering the underlying window.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/price-history",
+  "created_at": "2026-12-27T08:11:24.424Z"
+}

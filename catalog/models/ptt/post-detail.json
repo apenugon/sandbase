@@ -1,0 +1,59 @@
+{
+  "name": "ptt/post-detail",
+  "display_name": "PTT Post Details and Comments",
+  "type": "api",
+  "vendor": "PTT",
+  "vendor_slug": "ptt",
+  "description": "Get the full text, interaction scores, and complete comment thread for a specific PTT post using its URL.",
+  "tags": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ptt/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html",
+        "description": "A PTT post link such as https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html, the url on post rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# PTT Post Details and Comments API\n\nThis endpoint returns the complete content, reaction metrics, and comment list from an individual PTT article. It requires a valid PTT post URL as its input parameter.\n\n## Use cases\n\n- Analyze reader sentiment across push and boo reactions on forum discussions.\n- Archive thread contents, embedded image links, and external references for historical records.\n- Measure community engagement metrics such as net push scores and comment counts.\n- Extract structured user reply sequences for topic modeling and discussion flow analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ptt/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A PTT post link such as https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html, the url on post rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"ptt\",\n  \"results\": {\n    \"arrow_count\": 50,\n    \"author_id\": \"omanorboyo\",\n    \"author_location\": \"臺灣\",\n    \"author_name\": \"omanorboyo\",\n    \"boo_count\": 23,\n    \"comment_count\": 142,\n    \"comments\": [\n      {\n        \"author_id\": \"TAKEZOU\",\n        \"floor_number\": 1,\n        \"is_creator\": false,\n        \"posted_at_label\": \"12/21 20:43\",\n        \"sentiment\": \"push\",\n        \"tag\": \"推\",\n        \"text\": \"才50%嗎 不是99%嗎\"\n      }\n    ],\n    \"community_name\": \"Stock\",\n    \"id\": \"M.1797856924.A.D53\",\n    \"image_count\": 2,\n    \"image_urls\": [\n      \"https://i.imgur.com/M1BK9mL.gif\"\n    ],\n    \"like_count\": 69,\n    \"links\": [\n      \"https://news.tvbs.com.tw/world/4068264\"\n    ],\n    \"net_push_score\": 46,\n    \"platform\": \"ptt\",\n    \"posted_at\": \"2026-12-21T12:42:02+00:00\",\n    \"posted_at_label\": \"Mon Dec 21 20:42:02 2026\",\n    \"text\": \"原文標題： 輝達晶片案越查越深！美議員形容嚴重如「胰臟癌」兩高官恐得赴國會作證\\n原文連結： https://news.tvbs.com.tw/world/4068264\\n發布時間： 2026.12.21 11:44\\n記者署名： 李庭宇\\n原文內容：\\n\\n輝達（Nvidia）先進晶片流入中國風波持續延燒，商務部長盧特尼...\",\n    \"title\": \"[新聞] 輝達晶片案越查越深！美議員形容嚴重如\",\n    \"title_category\": \"新聞\",\n    \"url\": \"https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Title of the post including board category tags. |\n| `results.text` | Complete body text of the forum post. |\n| `results.net_push_score` | Calculated score representing total pushes minus total boos. |\n| `results.image_urls[]` | Direct link to an image found within the post or thread. |\n| `results.comments[].floor_number` | Sequential position index of the comment within the thread. |\n| `results.comments[].author_id` | Username of the account that left the comment. |\n| `results.comments[].sentiment` | Reaction category of the comment, returned as push, boo, or arrow. |\n| `results.comments[].text` | Content text of the comment. |\n\n## Notes\n\n- The input url must be a standard PTT post link containing the board name and post identifier.\n- All comments are returned in a single response without requiring pagination.\n- If a post has no replies, comments is returned as an empty list.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ptt/post-detail",
+  "created_at": "2026-12-27T08:06:59.794Z"
+}

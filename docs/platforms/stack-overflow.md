@@ -1,0 +1,21 @@
+# Stack Overflow API: 5 endpoints with pricing and code examples
+
+Call 5 Stack Overflow endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`stackoverflow/answers`](../models/stackoverflow/answers.md) | List answers for a specific Stack Overflow or Stack Exchange question by providing its link or numeric ID. Each entry includes the… | from $0.019188 per run, depending on parameters |
+| [`stackoverflow/post-detail`](../models/stackoverflow/post-detail.md) | Get full question details from Stack Overflow or Stack Exchange sites using a question URL or ID. Returns the plain-text question body,… | from $0.001 per run, depending on parameters |
+| [`stackoverflow/profile`](../models/stackoverflow/profile.md) | Get public profile details for a Stack Overflow or Stack Exchange user using their account ID or profile link. | from $0.009 per run, depending on parameters |
+| [`stackoverflow/search`](../models/stackoverflow/search.md) | Search questions across Stack Overflow or other Stack Exchange communities using keywords and optional tag filters. Returns question… | from $0.006 per run, depending on parameters |
+| [`stackoverflow/trending`](../models/stackoverflow/trending.md) | List hot, top-voted, or recently active questions from Stack Overflow and other Stack Exchange sites, with optional tag filtering. | from $0.006 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "stackoverflow/answers", "url": "https://stackoverflow.com/questions/11227809"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -1,0 +1,53 @@
+{
+  "name": "bilibili/huahuo/popular-avid-list",
+  "display_name": "Bilibili Huahuo Video Rankings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get Huahuo commercial video rankings and engagement metrics filtered by industry category.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/popular-avid-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "title": "Page",
+        "example": 1,
+        "description": "Page."
+      },
+      "category": {
+        "type": "string",
+        "title": "Category",
+        "description": "Category."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Huahuo Video Rankings API\n\nThis endpoint returns Huahuo video leaderboard data, including playback metrics, interaction rates, creator details, and commercial cooperation options. It allows filtering rankings by specific industry categories or retrieving overall platform performance. Requests accept an optional category filter and a page number.\n\n## Use cases\n\n- Analyze top-performing commercial videos across distinct industry sectors.\n- Evaluate engagement metrics and interaction rates for trending promotional content.\n- Review creator collaboration tiers and cooperation rates for brand planning.\n- Benchmark video reach and view counts against platform leaders.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/popular-avid-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Category. |\n| `page` | integer | No | Page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": [\n    {\n      \"avid\": 117369712153855,\n      \"bv_id\": \"BV18Bam6eEBd\",\n      \"category_names\": [\n        \"数码家电\"\n      ],\n      \"comment_cnt\": 22312,\n      \"cover\": \"http://i0.hdslb.com/bfs/archive/e623ffd79089b48ea38df81d1f4e56e1a2d7904f.jpg\",\n      \"danmu_cnt\": 55265,\n      \"duration\": 670,\n      \"face\": \"https://i2.hdslb.com/bfs/face/40977967e89df40ae98b816895038f4f8fe1d5fb.jpg\",\n      \"fans_num\": 626152,\n      \"highlights_vos\": [\n        {\n          \"type\": \"is_history_hot\",\n          \"value\": 1\n        }\n      ],\n      \"interact_cnt\": 970191,\n      \"interact_rate\": 3.23,\n      \"is_collected\": 0,\n      \"like_cnt\": 640568,\n      \"log_date\": \"2026年12月26日\",\n      \"mapping_id\": 116919,\n      \"mcn_id\": 207450595,\n      \"nickname\": \"红蓝守护者\",\n      \"play_cnt\": 30029006,\n      \"price_infos\": [\n        {\n          \"cooperation_type\": 2,\n          \"cooperation_type_desc\": \"定制视频\",\n          \"creative_skill\": [],\n          \"custom_creative_skill\": \"\",\n          \"custom_include_content\": \"\",\n          \"custom_right_desc\": \"\",\n          \"discount_price\": 12500.0,\n          \"discount_rate\": 1.0,\n          \"huahuo_plus_cur_price\": 625.0,\n          \"huahuo_plus_original_price\": 625.0,\n          \"include_content\": [],\n          \"is_selected\": 0,\n          \"platform_price\": 12500.0,\n          \"price_control_status\": 1,\n          \"price_right\": []\n        }\n      ],\n      \"pub_time\": 1790938800,\n      \"state_types\": [\n        4\n      ],\n      \"title\": \"4名枪匪闯入豪宅，中国男子4秒13枪疯狂反击！\",\n      \"upper_mid\": 253468853,\n      \"upper_type\": 3,\n      \"vt\": 0\n    }\n  ],\n  \"page\": 1,\n  \"total\": 200\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].avid` | Numeric archive identifier for the video. |\n| `data[].bv_id` | Unique BV string identifier for the video. |\n| `data[].title` | Title of the ranked video. |\n| `data[].nickname` | Display name of the video creator. |\n| `data[].play_cnt` | Total view count accumulated by the video. |\n| `data[].interact_cnt` | Total engagement count including likes, comments, and interactions. |\n| `data[].price_infos[].cooperation_type_desc` | Description of the commercial cooperation format, such as custom or integrated video. |\n| `data[].price_infos[].platform_price` | Standard platform rate listed for the cooperation format. |\n| `page` | Current page number in the paginated list. |\n| `total` | Total count of ranked videos available for the selected category. |\n\n## Notes\n\n- Set the category parameter to an empty string to view rankings across all industries.\n- The page parameter uses one-based indexing.\n- Each entry includes available commercial cooperation tiers and rate configurations for the creator.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/popular-avid-list",
+  "created_at": "2026-12-27T04:18:56.292Z"
+}

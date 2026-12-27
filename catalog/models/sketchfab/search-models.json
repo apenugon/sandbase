@@ -1,0 +1,117 @@
+{
+  "name": "sketchfab/search-models",
+  "display_name": "Sketchfab Search Models",
+  "type": "api",
+  "vendor": "Sketchfab",
+  "vendor_slug": "sketchfab",
+  "description": "Find a usable 3D asset, e.g.",
+  "tags": [
+    "api",
+    "sketchfab",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "sketchfab",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sketchfab/search-models"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A sketchfab.com/search?q=..., /tags/{tag} or /3d-models/categories/{slug} URL; explicit inputs override its filters."
+      },
+      "sort": {
+        "type": "string",
+        "example": "relevance",
+        "description": "Default relevance."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Tag slugs, e.g. [\"lowpoly\"]."
+      },
+      "user": {
+        "type": "string",
+        "description": "Only models by this username."
+      },
+      "count": {
+        "type": "number",
+        "example": 5,
+        "description": "Results per page, default 24."
+      },
+      "query": {
+        "type": "string",
+        "example": "chair",
+        "description": "Free text, e.g. chair."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor of the previous page."
+      },
+      "license": {
+        "type": "string",
+        "example": "by",
+        "description": "One licence slug: by (CC BY), by-sa, by-nd, by-nc, by-nc-sa, by-nc-nd, cc0, free-st, st, ed."
+      },
+      "animated": {
+        "type": "boolean",
+        "example": false,
+        "description": "Animated."
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Category slugs from list_filters, e.g. furniture-home."
+      },
+      "downloadable": {
+        "type": "boolean",
+        "example": true,
+        "description": "true: only models the author allows to download."
+      },
+      "staff_picked": {
+        "type": "boolean",
+        "example": false,
+        "description": "Staff picked."
+      },
+      "max_face_count": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum polygon (face) count, e.g. 50000 for low poly."
+      },
+      "min_face_count": {
+        "type": "number",
+        "example": 10,
+        "description": "Minimum polygon (face) count."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Sketchfab Search Models API\n\nThe Sketchfab Search Models API searches 3D models across Sketchfab using text queries, category and tag slugs, face counts, and licensing filters. It can also parse search and tag URLs directly from sketchfab.com to extract query filters. The response returns model metadata including polygon counts, ready-to-use attribution lines, creator profiles, format byte sizes, and thumbnail image links.\n\n## Use cases\n\n- Find downloadable Creative Commons 3D assets meeting a strict polygon count limit for real-time engines.\n- Retrieve preformatted license attribution text to programmatically credit 3D model creators in an application.\n- Query models created by a specific user profile or tagged with specific keywords like lowpoly.\n- Parse existing Sketchfab category or search URLs to extract matching 3D asset metadata.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sketchfab/search-models\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"count\": 5, \"downloadable\": true, \"query\": \"chair\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `animated` | boolean | No | Animated. |\n| `categories` | array<string> | No | Category slugs from list_filters, e.g. furniture-home. |\n| `count` | number | No | Results per page, default 24. |\n| `cursor` | string | No | next_cursor of the previous page. |\n| `downloadable` | boolean | No | true: only models the author allows to download. |\n| `license` | string | No | One licence slug: by (CC BY), by-sa, by-nd, by-nc, by-nc-sa, by-nc-nd, cc0, free-st, st, ed. |\n| `max_face_count` | number | No | Maximum polygon (face) count, e.g. 50000 for low poly. |\n| `min_face_count` | number | No | Minimum polygon (face) count. |\n| `query` | string | No | Free text, e.g. chair. |\n| `sort` | string | No | Default relevance. |\n| `staff_picked` | boolean | No | Staff picked. |\n| `tags` | array<string> | No | Tag slugs, e.g. [\"lowpoly\"]. |\n| `url` | string | No | A sketchfab.com/search?q=..., /tags/{tag} or /3d-models/categories/{slug} URL; explicit inputs override its filters. |\n| `user` | string | No | Only models by this username. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"next_cursor\": \"5\",\n  \"notice\": \"Metadata from the Sketchfab Data API. Model archives can only be downloaded by a signed-in Sketchfab user (OAuth Download API), so no download URL is returne...\",\n  \"observed_at_ms\": 1798333200150,\n  \"results\": [\n    {\n      \"animation_count\": 0,\n      \"attribution\": \"\\\"The Wizard's Chair\\\" (https://sketchfab.com/3d-models/9aea3b516d3e4e169710049b32282670) by SilkevdSmissen (https://sketchfab.com/SilkevdSmissen) is licensed ...\",\n      \"author\": {\n        \"display_name\": \"SilkevdSmissen\",\n        \"profile_url\": \"https://sketchfab.com/SilkevdSmissen\",\n        \"uid\": \"5a7cfd6e11d3497199e8bc4e66a0d7cb\",\n        \"username\": \"SilkevdSmissen\"\n      },\n      \"categories\": [\n        \"art-abstract\"\n      ],\n      \"comment_count\": 15,\n      \"embed_url\": \"https://sketchfab.com/models/9aea3b516d3e4e169710049b32282670/embed\",\n      \"face_count\": 999786,\n      \"formats\": [\n        {\n          \"face_count\": 999786,\n          \"format\": \"glb\",\n          \"size_bytes\": 34741352,\n          \"texture_count\": 0,\n          \"texture_max_resolution\": 0,\n          \"vertex_count\": 567902\n        }\n      ],\n      \"is_age_restricted\": false,\n      \"is_downloadable\": true,\n      \"license\": {\n        \"attribution_required\": true,\n        \"commercial_use_allowed\": false,\n        \"full_name\": \"CC Attribution-NonCommercial-NoDerivs\",\n        \"label\": \"CC Attribution-NonCommercial-NoDerivs\",\n        \"requirements\": \"Author must be credited. No commercial use. Modified versions can not be distributed.\",\n        \"slug\": \"by-nc-nd\",\n        \"uid\": \"34b725081a6a4184957efaec2cb84ed3\",\n        \"url\": \"http://creativecommons.org/licenses/by-nc-nd/4.0/\"\n      },\n      \"like_count\": 477,\n      \"name\": \"The Wizard's Chair\",\n      \"page_url\": \"https://sketchfab.com/3d-models/9aea3b516d3e4e169710049b32282670\",\n      \"published_at\": \"2020-11-03T13:58:21.718675\",\n      \"staff_picked\": true,\n      \"tags\": [\n        \"dae\"\n      ],\n      \"thumbnail\": {\n        \"height\": 576,\n        \"url\": \"https://media.sketchfab.com/models/9aea3b516d3e4e169710049b32282670/thumbnails/0d1323875aea4916af4533b6c634b720/33496399439944519081eedd1632b0fd.jpeg\",\n        \"width\": 1024\n      },\n      \"uid\": \"9aea3b516d3e4e169710049b32282670\",\n      \"vertex_count\": 499991,\n      \"view_count\": 12303\n    }\n  ],\n  \"source_url\": \"https://api.sketchfab.com/v3/search?type=models&q=chair&downloadable=true&count=5\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of model results returned in the current response page. |\n| `next_cursor` | A string token used as the cursor query parameter to retrieve the next page of results. |\n| `results[].uid` | The unique identifier string of the Sketchfab 3D model. |\n| `results[].attribution` | A preformatted attribution string containing the model title, author, and license terms. |\n| `results[].face_count` | The total polygon or face count of the base 3D model. |\n| `results[].formats[].format` | The archive format type available for the model, such as glb, gltf, or usdz. |\n| `results[].formats[].size_bytes` | The uncompressed archive file size for the specified format in bytes. |\n| `results[].license.slug` | The machine-readable license identifier, such as by, by-nc, or cc0. |\n| `results[].thumbnail.url` | The public URL to the generated thumbnail preview image. |\n| `results[].embed_url` | The Sketchfab viewer iframe embed URL for direct playback. |\n\n## Notes\n\n- Pagination is handled via next_cursor, which should be passed into the cursor parameter on subsequent requests; default page size is 24 items.\n- Passing an explicit sketchfab.com URL into the url parameter auto-populates query filters, but explicit body parameters override values found in the URL.\n- Actual model file archives require authenticated user downloads, so direct download download URLs are not provided in this search endpoint; use [sketchfab/get-model](/apis/sketchfab/get-model) to inspect specific asset details.\n- Data comes from Sketchfab and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sketchfab/search-models",
+  "created_at": "2026-12-27T00:38:49.068Z"
+}

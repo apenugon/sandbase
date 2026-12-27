@@ -1,0 +1,67 @@
+{
+  "name": "hongguo/search",
+  "display_name": "Hongguo Short Drama Search",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Search Hongguo short drama series by keyword and retrieve series metadata, heat scores, episode counts, and engagement figures. Returns 10 deduplicated series per page with pagination support.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "exact": {
+        "type": "string",
+        "description": "Pass true for exact counts at the same price; false by default. On search it adds review_count and makes like, bookmark and rating counts exact, taking about 5 to 15 seconds longer. On toplist it makes heat, bookmark, like, share and rating counts exact and adds is_finished, about 3 seconds longer. Without it those counts are the platform's rounded figures, marked with *_estimated."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "重生",
+        "description": "Search words: a series title, a theme or any keyword, up to 50 characters. On search_suggest it can be just the first characters someone has typed into the search box."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Search API\n\nThis endpoint returns short drama series from Hongguo matching a text query, with 10 results per page. Each record contains drama identifiers, synopsis, genre tags, platform heat scores, completion status, and bookmark and like metrics. Requests accept a query string, a pagination token, and an optional flag to fetch exact metric counts.\n\n## Use cases\n\n- Track trending themes and plot tropes across short drama series on Hongguo.\n- Monitor engagement metrics such as heat scores, bookmarks, and likes for specific drama titles.\n- Build searchable catalogs and discovery interfaces for Chinese short-form video dramas.\n- Analyze genre distributions and average episode counts for specific drama keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"重生\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words: a series title, a theme or any keyword, up to 50 characters. On search_suggest it can be just the first characters someone has typed into the search box. |\n| `exact` | string | No | Pass true for exact counts at the same price; false by default. On search it adds review_count and makes like, bookmark and rating counts exact, taking about 5 to 15 seconds longer. On toplist it makes heat, bookmark, like, share and rating counts exact and adds is_finished, about 3 seconds longer. Without it those counts are the platform's rounded figures, marked with *_estimated. |\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.IaR8Peiv2K319sVaiMIUhW_03o8VMCIlTRiKawq74x87_ckv2OGRW4olPIfbAMWG_LxFAC3mBZreim1_EEJOgl05U8KXB8tktX3SRnfOWpKT2N7KGmM7kTohXHFhK2aQZQV6vRNgmicpH495xsSk8Xn4Q...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"bookmark_count\": 17000,\n      \"bookmark_count_estimated\": true,\n      \"bookmark_count_label\": \"1.7万收藏\",\n      \"collected_at\": \"2026-12-27T08:40:00+00:00\",\n      \"cover_url\": \"https://p3-novel.byteimg.com/novel-pic/77f08829b884b7d153b1f801725fa0e5~tplv-shrink:640:0.image\",\n      \"created_at\": \"2026-08-10T04:05:03+00:00\",\n      \"description\": \"沈逸然前世被女友周婉清与奸夫陈昊联手骗光全部积蓄，背负贷款后绝望跳楼，临死前唯有苏念念真心奔赴、拼命挽留。一朝重生回到骗局开端，他假意顺从二人贪欲，步步设下零首付、网贷担保圈套，肆意戏耍贪婪男女，借大佬之手惩治恶人，让渣女奸夫背负千万债务。尘埃落定，他握紧默默守护自己的苏念念，用余生弥补前世亏欠\",\n      \"episode_count\": 50,\n      \"hot_score\": 20508921,\n      \"hot_score_label\": \"2050万热度\",\n      \"id\": \"7672249133020761113\",\n      \"is_finished\": true,\n      \"like_count\": 23000,\n      \"like_count_estimated\": true,\n      \"like_count_label\": \"2.3万点赞\",\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"search_total_count\": 218,\n      \"status_label\": \"全50集\",\n      \"tags\": [\n        \"爱情\"\n      ],\n      \"title\": \"重生后拿回我的一切\",\n      \"url\": \"https://hongguoduanju.com/detail?series_id=7672249133020761113\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique series identifier on the platform. |\n| `results[].title` | Title of the short drama series. |\n| `results[].hot_score` | Numeric platform heat value representing audience popularity. |\n| `results[].episode_count` | Total count of episodes available in the drama series. |\n| `results[].is_finished` | Boolean indicating whether the series has completed its release. |\n| `results[].bookmark_count` | Count of user bookmarks, which is rounded by default unless exact mode is enabled. |\n| `results[].like_count_estimated` | Boolean indicating whether the like count represents an estimated rounded figure. |\n| `results[].search_total_count` | Total number of series matched by the input keyword. |\n| `next_page_token` | Pagination token to pass as page_token in the next request. |\n\n## Notes\n\n- The keyword parameter accepts up to 50 characters; if no direct match exists, related series may appear.\n- Pass next_page_token from the response into page_token on subsequent calls to retrieve further pages of 10 items each.\n- Setting exact to true returns precise like, bookmark, rating, and review figures instead of rounded platform estimates.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/search",
+  "created_at": "2026-12-27T07:57:44.224Z"
+}

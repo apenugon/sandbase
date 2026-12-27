@@ -1,0 +1,151 @@
+# Pinduoduo Live Channel Rooms API: pricing, parameters and code examples
+
+`pinduoduo/live-ranking` · data API · Pinduoduo · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/pinduoduo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinduoduo%2Flive-ranking#inspect)
+
+**Price:** from $0.045 per run, depending on parameters · **Modes:** sync
+
+List currently active broadcast rooms on the Pinduoduo live channel with viewer metrics and shop identifiers.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.045 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.045)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "pinduoduo/live-ranking"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('pinduoduo/live-ranking', {})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("pinduoduo/live-ranking", {});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "pinduoduo/live-ranking", sandbase.Params{})
+```
+
+Same call via the path form: `POST /v1/api/pinduoduo/live-ranking` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `limit` | integer |  | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or…  |
+
+## Details
+
+This endpoint returns a real-time list of broadcast rooms appearing on the public Pinduoduo live channel. It delivers room metadata including titles, cover images, current live status, viewer statistics, and associated shop identifiers. An optional limit parameter controls the maximum number of items returned in the response.
+
+### Use cases
+
+- Monitor top-ranked merchant broadcasts on the Pinduoduo live channel.
+- Extract shop identifiers to query detailed store information.
+- Track live broadcast titles and promotional cover artwork.
+- Analyze viewer volume trends among concurrent platform streams.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/pinduoduo/live-ranking" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "live_ranking",
+  "count": 16,
+  "platform": "pinduoduo",
+  "results": [
+    {
+      "author_avatar_url": "https://t16img.yangkeduo.com/pdd_ims/img_check/v2/F3E6FF9A2BE40120200112154811880/9b9c4e9fff104b4e8610e8ed61b064ec.png",
+      "author_name": "薛博供应链",
+      "collected_at": "2026-12-27T08:42:44+00:00",
+      "cover_url": "https://commimg.pddpic.com/live-cover-image/2026-12-16/42e61eeb-c096-44a5-90ee-f2efc17efd62_1024x1536.png",
+      "id": "1103847474",
+      "is_live": true,
+      "live_room_id": "1103847474",
+      "platform": "pinduoduo",
+      "rank": 1,
+      "shop_id": "637418781",
+      "title": "羊年精品挂件！9.9一对",
+      "total_viewer_count": 7290000,
+      "total_viewer_count_estimated": true,
+      "total_viewer_count_label": "729万观看"
+    }
+  ]
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of live stream records returned in the response. |
+| `results[].live_room_id` | Unique identifier assigned to the broadcast room. |
+| `results[].title` | Title of the live broadcast stream. |
+| `results[].cover_url` | Direct URL of the broadcast cover image. |
+| `results[].is_live` | Boolean flag indicating whether the stream is actively broadcasting. |
+| `results[].author_name` | Display name of the host or shop broadcasting. |
+| `results[].shop_id` | Unique identifier of the host shop. |
+| `results[].total_viewer_count` | Numeric count of cumulative viewers for the broadcast. |
+| `results[].total_viewer_count_label` | Localized text label representing the viewer count as shown on the platform. |
+| `results[].rank` | Rank position of the live room in the channel listing. |
+
+### Notes
+
+- The channel listing is universal across all visitors and does not support filtering or personalization.
+- Pagination is not supported; each request returns a fixed batch of approximately 16 rooms.
+- Setting the limit parameter only trims the returned list and will not fetch further rooms.
+- In-stream product catalogs, replay recordings, and live video stream URLs are not provided.
+
+### Pricing
+
+$0.045 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/pinduoduo/live-ranking.json`](../../../catalog/models/pinduoduo/live-ranking.json) · Store page: https://www.sandbase.ai/model/pinduoduo/live-ranking

@@ -1,0 +1,56 @@
+{
+  "name": "pinduoduo/subsidy-products",
+  "display_name": "Pinduoduo Ten Billion Subsidy Products",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List products featured in the Pinduoduo Ten Billion Subsidy section with optional item truncation. Accepts an optional limit parameter to cap the number of returned records.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/subsidy-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Ten Billion Subsidy Products API\n\nThis endpoint returns the standardized, non-personalized product selection from the Pinduoduo Ten Billion Subsidy feed. Each entry contains item identifiers, discounted prices, category hierarchies, and remaining inventory counts. The request requires no mandatory parameters, though callers can supply a limit to restrict the total items returned.\n\n## Use cases\n\n- Track subsidised consumer goods prices over time across retail categories.\n- Monitor stock availability and displayed sales labels on prominent deals.\n- Map promotional items to an internal catalog using returned category identifiers.\n- Assess platform discount margins when original baseline prices are present.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/subsidy-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"subsidy_products\",\n  \"count\": 18,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"8172\"\n      ],\n      \"collected_at\": \"2026-12-27T08:42:40+00:00\",\n      \"currency\": \"CNY\",\n      \"id\": \"1036010436876\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/gaudit-image/2026-12-07/981d97338efe60a443f7028c0b48235e.jpeg\"\n      ],\n      \"is_on_sale\": true,\n      \"platform\": \"pinduoduo\",\n      \"price\": 10.5,\n      \"purchasable_count\": 33814,\n      \"rank\": 1,\n      \"sales_count_label\": \"已抢3.4万+件\",\n      \"title\": \"【农蔬晨】云南四季豆角蔬菜露天四季豆孕妇便宜蔬菜筋豆净重5斤\",\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=1036010436876\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier on Pinduoduo. |\n| `results[].title` | Full name of the product. |\n| `results[].price` | Subsidized price of the product in Chinese yuan. |\n| `results[].original_price` | Pre-discount price in Chinese yuan, omitted when not displayed by the platform. |\n| `results[].subsidy_amount` | Deduction amount provided by the subsidy program in Chinese yuan. |\n| `results[].purchasable_count` | Available inventory quantity remaining for order. |\n| `results[].sales_count_label` | Formatted text showing the platform-reported sales volume. |\n| `results[].category_ids[]` | Numerical category identifier ordered from top level down. |\n| `results[].is_on_sale` | Boolean flag indicating whether the item is active and available. |\n\n## Notes\n\n- This endpoint does not support pagination, sorting, or category filtering.\n- All requests receive the same public feed without personalization.\n- Setting the limit parameter only truncates the output array and never retrieves additional products beyond the default batch.\n- The fields original_price and subsidy_amount are absent for products that lack a listed pre-discount baseline.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/subsidy-products",
+  "created_at": "2026-12-27T08:33:40.898Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "xing/company",
+  "display_name": "XING Company Details",
+  "type": "api",
+  "vendor": "XING",
+  "vendor_slug": "xing",
+  "description": "Look up company profile information on XING using a company slug or URL. Returns organization metadata such as industry, employee metrics, founding year, and office locations.",
+  "tags": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xing/company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "company": {
+        "type": "string",
+        "example": "sap",
+        "description": "Accepts a company slug or full XING page URL (e.g., sap) for the XING company action. Resolution of arbitrary display names to a unique company is not guaranteed."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# XING Company Details API\n\nThis endpoint retrieves public company profile data from XING using a company slug or page link. It requires a valid organization slug or full URL as input. The returned payload contains company overview details including employee counts, descriptions, and verified website links.\n\n## Use cases\n\n- Enriching CRM accounts with verified European enterprise headcounts and headquarters locations.\n- Benchmarking competitor follower metrics and public platform summaries over time.\n- Validating vendor registration details including official websites and founding years.\n- Segmenting B2B sales prospects based on reported company size brackets and industry classifications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xing/company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"sap\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | Accepts a company slug or full XING page URL (e.g., sap) for the XING company action. Resolution of arbitrary display names to a unique company is not guaranteed. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company\",\n  \"platform\": \"xing\",\n  \"results\": {\n    \"company_size\": \"10001+ employees\",\n    \"description\": \"SAP ist einer der weltweit führenden Anbieter von Software für die Steuerung von Geschäftsprozessen und effektiven Lösungen zur Datenverarbeitung.\\nUnsere Vis...\",\n    \"employee_count\": 1047,\n    \"follower_count\": 44405,\n    \"founded_year\": 1972,\n    \"id\": \"210.d5ee28\",\n    \"industry\": \"Computer-Software\",\n    \"locations\": [\n      \"Walldorf, Deutschland\"\n    ],\n    \"logo_url\": \"https://www.xing.com/imagecache/public/scaled_original_image/eyJ1dWlkIjoiNjNkYTAxOTAtZjViYy00NTI3LWEzNzEtOWMxMWJhNDQ3MmM3IiwiYXBwX2NvbnRleHQiOiJlbnRpdHktcGFn...\",\n    \"name\": \"SAP\",\n    \"platform\": \"xing\",\n    \"summary\": \"► Alles über SAP als Arbeitgeber: Informationen, Neuigkeiten, offene Stellen, Ansprechpersonen, Standorte und mehr\",\n    \"url\": \"https://www.xing.com/pages/sap\",\n    \"website\": \"https://sap.de\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Official name of the company. |\n| `results.industry` | Primary industry classification for the organization. |\n| `results.company_size` | Categorical bracket describing the organization's workforce size. |\n| `results.employee_count` | Reported number of employees associated with the company. |\n| `results.follower_count` | Total number of platform users following the company page. |\n| `results.founded_year` | Four-digit calendar year when the organization was established. |\n| `results.locations[]` | City and country of an office or headquarters location. |\n| `results.website` | Primary external website URL for the company. |\n\n## Notes\n\n- The company parameter accepts either a unique page slug (e.g., 'sap') or a full XING URL.\n- Arbitrary company display names are not guaranteed to resolve to a unique profile.\n- Certain attributes such as follower counts, locations, and ratings are not present for all profiles.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xing/company",
+  "created_at": "2026-12-27T08:19:09.541Z"
+}

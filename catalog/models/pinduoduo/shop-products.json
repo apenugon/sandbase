@@ -1,0 +1,62 @@
+{
+  "name": "pinduoduo/shop-products",
+  "display_name": "Pinduoduo Shop Store Products",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "Lists products on sale from a specific Pinduoduo shop using its shop ID or store URL.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/shop-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "shop_id": {
+        "type": "string",
+        "description": "The shop to read: its shop ID (mall_id, a digit string such as 815566846, the shop_id on live_ranking rows) or a shop link carrying mall_id. Other forms are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page; each page counts as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Shop Store Products API\n\nThis endpoint returns items on sale within a designated Pinduoduo store, yielding roughly 20 products per page. It requires a shop ID or store link containing a mall_id parameter. Returned fields include product identifiers, titles, image links, sales labels, and tier-specific prices in CNY.\n\n## Use cases\n\n- Monitor inventory and catalog changes for a designated Pinduoduo seller.\n- Compare single-buy prices against group-buy promotional tiers across a merchant's store.\n- Extract product identifiers to feed downstream detail and review queries.\n- Track position rankings and visible sales volume labels across merchant storefronts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/shop-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"815566846\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | The shop to read: its shop ID (mall_id, a digit string such as 815566846, the shop_id on live_ranking rows) or a shop link carrying mall_id. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page; each page counts as one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.75tTN28U7AcYi6AnIm1srf3vK2gf7-to5v4P0eJAcO5wiD4NvWb9vM_uAaXsTyTu5WrjwjD5yQ-N3N5ywp7tMrUPwInMWhpfmheIsmbnxqskPhMZS3-KRW5B36HV1Edkm_plKnMiwe8Rv7Fx8aiHzmZXD...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:43:06+00:00\",\n      \"currency\": \"CNY\",\n      \"display_sales_count\": 10,\n      \"display_sales_count_estimated\": false,\n      \"id\": \"1013430702990\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/mms-goods-image/2026-10-07/6570275e-e9f9-482f-9153-0a6e60bf0f88.jpeg\"\n      ],\n      \"original_price\": 121.99,\n      \"platform\": \"pinduoduo\",\n      \"price\": 49.99,\n      \"rank\": 1,\n      \"sales_count_label\": \"10\",\n      \"shop_id\": \"815566846\",\n      \"single_buy_price\": 120.99,\n      \"title\": \"100%羊毛护膝保暖棉裤男女加绒加厚冬季填充女士底裤秋裤\",\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=1013430702990\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique numeric identifier of the product. |\n| `results[].title` | The full title of the listed product. |\n| `results[].url` | The web URL pointing to the product's mobile storefront page. |\n| `results[].original_price` | The struck-through reference list price before discounts. |\n| `results[].sales_count_label` | The raw sales count string displayed on the platform, often representing store-wide figures. |\n| `results[].rank` | The continuous display position order of the product within the shop's catalog. |\n| `results[].image_urls[]` | Direct URLs to images representing the product. |\n| `next_page_token` | Opaque cursor string to pass into subsequent calls as page_token. |\n\n## Notes\n\n- The shop_id parameter accepts either a numeric mall_id string or a store URL containing a mall_id.\n- Each page yields about 20 products, and the rank field continues counting sequentially across pages.\n- Shops with no public product listings return an empty results list.\n- Pagination requires passing next_page_token into page_token while leaving all other parameters unchanged.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/shop-products",
+  "created_at": "2026-12-27T08:33:36.165Z"
+}

@@ -1,6 +1,7 @@
 {
  "alibaba/qwen3-vl-235b-a22b-instruct": 1,
  "alibaba/qwen3.5-35b-a3b": 1,
+ "alibaba/qwen3.6-plus": 0.1,
  "alibaba/qwen3.7-flash": 0.2,
  "alibaba/qwen3.7-max": 0.2,
  "alibaba/qwen3.7-plus": 0.2,

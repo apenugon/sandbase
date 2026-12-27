@@ -1,0 +1,68 @@
+{
+  "name": "fanqie/ranking",
+  "display_name": "Fanqie Novel Category Rankings",
+  "type": "api",
+  "vendor": "Fanqie Novel",
+  "vendor_slug": "fanqie",
+  "description": "List top-ranked novels across Fanqie categories, segmented by reader audience and chart type.",
+  "tags": [
+    "api",
+    "fanqie",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "fanqie",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fanqie/ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "gender": {
+        "type": "string",
+        "description": "Which readers' chart: male (default) or female; it must match the category."
+      },
+      "list_type": {
+        "type": "string",
+        "description": "Which chart: reading (default, most read) or new (new books)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Category number returned by categories, such as 1141 (Western fantasy, the default)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Fanqie Novel Category Rankings API\n\nThis endpoint retrieves ranked novels within specific Fanqie categories for most-read or new-book charts. It accepts filters for category identifier, audience gender, and chart type, returning 20 novels per page. Responses include book titles, author names, read counts, word counts, and direct web links.\n\n## Use cases\n\n- Track trending web novels across specific genres such as Western fantasy.\n- Benchmark reader engagement metrics against top-charting titles.\n- Identify popular new releases targeted at male or female audiences.\n- Collect book metadata and cover image links for reading catalog indexes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fanqie/ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | Category number returned by categories, such as 1141 (Western fantasy, the default). |\n| `gender` | string | No | Which readers' chart: male (default) or female; it must match the category. |\n| `list_type` | string | No | Which chart: reading (default, most read) or new (new books). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ranking\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.3PHWl3Fkiv9wxbiETphq9X44Uzf9TQC8WxChgHNuriRJNppjqUamY_nsJzCAsX8g9dbR_VL8ZzFKrCltBnwzow7bxphu_KBH6imWCwLDUiDDIg-EouB582ZWPwRfxz3kOPh_ONVoYK02mUY2Zi5gga0s6...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"fanqie\",\n  \"results\": [\n    {\n      \"author_name\": \"我时糕手\",\n      \"book_id\": \"7654593151348247614\",\n      \"category\": \"西方奇幻\",\n      \"collected_at\": \"2026-12-27T16:39:33+08:00\",\n      \"image_url\": \"https://p6-novel-sign.byteimg.com/novel-pic/p2o38e0ac3221c93d255029503b040bb825~tplv-resize:225:300.image?lk3s=191c1ecc&x-expires=1798169329&x-signature=X7Lu...\",\n      \"platform\": \"fanqie\",\n      \"rank\": 1,\n      \"read_count\": 540893,\n      \"title\": \"人在诡异，靠第四天灾登顶至高\",\n      \"url\": \"https://fanqienovel.com/page/7654593151348247614\",\n      \"word_count\": 1125376\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of novel records returned in the current page. |\n| `next_page_token` | Token string used to fetch the subsequent page of ranking results. |\n| `pagination.has_more` | Flag indicating whether additional ranking pages are available. |\n| `results[].author_name` | Pen name of the novel's author. |\n| `results[].book_id` | Unique numeric identifier for the novel. |\n| `results[].rank` | Current position of the novel on the ranking chart. |\n| `results[].read_count` | Total reader count recorded for the novel. |\n| `results[].title` | Title of the novel. |\n| `results[].word_count` | Total character or word count of the novel. |\n| `results[].url` | Web link to the novel page on Fanqie. |\n\n## Notes\n\n- Defaults target the male audience Western fantasy category (1141) on the most-read chart.\n- The list caps at the top 100 novels, delivered in pages of 20 items.\n- For pagination, pass the previous response's next_page_token into page_token while keeping all other query parameters unchanged.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fanqie/ranking",
+  "created_at": "2026-12-27T07:34:19.806Z"
+}

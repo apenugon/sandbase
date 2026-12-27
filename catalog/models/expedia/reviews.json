@@ -1,0 +1,98 @@
+{
+  "name": "expedia/reviews",
+  "display_name": "Expedia Hotel Reviews",
+  "type": "api",
+  "vendor": "Expedia",
+  "vendor_slug": "expedia",
+  "description": "List guest reviews, ratings, and stay details for a specific property using an Expedia or Hotels.com hotel URL.",
+  "tags": [
+    "api",
+    "expedia",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "expedia",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/expedia/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information",
+        "description": "Accepts a single hotel page URL from Expedia or compatible Hotels.com links to fetch property profiles or reviews. It does not accept search result pages. Car rental queries must pass full search URLs via the keyword parameter instead."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Review order for reviews: newest, relevance, top_rated, or most_helpful."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 20). Billed per block of 20 rows."
+      },
+      "since": {
+        "type": "string",
+        "description": "Sets the lower date bound for hotel review queries using YYYY-MM-DD format, taking precedence over reviews_from. It does not filter hotel opening dates or car rental pickup periods."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      },
+      "reviews_from": {
+        "type": "string",
+        "description": "Acts as a compatibility input for the review start date, accepting YYYY-MM-DD. When since is provided simultaneously, since takes precedence. It does not filter hotel stay dates."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.02084
+      }
+    ]
+  },
+  "readme": "# Expedia Hotel Reviews API\n\nThis endpoint returns customer feedback, ratings, stay durations, and trip types for a specified lodging property. It requires a direct Expedia or compatible Hotels.com hotel page URL. Optional parameters allow sorting by recency or relevance, filtering by date, and paginating through historical records.\n\n## Use cases\n\n- Analyze guest satisfaction and recurring feedback trends across specific hotel locations.\n- Track recent service quality changes by filtering reviews with a lower date threshold.\n- Compare traveler demographics and trip purposes across competing accommodations.\n- Aggregate guest scores and amenity ratings into hospitality monitoring dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/expedia/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Accepts a single hotel page URL from Expedia or compatible Hotels.com links to fetch property profiles or reviews. It does not accept search result pages. Car rental queries must pass full search URLs via the keyword parameter instead. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `reviews_from` | string | No | Acts as a compatibility input for the review start date, accepting YYYY-MM-DD. When since is provided simultaneously, since takes precedence. It does not filter hotel stay dates. |\n| `since` | string | No | Sets the lower date bound for hotel review queries using YYYY-MM-DD format, taking precedence over reviews_from. It does not filter hotel opening dates or car rental pickup periods. |\n| `sort` | string | No | Review order for reviews: newest, relevance, top_rated, or most_helpful. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.xkr3ObILj4h8-8ukVa4anvTsdwbC8g-UxanDb5u2FgY7Q0W42APVSihfQkmaKhZ0ZHn1HXfBTTIhvxNYY7IS0f_uWB_x1oF5HbkMLssyaur-2edDamPI14AoexPEtTzcnBVGOIMrJGIP7evh5xMvOVXfG...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"expedia\",\n  \"results\": [\n    {\n      \"author_name\": \"HiROSHI\",\n      \"hotel_id\": \"969939\",\n      \"hotel_name\": \"Park Hyatt Tokyo\",\n      \"hotel_rating\": 9.6,\n      \"hotel_url\": \"https://www.expedia.com/h969939.Hotel-Information\",\n      \"id\": \"6b14aa787742b1712e69fc5d\",\n      \"platform\": \"expedia\",\n      \"posted_at\": \"2026-12-26T00:00:00+00:00\",\n      \"rating\": 10,\n      \"rating_label\": \"Excellent\",\n      \"rating_scale\": 10,\n      \"stay_date\": \"2026-12-01T00:00:00+00:00\",\n      \"stay_duration\": 1,\n      \"text\": \"\",\n      \"title\": \"\",\n      \"trip_type\": \"Stayed 1 night in Dec 2026\",\n      \"verified\": true\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token string used to fetch the subsequent page of reviews. |\n| `results[].author_name` | Display name of the user who submitted the review. |\n| `results[].hotel_id` | Unique numerical identifier of the hotel on the platform. |\n| `results[].hotel_name` | Name of the hotel property associated with the review. |\n| `results[].rating` | Numerical score awarded by the reviewer. |\n| `results[].rating_label` | Descriptive rating grade assigned to the numerical score, such as Excellent or Good. |\n| `results[].stay_date` | Timestamp indicating when the guest stay occurred. |\n| `results[].stay_duration` | Total count of nights the guest spent at the property. |\n| `results[].text` | Written commentary provided by the reviewer. |\n| `results[].liked[]` | List of specific aspects or amenities the reviewer singled out favorably. |\n\n## Notes\n\n- Supply a direct hotel detail URL; search result pages are rejected.\n- Pagination relies on passing the previous response's next_page_token into page_token, valid for 24 hours.\n- The since parameter expects YYYY-MM-DD format and overrides reviews_from if both are supplied.\n- Language tags are not guaranteed and may be omitted from certain review entries.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/expedia/reviews",
+  "created_at": "2026-12-27T07:33:41.646Z"
+}

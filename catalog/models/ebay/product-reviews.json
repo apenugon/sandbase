@@ -1,0 +1,79 @@
+{
+  "name": "ebay/product-reviews",
+  "display_name": "eBay Product Reviews",
+  "type": "api",
+  "vendor": "eBay",
+  "vendor_slug": "ebay",
+  "description": "List customer reviews, rating breakdowns, and aggregate scores for an eBay catalog item using its product identifier.",
+  "tags": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ebay/product-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "productId"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "description": "Pagination cursor: pass the previous response's nextCursor; omit for the first page."
+      },
+      "productId": {
+        "type": "string",
+        "example": "19040936896",
+        "description": "eBay catalog product id (ePID), the number in https://www.ebay.com/p/<productId>, e.g. 19040936896. eBay Product returns it for a listing tied to a catalog product."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# eBay Product Reviews API\n\nThis endpoint retrieves buyer feedback and star ratings for an eBay catalog product page. It requires an eBay catalog product ID (ePID) and accepts an optional pagination cursor. Each response delivers individual reviews, reviewer details, verified transaction flags, and overall rating distributions.\n\n## Use cases\n\n- Analyze customer sentiment and common feedback themes for catalog goods.\n- Monitor product quality and defect complaints across new and pre-owned conditions.\n- Display aggregate star distributions and average ratings on external comparison portals.\n- Track seller reliability and fulfillment feedback associated with specific catalog items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ebay/product-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"productId\": \"19040936896\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `productId` | string | Yes | eBay catalog product id (ePID), the number in https://www.ebay.com/p/<productId>, e.g. 19040936896. eBay Product returns it for a listing tied to a catalog product. |\n| `cursor` | string | No | Pagination cursor: pass the previous response's nextCursor; omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"condition\": \"new\",\n        \"createdUtc\": 1796515200,\n        \"helpfulVotes\": 0,\n        \"rating\": 5,\n        \"reviewId\": \"10000000339154674\",\n        \"reviewer\": \"dabadbird\",\n        \"soldBy\": \"dynamodeals.718\",\n        \"text\": \"While this is a 2025 model it just didn't seem like it was wrapped up like it was factory from Sony but it performs well and looks good the extra controller ...\",\n        \"title\": \"While this is a 2025 model it just didn'...\",\n        \"unhelpfulVotes\": 0,\n        \"verifiedPurchase\": true\n      }\n    ],\n    \"nextCursor\": \"cur_plMoqkKxw-BvugRUsf-VwA\",\n    \"rating\": 4.9,\n    \"ratingDistribution\": {\n      \"1\": 40,\n      \"2\": 13,\n      \"3\": 25,\n      \"4\": 125,\n      \"5\": 2855\n    },\n    \"totalRatings\": 3058,\n    \"totalReviews\": 1927\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.items[].reviewId` | Unique alphanumeric identifier for the individual review. |\n| `data.items[].rating` | Score assigned by the reviewer on a scale from 1 to 5 stars. |\n| `data.items[].title` | Headline or summary text of the review. |\n| `data.items[].text` | Full written body of the review. |\n| `data.items[].condition` | Condition of the item evaluated by the reviewer, such as new or pre-owned. |\n| `data.items[].verifiedPurchase` | Boolean flag indicating whether the review corresponds to a verified platform order. |\n| `data.rating` | Average star rating for the catalog product. |\n| `data.ratingDistribution` | Object mapping each star rating level from 1 to 5 to its total count. |\n| `data.nextCursor` | Token used to fetch the subsequent page of review results. |\n\n## Notes\n\n- The productId parameter requires the numeric eBay catalog product identifier (ePID) found in the product URL.\n- Reviews return 10 items per page, sorted with the newest entries first.\n- Supply the nextCursor value into the cursor parameter to retrieve subsequent pages.\n- The found field indicates whether the requested product identifier exists in the catalog.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ebay/product-reviews",
+  "created_at": "2026-12-27T04:24:59.139Z"
+}

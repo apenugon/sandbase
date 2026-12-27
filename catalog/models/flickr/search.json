@@ -1,0 +1,94 @@
+{
+  "name": "flickr/search",
+  "display_name": "Flickr Photo and Video Search",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "Search Flickr photos and videos matching a query keyword. Returns media URLs, titles, author details, and timestamp metadata.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sorts photos and videos in search (defaults to relevance) and user_posts (defaults to date-posted-desc). Supported values include relevance, interestingness-desc, interestingness-asc, date-posted-desc, date-posted-asc, date-taken-desc, and date-taken-asc. Upload dates (date-posted) and capture dates (date-taken) represent distinct attributes and cannot be used interchangeably."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 10). Billed per block of 10 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "street photography",
+        "description": "Specifies the search term for photos or videos in the search action. The returned media scope is controlled by media_type, and this parameter does not perform exact author display name lookups."
+      },
+      "media_type": {
+        "type": "string",
+        "description": "Filters media scope with allowed values: photos (photos only), videos (videos only), or all (all media). Defaults to photos in search and all in user_posts. This parameter controls query filtering and does not determine whether raw source files are downloaded."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.036 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 10) * 1.0)) / 10.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.036,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 10
+        },
+        "usd": 0.036
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.18
+      }
+    ]
+  },
+  "readme": "# Flickr Photo and Video Search API\n\nThis endpoint searches Flickr for public photos and videos matching a specified text query. It accepts keywords alongside filters for media format, result counts, and sort order. Each result includes author IDs, direct media links, titles, and both capture and upload timestamps.\n\n## Use cases\n\n- Find reference images and photography examples matching specific themes or locations.\n- Track public media uploads tagged with particular brand or event keywords.\n- Collect photographic datasets sorted by upload date or community interestingness.\n- Retrieve direct image URLs and author attribution details for media galleries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"street photography\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies the search term for photos or videos in the search action. The returned media scope is controlled by media_type, and this parameter does not perform exact author display name lookups. |\n| `media_type` | string | No | Filters media scope with allowed values: photos (photos only), videos (videos only), or all (all media). Defaults to photos in search and all in user_posts. This parameter controls query filtering and does not determine whether raw source files are downloaded. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Sorts photos and videos in search (defaults to relevance) and user_posts (defaults to date-posted-desc). Supported values include relevance, interestingness-desc, interestingness-asc, date-posted-desc, date-posted-asc, date-taken-desc, and date-taken-asc. Upload dates (date-posted) and capture dates (date-taken) represent distinct attributes and cannot be used interchangeably. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 10). Billed per block of 10 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.klkl2UKfYf1bzRQQ3m7mNSr5BivtIeztY8cb3aEI47SlxUtdykcVGK_VV9qqREIffcMm7w2PN-vUa9-EnNrYlULApKQHd9xJ5MTXanmwhBD-qLoMOp7CmCYnmaiZBC76iaStNjqe5ZDIqUlwAm-C4x890...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_id\": \"123025242@N04\",\n      \"author_name\": \"franciscolopezmoliner\",\n      \"id\": \"51730545222\",\n      \"image_url\": \"https://live.staticflickr.com/65535/51730545222_bed1df6c9f_b.jpg\",\n      \"media_type\": \"image\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2021-12-07T16:53:34+00:00\",\n      \"taken_at\": \"2020-09-24T12:22:46\",\n      \"title\": \"Street Photography Mataró\",\n      \"url\": \"https://www.flickr.com/photos/123025242@N04/51730545222/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of items returned in the current response page. |\n| `next_page_token` | Opaque cursor string used to retrieve the next page of search results. |\n| `pagination.has_more` | Boolean indicating whether additional result pages are available. |\n| `results[].id` | Unique identifier for the Flickr media item. |\n| `results[].author_id` | Unique account identifier of the Flickr user who posted the item. |\n| `results[].author_name` | Display name or username of the media author. |\n| `results[].title` | Title assigned to the photo or video. |\n| `results[].image_url` | Direct URL pointing to the hosted image file. |\n| `results[].posted_at` | Timestamp indicating when the item was uploaded to Flickr. |\n| `results[].taken_at` | Timestamp recorded when the photo or video was captured. |\n\n## Notes\n\n- The limit parameter accepts an integer between 1 and 50, defaulting to 10.\n- The media_type parameter filters results by photos, videos, or all media types.\n- Pagination uses next_page_token, which remains valid for 24 hours and is absent on the final page.\n- Sorting options include relevance, interestingness, upload date (date-posted), and capture date (date-taken).\n\n## Pricing\n\n$0.036 per block of 10 rows: the default 10 rows cost $0.036, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/search",
+  "created_at": "2026-12-27T07:35:13.502Z"
+}

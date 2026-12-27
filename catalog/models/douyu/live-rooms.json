@@ -1,0 +1,63 @@
+{
+  "name": "douyu/live-rooms",
+  "display_name": "Douyu Category Live Rooms",
+  "type": "api",
+  "vendor": "Douyu",
+  "vendor_slug": "douyu",
+  "description": "List active live streaming rooms within a specific Douyu category using its code, number, or name.",
+  "tags": [
+    "api",
+    "douyu",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "douyu",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyu/live-rooms"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "category": {
+        "type": "string",
+        "example": "LOL",
+        "description": "Category: its category_code such as LOL, its number, or its Chinese name, as returned by live_categories."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.120063)",
+    "formula_variables": [],
+    "reference_price": 0.120063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.120063
+      }
+    ]
+  },
+  "readme": "# Douyu Category Live Rooms API\n\nThis endpoint returns rooms that are currently broadcasting in a selected Douyu category, providing up to 100 entries per page. It requires a category identifier, such as a category code, numerical identifier, or Chinese category name. Results include broadcast metadata such as room titles, streamer identities, cover images, and heat metrics.\n\n## Use cases\n\n- Monitor active broadcasts and audience heat metrics across designated game categories.\n- Track streamer presence and room status within specific gaming sections.\n- Aggregate live channel links and cover images for external directory listings.\n- Identify top-ranked channels and prominent streamers in a given category.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyu/live-rooms\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"LOL\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | Category: its category_code such as LOL, its number, or its Chinese name, as returned by live_categories. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"live_rooms\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.w4Y7-QzRmyGCo8STL1GL-slAgYEb-sXFvYqTPkwxyxpNlVW_5SNwX8gGb54Jqr66hE7wOWHhAo_LTUdUhA1-VbeP3AqxFXkmxnDt_yHIOhK9WGwwDJ5wQsJ4Ik_lJDkBj8ogJ3aKouawhjd-MhakKnsB5...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"douyu\",\n  \"results\": [\n    {\n      \"category\": \"英雄联盟\",\n      \"category_code\": \"LOL\",\n      \"heat_score\": 3341738,\n      \"image_url\": \"https://rpic.douyucdn.cn/live-cover/coverupdate/2026/12/15/9640e4f719a0717bf814f5106435a355.jpg/dy1\",\n      \"platform\": \"douyu\",\n      \"room_id\": \"317422\",\n      \"streamer_id\": \"2970526\",\n      \"streamer_name\": \"驴酱的冯雨大王\",\n      \"title\": \"主播来联盟S2.day9\",\n      \"url\": \"https://www.douyu.com/317422\",\n      \"viewer_count\": 3341738\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of live room records returned in the current response page. |\n| `next_page_token` | Cursor token used to request the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n| `results[].room_id` | Unique identifier for the Douyu live room. |\n| `results[].streamer_name` | Display name of the broadcaster hosting the live stream. |\n| `results[].title` | Current title of the live broadcast. |\n| `results[].heat_score` | Popularity metric measuring live audience activity and engagement. |\n| `results[].image_url` | Direct URL for the broadcast cover image preview. |\n| `results[].url` | Web address pointing directly to the live broadcast room. |\n\n## Notes\n\n- The category parameter accepts a category code such as LOL, a numeric identifier, or the Chinese category name.\n- Each call returns up to 100 live rooms sorted by popularity.\n- To retrieve subsequent pages, pass the received next_page_token value into the page_token parameter with other fields unchanged.\n- The final page omits next_page_token and sets pagination.has_more to false.\n\n## Pricing\n\n$0.120063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyu/live-rooms",
+  "created_at": "2026-12-27T07:31:57.267Z"
+}

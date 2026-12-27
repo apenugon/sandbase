@@ -1,0 +1,50 @@
+{
+  "name": "douyin/web/video-play-count",
+  "display_name": "Douyin Video Play and Like Metrics",
+  "type": "api",
+  "vendor": "Douyin",
+  "vendor_slug": "douyin",
+  "description": "Look up public view counts, like counts, and release timestamps for a specific Douyin video using its video ID.",
+  "tags": [
+    "api",
+    "douyin"
+  ],
+  "capabilities": [
+    "api",
+    "douyin"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/douyin/web/video-play-count"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "aweme_id"
+    ],
+    "properties": {
+      "aweme_id": {
+        "type": "string",
+        "title": "Aweme Id",
+        "example": "7512756548356492544",
+        "description": "Video id"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Douyin Video Play and Like Metrics API\n\nThis endpoint returns public engagement statistics for a designated Douyin video, including play count, like count, and posting time. Requests require a single video identifier (aweme_id). If the video is private, missing, or an image post, availability flags and metric totals reflect this status.\n\n## Use cases\n\n- Track view count growth and performance velocity for specific Douyin video clips.\n- Verify like-to-view engagement ratios across competitive video content.\n- Monitor video availability to detect when content becomes inaccessible or private.\n- Collect historical reach data based on the original release timestamp.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/douyin/web/video-play-count\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"aweme_id\": \"7512756548356492544\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `aweme_id` | string | Yes | Video id |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"aweme_id\": \"7512756548356492544\",\n  \"digg_count\": 190201,\n  \"is_available\": true,\n  \"play_count\": 2268312,\n  \"publish_time\": 1749199950\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `aweme_id` | The unique string identifier of the Douyin video. |\n| `digg_count` | The total number of likes received by the video. |\n| `is_available` | Boolean indicator showing if video metrics are accessible. |\n| `play_count` | The total number of times the video has been viewed. |\n| `publish_time` | The Unix timestamp in seconds indicating when the video was uploaded. |\n\n## Notes\n\n- The aweme_id parameter must be supplied as a string representation of the video ID.\n- When is_available is false, play_count, digg_count, and publish_time default to 0.\n- Play metrics are unavailable for image posts, live-photo content, private videos, and deleted entries.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/douyin/web/video-play-count",
+  "created_at": "2026-12-27T04:23:13.691Z"
+}

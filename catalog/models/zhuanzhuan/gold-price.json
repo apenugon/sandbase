@@ -1,0 +1,51 @@
+{
+  "name": "zhuanzhuan/gold-price",
+  "display_name": "Zhuanzhuan Gold Trade-In Prices",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Get the current gold trade-in valuation and approximately 30 days of daily historical rates from Zhuanzhuan. This endpoint requires no input parameters.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/gold-price"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Gold Trade-In Prices API\n\nThis endpoint returns the live gold trade-in quote per gram from Zhuanzhuan alongside recent daily historical records. It reports timestamps in UTC, currency in CNY, and weight units in grams. No request parameters are required.\n\n## Use cases\n\n- Track daily fluctuations in Zhuanzhuan gold recycling rates.\n- Compare secondary market gold trade-in valuations against spot market benchmarks.\n- Display 30-day gold trade-in price trends on asset tracking dashboards.\n- Trigger automated notifications when gold trade-in rates cross specific thresholds.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/gold-price\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"gold_price\",\n  \"platform\": \"zhuanzhuan\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:47:59+00:00\",\n    \"currency\": \"CNY\",\n    \"history\": [\n      {\n        \"date\": \"2026-11-27\",\n        \"price_per_gram\": 778.51\n      }\n    ],\n    \"platform\": \"zhuanzhuan\",\n    \"price_per_gram\": 781,\n    \"quote_id\": \"3149956\",\n    \"quoted_at\": \"2026-12-27T08:47:45+00:00\",\n    \"unit\": \"g\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.price_per_gram` | Current gold trade-in quote per gram. |\n| `results.currency` | Currency code for the valuation, typically CNY. |\n| `results.unit` | Weight unit for the quote, typically grams. |\n| `results.quote_id` | Unique identifier assigned to the price quote. |\n| `results.quoted_at` | Timestamp in ISO 8601 UTC format indicating when the platform generated the quote. |\n| `results.collected_at` | Timestamp in ISO 8601 UTC format indicating when the quote was recorded. |\n| `results.history[].date` | Calendar date of the historical price entry in YYYY-MM-DD format. |\n| `results.history[].price_per_gram` | Trade-in price per gram recorded on the historical date. |\n\n## Notes\n\n- This endpoint requires no request body or query parameters.\n- Historical data includes approximately 30 days of daily price points.\n- Timestamps are formatted according to ISO 8601 with UTC offsets.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/gold-price",
+  "created_at": "2026-12-27T08:21:24.223Z"
+}

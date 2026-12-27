@@ -1,0 +1,63 @@
+{
+  "name": "trendyol/reviews",
+  "display_name": "Trendyol Product Reviews",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "Retrieve buyer reviews, star ratings, and aggregate feedback metrics for a given Trendyol product URL or ID.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417",
+        "description": "A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012646)",
+    "formula_variables": [],
+    "reference_price": 0.012646,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012646
+      }
+    ]
+  },
+  "readme": "# Trendyol Product Reviews API\n\nThis endpoint returns customer feedback and rating statistics for a single Trendyol item, organized in the platform's recommended sort order. Results contain review text, individual star scores, reviewer identifiers, seller names, and overall rating distributions. Callers provide a product link or numeric product ID, along with an optional token to fetch additional pages.\n\n## Use cases\n\n- Analyze buyer sentiment and common feedback topics for specific catalog items.\n- Monitor merchant fulfillment quality and customer satisfaction scores across sellers.\n- Benchmark competitor product satisfaction and feature reception on Trendyol.\n- Track shifts in star rating distributions and review volume over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.NgbOMjJ7hruylHVJDhZ9BrX869hEnSgJpWr_ier0ga3W-NG4K9iM3losRjhUAwBGXCP2PW5uVHprWrPIt9sgEjO0CDeVSXkubYQxgZUjVA_XxOV9NbDzPVYDMCFYj-1TA8fopv3GLaqlqxCIP815zKDmd...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"author_name\": \"**** ****\",\n      \"average_rating\": 4.3,\n      \"collected_at\": \"2026-12-27T08:46:01+00:00\",\n      \"id\": \"497730833\",\n      \"image_review_count\": 1916,\n      \"image_urls\": [],\n      \"is_elite\": false,\n      \"is_influencer\": false,\n      \"is_verified_purchase\": true,\n      \"language\": \"tr\",\n      \"like_count\": 4,\n      \"platform\": \"trendyol\",\n      \"posted_at\": \"2025-05-01T20:38:46+00:00\",\n      \"product_id\": \"33126417\",\n      \"rank\": 1,\n      \"rating_distribution\": {\n        \"1\": 1308,\n        \"2\": 498,\n        \"3\": 1339,\n        \"4\": 2602,\n        \"5\": 11164\n      },\n      \"rating_score\": 5,\n      \"review_tags\": [\n        {\n          \"count\": 8108,\n          \"name\": \"tümü\"\n        }\n      ],\n      \"shop_id\": \"120843\",\n      \"shop_name\": \"ONUR MARKET\",\n      \"text\": \"Harika çok pratik başka markalara gereksiz para vermeye gerek yok mükemmelll aynı anda 2 tane aldım anneme ve kendime ikisinden de çok memnunum\",\n      \"total_comment_count\": 8108,\n      \"total_rating_count\": 16911\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the review entry. |\n| `results[].author_name` | Display name of the reviewer, masked by the platform for privacy. |\n| `results[].rating_score` | Star rating awarded by the reviewer on a scale of 1 to 5. |\n| `results[].text` | Commentary and feedback text submitted by the customer. |\n| `results[].like_count` | Number of helpful votes received from other users. |\n| `results[].posted_at` | Timestamp showing when the customer submitted the review. |\n| `results[].shop_name` | Name of the merchant that sold the reviewed item. |\n| `results[].rating_distribution` | Count of product ratings categorized by star rating from 1 to 5. |\n| `results[].total_rating_count` | Overall count of star ratings submitted for the product. |\n| `next_page_token` | Cursor string passed into page_token on subsequent calls to retrieve the next page. |\n\n## Notes\n\n- Accepts either a full Trendyol product link or a numeric product identifier.\n- Delivers 30 reviews per page in Trendyol's default recommended order.\n- To view subsequent pages, pass next_page_token back into the page_token parameter.\n\n## Pricing\n\n$0.012646 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/reviews",
+  "created_at": "2026-12-27T08:11:39.295Z"
+}

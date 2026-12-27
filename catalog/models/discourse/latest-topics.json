@@ -1,0 +1,60 @@
+{
+  "name": "discourse/latest-topics",
+  "display_name": "Discourse Latest Topics",
+  "type": "api",
+  "vendor": "Discourse",
+  "vendor_slug": "discourse",
+  "description": "List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags. Accepts an optional forum identifier and pagination token.",
+  "tags": [
+    "api",
+    "discourse",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "discourse",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/discourse/latest-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "site": {
+        "type": "string",
+        "description": "Which forum: huggingface (Hugging Face, the default), pytorch (PyTorch), openai (OpenAI Community), cursor (Cursor Forum) or n8n (n8n Community). Other values are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.014395)",
+    "formula_variables": [],
+    "reference_price": 0.014395,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.014395
+      }
+    ]
+  },
+  "readme": "# Discourse Latest Topics API\n\nThis endpoint returns the most recently active public discussions across supported Discourse forums such as Hugging Face, PyTorch, OpenAI, Cursor, and n8n. Each result includes topic titles, URLs, timestamps, engagement metrics, and status flags. Callers select the target forum via the site parameter and navigate pages using page tokens.\n\n## Use cases\n\n- Track new community discussions and technical questions across AI platforms.\n- Monitor community engagement metrics such as view counts, replies, and likes for recent threads.\n- Aggregate recent forum activity into custom developer dashboards.\n- Discover trending topics and active issues in developer tool ecosystems.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/discourse/latest-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n| `site` | string | No | Which forum: huggingface (Hugging Face, the default), pytorch (PyTorch), openai (OpenAI Community), cursor (Cursor Forum) or n8n (n8n Community). Other values are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"latest_topics\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.brKLsjp4Rdlln66D8bauxCgkv27P4XkFJsG0iMvTvxtDiIj3FEHrf2DpOsbHIsqE1CDtd6QGFpV1fFwCtmsi6tBi0j14osAbMf7A9fb-GbIS7MohjPXAc2ZJijbblENb_rX0-BwKe5n6MLcYZh4oOra8M...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"discourse\",\n  \"results\": [\n    {\n      \"category_id\": \"65\",\n      \"collected_at\": \"2026-12-27T08:39:09+00:00\",\n      \"id\": \"194554\",\n      \"is_closed\": false,\n      \"is_pinned\": false,\n      \"last_reply_at\": \"2026-12-27T08:35:55.303000+00:00\",\n      \"like_count\": 1,\n      \"platform\": \"discourse\",\n      \"post_count\": 7,\n      \"posted_at\": \"2026-12-25T12:39:42.936000+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 4,\n      \"site\": \"huggingface\",\n      \"slug\": \"what-should-an-ai-agent-do-when-a-tool-call-loses-its-receipt-a-local-brapai-recovery-test\",\n      \"tags\": [],\n      \"title\": \"What should an AI agent do when a tool call loses its receipt? A local BrapAI recovery test\",\n      \"url\": \"https://discuss.huggingface.co/t/what-should-an-ai-agent-do-when-a-tool-call-loses-its-receipt-a-local-brapai-recovery-test/194554\",\n      \"view_count\": 95\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the forum topic as a string. |\n| `results[].site` | Identifier of the Discourse forum where the topic is hosted. |\n| `results[].title` | Title text of the discussion topic. |\n| `results[].url` | Direct web URL to the topic on the source forum. |\n| `results[].category_id` | Identifier of the forum category under which the topic is filed. |\n| `results[].posted_at` | Timestamp when the topic was originally posted. |\n| `results[].last_reply_at` | Timestamp of the most recent reply in the topic. |\n| `results[].view_count` | Total number of views the topic has received. |\n| `results[].reply_count` | Total number of replies submitted to the topic. |\n| `next_page_token` | Opaque cursor string to pass as page_token for retrieving the next set of results. |\n\n## Notes\n\n- Supported values for site are huggingface, pytorch, openai, cursor, and n8n; other values result in an error.\n- Omitting site defaults to the huggingface forum.\n- Each response returns up to 30 topics sorted by activity rank.\n- Pass next_page_token back as page_token to retrieve subsequent pages until next_page_token is null.\n\n## Pricing\n\n$0.014395 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/discourse/latest-topics",
+  "created_at": "2026-12-27T07:28:58.453Z"
+}

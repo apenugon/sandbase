@@ -1,0 +1,75 @@
+{
+  "name": "google/ads-transparency-ad-details",
+  "display_name": "Google Ads Creative Details",
+  "type": "api",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Look up details for a single ad from the Google Ads Transparency Center using its URL. Returns ad formats, run dates, impression ranges, geographic distribution, and content variations.",
+  "tags": [
+    "api",
+    "google",
+    "ads"
+  ],
+  "capabilities": [
+    "api",
+    "google",
+    "ads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/google/ads-transparency-ad-details"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR00826878176251609089",
+        "description": "Google Ads Transparency Center creative URL (e.g. \"https://adstransparency.google.com/advertiser/AR.../creative/CR...\")."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0012
+  },
+  "readme": "# Google Ads Creative Details API\n\nThis API retrieves metadata and variation assets for an advertisement listed on the Google Ads Transparency Center. It requires the direct ad URL containing the advertiser and creative identifiers. The response provides impression estimates, target regions, run timestamps, and headline and destination links.\n\n## Use cases\n\n- Analyze competitor ad copy and destination landing pages.\n- Inspect the regional distribution and target countries of an ad campaign.\n- Track active duration and estimated impression ranges for digital promotions.\n- Audit different headlines and descriptions deployed within a single ad unit.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/google/ads-transparency-ad-details\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR00826878176251609089\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Google Ads Transparency Center creative URL (e.g. \"https://adstransparency.google.com/advertiser/AR.../creative/CR...\"). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"advertiserId\": \"AR13309761427309854721\",\n    \"creativeId\": \"CR00826878176251609089\",\n    \"firstShown\": \"2026-06-17T00:00:00.000Z\",\n    \"format\": \"video\",\n    \"impressionsMax\": 7000,\n    \"impressionsMin\": 6000,\n    \"lastShown\": \"2026-12-26T16:56:02.000Z\",\n    \"regions\": [\n      {\n        \"code\": \"ES\",\n        \"name\": \"Spain\"\n      }\n    ],\n    \"url\": \"https://adstransparency.google.com/advertiser/AR13309761427309854721/creative/CR00826878176251609089\",\n    \"variations\": [\n      {\n        \"allText\": \"\",\n        \"description\": \"Bring notes, docs, and AI together in one powerful workspace with Notion\",\n        \"destinationUrl\": \"https://www.notion.com/teams?t_id=zoxmi7x\",\n        \"headline\": \"Work smarter with Notion AI\",\n        \"imageUrl\": \"\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested ad was located in the transparency database. |\n| `data.advertiserId` | The unique identifier assigned to the advertiser. |\n| `data.creativeId` | The unique identifier for the specific ad creative. |\n| `data.format` | The media format of the ad, such as video or image. |\n| `data.firstShown` | ISO 8601 timestamp marking when the ad was first observed. |\n| `data.lastShown` | ISO 8601 timestamp marking when the ad was most recently observed. |\n| `data.impressionsMin` | The lower bound of the estimated impression range. |\n| `data.impressionsMax` | The upper bound of the estimated impression range. |\n| `data.regions[].code` | Two-letter country code where the ad was displayed. |\n| `data.variations[].destinationUrl` | Landing page URL linked to the specific ad variation. |\n\n## Notes\n\n- Requires a full Google Ads Transparency Center URL containing both advertiser and creative identifiers.\n- The found property returns false when the provided URL does not match an existing ad record.\n- Properties like imageUrl or allText inside variations can be empty strings depending on the ad format.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0012 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/google/ads-transparency-ad-details",
+  "created_at": "2026-12-27T04:29:31.973Z"
+}

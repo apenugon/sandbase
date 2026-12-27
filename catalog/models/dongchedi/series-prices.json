@@ -1,0 +1,67 @@
+{
+  "name": "dongchedi/series-prices",
+  "display_name": "Dongchedi Car Model Prices by City",
+  "type": "api",
+  "vendor": "Dongchedi",
+  "vendor_slug": "dongchedi",
+  "description": "List trim-level vehicle pricing for a specific car model in a Chinese city, including official guide figures, local dealer quotes, and average reported owner costs. Provide a car series ID or model URL along with an optional city name.",
+  "tags": [
+    "api",
+    "dongchedi",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "dongchedi",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dongchedi/series-prices"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "series_id"
+    ],
+    "properties": {
+      "city": {
+        "type": "string",
+        "description": "City name in Chinese; Beijing when left out."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "series_id": {
+        "type": "string",
+        "example": "5952",
+        "description": "Car model number, such as 5952, or the model's dongchedi.com link; new_cars returns it."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.039521)",
+    "formula_variables": [],
+    "reference_price": 0.039521,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.039521
+      }
+    ]
+  },
+  "readme": "# Dongchedi Car Model Prices by City API\n\nThis endpoint returns pricing data for each trim version of a car model within a selected city. Results show manufacturer guide values, local dealer quotes, dealer discounts, and aggregate owner-reported transaction amounts. Requests require a model identifier or series link, defaulting to Beijing if no city is specified.\n\n## Use cases\n\n- Compare manufacturer suggested retail figures against regional dealer quotes across vehicle trims.\n- Evaluate reported owner acquisition costs and sample counts in specific municipal markets.\n- Track local dealer discount levels and price cuts for targeted vehicle lines.\n- Assess geographic price differences for the same model across multiple Chinese cities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dongchedi/series-prices\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"series_id\": \"5952\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `series_id` | string | Yes | Car model number, such as 5952, or the model's dongchedi.com link; new_cars returns it. |\n| `city` | string | No | City name in Chinese; Beijing when left out. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"series_prices\",\n  \"count\": 9,\n  \"platform\": \"dongchedi\",\n  \"results\": [\n    {\n      \"brand_name\": \"比亚迪\",\n      \"car_id\": \"263905\",\n      \"city\": \"北京\",\n      \"collected_at\": \"2026-12-27T16:39:13+08:00\",\n      \"currency\": \"CNY\",\n      \"dealer_price\": 65900,\n      \"name\": \"2027款 活力版\",\n      \"official_price\": 65900,\n      \"owner_paid_price\": 63000,\n      \"owner_price_sample_count\": 83,\n      \"owner_total_price\": 69200,\n      \"platform\": \"dongchedi\",\n      \"price_cut\": 0,\n      \"province\": \"北京\",\n      \"rank\": 1,\n      \"series_id\": \"5952\",\n      \"series_name\": \"海鸥\",\n      \"url\": \"https://www.dongchedi.com/auto/series/5952\",\n      \"year\": 2027\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].brand_name` | Name of the vehicle manufacturer in Chinese. |\n| `results[].series_name` | Name of the vehicle model series. |\n| `results[].name` | Specific trim or version designation of the vehicle. |\n| `results[].official_price` | Manufacturer guide price in Chinese Yuan. |\n| `results[].dealer_price` | Dealer quoted price in the target city in Chinese Yuan. |\n| `results[].price_cut` | Reduction amount between the official price and the local dealer price. |\n| `results[].owner_paid_price` | Average bare vehicle transaction cost reported by local owners. |\n| `results[].owner_price_sample_count` | Total number of owner submissions used to calculate the average transaction cost. |\n| `results[].city` | City where the quotes and owner records were recorded. |\n\n## Notes\n\n- The series_id parameter accepts either a numeric identifier such as '5952' or a full Dongchedi series URL.\n- The city parameter requires the city name in simplified Chinese characters and defaults to Beijing when omitted.\n- The limit parameter caps the number of returned trim records, but omitting it returns all available trims.\n\n## Pricing\n\n$0.039521 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dongchedi/series-prices",
+  "created_at": "2026-12-27T07:30:20.112Z"
+}

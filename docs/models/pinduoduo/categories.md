@@ -1,0 +1,144 @@
+# Pinduoduo Category Tree API: pricing, parameters and code examples
+
+`pinduoduo/categories` · data API · Pinduoduo · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/pinduoduo.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=pinduoduo%2Fcategories#inspect)
+
+**Price:** from $0.0045 per run, depending on parameters · **Modes:** sync
+
+List Pinduoduo product categories arranged in a flattened three-level hierarchy. Filter by a top-level category identifier to inspect a single branch or omit it to retrieve the full tree.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.0045 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.0045)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "pinduoduo/categories"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('pinduoduo/categories', {})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("pinduoduo/categories", {});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "pinduoduo/categories", sandbase.Params{})
+```
+
+Same call via the path form: `POST /v1/api/pinduoduo/categories` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `limit` | integer |  | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or…  |
+| `category_id` | string |  | Optional: one top-level category to read with its groups and categories, the id of a level 1 row from categories called without it, such as 9975 (food); leave it out for the whole tree. Digits only; a number that is…  |
+
+## Details
+
+This endpoint returns the Pinduoduo catalog taxonomy, including top-level sections, intermediate groups, and granular categories. Requests accept an optional category identifier to isolate a specific branch and an optional limit to restrict the number of rows. Individual items within categories are not included.
+
+### Use cases
+
+- Map internal product taxonomies to standard Pinduoduo category classifications.
+- Extract category identifiers and landing page URLs for automated scraping workflows.
+- Monitor structural additions and reorganizations across platform product groups.
+- Validate category identifiers before querying category-specific endpoints.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/pinduoduo/categories" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `category_id` | string | No | Optional: one top-level category to read with its groups and categories, the id of a level 1 row from categories called without it, such as 9975 (food); leave it out for the whole tree. Digits only; a number that is not a top-level category is rejected, and the error lists the ones that work. |
+| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "categories",
+  "count": 588,
+  "platform": "pinduoduo",
+  "results": [
+    {
+      "collected_at": "2026-12-27T08:42:48+00:00",
+      "id": "999998",
+      "level": 1,
+      "name": "推荐",
+      "platform": "pinduoduo",
+      "rank": 1
+    }
+  ]
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of category entries returned in the response. |
+| `results[].id` | Unique numerical identifier for the category or group. |
+| `results[].level` | Depth of the node in the tree hierarchy, where 1 is top-level, 2 is a group, and 3 is a subcategory. |
+| `results[].name` | Display name of the category or group in Chinese. |
+| `results[].rank` | Display order index of the node within the flattened tree. |
+| `results[].parent_id` | Identifier of the immediate parent category or group. |
+| `results[].root_id` | Identifier of the top-level category under which this item sits. |
+| `results[].image_url` | Image link representing the category icon. |
+| `results[].url` | Mobile web address for the category landing page. |
+
+### Notes
+
+- The category_id parameter accepts digits only and requires a level 1 top-level category identifier; invalid inputs return an error listing valid identifiers.
+- Pagination is not supported; omitting category_id returns the full set of approximately 590 categories.
+- Top-level identifiers 999998 and 999997 serve as platform promotional entry points rather than standalone merchandise categories.
+- A single subcategory can exist across multiple groups and should be distinguished using a combination of root_id and parent_id.
+
+### Pricing
+
+$0.0045 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/pinduoduo/categories.json`](../../../catalog/models/pinduoduo/categories.json) · Store page: https://www.sandbase.ai/model/pinduoduo/categories

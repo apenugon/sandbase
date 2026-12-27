@@ -1,0 +1,58 @@
+{
+  "name": "tokopedia/variants",
+  "display_name": "Tokopedia Product Options and Stock",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "Get variant groups, SKU inventory levels, and pricing details for a specific Tokopedia item using its product ID.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/variants"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "description": "A product number such as 100520424370, the id on product rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Tokopedia Product Options and Stock API\n\nThis endpoint returns option categories, individual SKU combinations, stock availability, and prices for a Tokopedia product. It accepts a single product ID as the input parameter. Items without variants return an empty result set.\n\n## Use cases\n\n- Track inventory quantities across color and size variations for competitive monitoring.\n- Inspect option-level pricing and active discounts across all item variations.\n- Check availability and purchasing constraints such as minimum and maximum order quantities.\n- Map internal catalog codes to seller SKU designations and variant IDs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/variants\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"100520424370\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | A product number such as 100520424370, the id on product rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"variants\",\n  \"platform\": \"tokopedia\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:45:50+00:00\",\n    \"default_product_id\": \"100520424370\",\n    \"parent_product_id\": \"100520058532\",\n    \"platform\": \"tokopedia\",\n    \"skus\": [\n      {\n        \"campaign_type\": \"Kejar Diskon\",\n        \"currency\": \"IDR\",\n        \"discount_percent\": 74,\n        \"image_url\": \"https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/d443ca81f6ba4438a954e45015322744~.jpeg\",\n        \"is_buyable\": true,\n        \"is_cod\": false,\n        \"max_order\": 4736,\n        \"min_order\": 1,\n        \"option_ids\": [\n          \"6\"\n        ],\n        \"option_names\": [\n          \"Hitam\"\n        ],\n        \"original_price\": 139000,\n        \"price\": 36800,\n        \"product_id\": \"100520424367\",\n        \"sku\": \"X5501\",\n        \"stock_count\": 4736,\n        \"title\": \"KY X55 Earphone Tidur Suara Stereo Level HiFi, Tahan Air iPX5, Mikrofon Internal, ENC Noise Reduction Layar Digital Cerdas Kontrol Sentuh untuk iPhone dan An...\",\n        \"url\": \"https://www.tokopedia.com/ky-fast-indonesia/ky-x55-earphone-tidur-suara-stereo-level-hifi-tahan-air-ipx5-mikrofon-internal-enc-noise-reduction-layar-digital-...\"\n      }\n    ],\n    \"total_stock_label\": \"12.600\",\n    \"variants\": [\n      {\n        \"id\": \"1\",\n        \"identifier\": \"colour\",\n        \"name\": \"warna\",\n        \"options\": [\n          {\n            \"id\": \"2\",\n            \"image_url\": \"https://images.tokopedia.net/img/cache/700/aphluv/1997/1/1/dcbd3e884bda4e2595b885dce273cc51~.jpeg\",\n            \"value\": \"Dril\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.skus[].product_id` | The unique numerical identifier for the specific variant SKU. |\n| `results.skus[].price` | The current selling price of the variant in Indonesian Rupiah. |\n| `results.skus[].original_price` | The baseline price before discounts in Indonesian Rupiah. |\n| `results.skus[].stock_count` | The current quantity of units available in stock for the variant. |\n| `results.skus[].sku` | The seller's internal SKU identification code. |\n| `results.skus[].is_buyable` | Boolean indicator showing if the SKU is currently available for ordering. |\n| `results.skus[].option_names[]` | The display names for the selected variant attributes such as color or size. |\n| `results.variants[].identifier` | The classification name of the option grouping, such as colour. |\n| `results.total_stock_label` | The formatted text representing aggregate stock across all SKUs. |\n\n## Notes\n\n- The product_id parameter must be passed as a string representation of the numeric product identifier.\n- Products listed without multiple options or variants return empty results.\n- The size_chart field appears only when the seller has supplied one for the listing.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/variants",
+  "created_at": "2026-12-27T08:12:26.538Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "medium/tag-search",
+  "display_name": "Medium Topic Search",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Search Medium topics and tags matching a keyword query. Returns matching topic records with their follower counts, post counts, and URL slugs.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/tag-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "ai",
+        "description": "Words to find in topics, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Medium Topic Search API\n\nThis endpoint returns Medium topics and tags matching a specified search term. Each record includes the topic title, URL slug, total follower count, and total post count. Requests require a keyword query and support pagination via page tokens.\n\n## Use cases\n\n- Identify popular Medium tags within a specific niche by comparing follower counts and post counts.\n- Retrieve valid tag slugs to query related Medium articles in secondary requests.\n- Monitor topic volume and reader interest across emerging technology subjects.\n- Build topic suggestion dropdowns for content categorization workflows.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/tag-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"ai\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in topics, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tag_search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.9FY2jYO-j0_BZ7wQPRVwvbgNf6ok7GvWQKCWyqeAZjqpZKs64YdfsPvwsxixUR4oSf-5YHJKsb30SUZ7TKN4T1F2dJmw75L7IPamo1jxd0g_tlLJ0EE6j-rNLAfxNDTx4eh52WZLKJmWEiEReQPt1YprB...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"medium\",\n  \"results\": [\n    {\n      \"follower_count\": 473,\n      \"platform\": \"medium\",\n      \"post_count\": 7629,\n      \"rank\": 1,\n      \"slug\": \"airlines\",\n      \"title\": \"Airlines\",\n      \"url\": \"https://medium.com/tag/airlines\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of topic items returned in the current response page. |\n| `next_page_token` | Cursor token to supply in the subsequent request to retrieve the next page. |\n| `pagination.has_more` | Indicates whether additional pages of topic results exist. |\n| `results[].title` | Display title of the Medium topic. |\n| `results[].slug` | Identifier slug used in Medium tag paths. |\n| `results[].follower_count` | Total number of user accounts following the topic. |\n| `results[].post_count` | Total number of articles cataloged under this topic. |\n| `results[].rank` | Relevance ranking position of the topic within the search results. |\n\n## Notes\n\n- The keyword parameter supports search strings up to 100 characters.\n- Responses contain up to 10 topics per page for a maximum of 20 pages.\n- To retrieve the next page, provide next_page_token as the page_token value while keeping the keyword unchanged.\n- The final page of results contains no next_page_token.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/tag-search",
+  "created_at": "2026-12-27T08:15:15.489Z"
+}

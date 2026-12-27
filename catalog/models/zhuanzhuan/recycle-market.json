@@ -1,0 +1,64 @@
+{
+  "name": "zhuanzhuan/recycle-market",
+  "display_name": "Zhuanzhuan Trade-In Market Prices",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "List trade-in market valuations and demand metrics for device models ordered by popularity. Filter listings by category and brand identifier.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/recycle-market"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "brand_id": {
+        "type": "string",
+        "description": "A brand ID such as 10530 (Apple): the id on brand rows of categories. Leave it out for every brand; in categories it works only when level is models."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Trade-In Market Prices API\n\nThis endpoint returns trade-in values, reference rates, recent transaction timestamps, and weekly price trends across models in a selected category. It ranks models by market interest and provides 20 records per page. Callers can filter results by category ID and brand ID, with categories defaulting to phones.\n\n## Use cases\n\n- Track secondary market valuation trends for smartphone models over time.\n- Compare trade-in estimates against historical deal values for specific brands.\n- Identify the most sought-after device models within a hardware category.\n- Monitor day-to-day valuation fluctuations using multi-day price trend logs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/recycle-market\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `brand_id` | string | No | A brand ID such as 10530 (Apple): the id on brand rows of categories. Leave it out for every brand; in categories it works only when level is models. |\n| `category_id` | string | No | A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models. |\n| `page_token` | string | No | Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recycle_market\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.XQYYh5DkumS6BSSho1gdpua-8uaSIUNCfpruntB4GPobblz_phIzYPmHlFXk6egqriNu58LzWt8CJs4d3G2EEU_zg_v6xXoRmoDhfz8xfvp6cie3NzrcP8jZ37I68aVxRxcKL0sZlSKqNMx_xwPotht8q...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"category_id\": \"101\",\n      \"collected_at\": \"2026-12-27T08:48:09+00:00\",\n      \"currency\": \"CNY\",\n      \"data_date\": \"2026-12-26\",\n      \"heat_change_ratio\": -0.002224,\n      \"heat_index\": 7525.2,\n      \"image_url\": \"https://pic1.zhuanstatic.com/zhuanzh/379e43d7-3897-4871-9cd9-729d5af33591.jpg\",\n      \"latest_deal_at\": \"2026-12-27T02:54:09+00:00\",\n      \"latest_deal_buyer\": \"用***d\",\n      \"latest_price\": 6411,\n      \"model\": \"iPhone 17 Pro Max\",\n      \"model_id\": \"1011386\",\n      \"platform\": \"zhuanzhuan\",\n      \"price_change_ratio\": -0.020623,\n      \"price_trend\": [\n        {\n          \"date\": \"2026-12-19\",\n          \"price\": 6546\n        }\n      ],\n      \"rank\": 1,\n      \"reference_price\": 7357.95\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].model` | Name of the device model. |\n| `results[].model_id` | Unique identifier for the device model. |\n| `results[].latest_price` | Most recent trade-in price recorded in yuan. |\n| `results[].reference_price` | Benchmark trade-in valuation for the model in yuan. |\n| `results[].heat_index` | Relative popularity and demand score for the model. |\n| `results[].price_change_ratio` | Proportional change in price over the tracking period. |\n| `results[].price_trend[].price` | Trade-in price recorded on a specific date in the trend history. |\n| `results[].latest_deal_at` | Timestamp of the most recent completed transaction. |\n\n## Notes\n\n- category_id defaults to 101 (phones) when omitted.\n- Categories lacking a trade-in market, such as cameras, return an empty results list.\n- Each page yields up to 20 models; pass next_page_token into page_token to retrieve the next page.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/recycle-market",
+  "created_at": "2026-12-27T08:21:39.577Z"
+}

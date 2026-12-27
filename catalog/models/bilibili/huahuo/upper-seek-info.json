@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/huahuo/upper-seek-info",
+  "display_name": "Bilibili Creator Inquiry Settings",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Look up collaboration inquiry configurations and display preferences for a specific Bilibili creator using their member ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-seek-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "mid"
+    ],
+    "properties": {
+      "mid": {
+        "type": "integer",
+        "title": "Mid",
+        "example": 359844033,
+        "description": "Mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Inquiry Settings API\n\nThis endpoint retrieves the business inquiry settings and collaboration preferences set by a Bilibili creator. It reports contact visibility, busy schedule synchronization, auto-reply status, and industry restrictions. A target creator member ID (mid) is required.\n\n## Use cases\n\n- Checking if an uploader displays WeChat or QQ contact channels for direct brand inquiries.\n- Assessing whether a creator is available or has busy schedule indicators enabled.\n- Identifying restricted industry categories where a creator declines brand sponsorships.\n- Verifying if automated reply workflows are active prior to collaboration outreach.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-seek-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `mid` | integer | Yes | Mid. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"auto_sync_busy_time\": 1,\n  \"enable_auto_reply\": 0,\n  \"mid\": 359844033,\n  \"no_cooperation_united_industry\": null,\n  \"show_busy_time\": 0,\n  \"show_busy_time_in_portrait\": 0,\n  \"show_no_cooperation_industry\": 0,\n  \"show_wechat_qq\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `mid` | The unique numerical identifier of the Bilibili creator. |\n| `auto_sync_busy_time` | Indicates whether automatic synchronization of busy schedule status is enabled. |\n| `enable_auto_reply` | Indicates whether an automated reply is enabled for incoming collaboration inquiries. |\n| `no_cooperation_united_industry` | Restricted commercial industries where the creator declines partnerships, or null if none. |\n| `show_busy_time` | Indicates whether the creator's busy status is visible on their commercial profile. |\n| `show_busy_time_in_portrait` | Indicates whether busy schedule information appears on the creator portrait view. |\n| `show_no_cooperation_industry` | Indicates whether excluded industry categories are displayed publicly. |\n| `show_wechat_qq` | Indicates whether direct WeChat and QQ contact details are visible to brand partners. |\n\n## Notes\n\n- The mid parameter must be supplied as an integer representing the creator's user ID.\n- Binary status fields use 1 to represent an active or enabled setting and 0 for disabled.\n- The no_cooperation_united_industry field returns null when no specific industry restrictions are set.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-seek-info",
+  "created_at": "2026-12-27T04:19:21.53Z"
+}

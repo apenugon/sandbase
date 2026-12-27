@@ -1,0 +1,76 @@
+{
+  "name": "steam/browse-games",
+  "display_name": "Steam Browse Games",
+  "type": "api",
+  "vendor": "Steam",
+  "vendor_slug": "steam",
+  "description": "Free games feed (filter free) or a deal feed (filter discounted, optionally min_discount_percent).",
+  "tags": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/steam/browse-games"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "count": {
+        "type": "number",
+        "example": 10,
+        "description": "Page size, 1 to 50. Default 20."
+      },
+      "start": {
+        "type": "number",
+        "example": 0,
+        "description": "Zero-based offset into the result list; use next_start from the previous page."
+      },
+      "filter": {
+        "type": "string",
+        "example": "free",
+        "description": "free: only free items; discounted: only items with an active discount of at least min_discount_percent."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "english",
+        "description": "Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$."
+      },
+      "min_discount_percent": {
+        "type": "number",
+        "example": 1,
+        "description": "Only with filter discounted: minimum active discount percentage. Default 1."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Steam Browse Games API\n\nThis API retrieves a paginated list of games from the Steam store catalog filtered by free-to-play titles or active discounts. It accepts parameters such as filter type, pagination offsets, page size, storefront country code, language, and minimum discount percentage.\n\n## Use cases\n\n- Building an automated feed that alerts users to newly discounted Steam games.\n- Displaying a catalog of top free-to-play games within a gaming hub.\n- Tracking upcoming titles and their release status across different regional storefronts.\n- Filtering deals by specific minimum discount thresholds for price-tracking websites.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/steam/browse-games\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"count\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count` | number | No | Page size, 1 to 50. Default 20. |\n| `country` | string | No | ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$. |\n| `filter` | string | No | free: only free items; discounted: only items with an active discount of at least min_discount_percent. |\n| `language` | string | No | Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$. |\n| `min_discount_percent` | number | No | Only with filter discounted: minimum active discount percentage. Default 1. |\n| `start` | number | No | Zero-based offset into the result list; use next_start from the previous page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 10,\n  \"country\": \"US\",\n  \"filter\": \"free\",\n  \"items\": [\n    {\n      \"appid\": 730,\n      \"coming_soon\": false,\n      \"developers\": [\n        \"Valve\"\n      ],\n      \"header_image\": \"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556\",\n      \"is_free\": true,\n      \"name\": \"Counter-Strike 2\",\n      \"price\": null,\n      \"publishers\": [\n        \"Valve\"\n      ],\n      \"release_date\": 1345568400,\n      \"short_description\": \"For over two decades, Counter-Strike has offered an elite competitive experience, one shaped by millions of players from across the globe. And now the next c...\",\n      \"store_url\": \"https://store.steampowered.com/app/730/\",\n      \"type\": 0\n    }\n  ],\n  \"language\": \"english\",\n  \"next_start\": 10,\n  \"observed_at_ms\": 1798333181439,\n  \"start\": 0,\n  \"total\": 79301\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of game items returned in the current response page. |\n| `country` | The ISO 3166-1 alpha-2 country code determining the regional store catalog and pricing. |\n| `filter` | The active catalog filter applied to the query, such as 'free' or 'discounted'. |\n| `next_start` | The zero-based offset value to pass into 'start' to retrieve the subsequent page of results. |\n| `total` | The total count of items matching the query criteria across all pages. |\n| `items[].appid` | The unique numeric Steam application ID for the game. |\n| `items[].name` | The display title of the game in the requested language. |\n| `items[].is_free` | A boolean indicating whether the game is free to play. |\n| `items[].release_date` | The official game release date represented as a Unix timestamp in seconds. |\n| `items[].store_url` | The canonical URL linking to the game's page on the Steam store. |\n\n## Notes\n\n- Pagination uses 'start' for the zero-based offset and 'count' for the page size (up to 50 items per request), with 'next_start' indicating the next offset.\n- The 'min_discount_percent' parameter only takes effect when 'filter' is set to 'discounted'.\n- To look up detailed regional pricing for specific games discovered here, use [steam/game-prices](/apis/steam/game-prices).\n- Data comes from Steam and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/steam/browse-games",
+  "created_at": "2026-12-27T00:35:47.61Z"
+}

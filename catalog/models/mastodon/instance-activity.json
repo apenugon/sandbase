@@ -1,0 +1,60 @@
+{
+  "name": "mastodon/instance-activity",
+  "display_name": "Mastodon Weekly Server Activity",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Get weekly usage metrics for a specified Mastodon server, including counts for logins, posts, and new user registrations.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/instance-activity"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Mastodon server that answers, such as mastodon.social (default) or hachyderm.io."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Mastodon Weekly Server Activity API\n\nThis endpoint returns weekly activity statistics for a specified Mastodon instance over the past 12 weeks. Each record provides weekly totals for logins, posts, and registrations along with the timestamp marking the start of the week. You can query any public instance domain or restrict the number of weeks returned.\n\n## Use cases\n\n- Track user growth trends across different Mastodon communities over time.\n- Compare posting volumes between various instances to gauge platform engagement.\n- Monitor server usage spikes to evaluate hosting capacity and resource needs.\n- Analyze active login patterns to identify seasonal changes in community participation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/instance-activity\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `instance` | string | No | Mastodon server that answers, such as mastodon.social (default) or hachyderm.io. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"instance_activity\",\n  \"count\": 12,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"instance\": \"mastodon.social\",\n      \"login_count\": 53405,\n      \"platform\": \"mastodon\",\n      \"post_count\": 89270,\n      \"rank\": 1,\n      \"registration_count\": 1872,\n      \"week_start_at\": \"2026-12-26T16:00:59+00:00\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of weekly activity records returned. |\n| `results[].instance` | The domain name of the Mastodon server. |\n| `results[].week_start_at` | The timestamp indicating the beginning of the recorded week in UTC. |\n| `results[].login_count` | The number of user logins recorded during the week. |\n| `results[].post_count` | The total number of status posts submitted during the week. |\n| `results[].registration_count` | The number of new user sign-ups completed during the week. |\n| `results[].rank` | The chronological sequence number of the week within the result set. |\n\n## Notes\n\n- The instance parameter defaults to mastodon.social when omitted.\n- The API returns a maximum of 12 weeks of historical activity.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of records returned.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/instance-activity",
+  "created_at": "2026-12-27T08:57:15.709Z"
+}

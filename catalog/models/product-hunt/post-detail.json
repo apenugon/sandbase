@@ -1,0 +1,59 @@
+{
+  "name": "product-hunt/post-detail",
+  "display_name": "Product Hunt Launch Votes and Details",
+  "type": "api",
+  "vendor": "Product Hunt",
+  "vendor_slug": "product-hunt",
+  "description": "Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID.",
+  "tags": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-hunt/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "example": "1373532",
+        "description": "The numeric ID of one launch, the id on category_posts rows."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Product Hunt Launch Votes and Details API\n\nThis endpoint retrieves details for a single Product Hunt launch, including its vote tally, product name, tagline, and media asset links. It requires a numeric post ID as input to locate the specific launch record.\n\n## Use cases\n\n- Monitor real-time vote counts for an active product launch.\n- Retrieve embeddable badge and preview card URLs for display on external websites.\n- Track whether a specific submission has received featured status on the platform.\n- Inspect launch metadata such as product titles, taglines, and post URLs for market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-hunt/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"1373532\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | The numeric ID of one launch, the id on category_posts rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"producthunt\",\n  \"results\": {\n    \"badge_url\": \"https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1373532\",\n    \"card_url\": \"https://cards.producthunt.com/cards/posts/1373532\",\n    \"id\": \"1373532\",\n    \"is_featured\": true,\n    \"name\": \"Cape\",\n    \"platform\": \"producthunt\",\n    \"tagline\": \"Visual canvas for agents + humans to design together\",\n    \"url\": \"https://www.producthunt.com/posts/1373532\",\n    \"vote_count\": 88\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific query action executed by the endpoint. |\n| `platform` | The name of the source platform. |\n| `results.id` | The unique numeric identifier of the launch post. |\n| `results.name` | The title or brand name of the launched product. |\n| `results.tagline` | The short description or slogan of the product. |\n| `results.url` | The canonical web link to the launch page on Product Hunt. |\n| `results.vote_count` | The total number of votes logged for the post. |\n| `results.is_featured` | A boolean indicating whether the post is featured on the main feed. |\n| `results.badge_url` | The web address for the embeddable featured badge image. |\n| `results.card_url` | The URL for the social preview card image of the post. |\n\n## Notes\n\n- The post_id parameter must be supplied as a numeric string.\n- The endpoint queries one post per request and does not use pagination.\n- Image assets in badge_url and card_url link directly to hosted Product Hunt media.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-hunt/post-detail",
+  "created_at": "2026-12-27T08:34:42.873Z"
+}

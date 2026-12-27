@@ -1,0 +1,63 @@
+{
+  "name": "v2ex/comments",
+  "display_name": "V2EX Topic Comments",
+  "type": "api",
+  "vendor": "V2EX",
+  "vendor_slug": "v2ex",
+  "description": "Get all replies from a specific V2EX discussion topic in chronological order using a topic URL or numeric ID.",
+  "tags": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/v2ex/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.v2ex.com/t/1264402",
+        "description": "A V2EX topic link such as https://www.v2ex.com/t/1264402, with or without a #reply part, or just the number 1264402. Other forms are rejected."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# V2EX Topic Comments API\n\nThis endpoint retrieves the complete list of comments for a single V2EX forum thread. It requires a topic URL or topic ID, and accepts an optional limit parameter to trim the number of items returned. Results are returned in ascending chronological order in a single response.\n\n## Use cases\n\n- Analyze community sentiment and feedback across specific V2EX forum discussions.\n- Archive entire comment threads from technical discussions for offline records.\n- Extract community recommendations on software tools and development setups.\n- Monitor response volume and interaction patterns on designated forum topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/v2ex/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.v2ex.com/t/1264402\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A V2EX topic link such as https://www.v2ex.com/t/1264402, with or without a #reply part, or just the number 1264402. Other forms are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 176,\n  \"platform\": \"v2ex\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdn.v2ex.com/gravatar/f8a9068e8c7cc6397bf055b4bd707db1?s=73&d=retro\",\n      \"author_id\": \"779718\",\n      \"author_username\": \"Haller\",\n      \"collected_at\": \"2026-12-27T08:46:52+00:00\",\n      \"id\": \"18383550\",\n      \"platform\": \"v2ex\",\n      \"post_comment_count\": 176,\n      \"posted_at\": \"2026-12-14T01:08:33+00:00\",\n      \"rank\": 1,\n      \"text\": \"恭喜！请问是怎么考量的呢？多少钱落地的？目前也在考虑买车\",\n      \"topic_id\": \"1264402\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of reply items returned in the response array. |\n| `results[].id` | Unique identifier of the comment. |\n| `results[].topic_id` | Identifier of the parent discussion topic. |\n| `results[].author_username` | Username of the member who posted the reply. |\n| `results[].author_id` | Numeric user identifier of the reply author. |\n| `results[].text` | Raw text content of the reply. |\n| `results[].posted_at` | ISO 8601 timestamp indicating when the comment was posted. |\n| `results[].rank` | Sequential floor number of the reply within the topic thread. |\n| `results[].post_comment_count` | Total number of replies associated with the parent topic. |\n\n## Notes\n\n- Accepts a full topic URL (such as https://www.v2ex.com/t/1264402, with or without a fragment) or a numeric topic ID.\n- All replies are delivered in a single call sorted from oldest to newest with no pagination.\n- The optional limit parameter caps the returned list length and does not alter how comments are fetched.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/v2ex/comments",
+  "created_at": "2026-12-27T08:13:40.285Z"
+}

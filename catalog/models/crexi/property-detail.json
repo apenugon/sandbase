@@ -1,0 +1,59 @@
+{
+  "name": "crexi/property-detail",
+  "display_name": "Crexi Property Details",
+  "type": "api",
+  "vendor": "Crexi",
+  "vendor_slug": "crexi",
+  "description": "Retrieve comprehensive listing details, pricing, location data, and property attributes for a specific commercial listing on Crexi using its listing URL or ID.",
+  "tags": [
+    "api",
+    "crexi",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "crexi",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crexi/property-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.crexi.com/properties/2592583",
+        "description": "Identifies the target property using either a full Crexi URL containing a numeric listing ID (such as /properties/<ID>) or the raw numeric ID string extracted from a search result id field. URLs with text-only slugs cannot be resolved, and /lease/<ID> links cannot be used for details."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Crexi Property Details API\n\nThis endpoint extracts detailed information for a commercial real estate listing on Crexi. It requires a property URL with a numeric ID or the numeric ID itself. The returned data includes property status, geographic coordinates, full address, key highlights, and descriptive text.\n\n## Use cases\n\n- Evaluate commercial properties by inspecting asking price, subtypes, and location coordinates.\n- Enrich internal real estate databases with Crexi listing descriptions and property highlights.\n- Track listing status and modification timestamps for targeted retail or commercial spaces.\n- Map commercial properties accurately using the returned latitude and longitude coordinates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crexi/property-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.crexi.com/properties/2592583\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Identifies the target property using either a full Crexi URL containing a numeric listing ID (such as /properties/<ID>) or the raw numeric ID string extracted from a search result id field. URLs with text-only slugs cannot be resolved, and /lease/<ID> links cannot be used for details. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"property_detail\",\n  \"platform\": \"crexi\",\n  \"results\": {\n    \"address\": \"8926 Jensen Dr\",\n    \"city\": \"Houston\",\n    \"county\": \"Harris County\",\n    \"highlights\": [\n      \"1,176 SF 2nd gen restaurant with a drive-thru and pylon sign\"\n    ],\n    \"id\": 2592583,\n    \"lat\": 29.8422425,\n    \"listed_at\": \"2026-09-21T18:35:17.241000+00:00\",\n    \"lng\": -95.3425305,\n    \"name\": \"2nd GEN Restaurant W/ Drive-thru\",\n    \"platform\": \"crexi\",\n    \"postal_code\": \"77093\",\n    \"price\": 100000,\n    \"property_subtypes\": [\n      \"QSR/Fast Food\"\n    ],\n    \"property_types\": [\n      \"Retail\"\n    ],\n    \"state\": \"TX\",\n    \"status\": \"Active\",\n    \"text\": \"<p><strong>For registration requirements and regulations, please review </strong><strong style=\\\"\\\"><a href=\\\"https://learn.crexi.com/how-to-register-for-an-auc...\",\n    \"updated_at\": \"2026-12-16T15:37:24.999000+00:00\",\n    \"url\": \"https://www.crexi.com/properties/2592583\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier for the Crexi listing. |\n| `results.name` | Headline title of the property listing. |\n| `results.price` | Listed asking price for the commercial property. |\n| `results.status` | Current listing state, such as Active. |\n| `results.address` | Street address where the property is located. |\n| `results.highlights[]` | Key feature summary bullet points for the listing. |\n| `results.property_types[]` | High-level real estate classifications, such as Retail. |\n| `results.lat` | Latitude coordinate of the property location. |\n| `results.lng` | Longitude coordinate of the property location. |\n| `results.text` | HTML-formatted full listing description and property notes. |\n\n## Notes\n\n- Accepts either a full Crexi URL containing a numeric ID or the raw numeric listing ID string.\n- URLs with text-only slugs or lease listing links cannot be resolved.\n- Timestamp fields follow standard ISO 8601 formatting with UTC offsets.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crexi/property-detail",
+  "created_at": "2026-12-27T08:42:13.361Z"
+}

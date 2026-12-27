@@ -1,0 +1,59 @@
+{
+  "name": "tokopedia/shop-rating-summary",
+  "display_name": "Tokopedia Store Rating Breakdown",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "Look up the rating score, total review counts, and star-level distribution for a Tokopedia store using its domain, URL, or ID.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/shop-rating-summary"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop"
+    ],
+    "properties": {
+      "shop": {
+        "type": "string",
+        "example": "ky-fast-indonesia",
+        "description": "A store domain such as ky-fast-indonesia (the shop_domain on rows), a store link, or the store number."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002146)",
+    "formula_variables": [],
+    "reference_price": 0.002146,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002146
+      }
+    ]
+  },
+  "readme": "# Tokopedia Store Rating Breakdown API\n\nThis endpoint provides complete rating metrics for an individual Tokopedia merchant, including average rating score and review distribution across 1 to 5 stars. It requires a store identifier such as a domain slug, store URL, or numeric store ID.\n\n## Use cases\n\n- Evaluate vendor reputation and customer satisfaction before partnering with a merchant.\n- Monitor competitor feedback trends and star rating distributions over time.\n- Audit merchant reliability metrics for e-commerce intelligence platforms.\n- Filter out unrated or low-rated sellers during catalog ingestion.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/shop-rating-summary\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop\": \"ky-fast-indonesia\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop` | string | Yes | A store domain such as ky-fast-indonesia (the shop_domain on rows), a store link, or the store number. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_rating_summary\",\n  \"platform\": \"tokopedia\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:45:46+00:00\",\n    \"platform\": \"tokopedia\",\n    \"rating_distribution\": [\n      {\n        \"percentage\": 84.83,\n        \"rate\": 5,\n        \"review_count\": 115504\n      }\n    ],\n    \"rating_score\": 4.8,\n    \"shop_domain\": \"ky-fast-indonesia\",\n    \"shop_id\": \"7496156860489960224\",\n    \"shop_name\": \"KY FAST INDONESIA\",\n    \"shop_url\": \"https://www.tokopedia.com/ky-fast-indonesia\",\n    \"text_and_image_count\": 48245,\n    \"total_rating_count\": 136156\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.rating_score` | The overall average rating score out of 5 stars. |\n| `results.total_rating_count` | The total number of ratings submitted for the store. |\n| `results.text_and_image_count` | The total number of reviews that include both text and images. |\n| `results.rating_distribution[]` | The list of breakdown metrics across individual star ratings. |\n| `results.rating_distribution[].rate` | The star rating level, ranging from 1 to 5. |\n| `results.rating_distribution[].percentage` | The percentage of total reviews represented by this star level. |\n| `results.rating_distribution[].review_count` | The absolute count of reviews received for this star level. |\n| `results.shop_name` | The display name of the Tokopedia merchant. |\n| `results.shop_domain` | The domain handle or slug of the merchant. |\n\n## Notes\n\n- The shop parameter accepts a store domain name, full store URL, or numeric shop ID.\n- Stores that have not received any ratings return a total_rating_count of 0 and omit the rating_score.\n- Results return as a single consolidated summary per store query.\n\n## Pricing\n\n$0.002146 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/shop-rating-summary",
+  "created_at": "2026-12-27T08:12:09.546Z"
+}

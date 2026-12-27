@@ -1,0 +1,62 @@
+{
+  "name": "netease-music/creator-playlists",
+  "display_name": "NetEase Cloud Music User Playlists",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List public playlists created and saved by a NetEase Cloud Music user using their user ID or profile link. The results begin with the user's liked songs and support pagination.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/creator-playlists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "description": "NetEase Cloud Music user ID, such as 1402401358, or the link of the user's page. Playlist rows carry it as creator_id."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music User Playlists API\n\nRetrieve public playlists for a specific NetEase Cloud Music user. Provide a user ID or user profile URL to receive playlist records including track counts, play statistics, cover images, and tags. Requests return approximately 30 records per page.\n\n## Use cases\n\n- Audit public music collections and liked tracks for specific NetEase Cloud Music profiles.\n- Monitor play counts and bookmark metrics across user-curated playlists over time.\n- Extract tags and playlist metadata to analyze music taste profiles and listening trends.\n- Index public user playlists to populate external music discovery applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/creator-playlists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"1402401358\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | NetEase Cloud Music user ID, such as 1402401358, or the link of the user's page. Playlist rows carry it as creator_id. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"creator_playlists\",\n  \"count\": 31,\n  \"next_page_token\": \"pt1.ZqeGam5ljEVgebvSgnH7b9cNllY2J2TAeDu1DG33RrcD6VQsg1TXccHJQM_-mo1rmwzxtIB2VrAv2fVDH-Uy9U7PhcI1UOPK4-K52dWyFKKvhmVw_ipcYJQ-bX-fNQvrqqNzizZGS6eYuvaoQ5s9C77jE...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"bookmark_count\": 13,\n      \"collected_at\": \"2026-12-27T09:05:19+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/obQarSZdgaXzb7Ii8gItIg==/109951168703185995.jpg\",\n      \"creator_id\": \"1402401358\",\n      \"creator_name\": \"卖黑椒买黑胶\",\n      \"id\": \"2145958610\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 15408,\n      \"rank\": 1,\n      \"tags\": [],\n      \"title\": \"卖黑椒买黑胶喜欢的音乐\",\n      \"track_count\": 1959,\n      \"updated_at\": \"2026-12-12T19:29:58+00:00\",\n      \"url\": \"https://music.163.com/#/playlist?id=2145958610\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of playlist items returned in the current response page. |\n| `next_page_token` | The pagination token to pass in the next request to fetch subsequent items. |\n| `results[].id` | The unique identifier of the playlist on NetEase Cloud Music. |\n| `results[].title` | The title or display name of the playlist. |\n| `results[].track_count` | The total number of audio tracks contained in the playlist. |\n| `results[].play_count` | The total number of times the playlist has been played. |\n| `results[].bookmark_count` | The number of users who have saved or bookmarked the playlist. |\n| `results[].creator_id` | The NetEase Cloud Music user ID of the playlist owner. |\n| `results[].tags[]` | Genre and mood category labels assigned to the playlist. |\n\n## Notes\n\n- Accepts either a numerical user ID string or a full NetEase user profile URL in user_id.\n- Pagination is handled via next_page_token, which must be passed as page_token in the next request.\n- Users with no public playlists return an empty results array.\n- Playlists are ordered starting with the user's liked songs collection.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/creator-playlists",
+  "created_at": "2026-12-27T08:59:46.662Z"
+}

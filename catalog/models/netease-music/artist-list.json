@@ -1,0 +1,68 @@
+{
+  "name": "netease-music/artist-list",
+  "display_name": "NetEase Cloud Music Artists by Category",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List NetEase Cloud Music artists filtered by geographic region, artist type, and name initial.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/artist-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "area": {
+        "type": "string",
+        "description": "Where the artist is from: all (default), chinese, western, japanese, korean or other."
+      },
+      "initial": {
+        "type": "string",
+        "description": "First letter of the artist's name, A to Z, or # for names that start with something else; leave it out for all."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      },
+      "artist_type": {
+        "type": "string",
+        "description": "Kind of artist: all (default), male, female or band."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Artists by Category API\n\nThis endpoint returns paginated lists of artists from NetEase Cloud Music along with their song counts, album counts, and profile links. Users can filter results by origin area, artist type, and the starting character of the artist's name. Each response delivers up to 30 artists per call.\n\n## Use cases\n\n- Track top-ranking artists within specific music regions like Chinese or Western markets.\n- Populate artist directories categorized by band, male, or female performers.\n- Build an alphabetical index of musicians with their song and album totals.\n- Monitor changes in artist catalog sizes across different regions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/artist-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area` | string | No | Where the artist is from: all (default), chinese, western, japanese, korean or other. |\n| `artist_type` | string | No | Kind of artist: all (default), male, female or band. |\n| `initial` | string | No | First letter of the artist's name, A to Z, or # for names that start with something else; leave it out for all. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_list\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.8rJLNKCzaQSJS2sNiBdfwQEqB3VIyumKuoqi9vK5B1nEuLrVDvg5iSPDiZczPuxUhElE8Bw0mII42dfIelqRdlLHkr4olJboQlsGwmLJFumbQGGRurDLmDPMJeVOFT7J0bl6EgZvdhzCckeLtVMmukdW7...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_count\": 75,\n      \"aliases\": [\n        \"JJ Lin\"\n      ],\n      \"avatar_url\": \"https://p1.music.126.net/78q0jUUJ0h08GxAs2G-tCA==/109951168529051968.jpg\",\n      \"collected_at\": \"2026-12-27T09:05:11+00:00\",\n      \"display_name\": \"林俊杰\",\n      \"id\": \"3684\",\n      \"platform\": \"netease_music\",\n      \"rank\": 1,\n      \"song_count\": 605,\n      \"url\": \"https://music.163.com/#/artist?id=3684\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of artist entries returned in the current page. |\n| `next_page_token` | The token required to fetch the subsequent page of results. |\n| `pagination.has_more` | Indicates whether additional pages of artists remain to be retrieved. |\n| `results[].id` | The unique numeric identifier of the artist on NetEase Cloud Music. |\n| `results[].display_name` | The primary public name of the artist. |\n| `results[].aliases` | Alternative names or romanized spellings associated with the artist. |\n| `results[].album_count` | The total number of albums credited to the artist. |\n| `results[].song_count` | The total number of tracks credited to the artist. |\n| `results[].rank` | The relative ranking position of the artist within the selected category. |\n| `results[].url` | The web address of the artist's profile on NetEase Cloud Music. |\n\n## Notes\n\n- Pagination requires passing the previous response's next_page_token into page_token alongside identical filter values.\n- Each response returns up to 30 artist records per page.\n- The initial parameter accepts a single letter from A to Z or # for names starting with symbols or numbers.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/artist-list",
+  "created_at": "2026-12-27T08:59:38.131Z"
+}

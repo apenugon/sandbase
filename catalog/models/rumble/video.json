@@ -1,0 +1,59 @@
+{
+  "name": "rumble/video",
+  "display_name": "Rumble Video Details",
+  "type": "api",
+  "vendor": "Rumble",
+  "vendor_slug": "rumble",
+  "description": "Look up comprehensive metadata, engagement stats, and uploader details for a specific Rumble video using its web address.",
+  "tags": [
+    "api",
+    "rumble",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "rumble",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/rumble/video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://rumble.com/v7de1j2-coffee-and-justice-fafo-buffet.html",
+        "description": "Specifies a Rumble channel URL for profile and user_posts, or a video URL for video and comments. For comments, it parses comments and replies from the video detail page rather than serving as a standalone comment search."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Rumble Video Details API\n\nThis endpoint returns metadata for a Rumble video, including view counts, vote scores, duration, tags, and uploader profile details. It requires a valid Rumble video URL to retrieve the video record.\n\n## Use cases\n\n- Track view counts and engagement metrics over time for performance benchmarking.\n- Collect tags and categories to analyze trending topics on the platform.\n- Extract embed URLs and thumbnail images for media display feeds.\n- Verify uploader follower counts and channel verification status across content items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/rumble/video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://rumble.com/v7de1j2-coffee-and-justice-fafo-buffet.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies a Rumble channel URL for profile and user_posts, or a video URL for video and comments. For comments, it parses comments and replies from the video detail page rather than serving as a standalone comment search. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video\",\n  \"platform\": \"rumble\",\n  \"results\": {\n    \"author_followers\": 78680,\n    \"author_name\": \"steveinman\",\n    \"author_url\": \"https://rumble.com/user/steveinman\",\n    \"author_verified\": true,\n    \"category\": \"Viral\",\n    \"comment_count\": 8,\n    \"dislike_count\": 0,\n    \"duration_sec\": 204,\n    \"duration_seconds\": 204,\n    \"embed_url\": \"https://rumble.com/embed/v7b7idu/\",\n    \"id\": \"v7de1j2\",\n    \"is_live\": false,\n    \"is_monetized\": true,\n    \"is_short\": false,\n    \"like_count\": 511,\n    \"platform\": \"rumble\",\n    \"posted_at\": \"2026-07-28T17:10:47+00:00\",\n    \"revenue\": 0,\n    \"tags\": [\n      \"Stupid Criminals\"\n    ],\n    \"thumbnail_url\": \"https://hugh.cdn.rumble.cloud/video/fww1/85/s8/6/-/G/A/K/-GAKA.OvCc.jpg\",\n    \"title\": \"Coffee & Justice: FAFO Buffet\",\n    \"url\": \"https://rumble.com/v7de1j2-coffee-and-justice-fafo-buffet.html\",\n    \"view_count\": 14292,\n    \"vote_score\": 511\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier assigned to the video. |\n| `results.title` | Title of the video. |\n| `results.view_count` | Total recorded views on the video. |\n| `results.like_count` | Total number of likes received by the video. |\n| `results.comment_count` | Total number of comments on the video. |\n| `results.duration_seconds` | Length of the video measured in seconds. |\n| `results.author_name` | Username of the channel that uploaded the video. |\n| `results.tags[]` | Descriptive keywords assigned to the video. |\n| `results.embed_url` | URL used to display the video player inside external web pages. |\n\n## Notes\n\n- Input must be a valid Rumble video URL.\n- Flags like is_live, is_monetized, and is_short indicate the video type and status.\n- Duration is provided in both duration_sec and duration_seconds fields.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/rumble/video",
+  "created_at": "2026-12-27T08:08:01.825Z"
+}

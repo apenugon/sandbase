@@ -1,0 +1,59 @@
+{
+  "name": "medium/article-detail",
+  "display_name": "Medium Story Details and Text",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Retrieve full article text, metadata, author details, and engagement counts for a single Medium story using its URL or story ID.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/article-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "62edea66ffa4",
+        "description": "A Medium story link, which ends in the story ID, or that ID alone, such as 62edea66ffa4. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002374)",
+    "formula_variables": [],
+    "reference_price": 0.002374,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002374
+      }
+    ]
+  },
+  "readme": "# Medium Story Details and Text API\n\nThis endpoint returns the content and metadata of an individual Medium story, including author profile details, engagement counts, and structured paragraphs. It requires either the complete Medium article URL or the story ID alone. Public stories include full article text, while member-only stories return only the public preview.\n\n## Use cases\n\n- Extract full article text and structured paragraph formatting for natural language processing or reading applications.\n- Monitor engagement metrics such as likes, comments, and voter counts for specific posts.\n- Collect author profile information, follower counts, and publication affiliations for research.\n- Archive story metadata, tags, and reading estimates for editorial tracking.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/article-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"62edea66ffa4\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Medium story link, which ends in the story ID, or that ID alone, such as 62edea66ffa4. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article_detail\",\n  \"platform\": \"medium\",\n  \"results\": {\n    \"author_avatar_url\": \"https://miro.medium.com/v2/resize:fit:1200/1*8E6Laeaz-zMfU_rkpZUyKw.png\",\n    \"author_bio\": \"Everyone’s stories and ideas\",\n    \"author_follower_count\": 1527006,\n    \"author_id\": \"504c7870fdb6\",\n    \"author_name\": \"Medium\",\n    \"author_username\": \"Medium\",\n    \"canonical_url\": \"https://medium.com/blog/updating-our-rules-june-2023-62edea66ffa4\",\n    \"comment_count\": 66,\n    \"edited_at\": \"2023-06-28T18:01:22+00:00\",\n    \"excerpt\": \"This month, we are updating our Rules. As the world evolves, so do the ways in which people use Medium. To accommodate this, we regularly…\",\n    \"id\": \"62edea66ffa4\",\n    \"is_members_only\": false,\n    \"language\": \"en\",\n    \"like_count\": 5169,\n    \"paragraphs\": [\n      {\n        \"text\": \"Updating Our Rules — June 2023\",\n        \"type\": \"H3\"\n      }\n    ],\n    \"platform\": \"medium\",\n    \"posted_at\": \"2023-06-28T18:01:22+00:00\",\n    \"publication_id\": \"15f753907972\",\n    \"publication_name\": \"The Medium Blog\",\n    \"publication_slug\": \"blog\",\n    \"reading_time_minutes\": 1,\n    \"tags\": [\n      \"medium\"\n    ],\n    \"text\": \"Updating Our Rules — June 2023\\n\\nThis month, we are updating our Rules. As the world evolves, so do the ways in which people use Medium. To accommodate this, ...\",\n    \"title\": \"Updating Our Rules — June 2023\",\n    \"url\": \"https://medium.com/blog/updating-our-rules-june-2023-62edea66ffa4\",\n    \"voter_count\": 433,\n    \"word_count\": 264\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the Medium story. |\n| `results.title` | Title of the story. |\n| `results.text` | Full text of the story for public articles, or preview text for member-only articles. |\n| `results.is_members_only` | Boolean flag indicating whether the story is restricted to Medium members. |\n| `results.author_name` | Display name of the story author. |\n| `results.like_count` | Total number of likes or claps recorded for the story. |\n| `results.paragraphs[].text` | Text content of an individual paragraph or header block. |\n| `results.paragraphs[].type` | Semantic block type for the paragraph, such as H3 or P. |\n| `results.tags[]` | Topic tags assigned to the article. |\n\n## Notes\n\n- Accepts either a full Medium article URL ending in the story ID or the alphanumeric story ID alone.\n- Stories with is_members_only set to true provide only preview text rather than the entire body.\n- Requests with unsupported URL structures or invalid identifiers are rejected.\n\n## Pricing\n\n$0.002374 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/article-detail",
+  "created_at": "2026-12-27T08:14:39.909Z"
+}

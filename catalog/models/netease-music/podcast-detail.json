@@ -1,0 +1,58 @@
+{
+  "name": "netease-music/podcast-detail",
+  "display_name": "NetEase Cloud Music Podcast Details",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Get metadata, host information, subscriber metrics, and category details for a specific NetEase Cloud Music podcast using its ID or URL.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/podcast-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "podcast_id"
+    ],
+    "properties": {
+      "podcast_id": {
+        "type": "string",
+        "description": "NetEase Cloud Music podcast ID, such as 792544462, or the podcast's link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Podcast Details API\n\nThis endpoint returns profile and activity data for a single NetEase Cloud Music podcast or radio program. It requires a podcast identifier or the full web link. Results include episode counts, bookmark counts, host profiles, category labels, and recent activity timestamps.\n\n## Use cases\n\n- Track bookmark and comment counts to evaluate podcast engagement over time.\n- Catalog podcast metadata such as show titles, cover images, and category classifications.\n- Inspect the timestamp of the latest episode to check whether a show is active.\n- Analyze host profiles and episode volumes across different audio genres.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/podcast-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"podcast_id\": \"792544462\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `podcast_id` | string | Yes | NetEase Cloud Music podcast ID, such as 792544462, or the podcast's link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"podcast_detail\",\n  \"platform\": \"netease_music\",\n  \"results\": {\n    \"bookmark_count\": 243092,\n    \"category_id\": \"2001\",\n    \"category_name\": \"创作翻唱\",\n    \"collected_at\": \"2026-12-27T09:05:27+00:00\",\n    \"comment_count\": 167,\n    \"cover_url\": \"https://p1.music.126.net/Dk8SWIUBmiiutKNK3rXRYw==/109951163773467863.jpg\",\n    \"created_at\": \"2019-01-05T05:08:03+00:00\",\n    \"creator_id\": \"426366432\",\n    \"creator_name\": \"四十只烤翅\",\n    \"episode_count\": 31,\n    \"id\": \"792544462\",\n    \"is_paid\": false,\n    \"latest_episode_at\": \"2020-04-21T15:20:17+00:00\",\n    \"platform\": \"netease_music\",\n    \"share_count\": 950,\n    \"slogan\": \"等你很久你还没来,我却已习惯等你\",\n    \"subcategory_name\": \"抖音热歌\",\n    \"summary\": \"四合院现场，粗粝而动人\",\n    \"title\": \"四只烤翅\",\n    \"url\": \"https://music.163.com/#/djradio?id=792544462\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier of the podcast. |\n| `results.title` | Title of the podcast. |\n| `results.creator_name` | Username of the host or account hosting the podcast. |\n| `results.bookmark_count` | Total number of users who subscribed to or saved the podcast. |\n| `results.episode_count` | Total number of episodes available in the podcast. |\n| `results.comment_count` | Total number of comments associated with the podcast. |\n| `results.latest_episode_at` | Timestamp of the most recent episode release. |\n| `results.category_name` | Primary category assigned to the podcast. |\n\n## Notes\n\n- The podcast_id parameter accepts either the raw numeric ID or the full web link.\n- Timestamps use ISO 8601 format with UTC timezone offsets.\n- Each request returns data for one podcast.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/podcast-detail",
+  "created_at": "2026-12-27T09:00:03.632Z"
+}

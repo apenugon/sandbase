@@ -1,0 +1,142 @@
+# Odysee Channel Live Status API: pricing, parameters and code examples
+
+`odysee/user-live` · data API · Odysee · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/odysee.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=odysee%2Fuser-live#inspect)
+
+**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+
+Check whether an Odysee channel is currently broadcasting live using its handle, URL, or channel ID. Returns playback links, start times, and viewer metrics for active streams or details from the previous stream.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.001 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.001)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "odysee/user-live", "username": "@RT"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('odysee/user-live', {'username': '@RT'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("odysee/user-live", {
+  "username": "@RT"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "odysee/user-live", sandbase.Params{
+	"username": "@RT",
+})
+```
+
+Same call via the path form: `POST /v1/api/odysee/user-live` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `username` | string | yes | A channel name, an odysee.com/@channel link or a 40-character channel ID.  |
+
+## Details
+
+This endpoint returns the current livestream status and viewer metrics for an Odysee channel. It requires a channel handle, a full Odysee profile link, or a 40-character channel ID as input. When a channel is offline, the response includes metadata and links from its most recent broadcast.
+
+### Use cases
+
+- Display an indicator on a creator portfolio showing whether their channel is live.
+- Embed the direct HLS stream link into third-party video players during active broadcasts.
+- Monitor concurrent viewer numbers across channels for live audience tracking.
+- Fetch the web URL and start time of a creator's most recent stream for archival logs.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/odysee/user-live" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"username": "@RT"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `username` | string | Yes | A channel name, an odysee.com/@channel link or a 40-character channel ID. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "user_live",
+  "platform": "odysee",
+  "results": {
+    "channel_id": "fdd11cb3ab75f95efb7b3bc2d726aa13ac915b66",
+    "id": "d826937ad9bf3b7991eada5034c4612389583bc1",
+    "is_live": true,
+    "platform": "odysee",
+    "started_at": "2026-12-21T20:08:15+00:00",
+    "stream_url": "https://cloud.odysee.live/content/fdd11cb3ab75f95efb7b3bc2d726aa13ac915b66/master.m3u8",
+    "url": "https://odysee.com/@RT:fd/livestream_RT:d",
+    "viewer_count": 56
+  }
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results.channel_id` | The 40-character unique identifier for the channel. |
+| `results.id` | The unique identifier of the current or most recent livestream. |
+| `results.is_live` | Indicates whether the channel is currently broadcasting live. |
+| `results.started_at` | The timestamp indicating when the broadcast began. |
+| `results.stream_url` | The direct m3u8 playlist URL for video streaming. |
+| `results.url` | The web page link to the stream on Odysee. |
+| `results.viewer_count` | The number of concurrent viewers on the live broadcast. |
+
+### Notes
+
+- The username parameter accepts a channel handle with an @ prefix, a full odysee.com link, or a 40-character channel ID.
+- Non-existent 40-character channel IDs return false for is_live instead of an error response, so channel names are recommended.
+- When is_live is false, stream metadata fields reflect the channel's most recent broadcast.
+
+### Pricing
+
+$0.001 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/odysee/user-live.json`](../../../catalog/models/odysee/user-live.json) · Store page: https://www.sandbase.ai/model/odysee/user-live

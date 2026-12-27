@@ -1,0 +1,63 @@
+{
+  "name": "flickr/group-discussions",
+  "display_name": "Flickr Group Discussion Posts",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "List recent discussion posts from a specified Flickr group using its group NSID.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/group-discussions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "group_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "group_id": {
+        "type": "string",
+        "example": "34427469792@N01",
+        "description": "The group's NSID, such as 34427469792@N01, not its short name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Flickr Group Discussion Posts API\n\nRetrieve up to 20 of the newest discussion entries from a Flickr group forum. The query requires a valid group NSID and accepts an optional limit to cap the number of returned items. Each result includes the post title, author name, timestamp, message excerpt, and link.\n\n## Use cases\n\n- Monitor active community conversations and feedback in specialized photography groups.\n- Track customer sentiment and questions across official platform support forums.\n- Extract community topics to identify trending camera gear and techniques.\n- Archive public group conversations for external moderation or research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/group-discussions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"group_id\": \"34427469792@N01\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `group_id` | string | Yes | The group's NSID, such as 34427469792@N01, not its short name. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"group_discussions\",\n  \"count\": 10,\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_name\": \"mag3737\",\n      \"group_id\": \"34427469792@N01\",\n      \"id\": \"tag:flickr.com,2004:/groupcomment/72157721926082064\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2026-12-25T17:59:32+00:00\",\n      \"text\": \"\\\"I uploaded more photos from my phone than I did with my camera, and now Flickr thinks I uploaded more photos from my phone than I did with my camera.\\\" Got it.\",\n      \"title\": \"Reply to MY FLICKR YEAR is really rubbish... kudos to the marketing team.\",\n      \"url\": \"https://www.flickr.com/groups/central/discuss/72157721926066050/72157721926082064/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of discussion posts returned in the response. |\n| `results[]` | The list of recent discussion posts from the group. |\n| `results[].author_name` | The screen name of the user who posted the comment or topic. |\n| `results[].group_id` | The unique NSID of the group hosting the discussion. |\n| `results[].id` | The unique identifier tag for the specific group comment. |\n| `results[].posted_at` | The date and time when the message was posted, formatted in ISO 8601. |\n| `results[].text` | The opening text excerpt of the discussion post. |\n| `results[].title` | The subject line or thread title for the post. |\n| `results[].url` | The direct web URL leading to the post on Flickr. |\n\n## Notes\n\n- The group_id parameter requires the group's full NSID format (such as 34427469792@N01), not its custom web name.\n- A single query returns at most 20 of the newest posts across the group's discussions.\n- Setting the limit parameter reduces the number of returned posts to the requested count, but does not fetch older history.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/group-discussions",
+  "created_at": "2026-12-27T07:34:59.136Z"
+}

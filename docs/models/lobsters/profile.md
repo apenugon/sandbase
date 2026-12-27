@@ -1,0 +1,141 @@
+# Lobsters User Profile Details API: pricing, parameters and code examples
+
+`lobsters/profile` · data API · Lobsters · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/lobsters.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=lobsters%2Fprofile#inspect)
+
+**Price:** from $0.001188 per run, depending on parameters · **Modes:** sync
+
+Get public profile information for a Lobsters user using their username or profile URL.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.001188 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.001188)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "lobsters/profile", "username": "jcs"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('lobsters/profile', {'username': 'jcs'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("lobsters/profile", {
+  "username": "jcs"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "lobsters/profile", sandbase.Params{
+	"username": "jcs",
+})
+```
+
+Same call via the path form: `POST /v1/api/lobsters/profile` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `username` | string | yes | A Lobsters username such as jcs, or a profile link such as https://lobste.rs/u/jcs. Other forms are rejected.  |
+
+## Details
+
+This endpoint returns public account details for an individual Lobsters user, including their display name, avatar, and profile link. Optional fields such as biography, join date, and post count appear when visible on the user's public profile. Requests require a single username or profile URL.
+
+### Use cases
+
+- Verify identity and display public account details for Lobsters community members.
+- Enrich user profiles in developer community directories with Lobsters avatars and links.
+- Check account registration metadata and community activity levels.
+- Standardize Lobsters user handles and profile URLs across internal databases.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/lobsters/profile" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"username": "jcs"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `username` | string | Yes | A Lobsters username such as jcs, or a profile link such as https://lobste.rs/u/jcs. Other forms are rejected. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "profile",
+  "platform": "lobsters",
+  "results": {
+    "avatar_url": "https://lobste.rs/avatars/jcs-100.png",
+    "collected_at": "2026-12-27T08:40:54+00:00",
+    "display_name": "jcs",
+    "platform": "lobsters",
+    "url": "https://lobste.rs/u/jcs",
+    "username": "jcs"
+  }
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `action` | The category of operation performed by the platform. |
+| `platform` | The name of the target platform. |
+| `results.avatar_url` | The direct URL to the user's public profile avatar image. |
+| `results.collected_at` | The ISO 8601 timestamp indicating when the profile data was retrieved. |
+| `results.display_name` | The public display name shown on the user's account. |
+| `results.platform` | The platform identifier associated with the user record. |
+| `results.url` | The canonical URL to the user's public profile page. |
+| `results.username` | The unique handle identifying the user on Lobsters. |
+
+### Notes
+
+- Accepts either a standard username (such as jcs) or a full profile link (such as https://lobste.rs/u/jcs).
+- Fields such as bio, joined_at, and post_count appear in the results object only when publicly exposed by the user.
+- Input formats other than the username string or direct profile URL result in an error.
+
+### Pricing
+
+$0.001188 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/lobsters/profile.json`](../../../catalog/models/lobsters/profile.json) · Store page: https://www.sandbase.ai/model/lobsters/profile

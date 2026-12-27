@@ -1,0 +1,67 @@
+{
+  "name": "roblox/creator-search",
+  "display_name": "Roblox Creator Search",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Find a Roblox creator, player or studio group by name to get its id for the creator function.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/creator-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "type": {
+        "type": "string",
+        "example": "user",
+        "description": "Defaults to user."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Results per page; defaults to 10."
+      },
+      "query": {
+        "type": "string",
+        "example": "uplift games",
+        "description": "Name or part of one."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "next_cursor from the previous page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Creator Search API\n\nThis API searches for Roblox users or groups matching a keyword query. It returns matching profiles along with their identifiers, display names, verification status, and group metadata when applicable. A search keyword is required, while entity type and pagination limits can be customized.\n\n## Use cases\n\n- Look up a player or studio by name to retrieve their Roblox ID for the [roblox/creator](/apis/roblox/creator) endpoint.\n- Search for community groups to inspect member counts, descriptions, and creation dates.\n- Verify whether a specific creator profile carries an official verified badge.\n- Check historical usernames associated with a Roblox account using past name records.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/creator-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"uplift games\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cursor` | string | No | next_cursor from the previous page. |\n| `limit` | number | No | Results per page; defaults to 10. |\n| `query` | string | Yes | Name or part of one. |\n| `type` | string | No | Defaults to user. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"has_more\": true,\n  \"next_cursor\": \"eyJzdGFydEluZGV4IjoxMCwiZGlzY3JpbWluYXRvciI6ImtleXdvcmQ6dXBsaWZ0IGdhbWVzc2Vzc2lvbklkOiIsImNvdW50IjoxMH0KOGI5YzIyMTkwOTI5YWZhZjA3NGNiNTRjNGUyYTE5ZmFiNmY4ZTM2O...\",\n  \"observed_at_ms\": 1798333079620,\n  \"query\": \"uplift games\",\n  \"records\": [\n    {\n      \"created\": null,\n      \"description\": null,\n      \"display_name\": \"Games\",\n      \"id\": 21557,\n      \"member_count\": null,\n      \"name\": \"Games\",\n      \"previous_names\": [],\n      \"type\": \"user\",\n      \"url\": \"https://www.roblox.com/users/21557/profile\",\n      \"verified\": false\n    }\n  ],\n  \"type\": \"user\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `has_more` | Boolean flag indicating whether additional pages of search results are available. |\n| `next_cursor` | Opaque pagination token to pass into the cursor parameter of subsequent requests. |\n| `observed_at_ms` | Unix timestamp in milliseconds representing when the search query was executed. |\n| `records[].id` | Unique integer identifier for the Roblox user or group. |\n| `records[].name` | The unique handle or username of the user, or the title of the group. |\n| `records[].display_name` | Public display name configured for the user profile. |\n| `records[].url` | Direct HTTPS URL to the profile or group page on Roblox. |\n| `records[].verified` | Boolean indicating whether the entity possesses a verified badge. |\n| `records[].previous_names` | List of prior usernames previously held by the user. |\n| `type` | The entity category targeted by the search, typically \"user\" or group. |\n\n## Notes\n\n- Pagination is handled via the next_cursor response string, passed back into the cursor request parameter.\n- The limit parameter controls result count per page, defaulting to 10 with a maximum of 100.\n- Group-specific fields like member_count, description, and created evaluate to null when searching for users.\n- Use the discovered record id with the [roblox/creator](/apis/roblox/creator) API to inspect full creator profiles and associated assets.\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/creator-search",
+  "created_at": "2026-12-27T00:29:42.199Z"
+}

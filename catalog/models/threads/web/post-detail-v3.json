@@ -1,0 +1,50 @@
+{
+  "name": "threads/web/post-detail-v3",
+  "display_name": "Threads Lightweight Post Details",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Get core text content and engagement metrics for a Threads post using its full URL. Returns flat fields including like, reply, repost, and quote counts without nested media.",
+  "tags": [
+    "api",
+    "threads"
+  ],
+  "capabilities": [
+    "api",
+    "threads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/web/post-detail-v3"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "Url",
+        "example": "https://www.threads.com/@zuck/post/DPVUglOjOUu",
+        "description": "Post URL"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Threads Lightweight Post Details API\n\nThis endpoint returns a compact set of post attributes and interaction statistics from Threads. It requires a full post URL and returns engagement counts alongside basic metadata like the author handle and text body. Use this endpoint when high-volume metric retrieval is needed without media payloads or nested reply trees.\n\n## Use cases\n\n- Track interaction numbers over time for specific brand posts.\n- Monitor engagement totals across competitor accounts without loading media files.\n- Retrieve post text and author details for text-based sentiment analysis.\n- Audit public like, reply, and repost ratios on targeted Threads links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/web/post-detail-v3\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.threads.com/@zuck/post/DPVUglOjOUu\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Post URL |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"post\": {\n    \"code\": \"DPVUglOjOUu\",\n    \"id\": \"3734981665899734318\",\n    \"like_count\": 139800,\n    \"quote_count\": 595,\n    \"reply_count\": 10060,\n    \"repost_count\": 10945,\n    \"taken_at\": 1759464532,\n    \"text\": \"I can’t tell you how proud I am to share this with you, an album that just feels so right. A forever thank you goes out to my mentors and friends Max and She...\",\n    \"url\": \"https://www.threads.com/@taylorswift/post/DPVUglOjOUu\",\n    \"username\": \"taylorswift\",\n    \"view_count\": null\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `post.id` | Unique numerical identifier of the post. |\n| `post.code` | Alphanumeric short code identifying the post in its URL. |\n| `post.username` | Username handle of the account that shared the post. |\n| `post.text` | Full text body of the post. |\n| `post.taken_at` | Unix timestamp in seconds recording when the post was shared. |\n| `post.like_count` | Total number of likes on the post. |\n| `post.reply_count` | Total number of replies to the post. |\n| `post.repost_count` | Total number of reposts. |\n| `post.quote_count` | Total number of quote posts. |\n| `post.view_count` | Total view count for the post, or null if not available. |\n\n## Notes\n\n- Requires a complete web URL in the format https://www.threads.com/@username/post/code.\n- Returns a single flat post object without media links, author profile details, or nested replies.\n- Fields like view_count return null when interaction tracking is unavailable for the post.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/web/post-detail-v3",
+  "created_at": "2026-12-27T04:35:18.887Z"
+}

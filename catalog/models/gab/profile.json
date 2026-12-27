@@ -1,0 +1,59 @@
+{
+  "name": "gab/profile",
+  "display_name": "Gab User Profile Details",
+  "type": "api",
+  "vendor": "Gab",
+  "vendor_slug": "gab",
+  "description": "Get public profile information and account statistics for a Gab user using their handle or profile URL.",
+  "tags": [
+    "api",
+    "gab",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "gab",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/gab/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "a",
+        "description": "A Gab account handle without @, or a full gab.com/<username> profile URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Gab User Profile Details API\n\nThis endpoint returns public account metadata and engagement metrics for a specified Gab account. It provides profile details such as display name, bio, follower metrics, and verification status. The request requires either a Gab username without the @ symbol or a complete profile URL.\n\n## Use cases\n\n- Retrieve follower and following counts to evaluate account reach.\n- Inspect account creation dates and verification status for identity checks.\n- Extract avatar and header image URLs to display alongside user records.\n- Monitor total post volume for individual accounts over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/gab/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"a\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Gab account handle without @, or a full gab.com/<username> profile URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"gab\",\n  \"results\": {\n    \"avatar_url\": \"https://m3.gab.com/accounts/avatars/000/000/031/original/7516abf60849bbd1.jpeg\",\n    \"bio\": \"Saved servant soldier of Jesus Christ. CEO of @gab.\",\n    \"created_at\": \"2016-08-10T06:02:25+00:00\",\n    \"display_name\": \"Andrew Torba ✝️\",\n    \"follower_count\": 4014371,\n    \"following_count\": 3110,\n    \"header_url\": \"https://m3.gab.com/accounts/headers/000/000/031/original/8ae356922cbeb9a6.jpeg\",\n    \"is_pro\": true,\n    \"is_verified\": true,\n    \"platform\": \"gab\",\n    \"post_count\": 80846,\n    \"url\": \"https://gab.com/a\",\n    \"user_id\": \"31\",\n    \"username\": \"a\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.username` | The Gab account handle. |\n| `results.display_name` | The public display name shown on the profile. |\n| `results.bio` | The biography text provided by the account owner. |\n| `results.follower_count` | The total number of users following this account. |\n| `results.following_count` | The total number of users this account follows. |\n| `results.post_count` | The total number of posts authored by this account. |\n| `results.is_verified` | Indicates whether the account holds verified status. |\n| `results.created_at` | The timestamp indicating when the account was registered. |\n\n## Notes\n\n- Accepts either a plain username handle without an @ prefix or a full gab.com profile URL.\n- Returns profile metrics and metadata nested within the results object.\n- Includes status flags indicating pro membership and verification.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/gab/profile",
+  "created_at": "2026-12-27T07:36:17.983Z"
+}

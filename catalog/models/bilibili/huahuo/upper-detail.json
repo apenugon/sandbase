@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/huahuo/upper-detail",
+  "display_name": "Bilibili Creator Profile and Analytics",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve commercial metrics, audience demographics, and collaboration rates for a Bilibili creator using their member ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "upper_mid"
+    ],
+    "properties": {
+      "upper_mid": {
+        "type": "integer",
+        "title": "Upper Mid",
+        "example": 359844033,
+        "description": "Upper mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Profile and Analytics API\n\nThis endpoint delivers profile analytics and commercial data for a specified Bilibili creator. It returns audience demographics, interaction performance, top video highlights, and standard collaboration quotes. Requests require the creator's member ID (upper_mid).\n\n## Use cases\n\n- Evaluate creator audience demographics such as age, gender, and geographic distribution before planning advertising campaigns.\n- Benchmark creator performance metrics like median view counts and interaction ratios against category averages.\n- Inspect commercial partnership tiers and rates for customized video or product placement integrations.\n- Identify creator content categories and video duration distributions to verify alignment with brand requirements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"upper_mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `upper_mid` | integer | Yes | Upper mid. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"active_status\": 1,\n  \"age_distributions\": [\n    {\n      \"count\": 46.9,\n      \"section_desc\": \"0~17岁\"\n    }\n  ],\n  \"age_distributions_audience\": [\n    {\n      \"count\": 27.03,\n      \"section_desc\": \"0~17岁\"\n    }\n  ],\n  \"app_vv_percent\": 0.7918,\n  \"attention_user_distributed_tags\": [],\n  \"attention_user_feature_tags\": null,\n  \"average_barrage_cnt\": 4239,\n  \"average_barrage_cnt_other_h\": 1113,\n  \"average_barrage_cnt_other_l\": null,\n  \"average_collect_cnt\": 37163,\n  \"average_collect_cnt_other_h\": 6765,\n  \"average_collect_cnt_other_l\": null,\n  \"average_comment_cnt\": 3617,\n  \"average_comment_cnt_other_h\": 882,\n  \"average_comment_cnt_other_l\": null,\n  \"average_interactive_rate\": 0.1143,\n  \"average_interactive_rate_other_h\": 0.0857,\n  \"average_interactive_rate_other_l\": null,\n  \"average_like_cnt\": 324864,\n  \"average_like_cnt_other_h\": 33784,\n  \"average_like_cnt_other_l\": null,\n  \"average_play_cnt\": 3442870,\n  \"average_play_cnt_other_h\": 779151,\n  \"average_play_cnt_other_l\": null,\n  \"award_type_2023\": 0,\n  \"category_names\": [\n    \"游戏\"\n  ],\n  \"character_tag\": [],\n  \"city_distributions\": [\n    {\n      \"count\": 11.82,\n      \"section_desc\": \"一线\"\n    }\n  ],\n  \"custom_video_pricing_set\": 0,\n  \"device_distributions\": [\n    {\n      \"count\": 19.39,\n      \"section_desc\": \"vivo\"\n    }\n  ],\n  \"device_distributions_audience\": [\n    {\n      \"count\": 21.1,\n      \"section_desc\": \"小米\"\n    }\n  ],\n  \"dyn_median_interact_num\": 251847,\n  \"dyn_median_view_num\": 136610,\n  \"fans_like_num\": 13076716,\n  \"fans_num\": 1128049,\n  \"fans_vv_distributions_audience\": [\n    {\n      \"count\": 20.27,\n      \"section_desc\": \"粉丝\"\n    }\n  ],\n  \"first_categories_profile\": [\n    \"游戏\"\n  ],\n  \"first_categories_profile_audience\": [\n    \"游戏\"\n  ],\n  \"gender_desc\": \"男\",\n  \"has_view_live_broadcast_auth\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `upper_mid` | The unique numerical identifier of the Bilibili creator. |\n| `nickname` | The display name of the creator. |\n| `fans_num` | The total count of followers subscribed to the creator account. |\n| `overview_v3.brand.median_play_30d_cnt` | The median video view count over the previous 30 days. |\n| `overview_v3.brand.median_interact_rate` | The median engagement rate calculated across recent video releases. |\n| `age_distributions[].section_desc` | The label identifying the age bracket for follower demographic breakdowns. |\n| `upper_prices[].cooperation_type_desc` | The text description of the collaboration type, such as customized or embedded video. |\n| `upper_prices[].platform_price` | The quoted commercial rate for the specified collaboration format. |\n| `top_draft_info.top_interact_draft.bvid` | The unique video identifier for the creator's highest-interacting video. |\n\n## Notes\n\n- Requires a valid numerical creator account ID passed in upper_mid.\n- Demographic breakdown fields differentiate between subscribed followers (*_distributions) and general viewers (*_distributions_audience).\n- Inactive metrics or unconfigured collaboration tiers return empty arrays or null values.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-detail",
+  "created_at": "2026-12-27T04:19:12.654Z"
+}

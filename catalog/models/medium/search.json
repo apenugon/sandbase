@@ -1,0 +1,63 @@
+{
+  "name": "medium/search",
+  "display_name": "Medium Story Search",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Search Medium stories matching a keyword and retrieve article metadata including titles, excerpts, authors, and engagement counts.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "web scraping",
+        "description": "Words to find in stories, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.023876)",
+    "formula_variables": [],
+    "reference_price": 0.023876,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.023876
+      }
+    ]
+  },
+  "readme": "# Medium Story Search API\n\nThis endpoint returns Medium stories that match a specified query string, delivering up to 10 articles per page. It requires a search keyword and accepts an optional page token to retrieve subsequent pages. Each result contains story identifiers, author details, reading duration, and clap metrics.\n\n## Use cases\n\n- Track recent articles discussing specific technical topics or libraries.\n- Collect article URLs and author IDs for content research workflows.\n- Monitor story engagement metrics such as likes and voter counts around target keywords.\n- Build reading lists filtered by specific search phrases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"web scraping\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Words to find in stories, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.xoj1Y-XAJf-YGOdmTsD10LAzyLGMPUxCF6dgaoq0EeSuhmXEcKwezOusxvGLsYZkKgSeJZ3ZGOmuqkI59Ib41l_H8NDtR1hu8NaMi7YDPRF6Sxy9K0bSbNjd1-NjSZEC1nP2Cy_3e3vdPtmY1A8saViP4...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"medium\",\n  \"results\": [\n    {\n      \"author_id\": \"7163df666fb0\",\n      \"author_name\": \"purnasai gudikandula\",\n      \"author_username\": \"purnasaigudikandula\",\n      \"excerpt\": \"From Extractor to Web Agent: Understanding Any Website\",\n      \"id\": \"a079639dc025\",\n      \"is_members_only\": false,\n      \"like_count\": 1,\n      \"platform\": \"medium\",\n      \"posted_at\": \"2026-12-15T04:41:58+00:00\",\n      \"rank\": 1,\n      \"reading_time_minutes\": 11.78,\n      \"title\": \"Self-Healing Web Scraping System - Part 7\",\n      \"url\": \"https://purnasaigudikandula.medium.com/web-agents-dont-need-bigger-models-they-need-a-map-of-the-page-part-7-a079639dc025\",\n      \"voter_count\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of results returned in the current page. |\n| `next_page_token` | Token passed into the next request to fetch the following page of results. |\n| `pagination.has_more` | Flag indicating whether more pages of results are available. |\n| `results[].id` | Unique identifier of the Medium story. |\n| `results[].title` | Title of the story. |\n| `results[].author_username` | Username handle of the story author. |\n| `results[].like_count` | Total number of claps or likes received by the story. |\n| `results[].reading_time_minutes` | Estimated reading duration in minutes. |\n| `results[].url` | Full web address of the story. |\n\n## Notes\n\n- The keyword parameter accepts strings up to 100 characters.\n- Results return up to 10 stories per page across at most 20 pages.\n- Pass next_page_token into page_token with identical query parameters to fetch subsequent pages.\n- Returned rows exclude comment counts, tags, and cover images.\n\n## Pricing\n\n$0.023876 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/search",
+  "created_at": "2026-12-27T08:15:06.26Z"
+}

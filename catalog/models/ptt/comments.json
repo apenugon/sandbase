@@ -1,0 +1,71 @@
+{
+  "name": "ptt/comments",
+  "display_name": "PTT Post Comments",
+  "type": "api",
+  "vendor": "PTT",
+  "vendor_slug": "ptt",
+  "description": "List comments on a specific PTT post in floor order. Filter entries by sentiment category or specific author username.",
+  "tags": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ptt/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html",
+        "description": "A PTT post link such as https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html, the url on post rows."
+      },
+      "author_id": {
+        "type": "string",
+        "description": "Keep only this account's comments."
+      },
+      "sentiment": {
+        "type": "string",
+        "description": "Keep one kind of comment: all (default), push, boo or arrow."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# PTT Post Comments API\n\nThis endpoint returns comments from a single PTT post in chronological floor sequence, returning up to 50 items per page. It requires a PTT post URL and provides optional filters for comment sentiment and author ID. Subsequent pages are accessible by passing the next page token.\n\n## Use cases\n\n- Track community reactions and sentiment shifts across floor comments on a discussion thread.\n- Isolate responses from a specific PTT user within long board discussions.\n- Collect image links embedded within replies on a specific post.\n- Audit negative feedback on announcements by filtering for boo comments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ptt/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A PTT post link such as https://www.ptt.cc/bbs/Stock/M.1797856924.A.D53.html, the url on post rows. |\n| `author_id` | string | No | Keep only this account's comments. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sentiment` | string | No | Keep one kind of comment: all (default), push, boo or arrow. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.yVKhG-w6u4yh10tAhzyNMO6_5cKvrLlywgLNaUOTuFZjvKWJEJ8fENogL4_lNXQc5ddQbX9eXoAJlc5QJm33XGg_RcO368ZWZyN7RYXcxYYQe5kKRy0sHd_YRb44g5rjdZa8gVKfkrCURfat9USzMUyBk...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"ptt\",\n  \"results\": [\n    {\n      \"author_id\": \"TAKEZOU\",\n      \"community_name\": \"Stock\",\n      \"floor_number\": 1,\n      \"is_creator\": false,\n      \"platform\": \"ptt\",\n      \"post_arrow_count\": 50,\n      \"post_boo_count\": 23,\n      \"post_id\": \"M.1797856924.A.D53\",\n      \"post_like_count\": 69,\n      \"posted_at_label\": \"12/21 20:43\",\n      \"rank\": 1,\n      \"sentiment\": \"push\",\n      \"tag\": \"推\",\n      \"text\": \"才50%嗎 不是99%嗎\",\n      \"total_comments\": 142,\n      \"total_count\": 142\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | The pagination token required to fetch the next page of comments. |\n| `results[].author_id` | The username of the comment author. |\n| `results[].floor_number` | The chronological sequence number of the comment on the post. |\n| `results[].sentiment` | The classification of the comment as push, boo, or arrow. |\n| `results[].tag` | The character tag displayed on the post for the comment type. |\n| `results[].text` | The text content of the comment. |\n| `results[].image_urls[]` | Image links found within the comment text. |\n| `results[].posted_at_label` | The date and time label recorded for the comment. |\n| `results[].total_comments` | The total number of comments present on the post. |\n\n## Notes\n\n- Provide the full post link in the url parameter.\n- Each page returns up to 50 comments; pass next_page_token into page_token to fetch subsequent entries.\n- The sentiment parameter accepts all, push, boo, or arrow to restrict returned items.\n- The last page of results omits the next_page_token field.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ptt/comments",
+  "created_at": "2026-12-27T08:06:52.448Z"
+}

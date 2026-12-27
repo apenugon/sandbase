@@ -1,0 +1,63 @@
+{
+  "name": "pinduoduo/search-suggest",
+  "display_name": "Pinduoduo Search Suggestions",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "Get search autocomplete suggestions and trending query tags from Pinduoduo for a given text prefix.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "羽绒服",
+        "description": "What has been typed into the search box, even just the first characters of a product name, up to 60 characters."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Search Suggestions API\n\nThis endpoint returns autocomplete keywords suggested by the Pinduoduo search box for partial or full query terms. Results include the platform ranking order and relevant search tags when present. It requires a search keyword string and accepts an optional limit parameter.\n\n## Use cases\n\n- Display autocomplete recommendations inside e-commerce search bars.\n- Track popular search variations and related queries for target products.\n- Identify trending search terms and search tags associated with specific product categories.\n- Expand keyword lists for product listing optimization and catalog discovery.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"羽绒服\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | What has been typed into the search box, even just the first characters of a product name, up to 60 characters. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 20,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:42:45+00:00\",\n      \"keyword\": \"羽绒服男款\",\n      \"platform\": \"pinduoduo\",\n      \"rank\": 1,\n      \"tags\": [\n        \"近期热搜\"\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the executed search action. |\n| `count` | Total number of search suggestions returned in the response. |\n| `platform` | Name of the platform providing the suggestions. |\n| `results[].collected_at` | Timestamp indicating when the suggestion data was captured. |\n| `results[].keyword` | Suggested search query text. |\n| `results[].platform` | Identifier for the platform of the specific result item. |\n| `results[].rank` | Display position of the suggested keyword starting from 1. |\n| `results[].tags[]` | Platform label attached to the keyword, such as recent hot search markers. |\n\n## Notes\n\n- The keyword parameter accepts strings up to 60 characters.\n- Pagination is not supported for this endpoint.\n- The limit parameter restricts the maximum number of items returned in the response.\n- When no direct matches exist for an obscure query, the response may contain general trending keywords instead.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/search-suggest",
+  "created_at": "2026-12-27T08:33:29.054Z"
+}

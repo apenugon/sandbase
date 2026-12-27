@@ -1,0 +1,56 @@
+{
+  "name": "pinduoduo/flash-sales",
+  "display_name": "Pinduoduo Flash Sale Products",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List active limited-time flash sale products from Pinduoduo with an optional result count limit.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/flash-sales"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Flash Sale Products API\n\nThis endpoint retrieves active limited-time flash sale items featured on Pinduoduo. Each entry provides product titles, original and promotional prices in Chinese Yuan (CNY), sale start and end timestamps, and inventory levels. An optional limit parameter caps the number of items returned.\n\n## Use cases\n\n- Track competitor discount rates and flash sale pricing strategies in real time.\n- Monitor inventory depletion rates during limited-time promotions.\n- Aggregate discounted product deals for external shopping recommendation feeds.\n- Analyze schedule patterns and timing windows of featured promotional campaigns.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/flash-sales\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"flash_sales\",\n  \"count\": 20,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"category_ids\": [\n        \"6398\"\n      ],\n      \"collected_at\": \"2026-12-27T08:42:42+00:00\",\n      \"currency\": \"CNY\",\n      \"ends_at\": \"2026-12-27T15:59:00+00:00\",\n      \"group_price\": 29,\n      \"id\": \"922391355296\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/mms-goods-image/2026-09-13/71593a25-6d6c-4fff-8c44-9cfb06963613.png.a.jpeg\"\n      ],\n      \"original_price\": 55,\n      \"platform\": \"pinduoduo\",\n      \"price\": 10.75,\n      \"rank\": 1,\n      \"sales_count\": 16772,\n      \"sales_count_label\": \"已抢12.8万+斤\",\n      \"single_buy_price\": 30,\n      \"starts_at\": \"2026-12-25T16:00:00+00:00\",\n      \"stock_count\": 33204,\n      \"title\": \"2斤26年白沙花生米农家自产新鲜花生仁无壳精选圆粒花生米\",\n      \"total_stock_count\": 49976,\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=922391355296\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the flash sale item. |\n| `results[].title` | The full product title. |\n| `results[].price` | The active promotional sale price in Chinese Yuan (CNY). |\n| `results[].group_price` | The standard group-order price prior to the flash discount. |\n| `results[].original_price` | The benchmark or list price before any discounts. |\n| `results[].sales_count` | The number of units sold during the current promotion window. |\n| `results[].stock_count` | The remaining stock available for the item. |\n| `results[].starts_at` | The ISO 8601 timestamp marking when the flash promotion begins. |\n| `results[].ends_at` | The ISO 8601 timestamp marking when the flash promotion concludes. |\n\n## Notes\n\n- The endpoint does not support pagination and returns approximately 15 to 20 products per call.\n- Setting the optional limit parameter restricts the output list size but does not fetch extra items.\n- All monetary amounts are denominated in Chinese Yuan (CNY).\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/flash-sales",
+  "created_at": "2026-12-27T08:33:14.805Z"
+}

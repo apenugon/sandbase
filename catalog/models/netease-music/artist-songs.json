@@ -1,0 +1,67 @@
+{
+  "name": "netease-music/artist-songs",
+  "display_name": "NetEase Cloud Music Artist Songs",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List songs by a NetEase Cloud Music artist ordered by popularity or release time using an artist ID or profile URL.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/artist-songs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "artist_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: hot (default, most popular first) or time (newest first)."
+      },
+      "artist_id": {
+        "type": "string",
+        "example": "6452",
+        "description": "NetEase Cloud Music artist ID, such as 6452, or the artist's link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Artist Songs API\n\nThis endpoint returns a paginated list of tracks released by a specified NetEase Cloud Music artist. Users provide an artist ID or URL, with an optional sorting preference for top tracks or newest releases. Each response includes song identifiers, titles, album information, duration, and collaborator details.\n\n## Use cases\n\n- Monitor catalog releases and track discography updates for specific artists.\n- Map collaborator networks and feature credits across an artist's songs.\n- Compile popularity metrics and duration data across an artist's complete tracklist.\n- Identify VIP-required or explicit tracks within a creator's catalog.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/artist-songs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"artist_id\": \"6452\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist_id` | string | Yes | NetEase Cloud Music artist ID, such as 6452, or the artist's link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: hot (default, most popular first) or time (newest first). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_songs\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.7hvhDN5OnaIQMEp6KrKsshqI6fhGHnicYuSPCsPXiRjw93qAPVRSSM6dPj8FgjEf83uKAyawEMpMuLQKtRSLBEkpXmn5q0LerYObskUmqc3wVJ25NMMt_lLPErkIhpR2leOZPcl8bKtcHe3wO0mxO__T5...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_id\": \"29597\",\n      \"album_name\": \"有点野\",\n      \"aliases\": [],\n      \"artist_ids\": [\n        \"9612\"\n      ],\n      \"artists\": [\n        \"温岚\"\n      ],\n      \"collected_at\": \"2026-12-27T09:05:10+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/t1KaAJmIphZKdPq8JfItbA==/109951170514287417.jpg\",\n      \"duration_ms\": 319039,\n      \"fee_code\": 0,\n      \"id\": \"298317\",\n      \"is_explicit\": false,\n      \"is_vip\": false,\n      \"platform\": \"netease_music\",\n      \"popularity_score\": 100,\n      \"rank\": 1,\n      \"title\": \"屋顶\",\n      \"url\": \"https://music.163.com/#/song?id=298317\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numerical identifier for the song. |\n| `results[].title` | Title of the song. |\n| `results[].album_id` | Identifier of the album containing the track. |\n| `results[].album_name` | Name of the album containing the track. |\n| `results[].artists[]` | Names of all credited artists on the track. |\n| `results[].duration_ms` | Track playback length in milliseconds. |\n| `results[].popularity_score` | Platform popularity rating for the song. |\n| `results[].is_vip` | Indicates whether playback requires a VIP subscription. |\n| `next_page_token` | Cursor token to supply as page_token for retrieving the next set of results. |\n| `pagination.has_more` | Boolean flag indicating if additional pages of tracks exist. |\n\n## Notes\n\n- The artist_id parameter accepts either a raw numeric ID or a full artist profile link.\n- Results return up to 50 tracks per call.\n- Set the sort parameter to hot for popularity order or time for newest tracks first.\n- Omit page_token on the initial request, then pass back next_page_token to fetch subsequent pages.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/artist-songs",
+  "created_at": "2026-12-27T08:59:42.393Z"
+}

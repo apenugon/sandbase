@@ -1,0 +1,64 @@
+{
+  "name": "mastodon/custom-emojis",
+  "display_name": "Mastodon Server Custom Emojis",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "List custom emojis available on a specified Mastodon server along with their categories, image links, and shortcodes. Results can be filtered by server domain, category name, or shortcode keywords.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/custom-emojis"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Part of the emoji's shortcode; leave it out for all."
+      },
+      "category": {
+        "type": "string",
+        "description": "Only one category of emoji, by its exact name in the category field; leave it out for all."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Mastodon server that answers, such as mastodon.social (default) or hachyderm.io."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Mastodon Server Custom Emojis API\n\nThis endpoint returns the custom emoji directory for a designated Mastodon instance. Requests accept an optional server hostname, exact category name, and shortcode substring to narrow down results. Each record includes image URLs for static and animated versions, display rank, and picker visibility.\n\n## Use cases\n\n- Populate an emoji selection menu inside a custom Mastodon client application.\n- Inspect and catalog custom emoji sets across different community servers.\n- Resolve custom shortcodes into image links when rendering exported posts.\n- Search an instance for specific reaction icons by shortcode keyword.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/custom-emojis\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Only one category of emoji, by its exact name in the category field; leave it out for all. |\n| `instance` | string | No | Mastodon server that answers, such as mastodon.social (default) or hachyderm.io. |\n| `keyword` | string | No | Part of the emoji's shortcode; leave it out for all. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"custom_emojis\",\n  \"count\": 120,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"category\": \"Cats\",\n      \"instance\": \"mastodon.social\",\n      \"is_visible_in_picker\": true,\n      \"platform\": \"mastodon\",\n      \"rank\": 1,\n      \"shortcode\": \"aaaa\",\n      \"static_url\": \"https://files.mastodon.social/custom_emojis/images/000/007/118/static/aaaa.png\",\n      \"url\": \"https://files.mastodon.social/custom_emojis/images/000/007/118/original/aaaa.png\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of emojis returned in the response. |\n| `results[].category` | Grouping label assigned to the emoji on the server. |\n| `results[].instance` | Domain of the Mastodon server where the emoji is hosted. |\n| `results[].is_visible_in_picker` | Flag indicating whether the emoji shows in client emoji pickers. |\n| `results[].rank` | Sort position index of the emoji within its category. |\n| `results[].shortcode` | Text string used to display the emoji in posts. |\n| `results[].static_url` | Link to the static still preview image of the emoji. |\n| `results[].url` | Link to the full, potentially animated image file. |\n\n## Notes\n\n- Defaults to mastodon.social if the instance parameter is omitted.\n- Each call returns up to 200 emojis.\n- The category parameter requires an exact name match, while keyword matches partial shortcodes.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/custom-emojis",
+  "created_at": "2026-12-27T08:56:38.503Z"
+}

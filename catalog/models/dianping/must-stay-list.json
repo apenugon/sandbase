@@ -1,0 +1,63 @@
+{
+  "name": "dianping/must-stay-list",
+  "display_name": "Dianping City Must-Stay Hotels",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "Retrieve the complete Must-Stay List of hotels for a specified city on Dianping using its city ID.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/must-stay-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "2",
+        "description": "Dianping city ID, digits, from id on the matching city list (must_eat_cities, must_play_cities or must_stay_cities), such as 1 for Shanghai or 2 for Beijing. A city with no list returns an empty result and is not charged."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Dianping City Must-Stay Hotels API\n\nThis endpoint returns the curated Must-Stay hotel list for a given city ID on Dianping. Each record contains hotel details including name, star rating, review score, category, neighborhood, and appearance history on the list. All entries return in a single response without pagination.\n\n## Use cases\n\n- Analyze premier hotel distributions and categories across different Chinese cities.\n- Track which accommodations maintain multi-year tenure on curated travel lists.\n- Populate city travel guides with top-rated lodging options.\n- Benchmark hotel popularity indicators and guest attendance figures within specific neighborhoods.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/must-stay-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"2\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | Dianping city ID, digits, from id on the matching city list (must_eat_cities, must_play_cities or must_stay_cities), such as 1 for Shanghai or 2 for Beijing. A city with no list returns an empty result and is not charged. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_stay_list\",\n  \"count\": 47,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"category\": \"五星级酒店\",\n      \"city\": \"北京\",\n      \"city_id\": \"2\",\n      \"collected_at\": \"2026-12-27T08:38:47+00:00\",\n      \"has_details\": true,\n      \"image_urls\": [\n        \"https://p0.meituan.net/tdchoteldark/31ba9f22fde82ad38fd10b5038b8766b163065.jpg%401035w_495h_1e_1c_1l_80q%7Cwatermark%3D0\"\n      ],\n      \"landmarks\": [],\n      \"neighborhood\": \"紫竹桥\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"rating\": 4.9,\n      \"rating_scale\": 5,\n      \"recommend_reasons\": [],\n      \"shop_id\": \"l9E0cOuEouCvEOrd\",\n      \"shop_name\": \"北京香格里拉饭店\",\n      \"shop_url\": \"https://www.dianping.com/shop/l9E0cOuEouCvEOrd\",\n      \"star_rating\": 5,\n      \"tags\": [\n        \"46.1万人去过\"\n      ],\n      \"year\": 2021,\n      \"years_on_list\": 3,\n      \"years_on_list_label\": \"连续3年上榜\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific platform action executed for this query. |\n| `count` | The total number of hotel entries returned in the results array. |\n| `results[].shop_id` | The unique Dianping identifier for the hotel shop. |\n| `results[].shop_name` | The name of the hotel. |\n| `results[].category` | The hotel star classification or tier label. |\n| `results[].rating` | The user review rating scored out of the value in rating_scale. |\n| `results[].neighborhood` | The local district or commercial zone where the hotel is located. |\n| `results[].rank` | The sequential display order of the hotel within the list. |\n| `results[].years_on_list` | The number of consecutive or total years the hotel has appeared on the list. |\n| `results[].tags[]` | Platform metrics and visitor counters, such as historical visitor volume. |\n\n## Notes\n\n- Pass a numeric city_id string from must_stay_cities; invalid cities or cities lacking a list return an empty results array.\n- The full list returns in a single response without pagination, though first-time queries for a city can take between 10 and 40 seconds.\n- Use the optional limit parameter to cap the number of returned records.\n- If a hotel entry has has_details set to false, it returns only shop_id on that query and populates on subsequent attempts.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/must-stay-list",
+  "created_at": "2026-12-27T07:16:25.918Z"
+}

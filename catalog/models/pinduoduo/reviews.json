@@ -1,0 +1,70 @@
+{
+  "name": "pinduoduo/reviews",
+  "display_name": "Pinduoduo Product Reviews",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List buyer reviews for a specific Pinduoduo product by product ID or product URL, with options to filter by review type or tag.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "filter": {
+        "type": "string",
+        "description": "Which reviews: all (default, mostly five-star reviews with photos), latest (newest reviews, including low ratings and ones without photos; the platform shows only a few dozen), append (with a follow-up), picture (with photos) or sku (the platform's by-option tab). Other values are rejected."
+      },
+      "tag_id": {
+        "type": "string",
+        "description": "Return only the reviews under one tag: the id of an entry in review_tags on product_detail, including tags the platform marks as negative. When it is set, filter has no effect."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 reviews per page; each page counts as one call."
+      },
+      "product_id": {
+        "type": "string",
+        "description": "The product: its product ID (goods_id, a digit string such as 850985853262, the id on search and other product rows) or a product link carrying goods_id. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Product Reviews API\n\nRetrieves paginated customer reviews for a single Pinduoduo product, returning 10 reviews per page in platform order. It requires a product ID or product URL and supports filtering by review attributes such as photos, follow-ups, or specific review tags. Each entry contains ratings, review text, author details, purchased SKU specifications, and seller interactions.\n\n## Use cases\n\n- Analyze buyer feedback and satisfaction ratings on specific product variations.\n- Inspect review media such as photos and seller replies for quality verification.\n- Track low-rating or newly added reviews using the latest filter.\n- Filter customer feedback by specific platform tags to assess recurring issues or highlights.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"895891365877\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | The product: its product ID (goods_id, a digit string such as 850985853262, the id on search and other product rows) or a product link carrying goods_id. Other forms are rejected. |\n| `filter` | string | No | Which reviews: all (default, mostly five-star reviews with photos), latest (newest reviews, including low ratings and ones without photos; the platform shows only a few dozen), append (with a follow-up), picture (with photos) or sku (the platform's by-option tab). Other values are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 10 reviews per page; each page counts as one call. |\n| `tag_id` | string | No | Return only the reviews under one tag: the id of an entry in review_tags on product_detail, including tags the platform marks as negative. When it is set, filter has no effect. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.Jq2IkXrwrx1W-c-Dyo_FpK5-DADdVj-C-bgk5SCnWuq-MzdS6VQjMq5IaiRWqmtg8lS8-1g7EubYWvfxrCsyG9O4sGYGDXHO6uz-LIhTsZHcfmrr_pGswuyEaSUSkBsCGqlM61KR9cVkFCOoCClXFOS8a...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://avatar3.pddpic.com/a/Q0xRZ2NnajdHWmpKNFpuSlp2TUV1Y09oRjVURXNoZVF6QT09djA0-1764816429?imageMogr2/thumbnail/100x\",\n      \"author_name\": \"爱慕斯两枪头\",\n      \"collected_at\": \"2026-12-27T08:43:02+00:00\",\n      \"desc_score\": 5,\n      \"followup_text\": \"此用户未填写文字评论\",\n      \"id\": \"770115568847314933\",\n      \"image_urls\": [\n        \"https://review.pddpic.com/review-image-secure/2026-08-21/8fde18da-d11f-46dd-b6ea-7f9b7e0e19cc.jpeg\"\n      ],\n      \"is_anonymous\": false,\n      \"is_verified_purchase\": true,\n      \"like_count\": 68,\n      \"logistics_score\": 5,\n      \"platform\": \"pinduoduo\",\n      \"posted_at\": \"2026-08-21T00:00:00+00:00\",\n      \"product_id\": \"895891365877\",\n      \"rank\": 1,\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"reply_count\": 18,\n      \"seller_reply\": \"https://file-link.pinduoduo.com/bxc2gSZFn5\",\n      \"service_score\": 5,\n      \"sku_id\": \"1851050457685\",\n      \"specs\": [\n        {\n          \"name\": \"型号\",\n          \"value\": \"【配赠礼袋】52度水晶剑  500ml*2瓶\"\n        }\n      ],\n      \"text\": \"1. 水晶剑果然名不虚传，窖香纯正，入口绵甜，落喉干净，第二天不上头，口粮宴请首选！\\n​\\n2. 纯粮浓香，酒体透亮挂杯明显，酒香不刺鼻，口感醇厚，性价比拉满，多次回购\",\n      \"variant_label\": \"型号:【配赠礼袋】52度水晶剑  500ml*2瓶\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of reviews returned in the current page. |\n| `next_page_token` | Token to pass in the next request to fetch the subsequent page of reviews. |\n| `pagination.has_more` | Indicates whether more review pages are available. |\n| `results[].id` | Unique platform identifier for the review. |\n| `results[].rating` | Product star rating given by the reviewer, on a scale from 1 to 5. |\n| `results[].text` | Main review text submitted by the buyer. |\n| `results[].followup_text` | Additional follow-up feedback text added by the buyer after the initial review. |\n| `results[].specs[].value` | Attribute value of the specific product variant purchased by the reviewer. |\n| `results[].desc_score` | Shop rating score for item description accuracy. |\n| `results[].seller_reply` | Response text or link provided by the seller to the review. |\n\n## Notes\n\n- The product_id parameter accepts a numerical goods_id string or a valid product link containing the goods_id.\n- Pagination delivers 10 reviews per page; pass next_page_token into page_token with unchanged parameters to retrieve the next set.\n- Setting tag_id overrides any filter selection and limits results strictly to reviews under that specific tag ID.\n- Products without reviews return an empty results list, and total review counts can be found on the product detail endpoint.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/reviews",
+  "created_at": "2026-12-27T08:33:24.309Z"
+}

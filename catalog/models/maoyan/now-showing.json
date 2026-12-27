@@ -1,0 +1,63 @@
+{
+  "name": "maoyan/now-showing",
+  "display_name": "Maoyan Movies Now Showing",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "List movies currently screening, on presale, or in preview screenings in a given city using its Maoyan city identifier.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/now-showing"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Maoyan Movies Now Showing API\n\nThis endpoint returns the complete list of movies currently playing, on presale, or holding preview screenings in a designated city. Each entry includes local theatrical metrics such as daily show counts, cinema counts, ranks, cast members, and available screen formats. Requests require a valid numeric Maoyan city ID.\n\n## Use cases\n\n- Track daily cinema screening volumes and theater penetration for theatrical releases in specific Chinese cities.\n- Monitor presale schedules and preview screening rollouts for upcoming movie titles.\n- Display local theater schedules, available viewing formats, and release dates within regional event guides.\n- Analyze audience anticipation by comparing wish counts against active city theatrical rankings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/now-showing\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"now_showing\",\n  \"count\": 90,\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"cast\": [\n        \"小罗伯特·唐尼\"\n      ],\n      \"city_id\": \"1\",\n      \"city_name\": \"北京\",\n      \"collected_at\": \"2026-12-27T08:41:09+00:00\",\n      \"cover_url\": \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429581425c14d25ced8185c7ed8d10d6fc0a.jpeg?imageMogr2/quality/80\",\n      \"id\": \"1474442\",\n      \"is_preview_screening\": false,\n      \"platform\": \"maoyan\",\n      \"rank\": 1,\n      \"release_date\": \"2026-12-16\",\n      \"release_label\": \"12月16日 周三\",\n      \"show_summary_label\": \"今天283家影院放映5299场\",\n      \"status\": \"showing\",\n      \"title\": \"复仇者联盟5\",\n      \"today_cinema_count\": 283,\n      \"today_show_count\": 5299,\n      \"total_count\": 90,\n      \"url\": \"https://m.maoyan.com/asgard/movie/1474442\",\n      \"versions\": [\n        \"2D\"\n      ],\n      \"wish_count\": 1493853\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique Maoyan identifier for the movie. |\n| `results[].title` | The title of the film. |\n| `results[].rank` | The listing position of the movie on Maoyan starting from 1. |\n| `results[].status` | The release status of the title, such as showing or presale. |\n| `results[].today_cinema_count` | The number of cinemas in the city screening the film today. |\n| `results[].today_show_count` | The total number of showtimes scheduled for the film across the city today. |\n| `results[].wish_count` | The total number of users who marked an interest in seeing the film. |\n| `results[].versions[]` | Screening formats available for the title, such as 2D or IMAX. |\n| `results[].cast[]` | Names of the lead actors displayed in the listing. |\n\n## Notes\n\n- city_id must be a digit string matching a Maoyan city ID, such as 1 for Beijing, 10 for Shanghai, or 59 for Chengdu.\n- Results return in a single call without pagination controls.\n- Passing limit truncates the returned array to that maximum number of entries but does not alter response structure.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/now-showing",
+  "created_at": "2026-12-27T08:12:11.985Z"
+}

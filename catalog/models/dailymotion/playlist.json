@@ -1,0 +1,59 @@
+{
+  "name": "dailymotion/playlist",
+  "display_name": "Dailymotion Playlist Videos",
+  "type": "api",
+  "vendor": "Dailymotion",
+  "vendor_slug": "dailymotion",
+  "description": "Retrieve metadata and video entries from a public Dailymotion playlist using its page URL.",
+  "tags": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "dailymotion",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dailymotion/playlist"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.dailymotion.com/playlist/xa5iie",
+        "description": "Specifies the full Dailymotion web link corresponding to the requested action scope: a video page URL for video or comments, a channel page URL for channel or channel_videos, or a playlist page URL for playlist. Fetches video metadata or text comments without downloading video media or subtitle tracks."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Dailymotion Playlist Videos API\n\nThis endpoint returns playlist information including the channel owner, total video count, and timestamp. It also provides a list of contained videos along with their individual titles, durations, tags, and engagement metrics.\n\n## Use cases\n\n- Extract video identifiers and titles from curated Dailymotion playlists.\n- Monitor engagement metrics such as views and likes across videos in a playlist.\n- Track channel output and organized content collections on Dailymotion.\n- Collect video tags and categories for media classification.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dailymotion/playlist\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.dailymotion.com/playlist/xa5iie\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full Dailymotion web link corresponding to the requested action scope: a video page URL for video or comments, a channel page URL for channel or channel_videos, or a playlist page URL for playlist. Fetches video metadata or text comments without downloading video media or subtitle tracks. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlist\",\n  \"platform\": \"dailymotion\",\n  \"results\": {\n    \"channel_id\": \"xm13vs\",\n    \"channel_name\": \"euronews (in English)\",\n    \"created_at\": \"2025-08-25T09:21:42+00:00\",\n    \"name\": \"Top News of the Week\",\n    \"platform\": \"dailymotion\",\n    \"playlist_id\": \"xa5iie\",\n    \"url\": \"https://www.dailymotion.com/playlist/xa5iie\",\n    \"video_count\": 10,\n    \"videos\": [\n      {\n        \"category\": \"NEWS\",\n        \"channel_id\": \"xm13vs\",\n        \"channel_name\": \"euronews (in English)\",\n        \"channel_url\": \"https://www.dailymotion.com/euronews-en\",\n        \"comment_count\": 0,\n        \"created_at\": \"2019-06-24T14:11:26+00:00\",\n        \"description\": \"Powered by magnets, the €2,460 platter floats as it plays music. The designer says the lack of motor makes for a crisper, clearer sound.\",\n        \"duration_seconds\": 20,\n        \"id\": \"x7bso7u\",\n        \"is_live\": false,\n        \"like_count\": 0,\n        \"tags\": [\n          \"Music\"\n        ],\n        \"thumbnail_url\": \"https://s1.dmcdn.net/v/QQD2Q1grIdyZNeI4D/x720\",\n        \"title\": \"Watch: Floating turntable keeps vinyl up to date\",\n        \"url\": \"https://www.dailymotion.com/video/x7bso7u\",\n        \"view_count\": 2259633\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The title of the playlist. |\n| `results.playlist_id` | The unique identifier of the playlist. |\n| `results.channel_name` | The display name of the channel hosting the playlist. |\n| `results.video_count` | The total number of videos contained in the playlist. |\n| `results.videos[].id` | The unique video identifier on Dailymotion. |\n| `results.videos[].title` | The title of the video entry. |\n| `results.videos[].duration_seconds` | The duration of the video expressed in seconds. |\n| `results.videos[].view_count` | The total number of views accumulated by the video. |\n| `results.videos[].tags[]` | Keywords associated with the video. |\n\n## Notes\n\n- Requires a full Dailymotion playlist page link in the url parameter.\n- Returns structured metadata without downloading media streams or subtitle files.\n- Individual video items provide metrics including view counts, like counts, and comment counts.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dailymotion/playlist",
+  "created_at": "2026-12-27T08:45:10.693Z"
+}

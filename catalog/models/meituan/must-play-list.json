@@ -1,0 +1,63 @@
+{
+  "name": "meituan/must-play-list",
+  "display_name": "Meituan City Must-Play List",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List all attractions, entertainment venues, and sights featured on the annual Must-Play list for a specified city.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/must-play-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "20",
+        "description": "A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Meituan City Must-Play List API\n\nThis endpoint returns the complete annual Must-Play list for a destination in a single response without pagination. It requires a Meituan city identifier and supports an optional limit parameter to cap the number of returned venues. The top entries include extended venue details such as Dianping ratings and categories, while subsequent entries provide identifiers for follow-up lookups.\n\n## Use cases\n\n- Extract top-recommended tourist destinations and venues for travel itinerary generators.\n- Collect Meituan shop identifiers to feed detailed location and photo lookup tools.\n- Analyze recurring venue selections across consecutive annual city lists.\n- Power local entertainment and sightseeing recommendation feeds for city travelers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/must-play-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"20\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_play_list\",\n  \"count\": 56,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"avg_price\": 62,\n      \"category\": \"集市\",\n      \"city\": \"广州\",\n      \"city_id\": \"20\",\n      \"collected_at\": \"2026-12-27T08:41:52+00:00\",\n      \"currency\": \"CNY\",\n      \"has_details\": true,\n      \"image_urls\": [\n        \"https://p0.meituan.com/ugcpic/f38224b3104bbbfd3343ee4354f9b61a%40690w_389h_1e_1c_1l%7Cwatermark%3D0.webp\"\n      ],\n      \"landmarks\": [],\n      \"neighborhood\": \"芳村\",\n      \"platform\": \"meituan\",\n      \"rank\": 1,\n      \"rating\": 4.9,\n      \"rating_scale\": 5,\n      \"recommend_reasons\": [\n        \"华南最大花卉地标, 鲜切花白菜价购全球品种\"\n      ],\n      \"shop_id\": \"115309469\",\n      \"shop_name\": \"岭南花卉市场\",\n      \"shop_url\": \"https://www.meituan.com/shop/115309469\",\n      \"star_rating\": 5,\n      \"tags\": [],\n      \"year\": 2026,\n      \"years_on_list\": 2,\n      \"years_on_list_label\": \"连续2年上榜\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of venues returned in the list. |\n| `results[].shop_id` | Meituan venue identifier used to query item details and photos. |\n| `results[].shop_name` | Name of the venue, present when details are populated. |\n| `results[].has_details` | Boolean indicating whether detailed attributes are included in the item. |\n| `results[].rank` | Display order of the venue on the list. |\n| `results[].rating` | Dianping user review score on a five-point scale. |\n| `results[].avg_price` | Average expense per person in Chinese Yuan, which may be absent for sights. |\n| `results[].recommend_reasons[]` | Featured editorial highlights explaining why the venue was selected. |\n| `results[].years_on_list` | Number of years the venue has been included on the list. |\n\n## Notes\n\n- The city_id parameter requires a valid Meituan city digit string, such as 20 for Guangzhou.\n- The complete list is returned at once without pagination, returning an empty list if a city has no list for the current year.\n- Only the first five items contain full detail fields like names and ratings; use the shop_id with detail endpoints for subsequent entries.\n- Setting limit caps the maximum number of items returned in the array.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/must-play-list",
+  "created_at": "2026-12-27T08:16:30.212Z"
+}

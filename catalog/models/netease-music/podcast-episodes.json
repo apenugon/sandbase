@@ -1,0 +1,66 @@
+{
+  "name": "netease-music/podcast-episodes",
+  "display_name": "NetEase Cloud Music Podcast Episodes",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List episodes for a specific NetEase Cloud Music podcast with duration, play counts, and engagement metrics using a podcast ID or link.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/podcast-episodes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "podcast_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: newest (default) or oldest first."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      },
+      "podcast_id": {
+        "type": "string",
+        "description": "NetEase Cloud Music podcast ID, such as 792544462, or the podcast's link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Podcast Episodes API\n\nThis endpoint returns episode records for a designated NetEase Cloud Music podcast, including audio duration, play counts, likes, and comments. It requires a podcast ID or URL and supports ordering by newest or oldest. Responses include up to 30 episodes per page with token-based pagination.\n\n## Use cases\n\n- Analyze listener engagement trends across episodes within a podcast channel.\n- Archive episode metadata, audio durations, and episode numbers for cataloging.\n- Track newly released episodes from selected podcasts over time.\n- Identify top-performing episodes based on play counts and comment activity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/podcast-episodes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"podcast_id\": \"792544462\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `podcast_id` | string | Yes | NetEase Cloud Music podcast ID, such as 792544462, or the podcast's link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: newest (default) or oldest first. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"podcast_episodes\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.CGAuI0LG0Dmt4XHXqzOiLSeeruNNYTydaiHQDENsy1iROjAcWzubiG79Xu_rw4RPLRS2EaR90Ou1etSVNRJD8N2xx-EW2Wmthdc3upeWavpxre60FB-3JNQ3oFEHU2CqNs3jxdtSG_203GfHTrjBs4f2n...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"category_name\": \"创作翻唱\",\n      \"collected_at\": \"2026-12-27T09:05:28+00:00\",\n      \"comment_count\": 207,\n      \"cover_url\": \"https://p2.music.126.net/Dk8SWIUBmiiutKNK3rXRYw==/109951163773467863.jpg\",\n      \"description\": \"河北师大附中\\n乒乓少年背向我\\n沉默的注视\\n无法离开的教室\",\n      \"duration_sec\": \"22\",\n      \"duration_seconds\": \"22\",\n      \"episode_number\": 31,\n      \"id\": \"2066770638\",\n      \"like_count\": 1687,\n      \"platform\": \"netease_music\",\n      \"play_count\": 2796480,\n      \"podcast_id\": \"792544462\",\n      \"podcast_title\": \"四只烤翅\",\n      \"posted_at\": \"2020-04-21T15:20:17+00:00\",\n      \"rank\": 1,\n      \"share_count\": 48,\n      \"title\": \"Ssi那个石家庄人（四合院版本）\",\n      \"url\": \"https://music.163.com/#/program?id=2066770638\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier for the episode. |\n| `results[].title` | The title of the episode. |\n| `results[].duration_seconds` | The audio duration of the episode expressed in seconds. |\n| `results[].play_count` | The total recorded play count for the episode. |\n| `results[].like_count` | The total number of likes received by the episode. |\n| `results[].comment_count` | The total number of comments submitted on the episode. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the episode became available. |\n| `results[].url` | The web URL to access the episode on NetEase Cloud Music. |\n| `next_page_token` | The pagination token required to fetch the next set of results. |\n| `pagination.has_more` | Indicates whether additional pages of episodes are available. |\n\n## Notes\n\n- Provide either the numerical ID or the full web URL in the podcast_id parameter.\n- Set sort to 'newest' (default) or 'oldest' to control the chronological ordering of results.\n- Each page returns up to 30 episodes; supply next_page_token as page_token in the next request to advance.\n- The final page leaves next_page_token absent and sets pagination.has_more to false.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/podcast-episodes",
+  "created_at": "2026-12-27T09:00:05.463Z"
+}

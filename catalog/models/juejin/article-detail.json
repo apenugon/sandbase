@@ -1,0 +1,59 @@
+{
+  "name": "juejin/article-detail",
+  "display_name": "Juejin Article Details",
+  "type": "api",
+  "vendor": "Juejin",
+  "vendor_slug": "juejin",
+  "description": "Get full article content, metadata, and author information from Juejin using an article URL or ID.",
+  "tags": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/juejin/article-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://juejin.cn/post/7714118505072017408",
+        "description": "A Juejin article link such as https://juejin.cn/post/7714118505072017408, or just the article ID in it. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Juejin Article Details API\n\nThis endpoint returns the complete details of a single Juejin post, including body content in plain text and HTML format. It provides author metadata, tags, cover image URLs, and timestamps. You supply either a full post URL or just the numeric article ID.\n\n## Use cases\n\n- Extract plain text and HTML body content for offline technical documentation.\n- Track developer articles and associated technical tags for topic research.\n- Archive author metadata and post timestamps for developer profile analysis.\n- Collect article cover image links and titles for content aggregation dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/juejin/article-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://juejin.cn/post/7714118505072017408\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Juejin article link such as https://juejin.cn/post/7714118505072017408, or just the article ID in it. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"article_detail\",\n  \"platform\": \"juejin\",\n  \"results\": {\n    \"author_id\": \"2955079655907879\",\n    \"author_name\": \"狗头大军之江苏分军\",\n    \"collected_at\": \"2026-12-27T08:40:45+00:00\",\n    \"cover_url\": \"https://p9-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/83dfdf4010c4471a9c74841e1da6bf9c~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg54uX5aS0...\",\n    \"id\": \"7714118505072017408\",\n    \"platform\": \"juejin\",\n    \"posted_at\": \"2026-12-01T07:53:58+00:00\",\n    \"tags\": [\n      \"后端\"\n    ],\n    \"text\": \"本帅背景介绍 \\n 我大概是2024年毕业的，大学是在南京上的。今年9月份，我刚好25岁。\\n今年4月份左右，我开始和公司谈离职。因为一些原因，公司当时没有正式让我离开。后来我的人虽然已经不怎么去公司了，但还会帮忙处理一些事情，主要是维护我毕业前写的一个软件。 \\n 这个软件具体是什么，我暂时不太想说，不是故意吊大家胃...\",\n    \"text_html\": \"<h2>本帅背景介绍</h2>\\n<p>我大概是2024年毕业的，大学是在南京上的。今年9月份，我刚好25岁。\\n今年4月份左右，我开始和公司谈离职。因为一些原因，公司当时没有正式让我离开。后来我的人虽然已经不怎么去公司了，但还会帮忙处理一些事情，主要是维护我毕业前写的一个软件。</p>\\n<p>这个软件具体是什么，我...\",\n    \"title\": \"前端转行干能干什么？我转行试了下（被迫）\",\n    \"url\": \"https://juejin.cn/post/7714118505072017408\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the Juejin article. |\n| `results.title` | Title of the article. |\n| `results.text` | Article body formatted as plain text. |\n| `results.text_html` | Article body formatted with original HTML markup. |\n| `results.author_id` | Unique identifier of the author's user profile. |\n| `results.author_name` | Display name of the author. |\n| `results.posted_at` | Timestamp indicating when the article appeared on the platform. |\n| `results.tags[]` | Topic tag assigned to the article. |\n| `results.cover_url` | URL of the article's main cover image. |\n\n## Notes\n\n- The url parameter accepts either a full Juejin post link or just the numeric post ID.\n- Unsupported URL formats or invalid identifiers return an error.\n- Post comments are excluded from this response.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/juejin/article-detail",
+  "created_at": "2026-12-27T08:06:03.308Z"
+}

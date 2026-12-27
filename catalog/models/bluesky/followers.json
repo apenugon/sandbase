@@ -1,0 +1,79 @@
+{
+  "name": "bluesky/followers",
+  "display_name": "Bluesky Account Followers",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "List the accounts following a Bluesky user in reverse chronological order using their handle, DID, or profile URL.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/followers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "handle"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      },
+      "handle": {
+        "type": "string",
+        "example": "bsky.app",
+        "description": "Bluesky handle, e.g. \"bsky.app\" or \"jay.bsky.team\", with or without the @, a DID, or a bsky.app profile link."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00197
+  },
+  "readme": "# Bluesky Account Followers API\n\nThis endpoint retrieves the accounts that follow a specified Bluesky user, ordered from newest to oldest. It requires an account identifier such as a handle, DID, or profile URL. It also accepts pagination cursors to navigate through multi-page follower lists.\n\n## Use cases\n\n- Audit audience growth and track recent follower additions for an organization's profile.\n- Analyze network graphs and community overlap across related Bluesky accounts.\n- Identify high-profile accounts that follow a target user.\n- Export follower lists for external community management tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/followers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"handle\": \"bsky.app\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | Yes | Bluesky handle, e.g. \"bsky.app\" or \"jay.bsky.team\", with or without the @, a DID, or a bsky.app profile link. |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur_tKzQ0P-eEFPYvnSrcadxPQ\",\n    \"users\": [\n      {\n        \"avatarUrl\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:sdo6kumfbnroeho6zllkzc2z/bafkreidlettqkts2ru3b7wscewep5mbkxjfppdrqbhyfgcqgbrk2zdfrvi\",\n        \"createdUtc\": 1766405883,\n        \"description\": null,\n        \"displayName\": \"Dev Test Account\",\n        \"handle\": \"handle.invalid\",\n        \"id\": \"did:plc:sdo6kumfbnroeho6zllkzc2z\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested target account exists. |\n| `data.nextCursor` | Pagination token to pass into subsequent requests for the next page of results. |\n| `data.users[].id` | Decentralized identifier (DID) uniquely identifying the follower. |\n| `data.users[].handle` | Bluesky handle of the follower. |\n| `data.users[].displayName` | Visible display name set on the follower's profile. |\n| `data.users[].description` | Profile bio text of the follower, or null if not set. |\n| `data.users[].avatarUrl` | Direct URL to the follower's profile image, or null if absent. |\n| `data.users[].createdUtc` | Unix timestamp in seconds when the follower account was registered. |\n\n## Notes\n\n- Accepts a handle with or without the leading '@', a DID, or a full bsky.app profile URL.\n- Pagination uses opaque tokens; provide the 'nextCursor' value as the 'cursor' parameter on subsequent requests.\n- The 'found' property indicates whether the queried profile was located.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00197 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/followers",
+  "created_at": "2026-12-27T04:21:37.308Z"
+}

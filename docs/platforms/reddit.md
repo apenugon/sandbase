@@ -1,6 +1,6 @@
-# Reddit API: 35 endpoints with pricing and code examples
+# Reddit API: 37 endpoints with pricing and code examples
 
-Call 35 Reddit endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 37 Reddit endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -33,8 +33,10 @@ Call 35 Reddit endpoints through SandBase with one API key: no separate account,
 | [`reddit/post-transcript`](../models/reddit/post-transcript.md) | Extract the spoken transcript from a Reddit video post by URL. | about $0.0012 per call |
 | [`reddit/profile`](../models/reddit/profile.md) | Fetch a Reddit user's public profile (karma split, post and comment counts, bio, avatar, account age) by username. | about $0.0008 per call |
 | [`reddit/search`](../models/reddit/search.md) | Search Reddit posts by keyword with an optional continuation token. Use it to discover topic-related discussions or continue through… | $0.014286 per call |
+| [`reddit/search-comments`](../models/reddit/search-comments.md) | Search Reddit comments across all subreddits by keyword and retrieve comment text, author, score, and associated post details. Input a… | about $0.00282 per call |
 | [`reddit/subreddit-details`](../models/reddit/subreddit-details.md) | Fetch a subreddit's metadata (weekly active users, description, and category). | about $0.00038 per call |
 | [`reddit/subreddit-posts`](../models/reddit/subreddit-posts.md) | Fetch posts from a subreddit listing (hot, new, or top). | about $0.00038 per call |
+| [`reddit/subreddit-rules`](../models/reddit/subreddit-rules.md) | Get posting and commenting rules for a specified subreddit, including rule titles, detailed descriptions, and target scopes. | about $0.00282 per call |
 | [`reddit/subreddit-search`](../models/reddit/subreddit-search.md) | Search posts within a single subreddit by query, sort, and timeframe. | about $0.00035 per call |
 | [`reddit/trending-posts`](../models/reddit/trending-posts.md) | Get currently trending Reddit posts across all subreddits with stable cursor pagination. | about $0.0003 per call |
 | [`reddit/user-comments`](../models/reddit/user-comments.md) | List a Reddit user's comments by username, sorted by new, top, hot, or controversial, with the parent post title and subreddit on every… | about $0.0006 per call |

@@ -1,0 +1,67 @@
+{
+  "name": "bangumi/search-subjects",
+  "display_name": "Bangumi Subject Search",
+  "type": "api",
+  "vendor": "Bangumi",
+  "vendor_slug": "bangumi",
+  "description": "Search Bangumi subjects across anime, books, games, music, and live-action media using text keywords. Returns matched titles, ratings, user counts, tags, and metadata.",
+  "tags": [
+    "api",
+    "bangumi",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "bangumi",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bangumi/search-subjects"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Optional: keep one kind of subject: book, anime, music, game or real (live action)."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "三体",
+        "description": "Search words: the title of an anime, book, game, album or live-action work, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Bangumi Subject Search API\n\nSearch Bangumi subjects by title keyword across anime, books, music, games, and live-action entries. Each query returns up to 20 matching records per page including titles, site rankings, ratings, user engagement counts, and media formats. Queries require a text keyword and accept optional filters by subject type and page tokens for pagination.\n\n## Use cases\n\n- Look up user scores and rankings for specific anime or novel titles.\n- Retrieve official metadata and cover image links for video games and music albums.\n- Track user engagement counts such as how many users completed or wish to view a work.\n- Filter Bangumi search results specifically to book, anime, music, game, or live-action categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bangumi/search-subjects\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"三体\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words: the title of an anime, book, game, album or live-action work, up to 100 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n| `type` | string | No | Optional: keep one kind of subject: book, anime, music, game or real (live action). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_subjects\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.mhdXaMsQqB5zPthPVhHYRhajJUg-bYcBueUJaVsiaq73yM-fT_BOsYX5bnoKD9iGqWjHuGSwMY-sVXhrvbmlkfRCxykW0V7XIapmLasTrJ-LF7YQHoXfVN0w8MyKMB3p00-yZ8yc7HVZihFCenpfc2ddw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"bangumi\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:37:38+00:00\",\n      \"cover_url\": \"https://lain.bgm.tv/pic/cover/l/da/52/9585_ZhcrW.jpg\",\n      \"date\": \"2008-01-01\",\n      \"doing_count\": 61,\n      \"done_count\": 2473,\n      \"episode_count\": 36,\n      \"id\": \"9585\",\n      \"intro\": \"文化大革命如火如荼进行的同时。军方探寻外星文明的绝秘计划“红岸工程”取得了突破性进展。但在按下发射键的那一刻，历经劫难的叶文洁没有意识到，她彻底改变了人类的命运。地球文明向宇宙发出的第一声啼鸣，以太阳为中心，以光速向宇宙深处飞驰……\\r\\n　　四光年外，“三体文明”正苦苦挣扎——三颗无规则运行的太阳主导下的百余次毁灭...\",\n      \"is_nsfw\": false,\n      \"original_title\": \"三体\",\n      \"platform\": \"bangumi\",\n      \"platform_label\": \"小说\",\n      \"rank\": 1,\n      \"rating\": 8.4,\n      \"rating_count\": 1729,\n      \"rating_scale\": 10,\n      \"site_rank\": 148,\n      \"tags\": [\n        \"刘慈欣\"\n      ],\n      \"title\": \"三体\",\n      \"total_count\": 3247,\n      \"type\": \"book\",\n      \"url\": \"https://bgm.tv/subject/9585\",\n      \"wish_count\": 138\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique subject identifier string on Bangumi. |\n| `results[].type` | Media category of the subject, such as book, anime, music, game, or real. |\n| `results[].title` | Chinese or primary title of the subject. |\n| `results[].original_title` | Original native title of the work. |\n| `results[].rating` | Average user rating scored on a 10-point scale. |\n| `results[].site_rank` | Overall ranking position of the subject on Bangumi, present only for ranked entries. |\n| `results[].tags` | List of user-assigned topic and category tags. |\n| `results[].done_count` | Number of users who marked the subject as completed. |\n| `next_page_token` | Token to supply as page_token in the next request to fetch the subsequent page of results. |\n\n## Notes\n\n- The keyword parameter accepts up to 100 characters.\n- Filter subjects to a single category by passing 'book', 'anime', 'music', 'game', or 'real' in the type parameter.\n- Pagination returns 20 items per page; pass next_page_token into page_token with unchanged query parameters to fetch the next page.\n- The site_rank field is present only for subjects that have attained an official platform ranking.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bangumi/search-subjects",
+  "created_at": "2026-12-27T06:56:35.125Z"
+}

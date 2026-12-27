@@ -1,0 +1,60 @@
+{
+  "name": "netease-music/toplist-catalog",
+  "display_name": "NetEase Cloud Music Chart Directory",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List official charts from NetEase Cloud Music, including play counts, subscriber counts, and preview tracks, filtered optionally by Chinese keyword.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/toplist-catalog"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Part of the chart's name, written in Chinese; leave it out for all charts."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Chart Directory API\n\nThis endpoint retrieves the catalog of official NetEase Cloud Music charts alongside metrics such as play counts and track totals. It also provides the top three songs featured on each chart. Requests can filter charts by title using Chinese keywords or restrict result counts.\n\n## Use cases\n\n- Discover trending NetEase Cloud Music charts to identify regional listening trends.\n- Retrieve chart identifiers to query their full song catalogs via playlist endpoints.\n- Monitor play counts and subscriber engagement across different official rankings.\n- Inspect the top three tracks on leading charts to survey current hits.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/toplist-catalog\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Part of the chart's name, written in Chinese; leave it out for all charts. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"toplist_catalog\",\n  \"count\": 66,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"bookmark_count\": 4245526,\n      \"collected_at\": \"2026-12-27T09:05:14+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/rIi7Qzy2i2Y_1QD7cd0MYA==/109951170048506929.jpg\",\n      \"description\": \"云音乐中每天热度上升最快的100首单曲，每日更新。\",\n      \"id\": \"19723756\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 6547448320,\n      \"rank\": 1,\n      \"title\": \"飙升榜\",\n      \"top_tracks\": [\n        {\n          \"artist\": \"知晏\",\n          \"title\": \"因为你还喜欢\"\n        }\n      ],\n      \"toplist_type\": \"S\",\n      \"track_count\": 100,\n      \"update_frequency\": \"刚刚更新\",\n      \"updated_at\": \"2026-12-27T05:46:26+00:00\",\n      \"url\": \"https://music.163.com/#/discover/toplist?id=19723756\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of charts returned in the response. |\n| `results[].id` | Unique identifier for the chart playlist. |\n| `results[].title` | Official name of the chart. |\n| `results[].play_count` | Cumulative streaming count for the chart playlist. |\n| `results[].bookmark_count` | Total number of user saves or favorites for the chart. |\n| `results[].track_count` | Total number of tracks included in the chart. |\n| `results[].top_tracks[].artist` | Name of the performer for a top-three track. |\n| `results[].top_tracks[].title` | Song title for a top-three track. |\n\n## Notes\n\n- Chart name filters via keyword require Chinese characters.\n- Setting limit caps the maximum number of items returned in results.\n- Omitting all parameters returns the full catalog of charts.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/toplist-catalog",
+  "created_at": "2026-12-27T09:00:21.201Z"
+}

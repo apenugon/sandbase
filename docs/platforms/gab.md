@@ -1,0 +1,20 @@
+# Gab API: 4 endpoints with pricing and code examples
+
+Call 4 Gab endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`gab/post`](../models/gab/post.md) | Get content, author information, media links, and engagement counts for an individual Gab post using its URL. | from $0.002084 per run, depending on parameters |
+| [`gab/profile`](../models/gab/profile.md) | Get public profile information and account statistics for a Gab user using their handle or profile URL. | from $0.002084 per run, depending on parameters |
+| [`gab/replies`](../models/gab/replies.md) | List replies to a specific Gab post using its URL. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`gab/user-posts`](../models/gab/user-posts.md) | List timeline posts from a specific Gab user profile by username. Returns post text, timestamps, engagement metrics, media links, and… | from $0.002084 to $0.01042 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "gab/post", "url": "https://gab.com/a/posts/116982017666460565"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

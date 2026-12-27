@@ -1,0 +1,63 @@
+{
+  "name": "makerworld/list-category",
+  "display_name": "MakerWorld List Category",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "For discovery without a keyword.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/list-category"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "nav_key"
+    ],
+    "properties": {
+      "seed": {
+        "type": "number",
+        "example": 0,
+        "description": "Paging seed; 0 for the first page, then next_seed."
+      },
+      "limit": {
+        "type": "number",
+        "example": 20,
+        "description": "Limit."
+      },
+      "nav_key": {
+        "type": "string",
+        "example": "category_400",
+        "description": "Trending, LaserCut or category_{id} (see when_to_use). Pattern: ^[A-Za-z0-9_]{1,40}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld List Category API\n\nThis API retrieves design cards from MakerWorld home categories or discovery feeds using the platform's native ranking. It requires a feed or category key (`nav_key`) such as `Trending` or `category_400`, with optional pagination controls.\n\n## Use cases\n\n- Populate home feed displays with trending or category-specific 3D printable designs.\n- Track engagement metrics like downloads, prints, and likes for top-ranking models in specific niches.\n- Discover popular creators and their recent models within defined categories like Household or Toys & Games.\n- Build category-browsing interfaces without requiring user keyword searches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/list-category\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"nav_key\": \"category_400\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Limit. |\n| `nav_key` | string | Yes | Trending, LaserCut or category_{id} (see when_to_use). Pattern: ^[A-Za-z0-9_]{1,40}$. |\n| `seed` | number | No | Paging seed; 0 for the first page, then next_seed. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 20,\n  \"has_more\": true,\n  \"limit\": 20,\n  \"nav_key\": \"category_400\",\n  \"next_seed\": 20,\n  \"observed_at_ms\": 1798333156246,\n  \"results\": [\n    {\n      \"boost_count\": 166,\n      \"collection_count\": 15678,\n      \"comment_count\": 98,\n      \"contest\": null,\n      \"cover\": \"https://makerworld.bblmw.com/makerworld/model/US6cfc90cce13f85/design/031b2616d85e9256.png\",\n      \"created_at\": \"2026-12-11T17:38:04Z\",\n      \"creator\": {\n        \"avatar\": \"https://public-cdn.bblmw.com/avatar/66849936/2025-03-11_ba99d8d6d23938.png\",\n        \"certificated\": true,\n        \"handle\": \"Mad_Power\",\n        \"name\": \"Mad power\",\n        \"uid\": 66849936,\n        \"url\": \"https://makerworld.com/en/@Mad_Power\"\n      },\n      \"design_type\": 0,\n      \"download_count\": 14684,\n      \"id\": 3796027,\n      \"is_exclusive\": true,\n      \"is_printable\": true,\n      \"is_staff_picked\": false,\n      \"license\": \"Standard Digital File License\",\n      \"like_count\": 5140,\n      \"nsfw\": false,\n      \"print_count\": 9362,\n      \"slug\": \"bubblegum-ps5-controller-stand\",\n      \"tags\": [\n        \"controller\"\n      ],\n      \"title\": \"Bubblegum PS5 Controller Stand\",\n      \"url\": \"https://makerworld.com/en/models/3796027-bubblegum-ps5-controller-stand\"\n    }\n  ],\n  \"seed\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `has_more` | Boolean indicating whether additional pages of design cards are available. |\n| `next_seed` | Numeric offset seed to pass into the next request's `seed` parameter for pagination. |\n| `results[].id` | Unique integer identifier for the model design. |\n| `results[].title` | Display title of the design. |\n| `results[].cover` | URL pointing to the primary preview image of the design card. |\n| `results[].creator.handle` | Username handle of the model's creator. |\n| `results[].download_count` | Total count of times the design files have been downloaded. |\n| `results[].print_count` | Total count of recorded prints for the design. |\n| `results[].tags` | Array of keyword strings assigned to the model. |\n| `results[].is_exclusive` | Boolean flag indicating if the model is exclusively hosted on MakerWorld. |\n\n## Notes\n\n- Set `nav_key` to `Trending`, `LaserCut`, or a category identifier such as `category_100` (Art) through `category_2000` (Generative 3D Model).\n- Paginate by setting `seed` to 0 on the initial call and passing the returned `next_seed` value into subsequent requests until `has_more` is false.\n- To retrieve full specifications, descriptions, and file details for a listed design, pass `results[].id` to [makerworld/get-model](/apis/makerworld/get-model).\n- If keyword-based filtering is needed rather than curated feed browsing, use [makerworld/search-models](/apis/makerworld/search-models).\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/list-category",
+  "created_at": "2026-12-27T00:33:36.177Z"
+}

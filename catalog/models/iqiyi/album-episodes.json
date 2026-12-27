@@ -1,0 +1,62 @@
+{
+  "name": "iqiyi/album-episodes",
+  "display_name": "iQIYI Episode List",
+  "type": "api",
+  "vendor": "iQIYI",
+  "vendor_slug": "iqiyi",
+  "description": "List episodes for an iQIYI show album, including episode titles, descriptions, durations, and streaming URLs.",
+  "tags": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/iqiyi/album-episodes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "album_id"
+    ],
+    "properties": {
+      "album_id": {
+        "type": "string",
+        "description": "The show's numeric album ID, the album_id on search_suggest, toplist or library rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002146)",
+    "formula_variables": [],
+    "reference_price": 0.002146,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002146
+      }
+    ]
+  },
+  "readme": "# iQIYI Episode List API\n\nRetrieve paginated episode details for an iQIYI series using its numeric album ID. Each response includes up to 50 episodes with episode numbers, runtimes, VIP access flags, and video links. Subsequent batches require passing the next page token from the prior response.\n\n## Use cases\n\n- Catalog full episode indexes for television series and animated shows.\n- Track episode runtimes and subtitles for media metadata enrichment.\n- Check VIP restrictions and exclusivity flags across episodes in an album.\n- Generate direct navigation links to specific show episodes for streaming directories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/iqiyi/album-episodes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"album_id\": \"106741901\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `album_id` | string | Yes | The show's numeric album ID, the album_id on search_suggest, toplist or library rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"album_episodes\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.DVG5DqJzQ9S_rxIeCSqmSo6FIVkhZthFos4A5eoykwmNrH9smdF2Bf8_mARHpTufpscao3fzQDnFLPlW59Wg5wC3OFnkyBpycqJuyJcCoSnl02Ft_rdDh3r9XDCnHh1LDYnwassPb_cHiCIxbsQrQTXCS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"iqiyi\",\n  \"results\": [\n    {\n      \"album_id\": \"106741901\",\n      \"description\": \"酒会现场发生山崎总经理被害事件。解决这个事件的是以福尔摩斯式的推理能力而声名大噪的高中生侦探——工藤新一。某天，新一和自己青梅竹马的同班同学毛利兰相约到游乐场游玩时，意外的在云霄飞车上遇到了杀人事件，在新一的推理下，很快协助警方破了这个案子。不过，这时有两个黑衣人的身影进入了新一的视线……\",\n      \"duration_sec\": 1488,\n      \"duration_seconds\": 1488,\n      \"id\": \"108648400\",\n      \"image_url\": \"https://pic7.iqiyipic.com/image/20171025/70/30/v_50186484_m_601_m1.jpg\",\n      \"is_exclusive\": false,\n      \"is_vip\": false,\n      \"order\": 1,\n      \"platform\": \"iqiyi\",\n      \"published_at\": \"2012-04-16T01:07:40+00:00\",\n      \"subtitle\": \"云霄飞车杀人事件\",\n      \"title\": \"名侦探柯南第1集\",\n      \"total_count\": 1285,\n      \"url\": \"https://www.iqiyi.com/v_19rrjzcqm4.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the individual episode. |\n| `results[].title` | The title of the episode. |\n| `results[].order` | The episode sequence number within the show. |\n| `results[].duration_seconds` | The total runtime of the episode in seconds. |\n| `results[].is_vip` | Indicates whether watching the episode requires an active VIP subscription. |\n| `results[].url` | The web URL to stream the episode on iQIYI. |\n| `results[].total_count` | The total number of episodes belonging to the album. |\n| `next_page_token` | The token to supply in the subsequent request to fetch the next set of episodes. |\n| `pagination.has_more` | A boolean indicating whether additional episode pages exist. |\n\n## Notes\n\n- The album_id parameter requires the numeric identifier found in search suggest, toplist, or library responses.\n- Each call yields up to 50 episodes; pass next_page_token back as page_token to fetch subsequent pages.\n- Films and standalone titles have no episode list and yield an empty results array.\n\n## Pricing\n\n$0.002146 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/iqiyi/album-episodes",
+  "created_at": "2026-12-27T08:53:55.81Z"
+}

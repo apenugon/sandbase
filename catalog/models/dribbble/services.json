@@ -1,0 +1,60 @@
+{
+  "name": "dribbble/services",
+  "display_name": "Dribbble Design Services",
+  "type": "api",
+  "vendor": "Dribbble",
+  "vendor_slug": "dribbble",
+  "description": "List design and development services available on Dribbble with optional category filtering.",
+  "tags": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dribbble/services"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category": {
+        "type": "string",
+        "description": "One category: landing-page, logo-design, mobile-app, web-design, development, branding, social-media, ecommerce, illustration or animation. Left out, all of them."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.032688)",
+    "formula_variables": [],
+    "reference_price": 0.032688,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.032688
+      }
+    ]
+  },
+  "readme": "# Dribbble Design Services API\n\nThis endpoint returns active service listings posted by designers and agencies on Dribbble. It accepts an optional design category filter and a result limit. Each entry provides service titles, designer profiles, listed rates, and preview images.\n\n## Use cases\n\n- Aggregate freelance design offerings across categories such as web design or branding.\n- Monitor rate formatting and starting rate trends for creative services.\n- Collect portfolio image previews associated with active design packages.\n- Filter and identify designers marked with Pro status or immediate hire availability.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dribbble/services\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | One category: landing-page, logo-design, mobile-app, web-design, development, branding, social-media, ecommerce, illustration or animation. Left out, all of them. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"services\",\n  \"count\": 29,\n  \"platform\": \"dribbble\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdn.dribbble.com/users/4480668/avatars/normal/574c9469498799a3bac98f9678f2dbcf.png?1701944055\",\n      \"author_name\": \"Coders Mind Pvt. Ltd.\",\n      \"author_username\": \"codersmind\",\n      \"id\": \"279709\",\n      \"image_urls\": [\n        \"https://cdn.dribbble.com/userupload/49732665/file/321e6347275408179135f2bce4d08259.png?resize=800x600&vertical=center\"\n      ],\n      \"is_pro\": true,\n      \"is_quick_hire\": true,\n      \"platform\": \"dribbble\",\n      \"price_text\": \"$136\",\n      \"title\": \"Stationery Design\",\n      \"url\": \"https://dribbble.com/services/279709-Stationery-Design\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the service listing. |\n| `results[].title` | Headline of the offered service. |\n| `results[].url` | Direct URL to the service page on Dribbble. |\n| `results[].price_text` | Display text showing the stated rate for the service. |\n| `results[].author_name` | Display name of the designer or agency offering the service. |\n| `results[].author_username` | Dribbble profile handle of the service provider. |\n| `results[].is_pro` | Boolean flag indicating whether the provider holds a Pro account. |\n| `results[].is_quick_hire` | Boolean flag indicating if the provider is marked for fast booking. |\n| `results[].image_urls[]` | Direct URLs to showcase images included with the service listing. |\n\n## Notes\n\n- Supported categories include landing-page, logo-design, mobile-app, web-design, development, branding, social-media, ecommerce, illustration, and animation.\n- Omitting the category parameter returns listings across all categories.\n- A single call returns between 24 and 29 items unless trimmed using the limit parameter.\n\n## Pricing\n\n$0.032688 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dribbble/services",
+  "created_at": "2026-12-27T07:32:42.002Z"
+}

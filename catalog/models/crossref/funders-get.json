@@ -1,0 +1,52 @@
+{
+  "name": "crossref/funders-get",
+  "display_name": "Crossref Funders Get",
+  "type": "api",
+  "vendor": "Crossref",
+  "vendor_slug": "crossref",
+  "description": "Look up a research funding organization in the Crossref Funder Registry by numeric ID or 10.13039 DOI to retrieve its official name, aliases, country, sub-agency hierarchy, and funded work count.",
+  "tags": [
+    "api",
+    "crossref",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "crossref",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/crossref/funders-get"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "funder_id"
+    ],
+    "properties": {
+      "funder_id": {
+        "type": "string",
+        "description": "Crossref Funder Registry ID (for example 100000002, 10.13039/100000002, or https://doi.org/10.13039/100000002)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Crossref Funders Get API\n\nThis API retrieves detailed metadata for a specific research organization from the Crossref Funder Registry using its identifier. It returns the organization's official title, alternate names, country, administrative hierarchy, and total publication counts. It requires a single funder identifier provided as a numeric ID, a DOI, or a DOI URL.\n\n## Use cases\n\n- Resolving a funder ID discovered in publication metadata to a standardized organization name and location.\n- Mapping an agency's administrative structure using its list of subordinate sub-agencies and hierarchy names.\n- Comparing the volume of direct grant-funded works against publications funded across all descendant branches.\n- Matching informal grant acknowledgment strings against standard aliases using the alternate names list.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/crossref/funders-get\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"funder_id\": \"100000002\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `funder_id` | string | Yes | Crossref Funder Registry ID (for example 100000002, 10.13039/100000002, or https://doi.org/10.13039/100000002). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alt_names\": [\n    \"US National Institutes of Health\"\n  ],\n  \"attribution\": \"Bibliographic metadata from Crossref (https://api.crossref.org; factual bibliographic metadata is copyright-free / CC0). Abstracts are included only when the...\",\n  \"descendant_work_count\": 909712,\n  \"descendants\": [\n    \"100000025\"\n  ],\n  \"doi\": \"10.13039/100000002\",\n  \"hierarchy_names\": {\n    \"100000002\": \"National Institutes of Health\",\n    \"100000016\": \"U.S. Department of Health and Human Services\",\n    \"100000025\": \"National Institute of Mental Health\",\n    \"100000026\": \"National Institute on Drug Abuse\",\n    \"100000027\": \"National Institute on Alcohol Abuse and Alcoholism\",\n    \"100000030\": \"Centers for Disease Control and Prevention\",\n    \"100000038\": \"U.S. Food and Drug Administration\",\n    \"100000049\": \"National Institute on Aging\",\n    \"100000050\": \"National Heart, Lung, and Blood Institute\",\n    \"100000051\": \"National Human Genome Research Institute\",\n    \"100000052\": \"NIH Office of the Director\",\n    \"100000053\": \"National Eye Institute\",\n    \"100000054\": \"National Cancer Institute\",\n    \"100000055\": \"National Institute on Deafness and Other Communication Disorders\",\n    \"100000056\": \"National Institute of Nursing Research\",\n    \"100000057\": \"National Institute of General Medical Sciences\",\n    \"100000058\": \"Substance Abuse and Mental Health Services Administration\",\n    \"100000060\": \"National Institute of Allergy and Infectious Diseases\",\n    \"100000061\": \"Fogarty International Center\",\n    \"100000062\": \"National Institute of Diabetes and Digestive and Kidney Diseases\",\n    \"100000064\": \"National Center for Complementary and Alternative Medicine\",\n    \"100000065\": \"National Institute of Neurological Disorders and Stroke\",\n    \"100000066\": \"National Institute of Environmental Health Sciences\",\n    \"100000069\": \"National Institute of Arthritis and Musculoskeletal and Skin Diseases\",\n    \"100000070\": \"National Institute of Biomedical Imaging and Bioengineering\",\n    \"100000071\": \"National Institute of Child Health and Human Development\",\n    \"100000072\": \"National Institute of Dental and Craniofacial Research\",\n    \"100000092\": \"U.S. National Library of Medicine\",\n    \"100000093\": \"Center for Information Technology\",\n    \"100000096\": \"National Center on Minority Health and Health Disparities\",\n    \"100000097\": \"National Center for Research Resources\",\n    \"100000098\": \"Clinical Center\",\n    \"100000102\": \"Health Resources and Services Administration\",\n    \"100000135\": \"NIH Blueprint for Neuroscience Research\",\n    \"100005227\": \"Centers for Medicare and Medicaid Services\",\n    \"100005234\": \"Office of Public Health and Science\",\n    \"100005239\": \"Indian Health Service\",\n    \"100005240\": \"Administration for Children and Families\",\n    \"100005440\": \"Center for Scientific Review\",\n    \"100005821\": \"DHHS Office of the Secretary\"\n  },\n  \"id\": \"100000002\",\n  \"location\": \"United States\",\n  \"name\": \"National Institutes of Health\",\n  \"replaced_by\": [],\n  \"replaces\": [],\n  \"uri\": \"https://doi.org/10.13039/100000002\",\n  \"work_count\": 487111\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | The primary numeric identifier assigned to the organization in the Crossref Funder Registry. |\n| `name` | The canonical name of the funding organization. |\n| `doi` | The Digital Object Identifier assigned to the funder under the 10.13039 prefix. |\n| `location` | The country or territory where the funding organization is located. |\n| `alt_names[]` | Known aliases, previous names, acronyms, or translated variations of the funder's name. |\n| `work_count` | The number of published works in Crossref directly credited to this specific funder ID. |\n| `descendant_work_count` | The total number of published works credited to this funder and all of its subordinate descendant agencies. |\n| `descendants[]` | Funder IDs representing sub-agencies or divisions that sit below this organization in the registry hierarchy. |\n| `hierarchy_names` | A key-value map linking funder IDs to their official names for all entities in the organization's hierarchy. |\n\n## Notes\n\n- The `funder_id` parameter accepts a bare numeric string (such as 100000002), a DOI path (10.13039/100000002), or a full resolver URL.\n- To find an organization's numeric identifier before calling this endpoint, use [crossref/funders-search](/apis/crossref/funders-search).\n- The `replaces` and `replaced_by` arrays track institutional reorganizations or mergers and remain empty for organizations without historical changes.\n- Data comes from Crossref and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/crossref/funders-get",
+  "created_at": "2026-12-27T00:28:31.68Z"
+}

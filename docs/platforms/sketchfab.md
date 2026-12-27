@@ -1,0 +1,19 @@
+# Sketchfab API: 3 endpoints with pricing and code examples
+
+Call 3 Sketchfab endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | Details and the credit line for a model found with search_models or pasted from sketchfab.com. | about $0.01 per call |
+| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | Who made a model, or how active a creator or institution (e.g. | about $0.01 per call |
+| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | Find a usable 3D asset, e.g. | about $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "sketchfab/get-model"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

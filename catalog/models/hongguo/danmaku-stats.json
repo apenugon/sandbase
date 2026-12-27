@@ -1,0 +1,63 @@
+{
+  "name": "hongguo/danmaku-stats",
+  "display_name": "Hongguo Short Drama Episode Bullet Comment Stats",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Get bullet-comment counts, 30-second timeline distributions, and durations for a Hongguo short drama episode using a series ID or link.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/danmaku-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7703596559572667454",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      },
+      "episode": {
+        "type": "integer",
+        "description": "Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Episode Bullet Comment Stats API\n\nThis endpoint returns total bullet comments, a 30-second timeline distribution, and duration for a Hongguo short drama episode. It requires a series identifier or link and an optional episode number from 1 to 5. When the platform provides no bullet-comment total for the episode, the endpoint returns an empty result object.\n\n## Use cases\n\n- Track viewer interaction spikes across 30-second intervals of an episode.\n- Compare overall bullet-comment volume across the first five episodes of a series.\n- Measure comment density relative to total episode duration.\n- Identify high-engagement scenes within individual short drama episodes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/danmaku-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7703596559572667454\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n| `episode` | integer | No | Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"danmaku_stats\",\n  \"empty_reason\": {\n    \"code\": \"no_danmaku_count\",\n    \"message\": \"This episode exists, but Hongguo gives no bullet-comment total for it, so nothing is returned. The bullet comments themselves are on hongguo/danmaku. The cal...\"\n  },\n  \"platform\": \"hongguo\",\n  \"refund\": {\n    \"credits\": 115,\n    \"status\": \"succeeded\"\n  },\n  \"results\": {}\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The operation executed for the request. |\n| `empty_reason` | An object detailing why no episode statistics were returned. |\n| `empty_reason.code` | A machine-readable status code explaining the empty result. |\n| `empty_reason.message` | A text message explaining why bullet-comment data is missing. |\n| `platform` | The media platform name associated with the series. |\n| `refund.credits` | The number of account credits returned when no metrics exist. |\n| `refund.status` | The completion state of the credit return process. |\n| `results` | The container for episode metrics, which is empty when totals are unavailable. |\n\n## Notes\n\n- The url parameter accepts a numeric series ID, a web player or detail URL, or an app share URL.\n- The episode parameter accepts integers from 1 to 5, defaulting to 1; episodes beyond 5 are not hosted on the website and are rejected.\n- If Hongguo does not report a bullet-comment total for an episode, results remains empty and credits are refunded.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/danmaku-stats",
+  "created_at": "2026-12-27T07:57:26.783Z"
+}

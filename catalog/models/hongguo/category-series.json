@@ -1,0 +1,76 @@
+{
+  "name": "hongguo/category-series",
+  "display_name": "Hongguo Short Drama Series by Category",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List Hongguo short drama series filtered by genre, production type, target audience, and release window. Returns series metadata, popularity heat scores, ratings, and cast members.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/category-series"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: hot (hottest first, the default) or latest (newest first)."
+      },
+      "audience": {
+        "type": "string",
+        "description": "Audience: male or female; everyone when left out."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Optional genre: an id from categories, such as urban, or the genre's Chinese name."
+      },
+      "series_type": {
+        "type": "string",
+        "description": "Which kind: real (live-action), comic (animated) or ai (AI-made); all three when left out. On category_series it also takes manga and defaults to real."
+      },
+      "released_within": {
+        "type": "integer",
+        "description": "Only series released in the last 7, 14, 30 or 90 days; no limit when left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Series by Category API\n\nThis endpoint returns paginated listings of Hongguo short drama series ordered by popularity or release date. Users can filter results by category, audience demographic, format type, and release recency. Each entry includes series details such as episode counts, bookmark tallies, ratings, and cast credits.\n\n## Use cases\n\n- Track trending live-action and animated short dramas across specific genre categories.\n- Identify top-performing actors and roles within recent Hongguo drama releases.\n- Filter high-heat short drama series targeted at male or female demographics.\n- Monitor drama completions, episode lengths, and licensing numbers across content categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/category-series\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `audience` | string | No | Audience: male or female; everyone when left out. |\n| `category_id` | string | No | Optional genre: an id from categories, such as urban, or the genre's Chinese name. |\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n| `released_within` | integer | No | Only series released in the last 7, 14, 30 or 90 days; no limit when left out. |\n| `series_type` | string | No | Which kind: real (live-action), comic (animated) or ai (AI-made); all three when left out. On category_series it also takes manga and defaults to real. |\n| `sort` | string | No | Order: hot (hottest first, the default) or latest (newest first). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_series\",\n  \"count\": 24,\n  \"next_page_token\": \"pt1._OSyeDSybQJDrFSMUKFdwA85YUm53xmqXL2CatotU_d3wymvrmqLc83jAwYMRkn-HvmwKTCIIpviJa2wj9c7Ha5vkUClF_d1N3cseKwKD3se-58trSrVXgXOY2L4J-0IDrbdcl7U5wG1w0_vmu-jFYtqV...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"bookmark_count\": 220000,\n      \"bookmark_count_estimated\": true,\n      \"cast\": [\n        {\n          \"avatar_url\": \"https://p3-novel-sign.byteimg.com/novel-pic/2f7dc302681e60c4e10a35e0f9508585~tplv-resize:200:0.image?lk3s=253f70db&x-expires=1806135447&x-signature=RjSMRuzYJ...\",\n          \"id\": \"7377326086306157849\",\n          \"name\": \"潘子剑\",\n          \"role\": \"徐牧\"\n        }\n      ],\n      \"collected_at\": \"2026-12-27T08:40:14+00:00\",\n      \"cover_url\": \"https://p3-novel.byteimg.com/novel-pic/832d4b4b81659f2f5f288e9d5b0246b3~tplv-shrink:640:0.image\",\n      \"description\": \"大纪乱世，群雄并起。一介布衣徐牧，用自己的知识把白鹭一郡打理得风生水起。可树大招风，一纸封王令书，逼得他不得不踏入蜀州这盘更大的棋局。乱世博弈，步步惊心，徐牧只想护住身后的人，却一步步被推向了天下的中心。\",\n      \"episode_count\": 99,\n      \"hot_score\": 61736432,\n      \"hot_score_label\": \"6173万热度\",\n      \"id\": \"7722809479158320153\",\n      \"is_finished\": true,\n      \"is_paid\": false,\n      \"like_count\": 285000,\n      \"like_count_estimated\": true,\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"rating\": 9.1,\n      \"rating_scale\": 10,\n      \"status_label\": \"全99集\",\n      \"tags\": [\n        \"古装\"\n      ],\n      \"title\": \"一品布衣5：入蜀篇\",\n      \"url\": \"https://hongguoduanju.com/detail?series_id=7722809479158320153\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Opaque cursor string required to fetch the subsequent page of series. |\n| `results[].id` | Unique platform identifier for the short drama series. |\n| `results[].title` | Title of the short drama series. |\n| `results[].hot_score` | Platform heat index indicating overall series popularity. |\n| `results[].rating` | Audience review score evaluated out of 10. |\n| `results[].bookmark_count` | Integer count of users who saved the series, estimated when rounded by the platform. |\n| `results[].episode_count` | Total number of episodes released in the series. |\n| `results[].cast[].name` | Name of an actor or performer credited in the drama. |\n| `results[].cast[].role` | Character name played by the cast member. |\n| `results[].license_no` | Official micro-drama broadcast registration or filing number. |\n\n## Notes\n\n- Results return up to 24 series per page, with a hard platform ceiling of 800 total series per filter combination.\n- For pagination, pass next_page_token back as the page_token query parameter without altering other filters.\n- When display counts are rounded on the platform, fields like bookmark_count_estimated are marked true and raw text is preserved in corresponding *_label fields.\n- To discover series beyond the 800-item cutoff, narrow the query using category_id, audience, or released_within.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/category-series",
+  "created_at": "2026-12-27T07:57:19.068Z"
+}

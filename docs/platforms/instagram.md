@@ -1,6 +1,6 @@
-# Instagram API: 107 endpoints with pricing and code examples
+# Instagram API: 110 endpoints with pricing and code examples
 
-Call 107 Instagram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 110 Instagram endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -25,6 +25,7 @@ Call 107 Instagram endpoints through SandBase with one API key: no separate acco
 | [`instagram/similar-profiles`](../models/instagram/similar-profiles.md) | List the accounts Instagram recommends as similar to a public profile, with each account's handle, display name, verified flag and avatar. | about $0.00175 per call |
 | [`instagram/stories-full`](../models/instagram/stories-full.md) | Fetch a public Instagram account's currently live stories with media, type, dimensions, posting time, and 24-hour expiry by username. | about $0.0022 per call |
 | [`instagram/stories-thin`](../models/instagram/stories-thin.md) | Fetch a public Instagram account's currently live stories - media URL, owner, and posting time - by username. Lightweight projection; for… | about $0.00188 per call |
+| [`instagram/suggested-profiles`](../models/instagram/suggested-profiles.md) | List accounts that Instagram suggests as similar to a target public profile using its username. Returns recommended profiles with their… | about $0.015 per call |
 | [`instagram/tagged-posts`](../models/instagram/tagged-posts.md) | List the posts an Instagram user is tagged in, with cursor pagination (author, caption, likes, comments). | about $0.00188 per call |
 | [`instagram/trending-reels`](../models/instagram/trending-reels.md) | List currently trending Instagram reels. Instagram does not return play counts on this feed. | about $0.0012 per call |
 | [`instagram/user-detail`](../models/instagram/user-detail.md) | Get an Instagram user profile by username. Use it to review a known account before creator research, brand monitoring, or related post… | $0.014286 per call |
@@ -35,6 +36,7 @@ Call 107 Instagram endpoints through SandBase with one API key: no separate acco
 | [`instagram/v1/location-info`](../models/instagram/v1/location-info.md) | Returns detailed metadata and profile information for a specified Instagram location using its unique identifier. | $0.001 per call |
 | [`instagram/v1/location-posts`](../models/instagram/v1/location-posts.md) | Returns posts tagged at a designated location. Supports sorting by top or latest posts alongside cursor-based pagination. | $0.001 per call |
 | [`instagram/v1/locations`](../models/instagram/v1/locations.md) | Returns a list of Instagram location points for a designated city. Filter results using the city identifier and paginate through records… | $0.001 per call |
+| [`instagram/v1/media-id-by-url`](../models/instagram/v1/media-id-by-url.md) | Extract the internal numeric media ID and shortcode from an Instagram post or Reel link. Requires a full post URL as input. | $0.001 per call |
 | [`instagram/v1/media-id-to-shortcode`](../models/instagram/v1/media-id-to-shortcode.md) | Converts an Instagram post media ID into a shortcode used to construct standard post URLs. Accepts a numerical `media_id` parameter to… | $0.001 per call |
 | [`instagram/v1/music-posts`](../models/instagram/v1/music-posts.md) | Returns Reels and posts associated with a specific audio track using either an audio ID or URL. Supports cursor pagination to browse… | $0.001 per call (free daily quota) |
 | [`instagram/v1/post-by-id`](../models/instagram/v1/post-by-id.md) | Returns detailed information for a single Instagram post using its unique post identifier. Use this endpoint to look up post metadata and… | $0.001 per call |
@@ -72,6 +74,7 @@ Call 107 Instagram endpoints through SandBase with one API key: no separate acco
 | [`instagram/v2/search-users`](../models/instagram/v2/search-users.md) | Searches for Instagram users matching a specified keyword. Returns a list of user accounts including user IDs, usernames, full names, and… | $0.002 per call |
 | [`instagram/v2/shortcode-to-media-id`](../models/instagram/v2/shortcode-to-media-id.md) | Converts an Instagram post shortcode into its numeric media ID. Provide the shortcode extracted from a post URL to receive the… | $0.002 per call |
 | [`instagram/v2/similar-users`](../models/instagram/v2/similar-users.md) | Returns recommended similar accounts based on Instagram's recommendation algorithm. Accepts an Instagram username or numeric user ID. | $0.002 per call (free daily quota) |
+| [`instagram/v2/user-about-info`](../models/instagram/v2/user-about-info.md) | Retrieve metadata from an Instagram profile's About this account panel, including registration date, country of location, and verification… | $0.002 per call |
 | [`instagram/v2/user-followers`](../models/instagram/v2/user-followers.md) | Returns a list of followers for a specified Instagram account. Supports looking up accounts by identifier or handle, with pagination token… | $0.002 per call (free daily quota) |
 | [`instagram/v2/user-following`](../models/instagram/v2/user-following.md) | Returns the list of accounts that a specified Instagram user follows. Queries can be made using an account username or user ID, with… | $0.002 per call (free daily quota) |
 | [`instagram/v2/user-highlights`](../models/instagram/v2/user-highlights.md) | Returns an Instagram user's list of highlights and saved story collections. Query using either a target user ID or account username. | $0.002 per call |

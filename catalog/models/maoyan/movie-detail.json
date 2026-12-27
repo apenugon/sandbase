@@ -1,0 +1,59 @@
+{
+  "name": "maoyan/movie-detail",
+  "display_name": "Maoyan Film Details",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "Get detailed metadata, ratings, cast lists, and box office performance for a specific film on Maoyan using its identifier or web URL.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/movie-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "movie_id"
+    ],
+    "properties": {
+      "movie_id": {
+        "type": "string",
+        "example": "1552906",
+        "description": "A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Maoyan Film Details API\n\nThis endpoint returns comprehensive movie details from Maoyan, including localized titles, release schedules, genre classifications, and full cast rosters. It also supplies theatrical box office totals, audience rating distributions, and links to promotional trailers and stills. Requests require a Maoyan film ID or a direct web link.\n\n## Use cases\n\n- Track total and first-week box office earnings for theatrical releases across mainland China.\n- Retrieve cast and crew rosters with character names, job roles, and profile image links.\n- Analyze audience satisfaction through composite review scores and tiered rating distributions.\n- Collect promotional visual assets including video trailers, poster covers, and photo galleries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/movie-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"movie_id\": \"1552906\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `movie_id` | string | Yes | A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"movie_detail\",\n  \"platform\": \"maoyan\",\n  \"results\": {\n    \"aliases\": [],\n    \"board_label\": \"2026年11月中国大陆票房榜 Top1\",\n    \"box_office_first_week\": 280040000,\n    \"box_office_total\": 832890000,\n    \"box_office_yesterday_rank\": 5,\n    \"cast\": [\n      \"张译\"\n    ],\n    \"cast_and_crew\": [\n      {\n        \"avatar_url\": \"https://p0.pipi.cn/mediaplus/bigdata_crawler_media/e429586e6e38d35c296b1b9f2d5bda0a509f0.jpg?imageMogr2/thumbnail/2500x2500%3E\",\n        \"english_name\": \"Sicheng Chen\",\n        \"id\": \"28816\",\n        \"job_label\": \"导演\",\n        \"name\": \"陈思诚\",\n        \"url\": \"https://m.maoyan.com/asgard/celebrity/28816\"\n      }\n    ],\n    \"collected_at\": \"2026-12-27T08:41:16+00:00\",\n    \"comment_count\": 32165,\n    \"countries\": [\n      \"中国大陆\"\n    ],\n    \"cover_url\": \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429589aea4b81e327392a78653c491a0764b.jpg?imageMogr2/quality/80\",\n    \"currency\": \"CNY\",\n    \"description\": \"1971冰城色魔案、1983特大杀人抢劫案、1998公交车爆炸案、2016系列强奸杀人案……从不被重视的技术员，到屡开先例的痕检专家，崔寻（张译 饰）潜心多年，坚守一线，与法医黄仁德（马丽 饰）、刑警王卫国（陈明昊 饰）等联手破获重案要案，创造多项世界先例。一双看穿迷雾的眼，一颗“为人民服务”的心，一段又一段艰难...\",\n    \"directors\": [\n      \"陈思诚\"\n    ],\n    \"duration_sec\": 8400,\n    \"duration_seconds\": 8400,\n    \"english_title\": \"TRACES OF JUSTICE\",\n    \"genres\": [\n      \"犯罪\"\n    ],\n    \"id\": \"1552906\",\n    \"is_on_sale\": true,\n    \"languages\": [\n      \"国语\"\n    ],\n    \"min_price_label\": \"19.9元起\",\n    \"photo_count\": 150,\n    \"photo_urls\": [\n      \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429586e5296e35be772a92f4b573a2f5966a.jpg?imageMogr2/thumbnail/2500x2500%3E\"\n    ],\n    \"platform\": \"maoyan\",\n    \"rating\": 9.6,\n    \"rating_count\": 123741,\n    \"rating_distribution\": [\n      {\n        \"percent\": 90.1,\n        \"score_max\": 10,\n        \"score_min\": 9\n      }\n    ],\n    \"rating_label\": \"猫眼购票评分\",\n    \"rating_scale\": 10,\n    \"release_date\": \"2026-10-01\",\n    \"release_label\": \"2026-10-01 09:00中国大陆上映\",\n    \"status\": \"showing\",\n    \"tagline\": \"国庆必看！真实重案解封！\",\n    \"title\": \"神探之痕迹\",\n    \"trailer_thumbnail_url\": \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429589a8015c2fcf40511a9a93ff0df8f017.png?imageMogr2/quality/80\",\n    \"trailer_title\": \"电影《神探之痕迹》发布“勋章”版预告 张译马丽陈明昊联袂演绎真实大案\",\n    \"trailer_url\": \"https://vod.pipi.cn/fec9203cvodtransbj1251246104/31a4ea005001834822233825784/v.f42905.mp4\",\n    \"type_label\": \"电影\",\n    \"url\": \"https://m.maoyan.com/asgard/movie/1552906\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier for the film on Maoyan. |\n| `results.title` | Primary localized title of the film. |\n| `results.box_office_total` | Cumulative box office earnings reported in Chinese yuan. |\n| `results.rating` | Average audience rating score on a 10-point scale. |\n| `results.rating_distribution[]` | List of score ranges along with their corresponding percentage of total ratings. |\n| `results.cast_and_crew[].name` | Name of the cast or crew member. |\n| `results.cast_and_crew[].job_label` | Production role or professional title for the person. |\n| `results.trailer_url` | Direct URL to the featured video trailer file. |\n| `results.is_on_sale` | Indicates whether tickets are actively being sold for the title. |\n\n## Notes\n\n- Accepts numeric film IDs or full URLs from supported domains including m.maoyan.com and www.maoyan.com.\n- Requests for films that do not exist return an empty results object.\n- Input strings that do not match supported ID formats or URL patterns are rejected.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/movie-detail",
+  "created_at": "2026-12-27T08:12:09.588Z"
+}

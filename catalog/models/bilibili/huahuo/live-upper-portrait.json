@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/huahuo/live-upper-portrait",
+  "display_name": "Bilibili Live Creator Profile",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieve live-streaming performance metrics, audience demographics, and commercial collaboration details for a Bilibili creator using organization and user identifiers.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/live-upper-portrait"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "mcn_id"
+    ],
+    "properties": {
+      "mcn_id": {
+        "type": "integer",
+        "title": "Mcn Id",
+        "example": 207450595,
+        "description": "Mcn id."
+      },
+      "upper_mid": {
+        "type": "integer",
+        "title": "Upper Mid",
+        "example": 359844033,
+        "description": "Upper mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Live Creator Profile API\n\nThis endpoint returns live-streaming data for a creator, including audience demographics, 30-day broadcast statistics, and commercial cooperation rates. Requests require an MCN organization ID and accept an optional creator user ID to select a specific profile.\n\n## Use cases\n\n- Evaluate creator audience age and gender distributions before booking live broadcast endorsements.\n- Check historical 30-day live stream performance including average watch counts and broadcast duration.\n- Inspect cooperation rates across video placement and dynamic post formats.\n- Verify agency affiliation status and commercial contact details for a live streamer.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/live-upper-portrait\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"mcn_id\": 207450595, \"upper_mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `mcn_id` | integer | Yes | Mcn id. |\n| `upper_mid` | integer | No | Upper mid. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"active_status\": 1,\n  \"anchor_content\": \"\",\n  \"anchor_status\": 0,\n  \"cover\": \"https://i0.hdslb.com/bfs/live/cover_edit/ab2f5bc0307f505be4380d956134ef659c3b13fb.jpg\",\n  \"fans_metal\": 45,\n  \"fans_num\": 1128049,\n  \"gender\": 0,\n  \"guard_num\": 0,\n  \"head_img\": \"https://i0.hdslb.com/bfs/face/f42f8da945b08e70351a03b26f409c048135ad93.jpg\",\n  \"honors\": [],\n  \"is_collected\": 0,\n  \"level\": 10,\n  \"live_home\": {\n    \"fans_portrait\": {\n      \"age\": [\n        {\n          \"name\": \"30岁以上\",\n          \"percent\": 8.12\n        }\n      ],\n      \"city_level\": [\n        {\n          \"name\": \"五线\",\n          \"percent\": 8.18\n        }\n      ],\n      \"data_date\": null,\n      \"device\": [\n        {\n          \"name\": \"vivo\",\n          \"percent\": 19.39\n        }\n      ],\n      \"gender\": [\n        {\n          \"name\": \"女\",\n          \"percent\": 28.71\n        }\n      ],\n      \"province\": [\n        {\n          \"name\": \"广东\",\n          \"percent\": 8.94\n        }\n      ],\n      \"status\": \"ready\"\n    },\n    \"overview\": {\n      \"acu_level\": null,\n      \"avg_danmu_cnt_30d\": 0,\n      \"avg_live_duration_hours_30d\": 0.0,\n      \"avg_popularity_30d\": 0.0,\n      \"avg_watch_cnt_30d\": 0,\n      \"data_date\": \"2026-12-25\",\n      \"pcu_level\": null,\n      \"status\": \"ready\",\n      \"valid_live_days_30d\": 0\n    },\n    \"performance\": {\n      \"area_distribution\": [],\n      \"data_date\": \"2026-12-25\",\n      \"status\": \"empty\",\n      \"subarea_distribution\": []\n    },\n    \"profile\": {\n      \"abilities\": [],\n      \"contact_enabled\": true,\n      \"content_square_available\": false,\n      \"cooperation_modes\": [],\n      \"guild_id\": null,\n      \"guild_name\": null,\n      \"guild_uid\": null,\n      \"introduction\": \"荒诞是剑，刺破虚无！\\n荒诞万岁\",\n      \"is_signed_mcn\": false,\n      \"live_categories\": [],\n      \"live_square_only\": false,\n      \"prohibit_take_order\": false,\n      \"qq\": null,\n      \"top_star_level\": null,\n      \"upper_base_status\": 1,\n      \"wechat_no\": \"19236428643\"\n    }\n  },\n  \"mapping_id\": 305817,\n  \"max_online\": 0,\n  \"mcn_id\": 207450595,\n  \"nickname\": \"大乾乾是顾乾宇\",\n  \"official\": {\n    \"desc\": \"\",\n    \"role\": 0,\n    \"title\": \"\",\n    \"type\": -1\n  },\n  \"price_list\": [\n    {\n      \"cooperation_type\": 1,\n      \"cooperation_type_desc\": \"植入视频\",\n      \"creative_skill\": [],\n      \"custom_creative_skill\": \"\",\n      \"custom_include_content\": \"\",\n      \"custom_right_desc\": \"\",\n      \"discount_price\": 50000.0,\n      \"discount_rate\": 1.0,\n      \"huahuo_plus_cur_price\": 2500.0,\n      \"huahuo_plus_original_price\": 2500.0,\n      \"include_content\": [],\n      \"mapping_id\": 305817,\n      \"platform_price\": 50000.0,\n      \"price_control_status\": 1,\n      \"price_id\": 2366170,\n      \"price_right\": []\n    }\n  ],\n  \"region\": \"北京\",\n  \"room_id\": 1943247796,\n  \"room_status\": 0,\n  \"room_url\": \"https://live.bilibili.com/1943247796\",\n  \"score_brand\": 0.0,\n  \"score_eco\": 0.0,\n  \"score_hardwork\": 0.0,\n  \"score_revenue\": 0.0,\n  \"score_traffic\": 0.0,\n  \"second_region\": \"北京\",\n  \"state_types\": [\n    4\n  ],\n  \"tag_info\": null,\n  \"title\": \"乾乾b站开直播了！？别这么说！！！\",\n  \"top3_area\": [],\n  \"total_fans_cnt\": 0,\n  \"upper_mid\": 359844033,\n  \"upper_type\": 3,\n  \"upper_type_desc\": \"个人UP主\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `nickname` | Display name of the creator account. |\n| `fans_num` | Total follower count of the creator. |\n| `room_id` | Unique room identifier for the creator's live stream. |\n| `live_home.fans_portrait.age[]` | Audience demographic breakdown categorized by age groups and percentage shares. |\n| `live_home.overview.avg_watch_cnt_30d` | Average viewer count per live stream session over the past 30 days. |\n| `live_home.profile.introduction` | Personal biography displayed on the creator's live-streaming homepage. |\n| `price_list[].cooperation_type_desc` | Description of the advertising cooperation format, such as embedded video or custom video. |\n| `price_list[].platform_price` | Base rate listed on the platform for the specified cooperation format. |\n\n## Notes\n\n- The mcn_id parameter is required and must be provided as an integer.\n- The upper_mid parameter is optional and restricts results to a specific creator under the MCN.\n- Fields inside live_home.overview report zeros if the creator had no live broadcast activity within the last 30 days.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/live-upper-portrait",
+  "created_at": "2026-12-27T04:18:54.854Z"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "pinduoduo/categories",
+  "display_name": "Pinduoduo Category Tree",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List Pinduoduo product categories arranged in a flattened three-level hierarchy. Filter by a top-level category identifier to inspect a single branch or omit it to retrieve the full tree.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Optional: one top-level category to read with its groups and categories, the id of a level 1 row from categories called without it, such as 9975 (food); leave it out for the whole tree. Digits only; a number that is not a top-level category is rejected, and the error lists the ones that work."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Category Tree API\n\nThis endpoint returns the Pinduoduo catalog taxonomy, including top-level sections, intermediate groups, and granular categories. Requests accept an optional category identifier to isolate a specific branch and an optional limit to restrict the number of rows. Individual items within categories are not included.\n\n## Use cases\n\n- Map internal product taxonomies to standard Pinduoduo category classifications.\n- Extract category identifiers and landing page URLs for automated scraping workflows.\n- Monitor structural additions and reorganizations across platform product groups.\n- Validate category identifiers before querying category-specific endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | Optional: one top-level category to read with its groups and categories, the id of a level 1 row from categories called without it, such as 9975 (food); leave it out for the whole tree. Digits only; a number that is not a top-level category is rejected, and the error lists the ones that work. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"categories\",\n  \"count\": 588,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:42:48+00:00\",\n      \"id\": \"999998\",\n      \"level\": 1,\n      \"name\": \"推荐\",\n      \"platform\": \"pinduoduo\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of category entries returned in the response. |\n| `results[].id` | Unique numerical identifier for the category or group. |\n| `results[].level` | Depth of the node in the tree hierarchy, where 1 is top-level, 2 is a group, and 3 is a subcategory. |\n| `results[].name` | Display name of the category or group in Chinese. |\n| `results[].rank` | Display order index of the node within the flattened tree. |\n| `results[].parent_id` | Identifier of the immediate parent category or group. |\n| `results[].root_id` | Identifier of the top-level category under which this item sits. |\n| `results[].image_url` | Image link representing the category icon. |\n| `results[].url` | Mobile web address for the category landing page. |\n\n## Notes\n\n- The category_id parameter accepts digits only and requires a level 1 top-level category identifier; invalid inputs return an error listing valid identifiers.\n- Pagination is not supported; omitting category_id returns the full set of approximately 590 categories.\n- Top-level identifiers 999998 and 999997 serve as platform promotional entry points rather than standalone merchandise categories.\n- A single subcategory can exist across multiple groups and should be distinguished using a combination of root_id and parent_id.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/categories",
+  "created_at": "2026-12-27T08:33:04.919Z"
+}

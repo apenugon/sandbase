@@ -1,0 +1,66 @@
+{
+  "name": "hongguo/post-comments",
+  "display_name": "Hongguo Short Drama Post Comments",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List comments on a Hongguo Short Drama community post or fan-made video using its post ID or web link.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/post-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "The community post or fan-made video: its ID (the id of a community_feed row) or a Hongguo community link, https://hongguoduanju.com/community/post/<ID> for a post or /community/pugc/<ID> for a video. Other forms are rejected."
+      },
+      "post_type": {
+        "type": "string",
+        "description": "post (a post, the default) or video (a fan-made video); a /community/pugc/ link counts as a video by itself."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. About 10 comments per page; on a fan-made video only the first dozen or so are shown. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Post Comments API\n\nThis API retrieves comments left on Hongguo community posts and fan-made videos, including comment text, metrics, and author profiles. It requires the item identifier or complete URL, with an optional flag to specify whether the item is a post or a video. Responses include pagination tokens to browse through subsequent comment pages.\n\n## Use cases\n\n- Analyze audience feedback and sentiment on short drama community discussions.\n- Track comment volume and engagement metrics such as likes and view counts across user posts.\n- Identify active community members and contributors from comment author profiles.\n- Archive viewer reactions and feedback for fan-made drama videos.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/post-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"7662762072404689470\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The community post or fan-made video: its ID (the id of a community_feed row) or a Hongguo community link, https://hongguoduanju.com/community/post/<ID> for a post or /community/pugc/<ID> for a video. Other forms are rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. About 10 comments per page; on a fan-made video only the first dozen or so are shown. Each page is one call; the last page has no next_page_token. |\n| `post_type` | string | No | post (a post, the default) or video (a fan-made video); a /community/pugc/ link counts as a video by itself. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_comments\",\n  \"count\": 5,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/tos-cn-i-1yzifmftcy/1d95c819d3ee411ebfd90ae545e8c457~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800902...\",\n      \"author_id\": \"2350084853859402\",\n      \"author_name\": \"斩女苏\",\n      \"collected_at\": \"2026-12-27T08:40:30+00:00\",\n      \"id\": \"7663494695143883545\",\n      \"like_count\": 5,\n      \"platform\": \"hongguo\",\n      \"post_id\": \"7662762072404689470\",\n      \"posted_at\": \"2026-07-17T15:42:22+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"text\": \"螳螂看完了快出蓝星篇和宇宙篇\",\n      \"view_count\": 1430\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the comment. |\n| `results[].post_id` | The identifier of the community post or video associated with the comment. |\n| `results[].text` | The plain text content of the comment. |\n| `results[].author_name` | The display name of the user who submitted the comment. |\n| `results[].author_avatar_url` | The URL link to the comment author's profile picture. |\n| `results[].like_count` | The total number of likes received by the comment. |\n| `results[].reply_count` | The number of direct replies to the comment. |\n| `results[].view_count` | The number of times the comment was viewed. |\n| `results[].posted_at` | The timestamp indicating when the comment was posted. |\n| `next_page_token` | The token used to fetch the next page of comments, which returns null on the final page. |\n\n## Notes\n\n- The url parameter accepts an item ID or a full link formatted as https://hongguoduanju.com/community/post/<ID> or /community/pugc/<ID>.\n- Set post_type to video for fan-made videos, though links containing /community/pugc/ automatically apply this setting.\n- Pages contain approximately 10 comments each, and fan-made videos only return roughly the first dozen comments.\n- Pass next_page_token into page_token on subsequent calls to retrieve further results until next_page_token is null.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/post-comments",
+  "created_at": "2026-12-27T07:57:39.01Z"
+}

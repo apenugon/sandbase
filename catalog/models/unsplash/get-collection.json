@@ -1,0 +1,53 @@
+{
+  "name": "unsplash/get-collection",
+  "display_name": "Unsplash Get Collection",
+  "type": "api",
+  "vendor": "Unsplash",
+  "vendor_slug": "unsplash",
+  "description": "Reading a pasted https://unsplash.com/collections/{id}/{slug} URL.",
+  "tags": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "capabilities": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/unsplash/get-collection"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "collection"
+    ],
+    "properties": {
+      "collection": {
+        "type": "string",
+        "example": "9014323",
+        "description": "Collection id (mQvi-RenECQ, 9014323) or https://unsplash.com/collections/{id}/{slug} URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Unsplash Get Collection API\n\nReturns metadata for a single Unsplash collection, including its title, description, curator profile, photo count, and cover photo. It accepts either an Unsplash collection ID or a complete collection URL as input.\n\n## Use cases\n\n- Parsing metadata and preview images from user-submitted Unsplash collection URLs.\n- Displaying collection summary cards with cover photos and curator attribution.\n- Monitoring photo counts and update timestamps across curated photography collections.\n- Extracting cover image source URLs and dimensions for responsive layout rendering.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/unsplash/get-collection\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"collection\": \"9014323\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `collection` | string | Yes | Collection id (mQvi-RenECQ, 9014323) or https://unsplash.com/collections/{id}/{slug} URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"cover_photo\": {\n    \"alt_description\": \"Abstract fluid art with swirling turquoise and dark grey paint patterns\",\n    \"asset_type\": \"photo\",\n    \"color\": \"#26c0c0\",\n    \"created_at\": \"2026-11-13T07:41:34Z\",\n    \"description\": null,\n    \"download_page\": \"https://unsplash.com/photos/4Gy3I6tHZ9g/download\",\n    \"height\": 4000,\n    \"id\": \"4Gy3I6tHZ9g\",\n    \"license\": {\n      \"name\": \"Unsplash License\",\n      \"url\": \"https://unsplash.com/license\"\n    },\n    \"likes\": 3,\n    \"plus\": false,\n    \"premium\": false,\n    \"promoted_at\": \"2026-12-16T00:17:00Z\",\n    \"sponsorship\": null,\n    \"url\": \"https://unsplash.com/photos/swirling-turquoise-and-grey-fluid-art-4Gy3I6tHZ9g\",\n    \"urls\": {\n      \"full\": \"https://images.unsplash.com/photo-1794555548189-7bf5fc323715?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb\",\n      \"raw\": \"https://images.unsplash.com/photo-1794555548189-7bf5fc323715?ixlib=rb-4.1.0\",\n      \"regular\": \"https://images.unsplash.com/photo-1794555548189-7bf5fc323715?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1080&fit=max\",\n      \"small\": \"https://images.unsplash.com/photo-1794555548189-7bf5fc323715?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=400&fit=max\"\n    },\n    \"user\": {\n      \"for_hire\": false,\n      \"id\": \"ogQykx6hk_c\",\n      \"name\": \"Pawel Czerwinski\",\n      \"portfolio_url\": null,\n      \"total_photos\": 2744,\n      \"url\": \"https://unsplash.com/@pawel_czerwinski\",\n      \"username\": \"pawel_czerwinski\"\n    },\n    \"width\": 6000\n  },\n  \"description\": null,\n  \"featured\": true,\n  \"id\": \"9014323\",\n  \"last_collected_at\": \"2026-12-17T13:56:41Z\",\n  \"observed_at_ms\": 1798333053190,\n  \"private\": false,\n  \"published_at\": \"2026-08-24T07:56:09Z\",\n  \"title\": \"abstract / electric\",\n  \"total_photos\": 923,\n  \"total_plus\": 1,\n  \"updated_at\": \"2026-12-17T13:56:41Z\",\n  \"url\": \"https://unsplash.com/collections/9014323/abstract-electric\",\n  \"user\": {\n    \"for_hire\": true,\n    \"id\": \"WLm7CCddIo8\",\n    \"name\": \"dan thorn\",\n    \"portfolio_url\": null,\n    \"total_photos\": 0,\n    \"url\": \"https://unsplash.com/@danth45\",\n    \"username\": \"danth45\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | Unique string identifier of the collection. |\n| `title` | Display title of the collection. |\n| `total_photos` | Total count of photos currently in the collection. |\n| `user.username` | Unsplash username of the user who created and curates the collection. |\n| `cover_photo.id` | Unique string identifier of the image set as the collection cover photo. |\n| `cover_photo.color` | Dominant color of the cover photo expressed as a hex code. |\n| `cover_photo.urls.regular` | Direct HTTPS image URL for the cover photo formatted at standard web resolution (1080px width). |\n| `cover_photo.user.name` | Full name of the photographer who captured the cover photo. |\n| `published_at` | ISO 8601 timestamp indicating when the collection was published. |\n\n## Notes\n\n- Accepts either an ID string (such as `9014323`) or a complete web URL in the format `https://unsplash.com/collections/{id}/{slug}`.\n- Only the cover photo is returned; individual member photos within the collection are not included in this response.\n- To retrieve complete details for the cover image or other images, use [unsplash/get-photo](/apis/unsplash/get-photo).\n- To look up the collection curator or cover photographer, use [unsplash/get-user](/apis/unsplash/get-user).\n- Data comes from Unsplash and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/unsplash/get-collection",
+  "created_at": "2026-12-27T00:27:24.036Z"
+}

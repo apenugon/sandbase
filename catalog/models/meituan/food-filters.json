@@ -1,0 +1,59 @@
+{
+  "name": "meituan/food-filters",
+  "display_name": "Meituan Food Shop Counts by Area",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "Look up restaurant and food venue counts for a Meituan city broken down by district, business area, metro line, and station.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/food-filters"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Meituan Food Shop Counts by Area API\n\nThis endpoint returns food shop counts across a designated Meituan city, detailing totals for administrative districts, commercial zones, and subway stops. It requires a numeric Meituan city identifier. Cities without subway networks return an empty metro list, and invalid city identifiers return empty results.\n\n## Use cases\n\n- Compare restaurant density across administrative districts within a target city.\n- Evaluate food business volume near transit hubs by analyzing station-level totals.\n- Identify high-density dining areas by reviewing commercial zone shop numbers.\n- Measure total culinary store capacity across different metropolitan regions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/food-filters\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"food_filters\",\n  \"platform\": \"meituan\",\n  \"results\": {\n    \"category_id\": \"1\",\n    \"city_id\": \"1\",\n    \"collected_at\": \"2026-12-27T08:41:47+00:00\",\n    \"districts\": [\n      {\n        \"business_areas\": [\n          {\n            \"id\": \"1162\",\n            \"name\": \"大望路\",\n            \"shop_count\": 1572\n          }\n        ],\n        \"id\": \"14\",\n        \"name\": \"朝阳区\",\n        \"shop_count\": 50611\n      }\n    ],\n    \"metro_lines\": [\n      {\n        \"id\": \"342\",\n        \"name\": \"1号线八通线\",\n        \"shop_count\": 27101,\n        \"stations\": [\n          {\n            \"id\": \"8594\",\n            \"latitude\": 39.849012,\n            \"longitude\": 116.679127,\n            \"name\": \"环球度假区\",\n            \"shop_count\": 55\n          }\n        ]\n      }\n    ],\n    \"platform\": \"meituan\",\n    \"shop_count\": 379554\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.city_id` | The numeric Meituan city identifier matching the request. |\n| `results.shop_count` | The total number of food shops across the entire city. |\n| `results.districts[].name` | The name of the administrative district. |\n| `results.districts[].shop_count` | The total number of food shops located within the district. |\n| `results.districts[].business_areas[].name` | The name of the commercial zone within the district. |\n| `results.districts[].business_areas[].shop_count` | The total number of food shops situated in the commercial zone. |\n| `results.metro_lines[].name` | The name or number of the metro line. |\n| `results.metro_lines[].stations[].name` | The name of the metro station. |\n| `results.metro_lines[].stations[].shop_count` | The total number of food shops located near the metro station. |\n\n## Notes\n\n- The city_id parameter must be a digit string representing a Meituan city identifier, such as 1 for Beijing or 10 for Shanghai.\n- Cities lacking an operational subway system return an empty metro_lines array.\n- Submitting an unknown city ID or one without listed food shops yields an empty result object.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/food-filters",
+  "created_at": "2026-12-27T08:16:19.449Z"
+}

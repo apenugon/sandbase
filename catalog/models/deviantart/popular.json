@@ -1,0 +1,83 @@
+{
+  "name": "deviantart/popular",
+  "display_name": "DeviantArt Popular Artwork",
+  "type": "api",
+  "vendor": "DeviantArt",
+  "vendor_slug": "deviantart",
+  "description": "List popular artwork and deviations from DeviantArt with optional category filtering. Returns deviation details, author metadata, and direct image links.",
+  "tags": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/deviantart/popular"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 30,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 30). Billed per block of 30 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "Filters artwork discovery across actions using any_category, digital_art, traditional_art, photography, fan_art, literature, film_animation, or designs. Applies strictly to individual deviation items and does not guarantee complete portfolio representation for a creator."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 30) * 1.0)) / 30.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 30
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.008336
+      }
+    ]
+  },
+  "readme": "# DeviantArt Popular Artwork API\n\nThis API returns popular deviations from DeviantArt, including artwork titles, image assets, descriptions, and artist profile details. Users can filter results by medium categories such as digital art, photography, or literature. Requests accept an optional category filter, a limit between 1 and 100 items, and a pagination token.\n\n## Use cases\n\n- Track trending art styles and subjects across various artistic categories.\n- Display popular digital and traditional art feeds within external curation applications.\n- Discover prominent artists and link directly to their DeviantArt profiles.\n- Gather sample image assets and metadata for creative research or mood boards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/deviantart/popular\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Filters artwork discovery across actions using any_category, digital_art, traditional_art, photography, fan_art, literature, film_animation, or designs. Applies strictly to individual deviation items and does not guarantee complete portfolio representation for a creator. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 30). Billed per block of 30 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"popular\",\n  \"count\": 26,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"deviantart\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://a.deviantart.net/avatars/l/m/lmk-008.jpg?12\",\n      \"author_name\": \"LMK-008\",\n      \"author_url\": \"https://www.deviantart.com/lmk-008\",\n      \"author_username\": \"lmk-008\",\n      \"id\": \"008\",\n      \"image_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a128359a-080b-4500-9fa9-98db8b060389/dgh0fci-7466ec3e-b4b0-45e0-9158-f3ead771dc6f.jpg/v1/fill/w_119...\",\n      \"platform\": \"deviantart\",\n      \"posted_at\": \"2023-11-21T01:48:49.000Z\",\n      \"thumbnail_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a128359a-080b-4500-9fa9-98db8b060389/dgh0fci-7466ec3e-b4b0-45e0-9158-f3ead771dc6f.jpg/v1/fit/w_300,...\",\n      \"title\": \"Why did the car hit the tree?--Makima.\",\n      \"url\": \"https://www.deviantart.com/lmk-008/art/Why-did-the-car-hit-the-tree---Makima.-996032178\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the deviation. |\n| `results[].title` | Title of the artwork. |\n| `results[].author_username` | Username of the artist on DeviantArt. |\n| `results[].image_url` | Direct URL to the primary image file. |\n| `results[].thumbnail_url` | Direct URL to the scaled thumbnail image. |\n| `results[].posted_at` | Timestamp indicating when the deviation was posted, in ISO 8601 format. |\n| `results[].url` | Web address of the artwork page on DeviantArt. |\n| `pagination.has_more` | Boolean flag showing whether additional results are available. |\n| `next_page_token` | Token passed to the next request to fetch the subsequent page of results. |\n\n## Notes\n\n- Use the category parameter to narrow results to options like digital_art, traditional_art, photography, fan_art, literature, film_animation, or designs.\n- Pass the next_page_token value into subsequent requests to retrieve consecutive pages.\n- The limit parameter controls how many items return per page, accepting values between 1 and 100 with a default of 30.\n\n## Pricing\n\n$0.002084 per block of 30 rows: the default 30 rows cost $0.002084, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/deviantart/popular",
+  "created_at": "2026-12-27T08:48:44.603Z"
+}

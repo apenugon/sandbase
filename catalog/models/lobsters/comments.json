@@ -1,0 +1,63 @@
+{
+  "name": "lobsters/comments",
+  "display_name": "Lobsters Story Comments",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "Get all comments from a Lobsters story in page order using a story URL or short code.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://lobste.rs/s/5kmyma",
+        "description": "A Lobsters story link such as https://lobste.rs/s/5kmyma, with or without the title part, or just the short code 5kmyma. Other forms are rejected."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Lobsters Story Comments API\n\nThis endpoint returns every comment from a designated Lobsters discussion thread without pagination. It requires a story URL or its alphanumeric identifier, with an optional limit to restrict the total number of items returned. Responses contain plain text and HTML versions of each comment, author metadata, vote counts, and thread nesting information.\n\n## Use cases\n\n- Archive conversation threads from technical discussions on Lobsters stories.\n- Analyze community feedback and sentiment regarding specific technology submissions.\n- Map discussion trees by linking parent and child comment identifiers.\n- Track engagement metrics and top-voted perspectives on popular links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://lobste.rs/s/5kmyma\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Lobsters story link such as https://lobste.rs/s/5kmyma, with or without the title part, or just the short code 5kmyma. Other forms are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 49,\n  \"platform\": \"lobsters\",\n  \"results\": [\n    {\n      \"author_username\": \"polyfloyd\",\n      \"collected_at\": \"2026-12-27T08:40:52+00:00\",\n      \"depth\": 0,\n      \"id\": \"usgmjb\",\n      \"platform\": \"lobsters\",\n      \"post_comment_count\": 48,\n      \"post_id\": \"5kmyma\",\n      \"posted_at\": \"2026-12-01T17:59:48+00:00\",\n      \"rank\": 1,\n      \"text\": \"Another useful marker is that LLMs, at least the ones I have used, tend to leave traces of the process used to reach the objective in the resulting code.\\r\\n\\r\\n...\",\n      \"text_html\": \"<p>Another useful marker is that LLMs, at least the ones I have used, tend to leave traces of the process used to reach the objective in the resulting code.<...\",\n      \"upvote_count\": 79\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of comments returned in the response. |\n| `results[].id` | The unique short code identifier for the comment. |\n| `results[].parent_id` | The identifier of the comment being replied to, included only on replies. |\n| `results[].author_username` | The username of the account that posted the comment. |\n| `results[].depth` | The nesting level of the comment within the thread structure. |\n| `results[].text` | The plain text body of the comment. |\n| `results[].text_html` | The HTML formatted body of the comment. |\n| `results[].upvote_count` | The number of upvotes the comment has received. |\n| `results[].post_comment_count` | The total number of comments present on the story. |\n\n## Notes\n\n- The url parameter accepts full Lobsters story links with or without title slugs, or just the story short code.\n- All comments are returned in a single call in page display order without pagination.\n- The limit parameter caps the returned list to a set maximum without altering the source query.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/comments",
+  "created_at": "2026-12-27T08:08:43.109Z"
+}

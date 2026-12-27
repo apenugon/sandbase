@@ -1,0 +1,59 @@
+{
+  "name": "lowendtalk/post-detail",
+  "display_name": "LowEndTalk Discussion Details",
+  "type": "api",
+  "vendor": "LowEndTalk",
+  "vendor_slug": "lowendtalk",
+  "description": "Get the title, opening post content, author, and timestamp of a LowEndTalk discussion by URL or discussion ID.",
+  "tags": [
+    "api",
+    "lowendtalk",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lowendtalk",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lowendtalk/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://lowendtalk.com/discussion/224003",
+        "description": "A LowEndTalk discussion link such as https://lowendtalk.com/discussion/224003, with or without the title part, or just the discussion number 224003. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# LowEndTalk Discussion Details API\n\nThis endpoint returns details for a single LowEndTalk discussion thread, providing the opening post in both plain text and HTML formats. It requires either a direct discussion link or the numeric discussion ID. Subsequent comments and replies are excluded from the result.\n\n## Use cases\n\n- Archive the opening post content and metadata of hosting promotions.\n- Extract clean text and HTML from discussion threads for feed readers.\n- Monitor specific provider announcement threads by thread ID.\n- Index forum topics and original poster usernames for research databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lowendtalk/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://lowendtalk.com/discussion/224003\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A LowEndTalk discussion link such as https://lowendtalk.com/discussion/224003, with or without the title part, or just the discussion number 224003. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"lowendtalk\",\n  \"results\": {\n    \"author_username\": \"AiHubOne\",\n    \"collected_at\": \"2026-12-27T08:40:58+00:00\",\n    \"id\": \"224003\",\n    \"platform\": \"lowendtalk\",\n    \"posted_at\": \"2026-11-27T15:11:00+00:00\",\n    \"text\": \"go\",\n    \"text_html\": \"<p>go</p>\",\n    \"title\": \"DEDIROCK'S 2ND ANNUAL BLACK FRIDAY DEALS & LET SCAVENGER HUNT™ >> $1000 Cash Prize\",\n    \"url\": \"https://lowendtalk.com/discussion/224003\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The numeric identifier of the discussion thread. |\n| `results.title` | The title of the discussion thread. |\n| `results.author_username` | The username of the member who started the thread. |\n| `results.posted_at` | The ISO 8601 timestamp when the discussion was first posted. |\n| `results.collected_at` | The ISO 8601 timestamp when the data was retrieved. |\n| `results.text` | The plain text content of the opening post. |\n| `results.text_html` | The raw HTML content of the opening post. |\n| `results.url` | The canonical web address for the discussion thread. |\n\n## Notes\n\n- The url input accepts full discussion links with or without title slugs, or standalone numeric discussion IDs.\n- Only the opening post is returned; discussion comments and replies are not included.\n- Non-standard URL formats are rejected.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lowendtalk/post-detail",
+  "created_at": "2026-12-27T08:10:12.079Z"
+}

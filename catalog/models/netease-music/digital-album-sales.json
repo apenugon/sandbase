@@ -1,0 +1,60 @@
+{
+  "name": "netease-music/digital-album-sales",
+  "display_name": "NetEase Cloud Music Digital Album Sales",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Get daily rankings of best-selling digital albums and singles on NetEase Cloud Music with sales volumes and certification statuses.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/digital-album-sales"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "album_type": {
+        "type": "string",
+        "description": "What to rank: album (default) or single."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Digital Album Sales API\n\nThis endpoint returns current top-selling digital music releases on NetEase Cloud Music, including rank movements, unit sales, and certifications. Users can filter by full albums or standalone singles and specify an optional output limit.\n\n## Use cases\n\n- Track daily sales performance and chart positioning for new digital releases.\n- Monitor certification milestones earned by specific recording artists.\n- Compare sales volume discrepancies between complete albums and individual singles.\n- Analyze retail pricing patterns among leading digital music releases in China.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/digital-album-sales\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `album_type` | string | No | What to rank: album (default) or single. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"digital_album_sales\",\n  \"count\": 20,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"artist_name\": \"华晨宇\",\n      \"certification\": \"collectionDiamond\",\n      \"collected_at\": \"2026-12-27T09:05:22+00:00\",\n      \"cover_url\": \"https://p4.music.126.net/cpppq3vKqjQ5YwzNYM_C7Q==/109951168244956668.jpg\",\n      \"id\": \"156507145\",\n      \"platform\": \"netease_music\",\n      \"price_cny\": 27,\n      \"rank\": 1,\n      \"rank_change\": 0,\n      \"sales_count\": 246,\n      \"title\": \"希忘Hope\",\n      \"url\": \"https://music.163.com/#/album?id=156507145\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of chart entries returned in the response. |\n| `results[].rank` | The current chart position on the daily sales board. |\n| `results[].rank_change` | The change in position relative to the previous chart cycle. |\n| `results[].title` | The title of the album or single. |\n| `results[].artist_name` | The name of the artist or group associated with the release. |\n| `results[].sales_count` | The quantity of digital copies sold during the measurement window. |\n| `results[].price_cny` | The retail cost of the digital release in Chinese Yuan. |\n| `results[].certification` | The sales achievement level assigned to the release by the platform. |\n| `results[].url` | The web link to the release on NetEase Cloud Music. |\n\n## Notes\n\n- Set album_type to 'album' or 'single' to select the target leaderboard; defaults to 'album' when omitted.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of entries returned.\n- Each query outputs approximately 20 items by default.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/digital-album-sales",
+  "created_at": "2026-12-27T08:59:48.06Z"
+}

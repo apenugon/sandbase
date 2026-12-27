@@ -1,0 +1,64 @@
+{
+  "name": "dongchedi/videos",
+  "display_name": "Dongchedi Car Videos",
+  "type": "api",
+  "vendor": "Dongchedi",
+  "vendor_slug": "dongchedi",
+  "description": "List car videos from Dongchedi filtered by category or vehicle model series ID. Each response returns approximately 24 video records with author details, duration, view metrics, and interaction counts.",
+  "tags": [
+    "api",
+    "dongchedi",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "dongchedi",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dongchedi/videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "category": {
+        "type": "string",
+        "description": "Video category, in Chinese, as returned by video_categories; all categories when left out."
+      },
+      "series_id": {
+        "type": "string",
+        "description": "Only videos about this car model, by its number or dongchedi.com link; category is then ignored."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.076312)",
+    "formula_variables": [],
+    "reference_price": 0.076312,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.076312
+      }
+    ]
+  },
+  "readme": "# Dongchedi Car Videos API\n\nThis API retrieves automotive video listings from Dongchedi. You can filter results across all categories, by a specific category name, or by a specific car model using its series ID. Each record contains the video title, length, creator information, view count, and direct link.\n\n## Use cases\n\n- Track video review volume and visibility for a specific vehicle model.\n- Aggregate automotive video content across specialized vehicle categories.\n- Monitor view counts and engagement metrics for car creators on Dongchedi.\n- Feed automotive video clips and tutorials into an external media dashboard.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dongchedi/videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Video category, in Chinese, as returned by video_categories; all categories when left out. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `series_id` | string | No | Only videos about this car model, by its number or dongchedi.com link; category is then ignored. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"videos\",\n  \"count\": 23,\n  \"next_page_token\": \"pt1.7TPf5JM3V0szn3-cmaiXBohN02mfv5vpTHodDSUMEMoVfBQoNG1gwYWaHd58MNM5RpTVbuh4LSabu1PGsRw-he2knkz0dRmHlu2Y0fzXgtiR52nQO03UuiV6GwenWHZMqm1AacVgwwtQdf9WmZqgU60Ni...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"dongchedi\",\n  \"results\": [\n    {\n      \"author_id\": \"5433651362\",\n      \"author_name\": \"袁启俊H2O\",\n      \"collected_at\": \"2026-12-27T16:39:13+08:00\",\n      \"comment_count\": 0,\n      \"duration_sec\": 768,\n      \"duration_seconds\": 768,\n      \"image_url\": \"http://p3-dcd-sign.byteimg.com/motor-article-img/81dee429b8b242d9a67a7ce69e86625f~tplv-f042mdwyw7-original:640:0.image?rk3s=87dec8b9&x-expires=1798965554&x-s...\",\n      \"like_count\": 0,\n      \"platform\": \"dongchedi\",\n      \"play_count\": 43521,\n      \"posted_at\": \"2026-12-23T13:34:26+08:00\",\n      \"rank\": 1,\n      \"title\": \"后驱猎装勇闯冰雪哈尔滨！\",\n      \"url\": \"https://www.dongchedi.com/video/7722367859376177726\",\n      \"video_id\": \"7722367859376177726\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of video items returned in the current response. |\n| `next_page_token` | The pagination string to pass back as page_token to retrieve the next set of results. |\n| `pagination.has_more` | A boolean indicating whether additional result pages exist. |\n| `results[].video_id` | The unique numeric identifier for the video. |\n| `results[].title` | The title of the video. |\n| `results[].author_name` | The display name of the creator who uploaded the video. |\n| `results[].duration_seconds` | The total runtime of the video in seconds. |\n| `results[].play_count` | The total view count recorded for the video. |\n| `results[].posted_at` | The timestamp indicating when the video became available on Dongchedi. |\n\n## Notes\n\n- Setting series_id restricts results to a specific vehicle model and overrides any category value.\n- Category values must be supplied in Chinese as returned by category lookup endpoints.\n- To request subsequent pages, supply the next_page_token value into the page_token parameter while keeping other parameters unchanged.\n\n## Pricing\n\n$0.076312 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dongchedi/videos",
+  "created_at": "2026-12-27T07:30:25.132Z"
+}

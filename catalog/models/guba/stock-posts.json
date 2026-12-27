@@ -1,0 +1,67 @@
+{
+  "name": "guba/stock-posts",
+  "display_name": "Eastmoney Guba Stock Forum Posts",
+  "type": "api",
+  "vendor": "Eastmoney Guba",
+  "vendor_slug": "guba",
+  "description": "List user discussions and metrics from a specific Eastmoney Guba stock forum using a stock or index code.",
+  "tags": [
+    "api",
+    "guba",
+    "finance"
+  ],
+  "capabilities": [
+    "api",
+    "guba",
+    "finance"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/guba/stock-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "stock_code"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Optional order: default (latest reply, the default), newest (latest posted) or hot."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      },
+      "stock_code": {
+        "type": "string",
+        "example": "600519",
+        "description": "A stock or forum code: A shares such as 600519 or 000001, index forums such as zssh000001, Hong Kong such as hk00700, US such as usNVDA."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Eastmoney Guba Stock Forum Posts API\n\nThis endpoint returns forum discussions for Chinese A-shares, Hong Kong equities, US stocks, and market indices on Eastmoney Guba. It provides post titles, URLs, author identifiers, view counts, and engagement metrics. A valid stock or forum code is required, along with an optional sort order.\n\n## Use cases\n\n- Track retail investor sentiment and message volume for specific equity tickers.\n- Monitor trending topics and breaking news discussed in community forums.\n- Identify influential authors and frequent contributors within a stock community.\n- Aggregate comment activity and reply timestamps to evaluate engagement trends.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/guba/stock-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"stock_code\": \"600519\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `stock_code` | string | Yes | A stock or forum code: A shares such as 600519 or 000001, index forums such as zssh000001, Hong Kong such as hk00700, US such as usNVDA. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n| `sort` | string | No | Optional order: default (latest reply, the default), newest (latest posted) or hot. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"stock_posts\",\n  \"count\": 85,\n  \"next_page_token\": \"pt1.U8CAt9DgfgtuQyIVJfPD5dDN3IIRZsVsgYZLhN9eXlbXXxDnVoVhh2hqaI-xRNulcBQ_t1DQDy2sTz3xhtiO0uqrUxbThjdhABBfgXlV0sqmYkS2v63pxCQ1DxDh4YRDUzlD5InT0e9zC82_neuTuosMz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"guba\",\n  \"results\": [\n    {\n      \"author_id\": \"7344113638256342\",\n      \"author_name\": \"贵州茅台资讯\",\n      \"collected_at\": \"2026-12-27T08:39:57+00:00\",\n      \"comment_count\": 2,\n      \"forward_count\": 0,\n      \"id\": \"1815216982\",\n      \"last_reply_at\": \"2026-12-27T05:46:16+00:00\",\n      \"platform\": \"guba\",\n      \"post_type\": 1,\n      \"published_at\": \"2026-12-26T13:55:50+00:00\",\n      \"rank\": 1,\n      \"stock_code\": \"600519\",\n      \"stock_name\": \"贵州茅台\",\n      \"title\": \"美军军舰被拍摄到出现在古巴近海；个人所得税APP，更名了；茅台酒代售制“赛马”规则发布；娃哈哈发布下沙基地复工复产通知丨每经晚参\",\n      \"total_count\": 991096,\n      \"url\": \"https://guba.eastmoney.com/news,600519,1815216982.html\",\n      \"view_count\": 1084\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the forum post. |\n| `results[].title` | The headline or title of the discussion post. |\n| `results[].stock_code` | The ticker symbol or index code representing the forum. |\n| `results[].stock_name` | The official name of the stock or index forum. |\n| `results[].author_name` | The display name of the post author. |\n| `results[].published_at` | The UTC timestamp indicating when the post was first shared. |\n| `results[].last_reply_at` | The UTC timestamp of the most recent response to the post. |\n| `results[].view_count` | The total view count recorded for the post. |\n| `results[].comment_count` | The number of comments attached to the post. |\n| `next_page_token` | A token to pass into page_token on the following call to retrieve the next page. |\n\n## Notes\n\n- Accepts A-share codes (such as 600519), Hong Kong codes (such as hk00700), US codes (such as usNVDA), and index forums (such as zssh000001).\n- The sort parameter accepts 'default' (latest reply), 'newest' (latest post date), or 'hot'.\n- Responses include roughly 80 to 85 results per page; provide next_page_token as page_token on the next call until no token is returned.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/guba/stock-posts",
+  "created_at": "2026-12-27T07:53:26.402Z"
+}

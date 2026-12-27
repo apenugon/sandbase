@@ -1,0 +1,63 @@
+{
+  "name": "iqiyi/video",
+  "display_name": "iQIYI Video Details",
+  "type": "api",
+  "vendor": "iQIYI",
+  "vendor_slug": "iqiyi",
+  "description": "Get metadata, engagement metrics, cast listings, and series context for an iQIYI video using its playback URL.",
+  "tags": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/iqiyi/video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "http://www.iqiyi.com/v_12vxqf0wkkw.html",
+        "description": "Accepts a full iQIYI video playback URL (v_*.html format) for the video action. Series/album pages (a_*.html) and creator profile links are not supported; use the album action with keyword for series discovery."
+      },
+      "scrape_additional_info": {
+        "type": "string",
+        "description": "Controls whether iQIYI search results include additional uploader and engagement information. Pass a JSON boolean; the default is true. Setting it to false disables that extra lookup but does not change the EveryInfra API price."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# iQIYI Video Details API\n\nThis endpoint returns comprehensive video information, including viewer ratings, episode descriptions, cast members, and platform heat metrics. It requires an iQIYI playback URL matching the video page format. An optional flag allows toggling supplementary engagement and uploader lookups.\n\n## Use cases\n\n- Track viewer ratings, heat metrics, and comment counts for specific drama episodes.\n- Extract cast member names and assigned character roles from streaming series.\n- Collect episode synopsis text and parent series titles for media catalogs.\n- Monitor audience reception trends across individual video releases over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/iqiyi/video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"http://www.iqiyi.com/v_12vxqf0wkkw.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Accepts a full iQIYI video playback URL (v_*.html format) for the video action. Series/album pages (a_*.html) and creator profile links are not supported; use the album action with keyword for series discovery. |\n| `scrape_additional_info` | string | No | Controls whether iQIYI search results include additional uploader and engagement information. Pass a JSON boolean; the default is true. Setting it to false disables that extra lookup but does not change the EveryInfra API price. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video\",\n  \"platform\": \"iqiyi\",\n  \"results\": {\n    \"album_episode_count\": 31,\n    \"album_id\": \"1028075804671301\",\n    \"album_title\": \"风与潮\",\n    \"album_url\": \"https://www.iqiyi.com/a_alcou1by21.html\",\n    \"cast\": [\n      {\n        \"name\": \"任嘉伦\",\n        \"role\": \"何贤\"\n      }\n    ],\n    \"category\": \"电视剧\",\n    \"category_id\": 2,\n    \"collect_count\": 0,\n    \"comment_count\": 197987,\n    \"heat_count\": 1659,\n    \"id\": \"4066680038411100\",\n    \"image_url\": \"https://pic2.iqiyipic.com/image/20251204/ef/aa/a_100610350_m_601_m4_579_772.jpg\",\n    \"like_count\": 6149,\n    \"platform\": \"iqiyi\",\n    \"posted_at\": \"2026-12-21T08:13:00+00:00\",\n    \"rating\": 8.2,\n    \"rating_count\": 59642,\n    \"rating_scale\": 10,\n    \"text\": \"《风与潮》首次将镜头聚焦于二战时期“孤岛”澳门波谲云诡的金融、贸易暗战，以爱国商人何贤、马万祺、中共地下党员柯麟兄弟等人物的传奇经历为原型，书写一代青年在颠沛中逆风而战，闯出一片生机的故事，致敬每一个在时代变局中坚守的中国人。\",\n    \"title\": \"风与潮第1集\",\n    \"url\": \"https://www.iqiyi.com/v_12vxqf0wkkw.html\",\n    \"wide_image_url\": \"https://pic2.iqiyipic.com/image/20251204/ef/aa/a_100610350_m_601_m4_480_270.jpg\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the video or episode. |\n| `results.album_title` | The title of the series or collection that contains the video. |\n| `results.cast[].name` | The name of an actor or performer featured in the video. |\n| `results.cast[].role` | The character or part played by the cast member. |\n| `results.heat_count` | The platform popularity index value for the video. |\n| `results.comment_count` | The total number of user comments recorded on the video. |\n| `results.like_count` | The total number of user likes received. |\n| `results.rating` | The average viewer score based on the rating scale. |\n\n## Notes\n\n- Accepts only playback URLs using the v_*.html pattern; album links (a_*.html) and creator profile links are not supported.\n- Engagement metrics, release timestamps, and wide banner image URLs may be omitted on some responses.\n- The scrape_additional_info parameter accepts a boolean flag to include or exclude supplementary uploader and engagement data.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/iqiyi/video",
+  "created_at": "2026-12-27T08:54:16.715Z"
+}

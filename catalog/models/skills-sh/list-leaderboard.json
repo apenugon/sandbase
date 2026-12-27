@@ -1,0 +1,65 @@
+{
+  "name": "skills-sh/list-leaderboard",
+  "display_name": "skills.sh List Leaderboard",
+  "type": "api",
+  "vendor": "skills.sh",
+  "vendor_slug": "skills-sh",
+  "description": "Discovering the most-installed agent skills on skills.sh.",
+  "tags": [
+    "api",
+    "skills-sh",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "skills-sh",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skills-sh/list-leaderboard"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "0-based skills.sh page (default 0). Each page holds 200 skills; use continuation to read a page in limit-sized steps."
+      },
+      "board": {
+        "type": "string",
+        "example": "all-time",
+        "description": "Leaderboard to list. Only all-time works; trending and hot were retired by skills.sh and return invalid_input."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum skills to return (default 20, max 50). A call never crosses a 200-skill page, so the last call on a page can return fewer."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Opaque cursor from a previous list_leaderboard response; it resumes exactly after the last skill returned."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# skills.sh List Leaderboard API\n\nReturns agent skills from the skills.sh all-time leaderboard ranked by total installs. Accepts optional parameters for page number, result limit, continuation cursor, and board selection. Only the \"all-time\" board is supported.\n\n## Use cases\n\n- Identify the most popular agent skills across the skills.sh ecosystem.\n- Monitor total install volume metrics for leading skills over time.\n- Seed a catalog of top-ranked skills for automated discovery workflows.\n- Filter leading skills to check for official verification status.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skills-sh/list-leaderboard\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board` | string | No | Leaderboard to list. Only all-time works; trending and hot were retired by skills.sh and return invalid_input. |\n| `continuation` | string | No | Opaque cursor from a previous list_leaderboard response; it resumes exactly after the last skill returned. |\n| `limit` | number | No | Maximum skills to return (default 20, max 50). A call never crosses a 200-skill page, so the last call on a page can return fewer. |\n| `page` | number | No | 0-based skills.sh page (default 0). Each page holds 200 skills; use continuation to read a page in limit-sized steps. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"board\": \"all-time\",\n  \"continuation\": \"page:0:10\",\n  \"count\": 10,\n  \"has_more\": true,\n  \"items\": [\n    {\n      \"id\": \"vercel-labs/skills/find-skills\",\n      \"installs\": 4926076,\n      \"is_official\": true,\n      \"name\": \"find-skills\",\n      \"skill_id\": \"find-skills\",\n      \"source\": \"vercel-labs/skills\",\n      \"url\": \"https://www.skills.sh/vercel-labs/skills/find-skills\"\n    }\n  ],\n  \"page\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `board` | The name of the leaderboard returned, such as \"all-time\". |\n| `continuation` | Opaque pagination token used to fetch the next set of items within the current page. |\n| `count` | The number of skill records included in the items array. |\n| `has_more` | Boolean indicating whether more skills are available to fetch. |\n| `page` | The 0-based page index, where each full page contains 200 skills. |\n| `items[].id` | The unique identifier of the skill combining the repository source and skill name. |\n| `items[].installs` | The total count of all-time installs for the skill as an integer. |\n| `items[].is_official` | Boolean indicating whether the skill is officially verified, or null if unverified. |\n| `items[].name` | The display name of the skill. |\n| `items[].url` | The direct web URL to the skill's page on skills.sh. |\n\n## Notes\n\n- The board parameter only accepts \"all-time\"; passing \"trending\" or \"hot\" results in an invalid_input error.\n- Results are paginated into 200-skill pages; use the continuation token to step through records up to the maximum limit of 50 per call.\n- Requests do not span across 200-skill boundaries, so calls near the end of a page may return fewer items than requested.\n- To inspect full metadata for a returned skill, pass its identifier to [skills-sh/get-skill](/apis/skills-sh/get-skill).\n- Data comes from skills.sh and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skills-sh/list-leaderboard",
+  "created_at": "2026-12-27T00:37:51.345Z"
+}

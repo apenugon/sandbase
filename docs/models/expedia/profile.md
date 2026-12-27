@@ -1,0 +1,171 @@
+# Expedia Hotel Profile Details API: pricing, parameters and code examples
+
+`expedia/profile` · data API · Expedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/expedia.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=expedia%2Fprofile#inspect)
+
+**Price:** from $0.002084 per run, depending on parameters · **Modes:** sync
+
+Retrieve comprehensive hotel information, star classifications, guest review scores, and physical location data from an Expedia or Hotels.com property URL.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.002084 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.002084)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "expedia/profile", "url": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('expedia/profile', {'url': 'https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("expedia/profile", {
+  "url": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "expedia/profile", sandbase.Params{
+	"url": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information",
+})
+```
+
+Same call via the path form: `POST /v1/api/expedia/profile` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `url` | string | yes | Accepts a single hotel page URL from Expedia or compatible Hotels.com links to fetch property profiles or reviews. It does not accept search result pages. Car rental queries must pass full search URLs via the keyword…  |
+
+## Details
+
+This endpoint extracts detailed property profiles from Expedia and compatible Hotels.com hotel pages. It accepts a specific hotel link and outputs structured data including guest ratings, street addresses, geographic coordinates, and review highlights. Search result URLs are not supported.
+
+### Use cases
+
+- Verify hotel star ratings and guest scores for hospitality research.
+- Extract standardized property addresses and coordinates for mapping tools.
+- Analyze category review ratings such as cleanliness and service quality.
+- Collect spoken staff languages and guest feedback summaries for travel planning tools.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/expedia/profile" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | Yes | Accepts a single hotel page URL from Expedia or compatible Hotels.com links to fetch property profiles or reviews. It does not accept search result pages. Car rental queries must pass full search URLs via the keyword parameter instead. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "profile",
+  "platform": "expedia",
+  "results": {
+    "address": {
+      "city": "Tokyo",
+      "country": "JPN",
+      "postal_code": "163-1055",
+      "region": "Tokyo-to",
+      "street": "3-7-1-2 Nishi Shinjuku"
+    },
+    "category_ratings": [
+      {
+        "label": "Cleanliness",
+        "percent": 98
+      }
+    ],
+    "hotel_id": "969939",
+    "hotel_name": "Park Hyatt Tokyo",
+    "hotel_url": "https://www.expedia.com/Tokyo-Hotels-Park-Hyatt-Tokyo.h969939.Hotel-Information",
+    "languages": [
+      "Chinese (Mandarin), Dutch, English, French, German, Hindi, Japanese, Korean, Portuguese, Russian, Spanish, Ukrainian"
+    ],
+    "latitude": 35.685197,
+    "longitude": 139.69013,
+    "platform": "expedia",
+    "property_type": "Hotel",
+    "provider": "expedia",
+    "rating": 9.6,
+    "rating_label": "Exceptional",
+    "rating_scale": 10,
+    "review_count": 944,
+    "review_summary": [
+      {
+        "category": "What guests liked",
+        "mentions": 8,
+        "text": "Breakfast was a highlight with a huge selection of food items and exceptional service."
+      }
+    ],
+    "star_rating": 5
+  }
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results.hotel_id` | The unique identifier assigned to the hotel by Expedia. |
+| `results.hotel_name` | The official name of the accommodation. |
+| `results.address.street` | The street address of the property location. |
+| `results.rating` | The overall guest review score on the property profile. |
+| `results.star_rating` | The official star rating classification of the accommodation. |
+| `results.category_ratings[].label` | The specific feature evaluated by guests, such as cleanliness or staff service. |
+| `results.category_ratings[].percent` | The satisfaction score percentage for the corresponding evaluation category. |
+| `results.review_summary[].text` | A summary excerpt highlighting recurring guest feedback themes. |
+
+### Notes
+
+- The url input accepts direct property profile links from Expedia or Hotels.com, not search results pages.
+- Geographic coordinates are returned as decimal latitude and longitude numbers.
+- Languages spoken at the property are provided within a string array.
+
+### Pricing
+
+$0.002084 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/expedia/profile.json`](../../../catalog/models/expedia/profile.json) · Store page: https://www.sandbase.ai/model/expedia/profile

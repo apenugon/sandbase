@@ -1,0 +1,152 @@
+# Mastodon Poll Results API: pricing, parameters and code examples
+
+`mastodon/poll-detail` · data API · Mastodon · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/mastodon.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=mastodon%2Fpoll-detail#inspect)
+
+**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+
+Get voting tallies, option breakdowns, voter counts, and expiration data for a specific Mastodon poll using its poll ID.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.001 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.001)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "mastodon/poll-detail", "poll_id": "1872340"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('mastodon/poll-detail', {'poll_id': '1872340'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("mastodon/poll-detail", {
+  "poll_id": "1872340"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "mastodon/poll-detail", sandbase.Params{
+	"poll_id": "1872340",
+})
+```
+
+Same call via the path form: `POST /v1/api/mastodon/poll-detail` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `poll_id` | string | yes | Numeric poll ID, such as 1872340, from poll.id in post_detail.  |
+| `instance` | string |  | Mastodon server the poll was read from, such as mastodon.social (default). Poll IDs differ between servers.  |
+
+## Details
+
+This endpoint returns detailed voting statistics for a Mastodon poll, including counts for each individual choice, total voters, and expiration time. It requires a poll ID and an optional instance domain name. If omitted, the instance defaults to mastodon.social.
+
+### Use cases
+
+- Track vote distribution changes on active public surveys across Mastodon communities.
+- Archive final voting counts and choice tallies after a poll has expired.
+- Display real-time community survey results inside external dashboards.
+- Analyze audience participation and voter engagement rates on specific topics.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/mastodon/poll-detail" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"poll_id": "1872340"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `poll_id` | string | Yes | Numeric poll ID, such as 1872340, from poll.id in post_detail. |
+| `instance` | string | No | Mastodon server the poll was read from, such as mastodon.social (default). Poll IDs differ between servers. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "poll_detail",
+  "platform": "mastodon",
+  "results": {
+    "expires_at": "2026-12-23T03:06:31+00:00",
+    "id": "1872340",
+    "instance": "mastodon.social",
+    "is_expired": true,
+    "is_multiple": false,
+    "options": [
+      {
+        "title": "Microsoft",
+        "vote_count": 677
+      }
+    ],
+    "platform": "mastodon",
+    "vote_count": 4737,
+    "voter_count": 4737
+  }
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results.id` | The numeric identifier of the poll. |
+| `results.instance` | The Mastodon server domain where the poll is hosted. |
+| `results.expires_at` | The ISO 8601 timestamp indicating when voting closes. |
+| `results.is_expired` | Whether the poll has ended and no longer accepts votes. |
+| `results.is_multiple` | Whether voters can choose multiple options instead of a single choice. |
+| `results.options[].title` | The text label for a poll choice. |
+| `results.options[].vote_count` | The number of votes cast for this specific option. |
+| `results.vote_count` | The total number of votes submitted across all options. |
+| `results.voter_count` | The total count of unique users who participated in the poll. |
+
+### Notes
+
+- The poll_id parameter must be a numeric string obtained from a post detail lookup.
+- Poll IDs are unique to their specific server, so provide the matching instance parameter if the poll is not on mastodon.social.
+- The instance parameter defaults to mastodon.social when not specified.
+
+### Pricing
+
+$0.001 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/mastodon/poll-detail.json`](../../../catalog/models/mastodon/poll-detail.json) · Store page: https://www.sandbase.ai/model/mastodon/poll-detail

@@ -1,0 +1,79 @@
+{
+  "name": "reddit/search-comments",
+  "display_name": "Reddit Comment Search by Keyword",
+  "type": "api",
+  "vendor": "Reddit",
+  "vendor_slug": "reddit",
+  "description": "Search Reddit comments across all subreddits by keyword and retrieve comment text, author, score, and associated post details. Input a search query and an optional pagination cursor.",
+  "tags": [
+    "api",
+    "reddit",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "reddit",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reddit/search-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "coffee",
+        "description": "Words to search for in comments, e.g. \"coffee\"."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00282
+  },
+  "readme": "# Reddit Comment Search by Keyword API\n\nThis API searches Reddit comments matching a given keyword query across all subreddits. It returns comment bodies, authors, scores, timestamps, and details about the parent post including title and URL. You provide a search string and can supply a cursor to paginate through subsequent result pages.\n\n## Use cases\n\n- Monitor brand mentions and sentiment in public Reddit discussions.\n- Track community feedback on specific product categories or topics over time.\n- Identify influential commenters discussing niche subjects across multiple subreddits.\n- Aggregate public opinions and quotes for academic or market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reddit/search-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"coffee\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Words to search for in comments, e.g. \"coffee\". |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"comments\": [\n      {\n        \"author\": \"B0Ooyaz\",\n        \"body\": \"This guy manages a coffee shop nearby that didn't get its milk delivery on Christmas eve, and needs to keep lattes on the menu.\",\n        \"createdUtc\": 1798139555,\n        \"id\": \"19umbi3tjwdb8\",\n        \"postId\": \"1ysshuo\",\n        \"postTitle\": \"Man purchasing two full shopping carts of milk in Christmas Eve\",\n        \"postUrl\": \"https://www.reddit.com/r/mildlyinteresting/comments/1ysshuo/man_purchasing_two_full_shopping_carts_of_milk_in/\",\n        \"score\": 28141,\n        \"subreddit\": \"mildlyinteresting\",\n        \"url\": \"https://www.reddit.com/r/mildlyinteresting/comments/1ysshuo/man_purchasing_two_full_shopping_carts_of_milk_in/19umbi3tjwdb8/\"\n      }\n    ],\n    \"nextCursor\": \"cur_-HtUz5dK9VuKTLo-0kPaYQ\"\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether matching comments were discovered for the query. |\n| `data.comments[].id` | Unique identifier of the Reddit comment. |\n| `data.comments[].author` | Username of the account that posted the comment. |\n| `data.comments[].body` | Full plain text content of the comment. |\n| `data.comments[].score` | Net upvote score of the comment. |\n| `data.comments[].createdUtc` | Unix timestamp in seconds when the comment was posted. |\n| `data.comments[].subreddit` | Name of the subreddit where the comment was posted. |\n| `data.comments[].postId` | Identifier of the submission thread that contains the comment. |\n| `data.comments[].postTitle` | Title of the submission thread containing the comment. |\n| `data.nextCursor` | Opaque cursor token used to request the next page of search results. |\n\n## Notes\n\n- Omit the cursor parameter on the initial request to fetch the first page of results.\n- Pass the nextCursor value into the cursor parameter to navigate to subsequent pages.\n- The found field indicates true when results match the provided query.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00282 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reddit/search-comments",
+  "created_at": "2026-12-27T04:32:48.179Z"
+}

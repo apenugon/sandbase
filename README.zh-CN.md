@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <!-- counts:zh --><b>3,900+ 个模型和 API</b> · 850+ 个 AI 模型 · 3,000+ 个数据 API，来自 250+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
+  <!-- counts:zh --><b>4,500+ 个模型和 API</b> · 850+ 个 AI 模型 · 3,700+ 个数据 API，来自 350+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@ python3 examples/python/import_catalog.py --show exa/search
 
 ## 一次调用，拥有你的个人 Agent
 
-创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->3,900+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
+创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->4,500+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -82,7 +82,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 
 | | 你的 Agent 得到什么 | 价格 |
 |---|---|---|
-| 🧰 **工具箱** | <!-- n:total -->3,900+<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->250+<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
+| 🧰 **工具箱** | <!-- n:total -->4,500+<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->350+<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
 | 📦 **工作环境** | 隔离沙箱，可以运行代码、执行命令、读写文件，兼容 E2B SDK | **免费** |
 | 🤖 **任务** | 基于 OpenAgentCore 运行时的 Session、HTTP Service、定时任务，通过 OpenAI Agents API 调用 | **免费** |
 
@@ -139,13 +139,13 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 | | 数量 | 包括 |
 |---|---|---|
 | **AI 模型** | 850+ | LLM 100+、视频 300+、图像 250+、音频 150+：Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, MiniMax, OpenAI 等 |
-| 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
-| 搜索、SEO 与网页数据 | 300+ | DataForSEO, Ahrefs, Google, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, Similarweb 等 |
-| 电商、应用与点评 | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao 等 |
+| 社媒与内容 | 1,300+ | Douyin, TikTok, Instagram, Bilibili, Xiaohongshu, Weibo, YouTube, Zhihu, Kuaishou, LinkedIn 等 |
+| 搜索、SEO 与网页数据 | 350+ | DataForSEO, Ahrefs, Google, Firecrawl, Semrush, Naver, Baidu, Brave, Unsplash, Bing 等 |
+| 电商、应用与点评 | 300+ | Alibaba.com, 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, Etsy, GetApp, Steam 等 |
 | 金融、加密与市场 | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Eastmoney, SECForm4, X-Rates 等 |
 | 公司、人物与招聘 | 100+ | SEC EDGAR, Tendata, Web3.career, Akta, Apollo, Levels.fyi, Glassdoor, Y Combinator, Wellfound, Crunchbase 等 |
 | 出行、本地生活与天气 | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp 等 |
-| 更多 | 750+ | Particle, Influencers.club, ScrapeCreators, Fiscal.ai, FDA, ESPN, Companies House, Upspring, US Census Bureau, Hyperliquid 等 |
+| 更多 | 1,200+ | Particle, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, Mastodon, Zhuanzhuan 等 |
 <!-- /inside:zh -->
 
 每个模型和 API 都有一页文档，写明 schema、价格，并附四种语言的示例。完整列表见[全部模型和 API](docs/INDEX.md)，也可以[按平台浏览](docs/platforms/README.md)：[抖音](docs/platforms/douyin.md) · [小红书](docs/platforms/xiaohongshu.md) · [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [微博](docs/platforms/weibo.md) · [知乎](docs/platforms/zhihu.md) · [B 站](docs/platforms/bilibili.md) · [OpenAI](docs/platforms/openai.md) · [可灵](docs/platforms/kwaivgi.md)

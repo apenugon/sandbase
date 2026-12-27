@@ -1,0 +1,59 @@
+{
+  "name": "product-hunt/profile",
+  "display_name": "Product Hunt Product Details",
+  "type": "api",
+  "vendor": "Product Hunt",
+  "vendor_slug": "product-hunt",
+  "description": "Get profile metadata, launch details, and community ratings for a Product Hunt listing using its page URL.",
+  "tags": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-hunt/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.producthunt.com/products/claude",
+        "description": "Specifies the full Product Hunt target URL in /posts/SLUG or /products/SLUG format. The profile action reads overall product details, comments fetch discussion threads on launches, and reviews retrieve star-rating entries. Launch discussion threads and product reviews represent distinct dataset entities."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004167)",
+    "formula_variables": [],
+    "reference_price": 0.004167,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004167
+      }
+    ]
+  },
+  "readme": "# Product Hunt Product Details API\n\nThis endpoint returns profile details for tools and products listed on Product Hunt. Provide a target product or post URL to retrieve metadata including descriptions, review scores, follower counts, and launch dates. It provides structured access to public product metrics and contact information.\n\n## Use cases\n\n- Track average review scores and review counts for competitor benchmarking.\n- Collect official website links and support emails for lead discovery.\n- Extract category topic tags to analyze market segment classifications.\n- Monitor follower growth and top product designations to measure audience traction.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-hunt/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.producthunt.com/products/claude\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the full Product Hunt target URL in /posts/SLUG or /products/SLUG format. The profile action reads overall product details, comments fetch discussion threads on launches, and reviews retrieve star-rating entries. Launch discussion threads and product reviews represent distinct dataset entities. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"producthunt\",\n  \"results\": {\n    \"comment_count\": 3,\n    \"contact_email\": \"support@anthropic.com\",\n    \"contact_website\": \"https://claude.com\",\n    \"description\": \"We're an AI research company that builds reliable, interpretable, and steerable AI systems. Our first product is Claude, an AI assistant for tasks at any scale.\",\n    \"emails\": [\n      \"support@anthropic.com\"\n    ],\n    \"follower_count\": 117841,\n    \"id\": \"576351\",\n    \"is_top_product\": true,\n    \"latest_launch_at\": \"2026-12-23T00:01:00-08:00\",\n    \"latest_launch_name\": \"Claude 3D Builds\",\n    \"name\": \"Claude by Anthropic\",\n    \"platform\": \"producthunt\",\n    \"rating\": 4.97,\n    \"rating_scale\": 5,\n    \"review_count\": 1186,\n    \"slug\": \"claude\",\n    \"tagline\": \"A family of foundational AI models\",\n    \"topics\": [\n      \"LLMs\"\n    ],\n    \"url\": \"https://www.producthunt.com/products/claude\",\n    \"website\": \"https://claude.com/product/claude-duet\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Official name of the product. |\n| `results.tagline` | Brief summary phrase describing the product. |\n| `results.description` | Full text description of the product and its functionality. |\n| `results.rating` | Average user rating score. |\n| `results.review_count` | Total count of user reviews submitted for the listing. |\n| `results.follower_count` | Number of platform users following the product. |\n| `results.latest_launch_at` | ISO 8601 timestamp representing the most recent launch date and time. |\n| `results.topics[]` | Category and topic labels assigned to the product. |\n| `results.website` | External destination URL for the product. |\n\n## Notes\n\n- The url parameter requires a full Product Hunt URL ending with /products/SLUG or /posts/SLUG.\n- Lists such as emails and topics return empty arrays if no relevant records exist.\n- Launch discussion threads and star ratings are separate entities from profile summary details.\n\n## Pricing\n\n$0.004167 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-hunt/profile",
+  "created_at": "2026-12-27T08:34:45.168Z"
+}

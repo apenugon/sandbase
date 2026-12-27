@@ -1,0 +1,59 @@
+{
+  "name": "tokopedia/product-detail",
+  "display_name": "Tokopedia Product Details",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "Look up full product data from a Tokopedia product URL, including pricing, description text, stock, review metrics, and shop information.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.tokopedia.com/ky-fast-indonesia/ky-x55-earphone-tidur-suara-stereo-level-hifi-tahan-air-ipx5-mikrofon-internal-enc-noise-reduction-layar-digital-cerdas-kontrol-sentuh-untuk-iphone-dan-android-1731477216369411872",
+        "description": "A Tokopedia product link, the url on search and store rows. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Tokopedia Product Details API\n\nRetrieve detailed information for any Tokopedia product listing using its item link. The response includes titles, media assets, full specifications, inventory levels, ratings, and seller attributes.\n\n## Use cases\n\n- Track inventory quantities and current promotional prices for competitor merchandise.\n- Extract complete product descriptions and specification tables to audit listing quality.\n- Monitor buyer ratings, review volumes, and historical sales performance over time.\n- Verify store badges and merchant tiers associated with specific marketplace listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.tokopedia.com/ky-fast-indonesia/ky-x55-earphone-tidur-suara-stereo-level-hifi-tahan-air-ipx5-mikrofon-internal-enc-noise-reduction-layar-digital-cerdas-kontrol-sentuh-untuk-iphone-dan-android-1731477216369411872\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Tokopedia product link, the url on search and store rows. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"tokopedia\",\n  \"results\": {\n    \"category_id\": \"565\",\n    \"category_ids\": [\n      \"578\"\n    ],\n    \"category_name\": \"Earphone\",\n    \"category_names\": [\n      \"Audio, Kamera & Elektronik Lainnya\"\n    ],\n    \"collected_at\": \"2026-12-27T08:45:41+00:00\",\n    \"condition_label\": \"NEW\",\n    \"currency\": \"IDR\",\n    \"discount_percent\": 74,\n    \"id\": \"100520424370\",\n    \"image_url\": \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/57eb485662474a34b7b05f1028fb16f3~tplv-aphluv4xwc-resize-jpeg:700:0.jpeg?lk3s=0ccea5...\",\n    \"image_urls\": [\n      \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/57eb485662474a34b7b05f1028fb16f3~tplv-aphluv4xwc-resize-jpeg:700:0.jpeg?lk3s=0ccea5...\"\n    ],\n    \"is_cod\": true,\n    \"is_in_stock\": true,\n    \"is_official\": false,\n    \"is_power_merchant\": true,\n    \"is_preorder\": false,\n    \"listed_at\": \"2025-05-21T13:06:32+00:00\",\n    \"max_order\": 4062,\n    \"min_order\": 1,\n    \"original_price\": 139000,\n    \"platform\": \"tokopedia\",\n    \"price\": 36800,\n    \"product_key\": \"ky-x55-earphone-tidur-suara-stereo-level-hifi-tahan-air-ipx5-mikrofon-internal-enc-noise-reduction-layar-digital-cerdas-kontrol-sentuh-untuk-iphone-dan-andro...\",\n    \"rating_score\": 4.7,\n    \"review_count\": 101104,\n    \"sales_count\": 738984,\n    \"sales_count_label\": \"738,9 rb\",\n    \"shop_domain\": \"ky-fast-indonesia\",\n    \"shop_id\": \"7496156860489960224\",\n    \"shop_name\": \"KY FAST INDONESIA\",\n    \"shop_url\": \"https://www.tokopedia.com/ky-fast-indonesia\",\n    \"specs\": [\n      {\n        \"name\": \"Kondisi\",\n        \"value\": \"Baru\"\n      }\n    ],\n    \"stock_count\": 4062,\n    \"text\": \"DAFTAR PRODUKAnda akan mendapatkan barang-barang berikut:\\n\\nX55 Earphone Tidur x 1.\\nManual x 1.\\nKabel USB-C x 1.\\nParameter Produk Earphone Tidur X55\\n2 Gratis:...\",\n    \"title\": \"KY X55 Earphone Tidur Suara Stereo Level HiFi, Tahan Air iPX5, Mikrofon Internal, ENC Noise Reduction Layar Digital Cerdas Kontrol Sentuh untuk iPhone dan An...\",\n    \"url\": \"https://www.tokopedia.com/ky-fast-indonesia/ky-x55-earphone-tidur-suara-stereo-level-hifi-tahan-air-ipx5-mikrofon-internal-enc-noise-reduction-layar-digital-...\",\n    \"variant_labels\": [\n      \"warna: Dril\"\n    ],\n    \"weight_kg\": 0.044\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique product identifier assigned by Tokopedia. |\n| `results.title` | Full display name of the item listing. |\n| `results.price` | Current selling price in the store currency. |\n| `results.original_price` | List price prior to discounts. |\n| `results.stock_count` | Number of units currently available in stock. |\n| `results.rating_score` | Average customer review rating on a five-point scale. |\n| `results.image_urls[]` | Direct URLs for all product listing images. |\n| `results.specs[].name` | Attribute name listed in the product specifications table. |\n| `results.shop_name` | Display name of the store offering the product. |\n\n## Notes\n\n- The url parameter requires a full Tokopedia product page URL as found in search or category results.\n- Links with unexpected formats are rejected prior to execution.\n- Specs and variant arrays reflect the specific configuration options exposed by the seller.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/product-detail",
+  "created_at": "2026-12-27T08:11:45.79Z"
+}

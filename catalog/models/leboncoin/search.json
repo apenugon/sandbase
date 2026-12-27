@@ -1,0 +1,114 @@
+{
+  "name": "leboncoin/search",
+  "display_name": "Leboncoin Search",
+  "type": "api",
+  "vendor": "Leboncoin",
+  "vendor_slug": "leboncoin",
+  "description": "Finding second-hand goods, used cars, homes to buy or rent, commercial premises or businesses for sale in France, comparing asking prices, or following new listings (sort newest).",
+  "tags": [
+    "api",
+    "leboncoin",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "leboncoin",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/leboncoin/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "city": {
+        "type": "string",
+        "example": "Lyon",
+        "description": "One town by its exact French name with accents, e.g. Lyon or Saint-Étienne; add zipcode for one district. No postcode here."
+      },
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based, 35 results per page; pages past 19 are refused by the site, so narrow the filters to go further."
+      },
+      "sort": {
+        "type": "string",
+        "example": "relevance",
+        "description": "Default relevance. newest sorts by refreshed_at; the promoted results the site puts first do not follow the sort."
+      },
+      "query": {
+        "type": "string",
+        "example": "vélo électrique",
+        "description": "Keywords as typed into the site's search box, in French, e.g. vélo électrique. Put place, price and category in their own fields."
+      },
+      "zipcode": {
+        "type": "string",
+        "description": "Five-digit postcode, alone or with city, e.g. \"69003\". Pattern: ^[0-9]{5}$."
+      },
+      "latitude": {
+        "type": "number",
+        "example": 10,
+        "description": "Centre of a radius search; needs longitude and radius_km."
+      },
+      "longitude": {
+        "type": "number",
+        "example": 10,
+        "description": "Centre of a radius search, e.g. 4.84."
+      },
+      "max_price": {
+        "type": "number",
+        "example": 10,
+        "description": "Euros, inclusive; monthly rent for rentals."
+      },
+      "min_price": {
+        "type": "number",
+        "example": 10,
+        "description": "Euros, inclusive; monthly rent for rentals."
+      },
+      "radius_km": {
+        "type": "number",
+        "example": 10,
+        "description": "Radius around latitude and longitude, in kilometres."
+      },
+      "region_id": {
+        "type": "number",
+        "example": 10,
+        "description": "One region (the site keeps the pre-2016 regions): 1 Alsace, 2 Aquitaine, 3 Auvergne, 4 Basse-Normandie, 5 Bourgogne, 6 Bretagne, 7 Centre, 8 Champagne-Ardenne, 9 Corse, 10 Franche-Comté, 11 Haute-Normandie, 12 Ile-de-France, 13 Languedoc-Roussillon, 14 Limousin, 15 Lorraine, 16 Midi-Pyrénées, 17 Nord-Pas-de-Calais, 18 Pays de la Loire, 19 Picardie, 20 Poitou-Charentes, 21 Provence-Alpes-Côte d'Azur, 22 Rhône-Alpes, 23 Guadeloupe, 24 Martinique, 25 Guyane, 26 Réunion."
+      },
+      "department": {
+        "type": "string",
+        "description": "One mainland department number, 01 to 95, e.g. \"69\" for Rhône. For Corsica and overseas use region_id."
+      },
+      "category_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Vehicles: 2 Voitures, 3 Motos, 4 Caravaning, 5 Utilitaires, 6 Équipement auto, 44 Équipement moto, 7 Nautisme, 106 Poids lourds, 105 Tracteurs. Property: 8 Immobilier (all), 9 Ventes immobilières, 10 Locations, 11 Colocations, 13 Bureaux & Commerces (commercial premises and businesses, to rent or for sale), 12 Locations saisonnières. Electronics: 14 Électronique (all), 15 Ordinateurs, 83 Accessoires informatique, 16 Photo, audio & vidéo, 17 Téléphones & Objets connectés, 82 Tablettes & Liseuses, 43 Consoles, 84 Jeux vidéo. Home: 18 Maison & Jardin (all), 19 Ameublement, 20 Électroménager, 39 Décoration, 21 Bricolage, 52 Jardin & Plantes. Fashion: 72 Mode (all), 22 Vêtements, 53 Chaussures, 47 Accessoires & Bagagerie, 42 Montres & Bijoux. Family: 79 Famille (all), 23 Équipement bébé, 80 Mobilier enfant. Leisure: 24 Loisirs (all), 55 Vélos, 85 Équipements vélos, 29 Sport & Plein air, 27 Livres, 26 CD - Musique, 30 Instruments de musique, 40 Collection, 89 Antiquités, 41 Jeux & Jouets, 48 Vins & Gastronomie. Other: 28 Animaux, 33 Offres d'emploi, 56 Matériel professionnel (all), 57 Matériel agricole, 31 Services (all), 38 Autres. A result's category_id also works."
+      },
+      "seller_type": {
+        "type": "string",
+        "example": "private",
+        "description": "Keep only private sellers or only businesses."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.004)",
+    "formula_variables": [],
+    "reference_price": 0.004
+  },
+  "readme": "# Leboncoin Search API\n\nThis API searches active classified listings on Leboncoin across France and returns 35 results per page, including titles, prices, categories, locations, seller types, attributes, and image URLs. Every request requires at least a text query, a category ID, or a location parameter. Only one type of location filter can be applied per search.\n\n## Use cases\n\n- Track newly posted used vehicles, electronics, or furniture by sorting results by newest.\n- Monitor asking prices and square footage for residential or commercial real estate in specific French municipalities.\n- Source inventory from private sellers within a defined kilometer radius around specific coordinates.\n- Aggregate market price benchmarks for second-hand items within a specific category and price range.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/leboncoin/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city\": \"Lyon\", \"query\": \"vélo électrique\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | number | No | Vehicles: 2 Voitures, 3 Motos, 4 Caravaning, 5 Utilitaires, 6 Équipement auto, 44 Équipement moto, 7 Nautisme, 106 Poids lourds, 105 Tracteurs. Property: 8 Immobilier (all), 9 Ventes immobilières, 10 Locations, 11 Colocations, 13 Bureaux & Commerces (commercial premises and businesses, to rent or for sale), 12 Locations saisonnières. Electronics: 14 Électronique (all), 15 Ordinateurs, 83 Accessoires informatique, 16 Photo, audio & vidéo, 17 Téléphones & Objets connectés, 82 Tablettes & Liseuses, 43 Consoles, 84 Jeux vidéo. Home: 18 Maison & Jardin (all), 19 Ameublement, 20 Électroménager, 39 Décoration, 21 Bricolage, 52 Jardin & Plantes. Fashion: 72 Mode (all), 22 Vêtements, 53 Chaussures, 47 Accessoires & Bagagerie, 42 Montres & Bijoux. Family: 79 Famille (all), 23 Équipement bébé, 80 Mobilier enfant. Leisure: 24 Loisirs (all), 55 Vélos, 85 Équipements vélos, 29 Sport & Plein air, 27 Livres, 26 CD - Musique, 30 Instruments de musique, 40 Collection, 89 Antiquités, 41 Jeux & Jouets, 48 Vins & Gastronomie. Other: 28 Animaux, 33 Offres d'emploi, 56 Matériel professionnel (all), 57 Matériel agricole, 31 Services (all), 38 Autres. A result's category_id also works. |\n| `city` | string | No | One town by its exact French name with accents, e.g. Lyon or Saint-Étienne; add zipcode for one district. No postcode here. |\n| `department` | string | No | One mainland department number, 01 to 95, e.g. \"69\" for Rhône. For Corsica and overseas use region_id. |\n| `latitude` | number | No | Centre of a radius search; needs longitude and radius_km. |\n| `longitude` | number | No | Centre of a radius search, e.g. 4.84. |\n| `max_price` | number | No | Euros, inclusive; monthly rent for rentals. |\n| `min_price` | number | No | Euros, inclusive; monthly rent for rentals. |\n| `page` | number | No | 1-based, 35 results per page; pages past 19 are refused by the site, so narrow the filters to go further. |\n| `query` | string | No | Keywords as typed into the site's search box, in French, e.g. vélo électrique. Put place, price and category in their own fields. |\n| `radius_km` | number | No | Radius around latitude and longitude, in kilometres. |\n| `region_id` | number | No | One region (the site keeps the pre-2016 regions): 1 Alsace, 2 Aquitaine, 3 Auvergne, 4 Basse-Normandie, 5 Bourgogne, 6 Bretagne, 7 Centre, 8 Champagne-Ardenne, 9 Corse, 10 Franche-Comté, 11 Haute-Normandie, 12 Ile-de-France, 13 Languedoc-Roussillon, 14 Limousin, 15 Lorraine, 16 Midi-Pyrénées, 17 Nord-Pas-de-Calais, 18 Pays de la Loire, 19 Picardie, 20 Poitou-Charentes, 21 Provence-Alpes-Côte d'Azur, 22 Rhône-Alpes, 23 Guadeloupe, 24 Martinique, 25 Guyane, 26 Réunion. |\n| `seller_type` | string | No | Keep only private sellers or only businesses. |\n| `sort` | string | No | Default relevance. newest sorts by refreshed_at; the promoted results the site puts first do not follow the sort. |\n| `zipcode` | string | No | Five-digit postcode, alone or with city, e.g. \"69003\". Pattern: ^[0-9]{5}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 35,\n  \"currency\": \"EUR\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333092623,\n  \"page\": 1,\n  \"page_count\": 19,\n  \"page_size\": 35,\n  \"query\": \"vélo électrique\",\n  \"results\": [\n    {\n      \"attributes\": [\n        {\n          \"key\": \"type_real_estate_sale\",\n          \"name\": \"Type de vente\",\n          \"value\": \"Ancien\"\n        }\n      ],\n      \"category\": \"Ventes immobilières\",\n      \"category_id\": 9,\n      \"listing_id\": 3317921179,\n      \"location\": {\n        \"city\": \"Lyon\",\n        \"department\": \"Rhône\",\n        \"department_id\": \"69\",\n        \"district\": \"Villette\",\n        \"region\": \"Rhône-Alpes\",\n        \"region_id\": \"22\",\n        \"zipcode\": \"69003\"\n      },\n      \"photos\": [\n        \"https://img.leboncoin.fr/api/v1/lbcpb1/images/a2/ab/5a/a2ab5ab09bef75d0b4c7a9327a60e03870be712c.jpg?rule=ad-large\"\n      ],\n      \"price_eur\": 329000,\n      \"promoted\": true,\n      \"published_at\": \"2026-11-26 02:03:27\",\n      \"refreshed_at\": \"2026-12-26 11:53:54\",\n      \"seller_name\": \"MATHIEU GUERIN IMMOBILIER\",\n      \"seller_type\": \"pro\",\n      \"title\": \"Appartement 3 pièces 66 m²\",\n      \"transaction_status\": null,\n      \"url\": \"https://www.leboncoin.fr/ad/ventes_immobilieres/3317921179\"\n    }\n  ],\n  \"total_count\": 1377\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].listing_id` | Unique numerical identifier for the listing on Leboncoin. |\n| `results[].title` | Headline of the listing as entered by the seller. |\n| `results[].price_eur` | Asking price in euros (EUR), representing the total sale price or monthly rent. |\n| `results[].seller_type` | Type of seller posting the ad, typically \"private\" for individuals or \"pro\" for registered businesses. |\n| `results[].location.zipcode` | Five-digit French postal code corresponding to the listing location. |\n| `results[].published_at` | Timestamp of original publication in \"YYYY-MM-DD HH:MM:SS\" format. |\n| `results[].refreshed_at` | Timestamp when the listing was last updated or refreshed in \"YYYY-MM-DD HH:MM:SS\" format. |\n| `results[].attributes[].value` | Human-readable value of a structured product or property attribute, such as surface area or bike type. |\n| `results[].photos[]` | Direct URL to an image uploaded by the seller for the listing. |\n| `total_count` | Total number of active listings matching the search criteria. |\n\n## Notes\n\n- Pagination is 1-based and restricted to a maximum of 19 pages (665 listings); apply tighter price ranges or categories to access listings beyond this ceiling.\n- Requests must provide at least one filter (`query`, `category_id`, or a location) and must not mix multiple location types (`city`, `department`, `region_id`, `zipcode`, or coordinate radius).\n- Unsupported or misconfigured filters return an error response rather than broadening the query.\n- Full listing descriptions are not included in search results and must be retrieved using [leboncoin/listing](/apis/leboncoin/listing).\n- Data comes from Leboncoin and is returned as the source publishes it.\n\n## Pricing\n\n$0.004 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/leboncoin/search",
+  "created_at": "2026-12-27T00:30:45.64Z"
+}

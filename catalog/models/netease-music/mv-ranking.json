@@ -1,0 +1,60 @@
+{
+  "name": "netease-music/mv-ranking",
+  "display_name": "NetEase Cloud Music Video Chart",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List ranked music videos from NetEase Cloud Music for all regions or a specific territory. Accepts an area filter and returns rankings, play counts, and heat scores.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/mv-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "area": {
+        "type": "string",
+        "description": "Which chart: all (default), mainland, hk_tw (Hong Kong and Taiwan), western, japanese or korean."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Video Chart API\n\nRetrieve ranked music videos from NetEase Cloud Music across up to two pages of results. The endpoint accepts an optional geographical area filter such as mainland China, Hong Kong and Taiwan, western regions, Japan, or Korea. Responses include current ranking, prior ranking, artist identifiers, total play count, and heat scores.\n\n## Use cases\n\n- Track trending music videos and chart position movements across East Asian and Western music markets.\n- Monitor view counts and heat scores for new video releases by specific artists.\n- Aggregate regional music video popularity data into external reporting dashboards.\n- Identify rising artists on NetEase Cloud Music to guide catalog and playlist curation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/mv-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area` | string | No | Which chart: all (default), mainland, hk_tw (Hong Kong and Taiwan), western, japanese or korean. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"mv_ranking\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.SPkyxpQ5_T1qrBUpP7BK--drRqF0lJKY7ZN9SlXjSuPXUls1LXxc9GlN-HMkqg_JUtE3E8AcVMB_3V0UMaTcf7tDFWyHwX43rzqdDNebXxYY_DddvAzP4Rt6R5DzKABl0yzwcChuzaIViNTzH212-bXjR...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"artist_id\": \"30471229\",\n      \"artist_name\": \"宋雨琦\",\n      \"collected_at\": \"2026-12-27T09:05:26+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/RkT_yCw3iIRN0VkRh4W5rQ==/109951174513141379.jpg\",\n      \"heat_score\": 18,\n      \"id\": \"234837589\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 8075,\n      \"previous_rank\": 1,\n      \"rank\": 1,\n      \"title\": \"燕尾蝶(女也 2 Herstory 2 with Mayday)\",\n      \"url\": \"https://music.163.com/#/mv?id=234837589\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Current position of the music video on the chart. |\n| `results[].previous_rank` | Prior position of the music video on the chart. |\n| `results[].title` | Title of the music video. |\n| `results[].artist_name` | Name of the performing artist. |\n| `results[].artist_id` | Platform identifier for the artist. |\n| `results[].heat_score` | Calculated popularity score for the video on the platform. |\n| `results[].play_count` | Total recorded views for the video. |\n| `results[].url` | Direct link to the music video on NetEase Cloud Music. |\n| `next_page_token` | Token to pass as page_token in the next request to fetch the second page. |\n| `pagination.has_more` | Boolean indicating whether further results exist. |\n\n## Notes\n\n- The chart yields up to 50 videos spread across a maximum of two pages.\n- Accepted values for area are all, mainland, hk_tw, western, japanese, and korean.\n- Omit page_token for the first request, and pass next_page_token as page_token with the same area filter for the second page.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/mv-ranking",
+  "created_at": "2026-12-27T08:59:55.103Z"
+}

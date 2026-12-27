@@ -1,0 +1,26 @@
+# Dianping API: 10 endpoints with pricing and code examples
+
+Call 10 Dianping endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`dianping/hot-rank-areas`](../models/dianping/hot-rank-areas.md) | List geographic districts and neighborhoods available for a specific Dianping hot ranking using its ranking key. | from $0.0045 per run, depending on parameters |
+| [`dianping/hot-rank-list`](../models/dianping/hot-rank-list.md) | List ranked venues from a Dianping category hot ranking leaderboard using a ranking key or shared link. | from $0.045 per run, depending on parameters |
+| [`dianping/must-eat-cities`](../models/dianping/must-eat-cities.md) | List domestic and international cities featured on Dianping's Must-Eat List (必吃榜) for a selected year. Accepts an optional list year and… | from $0.0045 per run, depending on parameters |
+| [`dianping/must-eat-list`](../models/dianping/must-eat-list.md) | List all restaurants featured on the Dianping Must-Eat List for a specified city and year. Requires a city identifier and accepts an… | from $0.045 per run, depending on parameters |
+| [`dianping/must-play-cities`](../models/dianping/must-play-cities.md) | List destination cities included in Dianping's Must-Play List along with their city identifiers and featured venue counts. | from $0.0045 per run, depending on parameters |
+| [`dianping/must-play-list`](../models/dianping/must-play-list.md) | Get the complete Dianping Must-Play List for a target city and year, including venue ratings, categories, neighborhoods, average prices,… | from $0.045 per run, depending on parameters |
+| [`dianping/must-stay-cities`](../models/dianping/must-stay-cities.md) | List all cities featured on Dianping's Must-Stay hotel list along with city identifiers, hotel counts, and platform rankings. | from $0.0045 per run, depending on parameters |
+| [`dianping/must-stay-list`](../models/dianping/must-stay-list.md) | Retrieve the complete Must-Stay List of hotels for a specified city on Dianping using its city ID. | from $0.045 per run, depending on parameters |
+| [`dianping/note-detail`](../models/dianping/note-detail.md) | Get detailed data for a specific Dianping exploration note using its numeric ID or discovery URL. Returns note content, author profiles,… | from $0.025001 per run, depending on parameters |
+| [`dianping/shop-detail`](../models/dianping/shop-detail.md) | Retrieve comprehensive shop profile data, ratings, business hours, and popular dishes from Dianping using a shop URL or identifier. | from $0.004791 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "dianping/hot-rank-areas", "rank_key": "5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

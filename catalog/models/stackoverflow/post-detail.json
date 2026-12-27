@@ -1,0 +1,63 @@
+{
+  "name": "stackoverflow/post-detail",
+  "display_name": "Stack Overflow Question Details",
+  "type": "api",
+  "vendor": "Stack Overflow",
+  "vendor_slug": "stackoverflow",
+  "description": "Get full question details from Stack Overflow or Stack Exchange sites using a question URL or ID. Returns the plain-text question body, author metadata, tags, and vote scores.",
+  "tags": [
+    "api",
+    "stackoverflow",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "stackoverflow",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stackoverflow/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://stackoverflow.com/questions/11227809",
+        "description": "A question link such as https://stackoverflow.com/questions/11227809, with or without the title part, or just the number 11227809. Question links on serverfault.com, superuser.com and <name>.stackexchange.com work too. Other forms are rejected."
+      },
+      "site": {
+        "type": "string",
+        "description": "The Stack Exchange site's short name, such as stackoverflow, serverfault, superuser, math or askubuntu; stackoverflow when left out. When url or user_id is a link to another site, that site is used, and a different site is rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Stack Overflow Question Details API\n\nThis endpoint returns complete content and metadata for a single question on Stack Overflow or other Stack Exchange networks. It requires a question URL or numeric identifier, with an optional site parameter for non-default networks. Outputs include the plain-text body, view count, tags, timestamps, and accepted answer IDs.\n\n## Use cases\n\n- Extract question bodies and code snippets to train programming language models.\n- Track question engagement metrics like view counts, answer counts, and vote scores over time.\n- Analyze recurring developer problems across specific programming tags.\n- Archive technical inquiries and reference discussions from Stack Exchange network sites.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stackoverflow/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://stackoverflow.com/questions/11227809\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A question link such as https://stackoverflow.com/questions/11227809, with or without the title part, or just the number 11227809. Question links on serverfault.com, superuser.com and <name>.stackexchange.com work too. Other forms are rejected. |\n| `site` | string | No | The Stack Exchange site's short name, such as stackoverflow, serverfault, superuser, math or askubuntu; stackoverflow when left out. When url or user_id is a link to another site, that site is used, and a different site is rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"stackoverflow\",\n  \"results\": {\n    \"accepted_answer_id\": \"11227902\",\n    \"answer_count\": 25,\n    \"author_avatar_url\": \"https://i.sstatic.net/FkjBe.png?s=256\",\n    \"author_id\": \"87234\",\n    \"author_name\": \"GManNickG\",\n    \"author_reputation\": 507537,\n    \"collected_at\": \"2026-12-27T08:45:27+00:00\",\n    \"edited_at\": \"2026-04-08T05:35:32+00:00\",\n    \"id\": \"11227809\",\n    \"is_answered\": true,\n    \"platform\": \"stackoverflow\",\n    \"posted_at\": \"2012-06-27T13:51:36+00:00\",\n    \"score\": 27551,\n    \"tags\": [\n      \"java\"\n    ],\n    \"text\": \"In this C++ code, sorting the data (before the timed region) makes the primary loop ~6x faster:\\n#include <algorithm>\\n#include <ctime>\\n#include <iostream>\\nint...\",\n    \"title\": \"Why is conditional processing of a sorted array faster than of an unsorted array?\",\n    \"updated_at\": \"2026-09-04T02:36:50+00:00\",\n    \"url\": \"https://stackoverflow.com/questions/11227809/why-is-conditional-processing-of-a-sorted-array-faster-than-of-an-unsorted-array\",\n    \"view_count\": 2095867\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the question. |\n| `results.title` | The title of the question. |\n| `results.text` | The full plain-text body of the question. |\n| `results.score` | The net vote score of the question. |\n| `results.view_count` | The total number of views the question has received. |\n| `results.tags[]` | A topic tag assigned to the question. |\n| `results.author_name` | The display name of the user who posted the question. |\n| `results.accepted_answer_id` | The identifier of the accepted answer, if an answer was marked as accepted. |\n\n## Notes\n\n- Accepts full question URLs, URLs without title slugs, or bare numeric question IDs.\n- Supports alternative Stack Exchange domains such as serverfault.com, superuser.com, or math.stackexchange.com.\n- Returns question data only; retrieval of answer bodies requires an answers endpoint.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stackoverflow/post-detail",
+  "created_at": "2026-12-27T08:08:03.344Z"
+}

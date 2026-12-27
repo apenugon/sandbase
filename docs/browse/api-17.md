@@ -1,6 +1,6 @@
-# SandBase api · `tiktok/followers` to `twitter/web/community-timeline`
+# SandBase api · `polymarket/book` to `roblox/badges`
 
-Page 17 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)
+Page 17 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
@@ -8,155 +8,155 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
-| [`tiktok/followers`](../models/tiktok/followers.md) | ~0.0008 | sync | List the followers of a TikTok account by username, returning each follower's profile basics. |
-| [`tiktok/following`](../models/tiktok/following.md) | ~0.0008 | sync | List the accounts a TikTok user follows (handle, display name, follower count, bio) by username. |
-| [`tiktok/hashtag-videos`](../models/tiktok/hashtag-videos.md) | ~0.0012 | sync | List recent TikTok videos for a hashtag (creator, caption, views, likes, shares). |
-| [`tiktok/live`](../models/tiktok/live.md) | ~0.0012 | sync | Check whether a TikTok creator is live and get the current live room (title, viewers, start time) by handle. |
-| [`tiktok/photos`](../models/tiktok/photos.md) | ~0.0012 | sync | Get every image in a TikTok photo-mode (slideshow) post by URL, in order, with pixel dimensions and both the clean and… |
-| [`tiktok/post-comment`](../models/tiktok/post-comment.md) | 0.014286 / call | sync | Get comments for a TikTok post with cursor pagination. Use it to review audience discussion, continue through comment… |
-| [`tiktok/post-detail`](../models/tiktok/post-detail.md) | 0.014286 / call | sync | Get details for a TikTok post identified by its post ID. Use it to look up a known TikTok video before content review,… |
-| [`tiktok/post-sub-comment`](../models/tiktok/post-sub-comment.md) | 0.014286 / call | sync | Get replies to a specific comment on a TikTok post with cursor pagination. Use it to inspect threaded discussions and… |
-| [`tiktok/profile-region`](../models/tiktok/profile-region.md) | ~0.0012 | sync | Resolve the home region (country) of a TikTok creator by handle. |
-| [`tiktok/search-hashtag`](../models/tiktok/search-hashtag.md) | ~0.0012 | sync | Search TikTok by hashtag and get matching videos (caption, views, likes, comments, shares) as normalized JSON. |
-| [`tiktok/search-post`](../models/tiktok/search-post.md) | 0.014286 / call | sync | Search TikTok posts by keyword with offset pagination plus sorting, publish-time, and region controls. Use it to… |
-| [`tiktok/shop-web/product-detail`](../models/tiktok/shop-web/product-detail.md) | 0.001 / call | sync | Retrieves full product details and page component information from TikTok Shop by product ID. Supports regional… |
-| [`tiktok/shop-web/product-detail-v2`](../models/tiktok/shop-web/product-detail-v2.md) | 0.001 / call (free quota) | sync | Returns basic product details from TikTok Shop for a specified item. Query by product identifier with optional region… |
-| [`tiktok/shop-web/product-detail-v3`](../models/tiktok/shop-web/product-detail-v3.md) | 0.001 / call | sync | Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given… |
-| [`tiktok/shop-web/product-id-by-share-link`](../models/tiktok/shop-web/product-id-by-share-link.md) | 0.001 / call (free quota) | sync | Returns the TikTok Shop product identifier extracted from a provided product share link. Takes a required share URL to… |
-| [`tiktok/shop-web/product-reviews-v2`](../models/tiktok/shop-web/product-reviews-v2.md) | 0.001 / call | sync | Get TikTok Shop product reviews by product ID: rating, review text, SKU, reviewer country and time, with star filters,… |
-| [`tiktok/shop-web/products-category-list`](../models/tiktok/shop-web/products-category-list.md) | 0.001 / call | sync | Returns the available product categories for TikTok Shop across supported regional marketplaces. Allows filtering the… |
-| [`tiktok/shop-web/search-products-list`](../models/tiktok/shop-web/search-products-list.md) | 0.001 / call (free quota) | sync | Searches TikTok Shop listings matching a keyword query and returns product details, seller profiles, ratings, and… |
-| [`tiktok/shop-web/search-products-list-v2`](../models/tiktok/shop-web/search-products-list-v2.md) | 0.001 / call (free quota) | sync | Returns search results for items listed on TikTok Shop by keyword, including ratings, seller details, and sales volume… |
-| [`tiktok/shop-web/search-word-suggestion-v2`](../models/tiktok/shop-web/search-word-suggestion-v2.md) | 0.001 / call | sync | Returns e-commerce search keyword suggestions based on an input query. Supports filtering by target region and… |
-| [`tiktok/shop-web/seller-products-list`](../models/tiktok/shop-web/seller-products-list.md) | 0.001 / call | sync | Returns product listings and SKU details for a designated TikTok Shop merchant. Filter items by seller ID, target… |
-| [`tiktok/shop-web/seller-products-list-v2`](../models/tiktok/shop-web/seller-products-list-v2.md) | 0.001 / call | sync | Returns a streamlined product list with SKU details and catalog information from TikTok Shop. Filter listings by… |
-| [`tiktok/shop-web/shop-id-by-share-link`](../models/tiktok/shop-web/shop-id-by-share-link.md) | 0.001 / call | sync | Resolves a TikTok Shop share URL into its corresponding store identifiers. Returns the numeric shop ID and internal… |
-| [`tiktok/shop/search-products`](../models/tiktok/shop/search-products.md) | 0.014286 / call | sync | Search TikTok Shop products by keyword within a selected region, with offset and page-token pagination. Use it to… |
-| [`tiktok/song`](../models/tiktok/song.md) | ~0.0006 | sync | Fetch details for a TikTok song or sound (title, author, duration, cover art, and how many videos use it). |
-| [`tiktok/song-videos`](../models/tiktok/song-videos.md) | ~0.0006 | sync | List TikTok videos that use a given song or sound (with descriptions, authors, and engagement stats). |
-| [`tiktok/top-ads-search`](../models/tiktok/top-ads-search.md) | ~0.0012 | sync | Search TikTok Creative Center top video ads by keyword, with campaign objective, performance percentile, and… |
-| [`tiktok/trending-feed`](../models/tiktok/trending-feed.md) | ~0.0008 | sync | Sample TikTok's For You feed as served to a viewer in one country (caption, views, likes, comments, author). Returns a… |
-| [`tiktok/trending-hashtags`](../models/tiktok/trending-hashtags.md) | ~0.0012 | sync | Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count,… |
-| [`tiktok/user-post`](../models/tiktok/user-post.md) | 0.014286 / call | sync | Get posts published by a TikTok user identified by secUid, with cursor pagination and latest or popular sorting. Use… |
-| [`tiktok/video`](../models/tiktok/video.md) | ~0.0004 | sync | Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves). |
-| [`tiktok/video-download`](../models/tiktok/video-download.md) | ~0.0008 | sync | Get the playable media files behind a TikTok video URL: the clean no-watermark MP4, the watermarked one TikTok's own… |
-| [`tiktok/video-transcript`](../models/tiktok/video-transcript.md) | ~0.0011 | sync | Fetch the caption track TikTok itself published for a video, as TikTok wrote it. It is the cheapest way to get the… |
-| [`tiktok/video-transcript-full`](../models/tiktok/video-transcript-full.md) | ~0.0085 | sync | Transcribe the spoken audio of a TikTok video with speech-to-text: timed sentence-level segments, speaker labels,… |
-| [`tiktok/web/all-aweme-id`](../models/tiktok/web/all-aweme-id.md) | 0.001 / call | sync | Resolves and extracts TikTok video IDs from a list of video URLs. Takes a list of video links to return corresponding… |
-| [`tiktok/web/all-sec-user-id`](../models/tiktok/web/all-sec-user-id.md) | 0.001 / call | sync | Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs. Provide an array of user homepage… |
-| [`tiktok/web/all-unique-id`](../models/tiktok/web/all-unique-id.md) | 0.001 / call | sync | Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers. Accepts a list of… |
-| [`tiktok/web/aweme-id`](../models/tiktok/web/aweme-id.md) | 0.001 / call | sync | Extracts and returns the unique single video ID from a provided TikTok video link. Enables quick identification of… |
-| [`tiktok/web/batch-check-live-alive`](../models/tiktok/web/batch-check-live-alive.md) | 0.05 / call | sync | Checks whether multiple TikTok broadcast rooms are currently active. Accepts a comma-separated list of room… |
-| [`tiktok/web/check-live-alive`](../models/tiktok/web/check-live-alive.md) | 0.002 / call | sync | Checks the active broadcast state of a specified TikTok room. Returns room identifier data and a boolean flag… |
-| [`tiktok/web/decrypt-str-data`](../models/tiktok/web/decrypt-str-data.md) | 0.001 / call | sync | Decrypts encrypted strData captured from TikTok web network traffic. Pass the captured string to reveal the underlying… |
-| [`tiktok/web/device-register`](../models/tiktok/web/device-register.md) | 0.002 / call | sync | Registers a virtual client session to generate a device ID and guest cookie for TikTok Web requests. Returns device… |
-| [`tiktok/web/encrypt-str-data`](../models/tiktok/web/encrypt-str-data.md) | 0.001 / call | sync | Encrypts raw fingerprint string data for TikTok web requests. Takes a stringified JSON fingerprint payload via the… |
-| [`tiktok/web/explore-post`](../models/tiktok/web/explore-post.md) | 0.001 / call | sync | Returns explore feed posts from TikTok Web, filtered by video category and page count, along with author metrics and… |
-| [`tiktok/web/general-search`](../models/tiktok/web/general-search.md) | 0.001 / call | sync | Returns general TikTok search results matching a specified keyword. Supports pagination through offset and search ID… |
-| [`tiktok/web/generate-fingerprint`](../models/tiktok/web/generate-fingerprint.md) | 0.001 / call | sync | Returns browser fingerprint configurations for web requests. Allows tailoring the profile based on an optional browser… |
-| [`tiktok/web/generate-hashed-id`](../models/tiktok/web/generate-hashed-id.md) | 0.001 / call | sync | Calculates a hashed identifier for TikTok Web based on a provided email address. This endpoint takes an email input… |
-| [`tiktok/web/generate-real-ms-token`](../models/tiktok/web/generate-real-ms-token.md) | 0.001 / call | sync | Produces a real msToken for TikTok web requests. Accepts optional configuration parameters including browser type and… |
-| [`tiktok/web/generate-ttwid`](../models/tiktok/web/generate-ttwid.md) | 0.001 / call | sync | Returns a valid TikTok ttwid cookie value for web session handling. Accepts an optional user_agent string to match… |
-| [`tiktok/web/generate-webid`](../models/tiktok/web/generate-webid.md) | 0.001 / call | sync | Returns a TikTok web_id value for web session handling. Accepts optional parameters including url, app_id, referer,… |
-| [`tiktok/web/generate-wss-xb-signature`](../models/tiktok/web/generate-wss-xb-signature.md) | 0.001 / call | sync | Generates the X-Bogus signature required for TikTok WebSocket connections. Accepts an optional custom browser… |
-| [`tiktok/web/generate-x-mssdk-info`](../models/tiktok/web/generate-x-mssdk-info.md) | 0.002 / call | sync | Generates X-Mssdk-Info and X-Mssdk-RC values for TikTok Web authentication scenarios, accepting an optional user agent… |
-| [`tiktok/web/generate-xbogus`](../models/tiktok/web/generate-xbogus.md) | 0.001 / call | sync | Returns a signed TikTok Web request URL containing the required X-Bogus token. The endpoint takes an unsigned target… |
-| [`tiktok/web/generate-xgnarly`](../models/tiktok/web/generate-xgnarly.md) | 0.002 / call | sync | Returns generated X-Gnarly signature values for TikTok web requests based on a target endpoint URL and optional… |
-| [`tiktok/web/generate-xgnarly-and-xbogus`](../models/tiktok/web/generate-xgnarly-and-xbogus.md) | 0.005 / call | sync | Generates X-Gnarly and X-Bogus signature tokens for TikTok web requests using a target endpoint URL and optional… |
-| [`tiktok/web/gift-name-by-id`](../models/tiktok/web/gift-name-by-id.md) | 0.001 / call | sync | Returns the gift name associated with a specific TikTok gift identifier. Look up gift metadata using the required gift… |
-| [`tiktok/web/gift-names-by-ids`](../models/tiktok/web/gift-names-by-ids.md) | 0.025 / call | sync | Returns gift names for a batch of TikTok gift identifiers. Provide a list of gift IDs to look up their corresponding… |
-| [`tiktok/web/home-feed`](../models/tiktok/web/home-feed.md) | 0.001 / call | sync | Returns recommended video items and metadata from the TikTok web home feed. Supports filtering by target region code… |
-| [`tiktok/web/live-data`](../models/tiktok/web/live-data.md) | 0.001 / call | sync | Returns information about a TikTok stream room using a broadcast link. Supports retrieving details for offline stream… |
-| [`tiktok/web/live-gift-list`](../models/tiktok/web/live-gift-list.md) | 0.025 / call | sync | Returns the catalog of gifts available in a TikTok broadcast, including gift identifiers, names, and diamond values.… |
-| [`tiktok/web/live-im-fetch`](../models/tiktok/web/live-im-fetch.md) | 0.001 / call | sync | Retrieves real-time danmaku and chat messages from a TikTok broadcast room. Requires a room ID and supports both… |
-| [`tiktok/web/live-recommend`](../models/tiktok/web/live-recommend.md) | 0.001 / call | sync | Returns recommended livestreams from the TikTok homepage for a specified category tag. Requires selecting a category… |
-| [`tiktok/web/live-recommend-tabs`](../models/tiktok/web/live-recommend-tabs.md) | 0.001 / call | sync | Returns available recommendation tabs and category tags for TikTok broadcast homepages. Supports pagination via a log… |
-| [`tiktok/web/live-room`](../models/tiktok/web/live-room.md) | 0.0015 / call | sync | Returns danmaku and chat messages from a TikTok livestream room based on the provided room URL and message type. |
-| [`tiktok/web/live-room-id`](../models/tiktok/web/live-room-id.md) | 0.001 / call (free quota) | sync | Resolves a TikTok stream room ID from a given room URL. Supports both standard profile stream URLs and shortened links… |
-| [`tiktok/web/post-ai-article`](../models/tiktok/web/post-ai-article.md) | 0.001 / call | sync | Get AI-generated article of a single video on TikTok. Returns the platform data as structured JSON. |
-| [`tiktok/web/post-comment`](../models/tiktok/web/post-comment.md) | 0.001 / call | sync | Returns user comments for a specific TikTok video using its video ID. Supports cursor-based pagination and optional… |
-| [`tiktok/web/post-detail`](../models/tiktok/web/post-detail.md) | 0.001 / call (free quota) | sync | Returns detailed data for a single TikTok video using its item ID. Supports filtering by region code to view localized… |
-| [`tiktok/web/post-detail-v2`](../models/tiktok/web/post-detail-v2.md) | 0.001 / call | sync | Returns detailed data for a specific TikTok video by ID. Supports filtering content by region code such as US, GB, JP,… |
-| [`tiktok/web/search-keyword-suggest`](../models/tiktok/web/search-keyword-suggest.md) | 0.001 / call | sync | Returns autocomplete and related search suggestions for a given query term on TikTok Web. Use this to discover… |
-| [`tiktok/web/search-live`](../models/tiktok/web/search-live.md) | 0.001 / call | sync | Searches active TikTok web broadcasts matching a specified keyword. Returns stream details with pagination controls… |
-| [`tiktok/web/search-photo`](../models/tiktok/web/search-photo.md) | 0.001 / call (free quota) | sync | Searches TikTok photo posts matching a query keyword. Returns post details, author statistics, music metadata, and… |
-| [`tiktok/web/sec-user-id`](../models/tiktok/web/sec-user-id.md) | 0.001 / call | sync | Returns the internal TikTok sec_user_id string for a specified user homepage URL. This identifier serves as a key… |
-| [`tiktok/web/tag-detail`](../models/tiktok/web/tag-detail.md) | 0.001 / call | sync | Retrieves detail information for a specified TikTok hashtag via the web platform based on the provided tag name… |
-| [`tiktok/web/tag-post`](../models/tiktok/web/tag-post.md) | 0.001 / call | sync | Returns a list of TikTok videos associated with a specific tag or challenge ID. Supports pagination using cursor and… |
-| [`tiktok/web/trending-searchwords`](../models/tiktok/web/trending-searchwords.md) | 0.001 / call | sync | Returns daily trending search terms and keywords from TikTok Web. Use this endpoint to monitor popular search queries… |
-| [`tiktok/web/unique-id`](../models/tiktok/web/unique-id.md) | 0.001 / call | sync | Returns the unique ID for a TikTok account from a provided profile link. Useful for converting public user URLs into… |
-| [`tiktok/web/user-fans`](../models/tiktok/web/user-fans.md) | 0.001 / call | sync | Returns a list of followers for a specified TikTok profile along with follower account stats. Supports pagination… |
-| [`tiktok/web/user-id`](../models/tiktok/web/user-id.md) | 0.001 / call | sync | Resolves a TikTok profile URL to extract and return the corresponding user ID. Input the profile homepage link to… |
-| [`tiktok/web/user-like`](../models/tiktok/web/user-like.md) | 0.001 / call | sync | Returns a list of videos liked by a specific TikTok profile based on their secUid. Supports pagination via cursor… |
-| [`tiktok/web/user-live-detail`](../models/tiktok/web/user-live-detail.md) | 0.001 / call | sync | Returns current broadcast information for a TikTok user based on their unique handle. Provides stream quality options… |
-| [`tiktok/web/user-mix`](../models/tiktok/web/user-mix.md) | 0.001 / call | sync | Returns videos compiled inside a specific TikTok user mix or playlist. Supports pagination through cursor and count… |
-| [`tiktok/web/user-play-list`](../models/tiktok/web/user-play-list.md) | 0.001 / call | sync | Returns the public playlists or mixes associated with a TikTok user using their secure user ID. Includes playlist… |
-| [`tiktok/web/user-post`](../models/tiktok/web/user-post.md) | 0.001 / call (free quota) | sync | Returns a list of posts from a specific TikTok user using their `secUid`, including video details, author metrics, and… |
-| [`tiktok/web/user-profile`](../models/tiktok/web/user-profile.md) | 0.001 / call (free quota) | sync | Returns public profile information for a specified TikTok user. Look up accounts by providing either the unique handle… |
-| [`tiktok/web/user-repost`](../models/tiktok/web/user-repost.md) | 0.001 / call (free quota) | sync | Returns a list of reposted videos for a specified TikTok profile. Results include video metadata, author statistics,… |
-| [`tiktok/web/web-guest-cookie`](../models/tiktok/web/web-guest-cookie.md) | 0.002 / call | sync | Returns guest session cookies for TikTok Web based on a specified browser user agent string. Helps maintain session… |
-| [`tmdb/get-credits`](../models/tmdb/get-credits.md) | ~0.01 | sync | Who is in a film or show and who made it, beyond the top-billed strip get_title returns. |
-| [`tmdb/get-person`](../models/tmdb/get-person.md) | ~0.01 | sync | Who someone is and what they have been in or worked on. |
-| [`tmdb/get-release-dates`](../models/tmdb/get-release-dates.md) | ~0.01 | sync | Is a film out yet, where and when it was or will be released, and with which rating. |
-| [`tmdb/get-season`](../models/tmdb/get-season.md) | ~0.01 | sync | Episode list and air dates of a season; is a new episode out yet. |
-| [`tmdb/get-title`](../models/tmdb/get-title.md) | ~0.01 | sync | Details of a known movie or show: when it came out, what it is about, who is in it, how it is rated, and whether TMDB… |
-| [`tmdb/get-watch-providers`](../models/tmdb/get-watch-providers.md) | ~0.01 | sync | Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US). |
-| [`tmdb/search`](../models/tmdb/search.md) | ~0.01 | sync | Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers,… |
-| [`toutiao/app/article-info`](../models/toutiao/app/article-info.md) | 0.001 / call | sync | Returns details and interface settings for a specified Toutiao post. Provide the post ID to inspect article properties… |
-| [`toutiao/app/comments`](../models/toutiao/app/comments.md) | 0.001 / call | sync | Returns user comments and interaction metrics for a specific Toutiao post. Results can be paginated through comment… |
-| [`toutiao/app/user-id`](../models/toutiao/app/user-id.md) | 0.001 / call | sync | Resolves a Toutiao user profile URL into numeric and secure user identifiers. Returns the user ID and sec_user_id… |
-| [`toutiao/app/user-info`](../models/toutiao/app/user-info.md) | 0.001 / call (free quota) | sync | Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and… |
-| [`toutiao/app/video-info`](../models/toutiao/app/video-info.md) | 0.001 / call (free quota) | sync | Returns detailed information for a specified Toutiao video using its post identifier. Useful for retrieving metadata… |
-| [`toutiao/search`](../models/toutiao/search.md) | 0.071429 / call | sync | Search Toutiao web articles by keyword. Use it to discover relevant articles for topic research, media monitoring, or… |
-| [`toutiao/web/article-info`](../models/toutiao/web/article-info.md) | 0.001 / call | sync | Returns detailed post information and interface action settings for a specified Toutiao article based on its unique… |
-| [`toutiao/web/video-info`](../models/toutiao/web/video-info.md) | 0.001 / call | sync | Returns detailed information for a specified Toutiao video post. Retrieve post metadata and related video attributes… |
-| [`trader-joes/product`](../models/trader-joes/product.md) | 0.01 / call | sync | Get a Trader Joe's product by product ID with name, price, size, description, ingredients, nutrition and dietary tags. |
-| [`trader-joes/search`](../models/trader-joes/search.md) | 0.01 / call | sync | Search Trader Joe's products by keyword with name, price, size, category and dietary tags, filtered by store and… |
-| [`tradingview/chart`](../models/tradingview/chart.md) | 0.03 / call | sync | Get recent OHLC bar data for a forex pair at the specified interval. |
-| [`tradingview/quote`](../models/tradingview/quote.md) | 0.03 / call | sync | Get a comprehensive real-time forex quote including current price, OHLC, bid/ask spread, volume, change, technical… |
-| [`tradingview/scan-forex`](../models/tradingview/scan-forex.md) | 0.03 / call | sync | Scan multiple forex pairs at once, returning price, change, bid/ask, volume, and key technical indicators for each… |
-| [`tradingview/technicals`](../models/tradingview/technicals.md) | 0.03 / call | sync | Get detailed technical analysis for a forex pair including all oscillators (RSI, MACD, CCI, ADX, Stochastic, etc.),… |
-| [`tripadvisor/place`](../models/tripadvisor/place.md) | 0.00015 / call | async | Get one Tripadvisor place with rating, ranking, contacts, amenities, and prices. |
-| [`tripadvisor/reviews`](../models/tripadvisor/reviews.md) | 0.00015 / call | sync | Public reviews of a Tripadvisor hotel, restaurant or attraction by place ID: rating, title, text, date and reviewer. |
-| [`tripadvisor/search`](../models/tripadvisor/search.md) | 0.00015 / call | sync | Search Tripadvisor hotels, restaurants, attractions and places by keyword. |
-| [`trustpilot/categories`](../models/trustpilot/categories.md) | 0.01 / call | async | Retrieve all top-level categories and their sub-categories available on Trustpilot. |
-| [`trustpilot/companies-by-category`](../models/trustpilot/companies-by-category.md) | 0.01 / call | async | List companies within a specific category with pagination. Returns companies sorted by trust score. |
-| [`trustpilot/company-overview`](../models/trustpilot/company-overview.md) | 0.03 / call | async | Get full company profile overview including TrustScore, rating distribution, AI summary, and initial reviews. |
-| [`trustpilot/company-review-summary`](../models/trustpilot/company-review-summary.md) | 0.05 / call | async | Get AI summary, review topics, rating breakdown, and recent review texts for a company. Accepts either a direct… |
-| [`trustpilot/company-reviews`](../models/trustpilot/company-reviews.md) | ~0.0008 | sync | Pull Trustpilot reviews for any company by brand name: star ratings, review text, dates, and reviewer details as clean… |
-| [`trustpilot/search-companies`](../models/trustpilot/search-companies.md) | 0.03 / call | async | Search for companies by name or keyword. Returns basic company info including domain, trust score, star rating, and… |
-| [`truth-social/post`](../models/truth-social/post.md) | ~0.0011 | sync | Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean… |
-| [`truth-social/profile`](../models/truth-social/profile.md) | ~0.0011 | sync | Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count… |
-| [`truth-social/user-posts`](../models/truth-social/user-posts.md) | ~0.0012 | sync | List a Truth Social account's recent posts by handle - text, engagement (likes, comments, shares), and timestamps as… |
-| [`twitch/live-streams`](../models/twitch/live-streams.md) | 0.03 / call | sync | Get currently live streams, optionally filtered by game/category. Returns streams sorted by relevance or viewer count… |
-| [`twitch/search-streamers`](../models/twitch/search-streamers.md) | 0.03 / call | sync | Search for Twitch channels/streamers by query. Returns matching channels with live status, follower counts, and… |
-| [`twitch/streamer-profile`](../models/twitch/streamer-profile.md) | 0.03 / call | sync | Get detailed profile information for a Twitch streamer including followers, description, partner status, social links,… |
-| [`twitter/article`](../models/twitter/article.md) | ~0.00054 | sync | Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and… |
-| [`twitter/bulk/tweet-search`](../models/twitter/bulk/tweet-search.md) | ~0.0006 | async | Scrape X (Twitter) tweets from search queries, profiles, lists, and tweet URLs at scale. |
-| [`twitter/community`](../models/twitter/community.md) | ~0.0001 | sync | Fetch a Twitter/X community's public details (name, description, member count, join policy) by URL. |
-| [`twitter/community-moderators`](../models/twitter/community-moderators.md) | ~0.0036 | sync | Moderators of an X Community by community ID, with profile details and cursor pagination. |
-| [`twitter/community-tweets`](../models/twitter/community-tweets.md) | ~0.00045 | sync | List recent tweets posted in a Twitter/X community by URL. |
-| [`twitter/followers`](../models/twitter/followers.md) | ~0.00045 | sync | Fetch the follower list of any public X (Twitter) account by username with cursor pagination. Limit is a per-page… |
-| [`twitter/following`](../models/twitter/following.md) | ~0.00045 | sync | List the accounts a public X (Twitter) account follows by username with cursor pagination. Limit is a per-page… |
-| [`twitter/post-comments`](../models/twitter/post-comments.md) | 0.014286 / call | sync | Get the latest comments for an X (Twitter) post identified by tweet ID, with cursor pagination. Use it to review… |
-| [`twitter/post-detail`](../models/twitter/post-detail.md) | 0.014286 / call | sync | Get the full detail of an X (Twitter) post identified by its tweet ID. Use it to inspect a known post after finding it… |
-| [`twitter/search`](../models/twitter/search.md) | 0.014286 / call | sync | Search X (Twitter) by keyword across top, latest, media, people, or list result modes with cursor pagination. Use it… |
-| [`twitter/search-communities`](../models/twitter/search-communities.md) | ~0.0011 | sync | Search X (Twitter) communities by keyword and get their id, name, topic, and member count with cursor pagination. This… |
-| [`twitter/search-users`](../models/twitter/search-users.md) | ~0.00054 | sync | Search X (Twitter) accounts by keyword - the People tab of X search. Matches handles, display names, and profile bios,… |
-| [`twitter/thread`](../models/twitter/thread.md) | ~0.00269 | sync | Resolve the linear self-thread containing an X (Twitter) post, from its root through the author's linked… |
-| [`twitter/trends`](../models/twitter/trends.md) | ~0.0001 | sync | Get current X (Twitter) trends for worldwide, a country, or a city in X ranking order, including the resolved location. |
-| [`twitter/tweet`](../models/twitter/tweet.md) | ~0.00022 | sync | Fetch a single Twitter/X tweet by URL with its full text and engagement counts (likes, retweets, replies, quotes,… |
-| [`twitter/tweet-quotes`](../models/twitter/tweet-quotes.md) | ~0.003 | sync | Quote tweets of a post by tweet ID, newest first, with optional time range and cursor pagination. |
-| [`twitter/tweet-transcript`](../models/twitter/tweet-transcript.md) | ~0.0012 | sync | Extract the spoken transcript from a Twitter/X video tweet by URL. |
-| [`twitter/tweets-by-ids`](../models/twitter/tweets-by-ids.md) | ~0.0075 | sync | Look up several tweets at once by a comma-separated list of tweet IDs, with text, author and engagement counts. |
-| [`twitter/user-detail`](../models/twitter/user-detail.md) | 0.014286 / call | sync | Get an X (Twitter) user profile identified by its numeric Rest ID. Use it to review a known account before monitoring… |
-| [`twitter/user-mentions`](../models/twitter/user-mentions.md) | ~0.003 | sync | Recent tweets that mention a user by username, with optional time range and cursor pagination. |
-| [`twitter/user-posts`](../models/twitter/user-posts.md) | 0.014286 / call | sync | Get posts published by an X (Twitter) user identified by Rest ID, with cursor pagination. Use it to browse a known… |
-| [`twitter/verified-followers`](../models/twitter/verified-followers.md) | ~0.006 | sync | Verified (blue check) followers of a user by numeric user ID, with profile details and cursor pagination. |
-| [`twitter/web/check-follow`](../models/twitter/web/check-follow.md) | 0.001 / call | sync | Check follow on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/check-retweet`](../models/twitter/web/check-retweet.md) | 0.001 / call | sync | Check retweet on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/community-info`](../models/twitter/web/community-info.md) | 0.001 / call | sync | Get community info on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/community-members`](../models/twitter/web/community-members.md) | 0.001 / call | sync | Get community members (no pagination) on Twitter. Returns the platform data as structured JSON. |
-| [`twitter/web/community-timeline`](../models/twitter/web/community-timeline.md) | 0.001 / call | sync | Get community timeline on Twitter. Returns the platform data as structured JSON. |
+| [`polymarket/book`](../models/polymarket/book.md) | 0.012 / call | sync | Retrieves the order book summary for a specific token ID. Includes bids, asks, market details, and last trade price. |
+| [`polymarket/builders-leaderboard`](../models/polymarket/builders-leaderboard.md) | 0.012 / call | sync | Leaderboard of Polymarket builders (apps routing orders) by volume for a time period. |
+| [`polymarket/builders-volume`](../models/polymarket/builders-volume.md) | 0.012 / call | sync | Daily, weekly or monthly volume of Polymarket builders over time. |
+| [`polymarket/clob-markets`](../models/polymarket/clob-markets.md) | 0.012 / call | sync | Returns all CLOB-level parameters for a market in a single call — tokens, tick size, base fees, rewards, RFQ status,… |
+| [`polymarket/closed-positions`](../models/polymarket/closed-positions.md) | 0.012 / call | sync | A wallet's closed positions with realized PnL, newest first, from the Data API v2. |
+| [`polymarket/comments`](../models/polymarket/comments.md) | 0.00044 / call (free quota) | sync | List comments from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/comments-by-id`](../models/polymarket/comments-by-id.md) | 0.00044 / call (free quota) | sync | Get comments by comment id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/comments-user-address`](../models/polymarket/comments-user-address.md) | 0.00044 / call (free quota) | sync | Get comments by user address from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/events`](../models/polymarket/events.md) | 0.00044 / call (free quota) | sync | List events with offset based pagination and filter parameters. |
+| [`polymarket/events-by-id`](../models/polymarket/events-by-id.md) | 0.00044 / call (free quota) | sync | Get event by id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/events-keyset`](../models/polymarket/events-keyset.md) | 0.00044 / call (free quota) | sync | List events with cursor based keyset pagination. Use next_cursor as after_cursor to fetch the next page. The offset… |
+| [`polymarket/events-slug`](../models/polymarket/events-slug.md) | 0.00044 / call (free quota) | sync | Get event by slug from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/events-tags`](../models/polymarket/events-tags.md) | 0.00044 / call (free quota) | sync | Get event tags from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/fee-rate`](../models/polymarket/fee-rate.md) | 0.012 / call | sync | Retrieves the base fee rate for a specific token ID. The fee rate can be provided either as a query parameter or as a… |
+| [`polymarket/fee-rate-by-token-id`](../models/polymarket/fee-rate-by-token-id.md) | 0.012 / call | sync | Retrieves the base fee rate for a specific token ID using the token ID as a path parameter. |
+| [`polymarket/holders`](../models/polymarket/holders.md) | 0.00044 / call (free quota) | sync | Top holders of each outcome token in a market by condition ID, with balances and optional PnL. |
+| [`polymarket/last-trade-price`](../models/polymarket/last-trade-price.md) | 0.012 / call | sync | Retrieves the last trade price and side for a specific token ID. Returns default values of 0.5 for price and empty… |
+| [`polymarket/leaderboard`](../models/polymarket/leaderboard.md) | 0.012 / call | sync | Polymarket trader leaderboard by PnL or volume, for a time period and category. |
+| [`polymarket/live-volume`](../models/polymarket/live-volume.md) | 0.00044 / call (free quota) | sync | Live taker volume for an event by event ID, in total and per market. |
+| [`polymarket/market-positions`](../models/polymarket/market-positions.md) | 0.012 / call | sync | Positions held in one market by condition ID, with each holder wallet, size, value and PnL. |
+| [`polymarket/markets`](../models/polymarket/markets.md) | 0.00044 / call (free quota) | sync | List markets from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/markets-by-id`](../models/polymarket/markets-by-id.md) | 0.00044 / call (free quota) | sync | Get market by id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/markets-by-token`](../models/polymarket/markets-by-token.md) | 0.00044 / call | sync | Get market by token from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/markets-keyset`](../models/polymarket/markets-keyset.md) | 0.00044 / call (free quota) | sync | List markets (keyset pagination) from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/markets-slug`](../models/polymarket/markets-slug.md) | 0.00044 / call | sync | Get market by slug from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/markets-tags`](../models/polymarket/markets-tags.md) | 0.00044 / call (free quota) | sync | Get market tags by id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/midpoint`](../models/polymarket/midpoint.md) | 0.012 / call | sync | Retrieves the midpoint price for a specific token ID. The midpoint is calculated as the average of the best bid and… |
+| [`polymarket/oi`](../models/polymarket/oi.md) | 0.00044 / call (free quota) | sync | Open interest in USDC for one or more markets by condition ID. |
+| [`polymarket/positions`](../models/polymarket/positions.md) | 0.012 / call | sync | A wallet's positions across their lifecycle (open, redeemable, mergeable, closed), with size, average price, current… |
+| [`polymarket/price`](../models/polymarket/price.md) | 0.012 / call | sync | Retrieves the best market price for a specific token ID and side (bid or ask). Returns the best bid price for BUY side… |
+| [`polymarket/prices-history`](../models/polymarket/prices-history.md) | 0.012 / call | sync | Get prices history from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/public-profile`](../models/polymarket/public-profile.md) | 0.00044 / call (free quota) | sync | Get public profile by wallet address from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/public-search`](../models/polymarket/public-search.md) | 0.012 / call | sync | Search markets, events, and profiles from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/rewards-markets`](../models/polymarket/rewards-markets.md) | 0.012 / call | sync | Get raw rewards for a specific market from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/rewards-markets-current`](../models/polymarket/rewards-markets-current.md) | 0.012 / call | sync | Returns the current active rewards configurations for markets. |
+| [`polymarket/rewards-markets-multi`](../models/polymarket/rewards-markets-multi.md) | 0.012 / call | sync | Returns multiple markets with rewards and supports filtering and sorting. |
+| [`polymarket/sampling-markets`](../models/polymarket/sampling-markets.md) | 0.012 / call | sync | Returns sampling markets with richer descriptive metadata, token summaries, and tags. |
+| [`polymarket/sampling-simplified-markets`](../models/polymarket/sampling-simplified-markets.md) | 0.012 / call | sync | Returns sampling simplified markets with reward and token summaries. |
+| [`polymarket/series`](../models/polymarket/series.md) | 0.00044 / call (free quota) | sync | List series from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/series-by-id`](../models/polymarket/series-by-id.md) | 0.00044 / call (free quota) | sync | Get series by id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/simplified-markets`](../models/polymarket/simplified-markets.md) | 0.012 / call | sync | Returns simplified CLOB markets with token and reward summaries. |
+| [`polymarket/sports`](../models/polymarket/sports.md) | 0.00044 / call (free quota) | sync | Get sports metadata information from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/sports-market-types`](../models/polymarket/sports-market-types.md) | 0.00044 / call (free quota) | sync | Get valid sports market types from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/spread`](../models/polymarket/spread.md) | 0.012 / call | sync | Retrieves the spread for a specific token ID. The spread is the difference between the best ask and best bid prices. |
+| [`polymarket/supported-assets`](../models/polymarket/supported-assets.md) | 0.012 / call | sync | Get supported assets for deposits and withdrawals on the bridge. |
+| [`polymarket/tags`](../models/polymarket/tags.md) | 0.00044 / call (free quota) | sync | List tags from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tags-by-id`](../models/polymarket/tags-by-id.md) | 0.00044 / call | sync | Get tag by id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tags-related-tags`](../models/polymarket/tags-related-tags.md) | 0.00044 / call | sync | Get related tags (relationships) by tag id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tags-related-tags-tags`](../models/polymarket/tags-related-tags-tags.md) | 0.00044 / call | sync | Get tags related to a tag id from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tags-slug`](../models/polymarket/tags-slug.md) | 0.00044 / call | sync | Get tag by slug from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tags-slug-related-tags`](../models/polymarket/tags-slug-related-tags.md) | 0.00044 / call | sync | Get related tags (relationships) by tag slug from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tags-slug-related-tags-tags`](../models/polymarket/tags-slug-related-tags-tags.md) | 0.00044 / call | sync | Get tags related to a tag slug from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/teams`](../models/polymarket/teams.md) | 0.00044 / call | sync | List teams from Polymarket. Returns the official Polymarket API response unchanged. |
+| [`polymarket/tick-size`](../models/polymarket/tick-size.md) | 0.012 / call | sync | Retrieves the minimum tick size (price increment) for a specific token ID. The tick size can be provided either as a… |
+| [`polymarket/tick-size-by-token-id`](../models/polymarket/tick-size-by-token-id.md) | 0.012 / call | sync | Retrieves the minimum tick size (price increment) for a specific token ID using the token ID as a path parameter. |
+| [`polymarket/time`](../models/polymarket/time.md) | 0.012 / call | sync | Returns the current Unix timestamp of the server. This can be used to synchronize client time with server time. |
+| [`polymarket/traded`](../models/polymarket/traded.md) | 0.012 / call | sync | A wallet's profile stats: total trades, biggest win, profile views and join date. |
+| [`polymarket/value`](../models/polymarket/value.md) | 0.012 / call | sync | Current USD value of a wallet's open positions, optionally limited to given markets. |
+| [`product-hunt/category-posts`](../models/product-hunt/category-posts.md) | 0.045 | sync | List recent product launches for a specific Product Hunt category. Requires a valid category slug and accepts an… |
+| [`product-hunt/comments`](../models/product-hunt/comments.md) | 0.002084–0.006252 | sync | List discussion comments and threads from a Product Hunt post or product page. Supply a target Product Hunt URL and… |
+| [`product-hunt/leaderboard`](../models/product-hunt/leaderboard.md) | 0.037188 | sync | Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period… |
+| [`product-hunt/post-detail`](../models/product-hunt/post-detail.md) | 0.001 | sync | Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID. |
+| [`product-hunt/profile`](../models/product-hunt/profile.md) | 0.004167 | sync | Get profile metadata, launch details, and community ratings for a Product Hunt listing using its page URL. |
+| [`product-hunt/reviews`](../models/product-hunt/reviews.md) | 0.002084–0.006252 | sync | Retrieve star ratings, user feedback, pros, and cons for products on Product Hunt using a product URL. |
+| [`product-hunt/trending`](../models/product-hunt/trending.md) | 0.002084–0.004168 | sync | List trending products from Product Hunt over a selectable lookback window up to 30 days. Results include product… |
+| [`ptt/board-categories`](../models/ptt/board-categories.md) | 0.0045 | sync | List one level of PTT's board directory hierarchy, starting at the root level or inside a specified folder. Input an… |
+| [`ptt/board-posts`](../models/ptt/board-posts.md) | 0.019188 | sync | List posts from a specified PTT board in reverse chronological order. It takes a board name or link and returns post… |
+| [`ptt/comments`](../models/ptt/comments.md) | 0.001 | sync | List comments on a specific PTT post in floor order. Filter entries by sentiment category or specific author username. |
+| [`ptt/hot-boards`](../models/ptt/hot-boards.md) | 0.0045 | sync | List PTT boards with the highest current user activity, sorted by active online count. Filter results by category or… |
+| [`ptt/post-detail`](../models/ptt/post-detail.md) | 0.001 | sync | Get the full text, interaction scores, and complete comment thread for a specific PTT post using its URL. |
+| [`ptt/search`](../models/ptt/search.md) | 0.019188 | sync | Search for posts within a specified PTT board using title keywords or platform operators. |
+| [`pubmed/article`](../models/pubmed/article.md) | ~0.01 | sync | After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one… |
+| [`pubmed/full-text`](../models/pubmed/full-text.md) | ~0.01 | sync | Read the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article`… |
+| [`pubmed/related`](../models/pubmed/related.md) | ~0.01 | sync | Expand from one paper to its neighbourhood: reviews on the same topic (`similar`), later work building on it… |
+| [`pubmed/resolve-ids`](../models/pubmed/resolve-ids.md) | ~0.01 | sync | Turn a DOI into a PMID before calling `article`, or a PMID into a PMCID before calling `full_text`. |
+| [`pubmed/search`](../models/pubmed/search.md) | ~0.01 | sync | Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journal; then call `article` for the… |
+| [`pubmed/summaries`](../models/pubmed/summaries.md) | ~0.01 | sync | Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved… |
+| [`pypi/changelog`](../models/pypi/changelog.md) | ~0.01 | sync | Incrementally track everything that changes on PyPI: poll with the last seen serial. |
+| [`pypi/files`](../models/pypi/files.md) | ~0.01 | sync | Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the… |
+| [`pypi/project`](../models/pypi/project.md) | ~0.01 | sync | Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and… |
+| [`pypi/provenance`](../models/pypi/provenance.md) | ~0.01 | sync | Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting… |
+| [`pypi/recent-releases`](../models/pypi/recent-releases.md) | ~0.01 | sync | Watch for new versions of a package, or discover what was just released or created on PyPI. |
+| [`pypi/release`](../models/pypi/release.md) | ~0.01 | sync | Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was… |
+| [`pypi/stats`](../models/pypi/stats.md) | ~0.01 | sync | Size PyPI as a whole or see which projects dominate its storage. |
+| [`pypi/user-projects`](../models/pypi/user-projects.md) | ~0.01 | sync | Find every package published or maintained by a given PyPI username (from a project's ownership or maintainer links). |
+| [`querit/search`](../models/querit/search.md) | ~0.0048 | sync | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI… |
+| [`quora/answers`](../models/quora/answers.md) | 0.002084–0.02084 | sync | Search Quora answers matching specific keywords. Returns answer text, author profiles, question links, and engagement… |
+| [`quora/posts`](../models/quora/posts.md) | 0.002084–0.02084 | sync | Search Quora posts by keyword and retrieve matching posts with engagement metrics, author metadata, and content… |
+| [`quora/profiles`](../models/quora/profiles.md) | 0.002084–0.02084 | sync | Search Quora user profiles by keyword to retrieve account details, credentials, and follower counts. |
+| [`quora/questions`](../models/quora/questions.md) | 0.002084–0.02084 | sync | Search for Quora questions matching specific keywords and retrieve engagement metrics like answer counts and follower… |
+| [`quora/search`](../models/quora/search.md) | 0.002084–0.02084 | sync | Search Quora for questions, answers, posts, profiles, and spaces matching a target keyword. Retrieve engagement… |
+| [`quora/topics`](../models/quora/topics.md) | 0.002084–0.02084 | sync | Search for Quora topics by keyword to retrieve topic names, identifiers, URLs, and follower counts. |
+| [`realtor/property`](../models/realtor/property.md) | 0.00015 / call | async | Get a Realtor.com property by listing URL with price, history, beds, baths, size, lot, year built, schools, agent and… |
+| [`realtor/search`](../models/realtor/search.md) | 0.00015 / call | async | Get Realtor.com listings from a search results URL with address, price, beds, baths, size, status and listing link. |
+| [`recherche-entreprises/get-company`](../models/recherche-entreprises/get-company.md) | ~0.01 | sync | Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. |
+| [`recherche-entreprises/search-companies`](../models/recherche-entreprises/search-companies.md) | ~0.01 | sync | Screening and prospect lists of French companies: e.g. |
+| [`recherche-entreprises/search-near-point`](../models/recherche-entreprises/search-near-point.md) | ~0.01 | sync | Local market mapping: which companies operate establishments around an address or coordinates, e.g. |
+| [`reclame-aqui/company`](../models/reclame-aqui/company.md) | ~0.01 | sync | Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL). |
+| [`reclame-aqui/company-complaints`](../models/reclame-aqui/company-complaints.md) | ~0.01 | sync | List or paginate a company's complaints. |
+| [`reclame-aqui/complaint`](../models/reclame-aqui/complaint.md) | ~0.01 | sync | Read one complaint's text, the company reply and the consumer's evaluation. |
+| [`reclame-aqui/search-companies`](../models/reclame-aqui/search-companies.md) | ~0.01 | sync | Start here to resolve a company's shortname and numeric id from a name or CNPJ before calling company,… |
+| [`reclame-aqui/search-complaints`](../models/reclame-aqui/search-complaints.md) | ~0.01 | sync | Find complaints about a topic ('reembolso', a product name) across Reclame Aqui or within one company. |
+| [`reclame-aqui/segment-ranking`](../models/reclame-aqui/segment-ranking.md) | ~0.01 | sync | Rank companies in a category, e.g. |
+| [`reclame-aqui/segments`](../models/reclame-aqui/segments.md) | ~0.01 | sync | Discover the main_segment/sub_segment pair for segment_ranking or browse Reclame Aqui's category taxonomy. |
+| [`reddit/app/check-subreddit-muted`](../models/reddit/app/check-subreddit-muted.md) | 0.001 / call | sync | Checks whether a specified Reddit subreddit is muted by the current account using its ID. Supports an optional flag to… |
+| [`reddit/app/comment-replies`](../models/reddit/app/comment-replies.md) | 0.001 / call | sync | Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor. Supports custom… |
+| [`reddit/app/community-highlights`](../models/reddit/app/community-highlights.md) | 0.001 / call | sync | Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by… |
+| [`reddit/app/dynamic-search`](../models/reddit/app/dynamic-search.md) | 0.001 / call (free quota) | sync | Search Reddit posts, communities, comments, media and users with the Reddit app search. Sort by relevance, hot, top,… |
+| [`reddit/app/games-feed`](../models/reddit/app/games-feed.md) | 0.001 / call | sync | Returns recommended gaming posts from Reddit app feeds. Supports filtering by sorting method and time range, with… |
+| [`reddit/app/home-feed`](../models/reddit/app/home-feed.md) | 0.001 / call | sync | Returns Reddit mobile app home feed content including post metadata, author details, scores, and media links. Supports… |
+| [`reddit/app/news-feed`](../models/reddit/app/news-feed.md) | 0.001 / call | sync | Returns news-related recommended content from the Reddit app, including current affairs discussions, with optional… |
+| [`reddit/app/popular-feed`](../models/reddit/app/popular-feed.md) | 0.001 / call | sync | Returns trending and popular posts across Reddit with engagement metrics, subreddit details, and media metadata.… |
+| [`reddit/app/post-comments`](../models/reddit/app/post-comments.md) | 0.001 / call (free quota) | sync | Returns comment trees for a specific Reddit post by its ID. Supports comment sorting by hot, new, top, best, or… |
+| [`reddit/app/post-details`](../models/reddit/app/post-details.md) | 0.001 / call | sync | Returns detailed metadata for a Reddit post by ID, including engagement metrics, author info, and subreddit data.… |
+| [`reddit/app/post-details-batch`](../models/reddit/app/post-details-batch.md) | 0.005 / call | sync | Returns detailed post data for up to five Reddit posts specified by ID. Supports optional comment context and… |
+| [`reddit/app/post-details-batch-large`](../models/reddit/app/post-details-batch-large.md) | 0.025 / call | sync | Returns details for up to 30 Reddit posts in a single request using comma-separated post IDs. Supports optional… |
+| [`reddit/app/search-typeahead`](../models/reddit/app/search-typeahead.md) | 0.001 / call | sync | Returns autocomplete suggestions for the Reddit search box based on typed input. Includes options to toggle adult… |
+| [`reddit/app/subreddit-feed`](../models/reddit/app/subreddit-feed.md) | 0.001 / call | sync | Returns the post stream for a specified subreddit. Supports sorting methods, cursor pagination, and filters to exclude… |
+| [`reddit/app/subreddit-info`](../models/reddit/app/subreddit-info.md) | 0.001 / call | sync | Returns detailed metadata for a Reddit subreddit, such as rules, descriptions, and app installations. Look up data by… |
+| [`reddit/app/subreddit-post-channels`](../models/reddit/app/subreddit-post-channels.md) | 0.001 / call | sync | Returns post channel and flair details for a target subreddit. Supports custom sort methods and time range filters. |
+| [`reddit/app/subreddit-settings`](../models/reddit/app/subreddit-settings.md) | 0.001 / call | sync | Returns settings and configuration details for a specified Reddit subreddit, including posting rules, flair settings,… |
+| [`reddit/app/subreddit-style`](../models/reddit/app/subreddit-style.md) | 0.001 / call | sync | Returns rules, styling details, and moderator information for a designated Reddit subreddit. Accepts the subreddit… |
+| [`reddit/app/trending-searches`](../models/reddit/app/trending-searches.md) | 0.001 / call | sync | Returns currently trending search queries and topics from the Reddit mobile application, with an option to clean and… |
+| [`reddit/app/user-active-subreddits`](../models/reddit/app/user-active-subreddits.md) | 0.001 / call | sync | Returns a list of Reddit communities where a specified user participates most actively. Supports optional response… |
+| [`reddit/app/user-comments`](../models/reddit/app/user-comments.md) | 0.001 / call | sync | Returns a list of comments submitted by a specified Reddit user. Supports multiple sorting options, customizable page… |
+| [`reddit/app/user-posts`](../models/reddit/app/user-posts.md) | 0.001 / call | sync | Returns a list of posts submitted by a specified Reddit user. Results can be sorted by new, top, hot, or controversial… |
+| [`reddit/app/user-profile`](../models/reddit/app/user-profile.md) | 0.001 / call | sync | Returns detailed profile information for a specified Reddit app user by username. Supports an optional flag to clean… |
+| [`reddit/app/user-trophies`](../models/reddit/app/user-trophies.md) | 0.001 / call | sync | Returns a list of public trophies and achievements for a specified Reddit account. Users can supply a username and… |
+| [`reddit/post`](../models/reddit/post.md) | ~0.0005 | sync | Fetch a single Reddit post by URL, including its full body text, score, comment count, upvote ratio, and subreddit, as… |
+| [`reddit/post-comments`](../models/reddit/post-comments.md) | ~0.0006 | sync | List the comments on a Reddit post by URL (author, body, score, timestamp, parent comment). Replies carry the parentId… |
+| [`reddit/post-transcript`](../models/reddit/post-transcript.md) | ~0.0012 | sync | Extract the spoken transcript from a Reddit video post by URL. |
+| [`reddit/profile`](../models/reddit/profile.md) | ~0.0008 | sync | Fetch a Reddit user's public profile (karma split, post and comment counts, bio, avatar, account age) by username. |
+| [`reddit/search`](../models/reddit/search.md) | 0.014286 / call | sync | Search Reddit posts by keyword with an optional continuation token. Use it to discover topic-related discussions or… |
+| [`reddit/search-comments`](../models/reddit/search-comments.md) | ~0.00282 | sync | Search Reddit comments across all subreddits by keyword and retrieve comment text, author, score, and associated post… |
+| [`reddit/subreddit-details`](../models/reddit/subreddit-details.md) | ~0.00038 | sync | Fetch a subreddit's metadata (weekly active users, description, and category). |
+| [`reddit/subreddit-posts`](../models/reddit/subreddit-posts.md) | ~0.00038 | sync | Fetch posts from a subreddit listing (hot, new, or top). |
+| [`reddit/subreddit-rules`](../models/reddit/subreddit-rules.md) | ~0.00282 | sync | Get posting and commenting rules for a specified subreddit, including rule titles, detailed descriptions, and target… |
+| [`reddit/subreddit-search`](../models/reddit/subreddit-search.md) | ~0.00035 | sync | Search posts within a single subreddit by query, sort, and timeframe. |
+| [`reddit/trending-posts`](../models/reddit/trending-posts.md) | ~0.0003 | sync | Get currently trending Reddit posts across all subreddits with stable cursor pagination. |
+| [`reddit/user-comments`](../models/reddit/user-comments.md) | ~0.0006 | sync | List a Reddit user's comments by username, sorted by new, top, hot, or controversial, with the parent post title and… |
+| [`reddit/user-posts`](../models/reddit/user-posts.md) | ~0.00038 | sync | List a Reddit user's posts by username, sorted by new, top, hot, or controversial, with cursor pagination. |
+| [`redfin/property`](../models/redfin/property.md) | ~0.0008 | sync | Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing… |
+| [`redfin/search`](../models/redfin/search.md) | 0.00015 / call | async | Search Redfin home listings by region, map bounds or search URL with price, beds, baths, size, status and property… |
+| [`resident-advisor/areas`](../models/resident-advisor/areas.md) | ~0.01 | sync | First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city. |
+| [`resident-advisor/artist`](../models/resident-advisor/artist.md) | ~0.01 | sync | You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}`… |
+| [`resident-advisor/event`](../models/resident-advisor/event.md) | ~0.01 | sync | You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted `https://ra.co/events/{id}` URL and… |
+| [`resident-advisor/events`](../models/resident-advisor/events.md) | ~0.01 | sync | Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets. |
+| [`resident-advisor/search`](../models/resident-advisor/search.md) | ~0.01 | sync | You know a name (artist, club, party, promoter, city) and need its RA id to chain into `event`, `venue`, `artist` or… |
+| [`resident-advisor/venue`](../models/resident-advisor/venue.md) | ~0.01 | sync | You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the… |
+| [`roblox/badges`](../models/roblox/badges.md) | ~0.002 | sync | Which badges a Roblox game awards and how many players earned each, as a proxy for player progress and engagement. |
 
-Page 17 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)
+Page 17 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-16.md) · [Next page](api-18.md)

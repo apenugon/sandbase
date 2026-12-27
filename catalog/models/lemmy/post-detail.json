@@ -1,0 +1,63 @@
+{
+  "name": "lemmy/post-detail",
+  "display_name": "Lemmy Post Details",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "Get detailed information about an individual Lemmy post, including vote counts, community data, author metadata, and cross-posts, using a post ID or URL.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "example": "77300839",
+        "description": "The post's numeric ID, or its link such as https://lemmy.zip/post/77300839. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Lemmy Post Details API\n\nRetrieve a single Lemmy post with its score, comment count, external link previews, and federated cross-posts. The query requires a post ID or a direct post link, with an optional instance domain parameter if referencing an ID from outside lemmy.zip.\n\n## Use cases\n\n- Track engagement metrics such as vote scores and comment volumes for a discussion thread.\n- Inspect federated cross-posts to find related threads across other Lemmy communities.\n- Extract shared external links and associated media previews from a submission.\n- Archive thread metadata and author profiles for research on federated network content.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"77300839\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | The post's numeric ID, or its link such as https://lemmy.zip/post/77300839. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_detail\",\n  \"platform\": \"lemmy\",\n  \"results\": {\n    \"author_avatar_url\": \"https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Fpiefed-media.feddit.online%2Fusers%2FDI%2F6P%2FDI6Pls7yZVk8max.svg\",\n    \"author_id\": \"31300873\",\n    \"author_name\": \"Beep\",\n    \"author_url\": \"https://feddit.online/u/Beep\",\n    \"author_username\": \"Beep\",\n    \"body\": \"cross-posted from: https://feddit.online/c/tech@feddit.online/p/2214068/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-and-uses-only-2-5-watt\",\n    \"comment_count\": 476,\n    \"community\": \"technology\",\n    \"community_icon_url\": \"https://lemmy.world/pictrs/image/2a85bf08-5c07-4326-8dad-f549bfb2189e.png\",\n    \"community_id\": \"1442\",\n    \"community_title\": \"Technology\",\n    \"cross_posts\": [\n      {\n        \"comment_count\": 19,\n        \"community_name\": \"tech\",\n        \"id\": \"77410735\",\n        \"score\": 65,\n        \"title\": \"Researchers develop energy-efficient LLM that cuts energy use 96% and uses only 2.5 watts to produce 100 words per second — approach ditches matrix multiplic...\",\n        \"url\": \"https://lemmy.zip/post/77410735\"\n      }\n    ],\n    \"downvote_count\": 28,\n    \"embed_title\": \"Just a moment...\",\n    \"external_url\": \"https://news.ucsc.edu/2026/12/worlds-most-energy-efficient-llm-uses-brain-inspired-chips/\",\n    \"id\": \"77300839\",\n    \"instance\": \"lemmy.zip\",\n    \"is_featured\": false,\n    \"is_locked\": false,\n    \"is_nsfw\": false,\n    \"origin_url\": \"https://feddit.online/c/technology@lemmy.world/p/2214069/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-and-uses-only-2-5-watt\",\n    \"platform\": \"lemmy\",\n    \"posted_at\": \"2026-12-21T12:33:48+00:00\",\n    \"score\": 935,\n    \"title\": \"Researchers develop energy-efficient LLM that cuts energy use 96% and uses only 2.5 watts to produce 100 words per second — approach ditches matrix multiplic...\",\n    \"upvote_count\": 963,\n    \"url\": \"https://lemmy.zip/post/77300839\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The numeric identifier of the post on the queried instance. |\n| `results.title` | The title or headline of the submission. |\n| `results.body` | The text content or markdown body of the post. |\n| `results.score` | The net score calculated from total upvotes and downvotes. |\n| `results.comment_count` | The number of comments attached to the post. |\n| `results.community_title` | The display name of the community where the post resides. |\n| `results.author_username` | The username of the account that posted the submission. |\n| `results.external_url` | The outbound URL linked in the submission, if applicable. |\n| `results.cross_posts[].id` | The post identifier of a cross-posted copy on another community. |\n\n## Notes\n\n- The post_id field accepts either a raw numeric ID or a full post URL like https://lemmy.zip/post/77300839.\n- Because post IDs differ across servers, supply the matching instance parameter when providing a numeric ID from a server other than lemmy.zip.\n- Direct queries to instances such as lemmy.world, lemmy.ml, and programming.dev are unsupported, but their federated posts are accessible via lemmy.zip.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/post-detail",
+  "created_at": "2026-12-27T08:55:30.709Z"
+}

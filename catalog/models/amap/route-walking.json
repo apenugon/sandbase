@@ -1,0 +1,59 @@
+{
+  "name": "amap/route-walking",
+  "display_name": "AMap Route Walking",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Pedestrian routing inside mainland China, e.g.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/route-walking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "destination",
+      "origin"
+    ],
+    "properties": {
+      "origin": {
+        "type": "string",
+        "example": "116.397428,39.90923",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      },
+      "destination": {
+        "type": "string",
+        "example": "116.403963,39.915119",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Route Walking API\n\nThe AMap Route Walking API calculates pedestrian directions between two coordinates in mainland China. It requires origin and destination coordinates in the GCJ-02 datum formatted as longitude,latitude strings. The response provides total walking distance, estimated duration, and turn-by-turn navigation steps with line geometries.\n\n## Use cases\n\n- Guide pedestrians from a subway station exit to a specific venue or restaurant.\n- Show estimated walking times and step-by-step instructions for tourists between nearby attractions.\n- Calculate the walking leg from a parked vehicle to the final destination.\n- Render route paths on a map interface using the coordinate polylines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/route-walking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"destination\": \"116.403963,39.915119\", \"origin\": \"116.397428,39.90923\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `destination` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n| `origin` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"destination\": \"116.403963,39.915119\",\n  \"mode\": \"walking\",\n  \"observed_at_ms\": 1798333242355,\n  \"origin\": \"116.397428,39.90923\",\n  \"routes\": [\n    {\n      \"distance_m\": 1199,\n      \"duration_s\": 959,\n      \"steps\": [\n        {\n          \"action\": \"右转\",\n          \"assistant_action\": null,\n          \"distance_m\": 391,\n          \"duration_s\": 313,\n          \"instruction\": \"向北步行391米右转\",\n          \"orientation\": \"北\",\n          \"polyline\": \"116.397435,39.909227;116.397387,39.910373;116.397387,39.910373;116.397348,39.911211;116.397348,39.911211;116.397283,39.912604;116.397283,39.912604;116.397279...\",\n          \"road_name\": null\n        }\n      ]\n    }\n  ],\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/getWalkRoutePlan?fromX=116.397428&fromY=39.90923&toX=116.403963&toY=39.915119\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of route alternatives returned. |\n| `mode` | The travel mode evaluated for the plan, here fixed as walking. |\n| `routes[].distance_m` | The total walking distance of the planned route in meters. |\n| `routes[].duration_s` | The estimated total travel time on foot in seconds. |\n| `routes[].steps[].instruction` | Human-readable walking guidance and directional instructions for this step. |\n| `routes[].steps[].action` | The primary turn action required at the start of the step, such as left turn or right turn. |\n| `routes[].steps[].distance_m` | The length of the individual walking step in meters. |\n| `routes[].steps[].road_name` | The name of the road or pedestrian path, or null if unnamed. |\n| `routes[].steps[].polyline` | A semicolon-separated list of GCJ-02 longitude,latitude coordinate pairs describing the step path. |\n\n## Notes\n\n- Coordinates for `origin` and `destination` must use the GCJ-02 coordinate system formatted as `longitude,latitude`; WGS-84 coordinates will result in spatial offsets.\n- Polylines provide shape points separated by semicolons, with each point ordered as longitude followed by latitude.\n- Coordinates can be discovered using [amap/suggest-places](/apis/amap/suggest-places) before requesting walking directions.\n- For other travel modes between the same locations, refer to [amap/route-driving](/apis/amap/route-driving) or [amap/route-cycling](/apis/amap/route-cycling).\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/route-walking",
+  "created_at": "2026-12-27T00:42:27.358Z"
+}

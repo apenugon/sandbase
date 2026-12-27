@@ -1,0 +1,62 @@
+{
+  "name": "bilibili/web/bangumi-comments",
+  "display_name": "Bilibili Bangumi Episode Comments",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get public comments and replies for a Bilibili bangumi episode using its numeric episode ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/bangumi-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "ep_id"
+    ],
+    "properties": {
+      "mode": {
+        "type": "integer",
+        "title": "Mode",
+        "example": 3,
+        "description": "Sort: 3 hot, 2 time"
+      },
+      "ep_id": {
+        "type": "integer",
+        "title": "Ep Id",
+        "example": 733316,
+        "description": "Digits after ep in the episode URL"
+      },
+      "pagination_str": {
+        "type": "string",
+        "title": "Pagination Str",
+        "example": "{\"offset\":\"\"}",
+        "description": "Pagination JSON; leave empty for the first page"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Bangumi Episode Comments API\n\nThis endpoint returns visible viewer comments, top replies, and thread metadata for anime or drama episodes on Bilibili. Requests require a numeric episode ID and accept optional parameters for sort order and pagination. It supplies user profile details, comment content, timestamps, and reaction counts for each entry.\n\n## Use cases\n\n- Analyze audience sentiment and reactions across individual anime episodes.\n- Track the most liked viewer feedback by sorting comments by popularity.\n- Archive discussion threads and timestamped user responses for historical research.\n- Monitor viewer engagement trends across episodic releases over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/bangumi-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"ep_id\": 733316}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `ep_id` | integer | Yes | Digits after ep in the episode URL |\n| `mode` | integer | No | Sort: 3 hot, 2 time |\n| `pagination_str` | string | No | Pagination JSON; leave empty for the first page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": {\n    \"assist\": 0,\n    \"blacklist\": 0,\n    \"callbacks\": {},\n    \"config\": {\n      \"read_only\": false,\n      \"show_up_flag\": true,\n      \"showtopic\": 1\n    },\n    \"control\": {\n      \"answer_guide_android_url\": \"https://www.bilibili.com/h5/newbie/entry?navhide=1&re_src=6\",\n      \"answer_guide_icon_url\": \"http://i0.hdslb.com/bfs/emote/96940d16602cacbbac796245b7bb99fa9b5c970c.png\",\n      \"answer_guide_ios_url\": \"https://www.bilibili.com/h5/newbie/entry?navhide=1&re_src=12\",\n      \"answer_guide_text\": \"需要升级成为lv2会员后才可以评论，先去答题转正吧！\",\n      \"bg_text\": \"\",\n      \"child_input_text\": \"尊重是评论打动人心的入场券\",\n      \"disable_jump_emote\": false,\n      \"empty_page\": null,\n      \"enable_charged\": false,\n      \"enable_cm_biz_helper\": false,\n      \"giveup_input_text\": \"不发没关系，请继续友善哦~\",\n      \"input_disable\": false,\n      \"preload_resources\": null,\n      \"root_input_text\": \"尊重是评论打动人心的入场券\",\n      \"screenshot_icon_state\": 2,\n      \"show_text\": \"\",\n      \"show_type\": 1,\n      \"upload_picture_icon_state\": 2,\n      \"web_selection\": false\n    },\n    \"cursor\": {\n      \"all_count\": 43143,\n      \"is_begin\": true,\n      \"is_end\": false,\n      \"mode\": 3,\n      \"mode_text\": \"\",\n      \"name\": \"热门评论\",\n      \"next\": 0,\n      \"pagination_reply\": {\n        \"next_offset\": \"CAESEDE4NDE1MDcxOTUyOTczOTEiAggB\"\n      },\n      \"prev\": 0,\n      \"session_id\": \"1841507195297391\",\n      \"support_mode\": [\n        2\n      ]\n    },\n    \"effects\": {\n      \"preloading\": \"\"\n    },\n    \"note\": 1,\n    \"replies\": [\n      {\n        \"action\": 0,\n        \"assist\": 0,\n        \"attr\": 8589934592,\n        \"content\": {\n          \"emote\": {\n            \"[大哭]\": \"...\"\n          },\n          \"jump_url\": {},\n          \"max_line\": 6,\n          \"members\": [],\n          \"message\": \"躺在我家狗身上看了两天，再别天南真的好哭，把狗毛都哭湿了一片[大哭][大哭]后悔这么晚入坑了[大哭][大哭]\"\n        },\n        \"count\": 253,\n        \"ctime\": 1763094453,\n        \"dialog\": 0,\n        \"dialog_str\": \"0\",\n        \"dynamic_id_str\": \"0\",\n        \"fansgrade\": 0,\n        \"folder\": {\n          \"has_folded\": false,\n          \"is_folded\": false,\n          \"rule\": \"\"\n        },\n        \"invisible\": false,\n        \"like\": 7749,\n        \"member\": {\n          \"avatar\": \"https://i2.hdslb.com/bfs/face/593bb8fd0bee378251bb307069588c1244e5eb68.jpg\",\n          \"avatar_item\": {\n            \"container_size\": \"...\",\n            \"fallback_layers\": \"...\",\n            \"mid\": \"607129742\"\n          },\n          \"contract_desc\": \"\",\n          \"face_nft_new\": 0,\n          \"fans_detail\": null,\n          \"handle\": \"\",\n          \"is_contractor\": false,\n          \"is_senior_member\": 0,\n          \"level_info\": {\n            \"current_exp\": 0,\n            \"current_level\": 5,\n            \"current_min\": 0,\n            \"next_exp\": 0\n          },\n          \"mid\": \"607129742\",\n          \"nameplate\": {\n            \"condition\": \"当前持有粉丝勋章最高等级>=10级\",\n            \"image\": \"https://i2.hdslb.com/bfs/face/5a90f715451325c642a6ac39e01195cb6d075734.png\",\n            \"image_small\": \"https://i2.hdslb.com/bfs/face/5bfc1b4fb3f4b411495dddb0b2127ad80f6fbcac.png\",\n            \"level\": \"普通勋章\",\n            \"name\": \"有爱楷模\",\n            \"nid\": 91\n          },\n          \"nft_interaction\": null,\n          \"official_verify\": {\n            \"desc\": \"\",\n            \"type\": -1\n          },\n          \"pendant\": {\n            \"expire\": 0,\n            \"image\": \"\",\n            \"image_enhance\": \"\",\n            \"image_enhance_frame\": \"\",\n            \"n_pid\": 0,\n            \"name\": \"\",\n            \"pid\": 0\n          },\n          \"rank\": \"10000\",\n          \"senior\": {},\n          \"sex\": \"保密\",\n          \"sign\": \"成分复杂꒰꒪꒫꒪⌯꒱\",\n          \"tribee\": null,\n          \"uname\": \"檀宁ovo\"\n        },\n        \"mid\": 607129742,\n        \"mid_str\": \"607129742\",\n        \"note_cvid_str\": \"0\",\n        \"oid\": 478818261,\n        \"oid_str\": \"478818261\",\n        \"parent\": 0\n      }\n    ],\n    \"top\": {\n      \"admin\": null,\n      \"upper\": null,\n      \"vote\": null\n    },\n    \"top_replies\": [],\n    \"upper\": {\n      \"mid\": 98627270\n    },\n    \"vote\": 0\n  },\n  \"message\": \"OK\",\n  \"ttl\": 1\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.cursor.all_count` | Total count of comments associated with the episode. |\n| `data.cursor.is_end` | Boolean flag indicating whether the final page of comments has been reached. |\n| `data.cursor.pagination_reply.next_offset` | String token used to request the subsequent page of comments. |\n| `data.replies[].content.message` | Text content of the comment. |\n| `data.replies[].ctime` | Unix timestamp indicating when the comment was submitted. |\n| `data.replies[].like` | Total number of likes received by the comment. |\n| `data.replies[].member.uname` | Display name of the user who posted the comment. |\n| `data.replies[].rcount` | Number of direct sub-replies within the comment thread. |\n\n## Notes\n\n- Pass the numeric ep_id without the 'ep' prefix found in episode URLs.\n- Set mode to 3 for sorting by popularity (hot) or 2 for chronological order (time).\n- For pagination, provide pagination_str as a JSON string containing the exact next_offset value, and stop when is_end returns true.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/bangumi-comments",
+  "created_at": "2026-12-27T04:19:24.463Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "medium/tag-info",
+  "display_name": "Medium Topic Metrics",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Look up follower and post counts for a specific Medium topic using its tag slug or URL.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/tag-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tag"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "example": "machine-learning",
+        "description": "A Medium topic such as machine-learning, or a medium.com/tag/ link. Only a-z, digits and hyphens; spaces become hyphens."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Medium Topic Metrics API\n\nThis endpoint returns audience and post volume metrics for a single Medium topic, including its title, follower count, and post count. It requires a topic tag slug containing letters, digits, and hyphens, or a direct Medium tag URL.\n\n## Use cases\n\n- Evaluate the audience reach of a Medium tag before selecting tags for an article.\n- Track the growth of topic followers and total articles over time.\n- Compare reader community sizes across competing or related subject tags.\n- Identify high-volume subjects on Medium to guide editorial research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/tag-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tag\": \"machine-learning\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tag` | string | Yes | A Medium topic such as machine-learning, or a medium.com/tag/ link. Only a-z, digits and hyphens; spaces become hyphens. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tag_info\",\n  \"platform\": \"medium\",\n  \"results\": {\n    \"follower_count\": 7378276,\n    \"platform\": \"medium\",\n    \"post_count\": 346109,\n    \"slug\": \"machine-learning\",\n    \"title\": \"Machine Learning\",\n    \"url\": \"https://medium.com/tag/machine-learning\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action name executed for the request. |\n| `platform` | The platform name for the response. |\n| `results.follower_count` | Total number of users following the topic. |\n| `results.platform` | The platform associated with the topic data. |\n| `results.post_count` | Total number of posts associated with this topic. |\n| `results.slug` | The URL-friendly identifier of the topic tag. |\n| `results.title` | The display name of the topic. |\n| `results.url` | The web address for the Medium topic tag page. |\n\n## Notes\n\n- Accepts either a raw tag slug such as 'machine-learning' or a full 'medium.com/tag/' web link.\n- Slugs must consist only of lowercase letters, numbers, and hyphens, with spaces converted to hyphens.\n- Returns data for one topic per request.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/tag-info",
+  "created_at": "2026-12-27T08:15:13.123Z"
+}

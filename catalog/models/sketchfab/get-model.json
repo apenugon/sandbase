@@ -1,0 +1,55 @@
+{
+  "name": "sketchfab/get-model",
+  "display_name": "Sketchfab Get Model",
+  "type": "api",
+  "vendor": "Sketchfab",
+  "vendor_slug": "sketchfab",
+  "description": "Details and the credit line for a model found with search_models or pasted from sketchfab.com.",
+  "tags": [
+    "api",
+    "sketchfab",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "sketchfab",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sketchfab/get-model"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "uid": {
+        "type": "string",
+        "example": "9aea3b516d3e4e169710049b32282670",
+        "description": "Model uid, e.g. 9aea3b516d3e4e169710049b32282670 (a model URL is accepted too)."
+      },
+      "url": {
+        "type": "string",
+        "description": "https://sketchfab.com/3d-models/{name}-{uid}; used when uid is absent."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Sketchfab Get Model API\n\nThis API retrieves metadata for a single Sketchfab 3D model, including author information, licensing requirements, geometry counts, available export formats, and ready-to-use attribution text. Requests require either the unique model identifier string or a full sketchfab.com model URL. It does not provide binary file download links, as asset archives require authenticated user sessions on Sketchfab.\n\n## Use cases\n\n- Displaying embedded 3D model previews alongside technical specifications like face and vertex counts.\n- Generating compliant attribution strings and verifying Creative Commons usage requirements before embedding assets.\n- Inspecting available archive formats, file sizes in bytes, and texture counts for downloadable models.\n- Retrieving detailed model metadata after discovering items via the search endpoint.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sketchfab/get-model\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"uid\": \"9aea3b516d3e4e169710049b32282670\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `uid` | string | No | Model uid, e.g. 9aea3b516d3e4e169710049b32282670 (a model URL is accepted too). |\n| `url` | string | No | https://sketchfab.com/3d-models/{name}-{uid}; used when uid is absent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"animation_count\": 0,\n  \"attribution\": \"\\\"The Wizard's Chair\\\" (https://sketchfab.com/3d-models/the-wizards-chair-9aea3b516d3e4e169710049b32282670) by SilkevdSmissen (https://sketchfab.com/SilkevdSmi...\",\n  \"author\": {\n    \"display_name\": \"SilkevdSmissen\",\n    \"profile_url\": \"https://sketchfab.com/SilkevdSmissen\",\n    \"uid\": \"5a7cfd6e11d3497199e8bc4e66a0d7cb\",\n    \"username\": \"SilkevdSmissen\"\n  },\n  \"categories\": [\n    \"art-abstract\"\n  ],\n  \"comment_count\": 15,\n  \"created_at\": \"2020-11-02T20:36:40.602687\",\n  \"description\": \"This prop was made as an assignment for my Digital Sculpting course at DAE Howest. It will be part of a small diorama. I chose to create a wizard's living ro...\",\n  \"download_count\": 3907,\n  \"embed_url\": \"https://sketchfab.com/models/9aea3b516d3e4e169710049b32282670/embed\",\n  \"face_count\": 999786,\n  \"formats\": [\n    {\n      \"face_count\": 999786,\n      \"format\": \"glb\",\n      \"size_bytes\": 34741352,\n      \"texture_count\": 0,\n      \"texture_max_resolution\": 0,\n      \"vertex_count\": 567902\n    }\n  ],\n  \"is_age_restricted\": false,\n  \"is_downloadable\": true,\n  \"license\": {\n    \"attribution_required\": true,\n    \"commercial_use_allowed\": false,\n    \"full_name\": \"CC Attribution-NonCommercial-NoDerivs\",\n    \"label\": \"CC Attribution-NonCommercial-NoDerivs\",\n    \"requirements\": \"Author must be credited. No commercial use. Modified versions can not be distributed.\",\n    \"slug\": \"by-nc-nd\",\n    \"uid\": \"34b725081a6a4184957efaec2cb84ed3\",\n    \"url\": \"http://creativecommons.org/licenses/by-nc-nd/4.0/\"\n  },\n  \"like_count\": 477,\n  \"material_count\": 20,\n  \"name\": \"The Wizard's Chair\",\n  \"notice\": \"Metadata from the Sketchfab Data API. Model archives can only be downloaded by a signed-in Sketchfab user (OAuth Download API), so no download URL is returne...\",\n  \"observed_at_ms\": 1798333200330,\n  \"page_url\": \"https://sketchfab.com/3d-models/the-wizards-chair-9aea3b516d3e4e169710049b32282670\",\n  \"published_at\": \"2020-11-03T13:58:21.718675\",\n  \"source_url\": \"https://api.sketchfab.com/v3/models/9aea3b516d3e4e169710049b32282670\",\n  \"staff_picked\": true,\n  \"tags\": [\n    \"dae\"\n  ],\n  \"texture_count\": 0,\n  \"thumbnail\": {\n    \"height\": 576,\n    \"url\": \"https://media.sketchfab.com/models/9aea3b516d3e4e169710049b32282670/thumbnails/0d1323875aea4916af4533b6c634b720/33496399439944519081eedd1632b0fd.jpeg\",\n    \"width\": 1024\n  },\n  \"thumbnails\": [\n    {\n      \"height\": 1080,\n      \"url\": \"https://media.sketchfab.com/models/9aea3b516d3e4e169710049b32282670/thumbnails/0d1323875aea4916af4533b6c634b720/8b5246ce29be4e688ab94e44e49d909a.jpeg\",\n      \"width\": 1920\n    }\n  ],\n  \"uid\": \"9aea3b516d3e4e169710049b32282670\",\n  \"updated_at\": \"2022-07-20T09:10:00.962645\",\n  \"vertex_count\": 499991,\n  \"view_count\": 12303\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `uid` | The unique alphanumeric identifier for the 3D model. |\n| `attribution` | Preformatted attribution string containing the model name, page URL, author, and license information. |\n| `license.requirements` | Human-readable summary of the permissions and restrictions defined by the model's license. |\n| `face_count` | Total number of polygon faces contained in the primary model geometry. |\n| `vertex_count` | Total number of geometric vertices in the model. |\n| `is_downloadable` | Boolean indicating whether model files are available for download on Sketchfab. |\n| `formats[].format` | File extension and packaging type of an available download archive, such as glb, gltf, or usdz. |\n| `formats[].size_bytes` | Archive file size measured in bytes. |\n| `embed_url` | Direct URL used to display the interactive Sketchfab 3D viewer in an iframe. |\n| `thumbnails[].url` | Public URL for a rendered preview image at the specified pixel width and height. |\n\n## Notes\n\n- You can identify the model by passing either a 32-character hexadecimal `uid` or a full `url` matching `https://sketchfab.com/3d-models/{name}-{uid}`.\n- Direct file download URLs are never returned because downloading archives requires an authenticated OAuth session on Sketchfab.\n- To find model identifiers from search queries or category filters, use [sketchfab/search-models](/apis/sketchfab/search-models).\n- Data comes from Sketchfab and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sketchfab/get-model",
+  "created_at": "2026-12-27T00:38:43.358Z"
+}

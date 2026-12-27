@@ -1,0 +1,56 @@
+{
+  "name": "bilibili/huahuo/upper-draft-performance",
+  "display_name": "Bilibili Creator Video Performance",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get content breakdown and audience traffic metrics for a Bilibili creator across a specified time window using their account ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-draft-performance"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "upper_mid"
+    ],
+    "properties": {
+      "day_range": {
+        "type": "integer",
+        "title": "Day Range",
+        "example": 3,
+        "description": "Day range."
+      },
+      "upper_mid": {
+        "type": "integer",
+        "title": "Upper Mid",
+        "example": 359844033,
+        "description": "Upper mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Video Performance API\n\nThis endpoint returns aggregated content and viewership statistics for a specific Bilibili creator. It provides breakdowns of video duration, topic categories, traffic sources, and performance rankings relative to peers. Queries require the creator's member ID and optionally take a time window setting.\n\n## Use cases\n\n- Analyze a creator's preferred video duration profile across recent uploads.\n- Inspect the category distribution to identify the primary content genres of a creator.\n- Measure viewership device shares across mobile applications, desktop web, and TV platforms.\n- Benchmark a creator's trending video frequency against peer accounts in the same niche.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-draft-performance\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"upper_mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `upper_mid` | integer | Yes | Upper mid. |\n| `day_range` | integer | No | Day range. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"draft_cnt\": 18,\n  \"draft_percentile_tag\": \"\",\n  \"duration_distribution\": [\n    {\n      \"count\": 58.0,\n      \"section_desc\": \"1-3min\"\n    }\n  ],\n  \"hot_draft_cnt\": 18,\n  \"hot_percentile_tag\": \"高于75%同类UP主\",\n  \"must_week_cnt\": 2,\n  \"must_week_percentile_tag\": \"高于75%同类UP主\",\n  \"order_cnt\": 2,\n  \"order_percentile_tag\": \"\",\n  \"partition_distribution\": [\n    {\n      \"count\": 74.0,\n      \"section_desc\": \"影视\"\n    }\n  ],\n  \"rank_cnt\": 16,\n  \"rank_percentile_tag\": \"高于75%同类UP主\",\n  \"traffic_distribution\": [\n    {\n      \"count\": 0.791791995648753,\n      \"section_desc\": \"APP\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `draft_cnt` | Total number of videos included in the reporting period. |\n| `duration_distribution[].section_desc` | Video duration range label, such as 1-3min or 3-5min. |\n| `duration_distribution[].count` | Percentage share of videos that fall within the duration interval. |\n| `hot_draft_cnt` | Count of trending or high-performing videos achieved in the period. |\n| `hot_percentile_tag` | Comparative ranking label scoring the creator against peer accounts. |\n| `partition_distribution[].section_desc` | Content category or partition name assigned to the videos. |\n| `partition_distribution[].count` | Percentage share of uploads belonging to the content partition. |\n| `traffic_distribution[].section_desc` | Traffic channel or device platform name, such as APP, PC, or OTT. |\n| `traffic_distribution[].count` | Proportion of total views originating from the designated traffic channel. |\n\n## Notes\n\n- The `upper_mid` parameter requires the target creator's numerical user identifier.\n- The `day_range` parameter accepts 1 for 30 days, 2 for 90 days, or 3 for 180 days, with 3 applied as the default.\n- Percentile benchmark fields return empty strings when comparative peer data is unavailable.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-draft-performance",
+  "created_at": "2026-12-27T04:19:14.136Z"
+}

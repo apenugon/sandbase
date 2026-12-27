@@ -1,0 +1,63 @@
+{
+  "name": "hupu/thread-replies",
+  "display_name": "Hupu Thread Replies",
+  "type": "api",
+  "vendor": "Hupu",
+  "vendor_slug": "hupu",
+  "description": "List paginated replies from a specific Hupu forum thread using its URL or thread ID.",
+  "tags": [
+    "api",
+    "hupu",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "hupu",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hupu/thread-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bbs.hupu.com/644373697.html",
+        "description": "A Hupu thread link such as https://bbs.hupu.com/644373697.html, or just the thread ID 644373697. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Hupu Thread Replies API\n\nThis endpoint returns the comments and replies posted to a Hupu thread, ordered by rank with 20 items per page. It provides comment text, author metadata, like counts, IP locations, and indicators for highlighted replies. Provide a full thread URL or numeric thread ID to start traversing pages.\n\n## Use cases\n\n- Analyze community sentiment and popular viewpoints on specific sports discussions.\n- Track engagement and upvote counts across top-ranked community comments.\n- Identify active forum contributors by inspecting author IDs and posting locations.\n- Archive discussion records and user debates from public community threads.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hupu/thread-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bbs.hupu.com/644373697.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Hupu thread link such as https://bbs.hupu.com/644373697.html, or just the thread ID 644373697. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"thread_replies\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.nehTbnStc-smpO9sWplBJuTrkIyycsT4f1F7o7PvSdWbGpkInD8NybCCFn3ja3tKFdvZqaTJToqiBUmg_0IpgnhfyUnTNwaUdvdx03MvwjdgpidTYyOKC4-8i6FdlcW41eXrZtIG6tkuJ7L-uOR_qbtJq...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hupu\",\n  \"results\": [\n    {\n      \"author_id\": \"218309\",\n      \"author_username\": \"南小区周杰伦\",\n      \"collected_at\": \"2026-12-27T08:40:35+00:00\",\n      \"id\": \"17384\",\n      \"ip_location\": \"江苏\",\n      \"is_light\": true,\n      \"light_count\": 1413,\n      \"platform\": \"hupu\",\n      \"posted_at\": \"2026-12-02T12:20:39+00:00\",\n      \"rank\": 1,\n      \"text\": \"越南军人警察都从商，互相制衡，以毒攻毒\",\n      \"thread_id\": \"644373697\",\n      \"thread_url\": \"https://bbs.hupu.com/644373697.html\",\n      \"total_count\": 709\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the reply. |\n| `results[].text` | Text content of the reply. |\n| `results[].author_username` | Username of the member who posted the reply. |\n| `results[].author_id` | Unique identifier of the author profile. |\n| `results[].posted_at` | Timestamp indicating when the comment was submitted. |\n| `results[].light_count` | Total count of upvotes received by the reply. |\n| `results[].is_light` | Flag indicating whether the reply is featured as a highlighted comment. |\n| `results[].ip_location` | Geographical province or region detected from the author IP address. |\n| `results[].rank` | Sequential rank number of the reply within the thread. |\n| `next_page_token` | Pagination cursor string to pass into subsequent calls for the next batch of replies. |\n\n## Notes\n\n- The url parameter accepts either a complete thread link (such as https://bbs.hupu.com/644373697.html) or just the numeric thread ID.\n- Pass the next_page_token value into page_token on subsequent requests to retrieve additional pages.\n- Each page returns up to 20 replies, and the final page omits next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hupu/thread-replies",
+  "created_at": "2026-12-27T08:00:36.42Z"
+}

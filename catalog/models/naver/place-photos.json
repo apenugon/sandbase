@@ -1,0 +1,71 @@
+{
+  "name": "naver/place-photos",
+  "display_name": "Naver Place Photos",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "Images of one place.",
+  "tags": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/place-photos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "place_id"
+    ],
+    "properties": {
+      "place_id": {
+        "type": "string",
+        "description": "Naver Place business id. Pattern: ^[0-9]{1,20}$."
+      },
+      "sections": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"biz\"]"
+        ],
+        "description": "Photo viewer sections to read; the page asks for all six."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "next from the previous page (a JSON object of section id to last cursor)."
+      },
+      "business_type": {
+        "type": "string",
+        "example": "place",
+        "description": "Place vertical (place works for every business). Pattern: ^[a-z]{1,30}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Naver Place Photos API\n\nThis API retrieves photos and videos published for a Naver Place across multiple sections, including official business photos, visitor review uploads, and clips. It requires a Naver Place business ID and optionally accepts specific section filters or a continuation token to retrieve subsequent pages.\n\n## Use cases\n\n- Displaying official store photos and visitor media in a local business directory.\n- Auditing user-submitted and business-uploaded imagery for brand compliance.\n- Extracting image URLs and dimensions to generate responsive photo galleries for venues.\n- Monitoring new visual content and video clips associated with a specific venue over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/place-photos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": \"1501340733\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `business_type` | string | No | Place vertical (place works for every business). Pattern: ^[a-z]{1,30}$. |\n| `continuation` | string | No | next from the previous page (a JSON object of section id to last cursor). |\n| `place_id` | string | Yes | Naver Place business id. Pattern: ^[0-9]{1,20}$. |\n| `sections` | array<string> | No | Photo viewer sections to read; the page asks for all six. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"business_type\": \"place\",\n  \"count\": 85,\n  \"cursors\": [\n    {\n      \"has_next\": true,\n      \"id\": \"biz\",\n      \"last_cursor\": \"20\",\n      \"start_index\": 20\n    }\n  ],\n  \"next\": \"{\\\"biz\\\":\\\"20\\\",\\\"placeReview\\\":\\\"^^^U1NtaVJ2RldIRnk4M3FVM0szMUlrelg4Rk0vaWw2MHhFd0lWV3dwNDVnSy9YRVd3bXgxRlFSbThaSHVYWVRDZGQwQW43VUh5dTZoZFdwcmJWNjNadHIwOTIyMlVVVi8...\",\n  \"observed_at_ms\": 1798333144900,\n  \"photos\": [\n    {\n      \"author\": null,\n      \"business_name\": \"생활생돈 선릉본점\",\n      \"clip\": null,\n      \"date\": null,\n      \"description\": null,\n      \"external_link\": null,\n      \"height\": 1000,\n      \"link_url\": \"\",\n      \"media_format\": \"image\",\n      \"media_source\": \"business\",\n      \"origin_type\": null,\n      \"original_url\": \"https://ldb-phinf.pstatic.net/20261127_1/1795745713175pupck_JPEG/KakaoTalk_20261127_095902851_13.jpg\",\n      \"source_title\": null,\n      \"thumbnail_url\": \"https://search.pstatic.net/common/?autoRotate=true&quality=95&type=w750&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20261127_1%2F1795745713175pupck_JPEG%2FKaka...\",\n      \"title\": \"생활생돈 선릉본점\",\n      \"video\": null,\n      \"view_id\": \"cocoa\",\n      \"visitor_review\": null,\n      \"width\": 1500\n    }\n  ],\n  \"place_id\": \"1501340733\",\n  \"place_name\": \"생활생돈 선릉본점\",\n  \"sections\": [\n    \"biz\"\n  ],\n  \"source_url\": \"https://pcmap.place.naver.com/place/1501340733/photo\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `place_id` | The unique numeric Naver Place identifier for the business. |\n| `count` | Total number of photo and video items returned in the current response. |\n| `next` | Serialized JSON string mapping section identifiers to pagination cursors for fetching the next page. |\n| `cursors[].id` | The identifier of the photo section, such as biz, placeReview, or clip. |\n| `cursors[].has_next` | Boolean indicating whether additional media items are available in this specific section. |\n| `photos[].original_url` | Direct URL to the full-resolution source image file. |\n| `photos[].thumbnail_url` | URL for the resized and optimized preview thumbnail. |\n| `photos[].media_source` | Origin category of the media, such as business for owner-uploaded files. |\n| `photos[].width` | Width of the original media item in pixels. |\n| `photos[].height` | Height of the original media item in pixels. |\n\n## Notes\n\n- To request subsequent pages, pass the value of the 'next' field into the 'continuation' parameter while keeping 'place_id', 'business_type', and 'sections' identical.\n- The 'sections' parameter can be customized to query specific subsets, such as business photos ('biz') or review media ('placeReview').\n- To retrieve written text and ratings alongside user review photos, pair this endpoint with [naver/place-visitor-reviews](/apis/naver/place-visitor-reviews).\n- Data comes from Naver Place and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/place-photos",
+  "created_at": "2026-12-27T00:54:31.898Z"
+}

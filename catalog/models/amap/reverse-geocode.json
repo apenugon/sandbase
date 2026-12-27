@@ -1,0 +1,53 @@
+{
+  "name": "amap/reverse-geocode",
+  "display_name": "AMap Reverse Geocode",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Find the administrative area and city adcode of a coordinate (needed by `weather` and `route_transit`), or the nearest named place.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/reverse-geocode"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "location"
+    ],
+    "properties": {
+      "location": {
+        "type": "string",
+        "example": "116.397428,39.90923",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Reverse Geocode API\n\nThe AMap Reverse Geocode API converts geographic coordinates into administrative location data, street addresses, and nearby landmarks. It requires a single input string containing longitude and latitude in the GCJ-02 coordinate system. The response includes administrative divisions with adcodes, nearby road details, and the closest point of interest.\n\n## Use cases\n\n- Retrieve the city administrative code (city_adcode) from a device's coordinates to query regional transit routes or forecasts.\n- Resolve a user's current GPS location into a human-readable street address and house number.\n- Identify the nearest landmark or point of interest for location tagging in check-in features.\n- Determine the closest road and its directional offset for vehicle positioning applications.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/reverse-geocode\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"location\": \"116.397428,39.90923\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `location` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"adcode\": \"110101\",\n  \"city\": \"北京市\",\n  \"city_adcode\": \"110000\",\n  \"city_code\": \"010\",\n  \"country\": \"中国\",\n  \"country_code\": \"CN\",\n  \"description\": \"北京市,北京市,东城区\",\n  \"district\": \"东城区\",\n  \"district_adcode\": \"110101\",\n  \"house_number\": \"69号\",\n  \"location\": \"116.397428,39.90923\",\n  \"nearest_poi\": {\n    \"adcode\": \"110101\",\n    \"address\": \"长安街北侧\",\n    \"latitude\": 39.909187,\n    \"longitude\": 116.397463,\n    \"name\": \"天安门\",\n    \"poiid\": \"B000A60DA1\",\n    \"url\": \"https://www.amap.com/detail/B000A60DA1\"\n  },\n  \"observed_at_ms\": 1798333236295,\n  \"position\": \"在天安门附近, 在广场西路旁边, 靠近西长安街--广场西侧路路口\",\n  \"province\": \"北京市\",\n  \"province_adcode\": \"110000\",\n  \"roads\": [\n    {\n      \"direction\": \"East\",\n      \"distance_m\": 152,\n      \"latitude\": 39.9091,\n      \"level\": \"7\",\n      \"longitude\": 116.396,\n      \"name\": \"广场西路\",\n      \"road_id\": \"010J50F00202065684\",\n      \"width_m\": 4\n    }\n  ],\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/regeo\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `city_adcode` | Six-digit administrative division code for the city level, used by query APIs like weather and transit. |\n| `district` | Name of the district or county corresponding to the coordinate location. |\n| `position` | Natural-language descriptive text detailing the coordinate's proximity to landmarks and intersections. |\n| `nearest_poi.name` | Name of the closest point of interest (POI) to the requested coordinate. |\n| `nearest_poi.poiid` | Unique AMap identifier for the nearest point of interest. |\n| `roads[].name` | Name of a nearby road identified in relation to the coordinate. |\n| `roads[].distance_m` | Distance from the input coordinate to the road in meters. |\n| `roads[].direction` | Compass direction from the input coordinate to the nearby road. |\n\n## Notes\n\n- The input `location` must be formatted as `longitude,latitude` using China's GCJ-02 coordinate system rather than standard WGS-84 coordinates.\n- Administrative codes such as `city_adcode` returned in the response can be directly passed into [amap/weather](/apis/amap/weather) or [amap/route-transit](/apis/amap/route-transit).\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/reverse-geocode",
+  "created_at": "2026-12-27T00:42:13.117Z"
+}

@@ -1,11 +1,13 @@
-# Google models API: 99 endpoints with pricing and code examples
+# Google models API: 101 endpoints with pricing and code examples
 
-Call 99 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 101 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`google/ads`](../models/google/ads.md) | Get the paid ads Google shows for a query in a location, with advertiser, headline, description, displayed link, sitelinks and position. | $0.01 per call |
 | [`google/ads-transparency`](../models/google/ads-transparency.md) | Ads an advertiser is running on Google, from the Ads Transparency Center: creatives, formats, first and last shown dates. | $0.015 per call |
+| [`google/ads-transparency-ad-details`](../models/google/ads-transparency-ad-details.md) | Look up details for a single ad from the Google Ads Transparency Center using its URL. Returns ad formats, run dates, impression ranges,… | about $0.0012 per call |
+| [`google/ads-transparency-advertiser-search`](../models/google/ads-transparency-advertiser-search.md) | Search the Google Ads Transparency Center by company name or keyword. Returns matching advertiser identifiers, entity names, regions, and… | about $0.0012 per call |
 | [`google/ai-mode`](../models/google/ai-mode.md) | Ask Google AI Mode a prompt and receive the cited answer it generates. AI Mode composes the answer at search time, so repeat calls on one… | about $0.002 per call |
 | [`google/ai-overview`](../models/google/ai-overview.md) | Ask Google Search a prompt and receive the AI Overview it generated for that scrape, with every source Google listed. Google regenerates… | about $0.0015 per call |
 | [`google/autocomplete`](../models/google/autocomplete.md) | Get Google search box suggestions for a partial query, localized by country and language. | $0.01 per call |

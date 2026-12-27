@@ -1,0 +1,20 @@
+# Dongchedi API: 4 endpoints with pricing and code examples
+
+Call 4 Dongchedi endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`dongchedi/new-cars`](../models/dongchedi/new-cars.md) | List newly launched or upcoming car models in China by month, including launch dates, series identifiers, and pricing ranges. | from $0.068042 per run, depending on parameters |
+| [`dongchedi/series-prices`](../models/dongchedi/series-prices.md) | List trim-level vehicle pricing for a specific car model in a Chinese city, including official guide figures, local dealer quotes, and… | from $0.039521 per run, depending on parameters |
+| [`dongchedi/video-categories`](../models/dongchedi/video-categories.md) | List the standard video categories on Dongchedi along with their default display ranks. | from $0.0045 per run, depending on parameters |
+| [`dongchedi/videos`](../models/dongchedi/videos.md) | List car videos from Dongchedi filtered by category or vehicle model series ID. Each response returns approximately 24 video records with… | from $0.076312 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "dongchedi/new-cars"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

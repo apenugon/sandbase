@@ -1,0 +1,70 @@
+{
+  "name": "alibaba-com/reviews",
+  "display_name": "Alibaba.com Product Reviews",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "List buyer reviews, star ratings, and seller replies for an Alibaba.com product. Takes a numeric product identifier or a product detail URL.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge."
+      },
+      "filter": {
+        "type": "string",
+        "description": "Which reviews to keep: all (default), with_media (with photos or videos) or rating_5 to rating_1 (one star level)."
+      },
+      "company_id": {
+        "type": "string",
+        "description": "The seller's company ID, a digit string, as found in company_id on product_detail and search rows. On reviews it saves a lookup and answers 3 to 8 seconds sooner; on shop_reviews it goes with seller_id in place of shop_id."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Product Reviews API\n\nThis endpoint returns paginated customer reviews for a specified Alibaba.com product. Each record contains review text, star rating, submission date, reviewer country code, and optional seller replies. Requests require a product URL or product ID, with optional filters for star rating, media presence, and seller company ID.\n\n## Use cases\n\n- Track buyer feedback and recurring quality complaints for competitor items.\n- Evaluate supplier reliability by reading customer reviews and verification flags before placing wholesale orders.\n- Analyze average customer satisfaction across different product categories.\n- Archive customer ratings and seller responses for market research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"1601725735477\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge. |\n| `company_id` | string | No | The seller's company ID, a digit string, as found in company_id on product_detail and search rows. On reviews it saves a lookup and answers 3 to 8 seconds sooner; on shop_reviews it goes with seller_id in place of shop_id. |\n| `filter` | string | No | Which reviews to keep: all (default), with_media (with photos or videos) or rating_5 to rating_1 (one star level). |\n| `page_token` | string | No | Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.AoXrQs8lsIg_dBf1l5J28L2wAdP6OdW8OboCsyjxVGTJnPYOOgq_teTiJ3Bzb3WYtD2ocyJ4a7yOrTDUpFFLEUzrN-4uKucP435-Omkl5mBP90aF0lhH6NQKX-I7nLqI9PSBw-m6c7qovowebFNYXiAhn...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"author_name\": \"B***n\",\n      \"collected_at\": \"2026-12-27T09:02:05+00:00\",\n      \"country_code\": \"US\",\n      \"id\": \"6000083515122\",\n      \"image_urls\": [],\n      \"is_verified_purchase\": false,\n      \"platform\": \"alibaba_intl\",\n      \"posted_at\": \"2026-12-07T00:00:00+00:00\",\n      \"product_id\": \"1601725735477\",\n      \"product_image_url\": \"https://s.alicdn.com/@sc04/kf/Hdd66cc41eb35470793aa6199f90b9d57B.jpg\",\n      \"product_price_label\": \"$0.69-0.77\",\n      \"product_title\": \"Good Price for iPhone 18 Pro Max Magnetic Frosted Mobile Phone case for iPhone 17 16 15 14 13 12 Back Cover with Box for Samsung\",\n      \"product_url\": \"https://www.alibaba.com/product-detail/Good-Price-for-iPhone-18-Pro_1601725735477.html\",\n      \"rank\": 1,\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"seller_reply\": \"Thanks for your support. Hope we can have a long-term cooperation.\",\n      \"seller_reply_at\": \"2026-12-07T00:00:00+00:00\",\n      \"text\": \"same as usual my new supplier honest realizable and fast thanks again\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the product review. |\n| `results[].product_id` | The numeric identifier of the product being reviewed. |\n| `results[].rating` | The score assigned by the reviewer, on a scale of 1 to 5. |\n| `results[].text` | The review text submitted by the buyer. |\n| `results[].posted_at` | The timestamp indicating when the buyer submitted the review. |\n| `results[].is_verified_purchase` | Indicates whether the platform confirmed the reviewer completed an order for the item. |\n| `results[].country_code` | The two-letter country code of the reviewer. |\n| `results[].seller_reply` | The public response text provided by the supplier, if available. |\n| `next_page_token` | The pagination token to pass in subsequent requests to retrieve the next page of results. |\n\n## Notes\n\n- Accepts a product detail link or a numeric product ID in the url parameter.\n- Supplying company_id avoids an internal lookup and reduces response latency by several seconds.\n- Results return up to 20 reviews per page; supply next_page_token as page_token to fetch subsequent entries.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/reviews",
+  "created_at": "2026-12-27T08:40:41.994Z"
+}

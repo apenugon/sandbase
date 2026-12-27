@@ -1,0 +1,79 @@
+{
+  "name": "lowendtalk/latest-posts",
+  "display_name": "LowEndTalk Latest Discussions",
+  "type": "api",
+  "vendor": "LowEndTalk",
+  "vendor_slug": "lowendtalk",
+  "description": "List recent discussions from LowEndTalk with opening post text, categories, and author details using optional pagination tokens.",
+  "tags": [
+    "api",
+    "lowendtalk",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lowendtalk",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lowendtalk/latest-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001188
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.001188
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.00594
+      }
+    ]
+  },
+  "readme": "# LowEndTalk Latest Discussions API\n\nThis endpoint retrieves the newest discussions across LowEndTalk, including full opening post content in plain text and HTML format. Callers can set a custom limit or leave inputs empty to read the default batch. Subsequent results can be fetched by passing the returned token back into the next request.\n\n## Use cases\n\n- Track new hosting provider offers and discount promotions across the forum.\n- Monitor server outage reports and security incident announcements in real time.\n- Aggregate web hosting community discussions into a centralized dashboard.\n- Analyze discussion topics and member activity trends across different forum categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lowendtalk/latest-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"latest_posts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.a2PHjyUTPaMkZ1kQ-5w8_MC1hZTKTht31MG1HIqKUE5iRbv-9tDaW11_VkYJzPLSkD_t0Y2AbizI1Pii1RhhDY3QmxXErXoSukhza2A1ruuHYfODMLl9Q14LXnkq2O3M6BdNsJWr9IBtBkuUtBhQH0JjZ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lowendtalk\",\n  \"results\": [\n    {\n      \"author_username\": \"insevens\",\n      \"category\": \"General\",\n      \"collected_at\": \"2026-12-27T08:40:57+00:00\",\n      \"id\": \"225600\",\n      \"platform\": \"lowendtalk\",\n      \"posted_at\": \"2026-12-27T08:38:34+00:00\",\n      \"rank\": 1,\n      \"text\": \"Hi everyone, I'm currently renting multiple VPS instances. Considering the long-term costs, I'm planning to purchase a physical server, colocate it in a data...\",\n      \"text_html\": \"<p>Hi everyone, I&#039;m currently renting multiple VPS instances. Considering the long-term costs, I&#039;m planning to purchase a physical server, colocate...\",\n      \"title\": \"Moving from Multiple VPS Instances to a Colocated Dell R740xd with Dual Xeon Platinum 8268\",\n      \"url\": \"https://lowendtalk.com/discussion/225600/moving-from-multiple-vps-instances-to-a-colocated-dell-r740xd-with-dual-xeon-platinum-8268\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token string to pass into the next request to retrieve the following page of discussions. |\n| `pagination.has_more` | Boolean indicator showing whether additional pages of discussions exist. |\n| `results[].id` | Unique numeric identifier for the forum discussion. |\n| `results[].title` | Title of the discussion thread. |\n| `results[].category` | Forum category assigned to the discussion. |\n| `results[].author_username` | Username of the account that started the discussion. |\n| `results[].posted_at` | Timestamp showing when the thread was originally posted in UTC. |\n| `results[].text` | Full plain text content of the opening post. |\n| `results[].url` | Web address linking directly to the forum discussion thread. |\n\n## Notes\n\n- Set limit between 1 and 100 discussions per call; the default value is 20.\n- Supply next_page_token as page_token in the following call to retrieve subsequent rows; tokens remain valid for 24 hours.\n- The next_page_token field is omitted on the final page of results.\n\n## Pricing\n\n$0.001188 per block of 20 rows: the default 20 rows cost $0.001188, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lowendtalk/latest-posts",
+  "created_at": "2026-12-27T08:10:09.412Z"
+}

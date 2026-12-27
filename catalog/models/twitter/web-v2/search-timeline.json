@@ -1,0 +1,67 @@
+{
+  "name": "twitter/web-v2/search-timeline",
+  "display_name": "Twitter Search Results",
+  "type": "api",
+  "vendor": "Twitter",
+  "vendor_slug": "twitter",
+  "description": "Search posts, users, or lists on Twitter by keyword and category type.",
+  "tags": [
+    "api",
+    "twitter"
+  ],
+  "capabilities": [
+    "api",
+    "twitter"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitter/web-v2/search-timeline"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "title": "Cursor",
+        "description": "Cursor"
+      },
+      "keyword": {
+        "type": "string",
+        "title": "Keyword",
+        "example": "Elon Musk",
+        "description": "Search keyword"
+      },
+      "need_format": {
+        "type": "boolean",
+        "title": "Need Format",
+        "example": false,
+        "description": "twitter / Whether to format the response into the simplified / twitter / web structure (default False returns raw X GraphQL)"
+      },
+      "search_type": {
+        "type": "string",
+        "title": "Search Type",
+        "example": "Top",
+        "description": "Search type"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Twitter Search Results API\n\nThis endpoint returns matching posts, user profiles, or lists for a given query. It requires a keyword string and accepts filters such as search category and pagination cursors. Responses can be retrieved as raw timeline data or as a simplified formatted structure.\n\n## Use cases\n\n- Track public brand or product mentions across recent posts.\n- Discover user profiles and influencers operating within a specific niche.\n- Monitor real-time discussions surrounding breaking news topics.\n- Retrieve high-engagement media posts associated with specific keywords.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitter/web-v2/search-timeline\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"Elon Musk\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search keyword |\n| `search_type` | string | No | Search type |\n| `cursor` | string | No | Cursor |\n| `need_format` | boolean | No | twitter / Whether to format the response into the simplified / twitter / web structure (default False returns raw X GraphQL) |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"search_by_raw_query\": {\n      \"search_timeline\": {\n        \"timeline\": {\n          \"instructions\": [\n            {\n              \"entries\": [\n                \"...\"\n              ],\n              \"type\": \"TimelineAddEntries\"\n            }\n          ],\n          \"responseObjects\": {\n            \"feedbackActions\": [\n              {\n                \"key\": \"-2085265619\",\n                \"value\": \"...\"\n              }\n            ]\n          }\n        }\n      }\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.search_by_raw_query.search_timeline.timeline.instructions[]` | List of instructions containing search timeline entries and module elements. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].entryId` | Unique identifier string for the timeline entry. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].content.itemContent.tweet_results.result.legacy.full_text` | Complete text content of the matching post. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].content.itemContent.tweet_results.result.legacy.created_at` | Timestamp indicating when the post was authored. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].content.itemContent.tweet_results.result.legacy.favorite_count` | Total number of likes received by the post. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].content.itemContent.tweet_results.result.legacy.retweet_count` | Total number of times the post has been reposted. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].content.itemContent.tweet_results.result.core.user_results.result.core.screen_name` | Username handle of the account that authored the post. |\n| `data.search_by_raw_query.search_timeline.timeline.instructions[].entries[].content.itemContent.tweet_results.result.views.count` | Total number of views recorded for the post. |\n\n## Notes\n\n- Supported search_type values include Top, Latest, Media, People, and Lists.\n- Pagination requires passing the bottom cursor value from the previous response while maintaining the same keyword and search_type.\n- Matches can stem from quoted posts, linked article metadata, media, or account signals, meaning the exact keyword may not always appear directly in the post text.\n- Setting need_format to true converts the nested GraphQL response into a simplified structure with explicit next and previous cursors.\n\n## Pricing\n\n$0.02 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitter/web-v2/search-timeline",
+  "created_at": "2026-12-27T04:36:45.53Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/artist-ranking",
+  "display_name": "NetEase Cloud Music Top Artist Charts",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List the top 100 artists on NetEase Cloud Music for a selected geographic region. Accepts a target region parameter to view Chinese, Western, Korean, or Japanese music rankings.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/artist-ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "area": {
+        "type": "string",
+        "description": "Which chart: chinese (default), western, korean or japanese."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Top Artist Charts API\n\nRetrieve the current top 100 artist ranking on NetEase Cloud Music by region. Each entry contains current rank, previous chart position, heat score, album totals, and song counts. The query requires selecting an area such as Chinese, Western, Korean, or Japanese, defaulting to Chinese when omitted.\n\n## Use cases\n\n- Track regional popularity shifts and momentum for recording artists across key markets.\n- Identify rising musicians by evaluating current rank against previous chart positions.\n- Compare catalog size against heat scores to study engagement per released track.\n- Populate regional music discovery feeds and industry ranking dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/artist-ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area` | string | No | Which chart: chinese (default), western, korean or japanese. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_ranking\",\n  \"count\": 100,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_count\": 75,\n      \"aliases\": [\n        \"JJ Lin\"\n      ],\n      \"avatar_url\": \"https://p1.music.126.net/78q0jUUJ0h08GxAs2G-tCA==/109951168529051968.jpg\",\n      \"collected_at\": \"2026-12-27T09:05:12+00:00\",\n      \"display_name\": \"林俊杰\",\n      \"heat_score\": 63769001,\n      \"id\": \"3684\",\n      \"platform\": \"netease_music\",\n      \"previous_rank\": 0,\n      \"rank\": 1,\n      \"song_count\": 605,\n      \"url\": \"https://music.163.com/#/artist?id=3684\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of ranked artists returned in the response. |\n| `results[].rank` | The current position of the artist on the regional chart. |\n| `results[].previous_rank` | The position of the artist in the prior chart period, where 0 indicates a new entry or previously unranked artist. |\n| `results[].display_name` | The primary name of the artist as shown on the platform. |\n| `results[].aliases[]` | Alternate names, stage names, or romanized spellings for the artist. |\n| `results[].heat_score` | The platform metric representing listener activity and popularity for the artist. |\n| `results[].song_count` | The total number of tracks associated with the artist on the platform. |\n| `results[].album_count` | The total number of albums associated with the artist on the platform. |\n\n## Notes\n\n- The area parameter accepts only chinese, western, korean, or japanese, and defaults to chinese if left blank.\n- Responses return a fixed list of the top 100 entries without pagination.\n- The collected_at timestamp reflects when the snapshot of the chart data was gathered.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/artist-ranking",
+  "created_at": "2026-12-27T08:59:40.974Z"
+}

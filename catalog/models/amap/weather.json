@@ -1,0 +1,53 @@
+{
+  "name": "amap/weather",
+  "display_name": "AMap Weather",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Weather for a city or district adcode (from `cities`, `district` or `reverse_geocode`).",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/weather"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "adcode"
+    ],
+    "properties": {
+      "adcode": {
+        "type": "string",
+        "example": "110000",
+        "description": "6-digit administrative code (adcode), e.g. 110000 Beijing, 110101 Dongcheng. Resolve with `cities` or `district`. Pattern: ^[0-9]{6}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Weather API\n\nThe AMap Weather API returns current weather observations and multi-day forecasts for administrative areas in China. It requires a 6-digit administrative division code (adcode) identifying the target city or district. The response includes current temperatures, daily day and night condition summaries, and wind statistics.\n\n## Use cases\n\n- Displaying real-time temperature and condition badges for a selected city in a mobile app.\n- Showing multi-day weather outlooks alongside travel planning tools.\n- Warning field workers about upcoming high wind or freezing night conditions in specific districts.\n- Enhancing route overviews with current weather at the trip destination.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/weather\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"adcode\": \"110000\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `adcode` | string | Yes | 6-digit administrative code (adcode), e.g. 110000 Beijing, 110101 Dongcheng. Resolve with `cities` or `district`. Pattern: ^[0-9]{6}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"adcode\": \"110000\",\n  \"forecast\": [\n    {\n      \"date\": \"2026-12-27\",\n      \"day\": {\n        \"max_temp_c\": 2,\n        \"min_temp_c\": -6,\n        \"weather\": \"晴\",\n        \"weather_code\": \"00\",\n        \"wind_direction\": \"西风\",\n        \"wind_direction_code\": \"6\",\n        \"wind_power\": \"4-5\",\n        \"wind_power_code\": \"2\"\n      },\n      \"night\": {\n        \"max_temp_c\": 2,\n        \"min_temp_c\": -9,\n        \"weather\": \"晴\",\n        \"weather_code\": \"00\",\n        \"wind_direction\": \"西风\",\n        \"wind_direction_code\": \"6\",\n        \"wind_power\": \"4-5\",\n        \"wind_power_code\": \"2\"\n      },\n      \"weekday\": 6\n    }\n  ],\n  \"live\": {\n    \"temperature_c\": -9,\n    \"weather\": \"晴\",\n    \"weather_code\": \"00\"\n  },\n  \"observed_at_ms\": 1798333246321,\n  \"report_time\": \"2026-12-27 08:30:00\",\n  \"source_url\": \"https://www.amap.com/service/weather?adcode=110000\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `adcode` | The 6-digit administrative area code queried for weather data. |\n| `live.temperature_c` | The current observed temperature in degrees Celsius. |\n| `live.weather` | The current weather description in Chinese characters, such as 晴 (clear). |\n| `live.weather_code` | The numeric condition code identifying the current weather. |\n| `forecast[].date` | The forecast date in YYYY-MM-DD format. |\n| `forecast[].day.max_temp_c` | The predicted daytime maximum temperature in degrees Celsius. |\n| `forecast[].day.min_temp_c` | The predicted daytime minimum temperature in degrees Celsius. |\n| `forecast[].day.wind_direction` | The daytime prevailing wind direction in Chinese text. |\n| `forecast[].night.weather` | The predicted nighttime weather condition description in Chinese text. |\n| `report_time` | The timestamp when the weather report was generated, in YYYY-MM-DD HH:mm:ss format. |\n\n## Notes\n\n- The `adcode` must be a valid 6-digit string matching the pattern `^[0-9]{6}$`.\n- Valid adcode identifiers can be retrieved from [amap/cities](/apis/amap/cities) or [amap/district](/apis/amap/district).\n- Weather condition and wind direction strings are returned in Chinese text alongside numeric status codes.\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/weather",
+  "created_at": "2026-12-27T00:42:33.913Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "sspai/search",
+  "display_name": "SSPAI Article Search",
+  "type": "api",
+  "vendor": "SSPAI",
+  "vendor_slug": "sspai",
+  "description": "Search SSPAI articles with titles matching a given keyword. Returns up to 20 article summaries per page along with author metadata and engagement counts.",
+  "tags": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "sspai",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/sspai/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "AI",
+        "description": "Search words matched against article titles, such as AI, Mac or Notion, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for feed, search and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. feed pages hold about 10 articles and the others up to 20; each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# SSPAI Article Search API\n\nThis endpoint queries SSPAI articles by matching search terms against article titles. It returns article metadata, summaries, author details, like counts, and comment counts. Requests require a keyword string and accept an optional pagination token.\n\n## Use cases\n\n- Monitor SSPAI coverage on specific software tools or productivity workflows.\n- Retrieve article links and summaries related to technology topics.\n- Analyze audience engagement metrics such as likes and comments across specific subjects.\n- Aggregate recent SSPAI posts matching targeted terms into an external feed.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/sspai/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"AI\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words matched against article titles, such as AI, Mac or Notion, up to 100 characters. |\n| `page_token` | string | No | Page token for feed, search and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. feed pages hold about 10 articles and the others up to 20; each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.Glf57qgWNv8ukNews8Zn4Bg1ld8Thlwc6jskOL6aUVXkjG0cXCm8vhWRlJb4aK3O6a-evdQNFRHe2paagEBSy38_fNKI8-clNrAMZhVtsMTBHE6nmWa_X-PPKLRTZqBSqClPMzekxyiglpr9F3M4oFwcm...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"sspai\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdnfile.sspai.com/2023/02/07/9b595ecad53701d071f2552a3cd1e26a.jpg\",\n      \"author_name\": \"lvwzhen\",\n      \"author_slug\": \"lvwzhen\",\n      \"collected_at\": \"2026-12-27T08:45:24+00:00\",\n      \"comment_count\": 11,\n      \"cover_image\": \"https://cdnfile.sspai.com/2023/04/21/4c2e3c086498412b691ea244cc171310.png\",\n      \"id\": \"79400\",\n      \"is_free\": true,\n      \"like_count\": 17,\n      \"platform\": \"sspai\",\n      \"published_at\": \"2023-04-21T12:08:10+00:00\",\n      \"rank\": 1,\n      \"summary\": \"刚刚把中国法律法规的数据喂给ChatGPT，做了一个「中国法律AI助手」，欢迎大家来玩👇🏻https://law-cn-ai.vercel.app\",\n      \"title\": \"用 ChatGPT 做了一个  「中国法律 AI 助手」\",\n      \"total_count\": 1000,\n      \"url\": \"https://sspai.com/post/79400\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Headline of the article. |\n| `results[].url` | Direct web link to the article. |\n| `results[].summary` | Short text preview or excerpt of the article content. |\n| `results[].author_name` | Display name of the article author. |\n| `results[].like_count` | Total number of likes received by the article. |\n| `results[].comment_count` | Total number of comments on the article. |\n| `results[].is_free` | Boolean flag indicating whether the article is accessible without a premium membership. |\n| `results[].published_at` | Timestamp indicating when the article was posted. |\n| `next_page_token` | Token to pass as page_token to retrieve the subsequent set of articles. |\n\n## Notes\n\n- Each call returns up to 20 matching articles.\n- Omit page_token on the first call, then pass next_page_token to retrieve subsequent results.\n- The keyword parameter accepts a string of up to 100 characters.\n- Full article body text is not included in search results.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/sspai/search",
+  "created_at": "2026-12-27T08:08:44.416Z"
+}

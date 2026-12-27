@@ -1,0 +1,59 @@
+{
+  "name": "netease-music/mv-detail",
+  "display_name": "NetEase Cloud Music Video Details",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Retrieve metadata, performance metrics, and artist information for a specific NetEase Cloud Music video using its identifier or URL.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/mv-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "mv_id"
+    ],
+    "properties": {
+      "mv_id": {
+        "type": "string",
+        "example": "10847768",
+        "description": "NetEase Cloud Music music video ID, such as 10847768, or the video's link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Video Details API\n\nThis endpoint returns details for a single NetEase Cloud Music video, including artist names, playback duration, and cover art. It also supplies engagement metrics such as play counts, likes, comments, and shares. A valid music video ID or video link is required as input.\n\n## Use cases\n\n- Track view counts and likes to evaluate music video popularity.\n- Extract comment and share totals to analyze audience engagement trends.\n- Enrich media catalogs with video runtimes and cover image URLs.\n- Identify associated artist records using the linked artist identifier.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/mv-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"mv_id\": \"10847768\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `mv_id` | string | Yes | NetEase Cloud Music music video ID, such as 10847768, or the video's link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"mv_detail\",\n  \"platform\": \"netease_music\",\n  \"results\": {\n    \"artist_id\": \"12367021\",\n    \"artist_name\": \"AlimjanHasan\",\n    \"collected_at\": \"2026-12-27T09:05:25+00:00\",\n    \"comment_count\": 143,\n    \"cover_url\": \"https://p1.music.126.net/GitdSg4rKvb5pypkwt5NuA==/109951163818515352.jpg\",\n    \"duration_sec\": \"315\",\n    \"duration_seconds\": \"315\",\n    \"id\": \"10847768\",\n    \"like_count\": 8210,\n    \"platform\": \"netease_music\",\n    \"play_count\": 1034593,\n    \"published_at\": \"2019-01-26T00:00:00+00:00\",\n    \"qualities\": [],\n    \"share_count\": 11211,\n    \"title\": \"ixanmas Boldum\",\n    \"url\": \"https://music.163.com/#/mv?id=10847768\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier for the music video. |\n| `results.title` | Title of the music video. |\n| `results.artist_name` | Name of the performing artist. |\n| `results.artist_id` | Platform identifier for the performing artist. |\n| `results.duration_seconds` | Total runtime of the video in seconds. |\n| `results.play_count` | Total number of video views recorded. |\n| `results.like_count` | Total number of likes given to the video. |\n| `results.comment_count` | Total count of user comments on the video. |\n| `results.share_count` | Total number of times users shared the video. |\n| `results.published_at` | Timestamp indicating when the video was released. |\n\n## Notes\n\n- The mv_id parameter accepts either a numeric video identifier or a full NetEase Cloud Music video URL.\n- Duration values are provided as string-formatted integers representing seconds.\n- Available resolution formats appear within the qualities array when supported.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/mv-detail",
+  "created_at": "2026-12-27T08:59:52.256Z"
+}

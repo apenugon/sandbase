@@ -1,0 +1,61 @@
+{
+  "name": "goodreads/quotes",
+  "display_name": "Goodreads Quotes",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "Pass exactly one of `book` (id, URL or ISBN) or `author` (id or URL).",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/quotes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "book": {
+        "type": "string",
+        "example": "5907",
+        "description": "A Goodreads book id (`5907`, `5907.The_Hobbit`), a book URL (`https://www.goodreads.com/book/show/5907.The_Hobbit`, `/book/isbn/<isbn>`) or an ISBN-10/ISBN-13 (Goodreads resolves an ISBN to that edition's page)."
+      },
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page; pass `next_page` from the previous call."
+      },
+      "author": {
+        "type": "string",
+        "example": "656983",
+        "description": "A Goodreads author id or author URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Quotes API\n\nThis API retrieves quotes attributed to a specific author or associated with a Goodreads book work, sorted by popularity with 30 results per page. It returns quote text, like counts, thematic tags, and book attribution data alongside pagination cursors. Requests require either an author identifier/URL or a book identifier, URL, or ISBN.\n\n## Use cases\n\n- Display top-rated quotes and excerpts on an author biography page.\n- Fetch memorable lines and citations for a specific book title.\n- Build a search or recommendation feature based on user-assigned quote tags.\n- Track quote popularity and engagement metrics across an author's catalog.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/quotes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"author\": \"656983\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `author` | string | No | A Goodreads author id or author URL. |\n| `book` | string | No | A Goodreads book id (`5907`, `5907.The_Hobbit`), a book URL (`https://www.goodreads.com/book/show/5907.The_Hobbit`, `/book/isbn/<isbn>`) or an ISBN-10/ISBN-13 (Goodreads resolves an ISBN to that edition's page). |\n| `page` | number | No | 1-based page; pass `next_page` from the previous call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"author_id\": 656983,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333498246,\n  \"page\": 1,\n  \"quotes\": [\n    {\n      \"author\": \"J.R.R. Tolkien\",\n      \"book\": {\n        \"title\": \"The Fellowship of the Ring\",\n        \"url\": \"https://www.goodreads.com/work/quotes/3204327\",\n        \"work_id\": 3204327\n      },\n      \"like_count\": 58441,\n      \"quote_id\": 229,\n      \"tags\": [\n        \"frost\"\n      ],\n      \"text\": \"All that is gold does not glitter,\\nNot all those who wander are lost;\\nThe old that is strong does not wither,\\nDeep roots are not reached by the frost.\\nFrom t...\",\n      \"url\": \"https://www.goodreads.com/quotes/229-all-that-is-gold-does-not-glitter-not-all-those\"\n    }\n  ],\n  \"title\": \"J.R.R. Tolkien\",\n  \"total_count\": 6916,\n  \"type\": \"author\",\n  \"url\": \"https://www.goodreads.com/author/quotes/656983.J_R_R_Tolkien\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `author_id` | The unique numerical identifier for the author on Goodreads. |\n| `total_count` | The total number of quotes found for the requested author or book. |\n| `next_page` | The 1-based page number to pass in the subsequent request, or null if on the last page. |\n| `quotes[].quote_id` | The unique Goodreads numerical identifier for the specific quote. |\n| `quotes[].text` | The full body text of the quote. |\n| `quotes[].like_count` | The total number of likes the quote has received on Goodreads. |\n| `quotes[].tags[]` | Categorical tags and topics assigned to the quote by Goodreads users. |\n| `quotes[].book.work_id` | The Goodreads work identifier for the book containing the quote. |\n| `quotes[].book.title` | The title of the book where the quote appears. |\n| `observed_at_ms` | Unix timestamp in milliseconds recording when the data was retrieved. |\n\n## Notes\n\n- Provide exactly one target parameter per call: either `author` (ID or URL) or `book` (ID, URL, or ISBN-10/13).\n- Pagination uses 1-based indexing via the `page` parameter; retrieve subsequent sets using the `next_page` value from the response.\n- If a book quote request is blocked, the response includes the author ID to query author quotes directly.\n- To look up book details or author metadata before fetching quotes, refer to [goodreads/book](/apis/goodreads/book) or [goodreads/author](/apis/goodreads/author).\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/quotes",
+  "created_at": "2026-12-27T00:40:51.413Z"
+}

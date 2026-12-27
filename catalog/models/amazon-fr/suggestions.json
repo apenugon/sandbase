@@ -1,0 +1,62 @@
+{
+  "name": "amazon-fr/suggestions",
+  "display_name": "Amazon France Suggestions",
+  "type": "api",
+  "vendor": "Amazon France",
+  "vendor_slug": "amazon-fr",
+  "description": "Expand or correct a shopper's partial query before calling `search`.",
+  "tags": [
+    "api",
+    "amazon-fr",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-fr",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-fr/suggestions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prefix"
+    ],
+    "properties": {
+      "alias": {
+        "type": "string",
+        "description": "Department alias as used in amazon.fr's search box (aps, computers, electronics, books...). Default aps. Pattern: ^[a-z0-9-]{1,40}$."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Maximum suggestions, 1 to 11. Default 10."
+      },
+      "prefix": {
+        "type": "string",
+        "example": "clavier",
+        "description": "Typed prefix, e.g. `clavier`."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon France Suggestions API\n\nThis API returns search autocomplete suggestions from Amazon France (amazon.fr) based on a typed keyword prefix. It accepts a search prefix, an optional department alias, and an optional suggestion count limit. It is typically used to complete or expand partial queries before calling search endpoints.\n\n## Use cases\n\n- Populate real-time autocomplete dropdowns in search bars targeting French shoppers.\n- Scope query recommendations to specific departments such as electronics or books.\n- Discover trending and common search phrases related to a base product keyword.\n- Normalize and expand partial queries before querying the [amazon-fr/search](/apis/amazon-fr/search) API.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-fr/suggestions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"prefix\": \"clavier\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `alias` | string | No | Department alias as used in amazon.fr's search box (aps, computers, electronics, books...). Default aps. Pattern: ^[a-z0-9-]{1,40}$. |\n| `limit` | number | No | Maximum suggestions, 1 to 11. Default 10. |\n| `prefix` | string | Yes | Typed prefix, e.g. `clavier`. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alias\": \"aps\",\n  \"count\": 10,\n  \"country\": \"FR\",\n  \"marketplace_id\": \"A13V1IB3VIYZZH\",\n  \"observed_at_ms\": 1798333115585,\n  \"predictive_text\": \"clavier\",\n  \"prefix\": \"clavier\",\n  \"suggestions\": [\n    {\n      \"ref_tag\": \"nb_sb_ss_mvt-t11-ranker_1_7\",\n      \"type\": \"KEYWORD\",\n      \"value\": \"clavier gaming\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `alias` | Amazon department alias used to filter the suggestions, such as aps for all departments. |\n| `count` | Total number of suggestion objects returned in the response. |\n| `marketplace_id` | Amazon marketplace identifier string for Amazon France (A13V1IB3VIYZZH). |\n| `observed_at_ms` | Unix timestamp in milliseconds when the completion data was retrieved. |\n| `prefix` | The input text prefix that was used to generate suggestions. |\n| `suggestions[]` | List of keyword suggestion objects matching the requested prefix. |\n| `suggestions[].type` | Suggestion type category, such as KEYWORD. |\n| `suggestions[].value` | The suggested search query string. |\n| `suggestions[].ref_tag` | Amazon referral tracking tag string associated with the specific suggestion. |\n\n## Notes\n\n- The `limit` parameter must be an integer between 1 and 11, with a default value of 10.\n- The `alias` parameter accepts alphanumeric strings and hyphens (up to 40 characters), defaulting to `aps` for all departments.\n- Suggested keyword values can be passed directly to [amazon-fr/search](/apis/amazon-fr/search) to fetch product listings.\n- Data comes from Amazon France and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-fr/suggestions",
+  "created_at": "2026-12-27T00:32:41.224Z"
+}

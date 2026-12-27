@@ -1,0 +1,63 @@
+{
+  "name": "netease-music/artist-mvs",
+  "display_name": "NetEase Cloud Music Artist Music Videos",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List music videos released by a NetEase Cloud Music artist using their artist ID or profile link.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/artist-mvs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "artist_id"
+    ],
+    "properties": {
+      "artist_id": {
+        "type": "string",
+        "example": "3684",
+        "description": "NetEase Cloud Music artist ID, such as 6452, or the artist's link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Artist Music Videos API\n\nThis endpoint returns music videos for a specific artist on NetEase Cloud Music, including view counts, runtimes, and release dates. It requires an artist identifier or URL and supports cursor-based pagination with up to 30 items per page.\n\n## Use cases\n\n- Track video performance metrics such as play counts for an artist's catalog.\n- Index music video release histories and metadata for music discography databases.\n- Monitor newly released music videos from targeted musicians.\n- Retrieve thumbnail cover art and direct video links for music discovery platforms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/artist-mvs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"artist_id\": \"3684\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist_id` | string | Yes | NetEase Cloud Music artist ID, such as 6452, or the artist's link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_mvs\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.98I80PWSUI0s1TDi1MhWDzwSE4n9rsz5kjiOpeLXqnJcHuEu7d6hBADUG2l_BQh0jP9qrmoTUz8dKb2cWBDpgUentGFMukAIAT0182Ncr4KmHLJcqm3mMkCw1cvBqgwi-V-olf2d6Evk5tRhQa2tPatD6...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"artist_id\": \"3684\",\n      \"artist_name\": \"林俊杰\",\n      \"collected_at\": \"2026-12-27T09:05:10+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/cWWvSjq2HIj2CgiEJsqo2g==/109951172814173868.jpg\",\n      \"duration_sec\": \"272\",\n      \"duration_seconds\": \"272\",\n      \"id\": \"34734028\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 623338,\n      \"published_at\": \"2026-02-28T00:00:00+00:00\",\n      \"rank\": 1,\n      \"title\": \"我对缘分小心翼翼 (影视剧《逐玉》主題曲)\",\n      \"url\": \"https://music.163.com/#/mv?id=34734028\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the music video. |\n| `results[].title` | The title of the music video. |\n| `results[].artist_name` | The name of the artist associated with the video. |\n| `results[].play_count` | The total number of views recorded for the video. |\n| `results[].duration_seconds` | The length of the music video in seconds. |\n| `results[].published_at` | The timestamp when the video was released on the platform. |\n| `results[].cover_url` | The direct image link for the video thumbnail. |\n| `results[].url` | The public link to the video page on NetEase Cloud Music. |\n| `next_page_token` | The pagination token used to fetch the subsequent page of results. |\n\n## Notes\n\n- Pass the NetEase Cloud Music artist ID or full artist URL in artist_id.\n- Omit page_token on the initial request, then pass the returned next_page_token to fetch the next page.\n- Each request returns up to 30 music videos per page, and the final page omits next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/artist-mvs",
+  "created_at": "2026-12-27T08:59:39.572Z"
+}

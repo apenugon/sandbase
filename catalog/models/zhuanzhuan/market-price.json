@@ -1,0 +1,63 @@
+{
+  "name": "zhuanzhuan/market-price",
+  "display_name": "Zhuanzhuan Model Resale Prices",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Look up second-hand market valuations, active listing ranges, and weekly pricing trends for a specific product model ID.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/market-price"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "model_id"
+    ],
+    "properties": {
+      "model_id": {
+        "type": "string",
+        "example": "129387",
+        "description": "A model ID such as 129387 (iPhone 15), from the model_id on recycle_models, search or item_detail rows. The id on model rows of categories works too."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Model Resale Prices API\n\nThis endpoint returns historical deal statistics and active listing price ranges for a designated model ID in Chinese Yuan. It provides minimum, maximum, and average pricing across weekly intervals spanning approximately six months. Requests require a model identifier and accept an optional category identifier.\n\n## Use cases\n\n- Track historical resale depreciation for specific smartphone models over six-month periods.\n- Compare completed transaction price ranges against active seller listing ranges for valuation analysis.\n- Monitor weekly average pricing fluctuations to identify secondary market supply shifts.\n- Evaluate baseline market values for used consumer electronics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/market-price\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model_id\": \"129387\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `model_id` | string | Yes | A model ID such as 129387 (iPhone 15), from the model_id on recycle_models, search or item_detail rows. The id on model rows of categories works too. |\n| `category_id` | string | No | A Zhuanzhuan category ID such as 101 (phones), from the category_id on search and item rows. Left out, search covers every category, and trending_searches, market_price and model_reviews use 101. So do recycle_market and recycle_price_table. new_arrivals covers every category when it is left out, and categories needs it when level is brands or models. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"market_price\",\n  \"platform\": \"zhuanzhuan\",\n  \"results\": {\n    \"category_id\": \"101\",\n    \"collected_at\": \"2026-12-27T08:47:50+00:00\",\n    \"currency\": \"CNY\",\n    \"deal_note\": \"成交价数据始终来源于转转平台真实成交金额。\",\n    \"deal_price_max\": 6600,\n    \"deal_price_min\": 1200,\n    \"deal_trend\": [\n      {\n        \"avg_price\": 3054,\n        \"end_date\": \"2026-07-05\",\n        \"has_data\": true,\n        \"price_max\": 5288,\n        \"price_min\": 2168,\n        \"start_date\": \"2026-06-29\",\n        \"week_label\": \"6.29-7.5\"\n      }\n    ],\n    \"model\": \"iPhone 15\",\n    \"model_id\": \"129387\",\n    \"platform\": \"zhuanzhuan\",\n    \"sale_note\": \"二手商品「一物一价」，价格均由卖家自助设定，您看到的是统计周期内在售商品的价格。\",\n    \"sale_price_max\": 6700,\n    \"sale_price_min\": 1200,\n    \"sale_trend\": [\n      {\n        \"avg_price\": 3126,\n        \"end_date\": \"2026-07-05\",\n        \"has_data\": true,\n        \"price_max\": 5358,\n        \"price_min\": 2168,\n        \"start_date\": \"2026-06-29\",\n        \"week_label\": \"6.29-7.5\"\n      }\n    ]\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.model` | Model name corresponding to the queried identifier. |\n| `results.currency` | Currency code for all reported monetary values, typically CNY. |\n| `results.deal_price_min` | Lowest completed transaction amount recorded for the model. |\n| `results.deal_price_max` | Highest completed transaction amount recorded for the model. |\n| `results.sale_price_min` | Lowest active listing asking amount recorded for the model. |\n| `results.sale_price_max` | Highest active listing asking amount recorded for the model. |\n| `results.deal_trend[].avg_price` | Average completed deal price during the specified weekly window. |\n| `results.deal_trend[].week_label` | Calendar range label for the weekly tracking interval. |\n| `results.sale_trend[].price_max` | Peak asking price among active listings during the specified weekly interval. |\n\n## Notes\n\n- Queries require a valid model_id obtained from search, item details, or category model lists.\n- The category_id parameter defaults to 101 (phones) when omitted from the request.\n- Models with no secondary market activity return an empty result.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/market-price",
+  "created_at": "2026-12-27T08:21:28.718Z"
+}

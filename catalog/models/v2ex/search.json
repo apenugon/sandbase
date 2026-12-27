@@ -1,0 +1,71 @@
+{
+  "name": "v2ex/search",
+  "display_name": "V2EX Topic Search",
+  "type": "api",
+  "vendor": "V2EX",
+  "vendor_slug": "v2ex",
+  "description": "Search V2EX forum topics by keyword across all nodes or within a specific category. Returns matching threads with text content, authors, reply counts, and direct URLs.",
+  "tags": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/v2ex/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "node": {
+        "type": "string",
+        "description": "Only topics in this node, by its short name, such as python, jobs or make. Leave it out for all nodes."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order: relevance (default), newest or oldest."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "python",
+        "description": "Search words, up to 100 characters, in Chinese or English."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025022)",
+    "formula_variables": [],
+    "reference_price": 0.025022,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025022
+      }
+    ]
+  },
+  "readme": "# V2EX Topic Search API\n\nThis endpoint searches discussion topics on V2EX matching a keyword query in Chinese or English. You can restrict the search to a specific node identifier and choose between relevance, newest, or oldest sorting. Each response delivers up to 20 topic records alongside pagination details.\n\n## Use cases\n\n- Monitor developer discussions and questions regarding specific programming tools.\n- Track hiring postings and recruitment opportunities listed in the jobs node.\n- Analyze community sentiment and troubleshooting advice for tech products.\n- Gather user discussions and thread metadata for archival research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/v2ex/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"python\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words, up to 100 characters, in Chinese or English. |\n| `node` | string | No | Only topics in this node, by its short name, such as python, jobs or make. Leave it out for all nodes. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: relevance (default), newest or oldest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.XamOCUnoJSiQhO_kDMkhpeAZP2T5OWtSJiuNvx8tUyPb3rNc_IQKzhXhAZylPU6aE4TAp2ybjIK0rusUoIUVS_zrny0kzaqltdEf7T9miMwx0kRJ-enlJt4Jpml5UK3PCwB4vYrE3oKnuumcdyGxnHHwU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"v2ex\",\n  \"results\": [\n    {\n      \"author_username\": \"typing\",\n      \"category\": \"Python\",\n      \"category_id\": \"python\",\n      \"collected_at\": \"2026-12-27T08:46:56+00:00\",\n      \"comment_count\": 19,\n      \"id\": \"114961\",\n      \"platform\": \"v2ex\",\n      \"posted_at\": \"2014-05-29T23:51:36+00:00\",\n      \"rank\": 1,\n      \"text\": \"我想在这里请求大伙帮助我决定一个系统学习Python的计划.\\r\\n\\r\\n其实说起来我用Python有一段时间了. 用过web.py写过网络应用, 用过Blender脚本系统写过自动化的几何处理程序, 用过Python做codeforces的题目.\\r\\n\\r\\n然而我终究觉得自己用Python停留在那种语法/库函数靠Goog...\",\n      \"title\": \"关于学习 Python\",\n      \"total_count\": 67447,\n      \"url\": \"https://www.v2ex.com/t/114961\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier of the topic. |\n| `results[].title` | Title of the topic. |\n| `results[].text` | Main text body content of the topic post. |\n| `results[].author_username` | Username of the member who started the topic. |\n| `results[].category` | Display name of the node where the topic resides. |\n| `results[].category_id` | Short code or slug of the node category. |\n| `results[].comment_count` | Total number of replies on the topic. |\n| `results[].posted_at` | Timestamp indicating when the topic was posted. |\n| `results[].url` | Direct link to the topic thread on V2EX. |\n| `next_page_token` | Token string used to fetch the subsequent page of results. |\n\n## Notes\n\n- The keyword parameter supports English or Chinese text up to 100 characters.\n- Omit the node parameter to search across all community categories, or provide a node short name to restrict the scope.\n- To paginate, provide the next_page_token value as page_token on the following call while keeping all other parameters identical.\n- Results return 20 items per page up to a ceiling of 1,000 total topics.\n\n## Pricing\n\n$0.025022 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/v2ex/search",
+  "created_at": "2026-12-27T08:13:54.015Z"
+}

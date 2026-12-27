@@ -1,0 +1,56 @@
+{
+  "name": "pinduoduo/channels",
+  "display_name": "Pinduoduo Channel Sections",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List navigation sections and subsection hierarchies across Pinduoduo channels with an optional result limit.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/channels"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Channel Sections API\n\nThis endpoint retrieves navigation sections and subsections across four Pinduoduo channels: subsidy, fashion, medical, and women's wear. It returns section identifiers, hierarchy levels, display names, and parent links in a single payload. The request accepts an optional limit parameter to cap the number of returned entries.\n\n## Use cases\n\n- Retrieve section identifiers required to query specific Pinduoduo channel feeds.\n- Map parent-child hierarchies between main sections and subsections across promotional channels.\n- Track new navigation tabs or localized label changes across supported channels over time.\n- Populate internal catalog menus with localized Chinese navigation names.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/channels\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"channels\",\n  \"count\": 320,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:42:51+00:00\",\n      \"id\": \"TFRQ0v00000Y_149910\",\n      \"level\": 1,\n      \"name\": \"精选\",\n      \"platform\": \"pinduoduo\",\n      \"rank\": 1,\n      \"section\": \"subsidy\",\n      \"section_name\": \"百亿补贴\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of section items returned in the response. |\n| `results[].id` | Unique section identifier used as the channel parameter for feed queries. |\n| `results[].level` | Hierarchy depth of the entry, where 1 indicates a main section and 2 indicates a subsection. |\n| `results[].name` | Display name of the section. |\n| `results[].parent_id` | Identifier of the parent section for level 2 subsections. |\n| `results[].rank` | Display position of the section within the channel listing. |\n| `results[].section` | Channel identifier code, such as subsidy, fashion, medical, or women. |\n| `results[].section_name` | Chinese display name of the channel containing the section. |\n\n## Notes\n\n- Omit all request parameters to retrieve all available channel sections without pagination.\n- The limit parameter accepts positive integers (at least 1) to trim the total number of returned rows.\n- Parent identifiers are present only on level 2 subsections to link them to their main section.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/channels",
+  "created_at": "2026-12-27T08:33:12.478Z"
+}

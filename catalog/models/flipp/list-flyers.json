@@ -1,0 +1,66 @@
+{
+  "name": "flipp/list-flyers",
+  "display_name": "Flipp List Flyers",
+  "type": "api",
+  "vendor": "Flipp",
+  "vendor_slug": "flipp",
+  "description": "Finding which retailers post a weekly ad near a location, or a flyer id for get_flyer.",
+  "tags": [
+    "api",
+    "flipp",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "flipp",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flipp/list-flyers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "postal_code"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 100,
+        "description": "Maximum flyers returned, in Flipp's priority order."
+      },
+      "category": {
+        "type": "string",
+        "description": "Flipp category to keep, case-insensitive (Groceries, Pharmacy, General Merchandise, Black Friday...)."
+      },
+      "merchant": {
+        "type": "string",
+        "description": "Retailer name to keep, matched case- and punctuation-insensitively as a substring (cvs matches CVS Pharmacy)."
+      },
+      "postal_code": {
+        "type": "string",
+        "example": "10001",
+        "description": "US ZIP code (10001, ZIP+4 accepted) or Canadian postal code (M5V 2T6); the format picks the US or Canadian Flipp catalogue."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Flipp List Flyers API\n\nThe Flipp List Flyers API returns available weekly circulars, store ads, and flyers near a specified location. It requires a US ZIP code or Canadian postal code, with optional parameters to filter by merchant name or flyer category. Each result includes flyer identifiers, merchant details, validity date ranges, and image links.\n\n## Use cases\n\n- Discover active retail circulars and weekly grocery ads around a specific postal code.\n- Obtain flyer identifiers required to fetch detailed item listings using the get-flyer endpoint.\n- Filter local store flyers by specific retail categories such as Groceries or Pharmacy.\n- Identify which merchants are currently running promotional campaigns in a given regional market.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flipp/list-flyers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"postal_code\": \"10001\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Flipp category to keep, case-insensitive (Groceries, Pharmacy, General Merchandise, Black Friday...). |\n| `limit` | number | No | Maximum flyers returned, in Flipp's priority order. |\n| `merchant` | string | No | Retailer name to keep, matched case- and punctuation-insensitively as a substring (cvs matches CVS Pharmacy). |\n| `postal_code` | string | Yes | US ZIP code (10001, ZIP+4 accepted) or Canadian postal code (M5V 2T6); the format picks the US or Canadian Flipp catalogue. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"categories\": [\n    \"General Merchandise\"\n  ],\n  \"category\": null,\n  \"count\": 58,\n  \"flyers\": [\n    {\n      \"available_to\": \"2026-12-27T21:00:59-05:00\",\n      \"categories\": [\n        \"General Merchandise\"\n      ],\n      \"flyer_id\": 8286909,\n      \"merchant\": \"Ollie's Bargain Outlet\",\n      \"merchant_id\": 2261,\n      \"merchant_logo\": \"http://images.wishabi.net/merchants/216841d7-d024-4ab0-8254-2ae08fcb25fb/mini_magick20230628-1-c8w49z.png\",\n      \"name\": \"Current Flyer\",\n      \"thumbnail_url\": \"http://f.wishabi.net/flyers/8286909/web_organic/1797538631.jpg\",\n      \"valid_from\": \"2026-12-21T00:00:00-05:00\",\n      \"valid_to\": \"2026-12-27T21:00:59-05:00\"\n    }\n  ],\n  \"locale\": \"en-us\",\n  \"matched\": 58,\n  \"merchant\": null,\n  \"observed_at_ms\": 1798333203550,\n  \"postal_code\": \"10001\",\n  \"source_url\": \"https://backflipp.wishabi.com/flipp/flyers?locale=en-us&postal_code=10001\",\n  \"total\": 58\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of flyer objects returned in the current response array. |\n| `categories[]` | A string representing a distinct category present across all available flyers for the given location. |\n| `flyers[].flyer_id` | The unique integer identifier for the flyer, used to retrieve full flyer details. |\n| `flyers[].merchant` | The display name of the retailer publishing the circular. |\n| `flyers[].merchant_id` | The unique integer identifier for the retailer. |\n| `flyers[].merchant_logo` | The direct URL to the retailer's logo image. |\n| `flyers[].thumbnail_url` | The direct URL to the flyer cover image thumbnail. |\n| `flyers[].valid_from` | The start timestamp of the promotion in ISO 8601 format with timezone offset. |\n| `flyers[].valid_to` | The end timestamp of the promotion in ISO 8601 format with timezone offset. |\n| `postal_code` | The postal code string applied to locate local flyers, supporting US ZIP and Canadian formats. |\n\n## Notes\n\n- The format of `postal_code` determines whether the catalog searches the US (e.g., '10001') or Canada (e.g., 'M5V 2T6').\n- Filtering by `merchant` performs a case-insensitive and punctuation-insensitive substring match against the retailer's name.\n- Use the returned `flyers[].flyer_id` values with [flipp/get-flyer](/apis/flipp/get-flyer) to inspect full product lists and items inside a specific ad.\n- Set the optional `limit` parameter to restrict the total number of returned flyer objects according to priority ranking.\n- Data comes from Flipp and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flipp/list-flyers",
+  "created_at": "2026-12-27T00:39:35.101Z"
+}

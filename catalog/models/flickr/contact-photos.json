@@ -1,0 +1,67 @@
+{
+  "name": "flickr/contact-photos",
+  "display_name": "Flickr Photos From Followed Users",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "Get recent photos uploaded by accounts that a target Flickr user follows using their NSID. Results return image URLs, titles, author details, and upload timestamps.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/contact-photos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "user_id": {
+        "type": "string",
+        "example": "66325452@N02",
+        "description": "Whose follows to read: the user's NSID, such as 37155226@N06, the author_id on result rows, not a display name."
+      },
+      "include_all": {
+        "type": "string",
+        "description": "false (default) gives the newest photo from each person; true gives all their recent ones."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.013416)",
+    "formula_variables": [],
+    "reference_price": 0.013416,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.013416
+      }
+    ]
+  },
+  "readme": "# Flickr Photos From Followed Users API\n\nThis endpoint returns up to 20 of the newest photos uploaded by contacts that a given user follows. It requires a Flickr user NSID and can return either one photo per followed contact or multiple recent photos per person. Each entry includes direct image URLs, titles, descriptions, and capture dates.\n\n## Use cases\n\n- Display a visual activity feed of recent photography from an account's followed network.\n- Monitor new uploads across multiple contacts in a single query.\n- Collect recent image links and metadata from photographers followed by a target profile.\n- Analyze upload schedules and camera capture timestamps within a user's network.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/contact-photos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"66325452@N02\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | Whose follows to read: the user's NSID, such as 37155226@N06, the author_id on result rows, not a display name. |\n| `include_all` | string | No | false (default) gives the newest photo from each person; true gives all their recent ones. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"contact_photos\",\n  \"count\": 11,\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_id\": \"29750062@N06\",\n      \"author_name\": \"wanderflechten\",\n      \"id\": \"55729332500\",\n      \"image_url\": \"https://live.staticflickr.com/65535/55729332500_58db1995f2_b.jpg\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2026-12-26T16:44:29+00:00\",\n      \"taken_at\": \"2026-12-25T10:10:10\",\n      \"thumbnail_url\": \"https://live.staticflickr.com/65535/55729332500_58db1995f2_q.jpg\",\n      \"title\": \"(Untitled)\",\n      \"url\": \"https://www.flickr.com/photos/wanderflechten/55729332500/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of photo items returned in the response. |\n| `results[].id` | Unique numeric identifier for the photo. |\n| `results[].author_id` | Flickr NSID of the account that posted the photo. |\n| `results[].author_name` | Display name or username of the photographer. |\n| `results[].title` | Title assigned to the image. |\n| `results[].description` | Text description provided for the photo. |\n| `results[].image_url` | Direct URL to the large version of the image file. |\n| `results[].thumbnail_url` | Direct URL to a square thumbnail version of the image. |\n| `results[].posted_at` | Date and time when the photo was uploaded, formatted in ISO 8601. |\n| `results[].taken_at` | Date and time when the image was captured based on camera metadata. |\n\n## Notes\n\n- The user_id parameter requires a Flickr NSID format (for example, 66325452@N02) rather than a vanity handle or display name.\n- The call yields at most 20 photos in a single response, and pagination is not supported.\n- By default, the response contains only the single newest image per followed user unless include_all is set to true.\n- Setting limit reduces the returned list length to that number, but does not query older photos beyond the top 20 available.\n\n## Pricing\n\n$0.013416 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/contact-photos",
+  "created_at": "2026-12-27T07:34:56.826Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "pinduoduo/trending-searches",
+  "display_name": "Pinduoduo Trending Searches",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List the trending search keywords displayed under the Pinduoduo search box along with their ranking and search box placeholder text.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/trending-searches"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Trending Searches API\n\nThis endpoint returns the public trending search terms displayed on Pinduoduo, ranked in platform order starting from 1. Each entry contains the trending keyword, rank position, collection timestamp, and the grey placeholder keyword from the search box. An optional limit parameter can restrict the number of results returned.\n\n## Use cases\n\n- Track shifts in consumer product interest on Pinduoduo in real time.\n- Optimize store search optimization by targeting platform-wide trending keywords.\n- Monitor competitor categories appearing in primary search suggestions.\n- Feed trending e-commerce product queries into market research dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/trending-searches\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending_searches\",\n  \"count\": 20,\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:31:46+00:00\",\n      \"keyword\": \"耳机\",\n      \"placeholder_keyword\": \"手机壳\",\n      \"platform\": \"pinduoduo\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the action executed by the query. |\n| `count` | The total count of search keyword entries returned in the response. |\n| `platform` | The target platform name. |\n| `results[]` | The list of trending search keyword records. |\n| `results[].collected_at` | The ISO 8601 UTC timestamp recording when the trending term was observed. |\n| `results[].keyword` | The trending search phrase displayed below the search box. |\n| `results[].placeholder_keyword` | The grey placeholder text displayed inside the search input box. |\n| `results[].rank` | The position of the trending word in the platform list, starting at 1. |\n\n## Notes\n\n- This endpoint does not support pagination.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of returned results.\n- The platform displays roughly 20 uniform trending search terms to all visitors at any given time.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/trending-searches",
+  "created_at": "2026-12-27T08:33:43.503Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "dribbble/profile",
+  "display_name": "Dribbble Designer Profiles",
+  "type": "api",
+  "vendor": "Dribbble",
+  "vendor_slug": "dribbble",
+  "description": "Fetch public account details, professional status, and listed skills for a specific Dribbble user handle.",
+  "tags": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dribbble/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "dribbble",
+        "description": "Dribbble designer profile handle extracted from the profile URL path, passed without an @ prefix or full URL structure. Used by profile queries to fetch user account details, not individual shot IDs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005396)",
+    "formula_variables": [],
+    "reference_price": 0.005396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005396
+      }
+    ]
+  },
+  "readme": "# Dribbble Designer Profiles API\n\nThis endpoint returns public profile data for a Dribbble account, including follower statistics, bio, listed skills, and hiring availability. Requests require a single Dribbble username handle without URL structures or prefixes.\n\n## Use cases\n\n- Screen prospective freelance designers by checking their availability for hire and listed skills.\n- Verify follower counts and Pro subscription status for design talent assessment.\n- Enrich internal recruitment databases with designer bios, headlines, and portfolio links.\n- Track growth metrics such as follower and following totals for specific creator accounts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dribbble/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"dribbble\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Dribbble designer profile handle extracted from the profile URL path, passed without an @ prefix or full URL structure. Used by profile queries to fetch user account details, not individual shot IDs. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"dribbble\",\n  \"results\": {\n    \"available_for_hire\": false,\n    \"bio\": \"The world’s leading platform for designers and creative professionals, where tens of millions discover top talent, their work, and the services they offer.\",\n    \"follower_count\": 148876,\n    \"following_count\": 153,\n    \"headline\": \"Stuff we’re working on at Dribbble HQ.\",\n    \"is_pro\": true,\n    \"location\": \"\",\n    \"name\": \"Dribbble\",\n    \"platform\": \"dribbble\",\n    \"skills\": [\n      \"3 pointers\"\n    ],\n    \"url\": \"https://dribbble.com/dribbble\",\n    \"user_id\": \"39\",\n    \"username\": \"dribbble\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.available_for_hire` | Indicates whether the designer is currently open to freelance or full-time opportunities. |\n| `results.bio` | The biography text displayed on the user's profile page. |\n| `results.follower_count` | The total number of accounts following this profile. |\n| `results.following_count` | The total number of accounts this user follows. |\n| `results.headline` | The short promotional tagline or status displayed beneath the designer's name. |\n| `results.is_pro` | Indicates whether the account maintains an active Dribbble Pro membership. |\n| `results.skills[]` | A specific design discipline or specialty tagged on the user profile. |\n| `results.user_id` | The unique numeric identifier assigned to the Dribbble user account. |\n| `results.username` | The unique handle identifying the designer profile on Dribbble. |\n\n## Notes\n\n- Provide the username parameter as a plain handle without leading '@' characters or full URL strings.\n- Input values must target designer profile handles rather than individual shot or project identifiers.\n- Fields such as location return an empty string when unpopulated by the user.\n\n## Pricing\n\n$0.005396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dribbble/profile",
+  "created_at": "2026-12-27T07:32:37.26Z"
+}

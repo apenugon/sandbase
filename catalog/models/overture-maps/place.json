@@ -1,0 +1,53 @@
+{
+  "name": "overture-maps/place",
+  "display_name": "Overture Maps Place",
+  "type": "api",
+  "vendor": "Overture Maps",
+  "vendor_slug": "overture-maps",
+  "description": "Refresh or resolve a known Overture place id; check whether a place still exists in the latest release.",
+  "tags": [
+    "api",
+    "overture-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "overture-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/overture-maps/place"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "example": "eb919c25-e837-4af4-9d70-e042804f03b3",
+        "description": "GERS id (UUID), such as 0a86da02-322e-432b-9e6a-9943a21eccff."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Overture Maps Place API\n\nThe Overture Maps Place API retrieves complete details for a single place record from the latest Overture Maps release using its unique identifier. It requires a Global Entity Reference System (GERS) UUID as input. The response includes location coordinates, contact details, addresses, brand metadata, and source provenance.\n\n## Use cases\n\n- Look up full details for places previously discovered using search endpoints like [overture-maps/places-nearby](/apis/overture-maps/places-nearby).\n- Verify if an existing place record still exists in the most recent Overture Maps release.\n- Retrieve the geographic coordinates, address, and phone numbers for a specific GERS place ID.\n- Inspect data provenance, update timestamps, and underlying licensing for an individual place entity.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/overture-maps/place\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\": \"eb919c25-e837-4af4-9d70-e042804f03b3\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `id` | string | Yes | GERS id (UUID), such as 0a86da02-322e-432b-9e6a-9943a21eccff. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attribution\": \"© OpenStreetMap contributors, © Overture Maps Foundation. Places data is CDLA-Permissive-2.0, Foursquare-sourced records Apache-2.0; each record lists its so...\",\n  \"observed_at_ms\": 1798334028495,\n  \"place\": {\n    \"addresses\": [\n      {\n        \"country\": \"US\",\n        \"freeform\": \"350 5th Ave\",\n        \"locality\": \"New York\",\n        \"postcode\": \"10118-0001\",\n        \"region\": \"US-NY\"\n      }\n    ],\n    \"basic_category\": null,\n    \"brand\": {\n      \"name\": \"Shop To Home\",\n      \"wikidata\": null\n    },\n    \"category\": null,\n    \"category_hierarchy\": [],\n    \"confidence\": 0.2772506773471832,\n    \"emails\": [],\n    \"id\": \"eb919c25-e837-4af4-9d70-e042804f03b3\",\n    \"latitude\": 40.748399,\n    \"longitude\": -73.985699,\n    \"name\": \"Shop To Home\",\n    \"operating_status\": null,\n    \"phones\": [\n      \"+12127363100\"\n    ],\n    \"socials\": [\n      \"https://www.facebook.com/1302646262939055\"\n    ],\n    \"sources\": [\n      {\n        \"dataset\": \"meta\",\n        \"license\": \"CDLA-Permissive-2.0\",\n        \"property\": null,\n        \"record_id\": \"1302646262939055\",\n        \"update_time\": \"2026-11-02T00:00:00.000Z\"\n      }\n    ],\n    \"version\": 1,\n    \"websites\": []\n  },\n  \"release\": \"2026-12-16.0\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `place.id` | The unique GERS identifier for the place formatted as a UUID string. |\n| `place.name` | The primary display name of the place. |\n| `place.latitude` | The latitude coordinate of the place in decimal degrees WGS 84. |\n| `place.longitude` | The longitude coordinate of the place in decimal degrees WGS 84. |\n| `place.confidence` | A floating-point score representing the certainty of the place's existence and attributes. |\n| `place.addresses[].freeform` | The street-level address string of the location. |\n| `place.phones[]` | Telephone numbers associated with the place in E.164 or national format. |\n| `place.sources[].dataset` | The originating dataset name providing the entity or specific property. |\n| `release` | The version identifier of the Overture Maps release containing this record. |\n\n## Notes\n\n- The required `id` parameter must be a valid GERS UUID, which can be acquired from spatial endpoints like [overture-maps/places-in-bbox](/apis/overture-maps/places-in-bbox).\n- Attributes without available data, such as `category`, `operating_status`, or `websites`, return as empty arrays or `null`.\n- Each record lists specific attribution and licensing details inside the `sources` array corresponding to the datasets that contributed to the record.\n- Data comes from Overture Maps and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/overture-maps/place",
+  "created_at": "2026-12-27T01:09:22.563Z"
+}

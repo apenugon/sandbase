@@ -1,0 +1,75 @@
+{
+  "name": "tiktok/user-stories",
+  "display_name": "TikTok User Stories",
+  "type": "api",
+  "vendor": "TikTok",
+  "vendor_slug": "tiktok",
+  "description": "Get active public stories and engagement metrics for a TikTok user by handle.",
+  "tags": [
+    "api",
+    "tiktok",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tiktok",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tiktok/user-stories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "handle"
+    ],
+    "properties": {
+      "handle": {
+        "type": "string",
+        "example": "jasonderulo",
+        "description": "TikTok username, without the @ (e.g. \"jasonderulo\")."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0011
+  },
+  "readme": "# TikTok User Stories API\n\nRetrieve active public stories for a given TikTok user handle, including media links, timestamps, and engagement metrics. The endpoint requires a TikTok username string without the leading symbol. If the target user has no active stories or does not exist, the response indicates the missing status.\n\n## Use cases\n\n- Monitor recent media shared by brand partners to track active marketing campaigns.\n- Archive ephemeral video and image links before they reach their expiration time.\n- Track view and engagement counts on ephemeral posts for competitive intelligence.\n- Verify whether a specific influencer currently has active stories before launching promotional outreach.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tiktok/user-stories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"handle\": \"jasonderulo\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `handle` | string | Yes | TikTok username, without the @ (e.g. \"jasonderulo\"). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": null,\n  \"found\": false,\n  \"reason\": \"not_found\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data` | Contains story details when present, or null if no active stories exist for the requested user. |\n| `found` | Indicates whether stories or the requested user profile were located. |\n| `reason` | Specifies the status code explaining why stories are missing, such as not_found. |\n\n## Notes\n\n- The handle parameter must be a TikTok username string provided without the leading @ symbol.\n- Returns null for the data field and not_found for the reason field when the user has no active stories or does not exist.\n- The endpoint does not use pagination parameters.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0011 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tiktok/user-stories",
+  "created_at": "2026-12-27T04:36:10.891Z"
+}

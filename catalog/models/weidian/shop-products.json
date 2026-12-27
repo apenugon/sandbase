@@ -1,0 +1,66 @@
+{
+  "name": "weidian/shop-products",
+  "display_name": "Weidian Shop Products",
+  "type": "api",
+  "vendor": "Weidian",
+  "vendor_slug": "weidian",
+  "description": "List items available in a specific Weidian storefront using a shop ID or store URL.",
+  "tags": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weidian/shop-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "order": {
+        "type": "string",
+        "description": "Direction of the shop's own order: desc (default) or asc."
+      },
+      "shop_id": {
+        "type": "string",
+        "description": "Shop number, such as 1291401858, or the shop's weidian.com link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012063)",
+    "formula_variables": [],
+    "reference_price": 0.012063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012063
+      }
+    ]
+  },
+  "readme": "# Weidian Shop Products API\n\nRetrieve items currently on sale in a Weidian shop using the shop number or store link. Each response yields up to 20 items along with pricing, units sold, stock numbers, and timestamps. Subsequent pages are accessed by providing the pagination token from the prior response.\n\n## Use cases\n\n- Track inventory levels and remaining stock across a vendor storefront.\n- Monitor catalog pricing and total sales volume for specific Weidian sellers.\n- Collect merchandise listings from competitor storefronts for market analysis.\n- Detect newly added goods in a merchant inventory over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weidian/shop-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"1291401858\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | Shop number, such as 1291401858, or the shop's weidian.com link. |\n| `order` | string | No | Direction of the shop's own order: desc (default) or asc. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.enJ_oM-DrSrQABSsSFtokxrTYowpR3l9vuvQk4X25RlNwWARBWREIAE_7CfYbT06eY4KjHRStPHk2phXjCnRfGcoFytnVrKhSCeQnr5BEYalPsz5dguYdNauKEnIAEKndmBERmfG4u_HXefTPak1jIude...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"weidian\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T16:47:04+08:00\",\n      \"created_at\": \"2026-11-03T12:50:10+08:00\",\n      \"currency\": \"CNY\",\n      \"image_url\": \"https://si.geilicdn.com/wdseller1291401858-1a4800000191077ef49f0a23037f_1182_1182.jpg\",\n      \"in_stock\": true,\n      \"item_id\": \"2586205997\",\n      \"original_price\": 25,\n      \"platform\": \"weidian\",\n      \"price\": 15,\n      \"rank\": 1,\n      \"shop_id\": \"1291401858\",\n      \"sold_count\": 7186,\n      \"stock\": 731,\n      \"title\": \"（一提包邮）超厚超厚 芮美佳加厚全棉一次性洗脸巾/洁面巾/美容巾/卸妆 抽取式棉柔巾 秒杀某棉时代\",\n      \"url\": \"https://weidian.com/item.html?itemID=2586205997\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].item_id` | Unique identifier of the product listing. |\n| `results[].title` | Display title of the product. |\n| `results[].price` | Current listing price in the shop currency. |\n| `results[].original_price` | Original listed price before discounts. |\n| `results[].sold_count` | Total quantity of units sold. |\n| `results[].stock` | Number of units currently in stock. |\n| `results[].created_at` | Timestamp indicating when the listing was first added. |\n| `next_page_token` | Pagination token required to access the subsequent page. |\n\n## Notes\n\n- Accepts a numerical shop identifier or a full weidian.com shop link in shop_id.\n- Returns 20 items per page; provide next_page_token as page_token to retrieve the subsequent page.\n- The next_page_token key is omitted on the final page of listings.\n- Results can be sorted using the order parameter set to desc or asc.\n\n## Pricing\n\n$0.012063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weidian/shop-products",
+  "created_at": "2026-12-27T08:18:01.614Z"
+}

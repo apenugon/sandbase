@@ -1,0 +1,56 @@
+{
+  "name": "meituan/must-play-cities",
+  "display_name": "Meituan Must-Play List Cities",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List domestic and international cities featured on Meituan's annual Must-Play List of attractions, venues, and destinations. The endpoint accepts an optional limit parameter to restrict the number of returned records.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/must-play-cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Meituan Must-Play List Cities API\n\nThis endpoint returns every city included in the current year's Must-Play List across China and overseas destinations. It provides Meituan city IDs, pinyin transliterations, venue counts, and status indicators in a single response without pagination. An optional limit parameter can be specified to truncate the output list.\n\n## Use cases\n\n- Retrieve valid Meituan city IDs required to query specific Must-Play attraction rankings.\n- Identify trending and newly added travel destination cities across domestic and overseas regions.\n- Track the total count of featured entertainment and tourism venues per city.\n- Build destination directories sorted by alphabetical pinyin rank.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/must-play-cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_play_cities\",\n  \"count\": 230,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:41:50+00:00\",\n      \"id\": \"150\",\n      \"is_hot\": false,\n      \"is_new\": false,\n      \"is_overseas\": false,\n      \"name\": \"阿拉善\",\n      \"pinyin\": \"alashan\",\n      \"platform\": \"meituan\",\n      \"rank\": 1,\n      \"shop_count\": 4,\n      \"year\": 2026\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of cities returned in the response. |\n| `results[].id` | Meituan city identifier used to query city-specific Must-Play venue lists. |\n| `results[].name` | Name of the city in Chinese characters. |\n| `results[].pinyin` | Romanized pinyin transcription of the city name. |\n| `results[].is_overseas` | Boolean flag indicating whether the destination is outside mainland China, including Hong Kong, Macau, and Taiwan. |\n| `results[].shop_count` | Number of attractions and venues selected for the current year's list in this city. |\n| `results[].is_hot` | Boolean flag indicating whether the city is designated as a popular destination. |\n| `results[].is_new` | Boolean flag indicating whether the city is a new addition to the list for the current year. |\n| `results[].rank` | Alphabetical sorting order index based on the city's pinyin name. |\n| `results[].year` | Release year of the active Must-Play List. |\n\n## Notes\n\n- A single call returns the complete dataset of approximately 230 cities without pagination.\n- City IDs returned by this endpoint are specific to Meituan and differ from Dianping IDs.\n- The limit parameter only truncates the returned array and does not provide offset or page controls.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/must-play-cities",
+  "created_at": "2026-12-27T08:16:27.871Z"
+}

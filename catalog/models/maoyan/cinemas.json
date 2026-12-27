@@ -1,0 +1,91 @@
+{
+  "name": "maoyan/cinemas",
+  "display_name": "Maoyan City Cinemas",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "List cinemas in a specific city with ticketing policies, minimum prices, and location details using a city ID. Filter results by brand, district, shopping area, hall type, service, or subway location.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/cinemas"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "area_id": {
+        "type": "string",
+        "description": "Optional: a business area, given together with its district_id; the areas sit inside each district; pass the ID of an area inside an entry of districts from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu."
+      },
+      "brand_id": {
+        "type": "string",
+        "description": "Optional: a cinema brand; pass the ID of an entry in brands from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold 100 cinemas."
+      },
+      "service_id": {
+        "type": "string",
+        "description": "Optional: a cinema service such as refunds or exchanges; pass the ID of an entry in services from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      },
+      "district_id": {
+        "type": "string",
+        "description": "Optional: a district; pass the ID of an entry in districts from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      },
+      "hall_type_id": {
+        "type": "string",
+        "description": "Optional: a special hall such as IMAX; pass the ID of an entry in hall_types from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      },
+      "subway_line_id": {
+        "type": "string",
+        "description": "Optional: a subway line; pass the ID of an entry in subway_lines from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      },
+      "subway_station_id": {
+        "type": "string",
+        "description": "Optional: a subway station, given together with its subway_line_id; pass the ID of a station inside an entry of subway_lines from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Maoyan City Cinemas API\n\nThis endpoint returns a ranked list of cinemas located in a selected city, providing details such as address, lowest upcoming ticket price, available hall types, and refund policies. It requires a valid Maoyan city ID. Optional filters allow narrowing down cinemas by specific geographic areas, subway lines, cinema brands, or special hall formats.\n\n## Use cases\n\n- Find cinemas within a specific city district that offer IMAX or Dolby Atmos halls.\n- Identify movie theaters located near specific subway stations for transit-friendly screenings.\n- Compare lowest available ticket prices across cinema brands in a metropolitan area.\n- Filter local cinemas that support ticket refunds and exchanges.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/cinemas\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu. |\n| `area_id` | string | No | Optional: a business area, given together with its district_id; the areas sit inside each district; pass the ID of an area inside an entry of districts from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n| `brand_id` | string | No | Optional: a cinema brand; pass the ID of an entry in brands from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n| `district_id` | string | No | Optional: a district; pass the ID of an entry in districts from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n| `hall_type_id` | string | No | Optional: a special hall such as IMAX; pass the ID of an entry in hall_types from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold 100 cinemas. |\n| `service_id` | string | No | Optional: a cinema service such as refunds or exchanges; pass the ID of an entry in services from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n| `subway_line_id` | string | No | Optional: a subway line; pass the ID of an entry in subway_lines from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n| `subway_station_id` | string | No | Optional: a subway station, given together with its subway_line_id; pass the ID of a station inside an entry of subway_lines from cinema_filters, or from movie_cinema_filters when listing cinemas for a film. Only matching cinemas are returned. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cinemas\",\n  \"count\": 100,\n  \"next_page_token\": \"pt1.sMkoBTswRGjzRIuFLEEJu-selmjDaDqAhy7YtZhMo8FF1HUn1dKDz0ss8s-KyujIe8n1-qQxTLYUh7aQGiZ0lp2x7_UjwK_u8ivBtcwTyL_rLiF9MiIkL5SDTTkAT9P-IMNWh_KDwiGx1uGAFpsmu-Hkg...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"address\": \"西城区煤市街廊房头条交叉口东北角北京坊东区B1-B2层\",\n      \"city_id\": \"1\",\n      \"city_name\": \"北京\",\n      \"collected_at\": \"2026-12-27T08:41:07+00:00\",\n      \"currency\": \"CNY\",\n      \"hall_types\": [\n        \"杜比全景声厅\"\n      ],\n      \"has_snacks\": true,\n      \"id\": \"17023\",\n      \"is_exchangeable\": true,\n      \"is_on_sale\": true,\n      \"is_refundable\": true,\n      \"meituan_poi_id\": \"150609037\",\n      \"member_card_label\": \"影城卡\",\n      \"name\": \"保利国际影城（北京天安门CINITY店）\",\n      \"platform\": \"maoyan\",\n      \"price_min\": 35,\n      \"promotion_labels\": [\n        \"开卡特惠，首单1张票最高立减7.1元\"\n      ],\n      \"rank\": 1,\n      \"total_count\": 323,\n      \"url\": \"https://m.maoyan.com/shows/17023\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the cinema on Maoyan. |\n| `results[].name` | The official name of the cinema. |\n| `results[].address` | The street address and floor location of the cinema. |\n| `results[].price_min` | The lowest listed ticket price in Chinese yuan across upcoming dates. |\n| `results[].hall_types[]` | Special screening halls and audio formats available at the theater, such as 4K or Dolby Atmos. |\n| `results[].is_refundable` | Whether the cinema supports ticket refunds. |\n| `results[].is_exchangeable` | Whether the cinema allows ticket exchanges. |\n| `results[].total_count` | The total number of cinemas matching the query criteria in the city. |\n| `next_page_token` | The cursor string passed back as page_token to retrieve the next set of results. |\n\n## Notes\n\n- Results return up to 100 cinemas per page sorted in a fixed ranking order.\n- To retrieve subsequent pages, supply next_page_token as the page_token query parameter without altering other filter inputs.\n- Filtering by area_id requires district_id, and filtering by subway_station_id requires subway_line_id.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/cinemas",
+  "created_at": "2026-12-27T08:11:42.546Z"
+}

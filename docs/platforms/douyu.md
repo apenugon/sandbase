@@ -1,0 +1,19 @@
+# Douyu API: 3 endpoints with pricing and code examples
+
+Call 3 Douyu endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`douyu/live-categories`](../models/douyu/live-categories.md) | List Douyu live streaming categories or search for specific categories with a keyword. Returns category codes, display names, image links,… | from $0.0045 per run, depending on parameters |
+| [`douyu/live-rooms`](../models/douyu/live-rooms.md) | List active live streaming rooms within a specific Douyu category using its code, number, or name. | from $0.120063 per run, depending on parameters |
+| [`douyu/room-detail`](../models/douyu/room-detail.md) | Get live stream information for a specific Douyu channel using a room ID or room link. | from $0.001249 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "douyu/live-categories"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -1,0 +1,56 @@
+{
+  "name": "craigslist/areas",
+  "display_name": "Craigslist City Sites",
+  "type": "api",
+  "vendor": "Craigslist",
+  "vendor_slug": "craigslist",
+  "description": "List Craigslist regional site locations, host subdomains, coordinates, and subarea divisions, with an optional limit parameter.",
+  "tags": [
+    "api",
+    "craigslist",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "craigslist",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/craigslist/areas"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Craigslist City Sites API\n\nThis endpoint returns the full directory of Craigslist city sites and local divisions in a single call. Results include host subdomains, area identifiers, geographic coordinates, timezones, and nested subareas. An optional limit parameter restricts the total number of records returned.\n\n## Use cases\n\n- Map Craigslist city subdomains to geographic coordinates and timezones.\n- Lookup subarea codes for metropolitan areas split into distinct zones.\n- Populate regional dropdown filters for localized market coverage.\n- Verify available Craigslist coverage across specific states and countries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/craigslist/areas\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"areas\",\n  \"count\": 707,\n  \"platform\": \"craigslist\",\n  \"results\": [\n    {\n      \"area_id\": \"1\",\n      \"city\": \"sfbay\",\n      \"collected_at\": \"2026-12-27T08:38:13+00:00\",\n      \"country_code\": \"US\",\n      \"lat\": 37.5,\n      \"lng\": -122.25,\n      \"name\": \"SF bay area\",\n      \"platform\": \"craigslist\",\n      \"rank\": 1,\n      \"state\": \"CA\",\n      \"subareas\": [\n        \"sfc\"\n      ],\n      \"subareas_detail\": [\n        {\n          \"name\": \"city of san francisco\",\n          \"subarea\": \"sfc\"\n        }\n      ],\n      \"timezone\": \"America/Los_Angeles\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of regional site records returned in the response. |\n| `results[].area_id` | Unique numeric identifier for the Craigslist area. |\n| `results[].city` | Host name or subdomain used by the Craigslist site. |\n| `results[].name` | Display name of the metropolitan area or region. |\n| `results[].country_code` | Two-letter ISO country code for the site. |\n| `results[].state` | Two-letter state or province code, absent for areas without one. |\n| `results[].lat` | Latitude coordinate of the area center. |\n| `results[].lng` | Longitude coordinate of the area center. |\n| `results[].subareas_detail[].subarea` | Short code string representing a specific subarea division. |\n| `results[].timezone` | IANA timezone identifier for the regional site. |\n\n## Notes\n\n- Omit the limit parameter to retrieve every site in a single response without pagination.\n- The limit parameter must be a positive integer (1 or higher) to cap the maximum number of returned rows.\n- The state field is omitted from the result object for countries that do not use state or province codes.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/craigslist/areas",
+  "created_at": "2026-12-27T07:04:26.061Z"
+}

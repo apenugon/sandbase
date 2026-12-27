@@ -1,0 +1,58 @@
+{
+  "name": "skills-sh/search-skills",
+  "display_name": "skills.sh Search Skills",
+  "type": "api",
+  "vendor": "skills.sh",
+  "vendor_slug": "skills-sh",
+  "description": "Finding reusable AI agent skills by framework, tool, or capability.",
+  "tags": [
+    "api",
+    "skills-sh",
+    "developer"
+  ],
+  "capabilities": [
+    "api",
+    "skills-sh",
+    "developer"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/skills-sh/search-skills"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Maximum matching skills to return (default 20, max 50)."
+      },
+      "query": {
+        "type": "string",
+        "example": "react",
+        "description": "Keyword to search skills.sh (for example, 'react' or 'browser')."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# skills.sh Search Skills API\n\nThe skills.sh Search Skills API queries the Agent Skills Open Directory for reusable AI agent capabilities matching a specific keyword. It accepts a search query string and an optional limit on the number of results to return. Responses contain matching skill listings with their install counts, source repositories, identifiers, and directory URLs.\n\n## Use cases\n\n- Finding framework-specific capabilities, such as React or Next.js best practices, for coding agents.\n- Discovering agent integrations for external services and platforms like Lark or Slack.\n- Ranking potential tool candidates by comparing installation counts across matching query results.\n- Automating agent setup by looking up relevant skill identifiers based on incoming user prompts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/skills-sh/search-skills\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 5, \"query\": \"react\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | number | No | Maximum matching skills to return (default 20, max 50). |\n| `query` | string | Yes | Keyword to search skills.sh (for example, 'react' or 'browser'). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"items\": [\n    {\n      \"id\": \"vercel-labs/agent-skills/vercel-react-best-practices\",\n      \"installs\": 1020830,\n      \"is_official\": null,\n      \"name\": \"vercel-react-best-practices\",\n      \"skill_id\": \"vercel-react-best-practices\",\n      \"source\": \"vercel-labs/agent-skills\",\n      \"url\": \"https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices\"\n    }\n  ],\n  \"query\": \"react\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of skill records returned in the current response. |\n| `query` | The keyword string submitted in the search request. |\n| `items[].id` | Full unique identifier of the skill, typically formatted as source path followed by skill name. |\n| `items[].name` | Display name of the agent skill. |\n| `items[].skill_id` | Short name or slug identifier for the skill. |\n| `items[].source` | Namespace, domain, or repository path where the skill originates. |\n| `items[].installs` | Total recorded installation count for the skill as an integer. |\n| `items[].is_official` | Boolean flag indicating if the skill is officially verified, or null if unassigned. |\n| `items[].url` | Full web URL to the skill's details page on skills.sh. |\n\n## Notes\n\n- The limit parameter controls the number of returned items, defaulting to 20 with a maximum of 50.\n- The search query performs keyword matching against skill identifiers, names, and source namespaces.\n- Use the returned items[].id value with [skills-sh/get-skill](/apis/skills-sh/get-skill) to inspect detailed metadata and code for a specific skill.\n- To retrieve top-ranked skills without filtering by keyword, use [skills-sh/list-leaderboard](/apis/skills-sh/list-leaderboard).\n- Data comes from skills.sh and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/skills-sh/search-skills",
+  "created_at": "2026-12-27T00:37:54.945Z"
+}

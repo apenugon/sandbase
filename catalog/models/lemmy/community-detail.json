@@ -1,0 +1,62 @@
+{
+  "name": "lemmy/community-detail",
+  "display_name": "Lemmy Community Details",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "Look up metadata, membership stats, and moderation rosters for a specific Lemmy community using its handle and server name.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/community-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "community"
+    ],
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too."
+      },
+      "community": {
+        "type": "string",
+        "description": "Community name such as technology@lemmy.world; without the server part it is looked up on instance."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Lemmy Community Details API\n\nThis endpoint returns Lemmy community details including descriptions, total posts, comment counts, and active user metrics. It accepts a community name along with an optional server instance domain. If no instance is specified, it checks the default instance.\n\n## Use cases\n\n- Track community growth by monitoring subscriber and active user numbers over time.\n- Display community icons, banners, and descriptions inside custom fediverse clients.\n- Audit moderation team rosters across federated communities.\n- Evaluate community engagement by analyzing daily, weekly, and monthly active user counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/community-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"community\": \"technology@lemmy.world\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `community` | string | Yes | Community name such as technology@lemmy.world; without the server part it is looked up on instance. |\n| `instance` | string | No | Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"community_detail\",\n  \"platform\": \"lemmy\",\n  \"results\": {\n    \"active_users_day\": \"3156\",\n    \"active_users_month\": \"15559\",\n    \"active_users_week\": \"8479\",\n    \"banner_url\": \"https://lemmy.world/pictrs/image/be818d42-f96f-4a33-b963-2a6e35938d54.png\",\n    \"comment_count\": 978667,\n    \"created_at\": \"2023-06-11T02:16:17+00:00\",\n    \"description\": \"This is a [most excellent](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3N0NmhuODNib3d3Nzg0OHU2bTFqMXAzNW42Y2JsOTVmenNsNG8ycSZlcD12MV9pbnRlcm5hbF9naWZfY...\",\n    \"icon_url\": \"https://lemmy.world/pictrs/image/2a85bf08-5c07-4326-8dad-f549bfb2189e.png\",\n    \"id\": \"1442\",\n    \"instance\": \"lemmy.zip\",\n    \"is_nsfw\": false,\n    \"is_posting_restricted\": false,\n    \"moderators\": [\n      {\n        \"display_name\": \"L3s\",\n        \"id\": \"184016\",\n        \"url\": \"https://lemmy.world/u/L3s\",\n        \"username\": \"L3s\"\n      }\n    ],\n    \"name\": \"technology\",\n    \"origin_url\": \"https://lemmy.world/c/technology\",\n    \"platform\": \"lemmy\",\n    \"post_count\": 22805,\n    \"subscriber_count\": 92230,\n    \"title\": \"Technology\",\n    \"updated_at\": \"2026-12-26T22:29:38+00:00\",\n    \"url\": \"https://lemmy.world/c/technology\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | Short unique identifier name of the community. |\n| `results.title` | Display title of the community. |\n| `results.description` | Markdown-formatted community summary and rules text. |\n| `results.subscriber_count` | Total count of users subscribed to the community. |\n| `results.post_count` | Total number of posts submitted to the community. |\n| `results.comment_count` | Total number of comments within the community. |\n| `results.active_users_day` | Number of unique active users recorded in the last 24 hours. |\n| `results.is_nsfw` | Indicates whether the community is marked for mature audiences. |\n| `results.moderators[].username` | Handle of a moderator assigned to the community. |\n\n## Notes\n\n- Pass the community parameter formatted as community@instance (for example, technology@lemmy.world) or pass the simple name if querying the default instance.\n- The instance parameter defaults to lemmy.zip when not provided.\n- Active user counts (active_users_day, active_users_week, active_users_month) are returned as strings.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/community-detail",
+  "created_at": "2026-12-27T08:55:20.874Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "discord/server",
+  "display_name": "Discord Server Details from Invite",
+  "type": "api",
+  "vendor": "Discord",
+  "vendor_slug": "discord",
+  "description": "Retrieve public server metadata, member counts, and invite channel information using a Discord invite link or code.",
+  "tags": [
+    "api",
+    "discord",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "discord",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/discord/server"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "invite"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Provides a compatibility alias for the invite parameter that accepts a full Discord invite link. The request must still pass the required invite parameter; channel message links are not accepted as valid invites."
+      },
+      "code": {
+        "type": "string",
+        "description": "Accepts the invite code segment from an invite link as a compatibility alias for the invite parameter. The request must still pass the required invite parameter; this field does not accept verification codes, bot tokens, or server IDs."
+      },
+      "invite": {
+        "type": "string",
+        "example": "discord.gg/limewire",
+        "description": "Identifies a target server using a raw invite code or full URL format (discord.gg/<code> or discord.com/invite/<code>). The server action reads public metadata attached to the invite without joining the server; expired or invalid invites do not prove a server is non-existent."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Discord Server Details from Invite API\n\nThis endpoint returns public metadata for a Discord guild, including total member counts, online users, verification levels, and target channel details. Requests require a Discord invite code or full invite URL. The lookup inspects the invite metadata without joining the server.\n\n## Use cases\n\n- Track Discord community size by recording total members and active online counts over time.\n- Verify that a community invite link remains active before showing it in a public directory.\n- Fetch server branding assets such as icons and banner images for external community profiles.\n- Check guild security settings including NSFW flags and verification requirements.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/discord/server\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"invite\": \"discord.gg/limewire\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `invite` | string | Yes | Identifies a target server using a raw invite code or full URL format (discord.gg/<code> or discord.com/invite/<code>). The server action reads public metadata attached to the invite without joining the server; expired or invalid invites do not prove a server is non-existent. |\n| `code` | string | No | Accepts the invite code segment from an invite link as a compatibility alias for the invite parameter. The request must still pass the required invite parameter; this field does not accept verification codes, bot tokens, or server IDs. |\n| `url` | string | No | Provides a compatibility alias for the invite parameter that accepts a full Discord invite link. The request must still pass the required invite parameter; channel message links are not accepted as valid invites. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"server\",\n  \"platform\": \"discord\",\n  \"results\": {\n    \"banner_url\": \"https://cdn.discordapp.com/banners/1046979304547954728/d16ea54ee56246388b498ee9256de5ed.png\",\n    \"boost_count\": 8,\n    \"channel_name\": \"📢︱updates\",\n    \"channel_type\": \"ANNOUNCEMENT\",\n    \"icon_url\": \"https://cdn.discordapp.com/icons/1046979304547954728/bbe5d6097255431300cfc18dd629b876.png\",\n    \"id\": \"1046979304547954728\",\n    \"invite_code\": \"limewire\",\n    \"member_count\": 1905300,\n    \"name\": \"LimeWire\",\n    \"nsfw_level\": \"DEFAULT\",\n    \"online_count\": 24181,\n    \"platform\": \"discord\",\n    \"text\": \"The new LimeWire\",\n    \"url\": \"https://discord.gg/limewire\",\n    \"vanity_url_code\": \"limewire\",\n    \"verification_level\": \"LOW\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numerical identifier of the Discord server. |\n| `results.name` | Display name of the Discord server. |\n| `results.member_count` | Total count of members registered in the server. |\n| `results.online_count` | Number of server members currently online. |\n| `results.boost_count` | Total number of active server boosts. |\n| `results.channel_name` | Name of the channel tied to the invite. |\n| `results.channel_type` | Channel classification such as ANNOUNCEMENT or text. |\n| `results.icon_url` | Direct URL to the server icon image. |\n| `results.verification_level` | Minimum account verification level required to participate in the server. |\n\n## Notes\n\n- Accepts either raw invite codes or full URLs such as discord.gg/<code> and discord.com/invite/<code>.\n- Expired or invalid invite codes return no data, but an invalid invite does not confirm that the server was deleted.\n- Fields such as channel_type, inviter_username, and inviter_name may be absent depending on server privacy and invite configuration.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/discord/server",
+  "created_at": "2026-12-27T07:25:21.978Z"
+}

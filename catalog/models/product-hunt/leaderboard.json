@@ -1,0 +1,60 @@
+{
+  "name": "product-hunt/leaderboard",
+  "display_name": "Product Hunt Launch Leaderboards",
+  "type": "api",
+  "vendor": "Product Hunt",
+  "vendor_slug": "product-hunt",
+  "description": "Get the top 50 Product Hunt launches for a specific week, month, or year. Accepts an optional date string and period type, defaulting to the current week.",
+  "tags": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-hunt/leaderboard"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "date": {
+        "type": "string",
+        "description": "Any day in the period you want, as YYYY-MM-DD; 2026-W51 also works for weekly, 2026-11 for monthly and 2026 for yearly. Leave it out for the current period. Leaderboards start in 2026: earlier dates return 422, and a period that has not started returns an empty result."
+      },
+      "period": {
+        "type": "string",
+        "description": "Which leaderboard: weekly (default), monthly or yearly."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.037188)",
+    "formula_variables": [],
+    "reference_price": 0.037188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.037188
+      }
+    ]
+  },
+  "readme": "# Product Hunt Launch Leaderboards API\n\nThis endpoint returns the top 50 ranked launches for a weekly, monthly, or yearly timeframe. You can select the leaderboard span with the period parameter and target a specific date or interval. If no date is supplied, the response provides the rankings for the ongoing period.\n\n## Use cases\n\n- Track winning software launches across recent weeks and months.\n- Identify top-ranked tools in a given calendar year for competitive analysis.\n- Monitor vote totals and comment counts recorded for historical leaderboard placements.\n- Extract external website links and product URLs for notable new tech launches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-hunt/leaderboard\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `date` | string | No | Any day in the period you want, as YYYY-MM-DD; 2026-W51 also works for weekly, 2026-11 for monthly and 2026 for yearly. Leave it out for the current period. Leaderboards start in 2026: earlier dates return 422, and a period that has not started returns an empty result. |\n| `period` | string | No | Which leaderboard: weekly (default), monthly or yearly. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"leaderboard\",\n  \"count\": 50,\n  \"platform\": \"producthunt\",\n  \"results\": [\n    {\n      \"comment_count\": 100,\n      \"id\": \"1351325\",\n      \"image_url\": \"https://ph-files.imgix.net/d869e36b-0fc6-4fa7-8f2e-49ab67d506ad.png?auto=format\",\n      \"name\": \"Shop Honestly\",\n      \"period\": \"weekly\",\n      \"period_label\": \"Week 52, 2026 — Dec 21 to Dec 27\",\n      \"platform\": \"producthunt\",\n      \"posted_at\": \"2026-12-22T00:00:01+00:00\",\n      \"rank\": 1,\n      \"slug\": \"honestly\",\n      \"synced_at\": \"2026-12-27T00:00:03+00:00\",\n      \"tagline\": \"Honest reviews from social media, right where you shop\",\n      \"url\": \"https://www.producthunt.com/products/honestly\",\n      \"vote_count\": 322,\n      \"website\": \"https://www.producthunt.com/r/D2SAZPHU7GOBYJ\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].rank` | Position of the launch on the Product Hunt leaderboard for the specified period. |\n| `results[].name` | Display name of the launched product. |\n| `results[].tagline` | Short descriptive summary or slogan of the product. |\n| `results[].vote_count` | Number of upvotes recorded at the sync time. |\n| `results[].comment_count` | Number of discussion comments recorded at the sync time. |\n| `results[].posted_at` | Timestamp indicating when the launch went live. |\n| `results[].synced_at` | Timestamp when leaderboard ranks and metrics were recorded. |\n| `results[].url` | URL to the product profile on Product Hunt. |\n| `results[].website` | External destination link associated with the product. |\n\n## Notes\n\n- Leaderboard records start in 2026; dates prior to 2026 return a 422 status code.\n- Periods that have not started yet return an empty results array.\n- Date inputs accept YYYY-MM-DD, week strings like 2026-W51, month strings like 2026-11, or year strings like 2026.\n- Vote counts and comment counts reflect snapshots from synced_at and might differ from real-time totals.\n\n## Pricing\n\n$0.037188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-hunt/leaderboard",
+  "created_at": "2026-12-27T08:34:40.466Z"
+}

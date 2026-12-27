@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/huahuo/upper-base-info",
+  "display_name": "Bilibili Creator Profile Details",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Get basic identity information, MCN organization affiliation, and supported collaboration formats for a Bilibili creator using their member ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-base-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "mid"
+    ],
+    "properties": {
+      "mid": {
+        "type": "integer",
+        "title": "Mid",
+        "example": 359844033,
+        "description": "Mid."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Profile Details API\n\nThis endpoint returns profile information for a specified Bilibili creator, including their avatar URL, nickname, and affiliated MCN ID. It also lists the numeric flags for commercial collaboration formats enabled on the account. Requests require the creator's numeric member ID.\n\n## Use cases\n\n- Verify creator account names and avatars when cataloging influencer databases.\n- Check whether a creator is affiliated with a specific MCN organization.\n- Filter creators by their supported sponsorship and commercial partnership formats.\n- Map internal partner records to official Bilibili member identifiers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-base-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"mid\": 359844033}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `mid` | integer | Yes | Mid. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"head_img\": \"https://i0.hdslb.com/bfs/face/f42f8da945b08e70351a03b26f409c048135ad93.jpg\",\n  \"mcn_id\": 207450595,\n  \"nickname\": \"大乾乾是顾乾宇\",\n  \"state_types\": [\n    4\n  ],\n  \"upper_mid\": 359844033\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `head_img` | Direct URL to the creator's profile picture. |\n| `mcn_id` | Identifier for the MCN organization representing the creator. |\n| `nickname` | Display name of the creator. |\n| `state_types[]` | Numeric code indicating an accepted commercial collaboration format. |\n| `upper_mid` | Unique Bilibili member identifier (UID) for the creator. |\n\n## Notes\n\n- The input mid must be a valid integer corresponding to a Bilibili user ID.\n- The state_types field contains a list of integers representing distinct cooperation modes.\n- If a creator is not signed with an agency, mcn_id may return 0 or default values.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-base-info",
+  "created_at": "2026-12-27T04:19:08.001Z"
+}

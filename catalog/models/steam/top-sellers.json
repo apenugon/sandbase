@@ -1,0 +1,66 @@
+{
+  "name": "steam/top-sellers",
+  "display_name": "Steam Top Sellers",
+  "type": "api",
+  "vendor": "Steam",
+  "vendor_slug": "steam",
+  "description": "Best-selling games this week in a country, with prices.",
+  "tags": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/steam/top-sellers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "count": {
+        "type": "number",
+        "example": 10,
+        "description": "Ranks per page, 1 to 100. Default 20."
+      },
+      "start": {
+        "type": "number",
+        "example": 0,
+        "description": "Zero-based rank offset; use next_start from the previous page."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "english",
+        "description": "Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Steam Top Sellers API\n\nThis API retrieves Steam's weekly top-selling games and hardware charts by storefront country. It returns ranked items with release metadata, developer info, store links, and localized purchase options. Requests accept optional parameters for country code, interface language, result count, and pagination offset.\n\n## Use cases\n\n- Display regional weekly sales leaderboards for PC gaming storefronts.\n- Track price changes and active discounts on currently trending Steam titles.\n- Identify top-selling hardware models and game editions within a specific country.\n- Monitor how newly released or free-to-play games rank against paid titles week over week.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/steam/top-sellers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"count\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `count` | number | No | Ranks per page, 1 to 100. Default 20. |\n| `country` | string | No | ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$. |\n| `language` | string | No | Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$. |\n| `start` | number | No | Zero-based rank offset; use next_start from the previous page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 10,\n  \"country\": \"US\",\n  \"items\": [\n    {\n      \"appid\": 2694490,\n      \"coming_soon\": false,\n      \"developers\": [\n        \"Grinding Gear Games\"\n      ],\n      \"header_image\": \"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923\",\n      \"is_free\": true,\n      \"name\": \"Path of Exile 2\",\n      \"price\": null,\n      \"publishers\": [\n        \"Grinding Gear Games\"\n      ],\n      \"rank\": 1,\n      \"release_date\": 1797012583,\n      \"short_description\": \"Path of Exile 2 is a next generation Action RPG from Grinding Gear Games, featuring co-op for up to six players. Set years after the original Path of Exile, ...\",\n      \"store_url\": \"https://store.steampowered.com/app/2694490/\",\n      \"type\": 0\n    }\n  ],\n  \"next_start\": 10,\n  \"observed_at_ms\": 1798333183283,\n  \"start\": 0,\n  \"week_start\": 1797292800\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `week_start` | Unix timestamp in seconds marking the beginning of the chart's tracking week. |\n| `items[].rank` | Sales rank position for the item during the selected week, starting at 1. |\n| `items[].appid` | Steam application identifier for the title or hardware item. |\n| `items[].is_free` | Boolean indicating whether the base item is free to download or play. |\n| `items[].price.final` | Current purchase price in the smallest regional currency unit (for example, cents for USD), or null if free. |\n| `items[].price.discount_percent` | Percentage discount applied to the purchase option, or 0 if sold at standard price. |\n| `items[].release_date` | Unix timestamp in seconds representing the item's original Steam release date. |\n| `next_start` | Zero-based index offset to pass into the `start` parameter for the next page of rankings. |\n\n## Notes\n\n- Paginate through rankings by setting `start` to the `next_start` value returned in the previous response.\n- `country` must be an ISO 3166-1 alpha-2 code, which determines the returned store currency and regional pricing.\n- Free-to-play items return `null` for the `price` object despite appearing in top-grossing ranks.\n- To look up concurrent user volume for titles on this chart, query [steam/most-played](/apis/steam/most-played) or [steam/current-players](/apis/steam/current-players).\n- Data comes from Steam and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/steam/top-sellers",
+  "created_at": "2026-12-27T00:35:59.274Z"
+}

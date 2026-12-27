@@ -1,0 +1,79 @@
+{
+  "name": "bluesky/post-likes",
+  "display_name": "Bluesky Post Likes",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "List user accounts that liked a specific Bluesky post using its post URL or AT URI.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/post-likes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+        "description": "Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# Bluesky Post Likes API\n\nThis endpoint returns accounts that liked a designated Bluesky post. It accepts either a web post URL or an AT protocol URI and outputs user identifiers, handles, display names, profile descriptions, and avatar links. Callers can fetch subsequent pages of likers by supplying a pagination cursor.\n\n## Use cases\n\n- Analyze audience demographics by inspecting profiles that liked a specific post.\n- Identify active community members interacting with target announcements.\n- Export lists of likers to evaluate post reach across user segments.\n- Monitor user overlap across accounts based on post interactions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/post-likes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI. |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur_XoF4ZGI4VeyodK707jOykQ\",\n    \"users\": [\n      {\n        \"avatarUrl\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:duesuqnsborbtxfmzrufbzmq/bafkreid7gpr3yjdenjhiquu2wxigxh5vh3m46oeha3zcxkfomdux6m2llq\",\n        \"createdUtc\": 1798315364,\n        \"description\": null,\n        \"displayName\": null,\n        \"handle\": \"winston5e.bsky.social\",\n        \"id\": \"did:plc:duesuqnsborbtxfmzrufbzmq\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Boolean indicating whether the requested post was located. |\n| `data.nextCursor` | Pagination token used to retrieve the next page of likers. |\n| `data.users[].id` | Decentralized Identifier (DID) of the account that liked the post. |\n| `data.users[].handle` | Bluesky handle of the user account. |\n| `data.users[].displayName` | Display name shown on the user profile, or null if unset. |\n| `data.users[].avatarUrl` | Direct URL pointing to the user profile avatar image. |\n| `data.users[].description` | Biography or profile description text for the user, or null if unset. |\n| `data.users[].createdUtc` | Unix timestamp in seconds associated with the user record. |\n\n## Notes\n\n- Accepts either a standard bsky.app post URL or an at:// URI format in the url parameter.\n- Pass nextCursor from the response into the cursor parameter to paginate through additional results.\n- Profile fields such as displayName and description return null when left empty by the account holder.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/post-likes",
+  "created_at": "2026-12-27T04:21:42.336Z"
+}

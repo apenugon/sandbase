@@ -1,0 +1,55 @@
+{
+  "name": "internet-archive/get-audio",
+  "display_name": "Internet Archive Get Audio",
+  "type": "api",
+  "vendor": "Internet Archive",
+  "vendor_slug": "internet-archive",
+  "description": "After search_audio, or for a pasted archive.org/details/...",
+  "tags": [
+    "api",
+    "internet-archive",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "internet-archive",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/internet-archive/get-audio"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "An archive.org/details/ID, /download/ID/..., /embed/ID or /metadata/ID URL, used when identifier is absent."
+      },
+      "identifier": {
+        "type": "string",
+        "example": "aporee_11681_13735",
+        "description": "archive.org item identifier, e.g. aporee_11681_13735."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Internet Archive Get Audio API\n\nThis API retrieves detailed metadata and downloadable file links for a single Internet Archive audio item. It accepts either an item identifier or a standard archive.org URL such as a details, download, embed, or metadata link. The response includes audio file formats, durations, embed URLs, and license terms.\n\n## Use cases\n\n- Fetch direct MP3, OGG, or FLAC download links for a specific recording found via search.\n- Verify the declared copyright license and attribution text before reusing audio material.\n- Extract geographical coordinates and location names from field recordings like Radio Aporee items.\n- Embed the official Internet Archive web player for a given recording into another application.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/internet-archive/get-audio\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"identifier\": \"aporee_11681_13735\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `identifier` | string | No | archive.org item identifier, e.g. aporee_11681_13735. |\n| `url` | string | No | An archive.org/details/ID, /download/ID/..., /embed/ID or /metadata/ID URL, used when identifier is absent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"access_restricted\": false,\n  \"attribution\": \"\\\"aubignan, rain and thunderstorm\\\" by Frank Schulte, licensed under CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/). Internet Archive: https://a...\",\n  \"audio_file_count\": 2,\n  \"collections\": [\n    \"radio-aporee-maps\"\n  ],\n  \"creators\": [\n    \"Frank Schulte\"\n  ],\n  \"date\": \"2011-08-29 17:40:00\",\n  \"description\": \"After a hot summer week an evening thunderstorm with heavy rain. The sound of the clashing rain and thunder echoing in the valley. Recording 01 of two topogr...\",\n  \"duration_seconds\": 485.16,\n  \"embed_url\": \"https://archive.org/embed/aporee_11681_13735\",\n  \"files\": [\n    {\n      \"derived_from\": null,\n      \"download_allowed\": true,\n      \"download_url\": \"https://archive.org/download/aporee_11681_13735/AubignanGewitter01.mp3\",\n      \"duration_seconds\": 485.16,\n      \"format\": \"mp3\",\n      \"format_name\": \"VBR MP3\",\n      \"name\": \"AubignanGewitter01.mp3\",\n      \"size_bytes\": 15524992,\n      \"source\": \"original\",\n      \"title\": \"Aubignan\",\n      \"track\": null\n    }\n  ],\n  \"files_truncated\": false,\n  \"identifier\": \"aporee_11681_13735\",\n  \"item_size_bytes\": 21748024,\n  \"language\": null,\n  \"license\": {\n    \"attribution_required\": true,\n    \"code\": \"by-sa\",\n    \"commercial_use\": true,\n    \"modification_allowed\": true,\n    \"name\": \"CC BY-SA 3.0\",\n    \"non_commercial\": false,\n    \"url\": \"http://creativecommons.org/licenses/by-sa/3.0/\",\n    \"version\": \"3.0\"\n  },\n  \"location\": {\n    \"latitude\": 44.0862903595,\n    \"longitude\": 5.03825068474,\n    \"place\": \"Chemin de Saint-Just, 84810 Aubignan, France\"\n  },\n  \"mediatype\": \"audio\",\n  \"notice\": \"Internet Archive (archive.org). Its terms grant access to the collections for scholarship and research purposes only; licences are the uploaders' own declara...\",\n  \"observed_at_ms\": 1798333164456,\n  \"page_url\": \"https://archive.org/details/aporee_11681_13735\",\n  \"preview_url\": \"https://archive.org/download/aporee_11681_13735/AubignanGewitter01.mp3\",\n  \"published_at\": \"2013-02-22 00:14:37\",\n  \"rights\": null,\n  \"source_url\": \"https://archive.org/metadata/aporee_11681_13735\",\n  \"subjects\": [\n    \"field recording\"\n  ],\n  \"title\": \"aubignan, rain and thunderstorm\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `identifier` | The unique Internet Archive item identifier string. |\n| `duration_seconds` | Total playback length of the item in seconds as a floating-point number. |\n| `embed_url` | Direct URL to the embedded iframe player for the item on archive.org. |\n| `files[].format` | Short code for the file format, such as mp3 or ogg. |\n| `files[].download_url` | Direct link to download the audio file, or null if the item is restricted to streaming only. |\n| `files[].size_bytes` | File size in bytes. |\n| `license.code` | Short identifier code for the declared Creative Commons or usage license. |\n| `location.latitude` | Geographical latitude coordinate of the recording location when available. |\n| `location.longitude` | Geographical longitude coordinate of the recording location when available. |\n\n## Notes\n\n- Provide either `identifier` or `url`; `url` is only evaluated when `identifier` is omitted.\n- `files[].download_url` evaluates to null when the item is marked as stream-only or access-restricted.\n- Use [internet-archive/search-audio](/apis/internet-archive/search-audio) to find item identifiers before calling this endpoint.\n- Data comes from Internet Archive and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/internet-archive/get-audio",
+  "created_at": "2026-12-27T00:34:43.105Z"
+}

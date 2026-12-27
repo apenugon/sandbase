@@ -1,0 +1,63 @@
+{
+  "name": "trendyol/product-offers",
+  "display_name": "Trendyol Product Seller Offers",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "List all active seller offers for a single Trendyol product sorted from lowest to highest price. Provide a product URL or product ID to retrieve store names, prices, ratings, and buybox status.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/product-offers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417",
+        "description": "A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Trendyol Product Seller Offers API\n\nThis endpoint returns every merchant offer associated with a specific Trendyol product, sorted by price in ascending order. It delivers store names, pricing in Turkish lira, delivery attributes, inventory status, and buybox designations. Queries require either a full Trendyol product link or a numeric product ID.\n\n## Use cases\n\n- Track merchant pricing and discounts across every store listing the same product.\n- Identify which seller currently holds the default buybox position on the item page.\n- Monitor stock availability and free shipping options across competing merchants.\n- Analyze the difference between minimum and maximum listing prices for a given item.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/product-offers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_offers\",\n  \"count\": 23,\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"barcode\": \"8681438104229\",\n      \"collected_at\": \"2026-12-27T08:46:04+00:00\",\n      \"currency\": \"TRY\",\n      \"discount_percent\": 0,\n      \"is_buybox\": true,\n      \"is_free_shipping\": true,\n      \"is_in_stock\": true,\n      \"listing_id\": \"d8c3ae40806b402d9de6b021139ebbcf\",\n      \"location\": \"İstanbul, Türkiye\",\n      \"logo_url\": \"https://cdn.dsmcdn.com/seller-store/uploads/120843/b5a23e63-1565-4d31-9e85-24883925b937.jpeg\",\n      \"max_price\": 1427.64,\n      \"min_price\": 679,\n      \"official_name\": \"ÖZEN INTERNATIONAL İÇ VE DIŞ TİCARET ANONİM ŞİRKETİ\",\n      \"original_price\": 679,\n      \"platform\": \"trendyol\",\n      \"price\": 679,\n      \"product_id\": \"33126417\",\n      \"product_title\": \"Kmx-3608 El Mikseri\",\n      \"rank\": 1,\n      \"rating_score\": 9.3,\n      \"shop_id\": \"120843\",\n      \"shop_name\": \"ONUR MARKET\",\n      \"total_sellers\": 23,\n      \"variant_count\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of seller offers returned in the response array. |\n| `results[].shop_id` | Unique merchant identifier assigned by Trendyol. |\n| `results[].shop_name` | Display name of the merchant store. |\n| `results[].price` | Current selling price in Turkish lira. |\n| `results[].original_price` | Initial price before discounts in Turkish lira. |\n| `results[].is_buybox` | Indicates whether this seller is selected as the default buybox offer on the product page. |\n| `results[].is_in_stock` | Indicates whether the seller has inventory available for immediate order. |\n| `results[].is_free_shipping` | Indicates whether the seller provides shipping at no added cost. |\n| `results[].rating_score` | Seller performance rating measured on a 10-point scale. |\n| `results[].rank` | Ascending position of the offer based on total price. |\n\n## Notes\n\n- The url parameter accepts either a standard Trendyol product URL or just the numeric product ID.\n- Results return all merchants in a single response; no pagination parameters are used.\n- Setting the limit parameter caps the returned items to that number without fetching additional entries.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/product-offers",
+  "created_at": "2026-12-27T08:11:30.476Z"
+}

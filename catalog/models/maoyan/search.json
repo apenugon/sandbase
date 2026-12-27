@@ -1,0 +1,67 @@
+{
+  "name": "maoyan/search",
+  "display_name": "Maoyan Movie Search",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "Search Maoyan for movies, series, and shows matching a title keyword. Returns titles, ratings, cast, directors, release dates, and location-specific screening statuses.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "city_id": {
+        "type": "string",
+        "description": "Optional: the city whose showings status refers to (the id on cities rows); Beijing when left out. The films found do not depend on the city."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "沙丘",
+        "description": "Film title words in Chinese or English, up to 50 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold 20 films."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Maoyan Movie Search API\n\nSearch Maoyan's catalog using title keywords in Chinese or English. Each query returns matching media entries with ratings, release schedules, genres, and regional screening statuses. An optional city parameter evaluates screening status for specific regions, while results paginate in sets of 20.\n\n## Use cases\n\n- Retrieve Maoyan identifiers and metadata for titles in a media library.\n- Track current and upcoming theatrical screening statuses for specific cities.\n- Compare audience ratings and wish counts across movie franchises or sequels.\n- Display localized release dates and available projection formats for upcoming films.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"沙丘\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Film title words in Chinese or English, up to 50 characters. |\n| `city_id` | string | No | Optional: the city whose showings status refers to (the id on cities rows); Beijing when left out. The films found do not depend on the city. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold 20 films. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1._9mWuHHxJCnLCorWeVqm3WLnJ56vO_OmpvKix6MHf60hUsqgSK0wv7vUoMJKRdwsbhJrNU01FhE5K4l4tB-EjicGaGtqzM1amrD_vUTxyGLCxtAzohV2LMtqkKBr2_RNZNVTM-KJuVmhGqELGEQ5ZauR5...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"aliases\": [\n        \"沙丘3\"\n      ],\n      \"cast\": [\n        \"提莫西·查拉梅\"\n      ],\n      \"collected_at\": \"2026-12-27T08:41:18+00:00\",\n      \"countries\": [\n        \"美国\"\n      ],\n      \"cover_url\": \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429586e8016e3bf88c73580e9f2c0e75e4a1.jpg?imageMogr2/quality/80\",\n      \"directors\": [\n        \"丹尼斯·维伦纽瓦\"\n      ],\n      \"duration_sec\": 9060,\n      \"duration_seconds\": 9060,\n      \"english_title\": \"DUNE:PART THREE\",\n      \"genres\": [\n        \"科幻\"\n      ],\n      \"id\": \"1503101\",\n      \"platform\": \"maoyan\",\n      \"rank\": 1,\n      \"release_date\": \"2026-12-31\",\n      \"release_label\": \"2026-12-31 12:00中国大陆上映\",\n      \"status\": \"presale\",\n      \"title\": \"沙丘3\",\n      \"total_count\": 51,\n      \"type_label\": \"电影\",\n      \"url\": \"https://m.maoyan.com/asgard/movie/1503101\",\n      \"versions_label\": \"IMAX 2D/CINITY 2D\",\n      \"wish_count\": 188698\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the movie on Maoyan. |\n| `results[].title` | Main title of the film in Chinese. |\n| `results[].english_title` | English title of the film. |\n| `results[].rating` | Audience rating score on a 10-point scale. |\n| `results[].status` | Current screening status such as presale, released, or showing for the evaluated city. |\n| `results[].cast` | List of primary actors appearing in the production. |\n| `results[].directors` | List of directors credited for the production. |\n| `results[].total_count` | Total count of titles matching the search keyword. |\n| `next_page_token` | Token used to fetch the subsequent page of search results. |\n\n## Notes\n\n- Keywords accept Chinese or English text up to 50 characters, returning exact and fuzzy title matches.\n- Pagination yields 20 results per page; provide the previous response's next_page_token value into page_token to retrieve subsequent records.\n- The city_id parameter determines the context for the status field and defaults to Beijing when omitted.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/search",
+  "created_at": "2026-12-27T08:12:14.36Z"
+}

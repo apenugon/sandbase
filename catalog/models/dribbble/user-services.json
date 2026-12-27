@@ -1,0 +1,63 @@
+{
+  "name": "dribbble/user-services",
+  "display_name": "Dribbble Designer Services",
+  "type": "api",
+  "vendor": "Dribbble",
+  "vendor_slug": "dribbble",
+  "description": "List all services offered by a specific Dribbble designer, including pricing text, turnaround times, and preview assets. Takes a designer username or profile URL as input.",
+  "tags": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dribbble/user-services"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "username": {
+        "type": "string",
+        "example": "halolab",
+        "description": "A Dribbble username such as halolab, with or without @, or a profile link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008166)",
+    "formula_variables": [],
+    "reference_price": 0.008166,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008166
+      }
+    ]
+  },
+  "readme": "# Dribbble Designer Services API\n\nRetrieve the full list of design services offered by a specific Dribbble user. The endpoint requires a Dribbble username or profile link, and accepts an optional limit parameter to cap the number of returned items. Output details include service titles, delivery times, pricing summaries, and associated preview media.\n\n## Use cases\n\n- Compare service offerings and turnaround times across freelance designers.\n- Display available hiring packages directly on internal agency vendor dashboards.\n- Monitor competitor pricing descriptions and service scope across design disciplines.\n- Catalog designer portfolios with their associated project costs and delivery timeframes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dribbble/user-services\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"halolab\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Dribbble username such as halolab, with or without @, or a profile link. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_services\",\n  \"count\": 15,\n  \"platform\": \"dribbble\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://cdn.dribbble.com/users/466659/avatars/normal/4e6b9d4db149e0da0376ead046699a2d?1796040717\",\n      \"author_name\": \"HALO LAB\",\n      \"author_username\": \"halolab\",\n      \"delivery_time\": \"10 weeks\",\n      \"description\": \"Take your brand to the next level with an in-depth, strategic approach. We’ll explore your brand’s positioning, identity, and long-term vision through intera...\",\n      \"id\": \"31160\",\n      \"image_urls\": [\n        \"https://cdn.dribbble.com/userupload/12807591/file/still-56bc2ae91ec66af477b584c66b789695.png?resize=800x600&vertical=center\"\n      ],\n      \"is_pro\": true,\n      \"is_quick_hire\": false,\n      \"platform\": \"dribbble\",\n      \"preview_video_url\": \"https://cdn.dribbble.com/userupload/12807591/file/large-75cf08d90e17470626b923d6fd1bf3e3.mp4\",\n      \"price_text\": \"From $25,000\",\n      \"title\": \"Brand Strategy & Full Branding Package\",\n      \"url\": \"https://dribbble.com/services/31160-Brand-Strategy-Full-Branding-Package\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of services returned in the response. |\n| `results[].id` | The unique identifier for the service listing. |\n| `results[].title` | The name or headline of the service offered by the designer. |\n| `results[].description` | The detailed textual explanation of the scope and deliverables of the service. |\n| `results[].price_text` | The formatted cost text displayed for the service, such as a fixed rate or starting rate. |\n| `results[].delivery_time` | The estimated duration required to complete the service. |\n| `results[].is_quick_hire` | Indicates whether the designer enables direct quick-hire for this service. |\n| `results[].image_urls[]` | The direct image URLs showcasing samples or previews of the service. |\n| `results[].preview_video_url` | The direct link to a video sample associated with the service, if available. |\n| `results[].url` | The canonical URL to the service page on Dribbble. |\n\n## Notes\n\n- The username field accepts a bare username, a handle starting with @, or a complete profile URL.\n- Setting limit truncates the returned array to that count but does not fetch additional items beyond what one call returns.\n- Designers with no listed services return an empty results array.\n\n## Pricing\n\n$0.008166 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dribbble/user-services",
+  "created_at": "2026-12-27T07:32:49.027Z"
+}

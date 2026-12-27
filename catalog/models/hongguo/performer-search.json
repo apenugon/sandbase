@@ -1,0 +1,63 @@
+{
+  "name": "hongguo/performer-search",
+  "display_name": "Hongguo Short Drama Performer Search",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Search for Hongguo Short Drama performers and directors by name to retrieve profiles, engagement metrics, and notable series. Returns matching records with IDs for downstream profile or works endpoints.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/performer-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "黄云云",
+        "description": "The name of a performer or director, up to 50 characters."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Performer Search API\n\nThis API retrieves performer and director profiles on Hongguo matching a target name query. Each record provides platform identifiers, follower counts, like totals, biographical summaries, and up to ten associated drama series. Requests require a search keyword and accept an optional result limit.\n\n## Use cases\n\n- Identify internal performer IDs needed for profile and filmography queries.\n- Distinguish between multiple performers sharing identical names using headline and biography details.\n- Analyze popularity metrics such as total likes and follower counts across cast members.\n- Review notable short drama series associated with specific actors or directors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/performer-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"黄云云\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The name of a performer or director, up to 50 characters. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"performer_search\",\n  \"count\": 1,\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://p6-novel-sign.byteimg.com/novel-pic/f309770021897f71c7b19ceb0b214b44~tplv-resize:200:0.image?lk3s=253f70db&x-expires=1806136832&x-signature=Si%2F6MtF...\",\n      \"bio\": \"黄云云，中国内地女演员，毕业于浙江传媒学院表演系。代表作《不二臣》《绝嗣帝王有崽啦！群臣欢呼雀跃》《朱门骨》《风越今朝入君怀》《为婢》。\",\n      \"collected_at\": \"2026-12-27T08:40:27+00:00\",\n      \"display_name\": \"黄云云\",\n      \"follower_count\": 586002,\n      \"following_count\": 5,\n      \"headline\": \"女演员\",\n      \"id\": \"7377326069864486169\",\n      \"like_count\": 80785556,\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"series\": [\n        {\n          \"cover_url\": \"https://p6-novel.byteimg.com/novel-pic/ac13f1a45d039114876a1ea0710b9752~tplv-shrink:640:0.image\",\n          \"episode_count\": 84,\n          \"hot_score\": 56593086,\n          \"id\": \"7716027118269778969\",\n          \"is_finished\": true,\n          \"title\": \"闪婚老公动了心\",\n          \"url\": \"https://hongguoduanju.com/detail?series_id=7716027118269778969\"\n        }\n      ],\n      \"url\": \"https://hongguoduanju.com/character/7377326069864486169\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique platform identifier for the performer or director. |\n| `results[].display_name` | Name displayed for the individual on the platform. |\n| `results[].headline` | Professional role or occupation tag associated with the profile. |\n| `results[].bio` | Biographical summary and notable credits listed on the profile. |\n| `results[].follower_count` | Total number of users following the performer. |\n| `results[].like_count` | Cumulative number of likes received by the performer. |\n| `results[].series[]` | List of up to ten short drama titles associated with the performer. |\n| `results[].series[].id` | Unique platform identifier for the short drama series. |\n| `results[].series[].hot_score` | Platform popularity metric for the series. |\n\n## Notes\n\n- The keyword parameter accepts a performer or director name up to 50 characters.\n- Results do not support pagination; an unrecognised query returns an empty results list.\n- The optional limit parameter restricts the total count returned in the response without fetching additional records.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/performer-search",
+  "created_at": "2026-12-27T07:57:34.63Z"
+}

@@ -1,0 +1,69 @@
+{
+  "name": "steam/game-prices",
+  "display_name": "Steam Game Prices",
+  "type": "api",
+  "vendor": "Steam",
+  "vendor_slug": "steam",
+  "description": "Compare prices or discounts for a batch of known appids in one storefront country.",
+  "tags": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/steam/game-prices"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "appids"
+    ],
+    "properties": {
+      "appids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "example": [
+          1245620,
+          730
+        ],
+        "description": "Appids to price, 1 to 20."
+      },
+      "country": {
+        "type": "string",
+        "example": "US",
+        "description": "ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "english",
+        "description": "Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Steam Game Prices API\n\nThis API returns current regional prices, discount percentages, and store links for up to 20 Steam games in a single request. It requires an array of numeric Steam application IDs and optionally accepts storefront country and language parameters.\n\n## Use cases\n\n- Check current discounts and sale prices for games on a user's wishlist.\n- Compare base and discounted pricing across different regional Steam storefronts.\n- Identify whether specific games are free-to-play, unreleased, or available for purchase.\n- Enrich game lists from catalog endpoints with real-time purchasing links and price information.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/steam/game-prices\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"appids\": [1245620, 730]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `appids` | array<number> | Yes | Appids to price, 1 to 20. |\n| `country` | string | No | ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$. |\n| `language` | string | No | Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 2,\n  \"country\": \"US\",\n  \"found_count\": 2,\n  \"items\": [\n    {\n      \"appid\": 1245620,\n      \"found\": true,\n      \"price\": {\n        \"currency\": \"USD\",\n        \"discount_percent\": 35,\n        \"final\": 3899,\n        \"final_formatted\": \"$38.99\",\n        \"initial\": 5999,\n        \"initial_formatted\": \"$59.99\"\n      },\n      \"store_url\": \"https://store.steampowered.com/app/1245620/\"\n    }\n  ],\n  \"observed_at_ms\": 1798333181438\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `country` | The two-letter ISO 3166-1 alpha-2 country code of the storefront applied to the prices. |\n| `items[].appid` | The numeric Steam application identifier. |\n| `items[].found` | True if the application ID exists on Steam; false if the ID is unrecognized. |\n| `items[].price` | Object containing price and discount details, or null if the game is free, unreleased, or not sold in the selected country. |\n| `items[].price.currency` | Three-letter currency code used for the game's prices. |\n| `items[].price.discount_percent` | Current discount percentage applied to the game as an integer. |\n| `items[].price.final` | Current discounted purchase price expressed in the smallest currency unit, such as cents. |\n| `items[].price.initial` | Standard base price before discounts expressed in the smallest currency unit, such as cents. |\n| `items[].store_url` | Direct URL to the title's page on the Steam store. |\n| `observed_at_ms` | Unix timestamp in milliseconds when the pricing data was captured. |\n\n## Notes\n\n- The request accepts between 1 and 20 numeric IDs in the `appids` array.\n- If an app is free, unreleased, or unavailable in the target storefront, `found` remains true while `price` returns null.\n- The API fails with a `not_found` error only when none of the requested `appids` are valid.\n- You can discover application IDs to query using [steam/top-sellers](/apis/steam/top-sellers) or [steam/browse-games](/apis/steam/browse-games).\n- Data comes from Steam and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/steam/game-prices",
+  "created_at": "2026-12-27T00:35:54.002Z"
+}

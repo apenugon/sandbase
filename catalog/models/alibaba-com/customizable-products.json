@@ -1,0 +1,60 @@
+{
+  "name": "alibaba-com/customizable-products",
+  "display_name": "Alibaba.com Customizable Products",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "List items from the Alibaba.com Fast Customization channel with low minimum order quantities and branding options, optionally filtered by category ID.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/customizable-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A category ID, a digit string. On category_products and image_search, any category, such as the category_id on product rows. On top_suppliers, a leaf category (is_leaf on categories, or shop_rank_category_id on product_detail). On categories, the parent whose children you want (leave it out for top-level categories). On customizable_products and buying_requests, a top-level category, such as 36 or 39."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Customizable Products API\n\nReturns product listings from the Alibaba.com Fast Customization channel featuring low minimum orders and custom logo, pattern, or packaging options. Supplying a top-level category ID limits the results to that department, while omitting it queries the entire channel. A single request delivers the full list of products without pagination.\n\n## Use cases\n\n- Identify products with low minimum order quantities that support custom logo printing.\n- Monitor base prices and dispatch timeframes for custom-packaged merchandise.\n- Compare store ratings of suppliers providing on-demand product customization.\n- Track top-selling custom products across different top-level categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/customizable-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A category ID, a digit string. On category_products and image_search, any category, such as the category_id on product rows. On top_suppliers, a leaf category (is_leaf on categories, or shop_rank_category_id on product_detail). On categories, the parent whose children you want (leave it out for top-level categories). On customizable_products and buying_requests, a top-level category, such as 36 or 39. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"customizable_products\",\n  \"count\": 118,\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T09:01:57+00:00\",\n      \"currency\": \"USD\",\n      \"customization_options\": [\n        \"Logo/Pattern\"\n      ],\n      \"delivery_label\": \"Delivery by Jan 25\",\n      \"dispatch_days\": 5,\n      \"id\": \"1601286432649\",\n      \"image_urls\": [\n        \"https://s.alicdn.com/@sc04/kf/H3bae695b67c044ec9343113bccc7e668j.jpg\"\n      ],\n      \"is_sponsored\": false,\n      \"min_order_quantity\": 2,\n      \"min_order_quantity_label\": \"2\",\n      \"platform\": \"alibaba_intl\",\n      \"price\": 1.65,\n      \"price_label\": \"$1.65\",\n      \"price_max\": 1.65,\n      \"price_min\": 1.65,\n      \"rank\": 1,\n      \"rank_label\": \"Most popular in Lipstick\",\n      \"sales_count\": 790,\n      \"sales_count_estimated\": true,\n      \"sales_count_label\": \"790+ sold\",\n      \"shop_rating\": 4.5,\n      \"title\": \"Custom Private Label Mineral Clear Lip Gloss Vegan Moisturizing Liquid Lipgloss with Shiny Finish\",\n      \"url\": \"https://www.alibaba.com/product-detail/Custom-Private-Label-Mineral-Clear-Lip_1601286432649.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of product listings returned in the response. |\n| `results[].id` | Unique product identifier. |\n| `results[].title` | Title of the product listing. |\n| `results[].customization_options[]` | Supported customization types, such as logo, pattern, or packaging. |\n| `results[].min_order_quantity` | Minimum unit count required to place an order. |\n| `results[].price` | Current unit price in the listed currency. |\n| `results[].dispatch_days` | Number of days required for the supplier to dispatch the order. |\n| `results[].shop_rating` | Store rating on a five-point scale. |\n| `results[].sales_count` | Estimated total number of units sold. |\n\n## Notes\n\n- The category_id parameter only accepts top-level category IDs formatted as digit strings.\n- The entire result set is returned in one call; pagination is not supported.\n- Setting the limit parameter restricts the count of returned items without changing the underlying query.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/customizable-products",
+  "created_at": "2026-12-27T08:40:17.659Z"
+}

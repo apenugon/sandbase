@@ -1,9 +1,27 @@
-# Alibaba.com API: 1 endpoints with pricing and code examples
+# Alibaba.com API: 19 endpoints with pricing and code examples
 
-Call 1 Alibaba.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 19 Alibaba.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
+| [`alibaba-com/buying-request-detail`](../models/alibaba-com/buying-request-detail.md) | Retrieve full details for an Alibaba.com request for quotation (RFQ) using its RFQ page link or token. | from $0.001188 per run, depending on parameters |
+| [`alibaba-com/buying-requests`](../models/alibaba-com/buying-requests.md) | List buyer requests for quotation (RFQs) from Alibaba.com filtered by keyword, country, category, and date. | from $0.036 per run, depending on parameters |
+| [`alibaba-com/categories`](../models/alibaba-com/categories.md) | List Alibaba.com product categories level by level, either from the root tier or under a specified parent category identifier. | from $0.0045 per run, depending on parameters |
+| [`alibaba-com/category-products`](../models/alibaba-com/category-products.md) | List products under a specific Alibaba.com category ID without using keyword queries. Filter results by price range, minimum order… | from $0.039729 per run, depending on parameters |
+| [`alibaba-com/customizable-products`](../models/alibaba-com/customizable-products.md) | List items from the Alibaba.com Fast Customization channel with low minimum order quantities and branding options, optionally filtered by… | from $0.045 per run, depending on parameters |
+| [`alibaba-com/image-search`](../models/alibaba-com/image-search.md) | Search for visually similar Alibaba.com products using an image link or an existing product URL. | from $0.003834 per run, depending on parameters |
+| [`alibaba-com/product-coupons`](../models/alibaba-com/product-coupons.md) | Get active discounts and promotional vouchers listed on an Alibaba.com product page using a product ID or product URL. | from $0.025001 per run, depending on parameters |
+| [`alibaba-com/product-detail`](../models/alibaba-com/product-detail.md) | Retrieve comprehensive product specifications, volume tiered pricing, supplier metrics, and SKU variations using an Alibaba.com product ID… | from $0.001188 per run, depending on parameters |
+| [`alibaba-com/product-shipping`](../models/alibaba-com/product-shipping.md) | Get shipping rates, delivery times, and fulfillment methods for an Alibaba.com product delivered to a destination country. | from $0.025001 per run, depending on parameters |
+| [`alibaba-com/related-products`](../models/alibaba-com/related-products.md) | Retrieve recommended items associated with an Alibaba.com listing using a product identifier or page URL. | from $0.045 per run, depending on parameters |
+| [`alibaba-com/reviews`](../models/alibaba-com/reviews.md) | List buyer reviews, star ratings, and seller replies for an Alibaba.com product. Takes a numeric product identifier or a product detail URL. | from $0.012 per run, depending on parameters |
+| [`alibaba-com/search`](../models/alibaba-com/search.md) | Search products on Alibaba.com using English keywords and optional attributes like price, minimum order quantity, or supplier… | from $0.002958 per run, depending on parameters |
+| [`alibaba-com/search-suggest`](../models/alibaba-com/search-suggest.md) | Get autocomplete suggestions and trending search keywords from Alibaba.com using an optional text prefix. | from $0.0045 per run, depending on parameters |
+| [`alibaba-com/shop-info`](../models/alibaba-com/shop-info.md) | Look up supplier profiles, factory verification badges, operational performance metrics, and product group trees for an Alibaba.com seller… | from $0.001437 per run, depending on parameters |
+| [`alibaba-com/shop-products`](../models/alibaba-com/shop-products.md) | List products listed in a specific Alibaba.com seller store using the shop subdomain or URL. Results provide product identifiers, pricing… | from $0.020729 per run, depending on parameters |
+| [`alibaba-com/shop-reviews`](../models/alibaba-com/shop-reviews.md) | List customer reviews left for an Alibaba.com seller across all its products using a store domain, store link, or company and seller… | from $0.028791 per run, depending on parameters |
+| [`alibaba-com/supplier-search`](../models/alibaba-com/supplier-search.md) | Search Alibaba.com sellers and suppliers by English product terms or company names. Returns shop profiles, ratings, verification badges,… | from $0.025917 per run, depending on parameters |
+| [`alibaba-com/top-suppliers`](../models/alibaba-com/top-suppliers.md) | List ranked Alibaba.com suppliers within a specific leaf category based on recent sales performance or buyer counts. | from $0.045 per run, depending on parameters |
 | [`alibaba/search`](../models/alibaba/search.md) | Search Alibaba by keyword and get up to 25 wholesale listings (title, price range, minimum order, and supplier) in one normalized response. | about $0.00231 per call |
 
 ## Quick start
@@ -11,7 +29,7 @@ Call 1 Alibaba.com endpoints through SandBase with one API key: no separate acco
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/search", "query": "bluetooth speaker"}'
+  -d '{"model": "alibaba-com/buying-request-detail", "url": "https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=ID1C58axw--dW5fGfTM4AnPnQlJKruyA7W9eWW0lDlPCxBo5fvCRJRR8GiNbwzLZRRn"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

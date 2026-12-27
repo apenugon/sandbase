@@ -1,0 +1,60 @@
+{
+  "name": "amazon-de/variations",
+  "display_name": "Amazon Germany Variations",
+  "type": "api",
+  "vendor": "Amazon Germany",
+  "vendor_slug": "amazon-de",
+  "description": "You need the colour/size/style siblings of an ASIN; call product on a sibling for its price and stock.",
+  "tags": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-de/variations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "HTTPS amazon.de product URL (/dp/ASIN, /-/en/dp/ASIN, /gp/product/ASIN or /gp/aw/d/ASIN). Supply this or asin."
+      },
+      "asin": {
+        "type": "string",
+        "example": "B07CNDW1TW",
+        "description": "10-character Amazon ASIN. Pattern: ^[A-Za-z0-9]{10}$."
+      },
+      "language": {
+        "type": "string",
+        "example": "de_DE",
+        "description": "Storefront copy language (amazon.de `language` parameter). Default German."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon Germany Variations API\n\nThis API retrieves the variation dimensions, parent ASIN, and all sibling product variants for an item listed on amazon.de. Requests require either a 10-character Amazon ASIN or a full amazon.de product URL, with an optional language parameter for localized labels.\n\n## Use cases\n\n- Discovering all available size, color, or style variations linked to a specific item.\n- Finding the parent ASIN to group related product variations under a single catalog entry.\n- Extracting sibling ASINs to inspect their individual price and inventory data.\n- Mapping attribute combinations such as dimensions and styles across a product family.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-de/variations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asin\": \"B07CNDW1TW\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | No | 10-character Amazon ASIN. Pattern: ^[A-Za-z0-9]{10}$. |\n| `language` | string | No | Storefront copy language (amazon.de `language` parameter). Default German. |\n| `url` | string | No | HTTPS amazon.de product URL (/dp/ASIN, /-/en/dp/ASIN, /gp/product/ASIN or /gp/aw/d/ASIN). Supply this or asin. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asin\": \"B07CNDW1TW\",\n  \"count\": 7,\n  \"dimensions\": [\n    {\n      \"key\": \"size_name\",\n      \"label\": \"Größe\",\n      \"values\": [\n        \"40\"\n      ]\n    }\n  ],\n  \"marketplace\": \"amazon.de\",\n  \"observed_at_ms\": 1798333107733,\n  \"parent_asin\": \"B0H25PL212\",\n  \"url\": \"https://www.amazon.de/dp/B07CNDW1TW\",\n  \"variants\": [\n    {\n      \"asin\": \"B07CNDVV31\",\n      \"attributes\": {\n        \"size_name\": \"180\",\n        \"style_name\": \"180\"\n      },\n      \"selected\": false,\n      \"url\": \"https://www.amazon.de/dp/B07CNDVV31\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `parent_asin` | The 10-character Amazon identifier for the parent listing that groups all variants. |\n| `count` | Total number of variant ASINs discovered for the product. |\n| `dimensions[].key` | Internal attribute key identifying the variation axis, such as size_name or style_name. |\n| `dimensions[].label` | Display label for the variation axis in the requested storefront language. |\n| `dimensions[].values[]` | List of distinct option values available along this variation dimension. |\n| `variants[].asin` | The 10-character ASIN corresponding to the specific variant item. |\n| `variants[].attributes` | Key-value map assigning a specific value for each variation dimension to this variant. |\n| `variants[].selected` | Boolean flag indicating if this variant matches the ASIN or URL supplied in the request. |\n| `observed_at_ms` | Unix epoch timestamp in milliseconds indicating when the listing data was checked. |\n\n## Notes\n\n- Provide either a 10-character `asin` matching `^[A-Za-z0-9]{10}$` or a supported amazon.de product `url`.\n- The `language` parameter defaults to German (`de_DE`) and controls the language of localized strings such as `dimensions[].label`.\n- Variation responses do not include pricing or stock; pass a sibling ASIN to [amazon-de/product](/apis/amazon-de/product) or [amazon-de/offers](/apis/amazon-de/offers) to fetch detailed offer data.\n- Data comes from Amazon Germany and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-de/variations",
+  "created_at": "2026-12-27T00:31:51.079Z"
+}

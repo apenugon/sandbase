@@ -1,0 +1,19 @@
+# skills.sh API: 3 endpoints with pricing and code examples
+
+Call 3 skills.sh endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`skills-sh/get-skill`](../models/skills-sh/get-skill.md) | Inspecting a specific agent skill's instructions, description, and CLI install command. | about $0.002 per call |
+| [`skills-sh/list-leaderboard`](../models/skills-sh/list-leaderboard.md) | Discovering the most-installed agent skills on skills.sh. | about $0.002 per call |
+| [`skills-sh/search-skills`](../models/skills-sh/search-skills.md) | Finding reusable AI agent skills by framework, tool, or capability. | about $0.002 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "skills-sh/get-skill"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

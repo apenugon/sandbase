@@ -1,0 +1,70 @@
+{
+  "name": "lemmy/user-posts",
+  "display_name": "Lemmy Posts by User",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "List submissions submitted by a specific Lemmy user across federated instances. Accepts a username or profile URL and returns posts with scores, metadata, and pagination tokens.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: new (default), hot, active (recently commented), top (highest score), most_comments or old."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip."
+      },
+      "username": {
+        "type": "string",
+        "description": "A user name such as tal@lemmy.today, or a profile link. Include the @server part when the user is registered on a server other than instance."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006)",
+    "formula_variables": [],
+    "reference_price": 0.006,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006
+      }
+    ]
+  },
+  "readme": "# Lemmy Posts by User API\n\nThis endpoint returns posts submitted by a specified Lemmy account, ordered by criteria such as recency, score, or comment activity. It requires a username or profile link, with optional parameters to select the server instance and sorting order. Results include full post details, engagement metrics, community references, and pagination cursors.\n\n## Use cases\n\n- Monitor submission activity and shared links for a specific federated account.\n- Display a user's Lemmy posting history directly inside an external portfolio or dashboard.\n- Analyze community engagement and score metrics across all submissions from an author.\n- Archive historical text, image, and link posts submitted by a target user.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"tal@lemmy.today\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A user name such as tal@lemmy.today, or a profile link. Include the @server part when the user is registered on a server other than instance. |\n| `instance` | string | No | A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `sort` | string | No | Order: new (default), hot, active (recently commented), top (highest score), most_comments or old. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_posts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.N-8rwWh_VgPeOYLE4dzkRdKuaAxuoN9asTmL0v0kTLZ_HoQv7vc9XqyDHWqR3M19EQA1Hu1YeLF_mlObRLyhGbPwvI8HYr8mqoVyQTJNJ5fSduD0me2LxN03hLXGbKMZPRbv0aKootybFZQ_agP9Lld_L...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lemmy\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.today%2Fpictrs%2Fimage%2F817e51c0-c1be-4c74-8884-fd73d6631b2b.png\",\n      \"author_id\": \"3701743\",\n      \"author_name\": \"tal\",\n      \"author_url\": \"https://lemmy.today/u/tal\",\n      \"author_username\": \"tal\",\n      \"body\": \"![](https://lemmy.zip/api/v3/image_proxy?url=https%3A%2F%2Flemmy.today%2Fpictrs%2Fimage%2Fe4984e98-d773-49ee-bc9a-c35dfeee0fd6.webp)\\n\\nhttps://www.loc.gov/pic...\",\n      \"comment_count\": 0,\n      \"community\": \"politicalcartoons\",\n      \"community_id\": \"1436975\",\n      \"community_title\": \"Political Cartoons\",\n      \"downvote_count\": 1,\n      \"id\": \"77547361\",\n      \"instance\": \"lemmy.zip\",\n      \"is_featured\": false,\n      \"is_locked\": false,\n      \"is_nsfw\": false,\n      \"origin_url\": \"https://lemmy.today/post/65546557\",\n      \"platform\": \"lemmy\",\n      \"posted_at\": \"2026-12-25T04:37:29+00:00\",\n      \"score\": 2,\n      \"title\": \"A self-evident fact [Puck, 1897]\",\n      \"upvote_count\": 3,\n      \"url\": \"https://lemmy.zip/post/77547361\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Cursor token used to retrieve the subsequent page of results. |\n| `results[].id` | Unique numeric identifier for the post on the queried instance. |\n| `results[].title` | Headline or title of the post. |\n| `results[].body` | Markdown-formatted body text or content contained in the post. |\n| `results[].community` | Short name of the Lemmy community where the post resides. |\n| `results[].score` | Net aggregated vote score calculated from upvotes and downvotes. |\n| `results[].comment_count` | Total count of comments added to the post. |\n| `results[].posted_at` | Timestamp indicating when the submission was originally submitted. |\n| `results[].external_url` | Target destination URL if the post links to an external website. |\n\n## Notes\n\n- Include the @server component in username if the account is registered on a different server than instance.\n- The default host is lemmy.zip, which carries federated content from lemmy.world and other major Lemmy servers.\n- Paginate by supplying next_page_token as the page_token parameter on the subsequent call; the final page omits next_page_token.\n- Each call returns 20 posts sorted by default from newest to oldest.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/user-posts",
+  "created_at": "2026-12-27T08:55:40.11Z"
+}

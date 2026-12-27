@@ -55,13 +55,15 @@ Capabilities: `chat`, `vision`, `reasoning`, `structured_output`, `function_call
 
 DeepSeek V4 Flash Vision Exp is DeepSeek's "first experimental multimodal model in the DeepSeek-V4 family", released on August 21, 2026. It is V4 Flash with added visual modules and continued training, and DeepSeek says it "matches DeepSeek-V4-Flash on text capabilities" while its multimodal agent results are "close to Opus-4.8." DeepSeek retired it on its own API on September 10, 2026, when V4.1 Flash arrived with native visual understanding.
 
+> **Served by DeepSeek V4.1 Flash.** DeepSeek has retired this model on its own API and serves requests for it with DeepSeek V4.1 Flash. SandBase does the same: requests to `deepseek/deepseek-v4-flash-vision-exp` are answered by DeepSeek V4.1 Flash and billed at the same price as before. For new integrations, use `deepseek/deepseek-v4.1-flash` directly.
+
 ### Model specs
 
 | Spec | Value |
 |---|---|
 | Developer | DeepSeek |
 | Released | August 21, 2026 |
-| Status | Experimental; retired on DeepSeek's API on September 10, 2026, and `deepseek-v4-flash-vision-exp` temporarily routes to V4.1 Flash |
+| Status | Experimental; retired on DeepSeek's API on September 10, 2026, and `deepseek-v4-flash-vision-exp` temporarily routes to V4.1 Flash; on SandBase this model is also served by DeepSeek V4.1 Flash |
 | Parameters / architecture | V4 Flash mixture-of-experts with a vision encoder and aligner added; DSpark speculative decoding |
 | Input | Text, images |
 | Output | Text |

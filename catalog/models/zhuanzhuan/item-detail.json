@@ -1,0 +1,59 @@
+{
+  "name": "zhuanzhuan/item-detail",
+  "display_name": "Zhuanzhuan Item Details and Inspection Report",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Look up complete product specifications, pricing, seller statistics, and quality inspection reports for a Zhuanzhuan listing using an item URL or ID.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/item-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953",
+        "description": "A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Item Details and Inspection Report API\n\nThis endpoint delivers full information for a single Zhuanzhuan item, including title, description, pricing, condition rating, and seller statistics. It also returns the official quality control inspection report detailing component test results when present. The request requires an item link, raw item ID, or a copied platform share message.\n\n## Use cases\n\n- Track resale valuations and discount margins for pre-owned electronics.\n- Inspect battery health, cosmetic flaws, and hardware test results from official quality reports.\n- Evaluate merchant reliability through registration age, active listings, and feedback metrics.\n- Verify real-time stock and sales status for catalog monitoring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/item-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"item_detail\",\n  \"platform\": \"zhuanzhuan\",\n  \"results\": {\n    \"brand_id\": \"10530\",\n    \"category_id\": \"101\",\n    \"category_ids\": [\n      \"101\"\n    ],\n    \"city\": \"抚州\",\n    \"collect_count\": 0,\n    \"collected_at\": \"2026-12-27T08:47:44+00:00\",\n    \"comment_count\": 0,\n    \"condition\": \"95新\",\n    \"cost_performance_label\": \"性价比解读：该商品价格偏低，品质适中，值得入手！\",\n    \"currency\": \"CNY\",\n    \"discount_amount\": 140,\n    \"discount_label\": \"9.6折\",\n    \"final_price\": 3208,\n    \"image_url\": \"https://pic6.zhuanstatic.com/zhuanzh/fa0b6c9c-87f4-4c21-b914-0b19dac94fa9.jpg\",\n    \"images\": [\n      \"https://pic6.zhuanstatic.com/zhuanzh/fa0b6c9c-87f4-4c21-b914-0b19dac94fa9.jpg\"\n    ],\n    \"is_in_stock\": true,\n    \"is_sold\": false,\n    \"item_id\": \"2134947309816189953\",\n    \"location\": \"抚州 临川\",\n    \"model\": \"iPhone 15 Pro\",\n    \"model_id\": \"129388\",\n    \"original_price\": 3348,\n    \"platform\": \"zhuanzhuan\",\n    \"price\": 3348,\n    \"qc_report\": {\n      \"check_groups\": [\n        {\n          \"fail_label\": \"1项\",\n          \"failed_items\": [\n            {\n              \"name\": \"外壳外观痕迹\",\n              \"result\": \"掉漆/磨损\"\n            }\n          ],\n          \"title\": \"外观检测\",\n          \"total_label\": \"5项\"\n        }\n      ],\n      \"conditions\": [\n        {\n          \"name\": \"电池健康值\",\n          \"value\": \"95%-100%\"\n        }\n      ],\n      \"engineer_name\": \"陈*鹏\",\n      \"engineer_title\": \"验机师\",\n      \"imei_masked\": \"358*****833\",\n      \"inspected_at\": \"2026-12-21\",\n      \"params\": [\n        {\n          \"name\": \"SIM卡\",\n          \"value\": \"支持双卡\"\n        }\n      ],\n      \"qc_id\": \"1240121815\",\n      \"summary\": \"请注意：该机外观请参考真机实拍图，商品检测拆修情况目前仅针对部件有第三方拆修情况进行检测，对于厂家官方的维修因技术原因无法进行判断，检测结果详见验机报告。\",\n      \"warranty_label\": \"售后安心：支持7天无理由退货，退货包运费，整机一年质保\"\n    },\n    \"rank_label\": \"2000-4000元苹果手机热销榜·第3名\",\n    \"seller_avatar_url\": \"https://pic3.zhuanstatic.com/zhuanzh/2d7e0ad9-1272-47ba-b5fc-600b4eb31af6.jpg\",\n    \"seller_id\": \"1526102172100465664\",\n    \"seller_item_count\": 68492,\n    \"seller_name\": \"九**一\",\n    \"seller_positive_count\": 27276018,\n    \"seller_registered_days\": 1687,\n    \"seller_response_rate_label\": \"近期回复100%\",\n    \"short_title\": \"苹果 iPhone 15 Pro\",\n    \"status\": \"on_sale\",\n    \"tags\": [\n      \"电池健康95%+\"\n    ],\n    \"text\": \"苹果\\n请注意：该机外观请参考真机实拍图，商品检测拆修情况目前仅针对部件有第三方拆修情况进行检测，对于厂家官方的维修因技术原因无法进行判断，检测结果详见验机报告。\",\n    \"title\": \"95新 iPhone 15 Pro 128G 黑色钛金属 国行 全网通\",\n    \"url\": \"https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953\",\n    \"view_count\": 46\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.item_id` | Unique numeric identifier for the listing. |\n| `results.title` | Full title of the product listing. |\n| `results.final_price` | Current listing price after applied discounts. |\n| `results.condition` | Cosmetic condition grade assigned to the second-hand item. |\n| `results.images[]` | List of URLs for product photos. |\n| `results.status` | Availability status of the item on the platform. |\n| `results.seller_id` | Platform identifier for the seller account. |\n| `results.seller_registered_days` | Total days elapsed since the seller account registered. |\n| `results.qc_report.check_groups[].failed_items[]` | Defects or component replacements flagged during official quality inspection. |\n| `results.qc_report.conditions[]` | Hardware metrics and diagnostic values recorded by the inspection engineer. |\n\n## Notes\n\n- The url parameter accepts a complete item link, a raw numeric item ID, or a full shared text string containing the link.\n- The qc_report field returns null for items that did not undergo official platform inspection.\n- Seller display names and device IMEI values contain platform-applied character masking.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/item-detail",
+  "created_at": "2026-12-27T08:21:26.914Z"
+}

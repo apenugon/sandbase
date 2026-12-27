@@ -1,0 +1,63 @@
+{
+  "name": "product-hunt/category-posts",
+  "display_name": "Product Hunt Latest Category Launches",
+  "type": "api",
+  "vendor": "Product Hunt",
+  "vendor_slug": "product-hunt",
+  "description": "List recent product launches for a specific Product Hunt category. Requires a valid category slug and accepts an optional result count limit.",
+  "tags": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "product-hunt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/product-hunt/category-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category": {
+        "type": "string",
+        "example": "developer-tools",
+        "description": "One of 18 categories, such as artificial-intelligence, developer-tools, saas or marketing; others are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Product Hunt Latest Category Launches API\n\nThis endpoint returns up to 50 of the most recent launches within a designated Product Hunt category. It requires a category slug such as developer-tools, saas, or artificial-intelligence. You can also specify a limit parameter to restrict the total number of returned entries.\n\n## Use cases\n\n- Track new software and developer tools launched within specific industry verticals.\n- Collect recent product taglines and maker names for market research.\n- Harvest product identifiers for deeper data retrieval through detail endpoints.\n- Power automated feeds showing new additions across selected tech sectors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/product-hunt/category-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"developer-tools\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | One of 18 categories, such as artificial-intelligence, developer-tools, saas or marketing; others are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_posts\",\n  \"count\": 50,\n  \"platform\": \"producthunt\",\n  \"results\": [\n    {\n      \"badge_url\": \"https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1384790\",\n      \"card_url\": \"https://cards.producthunt.com/cards/posts/1384790\",\n      \"category\": \"developer-tools\",\n      \"id\": \"1384790\",\n      \"maker\": \"Yahia Bakour\",\n      \"name\": \"Blood Browser\",\n      \"platform\": \"producthunt\",\n      \"posted_at\": \"2026-12-27T04:13:34+00:00\",\n      \"rank\": 1,\n      \"slug\": \"blood-browser\",\n      \"tagline\": \"A 26 MB headless browser written from scratch in Blood\",\n      \"updated_at\": \"2026-12-27T08:33:45+00:00\",\n      \"url\": \"https://www.producthunt.com/products/blood-browser\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of launch items returned in the response. |\n| `results[].id` | The unique numeric identifier of the product launch. |\n| `results[].name` | The display name of the launched product. |\n| `results[].slug` | The URL slug associated with the product. |\n| `results[].tagline` | A short summary description of the product. |\n| `results[].maker` | The name of the maker who listed the launch. |\n| `results[].rank` | The ordinal rank position of the item within the retrieved category list. |\n| `results[].posted_at` | The ISO 8601 timestamp when the launch entry was posted. |\n| `results[].url` | The web address for the product page on Product Hunt. |\n\n## Notes\n\n- The category parameter must match one of the 18 valid category slugs, such as developer-tools, artificial-intelligence, saas, or marketing.\n- The maximum number of items returned per call is 50; supplying a limit only cuts the response down to that ceiling.\n- Vote numbers are omitted from these records and require inspecting the post detail endpoint using the item id.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/product-hunt/category-posts",
+  "created_at": "2026-12-27T08:34:35.57Z"
+}

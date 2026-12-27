@@ -1,0 +1,63 @@
+{
+  "name": "hongguo/episode-stats",
+  "display_name": "Hongguo Short Drama Episode Metrics",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Get engagement metrics, including like and comment counts, for a specific episode of a Hongguo drama series using a series URL or ID.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/episode-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7703596559572667454",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      },
+      "episode": {
+        "type": "integer",
+        "description": "Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Episode Metrics API\n\nThis endpoint returns engagement statistics such as like counts and comment totals for an individual episode in a Hongguo short drama. It requires a series identifier, web link, or app share link, and optionally accepts an episode index. If an episode number is not specified, it defaults to retrieving the first episode.\n\n## Use cases\n\n- Track audience engagement across the opening episodes of a trending drama.\n- Compare like-to-comment ratios to measure viewer interaction on specific episodes.\n- Monitor engagement drop-off between episode one and later available episodes.\n- Retrieve video item identifiers to index episode media assets in internal databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/episode-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7703596559572667454\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n| `episode` | integer | No | Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"episode_stats\",\n  \"platform\": \"hongguo\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:40:20+00:00\",\n    \"comment_count\": 10199,\n    \"episode_index\": 1,\n    \"item_id\": \"v1_RkFJ7cllMOwtidYodqvp-3gAmY8\",\n    \"like_count\": 735005,\n    \"platform\": \"hongguo\",\n    \"series_id\": \"7703596559572667454\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the executed API operation. |\n| `platform` | The name of the short drama platform. |\n| `results.collected_at` | The ISO 8601 timestamp indicating when the episode metrics were retrieved. |\n| `results.comment_count` | The total number of comments submitted on the episode. |\n| `results.episode_index` | The sequential number of the episode within the series. |\n| `results.item_id` | The unique identifier of the episode video. |\n| `results.like_count` | The total number of likes registered on the episode. |\n| `results.series_id` | The unique identifier of the drama series. |\n\n## Notes\n\n- Accepts a numeric series ID, an official website link, or an app share URL.\n- The episode parameter only accepts integers from 1 to 5; requests for other episode numbers fail because the web platform only provides the first 5 episodes.\n- The episode parameter defaults to 1 when omitted from the request.\n- Play counts are not tracked or returned by the platform for individual episodes.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/episode-stats",
+  "created_at": "2026-12-27T07:57:29.359Z"
+}

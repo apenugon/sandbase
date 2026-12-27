@@ -1,0 +1,58 @@
+{
+  "name": "amap/place-basic",
+  "display_name": "AMap Place Basic",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Validate or resolve POI ids obtained from `suggest_places`, `reverse_geocode` or a pasted amap.com/detail/{poiid} URL.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/place-basic"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "poiids"
+    ],
+    "properties": {
+      "poiids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "B000A8UIN8"
+        ],
+        "description": "Poiids."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Place Basic API\n\nThis API returns basic point of interest (POI) records, including place names, administrative division codes (adcode), and GCJ-02 coordinates. It accepts an array of up to 20 AMap POI identifiers per request. Any identifiers that do not resolve are reported in a separate list.\n\n## Use cases\n\n- Resolving POI identifiers obtained from [amap/suggest-places](/apis/amap/suggest-places) into geographic coordinates.\n- Extracting and validating POI identifiers parsed from shared amap.com URLs.\n- Retrieving administrative division codes (adcode) for known place IDs.\n- Batch-verifying whether stored AMap place identifiers still exist.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/place-basic\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"poiids\": [\"B000A8UIN8\"]}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `poiids` | array<string> | Yes | Poiids. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"missing\": [],\n  \"observed_at_ms\": 1798333236841,\n  \"places\": [\n    {\n      \"adcode\": \"110000\",\n      \"latitude\": 39.917839,\n      \"longitude\": 116.397029,\n      \"name\": \"故宫博物院\",\n      \"poiid\": \"B000A8UIN8\",\n      \"url\": \"https://www.amap.com/detail/B000A8UIN8\"\n    }\n  ],\n  \"requested\": 1,\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/getPoiBasicInfo?ids=B000A8UIN8\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of successfully resolved places returned in the response. |\n| `missing` | List of requested POI identifiers that could not be found. |\n| `observed_at_ms` | Unix timestamp in milliseconds when the record was observed. |\n| `places[]` | Array of resolved place objects matching the requested identifiers. |\n| `places[].adcode` | Six-digit administrative division code where the place is located. |\n| `places[].latitude` | Latitude of the place using the GCJ-02 coordinate reference system. |\n| `places[].longitude` | Longitude of the place using the GCJ-02 coordinate reference system. |\n| `places[].name` | Name of the point of interest. |\n| `places[].poiid` | Unique AMap point of interest identifier string. |\n| `places[].url` | Direct URL to the place page on amap.com. |\n\n## Notes\n\n- You can request up to 20 identifiers at once in the `poiids` array.\n- Returned coordinates are in the GCJ-02 coordinate system.\n- Extended details like opening hours, phone numbers, and user reviews are not provided by this endpoint.\n- POI identifiers can be obtained beforehand using [amap/suggest-places](/apis/amap/suggest-places) or [amap/reverse-geocode](/apis/amap/reverse-geocode).\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/place-basic",
+  "created_at": "2026-12-27T00:42:10.289Z"
+}

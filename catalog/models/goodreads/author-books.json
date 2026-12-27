@@ -1,0 +1,63 @@
+{
+  "name": "goodreads/author-books",
+  "display_name": "Goodreads Author Books",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "An author's bibliography with ratings, most popular first.",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/author-books"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "author"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page; pass `next_page` from the previous call."
+      },
+      "sort": {
+        "type": "string",
+        "example": "popularity",
+        "description": "Default popularity."
+      },
+      "author": {
+        "type": "string",
+        "example": "656983",
+        "description": "A Goodreads author id or author URL (/author/show/ or /author/list/)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Author Books API\n\nThis API retrieves a paginated list of distinct books written by a Goodreads author, sorted by default by popularity. It requires an author identifier or profile URL and supports optional pagination and sort parameters.\n\n## Use cases\n\n- Fetch an author's complete bibliography sorted by popularity to display their most famous works.\n- Identify top-rated titles by a specific writer using Goodreads rating counts and averages.\n- Extract Goodreads book and work IDs for downstream lookups in metadata pipelines.\n- Display cover images, edition counts, and original publication years for an author's catalog.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/author-books\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"author\": \"656983\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `author` | string | Yes | A Goodreads author id or author URL (/author/show/ or /author/list/). |\n| `page` | number | No | 1-based page; pass `next_page` from the previous call. |\n| `sort` | string | No | Default popularity. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"author_id\": 656983,\n  \"books\": [\n    {\n      \"authors\": [\n        {\n          \"author_id\": 656983,\n          \"name\": \"J.R.R. Tolkien\",\n          \"url\": \"https://www.goodreads.com/author/show/656983.J_R_R_Tolkien\"\n        }\n      ],\n      \"average_rating\": 4.3,\n      \"book_id\": 5907,\n      \"editions_count\": 1449,\n      \"image_url\": \"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907.jpg\",\n      \"published_year\": 1937,\n      \"ratings_count\": 4696233,\n      \"title\": \"The Hobbit, or There and Back Again\",\n      \"url\": \"https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again\",\n      \"work_id\": 1540236\n    }\n  ],\n  \"last_page\": 40,\n  \"name\": \"J.R.R. Tolkien\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333364384,\n  \"page\": 1,\n  \"sort\": \"popularity\",\n  \"url\": \"https://www.goodreads.com/author/list/656983\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `author_id` | The unique numerical identifier for the author on Goodreads. |\n| `books[].book_id` | The Goodreads numerical identifier for the specific featured edition of the book. |\n| `books[].work_id` | The Goodreads numerical identifier representing the overall work across all editions. |\n| `books[].title` | The title of the book. |\n| `books[].average_rating` | The mean user rating on Goodreads on a scale from 1.0 to 5.0. |\n| `books[].ratings_count` | The total number of user ratings submitted for the book on Goodreads. |\n| `books[].published_year` | The four-digit calendar year the work was originally published. |\n| `books[].editions_count` | The total number of known editions published for this work. |\n| `next_page` | The 1-based index number for the next page of results, or null if on the final page. |\n| `last_page` | The highest available page number for the query, capped at 40 when using the default popularity sort. |\n\n## Notes\n\n- Accepts a Goodreads numeric author ID or a profile URL containing `/author/show/` or `/author/list/`.\n- The default `popularity` sort returns 20 books per page up to a maximum of 40 pages (800 books).\n- Pagination uses 1-based indexing; pass the returned `next_page` value to retrieve the subsequent batch.\n- Use [goodreads/book](/apis/goodreads/book) to retrieve detailed metadata for any returned `book_id`.\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/author-books",
+  "created_at": "2026-12-27T00:40:38.173Z"
+}

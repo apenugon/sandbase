@@ -1,0 +1,71 @@
+{
+  "name": "tieba/search",
+  "display_name": "Baidu Tieba Post Search",
+  "type": "api",
+  "vendor": "Baidu Tieba",
+  "vendor_slug": "tieba",
+  "description": "Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details, timestamps, and engagement metrics.",
+  "tags": [
+    "api",
+    "tieba",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tieba",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tieba/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: relevance (default), newest, replies (most replies), latest_reply or hot."
+      },
+      "forum": {
+        "type": "string",
+        "description": "Only posts in this forum, by its name in Chinese without the final character for bar. Leave it out for all forums."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "相机",
+        "description": "Search words, up to 100 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.042063)",
+    "formula_variables": [],
+    "reference_price": 0.042063,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.042063
+      }
+    ]
+  },
+  "readme": "# Baidu Tieba Post Search API\n\nThis endpoint returns Baidu Tieba forum posts matching a specified search query. Users provide a search keyword and can optionally filter by forum name or sort results by relevance, recency, or engagement. Each record includes post previews, author identifiers, forum metadata, like counts, and reply counts.\n\n## Use cases\n\n- Track mentions of brand names and product discussions across community message boards.\n- Monitor user questions and troubleshooting topics within specialized hobbyist forums.\n- Aggregate public sentiment and discussions regarding trending consumer topics.\n- Analyze community engagement and thread volume for target keywords over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tieba/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"相机\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words, up to 100 characters. |\n| `forum` | string | No | Only posts in this forum, by its name in Chinese without the final character for bar. Leave it out for all forums. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | Order: relevance (default), newest, replies (most replies), latest_reply or hot. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 19,\n  \"next_page_token\": \"pt1.MckOEJpiNUJBzF7cNJk39F4FwARWvk_2YOIySQ32gOf2nc_NFO0OEU7AimyrF7A20TqwnNH0ofzzPmdgjbAXdswZo9wTlTYnUOUm5F0GVTZg6hTjFlM2_F2gQ8k5LXrVJMvUp95ll73llGtCPmYmGhzLv...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tieba\",\n  \"results\": [\n    {\n      \"author_id\": \"656342797\",\n      \"author_name\": \"无人与境\",\n      \"collected_at\": \"2026-12-27T16:45:37+08:00\",\n      \"forum_name\": \"落俗\",\n      \"like_count\": 3,\n      \"platform\": \"tieba\",\n      \"post_id\": \"11336898106\",\n      \"posted_at\": \"2026-12-26T15:48:31+08:00\",\n      \"rank\": 1,\n      \"reply_count\": 9,\n      \"text\": \"1200瓜这件事有点像她高P自己的照片，并觉得p之后才是真实的自己，自己原本的样子是手机问题，相机问题，光线问题，角度问题导致没有还原美貌，并且她企图让你相信她是对的\",\n      \"title\": \"骗骗别人就得了，别把自己给骗了\",\n      \"url\": \"https://tieba.baidu.com/p/11336898106\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].post_id` | Unique identifier for the forum thread. |\n| `results[].title` | Title of the post thread. |\n| `results[].text` | Text excerpt or body preview of the post. |\n| `results[].author_name` | Display name of the user who started the thread. |\n| `results[].forum_name` | Name of the Baidu Tieba forum hosting the thread. |\n| `results[].reply_count` | Number of replies submitted to the post. |\n| `results[].like_count` | Total count of likes on the post. |\n| `results[].posted_at` | Timestamp indicating when the post appeared. |\n| `next_page_token` | Pagination token required to access the subsequent page of search results. |\n\n## Notes\n\n- To retrieve subsequent pages, supply the returned next_page_token value into the page_token parameter while keeping all other parameters identical.\n- The keyword parameter supports search terms up to 100 characters in length.\n- When filtering by forum, provide the Chinese forum name without the trailing character for 'bar'.\n- Supported sort values are relevance, newest, replies, latest_reply, and hot.\n\n## Pricing\n\n$0.042063 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tieba/search",
+  "created_at": "2026-12-27T08:10:18.082Z"
+}

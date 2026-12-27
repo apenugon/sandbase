@@ -1,0 +1,59 @@
+{
+  "name": "china-gov-procurement/tender-detail",
+  "display_name": "China Government Procurement Notice Details",
+  "type": "api",
+  "vendor": "China Government Procurement",
+  "vendor_slug": "china-gov-procurement",
+  "description": "Look up Chinese government procurement notice details, including buyer information, budget amounts, and full text, using an announcement URL.",
+  "tags": [
+    "api",
+    "china-gov-procurement",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "china-gov-procurement",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/china-gov-procurement/tender-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261224_27935851.htm",
+        "description": "Notice link on www.ccgp.gov.cn, such as http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261224_27935851.htm: the url on any row. A notice that does not exist returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# China Government Procurement Notice Details API\n\nThis endpoint retrieves the complete content of a Chinese government procurement notice using its official web link. It outputs the announcement title, procuring organization, administrative region, budget amount, structured summary table, and full body text. Requests require a valid notice URL from the national procurement portal.\n\n## Use cases\n\n- Extract project budget figures and procuring entity names for market research.\n- Ingest structured tender specifications into vendor pipeline tracking systems.\n- Monitor regional bidding opportunities to identify relevant public contracts.\n- Inspect full tender texts to review submission requirements and qualification criteria.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/china-gov-procurement/tender-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261224_27935851.htm\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Notice link on www.ccgp.gov.cn, such as http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261224_27935851.htm: the url on any row. A notice that does not exist returns an empty result. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tender_detail\",\n  \"platform\": \"cn_tender\",\n  \"results\": {\n    \"budget_text\": \"￥157.000000万元（人民币）\",\n    \"buyer_name\": \"上海市杨浦区投资服务发展中心\",\n    \"is_text_short\": false,\n    \"notice_id\": \"t20261224_27935851\",\n    \"platform\": \"cn_tender\",\n    \"published_at\": \"2026-12-23T16:11:00+00:00\",\n    \"region\": \"上海市\",\n    \"source\": \"ccgp\",\n    \"summary_table\": [\n      {\n        \"name\": \"采购项目名称\",\n        \"value\": \"上海市杨浦区投资服务发展中心2027年度物业管理服务项目\"\n      }\n    ],\n    \"text\": \"项目概况 \\n 上海市杨浦区投资服务发展中心2027年度物业管理服务项目 招标项目的潜在投标人应在 上海市政府采购网 获取招标文件，并于 2027年01月13日 10:30 （北京时间）前递交投标文件。 \\n 一、项目基本情况 \\n 项目编号： 310110000261117152146-10399980 \\n 项目名称...\",\n    \"title\": \"上海市杨浦区投资服务发展中心2027年度物业管理服务项目的公开招标公告\",\n    \"url\": \"http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261224_27935851.htm\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Title of the procurement announcement. |\n| `results.buyer_name` | Name of the procuring organization or government agency. |\n| `results.budget_text` | Allocated budget or contract award amount specified in the announcement. |\n| `results.region` | Administrative region or municipality associated with the procurement. |\n| `results.published_at` | Timestamp indicating when the notice appeared on the portal. |\n| `results.summary_table[].name` | Attribute name for an item listed in the structured summary table. |\n| `results.summary_table[].value` | Attribute value for an item listed in the structured summary table. |\n| `results.text` | Complete body text of the procurement announcement in Chinese. |\n\n## Notes\n\n- The url parameter must be a valid link pointing to a notice on www.ccgp.gov.cn.\n- If the requested notice does not exist, the API returns an empty result.\n- Notice content and summary attributes are provided in Chinese.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/china-gov-procurement/tender-detail",
+  "created_at": "2026-12-27T07:01:30.587Z"
+}

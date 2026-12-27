@@ -1,0 +1,57 @@
+{
+  "name": "roblox/search",
+  "display_name": "Roblox Search",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Find Roblox games about a topic or by name (tower defense, obby, Adopt Me) and see how many are playing each.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "example": "adopt me",
+        "description": "Keywords, such as tower defense."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "next_page_token from the previous page."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Search API\n\nThis API searches Roblox experiences by keyword using Roblox's internal search algorithm. It returns universe and place IDs, experience titles, current player counts, like ratios, and content maturity ratings. Requests require a keyword search string and can accept a page token for pagination.\n\n## Use cases\n\n- Find place and universe identifiers for specific Roblox games by name.\n- Compare active concurrent player counts across games within a genre such as tower defense or roleplay.\n- Monitor search visibility and ranking positions for designated target keywords.\n- Evaluate user sentiment across competing experiences using upvotes, downvotes, and like ratios.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"adopt me\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | next_page_token from the previous page. |\n| `query` | string | Yes | Keywords, such as tower defense. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"has_more\": true,\n  \"next_page_token\": \"eyJzdGFydCI6NDAsImNvdW50Ijo0MCwiZW5kT2ZQYWdlIjpmYWxzZX0=\",\n  \"observed_at_ms\": 1798333086758,\n  \"query\": \"adopt me\",\n  \"records\": [\n    {\n      \"content_maturity\": \"minimal\",\n      \"down_votes\": 1519989,\n      \"genre\": null,\n      \"is_sponsored\": false,\n      \"like_ratio\": 86.5,\n      \"name\": \"[🎄] Adopt Me!\",\n      \"playing\": 368897,\n      \"position\": 1,\n      \"root_place_id\": 920587237,\n      \"universe_id\": 383310974,\n      \"up_votes\": 9724163,\n      \"url\": \"https://www.roblox.com/games/920587237\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `records[].name` | The title of the Roblox experience. |\n| `records[].universe_id` | The unique numerical identifier for the experience universe. |\n| `records[].root_place_id` | The numerical ID of the starting place used to launch the experience. |\n| `records[].playing` | The number of active players currently in the experience. |\n| `records[].like_ratio` | The percentage of positive ratings relative to total votes, formatted as a float between 0 and 100. |\n| `records[].content_maturity` | The content maturity classification assigned to the game, such as minimal. |\n| `records[].position` | The 1-based index representing the experience's position in the search results. |\n| `next_page_token` | An opaque string to provide in the page_token parameter to retrieve the next 40 results. |\n| `observed_at_ms` | The Unix timestamp in milliseconds when the search result data was retrieved. |\n\n## Notes\n\n- Results return 40 experiences per page; pass next_page_token as page_token to fetch subsequent pages.\n- Roblox's ranking algorithm automatically pads weak or low-volume search queries with popular experiences, so searches do not return empty lists.\n- Use the returned universe_id with [Roblox Experience](/apis/roblox/experience) to retrieve detailed game settings, descriptions, and developer information.\n- To view top-ranked experiences across the platform without submitting search terms, use [Roblox Charts](/apis/roblox/charts).\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/search",
+  "created_at": "2026-12-27T00:29:56.533Z"
+}

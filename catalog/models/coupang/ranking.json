@@ -1,0 +1,60 @@
+{
+  "name": "coupang/ranking",
+  "display_name": "Coupang Popular and Discounted Products",
+  "type": "api",
+  "vendor": "Coupang",
+  "vendor_slug": "coupang",
+  "description": "List popular items, recent price drops, or listings below their usual prices on Coupang Korea. Filter by list type and paginate through results using page tokens.",
+  "tags": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coupang/ranking"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "list_type": {
+        "type": "string",
+        "description": "Which list: popular (default, one page), price_drops (price just fell) or below_usual (below its usual price)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.044646)",
+    "formula_variables": [],
+    "reference_price": 0.044646,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.044646
+      }
+    ]
+  },
+  "readme": "# Coupang Popular and Discounted Products API\n\nThis API returns trending products, items with recent price drops, or listings priced below their typical rate on Coupang Korea. Each result includes pricing in South Korean won, discount metrics, ratings, and product identifiers. Requests accept an optional list type filter and a pagination token for accessing subsequent pages.\n\n## Use cases\n\n- Track real-time price reductions on Coupang to detect steep consumer discounts.\n- Monitor top-ranked Korean retail products to analyze current consumer shopping trends.\n- Identify items selling at all-time low prices for competitor benchmarking.\n- Gather product titles, customer ratings, and review counts for e-commerce catalog research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coupang/ranking\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `list_type` | string | No | Which list: popular (default, one page), price_drops (price just fell) or below_usual (below its usual price). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"ranking\",\n  \"count\": 20,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"coupang\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:38:10+00:00\",\n      \"currency\": \"KRW\",\n      \"discount_pct\": 50,\n      \"has_discount\": true,\n      \"image_url\": \"https://thumbnail.coupangcdn.com/thumbnails/remote/300x300ex/image/vendor_inventory/9f9b/1dfe421cee6db0161c3359693fe429cd30e82d351cebe4d8308dc27de6cf.jpg\",\n      \"is_all_time_low\": true,\n      \"is_almost_sold_out\": false,\n      \"item_id\": \"24367268876\",\n      \"platform\": \"coupang\",\n      \"price\": 41750,\n      \"product_id\": \"8423575385\",\n      \"rank\": 1,\n      \"rating\": 4.5,\n      \"rating_scale\": 5,\n      \"title\": \"Claiks 높이조절 전동책상 모션데스크 공부 사무용 컴퓨터 책상 조절 스탠드 테이블, 블랙\",\n      \"url\": \"https://www.coupang.com/vp/products/8423575385?itemId=24367268876&vendorItemId=94530587286\",\n      \"vendor_item_id\": \"94530587286\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].product_id` | Coupang product catalog identifier. |\n| `results[].item_id` | Specific item identifier for the product variant. |\n| `results[].title` | Product title and packaging description. |\n| `results[].price` | Current product price in South Korean won. |\n| `results[].discount_pct` | Percentage discount applied to the product listing. |\n| `results[].is_all_time_low` | Boolean flag indicating if the current price is the lowest recorded. |\n| `results[].rating` | Average customer review rating score. |\n| `results[].review_count` | Total count of customer reviews, if available. |\n| `next_page_token` | Pagination token required to fetch the next page, or null on the final page. |\n\n## Notes\n\n- Set list_type to popular, price_drops, or below_usual.\n- The default popular list returns a single page where next_page_token is null.\n- Pass next_page_token into page_token with all other parameters unchanged to retrieve subsequent pages.\n\n## Pricing\n\n$0.044646 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coupang/ranking",
+  "created_at": "2026-12-27T07:03:12.686Z"
+}

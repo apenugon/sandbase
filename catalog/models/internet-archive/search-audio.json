@@ -1,0 +1,89 @@
+{
+  "name": "internet-archive/search-audio",
+  "display_name": "Internet Archive Search Audio",
+  "type": "api",
+  "vendor": "Internet Archive",
+  "vendor_slug": "internet-archive",
+  "description": "Find recordings on archive.org: \"CC-BY field recordings of rain from radio aporee\", \"public-domain 78rpm jazz\", \"live recordings of a band\".",
+  "tags": [
+    "api",
+    "internet-archive",
+    "knowledge-base"
+  ],
+  "capabilities": [
+    "api",
+    "internet-archive",
+    "knowledge-base"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/internet-archive/search-audio"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "An archive.org/search?query=... or advancedsearch.php?q=... URL, used when query is absent."
+      },
+      "sort": {
+        "type": "string",
+        "example": "relevance",
+        "description": "relevance, downloads (most downloaded), newest or oldest (by recording date), recently_added or title; default relevance with a query, downloads without."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Results per page; default 20."
+      },
+      "query": {
+        "type": "string",
+        "example": "rain",
+        "description": "Words to search, or an Advanced Search expression such as subject:rain AND date:[2010 TO 2015]."
+      },
+      "license": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "[\"by\"]"
+        ],
+        "description": "Keep only items declaring one of these licences."
+      },
+      "collection": {
+        "type": "string",
+        "example": "radio-aporee-maps",
+        "description": "Collection identifier to search within, e.g. radio-aporee-maps, 78rpm, etree, opensource_audio. Without query, lists the collection. Pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$."
+      },
+      "continuation": {
+        "type": "string",
+        "description": "Cursor from a previous call."
+      },
+      "commercial_use": {
+        "type": "boolean",
+        "example": false,
+        "description": "true keeps only items with a declared licence that is not NC. Items with no licence are dropped because their rights are unknown. false applies no filter."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Internet Archive Search Audio API\n\nThe Internet Archive Search Audio API searches audio items and live concert recordings across collections on archive.org. It accepts search keywords, Lucene-formatted query expressions, or pre-existing archive.org search URLs, with options to filter by collection identifier and license type. Each result provides core metadata including item identifiers, creator details, download counts, and direct embed and metadata URLs.\n\n## Use cases\n\n- Locate Creative Commons field recordings of nature sounds within the radio-aporee-maps collection.\n- Search for public-domain 78rpm digitized music records by genre, year, or title.\n- Find live band recordings from the Live Music Archive by artist name and sort by total downloads.\n- Retrieve commercially usable audio tracks filtered by explicit CC license flags.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/internet-archive/search-audio\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"collection\": \"radio-aporee-maps\", \"limit\": 5, \"query\": \"rain\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `collection` | string | No | Collection identifier to search within, e.g. radio-aporee-maps, 78rpm, etree, opensource_audio. Without query, lists the collection. Pattern: ^[A-Za-z0-9][A-Za-z0-9_.-]*$. |\n| `commercial_use` | boolean | No | true keeps only items with a declared licence that is not NC. Items with no licence are dropped because their rights are unknown. false applies no filter. |\n| `continuation` | string | No | Cursor from a previous call. |\n| `license` | array<string> | No | Keep only items declaring one of these licences. |\n| `limit` | number | No | Results per page; default 20. |\n| `query` | string | No | Words to search, or an Advanced Search expression such as subject:rain AND date:[2010 TO 2015]. |\n| `sort` | string | No | relevance, downloads (most downloaded), newest or oldest (by recording date), recently_added or title; default relevance with a query, downloads without. |\n| `url` | string | No | An archive.org/search?query=... or advancedsearch.php?q=... URL, used when query is absent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"collection\": \"radio-aporee-maps\",\n  \"count\": 5,\n  \"filters\": {\n    \"commercial_use\": false,\n    \"license\": []\n  },\n  \"lucene_query\": \"(rain) AND collection:(radio-aporee-maps) AND mediatype:(audio OR etree)\",\n  \"notice\": \"Internet Archive (archive.org). Its terms grant access to the collections for scholarship and research purposes only; licences are the uploaders' own declara...\",\n  \"observed_at_ms\": 1798333164771,\n  \"page\": 1,\n  \"page_size\": 5,\n  \"query\": \"rain\",\n  \"results\": [\n    {\n      \"attribution\": \"\\\"kyoto - scent of rain and honeyed old wood\\\" by OR poiesis, licensed under CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/). Internet Archive: h...\",\n      \"collections\": [\n        \"radio-aporee-maps\"\n      ],\n      \"creators\": [\n        \"OR poiesis\"\n      ],\n      \"date\": \"2014-10-31T20:21:00Z\",\n      \"description\": null,\n      \"downloads\": 127,\n      \"embed_url\": \"https://archive.org/embed/aporee_25566_29616\",\n      \"formats\": [\n        \"Ogg Vorbis\"\n      ],\n      \"identifier\": \"aporee_25566_29616\",\n      \"item_size_bytes\": 10112607,\n      \"language\": null,\n      \"license\": {\n        \"attribution_required\": true,\n        \"code\": \"by-sa\",\n        \"commercial_use\": true,\n        \"modification_allowed\": true,\n        \"name\": \"CC BY-SA 3.0\",\n        \"non_commercial\": false,\n        \"url\": \"http://creativecommons.org/licenses/by-sa/3.0/\",\n        \"version\": \"3.0\"\n      },\n      \"mediatype\": \"audio\",\n      \"metadata_url\": \"https://archive.org/metadata/aporee_25566_29616\",\n      \"page_url\": \"https://archive.org/details/aporee_25566_29616\",\n      \"published_at\": \"2014-11-01T11:05:34Z\",\n      \"rights\": null,\n      \"subjects\": [\n        \"field recording\"\n      ],\n      \"title\": \"kyoto - scent of rain and honeyed old wood\"\n    }\n  ],\n  \"sort\": \"relevance\",\n  \"source_url\": \"https://archive.org/advancedsearch.php?q=%28rain%29+AND+collection%3A%28radio-aporee-maps%29+AND+mediatype%3A%28audio+OR+etree%29&fl%5B%5D=identifier&fl%5B%5...\",\n  \"total\": 2098\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `total` | The total number of audio items matching the query criteria across the Internet Archive. |\n| `results[].identifier` | The unique Internet Archive item identifier used to retrieve metadata, player embeds, and specific audio files. |\n| `results[].title` | The display title of the recorded audio item as a plain string. |\n| `results[].creators` | An array of artist, author, or creator names credited for the recording. |\n| `results[].downloads` | The lifetime download and listen count recorded for the item on archive.org. |\n| `results[].item_size_bytes` | The total storage footprint of all associated files for the item, expressed in bytes. |\n| `results[].license.commercial_use` | A boolean indicating whether the item's declared license permits commercial use. |\n| `results[].embed_url` | A web URL pointing to the playable HTML embed widget for the audio item. |\n| `results[].formats` | A list of available file formats for the item, such as VBR MP3, Ogg Vorbis, or PNG. |\n\n## Notes\n\n- To obtain direct media download URLs and file durations for an item, pass its identifier to the [internet-archive/get-audio](/apis/internet-archive/get-audio) API.\n- To locate valid collection identifiers for the collection parameter, query the [internet-archive/search-collections](/apis/internet-archive/search-collections) API.\n- When commercial_use is set to true, items lacking a declared license are dropped from results because their rights status cannot be verified.\n- Results support cursor-based pagination using the continuation string, up to an index depth of 10,000 items.\n- Data comes from Internet Archive and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/internet-archive/search-audio",
+  "created_at": "2026-12-27T00:34:48.809Z"
+}

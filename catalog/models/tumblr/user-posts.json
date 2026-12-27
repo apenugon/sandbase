@@ -1,0 +1,90 @@
+{
+  "name": "tumblr/user-posts",
+  "display_name": "Tumblr Posts by User",
+  "type": "api",
+  "vendor": "Tumblr",
+  "vendor_slug": "tumblr",
+  "description": "List public posts from a specific Tumblr blog by username. Filter entries by post type and page through historical content.",
+  "tags": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tumblr/user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 50,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 50 (default 20). Billed per block of 20 rows."
+      },
+      "username": {
+        "type": "string",
+        "example": "staff",
+        "description": "Blog short name or name.tumblr.com domain. Do not pass a full link containing https:// in this field; complete addresses belong in url. profile queries aggregate public blog data only."
+      },
+      "post_type": {
+        "type": "string",
+        "description": "Single post type for search, tag, or user_posts: any for unrestricted, text, photo, video, quote, link, or audio. This is not an array, and profile does not use this filter."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019188 * Math.ceil(Math.min(50.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.019188,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.019188
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.019188
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.057564
+      }
+    ]
+  },
+  "readme": "# Tumblr Posts by User API\n\nThis endpoint retrieves public posts for a specified Tumblr username or blog domain. Users can restrict results by post type, such as text, photo, or video, and adjust the count of items returned per call. It returns post metadata including engagement metrics, post body text, tags, and direct links.\n\n## Use cases\n\n- Archive historical content from brand or community Tumblr blogs.\n- Track engagement metrics like note counts across an author's posts over time.\n- Collect media content from designated artist accounts by filtering for photo or video formats.\n- Monitor announcements from official accounts for platform and product changes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tumblr/user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"staff\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Blog short name or name.tumblr.com domain. Do not pass a full link containing https:// in this field; complete addresses belong in url. profile queries aggregate public blog data only. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `post_type` | string | No | Single post type for search, tag, or user_posts: any for unrestricted, text, photo, video, quote, link, or audio. This is not an array, and profile does not use this filter. |\n| `limit` | integer | No | Rows to return, 1 to 50 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"user_posts\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.0BgnRg_VWRLxGBOXzvmYIK3mMSUs0xwbXCriixAocx0hbJyrriB0giufHOykGDH4lPGHKrmsS2Mz3xAMD9z1Y631lrGV6KaQaray2a3GEq-C25vizSPxG_Y7BiwOtKaYlcd0X-jP8-5HCDfGhrWmJKDyP...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tumblr\",\n  \"results\": [\n    {\n      \"author_name\": \"Tumblr Staff\",\n      \"author_url\": \"https://staff.tumblr.com/\",\n      \"author_username\": \"staff\",\n      \"id\": \"832577330595643392\",\n      \"note_count\": 28571,\n      \"platform\": \"tumblr\",\n      \"post_type\": \"text\",\n      \"posted_at\": \"2026-11-06T23:26:56+00:00\",\n      \"tags\": [\n        \"tumblr\"\n      ],\n      \"text\": \"AO3 is down: a few safety tips \\n\\nAO3 is down for now, and we know a lot of fanfic writers here are worried about their work. We see you, and we’re with you. ...\",\n      \"url\": \"https://staff.tumblr.com/post/832577330595643392\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of post records returned in the current response page. |\n| `next_page_token` | Token used to fetch the subsequent page of results. |\n| `pagination.has_more` | Boolean flag indicating whether additional posts remain to be fetched. |\n| `results[].id` | Unique identifier for the Tumblr post. |\n| `results[].post_type` | Format category of the post, such as text, photo, or video. |\n| `results[].posted_at` | Timestamp indicating when the post went live in ISO 8601 format. |\n| `results[].note_count` | Total count of notes, likes, and reblogs accumulated by the post. |\n| `results[].tags[]` | List of topic tags attached to the post. |\n| `results[].text` | Body content or caption text of the post. |\n| `results[].url` | Direct web address linking to the specific post. |\n\n## Notes\n\n- Supply only the blog short name or domain in the username parameter without https:// prefixes.\n- To retrieve subsequent pages, pass the next_page_token value from the previous response with all other parameters unchanged.\n- Tokens remain valid for 24 hours, and the final page omits the next_page_token field.\n- The limit parameter accepts integers between 1 and 50, defaulting to 20.\n\n## Pricing\n\n$0.019188 per block of 20 rows: the default 20 rows cost $0.019188, up to 50 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tumblr/user-posts",
+  "created_at": "2026-12-27T08:14:21.772Z"
+}

@@ -1,0 +1,73 @@
+{
+  "name": "threads/web/search-top-v2",
+  "display_name": "Threads Top Content Search",
+  "type": "api",
+  "vendor": "Threads",
+  "vendor_slug": "threads",
+  "description": "Search top Threads posts grouped by conversation thread using keywords and time filters.",
+  "tags": [
+    "api",
+    "threads"
+  ],
+  "capabilities": [
+    "api",
+    "threads"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/threads/web/search-top-v2"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "query": {
+        "type": "string",
+        "title": "Query",
+        "example": "bitcoin",
+        "description": "Search query"
+      },
+      "end_time": {
+        "type": "integer",
+        "title": "End Time",
+        "example": 1735775999,
+        "description": "End time in Unix seconds"
+      },
+      "end_cursor": {
+        "type": "string",
+        "title": "End Cursor",
+        "description": "Pagination cursor"
+      },
+      "start_time": {
+        "type": "integer",
+        "title": "Start Time",
+        "example": 1735689600,
+        "description": "Start time in Unix seconds"
+      },
+      "exact_match": {
+        "type": "boolean",
+        "title": "Exact Match",
+        "example": false,
+        "description": "Match the exact phrase"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.004
+  },
+  "readme": "# Threads Top Content Search API\n\nThis API returns top-ranking Threads conversations matching a keyword query. It provides post content, engagement metrics, author information, and media details. Calls can filter by exact phrase or Unix timestamp ranges and retrieve multiple pages using cursor tokens.\n\n## Use cases\n\n- Track trending discussions and popular opinions on specific topics.\n- Analyze engagement metrics such as likes and reposts across top-performing posts.\n- Monitor brand mentions and public sentiment within specific date ranges.\n- Discover influential creators leading conversations in specific niches.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/threads/web/search-top-v2\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"bitcoin\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Search query |\n| `end_cursor` | string | No | Pagination cursor |\n| `exact_match` | boolean | No | Match the exact phrase |\n| `start_time` | integer | No | Start time in Unix seconds |\n| `end_time` | integer | No | End time in Unix seconds |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"has_more\": false,\n  \"next_cursor\": null,\n  \"threads\": [\n    {\n      \"id\": \"4059326800324584503\",\n      \"thread_items\": [\n        {\n          \"post\": {\n            \"accessibility_caption\": null,\n            \"canonical_url\": null,\n            \"caption\": {\n              \"pk\": \"18196026040408797\",\n              \"text\": \"Before you make fun of a kid for believing in Santa, just remember grown adults believed bitcoin was going to $200,000 this year.\"\n            },\n            \"caption_is_edited\": false,\n            \"carousel_media\": [],\n            \"code\": \"DhVoDe4keQ3\",\n            \"detected_language\": \"en\",\n            \"has_audio\": null,\n            \"id\": \"4059326800324584503_63447210123\",\n            \"image_versions2\": {\n              \"candidates\": []\n            },\n            \"like_count\": 21675,\n            \"media_type\": 19,\n            \"original_height\": 612,\n            \"original_width\": 612,\n            \"permalink\": \"https://www.threads.com/@dougboneparth/post/DhVoDe4keQ3\",\n            \"pk\": \"4059326800324584503\",\n            \"product_type\": \"text_post\",\n            \"taken_at\": 1798129485,\n            \"text_post_app_info\": {\n              \"direct_reply_count\": 198,\n              \"is_reply\": false,\n              \"quote_count\": 17,\n              \"reply_control\": \"everyone\",\n              \"repost_count\": 466,\n              \"reshare_count\": 271\n            },\n            \"user\": {\n              \"full_name\": \"Douglas A. Boneparth\",\n              \"id\": \"63447210123\",\n              \"is_verified\": true,\n              \"pk\": \"63447210123\",\n              \"profile_pic_url\": \"https://scontent-ord5-2.cdninstagram.com/v/t51.2885-19/357784319_1011146510320454_5740602991252157055_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlg...\",\n              \"username\": \"dougboneparth\"\n            },\n            \"video_versions\": null\n          }\n        }\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `threads[].id` | Unique identifier of the conversation thread. |\n| `threads[].thread_items[].post.caption.text` | Text body of the post. |\n| `threads[].thread_items[].post.like_count` | Total count of likes on the post. |\n| `threads[].thread_items[].post.permalink` | Direct URL to the post on Threads. |\n| `threads[].thread_items[].post.taken_at` | Unix timestamp in seconds when the post was shared. |\n| `threads[].thread_items[].post.text_post_app_info.repost_count` | Total number of reposts received by the post. |\n| `threads[].thread_items[].post.user.username` | Account handle of the post author. |\n| `has_more` | Indicator showing whether another page of results is available. |\n| `next_cursor` | Pagination token to provide as end_cursor for the next page of results. |\n\n## Notes\n\n- Pass next_cursor into the end_cursor parameter to retrieve subsequent pages while has_more is true.\n- Pagination cursors remain valid for one hour from issuance.\n- When using time boundaries, start_time and end_time require Unix timestamps in seconds, and end_time must be greater than or equal to start_time.\n\n## Pricing\n\n$0.004 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/threads/web/search-top-v2",
+  "created_at": "2026-12-27T04:35:36.4Z"
+}

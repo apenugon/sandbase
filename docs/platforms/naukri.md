@@ -1,0 +1,18 @@
+# Naukri API: 2 endpoints with pricing and code examples
+
+Call 2 Naukri endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`naukri/company-jobs`](../models/naukri/company-jobs.md) | List active job listings from a specific employer profile on Naukri or Naukrigulf using the company URL. | from $0.002084 to $0.01042 per run, depending on parameters |
+| [`naukri/search`](../models/naukri/search.md) | Search job listings on Naukri using keywords. Returns matching job postings with company names, locations, experience requirements,… | from $0.002084 to $0.008336 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "naukri/company-jobs", "url": "https://www.naukri.com/cognizant-overview-4156?tab=jobs"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

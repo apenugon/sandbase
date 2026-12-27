@@ -1,0 +1,87 @@
+{
+  "name": "overture-maps/places-nearby",
+  "display_name": "Overture Maps Places Nearby",
+  "type": "api",
+  "vendor": "Overture Maps",
+  "vendor_slug": "overture-maps",
+  "description": "Find businesses or POIs near a coordinate (coffee shops near a hotel, hospitals near an address, everything on a block).",
+  "tags": [
+    "api",
+    "overture-maps",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "overture-maps",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/overture-maps/places-nearby"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "latitude",
+      "longitude"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Case-insensitive substring of the place name or brand name."
+      },
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Maximum places returned, nearest first. Default 25."
+      },
+      "category": {
+        "type": "string",
+        "description": "Overture category code, or several separated by commas (any matches), matched against the basic category, the primary category, every level of its hierarchy and alternates (coffee_shop, restaurant, hotel, airport, hospital; top levels such as food_and_drink, lodging, shopping, health_care). Legacy top-level names such as accommodation map to the current code. Spaces and hyphens count as underscores; case-insensitive."
+      },
+      "latitude": {
+        "type": "number",
+        "example": 40.7484,
+        "description": "Center latitude (WGS84)."
+      },
+      "radius_m": {
+        "type": "number",
+        "example": 10,
+        "description": "Search radius in meters, 1 to 2000. Default 500."
+      },
+      "longitude": {
+        "type": "number",
+        "example": -73.9857,
+        "description": "Center longitude (WGS84)."
+      },
+      "open_only": {
+        "type": "boolean",
+        "example": false,
+        "description": "Drop places marked permanently or temporarily closed. Default false."
+      },
+      "min_confidence": {
+        "type": "number",
+        "example": 1,
+        "description": "Drop places whose confidence is below this (0 to 1). 0.7 keeps mostly verified places."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Overture Maps Places Nearby API\n\nThe Overture Maps Places Nearby API returns points of interest and businesses surrounding a given geographic coordinate, ordered nearest first. It requires a latitude and longitude in WGS84 format, with an optional search radius up to 2000 meters. Results can be filtered by category, name substring, open status, and minimum confidence score.\n\n## Use cases\n\n- Find coffee shops or restaurants within walking distance of a hotel.\n- Locate the nearest emergency facilities or hospitals to a specific street coordinate.\n- Catalog all active commercial establishments situated on a specific city block.\n- Identify nearby branded retail branches using a coordinate resolved from an address.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/overture-maps/places-nearby\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"latitude\": 40.7484, \"limit\": 5, \"longitude\": -73.9857}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Overture category code, or several separated by commas (any matches), matched against the basic category, the primary category, every level of its hierarchy and alternates (coffee_shop, restaurant, hotel, airport, hospital; top levels such as food_and_drink, lodging, shopping, health_care). Legacy top-level names such as accommodation map to the current code. Spaces and hyphens count as underscores; case-insensitive. |\n| `latitude` | number | Yes | Center latitude (WGS84). |\n| `limit` | number | No | Maximum places returned, nearest first. Default 25. |\n| `longitude` | number | Yes | Center longitude (WGS84). |\n| `min_confidence` | number | No | Drop places whose confidence is below this (0 to 1). 0.7 keeps mostly verified places. |\n| `name` | string | No | Case-insensitive substring of the place name or brand name. |\n| `open_only` | boolean | No | Drop places marked permanently or temporarily closed. Default false. |\n| `radius_m` | number | No | Search radius in meters, 1 to 2000. Default 500. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"attribution\": \"© OpenStreetMap contributors, © Overture Maps Foundation. Places data is CDLA-Permissive-2.0, Foursquare-sourced records Apache-2.0; each record lists its so...\",\n  \"center\": {\n    \"latitude\": 40.7484,\n    \"longitude\": -73.9857\n  },\n  \"count\": 5,\n  \"observed_at_ms\": 1798333272239,\n  \"places\": [\n    {\n      \"addresses\": [\n        {\n          \"country\": \"US\",\n          \"freeform\": \"350 5th Ave\",\n          \"locality\": \"New York\",\n          \"postcode\": \"10118-0001\",\n          \"region\": \"US-NY\"\n        }\n      ],\n      \"basic_category\": null,\n      \"brand\": {\n        \"name\": \"Shop To Home\",\n        \"wikidata\": null\n      },\n      \"category\": null,\n      \"category_hierarchy\": [],\n      \"confidence\": 0.2772506773471832,\n      \"distance_m\": 0.1,\n      \"emails\": [],\n      \"id\": \"eb919c25-e837-4af4-9d70-e042804f03b3\",\n      \"latitude\": 40.748399,\n      \"longitude\": -73.985699,\n      \"name\": \"Shop To Home\",\n      \"operating_status\": null,\n      \"phones\": [\n        \"+12127363100\"\n      ],\n      \"socials\": [\n        \"https://www.facebook.com/1302646262939055\"\n      ],\n      \"sources\": [\n        {\n          \"dataset\": \"meta\",\n          \"license\": \"CDLA-Permissive-2.0\",\n          \"property\": null,\n          \"record_id\": \"1302646262939055\",\n          \"update_time\": \"2026-11-02T00:00:00.000Z\"\n        }\n      ],\n      \"version\": 1,\n      \"websites\": []\n    }\n  ],\n  \"radius_m\": 500,\n  \"release\": \"2026-12-16.0\",\n  \"total_matches\": 24151\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `total_matches` | The total number of matching places found within the specified search radius. |\n| `radius_m` | The search radius applied for the query in meters. |\n| `places[].id` | The unique GERS identifier assigned to the place record. |\n| `places[].name` | The primary name of the place or business. |\n| `places[].distance_m` | The straight-line distance from the query center coordinates to the place in meters. |\n| `places[].confidence` | A reliability score between 0 and 1 indicating data certainty. |\n| `places[].category_hierarchy[]` | The hierarchical taxomony path for the place category from broad group to specific subtype. |\n| `places[].operating_status` | The operational state of the place, such as 'open', or null if unspecified. |\n| `places[].addresses[].freeform` | The unparsed street address line for the place location. |\n| `places[].sources[].license` | The open data license governing the specific source dataset record. |\n\n## Notes\n\n- The search radius defaults to 500 meters and accepts values between 1 and 2000 meters.\n- If no matching places exist within the radius, the endpoint returns a not_found response.\n- Multiple categories can be supplied as comma-separated values, matching against primary, basic, and alternate category taxonomies.\n- To search within rectangular map bounds instead of a radial distance, use [overture-maps/places-in-bbox](/apis/overture-maps/places-in-bbox).\n- Data comes from Overture Maps and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/overture-maps/places-nearby",
+  "created_at": "2026-12-27T00:44:56.784Z"
+}

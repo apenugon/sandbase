@@ -1,0 +1,56 @@
+{
+  "name": "lobsters/trending",
+  "display_name": "Lobsters Trending Stories",
+  "type": "api",
+  "vendor": "Lobsters",
+  "vendor_slug": "lobsters",
+  "description": "List hot stories from the Lobsters front page in current site order using an optional pagination token.",
+  "tags": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lobsters",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lobsters/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token for trending, latest_posts and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping tag the same on tag_posts. Pages hold up to 25 stories and each is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# Lobsters Trending Stories API\n\nThis endpoint retrieves current front page stories from Lobsters ranked by site popularity. Results provide story titles, discussion URLs, external links, community tags, net vote scores, and author usernames. An optional token allows sequential retrieval of additional pages.\n\n## Use cases\n\n- Track top-ranked technology discussions and articles featured on the Lobsters front page.\n- Monitor community engagement metrics such as net vote counts and comment totals.\n- Aggregate submitted links and tags to identify rising developer topics.\n- Archive front page stories and submission metadata for historical topic analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lobsters/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token for trending, latest_posts and tag_posts. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, keeping tag the same on tag_posts. Pages hold up to 25 stories and each is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending\",\n  \"count\": 25,\n  \"next_page_token\": \"pt1.XEi8R2QftaAWyiXdpZAygp8Lis3lBwR8b_QF8Uan07rx32dZdhqtyyf4f6WE_SHJ70wfb4fa7Upmuz-lhqaiPAXzzIImvZt2WkutFaOcBuf92c8LnTqwOd6uPAxgtBoanBe8rOFGULOSVk_jPJznsyR0r...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lobsters\",\n  \"results\": [\n    {\n      \"author_username\": \"lorddimwit\",\n      \"collected_at\": \"2026-12-27T08:40:50+00:00\",\n      \"comment_count\": 4,\n      \"id\": \"siyepb\",\n      \"links\": [\n        \"https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/\"\n      ],\n      \"platform\": \"lobsters\",\n      \"posted_at\": \"2026-12-26T19:56:57+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"art\"\n      ],\n      \"title\": \"Filling Arbitrary Shapes with Non-Overlapping Procedural Floral Patterns\",\n      \"upvote_count\": 63,\n      \"url\": \"https://lobste.rs/s/siyepb/filling_arbitrary_shapes_with_non\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | Headline of the story. |\n| `results[].url` | Web address for the story's discussion page on Lobsters. |\n| `results[].links[]` | External web addresses submitted with the story. |\n| `results[].author_username` | Account username of the submitter. |\n| `results[].upvote_count` | Net vote score of the submission, calculated as upvotes minus downvotes. |\n| `results[].comment_count` | Total number of comments posted to the story. |\n| `results[].tags[]` | Category tags assigned to the submission. |\n| `results[].posted_at` | Submission timestamp in ISO 8601 format. |\n| `next_page_token` | Token to pass as page_token in the next call to retrieve the following page. |\n\n## Notes\n\n- Each page yields up to 25 stories.\n- Omit page_token on the first call, then pass next_page_token exactly as received for subsequent calls.\n- The final page contains no next_page_token value.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lobsters/trending",
+  "created_at": "2026-12-27T08:09:11.912Z"
+}

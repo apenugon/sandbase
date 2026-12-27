@@ -1,0 +1,60 @@
+{
+  "name": "tokopedia/deals",
+  "display_name": "Tokopedia Today's Deals",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "List discounted products and active promotions from Tokopedia's daily deals showcase by category.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/deals"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "category": {
+        "type": "string",
+        "description": "One tab of today's deals: all (default), all_promos (the Semua Promo tab, about 20 products), food_drink, health, home_kitchen, electronics, beauty."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007188)",
+    "formula_variables": [],
+    "reference_price": 0.007188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007188
+      }
+    ]
+  },
+  "readme": "# Tokopedia Today's Deals API\n\nThis API retrieves daily deals and promotional listings featured on Tokopedia, including pricing, discount rates, ratings, and merchant details. Requests can target specific product categories such as electronics, health, and beauty. Results are delivered in batches of up to 20 items per page.\n\n## Use cases\n\n- Track daily price drops and discount percentages across specific product categories.\n- Aggregate featured deal links and images for promotional catalog feeds.\n- Monitor merchant participation and sales velocity across ongoing marketplace promos.\n- Compare standard listing prices against promotional deal prices to evaluate discount depth.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/deals\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | One tab of today's deals: all (default), all_promos (the Semua Promo tab, about 20 products), food_drink, health, home_kitchen, electronics, beauty. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"deals\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.GCNyZU_o9NgTSwiRzAcBAS9N8Lj7llET-fohiJiuXcdfjkKn4vs1gCOcPa6KENNsszvk3I-dmAE1jYywnnxKQ3D4tUxG4zy6BI14747Ve4SKjJSWR65SF1gPXyNhezJrMpP0k9gE4Hb2B5tNLkjsAPOQf...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"badges\": [\n        \"HAMMERSTOUT\"\n      ],\n      \"category_id\": \"1834\",\n      \"collected_at\": \"2026-12-27T08:45:55+00:00\",\n      \"currency\": \"IDR\",\n      \"discount_percent\": 56,\n      \"id\": \"103226750805\",\n      \"image_url\": \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/b4934e1e13d04450bd82260665d9dd94~tplv-aphluv4xwc-white-pad-v1:200:200.jpeg?lk3s=67a...\",\n      \"is_in_stock\": true,\n      \"location\": \"Kota Bandung\",\n      \"original_price\": 750000,\n      \"platform\": \"tokopedia\",\n      \"price\": 327500,\n      \"product_key\": \"hammerstout-osh-zipper-hoodie-1735049649551214125-1735049813671118381\",\n      \"rank\": 1,\n      \"rating_score\": 5,\n      \"review_count\": 3,\n      \"sales_count_label\": \"11 terjual\",\n      \"shop_domain\": \"hammerstout\",\n      \"shop_id\": \"3715070\",\n      \"shop_name\": \"HAMMERSTOUT\",\n      \"shop_tier\": 2,\n      \"shop_url\": \"https://www.tokopedia.com/hammerstout\",\n      \"title\": \"Hammerstout - Osh - Zipper Hoodie\",\n      \"total_count\": 96,\n      \"url\": \"https://www.tokopedia.com/hammerstout/hammerstout-osh-zipper-hoodie-1735049649551214125-1735049813671118381\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier on the platform. |\n| `results[].title` | Full title of the promotional product. |\n| `results[].price` | Current promotional price in Indonesian Rupiah (IDR). |\n| `results[].original_price` | Strikethrough price in IDR prior to the applied discount. |\n| `results[].discount_percent` | Discount percentage calculated from the original price. |\n| `results[].sales_count_label` | Sold item count formatted as text by the platform. |\n| `results[].shop_name` | Name of the store listing the product. |\n| `results[].location` | City or administrative area of the seller. |\n| `next_page_token` | Token to pass into the next request to fetch the subsequent page of results. |\n\n## Notes\n\n- Omit page_token on the first call, then pass back next_page_token without altering category parameters to browse up to 50 pages.\n- The fields original_price and discount_percent appear only when an item displays a crossed-out standard price.\n- Category values are restricted to all, all_promos, food_drink, health, home_kitchen, electronics, and beauty.\n\n## Pricing\n\n$0.007188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/deals",
+  "created_at": "2026-12-27T08:11:42.711Z"
+}

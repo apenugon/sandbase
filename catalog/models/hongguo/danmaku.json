@@ -1,0 +1,67 @@
+{
+  "name": "hongguo/danmaku",
+  "display_name": "Hongguo Short Drama Bullet Comments",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List timed on-screen bullet comments for a specific episode of a Hongguo short drama series using its series ID or URL.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/danmaku"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7703596559572667454",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      },
+      "episode": {
+        "type": "integer",
+        "description": "Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Bullet Comments API\n\nReturns sample bullet comments with playback timestamps for an episode of a Hongguo short drama series. Provide a series ID, website link, or app share link alongside an episode index from 1 to 5. Each response page covers a 30-second playback segment, requiring pagination tokens to advance through the episode.\n\n## Use cases\n\n- Analyze viewer sentiment and reactions across specific scenes or plot twists in an episode.\n- Identify high-engagement moments where viewer comment frequency spikes during playback.\n- Track common viewer remarks, memes, or recurring catchphrases tied to particular characters.\n- Monitor audience reception across the opening five episodes to evaluate viewer drop-off patterns.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/danmaku\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7703596559572667454\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n| `episode` | integer | No | Which episode, 1 to 5; episode 1 when left out. The Hongguo website publishes only the first 5 episodes of each series, so later ones are not available; other values are rejected. |\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"danmaku\",\n  \"count\": 44,\n  \"next_page_token\": \"pt1.OkVdP59ht8OawYXgtIp-rMNySf0fu7UIphqyz8CLN-HIgMOmHcXuJ1KgZqs8JlhxkjDnP3AU49wdP3VHxzwgKfYAL4_MJJ74_IvlwKbyYwKPbsn6aTcJO6xw1zVR4W90b3yicqqJCluOM1Ym6qxc44LFb...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:40:19+00:00\",\n      \"episode_index\": 1,\n      \"id\": \"7718760048440705817\",\n      \"offset_sec\": 0.282,\n      \"platform\": \"hongguo\",\n      \"post_id\": \"v1_RkFJ7cllMOwtidYodqvp-3gAmY8\",\n      \"rank\": 1,\n      \"series_id\": \"7703596559572667454\",\n      \"text\": \"神葫芦到手！\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of bullet comments returned in the current segment. |\n| `next_page_token` | Token passed to the next request to fetch the subsequent segment. |\n| `pagination.has_more` | Flag indicating whether additional segments exist for the episode. |\n| `results[].id` | Unique identifier of the bullet comment. |\n| `results[].episode_index` | Episode number associated with the comment. |\n| `results[].offset_sec` | Time position in seconds from the start of the episode where the comment appears. |\n| `results[].text` | Text body of the on-screen bullet comment. |\n| `results[].series_id` | Unique identifier of the drama series. |\n\n## Notes\n\n- The url parameter accepts a series ID, a web player or detail URL, or an app share URL.\n- Only episodes 1 through 5 are available; requests specifying other episode numbers are rejected.\n- Each page corresponds to a 30-second segment; segments without comments return empty lists but still include a next_page_token until the episode finishes.\n- Pass next_page_token back without modifying other parameters to traverse through consecutive segments.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/danmaku",
+  "created_at": "2026-12-27T07:57:25.525Z"
+}

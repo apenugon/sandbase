@@ -1,0 +1,59 @@
+{
+  "name": "twitter/web-v2/user-media",
+  "display_name": "Twitter User Media Timeline",
+  "type": "api",
+  "vendor": "Twitter",
+  "vendor_slug": "twitter",
+  "description": "Get photos and videos posted by a specific Twitter account using their username or user ID. Returns post metadata, media links, and dimensions with pagination support.",
+  "tags": [
+    "api",
+    "twitter"
+  ],
+  "capabilities": [
+    "api",
+    "twitter"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitter/web-v2/user-media"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "title": "Cursor",
+        "description": "Cursor"
+      },
+      "rest_id": {
+        "type": "string",
+        "title": "Rest Id",
+        "example": "44196397",
+        "description": "User rest ID"
+      },
+      "screen_name": {
+        "type": "string",
+        "title": "Screen Name",
+        "example": "elonmusk",
+        "description": "Screen name"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Twitter User Media Timeline API\n\nThis endpoint retrieves the media timeline for a designated user account, returning photos, video previews, and their associated tweets. It accepts either a numeric user ID or an account handle. Pagination cursors allow navigation through historical media items.\n\n## Use cases\n\n- Archive photos and graphics shared by an individual profile.\n- Collect video assets posted by brand accounts for visual media monitoring.\n- Download historical image uploads from a public creator profile.\n- Inspect attachment dimensions and direct file URLs across a user's media posts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitter/web-v2/user-media\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"screen_name\": \"elonmusk\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `rest_id` | string | No | User rest ID |\n| `screen_name` | string | No | Screen name |\n| `cursor` | string | No | Cursor |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"user\": {\n      \"result\": {\n        \"__typename\": \"User\",\n        \"timeline\": {\n          \"timeline\": {\n            \"instructions\": [\n              {\n                \"type\": \"TimelineClearCache\"\n              }\n            ],\n            \"metadata\": {\n              \"scribeConfig\": {\n                \"page\": \"media\"\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.entities.media[].media_url_https` | Direct HTTPS link to the hosted media file or preview image. |\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.entities.media[].expanded_url` | Full web address for the media attachment page on the platform. |\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.entities.media[].original_info.width` | Pixel width of the original unscaled media file. |\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.entities.media[].original_info.height` | Pixel height of the original unscaled media file. |\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.created_at` | Timestamp indicating when the tweet containing the media appeared. |\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.bookmark_count` | Total count of users who have saved this post to their bookmarks. |\n| `data.user.result.timeline.timeline.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.core.user_results.result.core.screen_name` | Username handle of the account that posted the media item. |\n\n## Notes\n\n- Provide either rest_id or screen_name; if both are present, rest_id takes precedence.\n- The screen_name field accepts handles with or without an @ prefix.\n- Pass the cursor token from the bottom of the previous result set into the cursor parameter to fetch the next page.\n\n## Pricing\n\n$0.02 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitter/web-v2/user-media",
+  "created_at": "2026-12-27T04:36:51.017Z"
+}

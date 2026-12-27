@@ -1,0 +1,77 @@
+{
+  "name": "ptt/hot-boards",
+  "display_name": "PTT Busiest Boards",
+  "type": "api",
+  "vendor": "PTT",
+  "vendor_slug": "ptt",
+  "description": "List PTT boards with the highest current user activity, sorted by active online count. Filter results by category or keywords matching board names and titles.",
+  "tags": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "ptt",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ptt/hot-boards"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 128,
+        "maximum": 128,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 128 (default 128). Billed per block of 128 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Words in the post title, up to 100 characters, or one of PTT's operators: author:account, recommend:50, thread:title. In hot_boards it filters by board name or title."
+      },
+      "category": {
+        "type": "string",
+        "description": "Keep one board category, as written in category_name."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045 * Math.ceil(Math.min(128.0, Math.max(1.0, (params.limit ?? 128) * 1.0)) / 128.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.0045
+      },
+      {
+        "params": {
+          "limit": 128
+        },
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# PTT Busiest Boards API\n\nThis endpoint returns a ranked list of active PTT boards ordered by real-time online user count. It provides board identifiers, current board headlines, categories, and web URLs. Requests can optionally filter by category name, search keywords, and a maximum result limit up to 128.\n\n## Use cases\n\n- Identify trending community hubs and active topics across PTT in real time.\n- Monitor traffic distribution and user engagement across specific board categories.\n- Retrieve board identifiers required as inputs for board-specific post and comment endpoints.\n- Track changes in active user counts across top discussion forums over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ptt/hot-boards\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Keep one board category, as written in category_name. |\n| `keyword` | string | No | Words in the post title, up to 100 characters, or one of PTT's operators: author:account, recommend:50, thread:title. In hot_boards it filters by board name or title. |\n| `limit` | integer | No | Rows to return, 1 to 128 (default 128). Billed per block of 128 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hot_boards\",\n  \"count\": 50,\n  \"platform\": \"ptt\",\n  \"results\": [\n    {\n      \"category_name\": \"綜合\",\n      \"id\": \"Gossiping\",\n      \"is_hot\": true,\n      \"name\": \"Gossiping\",\n      \"online_count\": 3599,\n      \"platform\": \"ptt\",\n      \"rank\": 1,\n      \"title\": \"[八翻] 聖誕夜單人用餐大亂鬥6.0看置底\",\n      \"url\": \"https://www.ptt.cc/bbs/Gossiping/index.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of boards returned in the response. |\n| `results[].rank` | The activity rank of the board based on current active users. |\n| `results[].id` | The unique board identifier used in other platform endpoints. |\n| `results[].name` | The standard name of the board. |\n| `results[].category_name` | The category classification assigned to the board. |\n| `results[].online_count` | The number of users currently active on the board. |\n| `results[].title` | The current header or announcement title set for the board. |\n| `results[].is_hot` | Indicates whether the board currently holds active trending status. |\n| `results[].url` | The web URL pointing to the board index on PTT. |\n\n## Notes\n\n- The limit parameter accepts an integer between 1 and 128, defaulting to 128.\n- The keyword parameter accepts text up to 100 characters and filters by board name or title.\n- The category parameter must match the exact string format found in category_name.\n- If no boards match the query filters, results contains an empty array and count is 0.\n\n## Pricing\n\n$0.0045 per block of 128 rows: the default 128 rows cost $0.0045, up to 128 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ptt/hot-boards",
+  "created_at": "2026-12-27T08:06:57.442Z"
+}

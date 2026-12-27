@@ -1,0 +1,58 @@
+{
+  "name": "fanqie/book-detail",
+  "display_name": "Fanqie Novel Book Details",
+  "type": "api",
+  "vendor": "Fanqie Novel",
+  "vendor_slug": "fanqie",
+  "description": "Get detailed metadata for a Fanqie Novel book using its book identifier or page link. Returns author information, chapter counts, reading statistics, categories, tags, and synopsis text.",
+  "tags": [
+    "api",
+    "fanqie",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "fanqie",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/fanqie/book-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "book_id"
+    ],
+    "properties": {
+      "book_id": {
+        "type": "string",
+        "description": "Novel number, such as 7654593151348247614, or the novel's fanqienovel.com link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Fanqie Novel Book Details API\n\nThis endpoint provides metadata for a specific novel on Fanqie Novel. It accepts a unique novel identifier or full fanqienovel.com URL and outputs author names, total word count, publication status, reader statistics, and the latest chapter title. Users can also retrieve genre classifications, tag lists, and cover image links.\n\n## Use cases\n\n- Track ongoing novel completion status and latest chapter releases.\n- Aggregate genre tags and word counts for web novel market research.\n- Display reader engagement metrics and synopses inside reading list applications.\n- Verify novel metadata using either raw book IDs or web links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/fanqie/book-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"book_id\": \"7654593151348247614\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `book_id` | string | Yes | Novel number, such as 7654593151348247614, or the novel's fanqienovel.com link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"book_detail\",\n  \"platform\": \"fanqie\",\n  \"results\": {\n    \"author_name\": \"我时糕手\",\n    \"book_id\": \"7654593151348247614\",\n    \"category\": \"西方奇幻\",\n    \"chapter_count\": 513,\n    \"collected_at\": \"2026-12-27T16:39:33+08:00\",\n    \"description\": \"穿越到诡异横行的异界，林恩发现自己成了一尊神力枯竭，即将消散的野鸡伪神。\\n教堂外，不可名状的恐怖怪物正在撞门，绝望的倒计时开始。\\n为了自救，林恩咬牙捏造了一款名为《古神苏醒》的全息VR网游，从蓝星召唤了一批硬核玩家当信徒。\\n本以为这群玩家会在诡异的折磨下瑟瑟发抖，结果事情的发展完全失控了……\\n玩家A（狂热）：“兄...\",\n    \"image_url\": \"https://p6-novel-sign.byteimg.com/novel-pic/p2o38e0ac3221c93d255029503b040bb825~tplv-resize:225:300.image?lk3s=191c1ecc&x-expires=1798169329&x-signature=X7Lu...\",\n    \"last_chapter_title\": \"第513章 哪来的难民？\",\n    \"platform\": \"fanqie\",\n    \"read_count\": 568188,\n    \"status\": \"连载中\",\n    \"tags\": [\n      \"西方奇幻\"\n    ],\n    \"title\": \"人在诡异，靠第四天灾登顶至高\",\n    \"updated_at\": \"2026-12-23T21:08:18+08:00\",\n    \"url\": \"https://fanqienovel.com/page/7654593151348247614\",\n    \"word_count\": 1105978\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific action identifier returned by the API. |\n| `platform` | The source platform name for the requested novel. |\n| `results.book_id` | The unique numerical identifier of the novel. |\n| `results.title` | The main title of the novel. |\n| `results.author_name` | The display name of the novel author. |\n| `results.chapter_count` | The total number of published chapters. |\n| `results.read_count` | The total number of readers recorded for the novel. |\n| `results.status` | The serialization status indicating whether the book is ongoing or finished. |\n| `results.tags[]` | The genre and theme keywords associated with the novel. |\n| `results.word_count` | The total Chinese character or word count of the novel. |\n\n## Notes\n\n- The book_id parameter accepts either the numeric book ID or a complete fanqienovel.com URL.\n- Timestamp fields like collected_at and updated_at include timezone offsets.\n- Cover image URLs include temporary authorization tokens and signature parameters.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/fanqie/book-detail",
+  "created_at": "2026-12-27T07:34:12.781Z"
+}

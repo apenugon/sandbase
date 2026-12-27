@@ -1,0 +1,66 @@
+{
+  "name": "amazon-fr/search",
+  "display_name": "Amazon France Search",
+  "type": "api",
+  "vendor": "Amazon France",
+  "vendor_slug": "amazon-fr",
+  "description": "Find amazon.fr products by keyword before reading one with `product`.",
+  "tags": [
+    "api",
+    "amazon-fr",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-fr",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-fr/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "Results page, 1 to 20 (Amazon's limit). Default 1."
+      },
+      "query": {
+        "type": "string",
+        "example": "trust ody ii clavier sans fil",
+        "description": "Search keywords."
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 delivery country outside France. Mutually exclusive with `postcode`. Pattern: ^[A-Za-z]{2}$."
+      },
+      "postcode": {
+        "type": "string",
+        "description": "French postcode to deliver to. Mutually exclusive with `country`. Pattern: ^[0-9]{5}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon France Search API\n\nThis API searches Amazon.fr by keyword and returns up to 20 product cards per page with pricing, ratings, ASINs, and delivery snippets. It requires a search query and optionally accepts pagination parameters alongside a French postcode or international country code to localize delivery details. Use this endpoint to locate products on Amazon France before fetching full item details.\n\n## Use cases\n\n- Look up ASINs by keyword to pass into the product details endpoint.\n- Track search visibility and sponsored ad placements for specific brand keywords on Amazon.fr.\n- Compare product prices and ratings across top search results for French marketplace listings.\n- Check localized delivery estimates and shipping costs for specific French postcodes or delivery countries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-fr/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"trust ody ii clavier sans fil\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `country` | string | No | ISO 3166-1 alpha-2 delivery country outside France. Mutually exclusive with `postcode`. Pattern: ^[A-Za-z]{2}$. |\n| `page` | number | No | Results page, 1 to 20 (Amazon's limit). Default 1. |\n| `postcode` | string | No | French postcode to deliver to. Mutually exclusive with `country`. Pattern: ^[0-9]{5}$. |\n| `query` | string | Yes | Search keywords. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 54,\n  \"country\": \"FR\",\n  \"destination\": {\n    \"city\": null,\n    \"country_code\": null,\n    \"label\": \"Royaume-Uni\",\n    \"location_type\": null,\n    \"postcode\": null,\n    \"state\": null\n  },\n  \"destination_verified\": false,\n  \"has_more\": true,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333116813,\n  \"page\": 1,\n  \"query\": \"trust ody ii clavier sans fil\",\n  \"results\": [\n    {\n      \"asin\": \"B0GFBS22KN\",\n      \"delivery_text\": \"Livraison à 4,35 € jeu. 7 janv.\",\n      \"image_url\": \"https://m.media-amazon.com/images/I/71VY7aEFpOL._AC_UL320_.jpg\",\n      \"price\": {\n        \"amount\": 19.99,\n        \"currency\": \"EUR\",\n        \"display\": \"19,99 €\"\n      },\n      \"rating\": 4.3,\n      \"review_count\": 846,\n      \"sponsored\": true,\n      \"title\": \"Trust Vira Clavier sans Fil Bluetooth AZERTY Français, Rechargeable, Noir\",\n      \"url\": \"https://www.amazon.fr/dp/B0GFBS22KN\"\n    }\n  ],\n  \"url\": \"https://www.amazon.fr/s?k=trust+ody+ii+clavier+sans+fil\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of search result items found for the query. |\n| `next_page` | The subsequent page number to query, or null if there are no more pages. |\n| `destination_verified` | Boolean indicating whether the delivery location was successfully bound to the session. |\n| `results[].asin` | The 10-character Amazon Standard Identification Number for the product. |\n| `results[].title` | The product title displayed on the search result card. |\n| `results[].price.amount` | Numeric product price in EUR. |\n| `results[].rating` | Average customer review score on a 5-star scale. |\n| `results[].sponsored` | Boolean indicating whether the listing is a paid advertisement. |\n| `results[].delivery_text` | Shipping fee and estimated delivery date string localized to the destination. |\n\n## Notes\n\n- The `postcode` (5-digit French postal code) and `country` (ISO 3166-1 alpha-2 code) parameters are mutually exclusive.\n- Pagination is controlled via `page`, accepting integers from 1 to 20.\n- Retrieve complete product listings and specifications by passing the extracted `asin` to [amazon-fr/product](/apis/amazon-fr/product).\n- Data comes from Amazon France and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-fr/search",
+  "created_at": "2026-12-27T00:32:38.506Z"
+}

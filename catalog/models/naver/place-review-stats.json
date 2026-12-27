@@ -1,0 +1,57 @@
+{
+  "name": "naver/place-review-stats",
+  "display_name": "Naver Place Review Stats",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "Aggregate review signals for one place without paging the feed.",
+  "tags": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/place-review-stats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "place_id"
+    ],
+    "properties": {
+      "place_id": {
+        "type": "string",
+        "description": "Naver Place business id. Pattern: ^[0-9]{1,20}$."
+      },
+      "business_type": {
+        "type": "string",
+        "example": "place",
+        "description": "Place vertical (place works for every business). Pattern: ^[a-z]{1,30}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Naver Place Review Stats API\n\nThe Naver Place Review Stats API returns aggregated visitor review metrics for a specific business location, including ratings, star rating distributions, and counts of image reviews and reviewers. It also provides aggregated breakdowns of popular menu mentions, sentiment themes, and user-voted keyword tags. Requests require a numeric Naver Place ID and optionally accept a business type identifier.\n\n## Use cases\n\n- Monitor overall customer satisfaction and rating trends for a single venue without fetching the full review text feed.\n- Identify top-rated dishes and menu items by analyzing customer mention counts in visitor reviews.\n- Track venue strengths such as taste, service, or cost performance using standardized keyword voting tallies.\n- Benchmark a location's review volume, photo density, and star distribution against competitor profiles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/place-review-stats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": \"1501340733\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `business_type` | string | No | Place vertical (place works for every business). Pattern: ^[a-z]{1,30}$. |\n| `place_id` | string | Yes | Naver Place business id. Pattern: ^[0-9]{1,20}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"author_count\": 391,\n  \"average_rating\": 4.97,\n  \"business_type\": \"place\",\n  \"image_review_count\": 386,\n  \"menus\": [\n    {\n      \"code\": \"고기\",\n      \"count\": 289,\n      \"label\": \"고기\"\n    }\n  ],\n  \"name\": null,\n  \"observed_at_ms\": 1798333145664,\n  \"place_id\": \"1501340733\",\n  \"rating_count\": 825,\n  \"rating_reviews_total\": 37,\n  \"source_url\": \"https://pcmap.place.naver.com/place/1501340733/review/visitor\",\n  \"star_distribution\": [\n    {\n      \"count\": 0,\n      \"score\": \"0.5\"\n    }\n  ],\n  \"themes\": [\n    {\n      \"code\": \"taste\",\n      \"count\": 496,\n      \"label\": \"맛\"\n    }\n  ],\n  \"visitor_reviews_total\": 825,\n  \"voted_keywords\": {\n    \"details\": [\n      {\n        \"category\": null,\n        \"code\": \"food_good\",\n        \"count\": 632,\n        \"display_name\": \"음식이 맛있어요\",\n        \"icon_code\": \"face_savoring_food\",\n        \"previous_rank\": null\n      }\n    ],\n    \"review_count\": 815,\n    \"total_count\": 3464,\n    \"user_count\": 721\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `average_rating` | The overall average visitor star rating as a decimal score. |\n| `rating_reviews_total` | Total number of reviews that included a star rating score. |\n| `visitor_reviews_total` | Total count of all submitted visitor reviews for the business. |\n| `image_review_count` | The number of reviews that contain uploaded photographs. |\n| `star_distribution[].score` | The rating score bucket, formatted as a decimal string such as '0.5' or '1.0'. |\n| `menus[].count` | The number of times this specific menu item was explicitly tagged or mentioned in visitor reviews. |\n| `themes[].label` | The Korean text label describing the review category, such as taste or service. |\n| `voted_keywords.details[].display_name` | The human-readable label for the 'What I liked' keyword selected by reviewers. |\n| `observed_at_ms` | Unix timestamp in milliseconds representing when the statistics were captured. |\n\n## Notes\n\n- The `place_id` parameter must be a numeric string up to 20 digits, while `business_type` defaults to 'place' and accepts lowercase strings up to 30 characters.\n- Keyword voting metrics under `voted_keywords` separate the number of contributing reviewers (`user_count`) from the total selected tags (`total_count`).\n- To read full review text or inspect individual reviewer comments, query [naver/place-visitor-reviews](/apis/naver/place-visitor-reviews), or use [naver/place-photos](/apis/naver/place-photos) to view submitted media.\n- Data comes from Naver Place and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/place-review-stats",
+  "created_at": "2026-12-27T00:55:10.841Z"
+}

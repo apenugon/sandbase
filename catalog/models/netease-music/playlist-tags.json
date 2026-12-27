@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/playlist-tags",
+  "display_name": "NetEase Cloud Music Playlist Tags",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List standard playlist category tags from NetEase Cloud Music, including popularity status and sorting ranks, with an optional limit to restrict result counts.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/playlist-tags"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Playlist Tags API\n\nThis endpoint returns the complete list of category tags available for filtering featured playlists on NetEase Cloud Music. It provides the tag identifiers, display names, category associations, and popularity indicators. No parameters are mandatory, though callers can specify a limit to restrict the number of results.\n\n## Use cases\n\n- Populate category navigation menus and genre filters in music applications.\n- Identify which playlist categories are flagged as hot or trending.\n- Retrieve valid tag identifiers and names for downstream playlist queries.\n- Maintain an up-to-date directory of supported music genres and themes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/playlist-tags\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"playlist_tags\",\n  \"count\": 33,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"category_id\": \"0\",\n      \"collected_at\": \"2026-12-27T09:05:18+00:00\",\n      \"id\": \"5001\",\n      \"is_hot\": false,\n      \"name\": \"华语\",\n      \"platform\": \"netease_music\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of playlist tags included in the response. |\n| `results[].id` | Unique numeric identifier for the playlist tag. |\n| `results[].name` | Display name of the tag. |\n| `results[].category_id` | Identifier of the parent category group for the tag. |\n| `results[].is_hot` | Boolean indicator showing whether the tag is designated as popular. |\n| `results[].rank` | Display sort position of the tag within the platform listing. |\n| `results[].collected_at` | Timestamp indicating when the tag information was retrieved. |\n\n## Notes\n\n- Omitting all parameters returns the full catalog of approximately 33 tags.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of returned items.\n- Tag names are provided in the native language format used by the platform.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/playlist-tags",
+  "created_at": "2026-12-27T09:00:00.771Z"
+}

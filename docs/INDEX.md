@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3926 capabilities · generated 2026-12-26T16:34:18Z
+4578 capabilities · generated 2026-12-27T12:27:24Z
 
 Choose a type, then a range of model IDs. Each entry links to its parameters, prices and examples.
 
 [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
 
-- [api](#api) (3059)
+- [api](#api) (3711)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)
 - [image](#image) (250)
@@ -15,27 +15,31 @@ Choose a type, then a range of model IDs. Each entry links to its parameters, pr
 
 ## api
 
-- [`1688/category/info` to `baidu/homepage-summary`](browse/api-1.md) (150)
-- [`baidu/maps` to `channel3/image-search`](browse/api-2.md) (150)
-- [`channel3/lookup` to `dataforseo/v3/backlinks/bulk_spam_score/live`](browse/api-3.md) (150)
-- [`dataforseo/v3/backlinks/competitors/live` to `douyin/app-v3/multi-video-v2`](browse/api-4.md) (150)
-- [`douyin/app-v3/music-detail` to `douyin/search/school-search`](browse/api-5.md) (150)
-- [`douyin/search/search-suggest` to `douyin/xingtu/kol-service-price-v1`](browse/api-6.md) (150)
-- [`douyin/xingtu/kol-touch-distribution-v1` to `fda/approvals-first-generics`](browse/api-7.md) (150)
-- [`fda/approvals-novel-drug-approvals` to `fred/series-search-related-tags`](browse/api-8.md) (150)
-- [`fred/series-search-tags` to `house-clerk/member-vote`](browse/api-9.md) (150)
-- [`house-clerk/members` to `instagram/v2/media-id-to-shortcode`](browse/api-10.md) (150)
-- [`instagram/v2/music-posts` to `levels-fyi/popular-companies`](browse/api-11.md) (150)
-- [`levels-fyi/salary-summary-md` to `opoint/search-headlines`](browse/api-12.md) (150)
-- [`opoint/suggest` to `polymarket/fee-rate`](browse/api-13.md) (150)
-- [`polymarket/fee-rate-by-token-id` to `scrapecreators/reddit-search-posts`](browse/api-14.md) (150)
-- [`scrapecreators/reddit-subreddit-posts` to `taobao/item/reviews`](browse/api-15.md) (150)
-- [`taobao/search/items` to `tiktok/creator/video-to-product-stats`](browse/api-16.md) (150)
-- [`tiktok/followers` to `twitter/web/community-timeline`](browse/api-17.md) (150)
-- [`twitter/web/latest-post-comments` to `weibo/app/hot-search-categories`](browse/api-18.md) (150)
-- [`weibo/app/search-all` to `xiaohongshu/pgy-v2/data-v3-notes-rate`](browse/api-19.md) (150)
-- [`xiaohongshu/pgy-v2/kol-similar-kol` to `zhihu/user-included-articles`](browse/api-20.md) (150)
-- [`zhihu/user-info` to `zoopla/search-sold-house-prices`](browse/api-21.md) (59)
+- [`1688/category/info` to `amazon/search`](browse/api-1.md) (150)
+- [`amazon/search-products` to `bilibili/web/one-video-v2`](browse/api-2.md) (150)
+- [`bilibili/web/one-video-v3` to `coinbase-exchange/get-order-book`](browse/api-3.md) (150)
+- [`coinbase-exchange/get-product` to `dataforseo/v3/dataforseo_labs/google/bulk_app_metrics/live`](browse/api-4.md) (150)
+- [`dataforseo/v3/dataforseo_labs/google/bulk_keyword_difficulty/live` to `douyin/app-v3/music-video-list`](browse/api-5.md) (150)
+- [`douyin/app-v3/one-video` to `douyin/search/search-suggest-v2`](browse/api-6.md) (150)
+- [`douyin/search/user-search` to `douyin/xingtu/kol-service-price-v1`](browse/api-7.md) (150)
+- [`douyin/xingtu/kol-touch-distribution-v1` to `facebook/post`](browse/api-8.md) (150)
+- [`facebook/post-comments` to `flickr/related-tags`](browse/api-9.md) (150)
+- [`flickr/search` to `google-shopping/immersive-product`](browse/api-10.md) (150)
+- [`google-shopping/product` to `influencers-club/content-posts`](browse/api-11.md) (150)
+- [`influencers-club/creators-audience-overlap` to `instagram/v3/user-reels`](browse/api-12.md) (150)
+- [`instagram/v3/user-stories` to `linkedin/company-employees`](browse/api-13.md) (150)
+- [`linkedin/company-posts` to `nasdaq/stock-dividend-history`](browse/api-14.md) (150)
+- [`nasdaq/stock-earnings` to `oriane/youtube-profiles-search`](browse/api-15.md) (150)
+- [`oriane/youtube-video-lookup` to `polymarket/activity`](browse/api-16.md) (150)
+- [`polymarket/book` to `roblox/badges`](browse/api-17.md) (150)
+- [`roblox/charts` to `similarweb/referrals`](browse/api-18.md) (150)
+- [`similarweb/traffic-engagement` to `tiktok-shop/categories`](browse/api-19.md) (150)
+- [`tiktok-shop/creator` to `tiktok/web/generate-xgnarly`](browse/api-20.md) (150)
+- [`tiktok/web/generate-xgnarly-and-xbogus` to `twitter/web/latest-post-comments`](browse/api-21.md) (150)
+- [`twitter/web/list-followers` to `wechat-mp/v2/article-detail`](browse/api-22.md) (150)
+- [`wechat-mp/v2/article-detail-h5` to `xiaohongshu/app-v2/search-images`](browse/api-23.md) (150)
+- [`xiaohongshu/app-v2/search-notes` to `youtube/web-v2/post-detail`](browse/api-24.md) (150)
+- [`youtube/web-v2/related-videos` to `zoopla/search-sold-house-prices`](browse/api-25.md) (111)
 
 ## audio
 

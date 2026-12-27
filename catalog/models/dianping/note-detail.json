@@ -1,0 +1,59 @@
+{
+  "name": "dianping/note-detail",
+  "display_name": "Dianping Note Details",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "Get detailed data for a specific Dianping exploration note using its numeric ID or discovery URL. Returns note content, author profiles, associated shops, engagement counts, and media links.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/note-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://m.dianping.com/discovery/2414585861",
+        "description": "On shop_detail: a shop ID such as 57770318 or a shop link such as https://www.dianping.com/shop/57770318. On note_detail: a note ID (digits) or a note link such as https://m.dianping.com/discovery/2414585861. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Dianping Note Details API\n\nThis endpoint retrieves information for a single Dianping exploration note (探店笔记). It extracts the note text, media files, author metrics, attached shop information, and recommended posts. Pass either a numeric note ID or a full Dianping discovery URL in the request parameter.\n\n## Use cases\n\n- Extract full review text and image URLs from Dianping exploration notes.\n- Retrieve author profile data including follower counts, user level, and location.\n- Identify specific shops tagged within consumer review posts.\n- Track engagement metrics like like counts, comment counts, and view counts across recommended notes.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/note-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://m.dianping.com/discovery/2414585861\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On shop_detail: a shop ID such as 57770318 or a shop link such as https://www.dianping.com/shop/57770318. On note_detail: a note ID (digits) or a note link such as https://m.dianping.com/discovery/2414585861. Other forms are rejected before any charge. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"note_detail\",\n  \"platform\": \"dianping\",\n  \"results\": {\n    \"author_avatar_url\": \"https://p1.meituan.net/userheadpicbackend/a146869f9878c9c79e007573ff6be41853600.jpg%4070w_70h_1e_1c_1l%7Cwatermark%3D0\",\n    \"author_city\": \"青岛\",\n    \"author_follower_count\": 186,\n    \"author_id\": \"19074485\",\n    \"author_level\": 8,\n    \"author_name\": \"rabbitjean11\",\n    \"collected_at\": \"2026-12-27T08:38:30+00:00\",\n    \"comment_count\": 0,\n    \"comments_preview\": [],\n    \"id\": \"2414585861\",\n    \"image_count\": 10,\n    \"image_urls\": [\n      \"https://qcloud.dpfile.com/pc/2i9MXIteFKMqKv5zIx--5WHdefCorMCO1o9odXTK-9irppd5nAzZ7irlqFq5lAEqMSA7eJMy80BwuDqlQwqdglEuLYk00OmSS1IdNpm8K8sG4JN9RIm2mTKcbLtc2o2v...\"\n    ],\n    \"like_count\": 1,\n    \"platform\": \"dianping\",\n    \"posted_at\": \"2025-08-22T16:44:09+00:00\",\n    \"recommended_notes\": [\n      {\n        \"author_name\": \"。一只可达鸭\",\n        \"comment_count\": 1,\n        \"id\": \"474924108\",\n        \"shop_id\": \"79876281\",\n        \"thumbnail_url\": \"https://qcloud.dpfile.com/pc/v0n66oRmQ22AGSyAZyf3JlkXtXx1YenZ6itOZFlZaPMTo3poAL0bffK1fGJV5KvXUWUFyIZlyl7vSXF-UZ_9q1EuLYk00OmSS1IdNpm8K8sG4JN9RIm2mTKcbLtc2o2v...\",\n        \"title\": \"脆脆的，推荐，锅贴家的毛豆也很好吃\",\n        \"url\": \"https://m.dianping.com/discovery/474924108\",\n        \"view_count\": 6817\n      }\n    ],\n    \"related_shops\": [\n      {\n        \"avg_price\": 87,\n        \"branch_name\": \"洛阳路店\",\n        \"category\": \"重庆火锅\",\n        \"category_id\": \"32733\",\n        \"image_url\": \"https://img.meituan.net/content/9ac6d1cfd21ca2ef09d03a5af599fba6348521.jpg%40132w_132h_1e_1c_1l%7Cwatermark%3D1%26%26r%3D2%26p%3D9%26x%3D2%26y%3D2%26relative...\",\n        \"neighborhood\": \"万科未来城\",\n        \"rating_star_label\": \"5星\",\n        \"shop_id\": \"100178529\",\n        \"shop_name\": \"姜婆娘火锅·重庆山里的\",\n        \"shop_url\": \"https://www.dianping.com/shop/100178529\"\n      }\n    ],\n    \"shop_id\": \"100178529\",\n    \"tags\": [],\n    \"text\": \"之前在老店吃过，洛阳路的新店据说地方更大，第一时间过来试试\\n位置还挺方便的，正好在公交车站旁边，这个店有院子，晚上吹着小风吃吃火锅真的很爽，院子里很有乡村感。\\n火锅锅底还是惯例红汤，他家的汤底里加了老鹰茶，不会上火\\n鳝鱼仍然是鲜甜软嫩，现杀的特别新鲜，而且特别肥厚，秋后的鳝鱼格外的香，推荐试试\\n大刀腰片也非常出色...\",\n    \"thumbnail_url\": \"https://qcloud.dpfile.com/pc/2i9MXIteFKMqKv5zIx--5WHdefCorMCO1o9odXTK-9irppd5nAzZ7irlqFq5lAEqMSA7eJMy80BwuDqlQwqdglEuLYk00OmSS1IdNpm8K8sG4JN9RIm2mTKcbLtc2o2v...\",\n    \"title\": \"火热火锅情～\",\n    \"url\": \"https://m.dianping.com/discovery/2414585861\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique numeric identifier of the Dianping note. |\n| `results.title` | The headline or title assigned to the note. |\n| `results.text` | The full text content of the note review. |\n| `results.author_id` | The unique identifier of the user who posted the note. |\n| `results.author_follower_count` | The total number of followers the note author has. |\n| `results.image_urls[]` | Direct URLs to full-size images included in the note. |\n| `results.related_shops[].shop_id` | The identifier of a venue or restaurant associated with the note. |\n| `results.related_shops[].rating_star_label` | The star rating label of the tagged shop. |\n| `results.recommended_notes[].id` | The note identifier of an algorithmically suggested related post. |\n\n## Notes\n\n- The url parameter accepts either raw numeric note IDs or web links containing dianping.com/discovery/.\n- Invalid URL patterns and non-numeric identifiers are rejected automatically.\n- The comments_preview field returns only the initial comments displayed on the page, while comment_count provides the total number of comments.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/note-detail",
+  "created_at": "2026-12-27T07:16:28.236Z"
+}

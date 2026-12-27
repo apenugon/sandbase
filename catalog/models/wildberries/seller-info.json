@@ -1,0 +1,59 @@
+{
+  "name": "wildberries/seller-info",
+  "display_name": "Wildberries Seller Profile",
+  "type": "api",
+  "vendor": "Wildberries",
+  "vendor_slug": "wildberries",
+  "description": "Look up a Wildberries merchant's legal name, trademark, and store link using their seller ID or storefront URL.",
+  "tags": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wildberries/seller-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "seller_id"
+    ],
+    "properties": {
+      "seller_id": {
+        "type": "string",
+        "example": "1197867",
+        "description": "Seller number, returned by product_detail, or the seller's wildberries.ru shop link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.00275)",
+    "formula_variables": [],
+    "reference_price": 0.00275,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.00275
+      }
+    ]
+  },
+  "readme": "# Wildberries Seller Profile API\n\nThis endpoint returns profile details for a merchant on Wildberries, including their legal entity name, brand trademark, and direct storefront link. Requests require a numeric seller ID or a wildberries.ru seller URL.\n\n## Use cases\n\n- Verify the registered legal business entity behind a Wildberries storefront.\n- Identify the brand trademark associated with a specific merchant ID.\n- Obtain the direct web address to a seller's storefront from product listing data.\n- Confirm merchant entity details for vendor due diligence and brand monitoring.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wildberries/seller-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"seller_id\": \"1197867\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `seller_id` | string | Yes | Seller number, returned by product_detail, or the seller's wildberries.ru shop link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"seller_info\",\n  \"platform\": \"wildberries\",\n  \"results\": {\n    \"name\": \"ИП Максименко В. С.\",\n    \"platform\": \"wildberries\",\n    \"seller_id\": \"1197867\",\n    \"trademark\": \"Wellura\",\n    \"url\": \"https://www.wildberries.ru/seller/1197867\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the query action executed. |\n| `platform` | E-commerce platform name. |\n| `results.name` | Registered legal business name of the merchant. |\n| `results.platform` | Platform name associated with the returned merchant record. |\n| `results.seller_id` | Unique numeric identifier for the merchant. |\n| `results.trademark` | Commercial brand name or trademark registered by the seller. |\n| `results.url` | Direct URL to the merchant's Wildberries storefront. |\n\n## Notes\n\n- Accepts either a raw numeric seller ID or a complete wildberries.ru seller shop link in the seller_id parameter.\n- Returns information for one seller per request.\n- The seller ID can be retrieved from product detail responses.\n\n## Pricing\n\n$0.00275 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wildberries/seller-info",
+  "created_at": "2026-12-27T08:20:05.837Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "pinduoduo/search",
+  "display_name": "Pinduoduo Product Search",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "Search for products on Pinduoduo by keyword and retrieve product listings with pricing, sales estimates, and shop identifiers. Supports sorting by relevance, popularity, or price.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sort order for search: relevance (the platform's default order, used when left out), popular (best-selling first), price_asc or price_desc. Other values are rejected."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "蓝牙耳机",
+        "description": "The product keyword to search for, in Chinese as shoppers type it (for example the Chinese for Bluetooth earphones), up to 80 characters. Longer text is rejected."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page, each page counts as one call; products already given on an earlier page are left out."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Product Search API\n\nThis endpoint returns product search results from Pinduoduo matching a Chinese text keyword, providing 20 items per page. Each result includes product identifiers, titles, group-buy and discounted display prices, cumulative sales metrics, stock counts, and merchant metadata. Requests accept optional sorting parameters and paginate using response tokens.\n\n## Use cases\n\n- Track competitor pricing and discount levels across product categories on Pinduoduo.\n- Monitor estimated sales volumes and stock levels for high-demand items.\n- Collect product IDs and shop IDs to feed downstream detail and review queries.\n- Analyze search ranking positions and service badges for specific keyword queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"蓝牙耳机\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | The product keyword to search for, in Chinese as shoppers type it (for example the Chinese for Bluetooth earphones), up to 80 characters. Longer text is rejected. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. 20 products per page, each page counts as one call; products already given on an earlier page are left out. |\n| `sort` | string | No | Sort order for search: relevance (the platform's default order, used when left out), popular (best-selling first), price_asc or price_desc. Other values are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.nc2I7pDoXHh9RmLm1V4cUeyoFXbijAYQwLhOmszMyAr4h5OvkD4PeP1C3riAyDoLpmG3hhr3QlJoh2oLeMTx7Ha6xrXBSbvUEKvaVM3k59AlmU5HF85KC4gQQAs-dCcQScJP2NRM7FYhQ8-QtYvT6m6RU...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:43:04+00:00\",\n      \"currency\": \"CNY\",\n      \"display_price\": 21.5,\n      \"display_sales_count\": 29000,\n      \"display_sales_count_estimated\": true,\n      \"has_coupon\": false,\n      \"id\": \"1031329821886\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/gaudit-image/2026-11-18/d386402cd5f67192d8a05ff7d8181200.jpeg\"\n      ],\n      \"platform\": \"pinduoduo\",\n      \"price\": 21.5,\n      \"rank\": 1,\n      \"sales_count\": 29160,\n      \"sales_count_label\": \"2.9万+\",\n      \"shop_id\": \"707442492\",\n      \"shop_name\": \"乐飞扬数码专营店\",\n      \"shop_sn\": \"CgI2WRIIS0xJNU5SeWUaEDK6kdMV/eVMr2quEaXWFQEiEEzGVbpBdQmaJ9pznzJOPSwoAjAC\",\n      \"stock_count\": 630839,\n      \"tags\": [\n        \"赠送只换不修\"\n      ],\n      \"title\": \"【影巨人】D800游戏入耳式无线蓝牙智能耳机高音质超长续航降噪\",\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=1031329821886\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier used for detail and review lookups. |\n| `results[].title` | Full title of the product listing. |\n| `results[].price` | Standard group-buy price in CNY. |\n| `results[].display_price` | Price displayed on the platform after platform discounts, subsidies, and claimable coupons. |\n| `results[].display_sales_count` | Estimated cumulative sales volume parsed as a numeric value. |\n| `results[].stock_count` | Remaining inventory quantity available for the item. |\n| `results[].shop_id` | Merchant identifier used for shop information and shop product lookups. |\n| `results[].tags[]` | Service promises, shipping commitments, or ranking badges attached to the product. |\n| `next_page_token` | Token to supply as page_token in the subsequent request to fetch the next page. |\n\n## Notes\n\n- Keywords must be provided in Chinese as shoppers type them, with a maximum length of 80 characters.\n- Supported sort values are relevance (default), popular, price_asc, and price_desc.\n- Pass next_page_token into page_token to retrieve following pages; rank increments continuously across pages, and duplicate products are excluded.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/search",
+  "created_at": "2026-12-27T08:33:26.668Z"
+}

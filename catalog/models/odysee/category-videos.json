@@ -1,0 +1,71 @@
+{
+  "name": "odysee/category-videos",
+  "display_name": "Odysee Category Videos",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "List featured videos from Odysee channels organized by category and language.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/category-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "trending (default), newest or most_supported."
+      },
+      "category": {
+        "type": "string",
+        "example": "technology",
+        "description": "One of 15 categories: primary_content, pop_culture, comedy, art, education, lifestyle, music, sports, gaming, spooky, universe, technology, spirituality, news_and_politics or finance."
+      },
+      "language": {
+        "type": "string",
+        "description": "Language edition of the category: en (default), es, fr, de, it, ru, hi, zh or pt."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# Odysee Category Videos API\n\nThis endpoint returns video records from channels highlighted by Odysee across fifteen topic categories. It requires a category name and accepts optional parameters for language, sort order, and pagination tokens. Each record contains channel metadata, runtimes, URLs, and view ranks.\n\n## Use cases\n\n- Track trending video content across technology or gaming verticals.\n- Build topical video feeds filtered by specific languages.\n- Monitor featured channel activity and popular uploads over time.\n- Collect video durations and thumbnails for media indexing systems.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/category-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"technology\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | One of 15 categories: primary_content, pop_culture, comedy, art, education, lifestyle, music, sports, gaming, spooky, universe, technology, spirituality, news_and_politics or finance. |\n| `language` | string | No | Language edition of the category: en (default), es, fr, de, it, ru, hi, zh or pt. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `sort` | string | No | trending (default), newest or most_supported. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_videos\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.4txs1KF-cIny57hVnmKI_OJ8kyXR5gCvm2vU5Xj8wOfGjQp4DEJBarHIixE-K21FTjENDHTKeL-Tgry3wzz5FqDXiQ6nDNj-zthRb8jwAanO7XiavTqLyLsr03E0aIzM0TKj8ENAacwZPr2qPtfng_Z5R...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"channel_id\": \"5af39f818f668d8c00943c9326c5201c4fe3c423\",\n      \"channel_name\": \"@christitustech\",\n      \"description\": \"...\\nhttps://www.youtube.com/watch?v=tGPdsCvi6w8\",\n      \"duration_sec\": 15,\n      \"duration_seconds\": 15,\n      \"id\": \"7c31d25ab7b0da9a7d54529f0357175b25551e65\",\n      \"is_paid\": false,\n      \"languages\": [],\n      \"media_type\": \"video/mp4\",\n      \"platform\": \"odysee\",\n      \"published_at\": \"2026-12-04T00:00:00+00:00\",\n      \"rank\": 1,\n      \"repost_count\": 0,\n      \"support_amount\": 0,\n      \"thumbnail_url\": \"https://thumbnails.lbry.com/tGPdsCvi6w8\",\n      \"title\": \"New LG Debloat Homescreen LG-Luma\",\n      \"url\": \"https://odysee.com/@christitustech:5/new-lg-debloat-homescreen-lg-luma:7\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of video records returned in the current page. |\n| `next_page_token` | Opaque string used to retrieve the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of results are available. |\n| `results[].id` | Unique identifier of the video. |\n| `results[].channel_name` | Display handle of the channel hosting the video. |\n| `results[].title` | Headline title of the video. |\n| `results[].duration_seconds` | Total runtime of the video measured in seconds. |\n| `results[].url` | Direct web address for the video page on Odysee. |\n| `results[].rank` | Numerical position of the video in the selected sort order. |\n\n## Notes\n\n- Responses return 20 items per page.\n- For pagination, pass next_page_token as the page_token parameter on the next request with all other parameters unchanged.\n- The category parameter requires one of the 15 supported values, such as technology, gaming, or finance.\n- The sort parameter accepts trending, newest, or most_supported, defaulting to trending.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/category-videos",
+  "created_at": "2026-12-27T08:27:20.393Z"
+}

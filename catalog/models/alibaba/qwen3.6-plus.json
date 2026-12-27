@@ -34,10 +34,13 @@
     "per_million_tokens": {
       "input": 0.5,
       "output": 3,
+      "cache_read_multiplier": 0.1,
       "cache_write_multiplier": 1.25
     },
-    "formula": "usage.prompt_tokens > 256000 ? (usage.prompt_tokens * 2 / 1000000 + usage.completion_tokens * 6 / 1000000) : (usage.prompt_tokens * 0.5 / 1000000 + usage.completion_tokens * 3 / 1000000)",
+    "formula": "usage.prompt_tokens > 256000 ? (usage.prompt_tokens * 2 / 1000000 + usage.completion_tokens * 6 / 1000000 - usage.cached_tokens * 1.35 / 1000000 + usage.cache_creation_tokens * 0.375 / 1000000) : (usage.prompt_tokens * 0.5 / 1000000 + usage.completion_tokens * 3 / 1000000)",
     "formula_variables": [
+      "usage.cache_creation_tokens",
+      "usage.cached_tokens",
       "usage.completion_tokens",
       "usage.prompt_tokens"
     ]

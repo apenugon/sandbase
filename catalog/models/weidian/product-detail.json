@@ -1,0 +1,58 @@
+{
+  "name": "weidian/product-detail",
+  "display_name": "Weidian Product Details",
+  "type": "api",
+  "vendor": "Weidian",
+  "vendor_slug": "weidian",
+  "description": "Retrieve comprehensive product information from Weidian, including inventory, price ranges, variant specifications, and images, using an item ID or URL.",
+  "tags": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weidian/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_id"
+    ],
+    "properties": {
+      "item_id": {
+        "type": "string",
+        "description": "Product number, such as 2586205997, or the product's weidian.com link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Weidian Product Details API\n\nThis endpoint returns detailed data for a specific Weidian item listing. It delivers titles, full text descriptions, image links, total stock, and variant-level SKU breakdowns. The request requires either a numeric item ID or a direct Weidian product link.\n\n## Use cases\n\n- Monitor stock counts across individual item variants for replenishment alerts.\n- Extract product descriptions, titles, and media assets to populate external catalogs.\n- Track minimum and maximum listing prices across multiple seller offerings.\n- Verify product availability and in-stock status before displaying items to shoppers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weidian/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_id\": \"2586205997\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `item_id` | string | Yes | Product number, such as 2586205997, or the product's weidian.com link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"weidian\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T16:47:05+08:00\",\n    \"currency\": \"CNY\",\n    \"description\": \"这个是小鹿自己家无纺布工厂--杭州辰阳无纺布有限公司自主生产产品\\n\\n在抽取式产品中，贝心怡70g的克重单位\\n是目前在国内的机器中，所能达到的厚度极zhi了\\n所以关于厚度，我这是有话语权的\\n \\n毫不夸张地说，\\n“贝心怡的产品质量，甩棉森好几条街”\\n小鹿自己不敢妄言，\\n客户这么跟我说，我就敢这么和你们说。\\n\\n另外，\\n...\",\n    \"description_image_urls\": [\n      \"https://si.geilicdn.com/wdseller1291401858-1294000001910782382e0a2396f4_1182_1182.jpg\"\n    ],\n    \"image_url\": \"https://si.geilicdn.com/wdseller1291401858-1a4800000191077ef49f0a23037f_1182_1182.jpg\",\n    \"image_urls\": [\n      \"https://si.geilicdn.com/wdseller1291401858-1a4800000191077ef49f0a23037f_1182_1182.jpg\"\n    ],\n    \"in_stock\": true,\n    \"item_id\": \"2586205997\",\n    \"original_price_max\": 1320,\n    \"original_price_min\": 25,\n    \"platform\": \"weidian\",\n    \"price_max\": 792,\n    \"price_min\": 15,\n    \"skus\": [\n      {\n        \"currency\": \"CNY\",\n        \"original_price\": 25,\n        \"price\": 15,\n        \"sku_id\": \"8138864585\",\n        \"stock\": 438,\n        \"title\": \"单包\"\n      }\n    ],\n    \"stock\": 731,\n    \"title\": \"（一提包邮）超厚超厚 芮美佳加厚全棉一次性洗脸巾/洁面巾/美容巾/卸妆 抽取式棉柔巾 秒杀某棉时代\",\n    \"url\": \"https://weidian.com/item.html?itemID=2586205997\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.item_id` | The unique identifier for the product listing. |\n| `results.title` | The title of the product listing. |\n| `results.in_stock` | A boolean indicating whether the item has inventory available. |\n| `results.stock` | The total available inventory count across all variations. |\n| `results.price_min` | The lowest current price among all available variations. |\n| `results.price_max` | The highest current price among all available variations. |\n| `results.skus[].sku_id` | The unique identifier for a specific product variation. |\n| `results.skus[].title` | The name or option description of the specific variation. |\n| `results.skus[].stock` | The available inventory count for the specific variation. |\n| `results.description_image_urls[]` | Direct URLs to images displayed within the product description. |\n\n## Notes\n\n- The item_id parameter accepts either a numeric ID string or a full weidian.com product URL.\n- Product values are reported in Chinese Yuan (CNY).\n- Individual variant pricing and inventory appear in the skus list.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weidian/product-detail",
+  "created_at": "2026-12-27T08:17:45.327Z"
+}

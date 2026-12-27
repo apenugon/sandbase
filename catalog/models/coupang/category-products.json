@@ -1,0 +1,63 @@
+{
+  "name": "coupang/category-products",
+  "display_name": "Coupang Category Products",
+  "type": "api",
+  "vendor": "Coupang",
+  "vendor_slug": "coupang",
+  "description": "List products from a top-level category on Coupang Korea by category identifier.",
+  "tags": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coupang/category-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "194176",
+        "description": "Number of a top category of Coupang Korea: 194176 food, 178155 home appliances and digital, 176422 beauty, 115573 household goods, 115574 pet supplies, 185569 kitchenware."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.044646)",
+    "formula_variables": [],
+    "reference_price": 0.044646,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.044646
+      }
+    ]
+  },
+  "readme": "# Coupang Category Products API\n\nThis endpoint returns products listed under a selected Coupang Korea department, including prices in South Korean won, discount rates, product ratings, and all-time low price indicators. Calls require a top category ID and support cursor-based pagination via page tokens.\n\n## Use cases\n\n- Track category rank changes for top-selling products across Korean retail departments.\n- Filter for items marked as all-time low prices to detect major promotional drops.\n- Aggregate average discount percentages and rating distributions across product categories.\n- Monitor stock alerts by checking the almost sold out status of high-ranking items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coupang/category-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"194176\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | Number of a top category of Coupang Korea: 194176 food, 178155 home appliances and digital, 176422 beauty, 115573 household goods, 115574 pet supplies, 185569 kitchenware. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_products\",\n  \"count\": 32,\n  \"next_page_token\": \"pt1.nI_05qYfghkLZdiGGpDosmAyD5VveaK2P4KO7qKF0F9P9ZojF9fdq3ekSeSiaG1n2sN8-O0rw1P573oA_U6LBu8AS0_Yy-yLNeLY9HxAVdAfMg6bO2veFh0vQ51G4xowtMEKswad0BotJsZdEMih9NNNp...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"coupang\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:38:08+00:00\",\n      \"currency\": \"KRW\",\n      \"discount_pct\": 18,\n      \"has_discount\": false,\n      \"image_url\": \"https://thumbnail.coupangcdn.com/thumbnails/remote/300x300ex/image/retail/images/6555d4dd-9782-4b7e-b62e-63bdbd4f89973229036157702781090.jpg\",\n      \"is_all_time_low\": true,\n      \"is_almost_sold_out\": false,\n      \"item_id\": \"29609009980\",\n      \"platform\": \"coupang\",\n      \"price\": 136800,\n      \"product_id\": \"1261099141\",\n      \"rank\": 1,\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"title\": \"서울우유 생크림, 500ml, 24팩\",\n      \"url\": \"https://www.coupang.com/vp/products/1261099141?itemId=29609009980&vendorItemId=96511762781\",\n      \"vendor_item_id\": \"96511762781\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].product_id` | Unique Coupang identifier for the catalog product. |\n| `results[].title` | Name of the product in Korean. |\n| `results[].rank` | Ranking position of the item within the category. |\n| `results[].price` | Current listing price in South Korean won. |\n| `results[].discount_pct` | Discount percentage applied to the original price. |\n| `results[].is_all_time_low` | True if the current price matches the lowest recorded price. |\n| `results[].rating` | Average user rating out of the value indicated in rating scale. |\n| `results[].is_almost_sold_out` | True if Coupang marks the item inventory as running low. |\n| `next_page_token` | Pagination token to provide in the subsequent request to fetch the next set of results. |\n\n## Notes\n\n- Supported top categories include 194176 (food), 178155 (home appliances and digital), 176422 (beauty), 115573 (household goods), 115574 (pet supplies), and 185569 (kitchenware).\n- Each page returns approximately 32 items.\n- Omit page_token for the first request, then pass the returned next_page_token as page_token to fetch subsequent items while keeping category_id identical.\n- When the last page is reached, next_page_token is omitted and pagination.has_more is false.\n\n## Pricing\n\n$0.044646 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coupang/category-products",
+  "created_at": "2026-12-27T07:03:04.538Z"
+}

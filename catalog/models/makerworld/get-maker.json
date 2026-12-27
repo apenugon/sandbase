@@ -1,0 +1,53 @@
+{
+  "name": "makerworld/get-maker",
+  "display_name": "MakerWorld Get Maker",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "When a design card or search result gave you a maker uid.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/get-maker"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "uid"
+    ],
+    "properties": {
+      "uid": {
+        "type": "number",
+        "example": 3599505738,
+        "description": "Maker uid, e.g. 3599505738."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld Get Maker API\n\nThis API returns a maker's complete public profile using their numeric user ID. The response includes account metadata, level, follower counts, aggregate print and download statistics, earned badges, and featured designs.\n\n## Use cases\n\n- Display creator biography, level, and stats on a 3D model product page.\n- Track maker performance metrics such as total design downloads, print counts, and followers.\n- Verify creator reputation by inspecting official status, certification, and earned platform badges.\n- Retrieve featured and pinned design IDs to showcase a creator's highlighted portfolio.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/get-maker\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"uid\": 3599505738}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `uid` | number | Yes | Maker uid, e.g. 3599505738. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"avatar\": \"https://public-cdn.bblmw.com/avatar/3599505738/2025-01-06_bea807ce70a77.webp\",\n  \"badges\": [\n    {\n      \"description\": \"Earn this badge when visit MakerWorld more than 20 days in last 30days UTC time\",\n      \"id\": 9,\n      \"title\": \"MakerWorld Guardian\"\n    }\n  ],\n  \"bio\": \"3d Printing \",\n  \"bio_translated\": null,\n  \"boost_gained\": 277,\n  \"certificated\": false,\n  \"collection_count\": 67598,\n  \"design_count\": 15,\n  \"design_download_count\": 48743,\n  \"design_print_count\": 38567,\n  \"download_count\": 231205,\n  \"fan_count\": 2181,\n  \"featured_design_count\": 0,\n  \"featured_designs\": [\n    {\n      \"cover\": \"https://makerworld.bblmw.com/makerworld/model/US8db7d8dc498cc2/design/2159bba3cd5a8f55.png\",\n      \"id\": 3327604,\n      \"is_exclusive\": true,\n      \"slug\": \"soap-holder-self-draining-ribbed-organizer\",\n      \"title\": \"Soap Holder - Self Draining Ribbed Organizer\",\n      \"url\": \"https://makerworld.com/en/models/3327604-soap-holder-self-draining-ribbed-organizer\"\n    }\n  ],\n  \"follow_count\": 2,\n  \"handle\": \"3d.man\",\n  \"is_official\": false,\n  \"level\": 21,\n  \"like_count\": 19100,\n  \"links\": [\n    \"https://www.tiktok.com/@3d.man29\"\n  ],\n  \"name\": \"3D Man\",\n  \"observed_at_ms\": 1798333156644,\n  \"pinned_design_ids\": [\n    3327604\n  ],\n  \"print_profile_download_count\": 96126,\n  \"print_profile_print_count\": 63880,\n  \"public_print_profile_count\": 0,\n  \"uid\": 3599505738,\n  \"url\": \"https://makerworld.com/en/@3d.man\",\n  \"win_contest_count\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `uid` | Unique numeric identifier for the maker. |\n| `handle` | Unique URL handle for the creator profile. |\n| `name` | Display name of the maker. |\n| `level` | Current platform level achieved by the creator. |\n| `fan_count` | Total number of followers for this creator. |\n| `design_download_count` | Total number of times designs published by this maker have been downloaded. |\n| `badges[].title` | Name of an award or achievement badge earned by the creator. |\n| `featured_designs[].id` | Numeric identifier of a model featured on the maker's profile. |\n| `pinned_design_ids[]` | Numeric model identifiers pinned to the top of the maker's profile. |\n| `observed_at_ms` | Unix timestamp in milliseconds when the profile snapshot was captured. |\n\n## Notes\n\n- Only numeric `uid` values are accepted; creator handles cannot be passed directly into this endpoint.\n- Use [makerworld/search-makers](/apis/makerworld/search-makers) to look up a creator's `uid` if you only have their name or handle.\n- Detailed model data for IDs found in `featured_designs` or `pinned_design_ids` can be retrieved using [makerworld/get-model](/apis/makerworld/get-model).\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/get-maker",
+  "created_at": "2026-12-27T00:33:29.524Z"
+}

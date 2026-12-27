@@ -1,0 +1,72 @@
+{
+  "name": "alibaba-com/product-shipping",
+  "display_name": "Alibaba.com Product Shipping Estimates",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Get shipping rates, delivery times, and fulfillment methods for an Alibaba.com product delivered to a destination country.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/product-shipping"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url",
+      "country_code"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge."
+      },
+      "quantity": {
+        "type": "integer",
+        "description": "Number of units to ship on product_shipping, in the product's unit; without it the estimate uses the minimum order."
+      },
+      "country_code": {
+        "type": "string",
+        "example": "DE",
+        "description": "Destination country for product_shipping, as a two-letter code such as DE, US or GB. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "ship_from_country_code": {
+        "type": "string",
+        "description": "Warehouse to ship from on product_shipping, for products stocked in several countries, as a two-letter code; CN by default. The codes a product accepts are in ship_from_country_codes, returned by product_detail."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Product Shipping Estimates API\n\nThis endpoint returns available shipping methods, estimated costs, transit windows, and tariff inclusion statuses for a specific item on Alibaba.com. It requires an Alibaba.com product ID or product URL alongside a two-letter destination country code. Callers can also specify a quantity and origin country code to evaluate alternate volume tiers and warehouse origins.\n\n## Use cases\n\n- Estimate total landing costs for wholesale goods before placing an order.\n- Compare delivery timeframes between ocean freight and express courier options.\n- Verify whether a supplier can ship a specific item to a target destination country.\n- Calculate per-unit shipping fees based on different order quantities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/product-shipping\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"1601725735477\", \"country_code\": \"DE\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge. |\n| `country_code` | string | Yes | Destination country for product_shipping, as a two-letter code such as DE, US or GB. Any two-letter ISO 3166-1 country code is accepted. |\n| `quantity` | integer | No | Number of units to ship on product_shipping, in the product's unit; without it the estimate uses the minimum order. |\n| `ship_from_country_code` | string | No | Warehouse to ship from on product_shipping, for products stocked in several countries, as a two-letter code; CN by default. The codes a product accepts are in ship_from_country_codes, returned by product_detail. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_shipping\",\n  \"platform\": \"alibaba_intl\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T09:02:02+00:00\",\n    \"country_code\": \"DE\",\n    \"country_name\": \"Germany\",\n    \"fee_label\": \"US$0.52\",\n    \"is_shippable\": true,\n    \"is_tariff_included\": false,\n    \"lead_time_days\": 7,\n    \"min_order_quantity\": 10,\n    \"platform\": \"alibaba_intl\",\n    \"product_id\": \"1601725735477\",\n    \"quantity\": 10,\n    \"ship_from_country_code\": \"CN\",\n    \"ship_from_country_codes\": [\n      \"CN\"\n    ],\n    \"ship_from_country_name\": \"China\",\n    \"shipping_options\": [\n      {\n        \"currency\": \"USD\",\n        \"delivery_days_max\": 31,\n        \"delivery_days_min\": 24,\n        \"delivery_label\": \"Transit time: Est. 24-31 days\",\n        \"fee\": 0.52,\n        \"fee_label\": \"US$0.52\",\n        \"is_platform_logistics\": false,\n        \"shipping_type\": \"OCEAN_LCL\"\n      }\n    ],\n    \"unit\": \"pieces\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.is_shippable` | Indicates whether the product can be delivered to the specified destination country. |\n| `results.is_tariff_included` | Shows whether estimated customs tariffs are included in the quoted shipping price. |\n| `results.lead_time_days` | Number of days required by the seller to prepare the order before dispatch. |\n| `results.quantity` | Number of product units used to calculate the shipping estimate. |\n| `results.shipping_options[].shipping_type` | Logistics category used for transit, such as ocean freight or air express. |\n| `results.shipping_options[].fee` | Estimated shipping cost for the selected quantity. |\n| `results.shipping_options[].currency` | Currency code used for the shipping fee calculation. |\n| `results.shipping_options[].delivery_days_min` | Minimum estimated number of transit days required for delivery. |\n| `results.shipping_options[].delivery_days_max` | Maximum estimated number of transit days required for delivery. |\n| `results.shipping_options[].is_platform_logistics` | Indicates whether the delivery method is operated directly by the platform's logistics network. |\n\n## Notes\n\n- The url parameter accepts either an Alibaba.com numeric product ID string or a full product detail page URL.\n- Destination country_code requires an ISO 3166-1 alpha-2 two-letter format, such as DE, US, or GB.\n- If quantity is omitted, the estimate automatically calculates using the product's minimum order quantity.\n- The ship_from_country_code parameter defaults to CN unless an alternate origin warehouse code is provided.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/product-shipping",
+  "created_at": "2026-12-27T08:40:36.736Z"
+}

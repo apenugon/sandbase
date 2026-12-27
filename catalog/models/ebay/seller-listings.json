@@ -1,0 +1,81 @@
+{
+  "name": "ebay/seller-listings",
+  "display_name": "eBay Seller Listings",
+  "type": "api",
+  "vendor": "eBay",
+  "vendor_slug": "ebay",
+  "description": "List active items offered by an eBay seller using their username, returning item details, prices, conditions, and listing formats.",
+  "tags": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "ebay",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ebay/seller-listings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "description": "1-based page of the seller's listings, 60 a page. Each page is billed as one request."
+      },
+      "username": {
+        "type": "string",
+        "example": "musicmagpie",
+        "description": "eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00213
+  },
+  "readme": "# eBay Seller Listings API\n\nThis endpoint retrieves the active inventory of an individual eBay seller using their public username. It outputs 60 listings per page with item identifiers, pricing, images, locations, and buying formats. It also indicates whether additional pages of results remain.\n\n## Use cases\n\n- Track a competitor's active inventory and pricing over time.\n- Monitor stock additions and catalog changes from specific merchant storefronts.\n- Extract listing conditions and locations for market research across selected sellers.\n- Audit a merchant's listings across auction and fixed-price formats.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ebay/seller-listings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"musicmagpie\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | eBay seller username, as in https://www.ebay.com/usr/<username>, e.g. musicmagpie. eBay Search and eBay Product return it as sellerName. |\n| `page` | integer | No | 1-based page of the seller's listings, 60 a page. Each page is billed as one request. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"hasMore\": true,\n    \"items\": [\n      {\n        \"condition\": \"Pre-Owned\",\n        \"currency\": \"USD\",\n        \"image\": \"https://i.ebayimg.com/images/g/PUgAAOSwINNmnHVS/s-l500.webp\",\n        \"itemId\": \"292287535717\",\n        \"listingType\": \"Buy It Now\",\n        \"location\": \"United Kingdom\",\n        \"price\": 5.3,\n        \"shippingCost\": \"+$4.46 delivery\",\n        \"title\": \"PlayStation 4 : FIFA 18 VideoGames Value Guaranteed from eBay’s biggest seller!\",\n        \"url\": \"https://www.ebay.com/itm/292287535717\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the seller was located and listings were retrieved. |\n| `data.hasMore` | Indicates whether additional pages of listings exist for the seller. |\n| `data.items[].itemId` | Unique numeric identifier assigned to the item listing. |\n| `data.items[].title` | Headline title of the item listing. |\n| `data.items[].price` | Current numeric price of the item. |\n| `data.items[].currency` | Three-letter currency code for the item price. |\n| `data.items[].condition` | Item state reported by the seller, such as Pre-Owned or Brand New. |\n| `data.items[].listingType` | Format of the listing, such as Buy It Now or Auction. |\n| `data.items[].shippingCost` | Text description of the delivery fee. |\n| `data.items[].url` | Direct web link to the item listing on eBay. |\n\n## Notes\n\n- The username parameter accepts the exact handle found in the seller's public profile URL.\n- Pagination uses a 1-based page parameter that returns up to 60 items per page.\n- Check the data.hasMore field to determine if subsequent pages of inventory are available.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00213 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ebay/seller-listings",
+  "created_at": "2026-12-27T04:25:04.053Z"
+}

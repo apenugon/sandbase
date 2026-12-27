@@ -1,0 +1,79 @@
+{
+  "name": "bluesky/feed-posts",
+  "display_name": "Bluesky Feed Posts",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "List posts from any public Bluesky custom feed using its URL or AT-URI. Returns post text, author profiles, and engagement statistics in the feed's configured order.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/feed-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/feed/whats-hot",
+        "description": "Bluesky feed URL, e.g. \"https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/feed/whats-hot\", or its at:// URI."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00282
+  },
+  "readme": "# Bluesky Feed Posts API\n\nThis endpoint retrieves posts from a public Bluesky custom feed in its native ranking order. It requires a feed web URL or AT-URI, along with an optional cursor for pagination. Each record includes post text, engagement counts, and author metadata.\n\n## Use cases\n\n- Track trending topics and discussions across algorithmic discovery feeds.\n- Archive content and engagement metrics from curated community feeds.\n- Analyze post performance and reach within specific topic-based feeds.\n- Display custom feed timelines in external applications or dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/feed-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/feed/whats-hot\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Bluesky feed URL, e.g. \"https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/feed/whats-hot\", or its at:// URI. |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur_Rv_cMT6jsnFJF3tZOs72YA\",\n    \"posts\": [\n      {\n        \"authorHandle\": \"teapainusa.bsky.social\",\n        \"authorId\": \"did:plc:lketznefk3fy6cfcn33r5vr3\",\n        \"authorImage\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:lketznefk3fy6cfcn33r5vr3/bafkreibq5cefosck4ulxeupsn5bq4zvr4phfftp5ognsus2tczbpejgrqu\",\n        \"authorName\": \"Tea Pain\",\n        \"createdUtc\": 1798294604,\n        \"id\": \"3n5lcflkfdc2o\",\n        \"likes\": 5288,\n        \"quotes\": 54,\n        \"replies\": 112,\n        \"reposts\": 1202,\n        \"text\": \"Have you noticed that every time we pass an Epstein files law, Trump starts another war?\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.nextCursor` | Cursor string used to fetch the next page of feed results. |\n| `data.posts[].id` | Unique identifier of the post. |\n| `data.posts[].text` | Text content of the post. |\n| `data.posts[].authorHandle` | Bluesky handle of the user who posted the content. |\n| `data.posts[].authorName` | Display name of the author. |\n| `data.posts[].likes` | Total count of likes on the post. |\n| `data.posts[].reposts` | Total count of reposts on the post. |\n| `data.posts[].createdUtc` | Unix epoch timestamp in seconds indicating when the post appeared. |\n| `found` | Indicates whether the requested feed was successfully resolved. |\n\n## Notes\n\n- Accepts either standard Bluesky web URLs or at:// URIs in the url parameter.\n- For pagination, pass the nextCursor value into the cursor parameter on subsequent requests.\n- The found field returns false if the provided URL does not point to an accessible public feed.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00282 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/feed-posts",
+  "created_at": "2026-12-27T04:21:34.337Z"
+}

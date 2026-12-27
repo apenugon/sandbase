@@ -1,0 +1,59 @@
+{
+  "name": "hongguo/episodes",
+  "display_name": "Hongguo Short Drama Series Episodes",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Retrieve episode counts, completion status, and initial episode identifiers for a Hongguo short drama series using its ID or URL.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/episodes"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/detail?series_id=7703596559572667454",
+        "description": "The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003583)",
+    "formula_variables": [],
+    "reference_price": 0.003583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003583
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Series Episodes API\n\nThis endpoint retrieves series-level episode counts and video identifiers for the opening episodes of a Hongguo short drama. It outputs the total and released episode counts, completion status, first episode duration, and details for up to the first five episodes. Requests accept a series ID, a web URL, or an in-app share link.\n\n## Use cases\n\n- Track whether a drama series is completed or still airing.\n- Retrieve video item identifiers for the opening episodes of a drama.\n- Inspect the total episode count and first episode runtime for catalog profiling.\n- Resolve and verify series metadata from mobile app share links.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/episodes\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/detail?series_id=7703596559572667454\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The series to read: its series ID (a long digit string, the id on search and toplist rows), a site link such as https://hongguoduanju.com/detail?series_id=7713932101447322649 or https://hongguoduanju.com/player/7713932101447322649, or a share link from the app such as https://novelquickapp.com/s/<code>/, alone or inside the full share text. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"episodes\",\n  \"platform\": \"hongguo\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:40:08+00:00\",\n    \"episode_count\": 1000,\n    \"episodes\": [\n      {\n        \"index\": 1,\n        \"item_id\": \"v1_RkFJ7cllMOwtidYodqvp-3gAmY8\"\n      }\n    ],\n    \"first_episode_duration_sec\": 144.6,\n    \"is_finished\": true,\n    \"missing\": [\n      \"第 6 集起的视频 ID\"\n    ],\n    \"partial\": true,\n    \"platform\": \"hongguo\",\n    \"series_id\": \"7703596559572667454\",\n    \"title\": \"灵葫仙缘：凡夫问道\",\n    \"updated_episode_count\": 1000\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.series_id` | Unique numeric identifier of the drama series. |\n| `results.title` | Title of the short drama series. |\n| `results.episode_count` | Total planned number of episodes for the series. |\n| `results.updated_episode_count` | Number of episodes currently released. |\n| `results.is_finished` | Boolean indicating whether the series has finished airing. |\n| `results.first_episode_duration_sec` | Duration of the first episode measured in seconds. |\n| `results.episodes[].index` | Episode number within the series. |\n| `results.episodes[].item_id` | Identifier for the specific episode's video content. |\n| `results.partial` | Boolean flag indicating that only an initial subset of episodes is present. |\n| `results.missing[]` | Descriptions of attributes and episodes that are unavailable on the platform website. |\n\n## Notes\n\n- The url parameter accepts a numeric series ID, a web player or detail link, or an app share URL.\n- Only up to the first five episodes are returned, and the partial flag is always true.\n- Video identifiers past episode five, individual titles, and durations for subsequent episodes are not available.\n\n## Pricing\n\n$0.003583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/episodes",
+  "created_at": "2026-12-27T07:57:30.626Z"
+}

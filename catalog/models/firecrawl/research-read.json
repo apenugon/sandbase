@@ -1,0 +1,64 @@
+{
+  "name": "firecrawl/research-read",
+  "display_name": "Firecrawl Research Read",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Retrieve paper passages relevant to a question.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/research-read"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "paperId",
+      "query"
+    ],
+    "properties": {
+      "k": {
+        "type": "number",
+        "example": 4,
+        "description": "Maximum results to return."
+      },
+      "query": {
+        "type": "string",
+        "example": "multi-head attention",
+        "description": "Question or search phrase."
+      },
+      "paperId": {
+        "type": "string",
+        "example": "arxiv:1706.03762",
+        "description": "Indexed paperId returned by search. web: IDs cannot be inspected or read."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
+  },
+  "readme": "# Firecrawl Research Read API\n\nThis API retrieves full-text excerpts from an academic paper that match a specific question or search query, returning them inside an envelope containing paper metadata. It requires an indexed paper identifier and a query string, with an optional limit on the number of passages returned.\n\n## Use cases\n\n- Extracting specific methodologies or algorithm descriptions from a known research paper.\n- Retrieving factual quotes and evidence from a study to answer a user question.\n- Locating mentions of specific benchmark results or datasets within an arXiv article.\n- Supplying grounded source passages to generative language models for academic question answering.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/research-read\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"paperId\": \"arxiv:1706.03762\", \"query\": \"multi-head attention\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `paperId` | string | Yes | Indexed paperId returned by search. web: IDs cannot be inspected or read. |\n| `query` | string | Yes | Question or search phrase. |\n| `k` | number | No | Maximum results to return. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"fullText\": \"indexed\",\n  \"paper\": {\n    \"abstract\": \"The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best perfo...\",\n    \"authors\": \"Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin\",\n    \"categories\": [\n      \"cs.CL\"\n    ],\n    \"createdDate\": \"2017-06-12\",\n    \"ids\": {\n      \"arxiv\": [\n        \"1706.03762\"\n      ]\n    },\n    \"paperId\": \"8319239866974784291\",\n    \"title\": \"Attention Is All You Need\",\n    \"updateDate\": \"2023-08-03\"\n  },\n  \"paperId\": \"8319239866974784291\",\n  \"passages\": [\n    {\n      \"text\": \"Multi-head attention allows the model to jointly attend to information from different representation\\nsubspaces at different positions. With a single attentio...\"\n    }\n  ],\n  \"query\": \"multi-head attention\",\n  \"success\": true,\n  \"textOffset\": 0,\n  \"textSource\": \"arxiv\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `fullText` | Indicates the availability status of the document's full body text, such as \"indexed\". |\n| `paper.title` | The full title of the research paper. |\n| `paper.authors` | Comma-separated string listing the authors of the paper. |\n| `paper.abstract` | The summary abstract of the paper. |\n| `paper.categories[]` | Academic subject categories assigned to the publication, such as arXiv topic codes. |\n| `paper.createdDate` | The initial publication or submission date in YYYY-MM-DD format. |\n| `passages[].text` | An extracted snippet from the paper text identified as relevant to the query. |\n| `success` | Boolean flag indicating whether the request successfully resolved and returned data. |\n\n## Notes\n\n- Paper identifiers should be indexed IDs (such as \"arxiv:1706.03762\") typically retrieved from [firecrawl/research-search](/apis/firecrawl/research-search); IDs prefixed with \"web:\" cannot be read.\n- Use the optional \"k\" parameter to control the maximum number of relevant passages returned.\n- An empty \"passages\" array indicates that no content matched the query, not that the paper failed to index or load.\n- To view general paper details, references, and citations without running a passage search, use [firecrawl/research-inspect](/apis/firecrawl/research-inspect).\n- Data comes from Firecrawl Research and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/research-read",
+  "created_at": "2026-12-27T00:47:17.305Z"
+}

@@ -1,0 +1,127 @@
+{
+  "name": "alibaba-com/search",
+  "display_name": "Alibaba.com Product Search",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Search products on Alibaba.com using English keywords and optional attributes like price, minimum order quantity, or supplier verification. Returns 48 matching items per page with pricing tiers, supplier details, and product metrics.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of results: relevance (default) on every list that sorts; popular (sales in the last 180 days, highest first) on search and category_products; newest (latest posted first) on buying_requests."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "yoga mat",
+        "description": "Search words in English: a product word on search, a product word or company name on supplier_search, the first letters typed into the search box on search_suggest (leave it out for trending searches), a word to search one store on shop_products, and an optional filter on buying_requests."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Highest product price, in USD."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Lowest product price, in USD."
+      },
+      "has_sample": {
+        "type": "string",
+        "description": "Pass true to keep only products that offer samples."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A category ID, a digit string. On category_products and image_search, any category, such as the category_id on product rows. On top_suppliers, a leaf category (is_leaf on categories, or shop_rank_category_id on product_detail). On categories, the parent whose children you want (leave it out for top-level categories). On customizable_products and buying_requests, a top-level category, such as 36 or 39."
+      },
+      "has_promotion": {
+        "type": "string",
+        "description": "Pass true to keep only products on promotion; their rows carry the promotion price, discount and sale dates."
+      },
+      "is_guaranteed": {
+        "type": "string",
+        "description": "Pass true to keep only products with the on-time dispatch guarantee (Guaranteed)."
+      },
+      "shop_rating_min": {
+        "type": "string",
+        "description": "Keep sellers whose store rating out of 5 is at least this; the platform's steps on supplier_search are 4, 4.5 and 5."
+      },
+      "shop_is_verified": {
+        "type": "string",
+        "description": "Pass true to keep only Verified sellers (factory inspected)."
+      },
+      "delivery_days_max": {
+        "type": "integer",
+        "description": "Keep products that can arrive within this many days from today; the platform's steps are 18, 24 and 30, and smaller values often return nothing."
+      },
+      "shop_country_code": {
+        "type": "string",
+        "description": "Keep sellers in this country, as a two-letter code such as CN, US, IN or VN. Any two-letter ISO 3166-1 country code is accepted."
+      },
+      "shop_certification": {
+        "type": "string",
+        "description": "Keep sellers holding this management system certificate, such as ISO, BSCI, SEDEX or FSC."
+      },
+      "product_certification": {
+        "type": "string",
+        "description": "Keep products, or on supplier_search sellers, with this product certificate, such as CE, FCC, RoHS or UKCA."
+      },
+      "min_order_quantity_max": {
+        "type": "integer",
+        "description": "Keep products whose minimum order is at most this many units, such as 10 for small batches."
+      },
+      "min_order_quantity_min": {
+        "type": "integer",
+        "description": "Keep products whose minimum order is at least this many units."
+      },
+      "local_stock_country_code": {
+        "type": "string",
+        "description": "Keep products with local stock in this country, as a two-letter code. Countries with local stock: US, MX, DE, FR, ES, IT, PL, NL, HU. Other countries usually return an empty list."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002958)",
+    "formula_variables": [],
+    "reference_price": 0.002958,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002958
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Product Search API\n\nThis endpoint returns paginated wholesale listings matching an English keyword search on Alibaba.com. Each item provides unit prices, minimum order quantities, quantity pricing tiers, and seller credentials such as verification flags and ratings. Filter criteria allow narrowing by price bounds, supplier country, certifications, and delivery windows.\n\n## Use cases\n\n- Find wholesale suppliers that meet specific minimum order quantity thresholds.\n- Compare volume-based pricing tiers across multiple product manufacturers.\n- Screen potential suppliers by store rating, verification status, and factory certifications.\n- Monitor competitive product pricing and recent order volumes within specific categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"yoga mat\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words in English: a product word on search, a product word or company name on supplier_search, the first letters typed into the search box on search_suggest (leave it out for trending searches), a word to search one store on shop_products, and an optional filter on buying_requests. |\n| `category_id` | string | No | A category ID, a digit string. On category_products and image_search, any category, such as the category_id on product rows. On top_suppliers, a leaf category (is_leaf on categories, or shop_rank_category_id on product_detail). On categories, the parent whose children you want (leave it out for top-level categories). On customizable_products and buying_requests, a top-level category, such as 36 or 39. |\n| `delivery_days_max` | integer | No | Keep products that can arrive within this many days from today; the platform's steps are 18, 24 and 30, and smaller values often return nothing. |\n| `has_promotion` | string | No | Pass true to keep only products on promotion; their rows carry the promotion price, discount and sale dates. |\n| `has_sample` | string | No | Pass true to keep only products that offer samples. |\n| `is_guaranteed` | string | No | Pass true to keep only products with the on-time dispatch guarantee (Guaranteed). |\n| `local_stock_country_code` | string | No | Keep products with local stock in this country, as a two-letter code. Countries with local stock: US, MX, DE, FR, ES, IT, PL, NL, HU. Other countries usually return an empty list. |\n| `max_price` | string | No | Highest product price, in USD. |\n| `min_order_quantity_max` | integer | No | Keep products whose minimum order is at most this many units, such as 10 for small batches. |\n| `min_order_quantity_min` | integer | No | Keep products whose minimum order is at least this many units. |\n| `min_price` | string | No | Lowest product price, in USD. |\n| `page_token` | string | No | Page token for the paged lists. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. Pages hold 48 products on search and category_products, 20 on image_search, reviews, shop_reviews, supplier_search and buying_requests, and 16 on shop_products. |\n| `product_certification` | string | No | Keep products, or on supplier_search sellers, with this product certificate, such as CE, FCC, RoHS or UKCA. |\n| `shop_certification` | string | No | Keep sellers holding this management system certificate, such as ISO, BSCI, SEDEX or FSC. |\n| `shop_country_code` | string | No | Keep sellers in this country, as a two-letter code such as CN, US, IN or VN. Any two-letter ISO 3166-1 country code is accepted. |\n| `shop_is_verified` | string | No | Pass true to keep only Verified sellers (factory inspected). |\n| `shop_rating_min` | string | No | Keep sellers whose store rating out of 5 is at least this; the platform's steps on supplier_search are 4, 4.5 and 5. |\n| `sort` | string | No | Order of results: relevance (default) on every list that sorts; popular (sales in the last 180 days, highest first) on search and category_products; newest (latest posted first) on buying_requests. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 48,\n  \"next_page_token\": \"pt1.2ghfffRvye49lgUi5nePk09bUi9mVI-ivRg39ZGR7ovLVM0GBO3JsRKF9UcpTM71mka8BYHB4GSg4LIji9DArXjHrXdzmG8vgMiwZdYpuK6KUbpWwb8d5XmkuZ3mgMt9wF8aMTtcWa_EouIbJx4SBZMnr...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"category_id\": \"201273273\",\n      \"category_name\": \"Yoga Mats\",\n      \"certification_names\": [],\n      \"collected_at\": \"2026-12-27T09:01:57+00:00\",\n      \"company_id\": \"282993354\",\n      \"currency\": \"USD\",\n      \"id\": \"1601617846699\",\n      \"image_urls\": [\n        \"https://s.alicdn.com/@sc04/kf/H9783cf64e5af453f8bc3c3925cfb28f3I.jpg\"\n      ],\n      \"is_guaranteed\": false,\n      \"is_sponsored\": true,\n      \"main_video_id\": \"6000314874420\",\n      \"min_order_quantity\": 300,\n      \"min_order_quantity_label\": \"300 pieces\",\n      \"platform\": \"alibaba_intl\",\n      \"price\": 2.65,\n      \"price_label\": \"$2.65-2.90\",\n      \"price_max\": 2.9,\n      \"price_min\": 2.65,\n      \"price_tiers\": [\n        {\n          \"max_quantity\": 499,\n          \"min_quantity\": 300,\n          \"price\": 2.9,\n          \"price_label\": \"$2.90\"\n        }\n      ],\n      \"rank\": 1,\n      \"sales_count\": 2,\n      \"sales_count_label\": \"2 sold\",\n      \"seller_id\": \"2217022117188\",\n      \"shop_country_code\": \"CN\",\n      \"shop_employee_count\": 10,\n      \"shop_half_year_order_count\": 81,\n      \"shop_half_year_sales_amount_label\": \"220,000+\",\n      \"shop_id\": \"shengdeproduct\",\n      \"shop_inspection_company\": \"SGS\",\n      \"shop_is_gold_supplier\": true,\n      \"shop_is_verified\": true,\n      \"shop_join_years\": 4,\n      \"shop_main_products\": [\n        \"Yoga Mat\"\n      ],\n      \"shop_name\": \"Fuqing Shengde Ruibo Technology Co., Ltd.\",\n      \"shop_rating\": 4.6,\n      \"shop_response_rate\": 97.5,\n      \"shop_review_count\": 11,\n      \"shop_url\": \"https://shengdeproduct.en.alibaba.com/\",\n      \"title\": \"SHENGDE Wholesale High Quality Eco Friendly Foldable Kids Non Slip Double Sided Travel Fitness Workouts Trendy TPE Yoga Mat\",\n      \"unit\": \"piece\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique numeric identifier for the product listing. |\n| `results[].title` | The full product title as listed by the supplier. |\n| `results[].price_min` | The lowest available unit price in USD. |\n| `results[].price_max` | The highest available unit price in USD across quantity tiers. |\n| `results[].price_tiers[]` | The list of quantity breaks and their associated unit prices. |\n| `results[].min_order_quantity` | The smallest number of units required for an order. |\n| `results[].sales_count` | The number of units sold over the trackable period. |\n| `results[].shop_name` | The registered corporate name of the seller's storefront. |\n| `results[].shop_is_verified` | Indicates whether the seller has passed on-site factory inspection. |\n| `next_page_token` | The cursor token needed to fetch the subsequent page of search results. |\n\n## Notes\n\n- Responses contain 48 product records per page.\n- Pass the next_page_token value into the page_token parameter with unchanged filters to access the next page of results.\n- Delivery day filtering works on platform steps of 18, 24, and 30 days; lower numbers often yield no results.\n- Country filters use standard two-letter ISO 3166-1 codes such as CN, US, or VN.\n\n## Pricing\n\n$0.002958 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/search",
+  "created_at": "2026-12-27T08:40:48.931Z"
+}

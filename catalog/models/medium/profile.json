@@ -1,0 +1,59 @@
+{
+  "name": "medium/profile",
+  "display_name": "Medium Author Profile",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "Look up public profile details for a Medium user using their username or profile link.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "medium",
+        "description": "A Medium username such as medium, with or without @, or a profile link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002374)",
+    "formula_variables": [],
+    "reference_price": 0.002374,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002374
+      }
+    ]
+  },
+  "readme": "# Medium Author Profile API\n\nThis endpoint returns public account metadata for a specific Medium author. It requires a username or full profile URL to retrieve profile details, including follower counts, bio text, and partner program status.\n\n## Use cases\n\n- Analyze follower counts and following activity for specific authors.\n- Verify whether an author participates in the Medium Partner Program.\n- Extract author bios and linked Twitter handles for creator databases.\n- Display author avatars and profile links within external content aggregators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"medium\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Medium username such as medium, with or without @, or a profile link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"medium\",\n  \"results\": {\n    \"avatar_url\": \"https://miro.medium.com/v2/resize:fit:1200/1*8E6Laeaz-zMfU_rkpZUyKw.png\",\n    \"bio\": \"Everyone’s stories and ideas\",\n    \"display_name\": \"Medium\",\n    \"follower_count\": 1527006,\n    \"following_count\": 3,\n    \"id\": \"504c7870fdb6\",\n    \"is_partner\": true,\n    \"platform\": \"medium\",\n    \"twitter_username\": \"Medium\",\n    \"url\": \"https://medium.com/@Medium\",\n    \"username\": \"Medium\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique alphanumeric identifier for the Medium user account. |\n| `results.username` | Account handle on Medium. |\n| `results.display_name` | Public name displayed on the author profile. |\n| `results.bio` | Profile description or biography. |\n| `results.avatar_url` | Direct link to the author profile image. |\n| `results.follower_count` | Total number of accounts following this author. |\n| `results.following_count` | Total number of accounts this author follows. |\n| `results.is_partner` | Boolean indicator showing if the account is in the Medium Partner Program. |\n| `results.twitter_username` | Connected Twitter handle associated with the account. |\n| `results.url` | Direct web address for the Medium profile. |\n\n## Notes\n\n- Accepts handles with or without the leading '@' symbol, or complete profile links.\n- Returns profile data for one author per request with no pagination.\n- Twitter username may be absent if the user has not linked an account.\n\n## Pricing\n\n$0.002374 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/profile",
+  "created_at": "2026-12-27T08:14:51.523Z"
+}

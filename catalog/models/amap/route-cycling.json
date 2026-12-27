@@ -1,0 +1,64 @@
+{
+  "name": "amap/route-cycling",
+  "display_name": "AMap Route Cycling",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Bicycle or e-bike routing inside mainland China.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/route-cycling"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "destination",
+      "origin"
+    ],
+    "properties": {
+      "origin": {
+        "type": "string",
+        "example": "116.397428,39.90923",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      },
+      "electric": {
+        "type": "boolean",
+        "example": false,
+        "description": "true plans for an electric bike (rideType=1) instead of a bicycle (rideType=0)."
+      },
+      "destination": {
+        "type": "string",
+        "example": "116.481488,39.990464",
+        "description": "GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap Route Cycling API\n\nThis API calculates cycling and electric bike routes between two points in mainland China. It requires origin and destination coordinates in the GCJ-02 datum, with an optional flag to switch from standard bicycle to electric bike routing. The response includes route candidates with total distances, travel durations, and turn-by-turn navigation steps.\n\n## Use cases\n\n- Calculating bike courier delivery times and travel distances across urban areas.\n- Displaying turn-by-turn navigation overlays for micromobility and bike-share applications.\n- Estimating battery usage and route duration for electric bikes on city roads.\n- Evaluating non-motorized transport accessibility between specific origin and destination coordinates.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/route-cycling\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"destination\": \"116.481488,39.990464\", \"origin\": \"116.397428,39.90923\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `destination` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n| `electric` | boolean | No | true plans for an electric bike (rideType=1) instead of a bicycle (rideType=0). |\n| `origin` | string | Yes | GCJ-02 coordinate as `longitude,latitude` (the datum AMap uses; not WGS-84), e.g. `116.397428,39.90923`. Pattern: ^-?[0-9]{1,3}(\\.[0-9]+)?,-?[0-9]{1,2}(\\.[0-9]+)?$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 2,\n  \"destination\": \"116.481488,39.990464\",\n  \"electric\": false,\n  \"mode\": \"cycling\",\n  \"observed_at_ms\": 1798333240551,\n  \"origin\": \"116.397428,39.90923\",\n  \"routes\": [\n    {\n      \"distance_m\": 14222,\n      \"duration_s\": 5162,\n      \"steps\": [\n        {\n          \"action\": \"向左前方行驶\",\n          \"assistant_action\": null,\n          \"distance_m\": 215,\n          \"duration_s\": 78,\n          \"instruction\": \"向东骑行215米向左前方行驶\",\n          \"orientation\": \"东\",\n          \"polyline\": \"116.398641,39.90947;116.398746,39.909397;116.398811,39.909249;116.398832,39.909188;116.398832,39.909188;116.398859,39.90911;116.398928,39.909054;116.399054,3...\",\n          \"road_name\": null\n        }\n      ]\n    }\n  ],\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/getRideRoutePlan?fromX=116.397428&fromY=39.90923&toX=116.481488&toY=39.990464&rideType=0\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of alternative route options returned in the routes array. |\n| `electric` | Boolean flag indicating whether the plan was calculated for an electric bike (true) or a standard bicycle (false). |\n| `routes[].distance_m` | Total travel distance for the route option, in meters. |\n| `routes[].duration_s` | Estimated travel time for the route option, in seconds. |\n| `routes[].steps[].action` | Maneuver action required at the step, such as turning direction. |\n| `routes[].steps[].distance_m` | Distance covered by the individual step, in meters. |\n| `routes[].steps[].duration_s` | Estimated travel duration for the individual step, in seconds. |\n| `routes[].steps[].instruction` | Natural-language navigation guidance text for the step. |\n| `routes[].steps[].polyline` | Semicolon-delimited list of GCJ-02 longitude,latitude coordinate pairs mapping the step geometry. |\n\n## Notes\n\n- Coordinates for origin and destination must be formatted as longitude,latitude strings using the GCJ-02 coordinate reference system rather than WGS-84.\n- Set the electric parameter to true to adjust routing assumptions and speeds for e-bikes instead of traditional pedal bicycles.\n- For pedestrian navigation or vehicular paths instead of cycling, consider [amap/route-walking](/apis/amap/route-walking) or [amap/route-driving](/apis/amap/route-driving).\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/route-cycling",
+  "created_at": "2026-12-27T00:42:16.993Z"
+}

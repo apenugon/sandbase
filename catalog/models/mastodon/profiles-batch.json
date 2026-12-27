@@ -1,0 +1,67 @@
+{
+  "name": "mastodon/profiles-batch",
+  "display_name": "Mastodon Bulk Profiles by ID",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Look up full profile details for up to 20 accounts on a given Mastodon server using their account IDs.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/profiles-batch"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "account_ids"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Mastodon server the account IDs belong to, such as mastodon.social (default). IDs differ between servers."
+      },
+      "account_ids": {
+        "type": "string",
+        "example": "1,13179",
+        "description": "1 to 20 numeric account IDs, as an array or separated by commas; followers and search rows return them as id."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005021)",
+    "formula_variables": [],
+    "reference_price": 0.005021,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005021
+      }
+    ]
+  },
+  "readme": "# Mastodon Bulk Profiles by ID API\n\nThis endpoint retrieves account details, follower totals, activity timestamps, and custom profile fields for multiple accounts in one request. It requires a list of numeric account IDs and accepts an optional instance domain name.\n\n## Use cases\n\n- Retrieve profile summaries and follower numbers for user IDs returned by search or follower endpoints.\n- Verify custom link fields and external URLs listed on multiple accounts.\n- Inspect recent activity dates and post volumes across a batch of community profiles.\n- Gather avatar and banner image links to render member lists in an application.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/profiles-batch\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"account_ids\": \"1,13179\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `account_ids` | string | Yes | 1 to 20 numeric account IDs, as an array or separated by commas; followers and search rows return them as id. |\n| `instance` | string | No | Mastodon server the account IDs belong to, such as mastodon.social (default). IDs differ between servers. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profiles_batch\",\n  \"count\": 2,\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://files.mastodon.social/accounts/avatars/000/000/001/original/6b2384b33799a0dd.png\",\n      \"banner_url\": \"https://files.mastodon.social/accounts/headers/000/000/001/original/d13e4417706a5fec.jpg\",\n      \"bio\": \"Executive Strategy & Product Advisor of @Mastodon. Film photography, prog metal, Dota 2. Likes all things analog. Luddite.\",\n      \"created_at\": \"2016-03-16T00:00:00+00:00\",\n      \"display_name\": \"Eugen Rochko\",\n      \"follower_count\": 382476,\n      \"following_count\": 771,\n      \"handle\": \"@Gargron@mastodon.social\",\n      \"id\": \"1\",\n      \"instance\": \"mastodon.social\",\n      \"is_bot\": false,\n      \"is_discoverable\": true,\n      \"is_locked\": false,\n      \"last_post_at\": \"2026-12-27T00:00:00+00:00\",\n      \"platform\": \"mastodon\",\n      \"post_count\": 83183,\n      \"profile_fields\": [\n        {\n          \"name\": \"GitHub\",\n          \"value\": \"https://github.com/Gargron\",\n          \"verified_at\": \"2023-02-07T23:24:40+00:00\"\n        }\n      ],\n      \"url\": \"https://mastodon.social/@Gargron\",\n      \"username\": \"Gargron\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The numeric identifier assigned to the account on the target server. |\n| `results[].handle` | The full user handle including the username and server domain. |\n| `results[].bio` | The profile biography or self-description text. |\n| `results[].follower_count` | The total number of followers for the account. |\n| `results[].following_count` | The total number of accounts followed by this user. |\n| `results[].post_count` | The total number of posts made by the account. |\n| `results[].last_post_at` | The ISO 8601 timestamp of the user's most recent post. |\n| `results[].profile_fields[].name` | The label of a custom profile metadata field. |\n| `results[].profile_fields[].value` | The value or link of a custom profile metadata field. |\n\n## Notes\n\n- Provide between 1 and 20 numeric account IDs as a comma-separated string or array.\n- Account IDs are local to each server; provide the matching instance parameter if the accounts are not on mastodon.social.\n- The limit parameter caps the number of records returned in the response array.\n\n## Pricing\n\n$0.005021 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/profiles-batch",
+  "created_at": "2026-12-27T08:57:26.151Z"
+}

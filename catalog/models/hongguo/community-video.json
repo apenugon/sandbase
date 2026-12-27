@@ -1,0 +1,59 @@
+{
+  "name": "hongguo/community-video",
+  "display_name": "Hongguo Short Drama Fan Video Details",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Look up metadata and metrics for a single Hongguo fan-made video using its ID or community web link.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/community-video"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/community/pugc/7695342755081374745",
+        "description": "The fan-made video to read: its ID (the id on community_videos rows) or a community link such as https://hongguoduanju.com/community/pugc/7696732123104824382. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Fan Video Details API\n\nRetrieve detailed information for a single Hongguo community video, including its title, duration, like count, and author profile. The endpoint also reports the associated short drama series along with their episode counts and hotness scores. Input requires a numeric video ID or a direct community video URL.\n\n## Use cases\n\n- Track engagement metrics such as likes and bookmarks for user-generated drama clips.\n- Identify which official drama series are featured in community video highlights.\n- Monitor video lengths and posting activity for specific fan content creators.\n- Map community video identifiers to official drama IDs and popularity scores.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/community-video\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/community/pugc/7695342755081374745\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The fan-made video to read: its ID (the id on community_videos rows) or a community link such as https://hongguoduanju.com/community/pugc/7696732123104824382. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"community_video\",\n  \"platform\": \"hongguo\",\n  \"results\": {\n    \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/tos-cn-i-1yzifmftcy/12fcd478a47544dbb8c1a105acdbb2ed~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800902...\",\n    \"author_id\": \"200549564161556\",\n    \"author_name\": \"用户20054956\",\n    \"bookmark_count\": 352,\n    \"collected_at\": \"2026-12-27T08:40:24+00:00\",\n    \"duration_sec\": 158.8,\n    \"duration_seconds\": 158.8,\n    \"id\": \"7695342755081374745\",\n    \"like_count\": 189,\n    \"platform\": \"hongguo\",\n    \"series\": [\n      {\n        \"cover_url\": \"https://p6-novel.byteimg.com/novel-pic/8fea68839892c6c274c91cc22ec5439b~tplv-shrink:640:0.image\",\n        \"episode_count\": 97,\n        \"hot_score\": 43558123,\n        \"id\": \"7694713708240440345\",\n        \"title\": \"我本四十岁，再回金融圈\",\n        \"url\": \"https://hongguoduanju.com/detail?series_id=7694713708240440345\"\n      }\n    ],\n    \"thumbnail_url\": \"https://p3-novel.byteimg.com/novel-pic/p2o131a8ab0b47147023f9dbcf10c51f5a2~tplv-shrink:640:0.image\",\n    \"title\": \"绝不交出陆家！《我本四十岁，再回金融圈》\",\n    \"type\": \"video\",\n    \"url\": \"https://hongguoduanju.com/community/pugc/7695342755081374745\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique identifier of the community video. |\n| `results.title` | Full title of the fan-made video. |\n| `results.duration_sec` | Total duration of the video in seconds. |\n| `results.like_count` | Number of likes received by the video. |\n| `results.bookmark_count` | Number of times users saved or bookmarked the video. |\n| `results.author_name` | Display name of the video creator. |\n| `results.series[].id` | Unique identifier of the referenced short drama series. |\n| `results.series[].title` | Title of the referenced short drama series. |\n| `results.series[].hot_score` | Popularity metric score for the referenced drama series. |\n\n## Notes\n\n- Accepts either a raw video ID or a full URL formatted as https://hongguoduanju.com/community/pugc/<id>.\n- View counts and comment counts are excluded from this response.\n- Requests using unrecognized URL patterns or invalid video IDs are rejected.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/community-video",
+  "created_at": "2026-12-27T07:57:22.958Z"
+}

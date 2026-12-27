@@ -1,0 +1,62 @@
+{
+  "name": "wildberries/questions",
+  "display_name": "Wildberries Product Questions",
+  "type": "api",
+  "vendor": "Wildberries",
+  "vendor_slug": "wildberries",
+  "description": "List customer questions and seller answers for a specific Wildberries item using its product ID or URL.",
+  "tags": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wildberries/questions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "product_id": {
+        "type": "string",
+        "description": "Product number, such as 146972802, or the product's wildberries.ru link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007249)",
+    "formula_variables": [],
+    "reference_price": 0.007249,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007249
+      }
+    ]
+  },
+  "readme": "# Wildberries Product Questions API\n\nRetrieve buyer questions and corresponding seller replies for a single Wildberries listing. Supply a product ID number or a direct Wildberries product page URL. Responses return up to 20 records per call, with support for pagination to access older questions.\n\n## Use cases\n\n- Analyze recurring customer inquiries to identify missing product specifications on listing descriptions.\n- Monitor seller response times and support quality across competing merchandise.\n- Identify common product sizing or compatibility concerns raised by shoppers.\n- Track restock queries to estimate unmet consumer demand for out-of-stock items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wildberries/questions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"146972802\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Product number, such as 146972802, or the product's wildberries.ru link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"questions\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.qDwCkHIgtssJWlJZO_H5IgOkfHbLPhwBZq2JOG48bbxE0truk0kNLBih_ngSV1OqfLe_Ox6scLqhwYjmvMziZRLqmh2ogcY8IBVAjWNtwWSLY4jramA-N_WnTYu1hDGwhcnzEkwwOk-ut2swSRG8g8wCA...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"wildberries\",\n  \"results\": [\n    {\n      \"answer_text\": \"Добрый день, данной модели больше не будет.\",\n      \"answered_at\": \"2025-08-13T14:15:38.531381+00:00\",\n      \"author_name\": \"Наталья\",\n      \"platform\": \"wildberries\",\n      \"posted_at\": \"2025-07-13T14:49:57.760029+00:00\",\n      \"product_id\": \"67508839\",\n      \"question_id\": \"UqRDBJgB9r9Nr8y2oT8e\",\n      \"text\": \"сколько вы ещё будете обещать поставку данной модели?\",\n      \"total_count\": 771\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of question records included in the current page. |\n| `next_page_token` | Token to pass in the subsequent request to fetch the next page of results. |\n| `pagination.has_more` | Flag indicating whether more pages of questions are available. |\n| `pagination.page` | Sequential index of the current results page. |\n| `results[].question_id` | Unique alphanumeric identifier for the question. |\n| `results[].text` | Text content of the question asked by the customer. |\n| `results[].author_name` | Name of the customer who posted the question. |\n| `results[].posted_at` | Timestamp when the question was originally submitted. |\n| `results[].answer_text` | Text of the seller's reply to the question. |\n| `results[].answered_at` | Timestamp when the seller replied to the question. |\n\n## Notes\n\n- Provide either a numeric product ID or a full wildberries.ru product URL in the request.\n- Each page delivers 20 items, with a maximum depth of 500 questions per listing.\n- Leave page_token empty for the initial request, then pass next_page_token exactly as received for successive requests.\n\n## Pricing\n\n$0.007249 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wildberries/questions",
+  "created_at": "2026-12-27T08:19:59.603Z"
+}

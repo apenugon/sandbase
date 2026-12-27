@@ -55,13 +55,15 @@ Capabilities: `chat`, `reasoning`, `structured_output`, `function_calling`
 
 DeepSeek V4 Flash 0731 is the official release of DeepSeek V4 Flash, published on July 31, 2026 with the same architecture and size as the April preview, which DeepSeek says "was only re-post-trained." DeepSeek reports that it "outperforms DeepSeek-V4-Pro (Preview) on benchmarks listed below despite its far smaller activated parameter count." The open-weight checkpoint also carries a DSpark speculative decoding module.
 
+> **Served by DeepSeek V4.1 Flash.** DeepSeek has retired this model on its own API and serves requests for it with DeepSeek V4.1 Flash. SandBase does the same: requests to `deepseek/deepseek-v4-flash-0731` are answered by DeepSeek V4.1 Flash and billed at the same price as before. For new integrations, use `deepseek/deepseek-v4.1-flash` directly.
+
 ### Model specs
 
 | Spec | Value |
 |---|---|
 | Developer | DeepSeek |
 | Released | July 31, 2026 |
-| Status | Retired on DeepSeek's API on September 10, 2026; `deepseek-v4-flash` temporarily routes to V4.1 Flash |
+| Status | Retired on DeepSeek's API on September 10, 2026; `deepseek-v4-flash` temporarily routes to V4.1 Flash; on SandBase this model is also served by DeepSeek V4.1 Flash |
 | Parameters / architecture | Same mixture-of-experts architecture as the V4 Flash preview (284B total, 13B active), re-post-trained, with a DSpark speculative decoding module in the checkpoint |
 | Input | Text |
 | Output | Text |
@@ -82,7 +84,7 @@ These points come from the DeepSeek-V4-Flash-0731 model card and DeepSeek's chan
 
 ### When to use it
 
-- Coding agents and tool-calling workflows that should stay on the July 2026 V4 Flash weights.
+- Existing integrations pinned to `deepseek/deepseek-v4-flash-0731`. The July 2026 V4 Flash weights are no longer served; requests run on DeepSeek V4.1 Flash.
 - Cost-sensitive agent work where V4 Pro Preview would otherwise be the choice.
 - For new work, DeepSeek's current Flash model is V4.1 Flash.
 

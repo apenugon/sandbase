@@ -1,0 +1,68 @@
+{
+  "name": "naver/blog-list-blog-posts",
+  "display_name": "Naver Blog List Blog Posts",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "You have a blog_id and want its recent posts or a category's posts.",
+  "tags": [
+    "api",
+    "naver",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/blog-list-blog-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "blog_id"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "blog_id": {
+        "type": "string",
+        "example": "just_do_it2023",
+        "description": "Pattern: ^[A-Za-z0-9_.-]{1,64}$."
+      },
+      "item_count": {
+        "type": "number",
+        "example": 24,
+        "description": "Item count."
+      },
+      "category_no": {
+        "type": "number",
+        "example": 0,
+        "description": "Category number from get_blog; 0 = all posts."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Naver Blog List Blog Posts API\n\nThis API returns a paginated list of public posts for a specified Naver blog, sorted newest first. It requires a valid blog ID and supports optional filtering by category number as well as page controls. Each entry provides high-level post metadata, excerpts, thumbnail links, and engagement counts.\n\n## Use cases\n\n- Collecting a feed of recent posts published by a target Naver blogger.\n- Obtaining log numbers to look up full post contents with other endpoints.\n- Filtering and archiving posts published under a specific blog category.\n- Monitoring post engagement metrics such as comment, sympathy, and share counts over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/blog-list-blog-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"blog_id\": \"just_do_it2023\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `blog_id` | string | Yes | Pattern: ^[A-Za-z0-9_.-]{1,64}$. |\n| `category_no` | number | No | Category number from get_blog; 0 = all posts. |\n| `item_count` | number | No | Item count. |\n| `page` | number | No | Page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"blog_id\": \"just_do_it2023\",\n  \"category_name\": \"전체글\",\n  \"category_no\": 0,\n  \"item_count\": 24,\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333131037,\n  \"page\": 1,\n  \"posts\": [\n    {\n      \"blog_no\": 27253103,\n      \"category_name\": \"영화이야기\",\n      \"category_no\": 3,\n      \"comment_count\": 21,\n      \"has_product\": false,\n      \"is_market_post\": false,\n      \"log_no\": \"224531351808\",\n      \"published_at\": \"2026-12-26T03:43:42.682Z\",\n      \"published_at_ms\": 1798256622682,\n      \"share_count\": 1,\n      \"snippet\": \"감독 데이비드 핀처 각본 쿠엔틴 타란티노 출연 브래드 피트, 엘리자베스 데비키, 스콧 칸, 칼라 구기노, 야히아 압둘마틴 2세 장르 범죄, 액션, 드라마, 코미디 러닝타임 143분 등급 청소년 관람불가 개봉 2026.12.09. (IMAX 한정 개봉) 공개 2026.12.23. 유...\",\n      \"sympathy_count\": 46,\n      \"thumbnail_count\": 32,\n      \"thumbnail_url\": \"https://mblogthumb-phinf.pstatic.net/MjAyNjEyMjVfMTc4/MDAxNzk4MTMwMDM5ODE5.r9r8cSpPiUxlDaKNYJjG9tF7kGUj-wWxvWW-kZPBEyog.l0h7J5iX_1FoyrZg49KXVQRIPqxvOy03uwR6o...\",\n      \"title\": \"영화 <클리프 부스의 더 뻔뻔한 모험> 줄거리 결말 쿠키 해석 평점, 뻔뻔하지만 든든한 할리우드의 수호자\",\n      \"url\": \"https://blog.naver.com/just_do_it2023/224531351808\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page` | The index of the subsequent page of posts, or null if no further pages exist. |\n| `posts[].log_no` | Unique post identifier represented as a numeric string, used to fetch full post details. |\n| `posts[].title` | Headline title of the post. |\n| `posts[].snippet` | Text excerpt taken from the beginning of the post. |\n| `posts[].published_at` | Publication timestamp in ISO 8601 UTC format. |\n| `posts[].comment_count` | Total count of public comments submitted on the post. |\n| `posts[].sympathy_count` | Total count of sympathy reactions (likes) on the post. |\n| `posts[].share_count` | Total number of times the post has been shared. |\n| `posts[].category_no` | Numeric ID of the specific blog category where the post is filed. |\n| `posts[].url` | Canonical web URL pointing directly to the public post. |\n\n## Notes\n\n- The blog_id parameter must be an alphanumeric string (including underscores, dots, or hyphens) between 1 and 64 characters.\n- Set category_no to 0 to return posts from all categories, or retrieve specific category IDs using [naver/blog-get-blog](/apis/naver/blog-get-blog).\n- Pagination is handled via page and item_count, with next_page reflecting the next available batch.\n- Pass the posts[].log_no value into [naver/blog-get-post](/apis/naver/blog-get-post) to fetch the complete article body.\n- Data comes from Naver Blog and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/blog-list-blog-posts",
+  "created_at": "2026-12-27T00:52:19.186Z"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "weidian/reviews",
+  "display_name": "Weidian Product Reviews",
+  "type": "api",
+  "vendor": "Weidian",
+  "vendor_slug": "weidian",
+  "description": "List customer reviews for a specific Weidian item using its product ID or product URL. Returns review text, star ratings, user photos, buyer details, and chosen item variants.",
+  "tags": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "weidian",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/weidian/reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "item_id"
+    ],
+    "properties": {
+      "item_id": {
+        "type": "string",
+        "description": "Product number, such as 2586205997, or the product's weidian.com link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      },
+      "review_type": {
+        "type": "string",
+        "description": "Which reviews: all (default), positive, neutral, negative, with_image or follow_up (added later by the buyer)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.029646)",
+    "formula_variables": [],
+    "reference_price": 0.029646,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.029646
+      }
+    ]
+  },
+  "readme": "# Weidian Product Reviews API\n\nThis endpoint retrieves buyer reviews for a single product listed on Weidian. It requires an item ID or product link, with optional filters for review sentiments, photo attachments, or follow-up feedback. Results return up to 20 reviews per page alongside pagination tokens for subsequent calls.\n\n## Use cases\n\n- Monitor customer satisfaction and feedback trends for competitors on Weidian.\n- Extract user images to inspect actual product quality and packaging.\n- Analyze negative or neutral feedback to identify recurring product defects.\n- Track customer sentiment across specific product variants and options.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/weidian/reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"item_id\": \"2586205997\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `item_id` | string | Yes | Product number, such as 2586205997, or the product's weidian.com link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `review_type` | string | No | Which reviews: all (default), positive, neutral, negative, with_image or follow_up (added later by the buyer). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.c0pUQ5wxax5VQAfwt8wKtChTua90S6pbeAi0XVdSNEQwTOVBq9w6gXeLB6kA4X3LIgY2v3xg_ri2G4goqL58M47s1hEcpV2Qb1GFaNHPMJu-YxR_E6rBgG2F29aOzyc-kfPYSLS2EuKci2SogTOBlEwUe...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"weidian\",\n  \"results\": [\n    {\n      \"author_level\": 1,\n      \"author_name\": \"微店用户\",\n      \"collected_at\": \"2026-12-27T16:47:06+08:00\",\n      \"image_urls\": [],\n      \"item_id\": \"2586205997\",\n      \"platform\": \"weidian\",\n      \"posted_at\": \"2026-11-24T16:37:00+08:00\",\n      \"rank\": 1,\n      \"rating\": 5,\n      \"rating_scale\": 5,\n      \"review_id\": \"6845009537\",\n      \"sku_text\": \"提装（一提三包）\",\n      \"text\": \"多次回购了，加厚的就是舒服。\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].review_id` | Unique identifier for the customer review. |\n| `results[].author_name` | Display name of the user who submitted the review. |\n| `results[].author_level` | Account level of the reviewer. |\n| `results[].rating` | Numeric rating score given by the buyer. |\n| `results[].text` | Comment text provided by the buyer. |\n| `results[].sku_text` | Description of the specific product option chosen by the buyer. |\n| `results[].image_urls[]` | Direct URLs to buyer-uploaded photos attached to the review. |\n| `results[].posted_at` | Timestamp indicating when the review was submitted. |\n| `next_page_token` | Pagination token required to fetch the next set of reviews. |\n| `pagination.has_more` | Boolean flag indicating whether more review pages are available. |\n\n## Notes\n\n- Accepts either a numerical product ID string or a full weidian.com product URL in the item_id parameter.\n- Omit page_token for the first request, then pass the returned next_page_token to fetch each following page.\n- Filter results using review_type with all, positive, neutral, negative, with_image, or follow_up.\n- Responses return up to 20 reviews per request, and the final page contains no next_page_token.\n\n## Pricing\n\n$0.029646 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/weidian/reviews",
+  "created_at": "2026-12-27T08:17:52.668Z"
+}

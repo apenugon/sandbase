@@ -1,0 +1,90 @@
+{
+  "name": "netease-music/comments",
+  "display_name": "NetEase Cloud Music Song Comments",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List comments, likes, and user details for any NetEase Cloud Music track using its song ID or URL.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "song_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sorts track comments for the comments action. Supported values are hot (default), recommend, and time. Compatibility aliases latest and new map to time sorting. The value newest is unsupported and falls back to hot. Pinned top comments may still appear in results regardless of sort selection."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "maximum": 1000,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 1000 (default 50). Billed per block of 50 rows."
+      },
+      "song_id": {
+        "type": "string",
+        "example": "186016",
+        "description": "Specifies the NetEase Cloud Music track ID for the comments action. Accepts either a numeric song ID or a URL containing song?id= or /song/ID. A playlist ID cannot be substituted for a song ID."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001 * Math.ceil(Math.min(1000.0, Math.max(1.0, (params.limit ?? 50) * 1.0)) / 50.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 50
+        },
+        "usd": 0.001
+      },
+      {
+        "params": {
+          "limit": 1000
+        },
+        "usd": 0.02
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Song Comments API\n\nThis endpoint returns comments, like counts, and author profile details for a specific track on NetEase Cloud Music. It requires a song ID or track URL, with optional sorting by popularity, recommendations, or chronological order. Each result item includes comment text, post timestamps, and reply statistics.\n\n## Use cases\n\n- Analyze listener sentiment and audience feedback on specific music tracks.\n- Extract top-liked community comments for music reviews and content curation.\n- Monitor audience engagement trends across old and recent song releases.\n- Archive user discussions and listener reactions for music catalog analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"song_id\": \"186016\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `song_id` | string | Yes | Specifies the NetEase Cloud Music track ID for the comments action. Accepts either a numeric song ID or a URL containing song?id= or /song/ID. A playlist ID cannot be substituted for a song ID. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `sort` | string | No | Sorts track comments for the comments action. Supported values are hot (default), recommend, and time. Compatibility aliases latest and new map to time sorting. The value newest is unsupported and falls back to hot. Pinned top comments may still appear in results regardless of sort selection. |\n| `limit` | integer | No | Rows to return, 1 to 1000 (default 50). Billed per block of 50 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.A9fg6eghht4rdip2HWxuLWNMZb9A0hW5M8TtrDduCavn2rtObIlkwmKeZUZh1atQEZ8Mhxwxa_wzyvrBcAgWyHVn51Ai68h1Gz2Rz4HBLcqxsXQKVaatI46Bfi4lYGUUMn-qwKNHWLV-SmJbIov7QuqaR...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"http://p1.music.126.net/FwTFLzZFZOZO5WFL6-JRBg==/2755376139227068.jpg\",\n      \"author_name\": \"蛋蛋是圆D\",\n      \"id\": \"4956438\",\n      \"is_hot\": true,\n      \"is_reply\": false,\n      \"like_count\": 823335,\n      \"platform\": \"netease_music\",\n      \"posted_at\": \"2014-10-17T07:22:54.252000+00:00\",\n      \"reply_count\": 14,\n      \"song_id\": \"186016\",\n      \"song_name\": \"晴天（Sunny Day）\",\n      \"text\": \"高一听的，那时候遇到了孩儿他妈，然后就这么幸福下来了\",\n      \"url\": \"https://music.163.com/song?id=186016\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the comment. |\n| `results[].author_name` | Username of the person who posted the comment. |\n| `results[].author_avatar_url` | URL pointing to the author's profile image. |\n| `results[].text` | Body text of the comment. |\n| `results[].like_count` | Total number of likes received by the comment. |\n| `results[].reply_count` | Total count of replies submitted under this comment. |\n| `results[].is_hot` | Boolean flag indicating whether the comment is classified as a top trending comment. |\n| `results[].posted_at` | Timestamp indicating when the comment was submitted. |\n| `results[].song_name` | Name of the song the comment belongs to. |\n| `next_page_token` | Token used to retrieve the subsequent page of comments. |\n\n## Notes\n\n- The song_id parameter accepts either a numeric ID or a track URL; playlist IDs are not supported.\n- Certain responses may omit the song_name and reply_count fields.\n- Pagination uses next_page_token, which expires after 24 hours.\n- Sorting options include hot, recommend, and time, though pinned top comments may appear regardless of the chosen sort.\n\n## Pricing\n\n$0.001 per block of 50 rows: the default 50 rows cost $0.001, up to 1000 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/comments",
+  "created_at": "2026-12-27T08:59:45.224Z"
+}

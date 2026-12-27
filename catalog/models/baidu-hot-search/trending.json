@@ -1,0 +1,60 @@
+{
+  "name": "baidu-hot-search/trending",
+  "display_name": "Baidu Hot Search Trending Searches",
+  "type": "api",
+  "vendor": "Baidu Hot Search",
+  "vendor_slug": "baidu-hot-search",
+  "description": "Get real-time search rankings, heat scores, brief summaries, and URLs from Baidu trending boards based on the selected category.",
+  "tags": [
+    "api",
+    "baidu-hot-search",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "baidu-hot-search",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/baidu-hot-search/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "board": {
+        "type": "string",
+        "description": "Which board: realtime (default, trending searches), finance, livelihood (daily life), novel, movie or teleplay (TV series)."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.015895)",
+    "formula_variables": [],
+    "reference_price": 0.015895,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015895
+      }
+    ]
+  },
+  "readme": "# Baidu Hot Search Trending Searches API\n\nThis endpoint returns ranked search queries and media entries from Baidu Hot Search boards. You can select specific boards such as realtime, finance, livelihood, novel, movie, or teleplay. An optional limit parameter restricts the total number of entries in the response.\n\n## Use cases\n\n- Track breaking news and viral topics across mainland China in real time.\n- Monitor audience interest across entertainment categories like movies and television series.\n- Aggregate financial discussion topics and market-related search queries.\n- Display popular search keywords and engagement scores on monitoring dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/baidu-hot-search/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board` | string | No | Which board: realtime (default, trending searches), finance, livelihood (daily life), novel, movie or teleplay (TV series). |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"trending\",\n  \"count\": 51,\n  \"platform\": \"baidu_hot\",\n  \"results\": [\n    {\n      \"board\": \"realtime\",\n      \"collected_at\": \"2026-12-27T16:37:40+08:00\",\n      \"is_pinned\": true,\n      \"keyword\": \"促进中外人民友好事业谱新篇\",\n      \"platform\": \"baidu_hot\",\n      \"rank\": 1,\n      \"url\": \"https://m.baidu.com/s?word=%E4%BF%83%E8%BF%9B%E4%B8%AD%E5%A4%96%E4%BA%BA%E6%B0%91%E5%8F%8B%E5%A5%BD%E4%BA%8B%E4%B8%9A%E8%B0%B1%E6%96%B0%E7%AF%87&sa=fyb_news\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of search topics returned in the response. |\n| `results[].rank` | Position of the topic on the specified trending board. |\n| `results[].keyword` | Search query or topic phrase. |\n| `results[].hot_score` | Popularity metric measuring search volume and user engagement. |\n| `results[].rank_change` | Direction or status of rank movement compared to prior intervals. |\n| `results[].is_pinned` | Indicates whether the entry is fixed to the top position on the board. |\n| `results[].description` | Short contextual summary explaining why the topic is trending. |\n| `results[].url` | Web address directing to the Baidu search results page for the keyword. |\n\n## Notes\n\n- The board parameter accepts realtime, finance, livelihood, novel, movie, or teleplay, defaulting to realtime when omitted.\n- The limit parameter accepts an integer of 1 or higher to restrict the returned list size without altering source contents.\n- Pinned entries at the top of the board often lack values for hot_score, rank_change, description, and image_url.\n\n## Pricing\n\n$0.015895 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/baidu-hot-search/trending",
+  "created_at": "2026-12-27T06:53:29.519Z"
+}

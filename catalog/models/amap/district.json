@@ -1,0 +1,63 @@
+{
+  "name": "amap/district",
+  "display_name": "AMap District",
+  "type": "api",
+  "vendor": "AMap",
+  "vendor_slug": "amap",
+  "description": "Resolve an adcode or district name to its centre and children, or fetch a district boundary.",
+  "tags": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "amap",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amap/district"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keywords"
+    ],
+    "properties": {
+      "keywords": {
+        "type": "string",
+        "example": "110101",
+        "description": "Adcode (110101) or district/city/province name (东城区, 北京市)."
+      },
+      "subdistrict": {
+        "type": "number",
+        "example": 0,
+        "description": "How many levels of sub-districts to include (0 none)."
+      },
+      "include_boundary": {
+        "type": "boolean",
+        "example": false,
+        "description": "true adds the boundary polyline (extensions=all); large for provinces."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# AMap District API\n\nThis API returns administrative division data for locations in China, including administrative level, geographic center coordinates, city telephone code, and optional sub-district structures or boundary polygons. It requires a search keyword containing an administrative division code (adcode) or a place name, with optional parameters to control hierarchy depth and boundary data.\n\n## Use cases\n\n- Resolving a Chinese administrative division code (adcode) to its standard name, administrative level, and center coordinates.\n- Generating multi-level administrative selector menus by retrieving sub-districts under a province or municipality.\n- Fetching boundary polygon coordinates to render district outlines on a map interface.\n- Finding the official telephone area code associated with a specific city or municipal district.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amap/district\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keywords\": \"110101\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `include_boundary` | boolean | No | true adds the boundary polyline (extensions=all); large for provinces. |\n| `keywords` | string | Yes | Adcode (110101) or district/city/province name (东城区, 北京市). |\n| `subdistrict` | number | No | How many levels of sub-districts to include (0 none). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 1,\n  \"districts\": [\n    {\n      \"adcode\": \"110101\",\n      \"boundary\": null,\n      \"center_latitude\": 39.928359,\n      \"center_longitude\": 116.416334,\n      \"citycode\": \"010\",\n      \"level\": \"district\",\n      \"name\": \"东城区\",\n      \"parent_adcode\": null\n    }\n  ],\n  \"keywords\": \"110101\",\n  \"observed_at_ms\": 1798333237862,\n  \"source_url\": \"https://amap-pc-ssr.amap.com/ssr/api/getDistrict?keywords=110101&subdistrict=0&extensions=base\",\n  \"subdistrict\": 0\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of matching district entries returned. |\n| `districts[].adcode` | Official six-digit administrative division code for the region. |\n| `districts[].name` | Standard name of the administrative division. |\n| `districts[].level` | Administrative classification level, such as province, city, or district. |\n| `districts[].citycode` | Telephone area code assigned to the region. |\n| `districts[].center_longitude` | Longitude of the administrative center in decimal degrees. |\n| `districts[].center_latitude` | Latitude of the administrative center in decimal degrees. |\n| `districts[].boundary` | Boundary polyline coordinates when requested via include_boundary, otherwise null. |\n| `districts[].parent_adcode` | Administrative code of the parent division for flattened sub-district records, or null. |\n\n## Notes\n\n- The keywords parameter accepts either a six-digit adcode (such as 110101) or a Chinese region name (such as 东城区 or 北京市).\n- Setting subdistrict to 1, 2, or 3 returns nested child regions flattened into the districts list, each mapped to its parent via parent_adcode.\n- Setting include_boundary to true fetches geographic boundary lines, which substantially increases payload size for provinces and large cities.\n- For reverse lookups from coordinates to an administrative area or street address, consider [amap/reverse-geocode](/apis/amap/reverse-geocode).\n- Data comes from AMap and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amap/district",
+  "created_at": "2026-12-27T00:42:06.005Z"
+}

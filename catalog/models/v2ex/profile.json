@@ -1,0 +1,59 @@
+{
+  "name": "v2ex/profile",
+  "display_name": "V2EX Member Profile",
+  "type": "api",
+  "vendor": "V2EX",
+  "vendor_slug": "v2ex",
+  "description": "Look up public profile information for a V2EX member using their username or profile URL.",
+  "tags": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "v2ex",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/v2ex/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "Livid",
+        "description": "A V2EX username such as Livid, or a member link such as https://www.v2ex.com/member/Livid. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# V2EX Member Profile API\n\nThis endpoint returns public profile data for a specific V2EX user, including their numeric member ID, avatar URL, registration timestamp, and self-described biography. It requires either a standalone username or a canonical member profile URL. Optional fields like location and connected social handles appear only when populated by the user.\n\n## Use cases\n\n- Verify the account registration date of a forum member before granting community access.\n- Display V2EX member identity and avatar graphics in developer tools.\n- Collect forum profile information to associate member handles with external developer directories.\n- Inspect publicly listed personal links and bios for specific community contributors.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/v2ex/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"Livid\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A V2EX username such as Livid, or a member link such as https://www.v2ex.com/member/Livid. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"v2ex\",\n  \"results\": {\n    \"avatar_url\": \"https://cdn.v2ex.com/avatar/c4ca/4238/1_large.png?m=1794670949\",\n    \"bio\": \"Remember the bigger green\",\n    \"collected_at\": \"2026-12-27T08:46:54+00:00\",\n    \"created_at\": \"2010-04-25T13:45:46+00:00\",\n    \"platform\": \"v2ex\",\n    \"url\": \"https://www.v2ex.com/u/Livid\",\n    \"user_id\": \"1\",\n    \"username\": \"Livid\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Type of query action executed by the endpoint. |\n| `platform` | Name of the target platform. |\n| `results.avatar_url` | Direct link to the member's avatar image. |\n| `results.bio` | Personal description provided on the member's profile. |\n| `results.collected_at` | Timestamp indicating when the profile information was retrieved. |\n| `results.created_at` | Timestamp indicating when the account was registered. |\n| `results.url` | Canonical web address for the user's profile page. |\n| `results.user_id` | Unique numeric identifier assigned to the member. |\n| `results.username` | Unique handle of the member. |\n\n## Notes\n\n- Accepts either a plain username or a member URL formatted as https://www.v2ex.com/member/{username}.\n- Input strings that do not match a valid username or approved URL pattern are rejected.\n- Optional attributes like external_url, github, twitter, and location are omitted when not filled in by the member.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/v2ex/profile",
+  "created_at": "2026-12-27T08:13:51.69Z"
+}

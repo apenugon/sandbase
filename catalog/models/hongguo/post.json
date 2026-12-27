@@ -1,0 +1,59 @@
+{
+  "name": "hongguo/post",
+  "display_name": "Hongguo Short Drama Post Details",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Retrieve content, engagement metrics, and referenced drama series for a specific Hongguo community post or video using its ID or link.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/post"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/community/post/7662762072404689470",
+        "description": "The community post or fan-made video: its ID (the id of a community_feed row) or a Hongguo community link, https://hongguoduanju.com/community/post/<ID> for a post or /community/pugc/<ID> for a video. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Post Details API\n\nThis endpoint returns detailed data for a single Hongguo community post or fan-made video, including its author details, full text, hashtags, and engagement counts. It also provides structured entries for any short drama series listed within the post, complete with their individual view counts and popularity scores. Queries require either a post or video ID or a direct Hongguo community URL.\n\n## Use cases\n\n- Track user-curated drama recommendation lists and watchlists on Hongguo.\n- Analyze engagement metrics such as likes, bookmarks, and comments across community posts.\n- Extract drama titles and identifiers linked inside community review posts.\n- Monitor community hashtags and commentary around specific short drama releases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/post\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/community/post/7662762072404689470\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The community post or fan-made video: its ID (the id of a community_feed row) or a Hongguo community link, https://hongguoduanju.com/community/post/<ID> for a post or /community/pugc/<ID> for a video. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post\",\n  \"platform\": \"hongguo\",\n  \"results\": {\n    \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/tos-cn-i-1yzifmftcy/79c2723d26204d1ead8c5e534ca2159e~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800897...\",\n    \"author_id\": \"4126892095975795\",\n    \"author_name\": \"羽漫\",\n    \"bookmark_count\": 52,\n    \"collected_at\": \"2026-12-27T08:40:28+00:00\",\n    \"comment_count\": 5,\n    \"hashtags\": [\n      \"红果追剧最前线\"\n    ],\n    \"id\": \"7662762072404689470\",\n    \"like_count\": 42,\n    \"platform\": \"hongguo\",\n    \"posted_at\": \"2026-07-15T16:07:53+00:00\",\n    \"series\": [\n      {\n        \"cover_url\": \"https://p6-novel.byteimg.com/novel-pic/33129e61a014c01a7a3a455633f98886~tplv-shrink:640:0.image\",\n        \"episode_count\": 84,\n        \"hot_score\": 32693711,\n        \"id\": \"7660448632264477720\",\n        \"is_finished\": true,\n        \"title\": \"开局青云宗主召唤大帝境老祖（第四季）\",\n        \"url\": \"https://hongguoduanju.com/detail?series_id=7660448632264477720\",\n        \"view_count\": 57683\n      }\n    ],\n    \"text\": \"第四季来啦！（7月第三周上新精选漫剧清单 又来一大波第四季！ 高质高能高人气精品爽漫放心追！ 制作水平越来越高了，期待他们的第五季！ #红果追剧最前线 #追剧清单大公开 #用红果记录追剧历程 #关注我一起追剧 #一看就入迷系列\",\n    \"thumbnail_url\": \"https://p3-reading-sign.fqnovelpic.com/tos-cn-i-1yzifmftcy/b1ca5acc8e2c465fb91384363b36b0ca~tplv-s85hriknmn-jpeg.jpeg?lk3s=afabcc2b&x-expires=1800902424&x-si...\",\n    \"title\": \"第四季来啦！（7月第三周上新精选漫剧清单\",\n    \"type\": \"post\",\n    \"url\": \"https://hongguoduanju.com/community/post/7662762072404689470\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Title of the community post or video. |\n| `results.text` | Full text body of the community post. |\n| `results.hashtags[]` | Topic hashtag included within the post content. |\n| `results.like_count` | Total count of likes received by the post. |\n| `results.bookmark_count` | Total count of times users bookmarked the post. |\n| `results.series[].title` | Name of a drama series featured in the post. |\n| `results.series[].view_count` | Recorded view count of the featured drama series. |\n| `results.series[].hot_score` | Popularity heat score assigned to the featured drama series. |\n\n## Notes\n\n- The url parameter accepts a raw numeric ID or a full link formatted as https://hongguoduanju.com/community/post/<ID> or https://hongguoduanju.com/community/pugc/<ID>.\n- Links with other URL paths or formats are rejected by the API.\n- The series array returns entries only when the post explicitly references or indexes short drama titles.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/post",
+  "created_at": "2026-12-27T07:57:37.161Z"
+}

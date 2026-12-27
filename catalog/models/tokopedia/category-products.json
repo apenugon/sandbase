@@ -1,0 +1,99 @@
+{
+  "name": "tokopedia/category-products",
+  "display_name": "Tokopedia Category Products",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "List products in a Tokopedia category with options to filter by price, condition, store tier, and rating.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/category-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc."
+      },
+      "is_cod": {
+        "type": "string",
+        "description": "true keeps products that can be paid on delivery."
+      },
+      "condition": {
+        "type": "string",
+        "description": "new or used."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Highest price in rupiah, 0 or more."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Lowest price in rupiah, 0 or more."
+      },
+      "shop_tier": {
+        "type": "string",
+        "description": "Keep one kind of store: official or power_merchant."
+      },
+      "min_rating": {
+        "type": "integer",
+        "description": "Lowest product rating, a whole number from 1 to 5."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "category_id": {
+        "type": "string",
+        "example": "565",
+        "description": "A category number such as 565: an id from categories, first or second level, or any number in category_ids on product_detail."
+      },
+      "is_discount": {
+        "type": "string",
+        "description": "true keeps discounted products only."
+      },
+      "latest_days": {
+        "type": "integer",
+        "description": "Keep products listed in the last 7, 14, 30 or 90 days."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.007188)",
+    "formula_variables": [],
+    "reference_price": 0.007188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.007188
+      }
+    ]
+  },
+  "readme": "# Tokopedia Category Products API\n\nThis endpoint returns paginated product listings from a designated Tokopedia category identifier, returning 20 items per call. Users supply a category ID and can refine results using filters such as price limits, store tier, minimum rating, and listing recency. The output includes item details, current and original prices in IDR, sales counts, and store locations.\n\n## Use cases\n\n- Track competitor pricing and discount patterns across specific catalog categories.\n- Monitor top-rated items and sales volume labels within a niche market.\n- Filter product catalogs to focus exclusively on official stores or power merchants.\n- Identify newly listed items added within the last 7 to 90 days in a given category.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/category-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category_id\": \"565\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | Yes | A category number such as 565: an id from categories, first or second level, or any number in category_ids on product_detail. |\n| `condition` | string | No | new or used. |\n| `is_cod` | string | No | true keeps products that can be paid on delivery. |\n| `is_discount` | string | No | true keeps discounted products only. |\n| `latest_days` | integer | No | Keep products listed in the last 7, 14, 30 or 90 days. |\n| `max_price` | string | No | Highest price in rupiah, 0 or more. |\n| `min_price` | string | No | Lowest price in rupiah, 0 or more. |\n| `min_rating` | integer | No | Lowest product rating, a whole number from 1 to 5. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `shop_tier` | string | No | Keep one kind of store: official or power_merchant. |\n| `sort` | string | No | Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.CKF_wA5evHhHH1btUbOzPTV72suKkR73S2vFsUPH1XGayRRaM3s1yj2Hd3m1oteoEzAJNPVsGx-2XIK-uCQmRjUFufYqr_a2UowfMSvvknjrBaG3WXl6U3SnwbCpvEh1-vKWNrfThpJvJvCyaNirZOOk5...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"category_id\": \"578\",\n      \"category_name\": \"Audio, Kamera & Elektronik Lainnya\",\n      \"collected_at\": \"2026-12-27T08:45:53+00:00\",\n      \"currency\": \"IDR\",\n      \"id\": \"103330145233\",\n      \"image_url\": \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/192a32081dfb4fbfab1529fac7bafdc3~tplv-aphluv4xwc-white-pad-v1:200:200.jpeg?lk3s=972...\",\n      \"is_in_stock\": true,\n      \"location\": \"Kab. Tangerang\",\n      \"platform\": \"tokopedia\",\n      \"price\": 105000,\n      \"product_key\": \"baseus-headset-type-c-encok-cz11-earphone-wired-with-microphone-mic-tipe-c-ori-handsfree-kabel-original-1731586660482713532-1735387200012584892\",\n      \"rank\": 1,\n      \"rating_score\": 5,\n      \"sales_count_label\": \"30+ terjual\",\n      \"shop_domain\": \"pampamolshop\",\n      \"shop_id\": \"582410\",\n      \"shop_name\": \"Pampam Shop\",\n      \"shop_tier\": 2,\n      \"shop_url\": \"https://www.tokopedia.com/pampamolshop\",\n      \"title\": \"Baseus Headset TYPE C Encok CZ11 Earphone Wired With Microphone Mic Tipe C Ori Handsfree Kabel Original\",\n      \"total_count\": 42247,\n      \"url\": \"https://www.tokopedia.com/pampamolshop/baseus-headset-type-c-encok-cz11-earphone-wired-with-microphone-mic-tipe-c-ori-handsfree-kabel-original-17315866604827...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier on Tokopedia. |\n| `results[].title` | Title or display name of the listed product. |\n| `results[].price` | Current item price in Indonesian Rupiah (IDR). |\n| `results[].original_price` | Pre-discount item price in Indonesian Rupiah (IDR), if applicable. |\n| `results[].sales_count_label` | Text label displaying approximate units sold as formatted by the platform. |\n| `results[].rating_score` | Average product rating score from customer feedback. |\n| `results[].shop_name` | Display name of the store listing the item. |\n| `results[].location` | City or regency of the merchant. |\n| `next_page_token` | Token to pass into page_token for retrieving the subsequent page of results. |\n| `pagination.has_more` | Boolean flag indicating whether additional result pages remain. |\n\n## Notes\n\n- Input category_id as a string, which can be obtained from category endpoints or product details.\n- To paginate, provide next_page_token into page_token on the next request without altering other parameters, up to 100 pages.\n- All monetary amounts are represented in Indonesian Rupiah (IDR).\n- Filter parameters such as is_cod and is_discount accept string values of 'true'.\n\n## Pricing\n\n$0.007188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/category-products",
+  "created_at": "2026-12-27T08:11:39.432Z"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "tumblr/post-detail",
+  "display_name": "Tumblr Post Details",
+  "type": "api",
+  "vendor": "Tumblr",
+  "vendor_slug": "tumblr",
+  "description": "Get detailed content and engagement metrics for a single Tumblr post using its URL or identifier. Returns the full text, media links, tags, and interaction counts.",
+  "tags": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tumblr/post-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.tumblr.com/nasa/835375445258141696",
+        "description": "A post link such as https://www.tumblr.com/nasa/835375445258141696, or blog/post ID, such as nasa/835375445258141696. Use the second form for blogs on their own domain."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Tumblr Post Details API\n\nThis endpoint retrieves data for an individual Tumblr post. It requires a post URL or a blog name paired with a post ID. The result includes the post text, media links, tags, and note statistics.\n\n## Use cases\n\n- Archive text and media assets from specific posts for research.\n- Monitor post engagement metrics such as likes and reblogs over time.\n- Extract tags from posts to classify content across external databases.\n- Inspect reply counts and interaction volume on high-traffic posts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tumblr/post-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.tumblr.com/nasa/835375445258141696\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A post link such as https://www.tumblr.com/nasa/835375445258141696, or blog/post ID, such as nasa/835375445258141696. Use the second form for blogs on their own domain. |\n\n## Notes\n\n- Accepts standard post links such as https://www.tumblr.com/nasa/835375445258141696.\n- Accepts blog and post ID combinations such as nasa/835375445258141696, which is required for blogs hosted on custom domains.\n- The note_count metric reflects the sum of all likes, reblogs, and replies.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tumblr/post-detail",
+  "created_at": "2026-12-27T08:14:05.503Z"
+}

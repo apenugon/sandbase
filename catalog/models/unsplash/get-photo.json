@@ -1,0 +1,53 @@
+{
+  "name": "unsplash/get-photo",
+  "display_name": "Unsplash Get Photo",
+  "type": "api",
+  "vendor": "Unsplash",
+  "vendor_slug": "unsplash",
+  "description": "Reading a pasted https://unsplash.com/photos/{slug} URL, or details for a photo id from search_photos.",
+  "tags": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "capabilities": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/unsplash/get-photo"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "photo"
+    ],
+    "properties": {
+      "photo": {
+        "type": "string",
+        "example": "Ekfr1mRpo1w",
+        "description": "Photo id (kqguzgvYrtM), slug, or https://unsplash.com/photos/{slug} URL."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Unsplash Get Photo API\n\nThis API retrieves metadata for an individual Unsplash photo, including image URLs, licensing, creator details, EXIF data, and engagement metrics. It requires a single photo parameter provided as an ID, a slug, or a full Unsplash photo page URL.\n\n## Use cases\n\n- Parse a pasted Unsplash URL to retrieve direct image links and photographer credit.\n- Fetch technical EXIF data such as camera model, focal length, and exposure settings for photography displays.\n- Retrieve download page links and resolution dimensions for image processing pipelines.\n- Display license terms and author portfolio URLs for attribution compliance.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/unsplash/get-photo\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"photo\": \"Ekfr1mRpo1w\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `photo` | string | Yes | Photo id (kqguzgvYrtM), slug, or https://unsplash.com/photos/{slug} URL. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"alt_description\": \"Ripples of sand dunes in the desert\",\n  \"alternative_slugs\": {\n    \"de\": \"wellen-von-sanddunen-in-der-wuste-Ekfr1mRpo1w\",\n    \"en\": \"ripples-of-sand-dunes-in-the-desert-Ekfr1mRpo1w\",\n    \"es\": \"ondas-de-dunas-de-arena-en-el-desierto-Ekfr1mRpo1w\",\n    \"fr\": \"des-ondulations-de-dunes-de-sable-dans-le-desert-Ekfr1mRpo1w\",\n    \"id\": \"riak-bukit-pasir-di-padang-pasir-Ekfr1mRpo1w\",\n    \"it\": \"increspature-di-dune-di-sabbia-nel-deserto-Ekfr1mRpo1w\",\n    \"ja\": \"砂漠の砂丘のさざ波-Ekfr1mRpo1w\",\n    \"ko\": \"사막의-모래언덕-물결-Ekfr1mRpo1w\",\n    \"pt\": \"ondulacoes-de-dunas-de-areia-no-deserto-Ekfr1mRpo1w\"\n  },\n  \"asset_type\": \"photo\",\n  \"blur_hash\": \"L5ExOl^PaebH~9oeazj@xZsmjZWV\",\n  \"color\": \"#735940\",\n  \"created_at\": \"2025-12-22T14:57:43Z\",\n  \"description\": \"Close-up of wind-shaped sand ripples, illuminated by warm light that softly defines texture and shadow.\",\n  \"download_page\": \"https://unsplash.com/photos/Ekfr1mRpo1w/download\",\n  \"downloads\": 24852,\n  \"exif\": {\n    \"aperture\": \"6.3\",\n    \"exposure_time\": \"1/800\",\n    \"focal_length\": \"140.0\",\n    \"iso\": 200,\n    \"make\": \"Canon\",\n    \"model\": \" EOS RP\",\n    \"name\": \"Canon, EOS RP\"\n  },\n  \"height\": 4160,\n  \"id\": \"Ekfr1mRpo1w\",\n  \"license\": {\n    \"name\": \"Unsplash License\",\n    \"url\": \"https://unsplash.com/license\"\n  },\n  \"likes\": 45,\n  \"location\": {\n    \"city\": null,\n    \"country\": null,\n    \"latitude\": 0,\n    \"longitude\": 0,\n    \"name\": null\n  },\n  \"observed_at_ms\": 1798333052715,\n  \"plus\": false,\n  \"premium\": false,\n  \"promoted_at\": \"2025-12-27T00:17:00Z\",\n  \"public_domain\": false,\n  \"slug\": \"ripples-of-sand-dunes-in-the-desert-Ekfr1mRpo1w\",\n  \"sponsorship\": null,\n  \"tags\": [\n    \"texture\"\n  ],\n  \"topics\": [\n    {\n      \"id\": \"6sMVjTLSkeQ\",\n      \"slug\": \"nature\",\n      \"title\": \"Nature\"\n    }\n  ],\n  \"updated_at\": \"2026-12-26T16:11:22Z\",\n  \"url\": \"https://unsplash.com/photos/ripples-of-sand-dunes-in-the-desert-Ekfr1mRpo1w\",\n  \"urls\": {\n    \"full\": \"https://images.unsplash.com/photo-1766414803516-bb96b911b7de?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85\",\n    \"raw\": \"https://images.unsplash.com/photo-1766414803516-bb96b911b7de?ixlib=rb-4.1.0\",\n    \"regular\": \"https://images.unsplash.com/photo-1766414803516-bb96b911b7de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080\",\n    \"small\": \"https://images.unsplash.com/photo-1766414803516-bb96b911b7de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=400\"\n  },\n  \"user\": {\n    \"for_hire\": false,\n    \"id\": \"OsJu2w68Pl0\",\n    \"name\": \"Pedro Kümmel\",\n    \"portfolio_url\": \"http://www.pedrokummel.com.br\",\n    \"total_photos\": 28,\n    \"url\": \"https://unsplash.com/@pedrokummel\",\n    \"username\": \"pedrokummel\"\n  },\n  \"views\": 1223757,\n  \"width\": 6240\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | Unique string identifier for the photo. |\n| `description` | User-supplied text description of the photo content. |\n| `urls.raw` | Direct URL to the original, uncropped image file without format constraints. |\n| `download_page` | URL pointing to the photo's web download page. |\n| `exif.make` | Camera manufacturer name extracted from the photo metadata. |\n| `license.name` | Name of the license governing the image's use. |\n| `user.username` | Unsplash username of the photographer who uploaded the image. |\n| `views` | Total count of times the photo has been viewed on Unsplash. |\n| `downloads` | Total count of times the photo has been downloaded. |\n| `topics[].title` | Display title of an Unsplash topic category associated with the photo. |\n\n## Notes\n\n- The photo input accepts a raw alphanumeric ID, a full slug, or a complete URL matching https://unsplash.com/photos/{slug}.\n- Direct image files can be accessed via urls.raw or download_page, but this endpoint does not execute or resolve Unsplash's tracked download redirects.\n- To find visually or contextually similar images for a returned photo ID, query [unsplash/related-photos](/apis/unsplash/related-photos).\n- Profile and upload counts for the photographer returned in user can be expanded using [unsplash/get-user](/apis/unsplash/get-user).\n- Data comes from Unsplash and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/unsplash/get-photo",
+  "created_at": "2026-12-27T00:27:27.496Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "flickr/multi-user-posts",
+  "display_name": "Flickr Recent Photos From Multiple Photographers",
+  "type": "api",
+  "vendor": "Flickr",
+  "vendor_slug": "flickr",
+  "description": "List recent photos from up to ten Flickr photographers in a single query. Filter results across the specified user IDs by an optional tag.",
+  "tags": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "flickr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/flickr/multi-user-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_ids"
+    ],
+    "properties": {
+      "tag": {
+        "type": "string",
+        "description": "Only photos with this tag, such as sunset."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "user_ids": {
+        "type": "string",
+        "example": "66325452@N02,37155226@N06",
+        "description": "1 to 10 photographer NSIDs separated by commas, such as 37155226@N06,66325452@N02. It is charged as one call."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.013416)",
+    "formula_variables": [],
+    "reference_price": 0.013416,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.013416
+      }
+    ]
+  },
+  "readme": "# Flickr Recent Photos From Multiple Photographers API\n\nThis endpoint returns up to 20 recent photo uploads from one to ten photographer NSIDs. It requires a comma-separated string of user IDs, with optional parameters to filter by a tag or limit the number of returned records. Responses contain image URLs, author details, upload timestamps, and tags.\n\n## Use cases\n\n- Monitor new uploads from a curated list of portfolio accounts.\n- Build a multi-artist photography feed displaying recent shots matching a single subject tag.\n- Aggregate image previews and direct photo links from select creators for an internal gallery widget.\n- Track recent activity across partner photographers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/flickr/multi-user-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_ids\": \"66325452@N02,37155226@N06\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_ids` | string | Yes | 1 to 10 photographer NSIDs separated by commas, such as 37155226@N06,66325452@N02. It is charged as one call. |\n| `tag` | string | No | Only photos with this tag, such as sunset. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"multi_user_posts\",\n  \"count\": 20,\n  \"platform\": \"flickr\",\n  \"results\": [\n    {\n      \"author_id\": \"37155226@N06\",\n      \"author_name\": \"Fly Sandman\",\n      \"description\": \"Independence Day fireworks last year at Seneca. I took a LOT of pictures.\",\n      \"id\": \"55729611906\",\n      \"image_url\": \"https://live.staticflickr.com/65535/55729611906_fa52570bf9_b.jpg\",\n      \"platform\": \"flickr\",\n      \"posted_at\": \"2026-12-27T02:36:41+00:00\",\n      \"tags\": [\n        \"fireworks\"\n      ],\n      \"taken_at\": \"2025-07-04T21:26:33\",\n      \"thumbnail_url\": \"https://live.staticflickr.com/65535/55729611906_fa52570bf9_q.jpg\",\n      \"title\": \"Party Time\",\n      \"url\": \"https://www.flickr.com/photos/flysandman/55729611906/\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of photo items returned in the response. |\n| `results[].author_id` | The Flickr user identifier (NSID) of the photographer. |\n| `results[].author_name` | The display name of the photographer. |\n| `results[].id` | The unique identifier for the photo. |\n| `results[].image_url` | The direct URL to the full-size image file. |\n| `results[].thumbnail_url` | The direct URL to the square thumbnail image. |\n| `results[].posted_at` | The timestamp indicating when the photo was uploaded, in ISO 8601 format. |\n| `results[].taken_at` | The timestamp indicating when the photo was captured. |\n| `results[].tags[]` | A keyword tag assigned to the photo. |\n| `results[].url` | The web page URL of the photo on Flickr. |\n\n## Notes\n\n- Provide between 1 and 10 comma-separated photographer NSIDs in the user_ids parameter.\n- Results are mostly ordered newest first, but sort by posted_at if strict chronological sorting is required.\n- The limit parameter caps the returned items up to a maximum of 20 results.\n- The tag parameter filters results across all specified users to only photos with that exact tag.\n\n## Pricing\n\n$0.013416 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/flickr/multi-user-posts",
+  "created_at": "2026-12-27T07:35:04.006Z"
+}

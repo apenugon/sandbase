@@ -1,0 +1,25 @@
+# Roblox API: 9 endpoints with pricing and code examples
+
+Call 9 Roblox endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`roblox/badges`](../models/roblox/badges.md) | Which badges a Roblox game awards and how many players earned each, as a proxy for player progress and engagement. | about $0.002 per call |
+| [`roblox/charts`](../models/roblox/charts.md) | Which Roblox games are the most played, trending, top earning or top rated right now, with live player counts, overall or for one country… | about $0.002 per call |
+| [`roblox/creator`](../models/roblox/creator.md) | Who is behind a Roblox game or studio: a creator's or group's profile, member count, and the list of experiences they published with live… | about $0.002 per call |
+| [`roblox/creator-search`](../models/roblox/creator-search.md) | Find a Roblox creator, player or studio group by name to get its id for the creator function. | about $0.002 per call |
+| [`roblox/experience`](../models/roblox/experience.md) | Stats and details for a specific Roblox game: how many are playing now, total visits, favorites, rating, who made it, when it was last… | about $0.002 per call |
+| [`roblox/game-passes`](../models/roblox/game-passes.md) | What a Roblox game sells and for how many Robux: VIP passes, perks and their prices. | about $0.002 per call |
+| [`roblox/marketplace-item`](../models/roblox/marketplace-item.md) | Price and details of a specific Roblox avatar item or bundle, including what a limited item resells for. | about $0.002 per call |
+| [`roblox/marketplace-search`](../models/roblox/marketplace-search.md) | Find Roblox avatar items or bundles and their Robux prices, popularity and limited status. | about $0.002 per call |
+| [`roblox/search`](../models/roblox/search.md) | Find Roblox games about a topic or by name (tower defense, obby, Adopt Me) and see how many are playing each. | about $0.002 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "roblox/badges"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

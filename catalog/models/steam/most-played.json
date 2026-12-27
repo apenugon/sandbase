@@ -1,0 +1,56 @@
+{
+  "name": "steam/most-played",
+  "display_name": "Steam Most Played",
+  "type": "api",
+  "vendor": "Steam",
+  "vendor_slug": "steam",
+  "description": "What is being played right now.",
+  "tags": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "steam",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/steam/most-played"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Ranks to return, 1 to 100. Default 100."
+      },
+      "language": {
+        "type": "string",
+        "example": "english",
+        "description": "Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Steam Most Played API\n\nThis API returns the top games on Steam ranked by active concurrent players, including each title's daily peak player count. It accepts an optional rank limit up to 100 and a language name for localized game titles. The response returns a single list ordered from the highest player count downward.\n\n## Use cases\n\n- Displaying real-time leaderboards of the most-played titles on Steam.\n- Tracking daily peak player volumes across top PC games.\n- Comparing active player counts between free-to-play and premium games.\n- Monitoring sudden surges in active player counts for trending titles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/steam/most-played\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 10}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `language` | string | No | Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$. |\n| `limit` | number | No | Ranks to return, 1 to 100. Default 100. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 10,\n  \"items\": [\n    {\n      \"appid\": 730,\n      \"concurrent_in_game\": 676684,\n      \"developers\": [\n        \"Valve\"\n      ],\n      \"is_free\": true,\n      \"name\": \"Counter-Strike 2\",\n      \"peak_in_game\": 1366514,\n      \"publishers\": [\n        \"Valve\"\n      ],\n      \"rank\": 1,\n      \"store_url\": \"https://store.steampowered.com/app/730/\"\n    }\n  ],\n  \"last_update\": 1798332995,\n  \"observed_at_ms\": 1798333183904\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of game items returned in the current response. |\n| `items[].rank` | Current leaderboard position based on concurrent players, starting at 1. |\n| `items[].appid` | Unique Steam application ID. |\n| `items[].name` | Title of the game, localized to the requested language. |\n| `items[].concurrent_in_game` | Number of players actively playing the game at the time of observation. |\n| `items[].peak_in_game` | Highest concurrent player count recorded for the game within the current day. |\n| `items[].is_free` | Boolean indicating if the game is free to play. |\n| `items[].store_url` | Direct URL to the title's Steam store page. |\n| `last_update` | Unix timestamp in seconds indicating when Steam last updated the chart metrics. |\n| `observed_at_ms` | Unix timestamp in milliseconds recording when this response was observed. |\n\n## Notes\n\n- The `limit` parameter accepts integers from 1 to 100 and defaults to 100; there is no offset or pagination beyond the top 100 ranks.\n- The `language` parameter accepts full lowercase language names (such as english, french, or german) matching the pattern ^[a-z]{2,20}$.\n- To check real-time player counts for games outside the top 100, use [steam/current-players](/apis/steam/current-players).\n- Data comes from Steam and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/steam/most-played",
+  "created_at": "2026-12-27T00:35:55.881Z"
+}

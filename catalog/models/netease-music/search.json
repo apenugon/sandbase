@@ -1,0 +1,67 @@
+{
+  "name": "netease-music/search",
+  "display_name": "NetEase Cloud Music Catalog Search",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Search NetEase Cloud Music for songs, playlists, artists, and albums using text queries. Returns matching track and collection metadata including item identifiers, artists, album names, and duration.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "周杰伦",
+        "description": "Search text, 1 to 100 characters: a song, artist or album name, or words from a playlist."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search: pass back the previous page's next_page_token; leave it out for the first page."
+      },
+      "search_type": {
+        "type": "string",
+        "description": "What to search: song (default), playlist, artist or album."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Catalog Search API\n\nThis endpoint queries the NetEase Cloud Music database across songs, playlists, artists, or albums using a keyword string. It returns metadata arrays containing titles, IDs, album details, and VIP access flags. Pagination uses page tokens for up to 20 pages of results.\n\n## Use cases\n\n- Find song identifiers to look up track details and user comments.\n- Locate user playlists and their track counts using thematic keywords.\n- Look up artist catalogs and album identifiers for music discovery tools.\n- Check whether specific audio tracks require VIP account status.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"周杰伦\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search text, 1 to 100 characters: a song, artist or album name, or words from a playlist. |\n| `page_token` | string | No | Page token for search: pass back the previous page's next_page_token; leave it out for the first page. |\n| `search_type` | string | No | What to search: song (default), playlist, artist or album. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.iGGECh_iM8qHqAFHZE0aSK_CyQ5SBdPo413_L8hMfl3io0_T-2CPRPfGZYND2vhwfU_VbuRjs1HhDW5QrjOR5fPDMr5DoGkNyDhnUOG0qO_6c71w3Apj9cBLMsueMvZJAkQ-CdyJRexfxDeZvZA_mRXyM...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_id\": \"36412633\",\n      \"album_name\": \"中国新歌声第二季 第13期\",\n      \"artist_ids\": [\n        \"6452\"\n      ],\n      \"artists\": [\n        \"周杰伦\"\n      ],\n      \"cover_url\": \"https://p1.music.126.net/yD9vbpuILH-tqNRIaP640g==/109951163038292176.jpg\",\n      \"duration_ms\": 239000,\n      \"id\": \"509781655\",\n      \"is_vip\": true,\n      \"platform\": \"netease_music\",\n      \"published_at\": \"2017-10-03T16:00:00+00:00\",\n      \"rank\": 1,\n      \"subtitle\": \"中国新歌声第二季 第13期\",\n      \"title\": \"想你就写信 (Live)\",\n      \"type\": \"song\",\n      \"url\": \"https://music.163.com/#/song?id=509781655\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the song, playlist, artist, or album. |\n| `results[].title` | Title of the song, album, or playlist. |\n| `results[].type` | Content category of the item, such as song or playlist. |\n| `results[].artists[]` | Names of the artists credited on the track. |\n| `results[].album_name` | Title of the album that contains the track. |\n| `results[].duration_ms` | Length of the audio track in milliseconds. |\n| `results[].is_vip` | Indicates whether the track requires a VIP subscription. |\n| `next_page_token` | Token to pass in the page_token field of the next request to fetch the subsequent page. |\n| `pagination.has_more` | Flag indicating whether additional result pages are available. |\n\n## Notes\n\n- The search_type parameter accepts song (default), playlist, artist, or album.\n- Each page returns up to 30 items, and search queries support a maximum of 20 pages.\n- To fetch subsequent pages, supply the next_page_token value as page_token on the next request.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/search",
+  "created_at": "2026-12-27T09:00:09.699Z"
+}

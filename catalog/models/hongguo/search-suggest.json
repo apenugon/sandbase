@@ -1,0 +1,63 @@
+{
+  "name": "hongguo/search-suggest",
+  "display_name": "Hongguo Short Drama Search Suggestions",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Get real-time autocomplete suggestions and related entities from the Hongguo search box for any given text prefix or keyword.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/search-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "王",
+        "description": "Search words: a series title, a theme or any keyword, up to 50 characters. On search_suggest it can be just the first characters someone has typed into the search box."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002396)",
+    "formula_variables": [],
+    "reference_price": 0.002396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002396
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Search Suggestions API\n\nThis endpoint retrieves ordered search recommendations from Hongguo Short Drama for a provided search string. Results include recommended series with basic metadata, performer identifiers, categories, and plain query strings ranked from first to last. It accepts a search keyword up to 50 characters and an optional limit to restrict the returned count.\n\n## Use cases\n\n- Display live autocomplete suggestions in a search interface as users enter text.\n- Resolve query prefixes directly to Hongguo series IDs and performer IDs without opening full search results.\n- Monitor recommended search terms and prominent titles highlighted by the platform.\n- Preview basic drama statistics such as episode count and popularity scores from search prompts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/search-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"王\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words: a series title, a theme or any keyword, up to 50 characters. On search_suggest it can be just the first characters someone has typed into the search box. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_suggest\",\n  \"count\": 10,\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:40:07+00:00\",\n      \"cover_url\": \"https://p3-novel.byteimg.com/novel-pic/f46efa4c55e9b146f7d4906fd88ceb4e~tplv-shrink:640:0.image\",\n      \"episode_count\": 86,\n      \"hot_score\": 44043057,\n      \"hot_score_label\": \"4404万热度\",\n      \"is_finished\": true,\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"series_id\": \"7694653385668037657\",\n      \"text\": \"王妈在顾家当保姆后全家只会搞笑了\",\n      \"title\": \"王妈在顾家当保姆后全家只会搞笑了\",\n      \"type\": \"series\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[]` | List of search recommendations in the platform's suggested order. |\n| `results[].rank` | Numerical position of the recommendation in the suggestion list, starting at 1. |\n| `results[].type` | Classification of the suggested entity, such as series, performer, category, or query. |\n| `results[].text` | Text string displayed for the suggestion. |\n| `results[].series_id` | Unique identifier of the short drama when the item type is series. |\n| `results[].title` | Official title of the suggested short drama series. |\n| `results[].hot_score` | Platform popularity score assigned to the series. |\n| `results[].is_finished` | Boolean flag showing whether the series has concluded its run. |\n| `results[].performer_id` | Unique identifier of the cast member or creator when the item type is performer. |\n\n## Notes\n\n- The keyword parameter accepts partial query strings or full search phrases up to 50 characters.\n- This endpoint does not support pagination and returns approximately 10 recommendations per call.\n- The limit parameter only truncates the returned suggestion list and never fetches additional items beyond the default response set.\n\n## Pricing\n\n$0.002396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/search-suggest",
+  "created_at": "2026-12-27T07:57:45.523Z"
+}

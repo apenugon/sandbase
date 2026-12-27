@@ -1,0 +1,58 @@
+{
+  "name": "wildberries/product-detail",
+  "display_name": "Wildberries Product Details",
+  "type": "api",
+  "vendor": "Wildberries",
+  "vendor_slug": "wildberries",
+  "description": "Look up listing information, specifications, image URLs, and sizing tables for a Wildberries product using its numeric identifier or link.",
+  "tags": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "wildberries",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/wildberries/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "description": "Product number, such as 146972802, or the product's wildberries.ru link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001249)",
+    "formula_variables": [],
+    "reference_price": 0.001249,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001249
+      }
+    ]
+  },
+  "readme": "# Wildberries Product Details API\n\nThis endpoint returns comprehensive catalog details for an individual Wildberries listing, including brand, category, description, and vendor code. It also includes full image links, technical specifications, and structured sizing data. Input can be supplied as a numeric product ID or a direct web URL.\n\n## Use cases\n\n- Extract category classifications and material compositions for market research.\n- Collect sizing charts and measurement tables for e-commerce catalog standardization.\n- Retrieve high-resolution product image URLs for computer vision training sets.\n- Track vendor codes and brand assignments across competitor merchandise.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/wildberries/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"146972802\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Product number, such as 146972802, or the product's wildberries.ru link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"wildberries\",\n  \"results\": {\n    \"brand\": \"WELLURA\",\n    \"category\": \"Трусы\",\n    \"color_variant_count\": 8,\n    \"currency\": \"RUB\",\n    \"description\": \"Трусы женские набор из хлопка - это прекрасный выбор для женщин, которые ценят комфорт и стиль. Комплект состоит из трусов женских больших размеров с высокой...\",\n    \"group_id\": \"169127895\",\n    \"has_video\": true,\n    \"image_urls\": [\n      \"https://basket-10.wbbasket.ru/vol1469/part146972/146972802/images/big/1.webp\"\n    ],\n    \"platform\": \"wildberries\",\n    \"product_id\": \"146972802\",\n    \"root_category\": \"Белье\",\n    \"seller_id\": \"1197867\",\n    \"size_table\": {\n      \"details_props\": [\n        \"RU\"\n      ],\n      \"values\": [\n        {\n          \"chrt_id\": \"247208956\",\n          \"details\": [\n            \"44-46\"\n          ],\n          \"tech_size\": \"XL\"\n        }\n      ]\n    },\n    \"specs\": [\n      {\n        \"name\": \"Состав\",\n        \"value\": \"хлопок - 95%; Лайкра - 5%\"\n      }\n    ],\n    \"title\": \"Трусы набор хлопок высокие 4 шт\",\n    \"url\": \"https://www.wildberries.ru/catalog/146972802/detail.aspx\",\n    \"vendor_code\": \"727-3/белбежрозфио\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Title of the product listing. |\n| `results.brand` | Brand name associated with the product. |\n| `results.category` | Immediate category name of the item. |\n| `results.description` | Full text description of the product listing. |\n| `results.image_urls[]` | Direct URL to a product photograph. |\n| `results.specs[].name` | Attribute name for a product specification. |\n| `results.specs[].value` | Attribute value for a product specification. |\n| `results.size_table.values[].tech_size` | Standard size label for the item, such as XL or 2XL. |\n| `results.vendor_code` | Seller-provided article or model number. |\n\n## Notes\n\n- Accepts either a numeric product ID string or a complete wildberries.ru catalog URL.\n- Real-time stock counts and live selling prices are excluded from the output.\n- The presence of the size_table object depends on whether sizing data exists for the product category.\n\n## Pricing\n\n$0.001249 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/wildberries/product-detail",
+  "created_at": "2026-12-27T08:19:57.164Z"
+}

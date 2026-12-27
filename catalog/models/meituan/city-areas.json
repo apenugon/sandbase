@@ -1,0 +1,63 @@
+{
+  "name": "meituan/city-areas",
+  "display_name": "Meituan Districts and Business Areas",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List administrative districts and commercial business areas for a given Meituan city using its numeric city ID.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/city-areas"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "10",
+        "description": "A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006)",
+    "formula_variables": [],
+    "reference_price": 0.006,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006
+      }
+    ]
+  },
+  "readme": "# Meituan Districts and Business Areas API\n\nThis endpoint returns the complete list of districts and nested commercial business areas for a specified city on Meituan. It requires a numeric city ID parameter and accepts an optional limit to cap the number of returned districts. Each entry includes district metadata alongside associated neighborhood business zone identifiers and names.\n\n## Use cases\n\n- Populate regional and neighborhood filter menus in local directory applications.\n- Map platform merchant locations to specific municipal districts and commercial zones.\n- Aggregate local store metrics and density by commercial neighborhood.\n- Cross-reference business area identifiers found in shop detail listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/city-areas\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"10\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"city_areas\",\n  \"count\": 16,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"business_areas\": [\n        {\n          \"id\": \"281\",\n          \"name\": \"源深体育中心\"\n        }\n      ],\n      \"city_id\": \"10\",\n      \"collected_at\": \"2026-12-27T08:41:45+00:00\",\n      \"id\": \"5\",\n      \"name\": \"浦东新区\",\n      \"platform\": \"meituan\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of district objects returned in the results array. |\n| `results[].id` | The unique identifier of the administrative district. |\n| `results[].name` | The localized name of the administrative district. |\n| `results[].city_id` | The numeric Meituan city identifier associated with the district. |\n| `results[].rank` | The platform display sorting order for the district within the city. |\n| `results[].collected_at` | The timestamp recording when the platform data was retrieved. |\n| `results[].business_areas[].id` | The unique identifier of the business area or neighborhood. |\n| `results[].business_areas[].name` | The localized name of the business area or neighborhood. |\n\n## Notes\n\n- The city_id parameter requires a digit string matching an existing Meituan city identifier, such as 1 for Beijing or 10 for Shanghai.\n- Querying a non-existent or invalid city ID returns an empty results list.\n- The endpoint delivers all results in a single response without pagination; the optional limit parameter caps the returned count without fetching additional records.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/city-areas",
+  "created_at": "2026-12-27T08:16:17.08Z"
+}

@@ -57,13 +57,15 @@ Capabilities: `chat`, `reasoning`, `structured_output`, `function_calling`
 
 DeepSeek V4 Flash is the smaller model in DeepSeek's V4 family, a 284B-parameter mixture-of-experts model with 13B active parameters, released as an open-weight preview on April 24, 2026 with a 1M-token context. DeepSeek called it "Your fast, efficient, and economical choice" and said its reasoning "closely approach[es] V4-Pro." On September 10, 2026 DeepSeek retired V4 Flash on its own API and began routing the `deepseek-v4-flash` ID to V4.1 Flash.
 
+> **Served by DeepSeek V4.1 Flash.** DeepSeek has retired this model on its own API and serves requests for it with DeepSeek V4.1 Flash. SandBase does the same: requests to `deepseek/deepseek-v4-flash` are answered by DeepSeek V4.1 Flash and billed at the same price as before. For new integrations, use `deepseek/deepseek-v4.1-flash` directly.
+
 ### Model specs
 
 | Spec | Value |
 |---|---|
 | Developer | DeepSeek |
 | Released | April 24, 2026 (preview); GA revision July 31, 2026 |
-| Status | Retired on DeepSeek's API on September 10, 2026; `deepseek-v4-flash` temporarily routes to V4.1 Flash |
+| Status | Retired on DeepSeek's API on September 10, 2026; `deepseek-v4-flash` temporarily routes to V4.1 Flash; on SandBase this model is also served by DeepSeek V4.1 Flash |
 | Parameters / architecture | Mixture-of-experts, 284B total, 13B active; hybrid Compressed Sparse Attention and Heavily Compressed Attention |
 | Input | Text |
 | Output | Text |

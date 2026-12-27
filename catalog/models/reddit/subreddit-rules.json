@@ -1,0 +1,75 @@
+{
+  "name": "reddit/subreddit-rules",
+  "display_name": "Reddit Subreddit Rules",
+  "type": "api",
+  "vendor": "Reddit",
+  "vendor_slug": "reddit",
+  "description": "Get posting and commenting rules for a specified subreddit, including rule titles, detailed descriptions, and target scopes.",
+  "tags": [
+    "api",
+    "reddit",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "reddit",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/reddit/subreddit-rules"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "subreddit"
+    ],
+    "properties": {
+      "subreddit": {
+        "type": "string",
+        "example": "python",
+        "description": "Subreddit name without r/ (e.g. \"python\"), or its reddit.com link."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00282
+  },
+  "readme": "# Reddit Subreddit Rules API\n\nThis endpoint retrieves the moderation rules configured for a specific Reddit community. It takes a subreddit name or URL as input. The response provides each rule's title, full description, and target content type.\n\n## Use cases\n\n- Pre-checking user submissions against community guidelines before submission.\n- Auditing moderation policies across multiple related communities.\n- Displaying community guidelines inside custom Reddit reader applications.\n- Powering moderation bots that need to quote rule text directly to users.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/reddit/subreddit-rules\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"subreddit\": \"python\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `subreddit` | string | Yes | Subreddit name without r/ (e.g. \"python\"), or its reddit.com link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"rules\": [\n      {\n        \"description\": \"Due to an increase of showcases featuring AI content such as working with multiple AI models or wrappers around APIs, this is no longer allowed. Please post ...\",\n        \"kind\": \"link\",\n        \"title\": \"No showcase posts\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether rules were successfully retrieved for the subreddit. |\n| `data` | Container object holding the subreddit rule data. |\n| `data.rules[]` | List of individual rules set by the community moderators. |\n| `data.rules[].title` | The headline or short title of the rule. |\n| `data.rules[].description` | The full detailed explanation and instructions for the rule. |\n| `data.rules[].kind` | The content type the rule targets, such as post links or comments. |\n\n## Notes\n\n- The subreddit parameter accepts either a bare subreddit name without the r/ prefix or a full reddit.com link.\n- The kind field differentiates whether a rule applies to post submissions, comments, or all content.\n- If a subreddit does not exist or has no defined rules, found returns false or rules returns an empty list.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00282 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/reddit/subreddit-rules",
+  "created_at": "2026-12-27T04:32:50.577Z"
+}

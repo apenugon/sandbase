@@ -1,0 +1,67 @@
+{
+  "name": "discourse/search-posts",
+  "display_name": "Discourse Forum Post Search",
+  "type": "api",
+  "vendor": "Discourse",
+  "vendor_slug": "discourse",
+  "description": "Search public forum posts and replies across supported Discourse communities using full-text keywords.",
+  "tags": [
+    "api",
+    "discourse",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "discourse",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/discourse/search-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "site": {
+        "type": "string",
+        "description": "Which forum: huggingface (Hugging Face, the default), pytorch (PyTorch), openai (OpenAI Community), cursor (Cursor Forum) or n8n (n8n Community). Other values are rejected."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "qwen",
+        "description": "Full-text search words, such as qwen, cuda or mcp."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.013209)",
+    "formula_variables": [],
+    "reference_price": 0.013209,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.013209
+      }
+    ]
+  },
+  "readme": "# Discourse Forum Post Search API\n\nThis endpoint returns public posts, discussion topics, author details, and engagement metrics matching a text query from select developer forums. It requires a search keyword and optionally accepts a target community and a pagination token. Each response delivers up to 50 ranked results per page.\n\n## Use cases\n\n- Track technical bug reports and troubleshooting discussions for specific open-source models.\n- Monitor community questions and feedback regarding developer tools such as Cursor or n8n.\n- Extract code snippets and workarounds discussed in PyTorch forum conversations.\n- Analyze user engagement and reaction counts on artificial intelligence development topics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/discourse/search-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"qwen\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Full-text search words, such as qwen, cuda or mcp. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n| `site` | string | No | Which forum: huggingface (Hugging Face, the default), pytorch (PyTorch), openai (OpenAI Community), cursor (Cursor Forum) or n8n (n8n Community). Other values are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_posts\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.riIaugAAfuD3Eo6sp85u3ywd1wmdu9hHxNXkjpW-5NC2HfB4V6ZCaLfOvLHg8RRU-CpGSHEyA36advmj8-seCckNfHOxGWwGUqlXP08hxu8OY1AK3zLpENFapfBkeBo4ciPVr2BglaRmr4kc_3MihBj4t...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"discourse\",\n  \"results\": [\n    {\n      \"author_name\": \"Yang\",\n      \"author_username\": \"luohuashijieyoufengj\",\n      \"collected_at\": \"2026-12-27T08:39:10+00:00\",\n      \"excerpt\": \"After changing the patch_size parameter in qwen-image-edit-2509/processor/preprocessor_config.json from 14 to 7, I can train normally, but the error occured ...\",\n      \"id\": \"246931\",\n      \"like_count\": 1,\n      \"platform\": \"discourse\",\n      \"post_number\": 1,\n      \"posted_at\": \"2025-12-03T01:37:23.878000+00:00\",\n      \"rank\": 1,\n      \"site\": \"huggingface\",\n      \"topic_id\": \"171075\",\n      \"topic_title\": \"An error occurred after modify the patch size of qwen image edit\",\n      \"url\": \"https://discuss.huggingface.co/t/an-error-occurred-after-modify-the-patch-size-of-qwen-image-edit/171075/1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the forum post. |\n| `results[].topic_id` | Unique identifier of the topic containing the post. |\n| `results[].topic_title` | Title of the discussion topic. |\n| `results[].post_number` | Position of the post in the thread, where 1 indicates the opening post. |\n| `results[].excerpt` | Text snippet displaying the keyword match from the post body. |\n| `results[].author_username` | Username of the member who contributed the post. |\n| `results[].like_count` | Total count of likes received on the post. |\n| `results[].url` | Direct URL to view the post on the source forum. |\n| `next_page_token` | Token used to retrieve the subsequent page of search results. |\n\n## Notes\n\n- Supported values for the site parameter are huggingface, pytorch, openai, cursor, and n8n.\n- Each page yields up to 50 results ordered by rank beginning at 1.\n- Pass the next_page_token string into the page_token field of subsequent requests with other parameters unchanged.\n- The last page of results contains no next_page_token.\n\n## Pricing\n\n$0.013209 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/discourse/search-posts",
+  "created_at": "2026-12-27T07:29:00.875Z"
+}

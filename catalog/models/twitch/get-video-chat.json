@@ -1,0 +1,57 @@
+{
+  "name": "twitch/get-video-chat",
+  "display_name": "Twitch Get Video Chat",
+  "type": "api",
+  "vendor": "Twitch",
+  "vendor_slug": "twitch",
+  "description": "To read what chat said at a moment of an archived broadcast, or to walk the whole replay offset by offset.",
+  "tags": [
+    "api",
+    "twitch",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "twitch",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitch/get-video-chat"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video_id"
+    ],
+    "properties": {
+      "video_id": {
+        "type": "string",
+        "description": "Numeric video (VOD) id, as in `www.twitch.tv/videos/<id>`. Pattern: ^[0-9]{1,20}$."
+      },
+      "offset_seconds": {
+        "type": "number",
+        "example": 600,
+        "description": "Seconds into the video to start from."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Twitch Get Video Chat API\n\nThis API retrieves recorded chat replay messages for an archived Twitch VOD around a specified timestamp. It requires a numeric video ID and an offset in seconds into the broadcast. Responses include individual comments, user identifiers, badge metadata, and timestamps for pagination.\n\n## Use cases\n\n- Displaying synchronized chat commentary alongside an embedded Twitch VOD playback.\n- Analyzing audience sentiment or chat activity spikes during key moments of a broadcast.\n- Exporting full historical chat logs of an archived stream by iterating through successive offsets.\n- Identifying active viewers, VIPs, or subscribers interacting at specific points during a broadcast.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitch/get-video-chat\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"offset_seconds\": 600, \"video_id\": \"2969406777\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `offset_seconds` | number | No | Seconds into the video to start from. |\n| `video_id` | string | Yes | Numeric video (VOD) id, as in `www.twitch.tv/videos/<id>`. Pattern: ^[0-9]{1,20}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"comments\": [\n    {\n      \"badges\": [\n        {\n          \"set_id\": \"vip\",\n          \"version\": \"1\"\n        }\n      ],\n      \"color\": \"#FF7F50\",\n      \"commenter\": {\n        \"display_name\": \"sYnceDez\",\n        \"id\": \"27873693\",\n        \"login\": \"syncedez\"\n      },\n      \"created_at\": \"2026-12-26T16:45:53.809Z\",\n      \"emotes\": [],\n      \"id\": \"b0a57ffd-3c92-4d5c-ab23-41a1052f238c\",\n      \"offset_seconds\": 519,\n      \"text\": \"so its like kinda rare to get\"\n    }\n  ],\n  \"count\": 59,\n  \"first_offset_seconds\": 519,\n  \"has_more\": true,\n  \"last_offset_seconds\": 722,\n  \"next_offset_seconds\": 723,\n  \"observed_at_ms\": 1798333356073,\n  \"offset_seconds\": 600,\n  \"source\": \"twitch.tv\",\n  \"video_id\": \"2969406777\",\n  \"video_url\": \"https://www.twitch.tv/videos/2969406777\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `comments[].id` | Unique UUID identifying the individual chat comment. |\n| `comments[].offset_seconds` | Timestamp in seconds from the start of the video when the comment was posted. |\n| `comments[].text` | The plain text body of the chat message. |\n| `comments[].commenter.id` | Unique numeric Twitch user ID of the commenter. |\n| `comments[].badges[].set_id` | Identifier for the badge type displayed next to the username, such as 'vip' or 'partner'. |\n| `comments[].color` | Hex color code assigned to the commenter's username. |\n| `has_more` | Boolean indicating whether additional chat replay comments exist beyond the current window. |\n| `next_offset_seconds` | The offset in seconds to supply in the next request's offset_seconds field to continue reading comments. |\n| `count` | Total number of chat comments returned in the current response. |\n\n## Notes\n\n- Paginate by taking the returned `next_offset_seconds` value and passing it as `offset_seconds` in the subsequent request while `has_more` is true.\n- The `video_id` must be a numeric string matching the Twitch VOD ID, up to 20 digits long.\n- You can look up broadcast details and metadata using [twitch/get-video](/apis/twitch/get-video) or locate stream archives with [twitch/list-channel-videos](/apis/twitch/list-channel-videos).\n- Data comes from Twitch and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitch/get-video-chat",
+  "created_at": "2026-12-27T00:43:47.816Z"
+}

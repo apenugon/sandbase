@@ -1,0 +1,63 @@
+{
+  "name": "coupang/product-detail",
+  "display_name": "Coupang Product Details and Price History",
+  "type": "api",
+  "vendor": "Coupang",
+  "vendor_slug": "coupang",
+  "description": "Look up listing details, stock status, seller data, and historical price records for a Coupang Korea item using a URL or item identifiers.",
+  "tags": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "coupang",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coupang/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "item_id": {
+        "type": "string",
+        "description": "Item number that goes with product_id; leave it out when you pass a link."
+      },
+      "product_id": {
+        "type": "string",
+        "example": "https://www.coupang.com/vp/products/6715674951?itemId=29192683551",
+        "description": "Product number on Coupang Korea with item_id, or the product's coupang.com link that has itemId in it. category_products and ranking return both numbers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.003666)",
+    "formula_variables": [],
+    "reference_price": 0.003666,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.003666
+      }
+    ]
+  },
+  "readme": "# Coupang Product Details and Price History API\n\nThis endpoint returns listing metadata, stock availability, ratings, and price records for products on Coupang Korea. It provides metrics such as three-week average prices, all-time price extremes, and Rocket delivery status. You can query the item using a full Coupang product URL or a combination of product_id and item_id.\n\n## Use cases\n\n- Track listing prices against historical highs and lows.\n- Monitor inventory availability and stock statuses across marketplace sellers.\n- Analyze customer feedback using review counts and star ratings.\n- Verify whether specific items qualify for Coupang Rocket delivery.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coupang/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"https://www.coupang.com/vp/products/6715674951?itemId=29192683551\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | Product number on Coupang Korea with item_id, or the product's coupang.com link that has itemId in it. category_products and ranking return both numbers. |\n| `item_id` | string | No | Item number that goes with product_id; leave it out when you pass a link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"platform\": \"coupang\",\n  \"results\": {\n    \"all_time_high\": 149000,\n    \"all_time_low\": 66240,\n    \"availability\": \"https://schema.org/InStock\",\n    \"average_diff_pct\": -40,\n    \"average_price_3_weeks\": 112081,\n    \"categories\": [\n      {\n        \"category_id\": \"185569\",\n        \"name\": \"주방용품\"\n      }\n    ],\n    \"collected_at\": \"2026-12-27T08:38:10+00:00\",\n    \"currency\": \"KRW\",\n    \"image_url\": \"https://thumbnail.coupangcdn.com/thumbnails/remote/230x230ex/image/retail/images/bc23955d-ca40-4141-97cb-f437504e7baf6004178044437089792.png\",\n    \"is_all_time_low\": true,\n    \"is_rocket\": true,\n    \"item_id\": \"29192683551\",\n    \"last_price_change\": \"12월 26일(−16,560원)\",\n    \"observed_date\": \"12/26\",\n    \"platform\": \"coupang\",\n    \"price\": 66240,\n    \"price_summary\": \"관측 기간 중 가장 낮은 가격 · 3주 평균보다 40% 저렴\",\n    \"product_id\": \"6715674951\",\n    \"rating\": 4.5,\n    \"rating_scale\": 5,\n    \"review_count\": 53828,\n    \"reward_points\": 3312,\n    \"seller\": \"쿠팡\",\n    \"shipping_label\": \"로켓배송\",\n    \"stock_status\": \"in_stock\",\n    \"title\": \"프로그 라텍스 컴포트 고무장갑, 베이비핑크, 중(M), 75세트\",\n    \"unit_price_text\": \"1세트당 883원\",\n    \"url\": \"https://www.coupang.com/vp/products/6715674951?itemId=29192683551&vendorItemId=96113464285\",\n    \"vendor_item_id\": \"96113464285\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | Title of the item as displayed on the product page. |\n| `results.price` | Current listing price in South Korean Won. |\n| `results.all_time_low` | Lowest recorded price observed for the item. |\n| `results.average_price_3_weeks` | Average price calculated over the preceding three weeks. |\n| `results.stock_status` | Current inventory availability state of the item. |\n| `results.seller` | Name of the merchant fulfilling the order. |\n| `results.rating` | Average review score on a 5-point scale. |\n| `results.review_count` | Total count of reviews left for the item. |\n| `results.is_rocket` | Indicates whether the item ships via Coupang Rocket delivery. |\n| `results.categories[].name` | Name of an assigned product category. |\n\n## Notes\n\n- You can supply either a full coupang.com link with an itemId parameter in product_id, or provide product_id and item_id as separate values.\n- When a URL is provided in the product_id field, leave item_id empty.\n- Monetary values are reported in South Korean Won (KRW).\n\n## Pricing\n\n$0.003666 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coupang/product-detail",
+  "created_at": "2026-12-27T07:03:10.293Z"
+}

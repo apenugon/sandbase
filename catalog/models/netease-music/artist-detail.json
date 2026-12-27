@@ -1,0 +1,59 @@
+{
+  "name": "netease-music/artist-detail",
+  "display_name": "NetEase Cloud Music Artist Profile",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "Get profile information and top popular songs for a NetEase Cloud Music artist using their artist ID or profile URL.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/artist-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "artist_id"
+    ],
+    "properties": {
+      "artist_id": {
+        "type": "string",
+        "example": "6452",
+        "description": "NetEase Cloud Music artist ID, such as 6452, or the artist's link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Artist Profile API\n\nThis endpoint returns detailed information for a specific artist on NetEase Cloud Music, including biographical data, profile images, discography totals, and up to 50 top tracks. It requires an artist identifier or a profile link as input.\n\n## Use cases\n\n- Displaying artist overview details including biography, aliases, and profile images.\n- Auditing discography size by checking total album, song, and music video counts.\n- Fetching an artist's most popular tracks along with duration and popularity scores.\n- Cross-referencing music catalog data using track IDs and album IDs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/artist-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"artist_id\": \"6452\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `artist_id` | string | Yes | NetEase Cloud Music artist ID, such as 6452, or the artist's link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"artist_detail\",\n  \"platform\": \"netease_music\",\n  \"results\": {\n    \"album_count\": 49,\n    \"aliases\": [\n      \"Jay Chou\"\n    ],\n    \"avatar_url\": \"https://p1.music.126.net/NWv6PtSBkyWZzqbJVzBr7g==/109951169164936450.jpg\",\n    \"bio\": \"周杰伦（Jay Chou），1979年1月18日出生于台湾省新北市，祖籍福建省永春县，华语流行乐男歌手、音乐人、演员、导演，毕业于淡江中学 。\\n2000年，发行个人首张音乐专辑《Jay》 ，并在华语乐坛获得广泛关注 。2001年，凭借音乐专辑《范特西》奠定其在乐坛的地位 ，并获得三座台湾金曲奖 [38]。2003...\",\n    \"collected_at\": \"2026-12-27T09:05:08+00:00\",\n    \"display_name\": \"周杰伦\",\n    \"hot_songs\": [\n      {\n        \"album_id\": \"21349\",\n        \"album_name\": \"看我72变\",\n        \"aliases\": [\n          \"单元剧《上班女郎》主题曲\"\n        ],\n        \"artist_ids\": [\n          \"7219\"\n        ],\n        \"artists\": [\n          \"蔡依林\"\n        ],\n        \"cover_url\": \"https://p1.music.126.net/8D2Pd7EuvGboMyE2xWc47A==/109951172453712025.jpg\",\n        \"duration_ms\": 294600,\n        \"fee_code\": 1,\n        \"id\": \"210049\",\n        \"is_explicit\": false,\n        \"is_vip\": true,\n        \"popularity_score\": 100,\n        \"title\": \"布拉格广场\",\n        \"url\": \"https://music.163.com/#/song?id=210049\"\n      }\n    ],\n    \"id\": \"6452\",\n    \"mv_count\": 9,\n    \"platform\": \"netease_music\",\n    \"song_count\": 591,\n    \"url\": \"https://music.163.com/#/artist?id=6452\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.display_name` | The primary name of the artist. |\n| `results.aliases[]` | Alternative names or stage names for the artist. |\n| `results.bio` | Biographical summary of the artist. |\n| `results.song_count` | Total number of songs cataloged under the artist. |\n| `results.album_count` | Total number of albums cataloged under the artist. |\n| `results.mv_count` | Total number of music videos cataloged under the artist. |\n| `results.hot_songs[].title` | Name of the track. |\n| `results.hot_songs[].popularity_score` | Relative popularity score of the track on the platform. |\n| `results.hot_songs[].duration_ms` | Track length measured in milliseconds. |\n\n## Notes\n\n- The artist_id parameter accepts either a raw numeric ID or a full NetEase Cloud Music profile URL.\n- The hot_songs list contains up to 50 of the artist's most popular tracks.\n- Tracks list collaborative musicians and their IDs in the artists and artist_ids arrays.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/artist-detail",
+  "created_at": "2026-12-27T08:59:36.726Z"
+}

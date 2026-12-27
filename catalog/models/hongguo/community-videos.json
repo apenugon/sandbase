@@ -1,0 +1,56 @@
+{
+  "name": "hongguo/community-videos",
+  "display_name": "Hongguo Short Drama Fan Videos",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "Retrieve fan-made videos from the Hongguo Short Drama community recommendation feed using optional pagination tokens.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/community-videos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Fan Videos API\n\nThis endpoint returns fan-submitted video clips from the Hongguo community feed along with engagement metrics, author metadata, and linked drama series details. Requests take an optional page token to advance through recommendation batches. Initiating a new sequence without a token yields a different set of recommended items.\n\n## Use cases\n\n- Track engagement metrics like views and bookmarks for community-submitted drama clips.\n- Discover promotional fan content linked to specific short drama titles.\n- Monitor creator activity and user-generated video postings across the platform.\n- Analyze popular topics and clip styles derived from full-length drama series.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/community-videos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token for search and toplist. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Search pages hold 10 series and chart pages 20, up to 5 pages per chart; each page is one call and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"community_videos\",\n  \"count\": 6,\n  \"next_page_token\": \"pt1.kRRE41lXhPoIJSSqGC_PkO3TYzS2i_mM37yOMK7XBLhP3B5dP_D-O48NDt5QtuidBDbu2G7l7Po8jBMLKrJVOdwreTJGMTh-IrEkvLoMEjK79slC9oKvwAzs5afIpsA7osagaGx2acXp-Jr8ZLfzoL6Xw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/tos-cn-i-1yzifmftcy/1f8b3cb95aa44449b76ee61963ebd091~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800897...\",\n      \"author_id\": \"913052175973139\",\n      \"author_name\": \"刚刚好短剧官方\",\n      \"bookmark_count\": 43,\n      \"collected_at\": \"2026-12-27T08:40:23+00:00\",\n      \"duration_sec\": 30,\n      \"duration_seconds\": 30,\n      \"id\": \"7673820240337194046\",\n      \"like_count\": 72,\n      \"platform\": \"hongguo\",\n      \"posted_at\": \"2026-08-14T09:41:45+00:00\",\n      \"rank\": 1,\n      \"series\": [\n        {\n          \"bookmark_count\": 4338,\n          \"cover_url\": \"https://p3-reading-sign.fqnovelpic.com/novel-pic/5eb6bb372b8b88f2eecfbc59effe9587~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=64477e16&x-expires=1803544...\",\n          \"duration_sec\": 6328,\n          \"episode_count\": 57,\n          \"id\": \"7673357744283339801\",\n          \"is_finished\": true,\n          \"title\": \"她靠弹幕掀翻全场\",\n          \"url\": \"https://hongguoduanju.com/detail?series_id=7673357744283339801\",\n          \"view_count\": 571091\n        }\n      ],\n      \"thumbnail_url\": \"https://p9-reading-sign.fqnovelpic.com/novel-pic/p2o267ef71d7025478fd59cbf06abd944d6~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=253f70db&x-expires=1803...\",\n      \"title\": \"《她靠弹幕掀翻全场》预知弹幕疯狂提示危险，识破枕边人与闺蜜的歹毒算计\",\n      \"type\": \"video\",\n      \"url\": \"https://hongguoduanju.com/community/pugc/7673820240337194046\",\n      \"view_count\": 47296\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the community video. |\n| `results[].title` | Title of the community video. |\n| `results[].url` | Direct URL to view the video on the Hongguo platform. |\n| `results[].view_count` | Total view count accumulated by the video. |\n| `results[].like_count` | Total number of likes received by the video. |\n| `results[].author_name` | Display name of the user who uploaded the video. |\n| `results[].series[].title` | Title of the drama series featured or referenced in the video. |\n| `results[].series[].view_count` | Total view count of the referenced drama series. |\n| `next_page_token` | Pagination token required to retrieve the subsequent batch of videos. |\n\n## Notes\n\n- Leave page_token empty on the first call to retrieve the beginning of the recommendation feed.\n- Pass next_page_token from the previous response as page_token to fetch the next batch of 6 videos.\n- Because this is a recommendation feed, starting over without a token yields different videos rather than a static list.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/community-videos",
+  "created_at": "2026-12-27T07:57:24.259Z"
+}

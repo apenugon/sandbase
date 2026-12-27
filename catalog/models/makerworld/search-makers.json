@@ -1,0 +1,63 @@
+{
+  "name": "makerworld/search-makers",
+  "display_name": "MakerWorld Search Makers",
+  "type": "api",
+  "vendor": "MakerWorld",
+  "vendor_slug": "makerworld",
+  "description": "To resolve a maker name to a uid for get_maker.",
+  "tags": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "capabilities": [
+    "api",
+    "makerworld",
+    "3d-models"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/makerworld/search-makers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "number",
+        "example": 5,
+        "description": "Limit."
+      },
+      "offset": {
+        "type": "number",
+        "example": 0,
+        "description": "Offset."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "bambu",
+        "description": "Keyword."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# MakerWorld Search Makers API\n\nThis API searches MakerWorld creator profiles by display name or handle and returns a paginated list of matching maker summaries. It accepts a text keyword along with optional limit and offset parameters. Each result contains creator identifiers, verification status, account level, and engagement metrics such as follower and download counts.\n\n## Use cases\n\n- Resolving a maker's display name or handle to their numeric UID for detailed profile lookups.\n- Searching for verified or high-volume 3D model creators by keyword.\n- Powering creator search and autocomplete features in 3D printing applications.\n- Benchmarking creator follower, like, and download statistics against search queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/makerworld/search-makers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"bambu\", \"limit\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Keyword. |\n| `limit` | number | No | Limit. |\n| `offset` | number | No | Offset. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 5,\n  \"keyword\": \"bambu\",\n  \"limit\": 5,\n  \"next_offset\": 5,\n  \"observed_at_ms\": 1798333160593,\n  \"offset\": 0,\n  \"results\": [\n    {\n      \"avatar\": \"https://public-cdn.bblmw.com/avatar/3775313024/2024-01-04_787b090ab2c8d.jpg\",\n      \"certificated\": true,\n      \"created_at\": \"2022-07-05T02:43:45Z\",\n      \"design_count\": 0,\n      \"download_count\": 0,\n      \"fan_count\": 1526,\n      \"follow_count\": 2,\n      \"handle\": \"BambuFilament\",\n      \"level\": 18,\n      \"like_count\": 0,\n      \"name\": \"Bambu Filament\",\n      \"public_print_profile_count\": 0,\n      \"uid\": 3775313024,\n      \"url\": \"https://makerworld.com/en/@BambuFilament\"\n    }\n  ],\n  \"total\": 158\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].uid` | Unique numeric identifier of the maker. |\n| `results[].handle` | Unique account handle for the maker, used in profile URLs. |\n| `results[].name` | Display name of the maker. |\n| `results[].certificated` | Boolean indicating whether the maker has a verified account. |\n| `results[].level` | Platform level assigned to the maker account. |\n| `results[].fan_count` | Total number of followers subscribed to the maker. |\n| `results[].download_count` | Total number of model downloads across all designs published by the maker. |\n| `results[].created_at` | Account creation date and time in UTC ISO 8601 format. |\n| `next_offset` | Cursor value to supply as the offset parameter in the subsequent request to fetch the next page. |\n| `total` | Total number of makers matching the provided keyword. |\n\n## Notes\n\n- Paginate through results by passing the returned `next_offset` value as the `offset` parameter in subsequent requests.\n- Use the `uid` from the results to retrieve full profile data with [makerworld/get-maker](/apis/makerworld/get-maker).\n- Results return an empty `results` array when no creators match the provided `keyword`.\n- Data comes from MakerWorld and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/makerworld/search-makers",
+  "created_at": "2026-12-27T00:33:42.549Z"
+}

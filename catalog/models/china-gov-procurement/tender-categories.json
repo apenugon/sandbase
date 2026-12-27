@@ -1,0 +1,56 @@
+{
+  "name": "china-gov-procurement/tender-categories",
+  "display_name": "China Government Procurement Notice Categories",
+  "type": "api",
+  "vendor": "China Government Procurement",
+  "vendor_slug": "china-gov-procurement",
+  "description": "List the procurement notice categories from China Government Procurement, including category codes and paging limits, with an optional limit parameter.",
+  "tags": [
+    "api",
+    "china-gov-procurement",
+    "public-records"
+  ],
+  "capabilities": [
+    "api",
+    "china-gov-procurement",
+    "public-records"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/china-gov-procurement/tender-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# China Government Procurement Notice Categories API\n\nThis API returns the standard procurement notice categories available on the China Government Procurement platform. Each entry includes its code, Chinese title, paging limits, and supported jurisdictional scopes. The endpoint accepts an optional limit parameter to cap the number of returned categories.\n\n## Use cases\n\n- Identify category codes required for querying specific notice feeds such as public tenders or awards.\n- Check supported administrative scopes such as central or local levels for each category.\n- Retrieve paging parameters like page size and maximum pages to configure notice scrapers.\n- Populate category selection filters in procurement monitoring interfaces.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/china-gov-procurement/tender-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"tender_categories\",\n  \"count\": 12,\n  \"platform\": \"cn_tender\",\n  \"results\": [\n    {\n      \"category\": \"gkzb\",\n      \"max_pages\": 25,\n      \"name\": \"公开招标\",\n      \"page_size\": 20,\n      \"platform\": \"cn_tender\",\n      \"scopes\": [\n        \"local\"\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of category entries returned in the response. |\n| `results[].category` | Short code used to filter notices by this category in other endpoints. |\n| `results[].name` | Chinese title of the procurement notice category. |\n| `results[].max_pages` | Maximum page number accessible when requesting notices for this category. |\n| `results[].page_size` | Number of notices returned per page for this category. |\n| `results[].scopes[]` | Jurisdictional scope supported by the category, such as central or local. |\n| `results[].platform` | Platform identifier for the category. |\n\n## Notes\n\n- Setting the limit parameter restricts the output to at most that number of records.\n- Omitting limit returns all 12 available categories.\n- The category field values serve as direct inputs for tender notice filtering endpoints.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/china-gov-procurement/tender-categories",
+  "created_at": "2026-12-27T07:01:22.915Z"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "bilibili/web/search-games",
+  "display_name": "Bilibili Game Search",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Search for video games on Bilibili using text keywords. Returns matching game entries with IDs, titles, user ratings, and genre categories.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/search-games"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "title": "Keyword",
+        "example": "原神",
+        "description": "Search keyword"
+      },
+      "page_num": {
+        "type": "integer",
+        "title": "Page Num",
+        "example": 1,
+        "description": "One-based page number"
+      },
+      "page_size": {
+        "type": "integer",
+        "title": "Page Size",
+        "example": 20,
+        "description": "Items per page"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Search API\n\nThis endpoint returns games indexed on Bilibili that match a query string. It accepts a search keyword alongside optional page number and page size parameters. Each record includes the game identifier, title variations, review scores, and category tags.\n\n## Use cases\n\n- Look up Bilibili game base IDs using title keywords.\n- Retrieve Bilibili review scores and genre classifications for specific games.\n- Obtain game icon image links for display in external libraries.\n- Populate search suggestions for gaming tools and databases.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/search-games\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"原神\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search keyword |\n| `page_num` | integer | No | One-based page number |\n| `page_size` | integer | No | Items per page |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": [\n    {\n      \"category\": {\n        \"name\": \"角色扮演\",\n        \"tag_id\": \"101484810399608196\"\n      },\n      \"expanded_name\": \"\",\n      \"game_base_id\": 105667,\n      \"game_name\": \"原神（PC版）\",\n      \"game_name_v2\": \"原神（PC版）\",\n      \"grade\": 5.9,\n      \"icon\": \"//i0.hdslb.com/bfs/game/c94f11ebc80e85bac4cc5efcfb8354371d217641.png\",\n      \"postfix_list\": [],\n      \"source\": 3,\n      \"website\": \"\"\n    }\n  ],\n  \"message\": \"成功\",\n  \"request_id\": \"b14bb97c7204422fa78ba1020b7c3ac3\",\n  \"ts\": 1798346882970\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data[].game_base_id` | Numeric identifier for the game entry. |\n| `data[].game_name` | Primary name of the game. |\n| `data[].grade` | User review score for the game. |\n| `data[].category.name` | Genre or category classification name. |\n| `data[].category.tag_id` | Identifier for the game category tag. |\n| `data[].icon` | Relative URL path to the game icon image. |\n| `data[].source` | Integer indicator representing the platform or distribution source. |\n\n## Notes\n\n- The page_num parameter uses one-based indexing.\n- Keep the keyword and page_size values identical when querying subsequent pages.\n- Image URLs provided in the icon field omit the protocol scheme and start with double slashes.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/search-games",
+  "created_at": "2026-12-27T04:19:44.188Z"
+}

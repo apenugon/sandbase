@@ -1,0 +1,55 @@
+{
+  "name": "leboncoin/listing",
+  "display_name": "Leboncoin Listing",
+  "type": "api",
+  "vendor": "Leboncoin",
+  "vendor_slug": "leboncoin",
+  "description": "Checking one listing found with search or pasted as a leboncoin.fr/ad/ URL: is it still online, and its price, description, photos and location.",
+  "tags": [
+    "api",
+    "leboncoin",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "leboncoin",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/leboncoin/listing"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A listing URL, e.g. https://www.leboncoin.fr/ad/velos/3334646864. Pattern: ^https?://(?:www\\.)?leboncoin\\.fr/ad/[a-z0-9_]+/[0-9]+."
+      },
+      "listing_id": {
+        "type": "number",
+        "example": 3334646864,
+        "description": "Numeric listing id from search, e.g. 3334646864."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.004)",
+    "formula_variables": [],
+    "reference_price": 0.004
+  },
+  "readme": "# Leboncoin Listing API\n\nThis API retrieves detailed data for a single Leboncoin listing, including its availability status, pricing, photos, description, and location metadata. It accepts either a numeric listing ID or a standard Leboncoin ad URL as an input parameter.\n\n## Use cases\n\n- Verify whether a previously saved listing is still active or has been taken down.\n- Extract complete item descriptions and full-resolution photo URLs for a specific ad.\n- Monitor price changes and refresh timestamps for high-value items over time.\n- Retrieve the seller type, department, and postal code associated with a listing.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/leboncoin/listing\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"listing_id\": 3334646864}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `listing_id` | number | No | Numeric listing id from search, e.g. 3334646864. |\n| `url` | string | No | A listing URL, e.g. https://www.leboncoin.fr/ad/velos/3334646864. Pattern: ^https?://(?:www\\.)?leboncoin\\.fr/ad/[a-z0-9_]+/[0-9]+. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"availability\": \"unavailable\",\n  \"currency\": \"EUR\",\n  \"listing\": null,\n  \"listing_id\": 3334646864,\n  \"observed_at_ms\": 1798333089028,\n  \"source_status\": null\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `availability` | Current status of the listing, such as 'unavailable' or active. |\n| `currency` | Three-letter currency code for the listing's price, typically 'EUR'. |\n| `listing` | Object containing the full ad attributes like title, price, photos, and location, or null if the item is unavailable. |\n| `listing_id` | Unique numeric identifier of the requested listing. |\n| `observed_at_ms` | Unix timestamp in milliseconds when the listing status was recorded. |\n| `source_status` | Raw status code or message returned by the source platform, if applicable. |\n\n## Notes\n\n- You can supply either 'listing_id' or 'url', where URLs must match the pattern '^https?://(?:www\\.)?leboncoin\\.fr/ad/[a-z0-9_]+/[0-9]+'.\n- If an ad is removed or expired, 'availability' returns 'unavailable' and the 'listing' object is null.\n- Real estate listings in category 9 (homes for sale) cannot be retrieved with this endpoint; track them using [leboncoin/search](/apis/leboncoin/search) instead.\n- Private seller names, phone numbers, and email addresses are automatically omitted or masked from the output.\n- Data comes from Leboncoin and is returned as the source publishes it.\n\n## Pricing\n\n$0.004 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/leboncoin/listing",
+  "created_at": "2026-12-27T00:30:42.117Z"
+}

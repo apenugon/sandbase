@@ -1,0 +1,56 @@
+{
+  "name": "juejin/articles",
+  "display_name": "Juejin Recommended Articles",
+  "type": "api",
+  "vendor": "Juejin",
+  "vendor_slug": "juejin",
+  "description": "List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based pagination.",
+  "tags": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/juejin/articles"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold up to 18 articles; this is a recommendation feed, so pages can repeat articles: dedupe by id. Paging usually ends after three or four pages."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.021584)",
+    "formula_variables": [],
+    "reference_price": 0.021584,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.021584
+      }
+    ]
+  },
+  "readme": "# Juejin Recommended Articles API\n\nThis endpoint returns recommended articles from Juejin, providing up to 18 items per page alongside their titles, excerpts, tags, and interaction counts. No inputs are required for the initial page, while subsequent pages require passing the returned next page token. Because recommendations frequently repeat across pages, items should be deduplicated by article ID.\n\n## Use cases\n\n- Track trending developer topics and popular software engineering discussions.\n- Monitor engagement metrics such as views, likes, and bookmarks across top platform content.\n- Discover influential tech authors and their latest popular articles.\n- Aggregate technical article excerpts and metadata for automated developer digests.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/juejin/articles\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold up to 18 articles; this is a recommendation feed, so pages can repeat articles: dedupe by id. Paging usually ends after three or four pages. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"articles\",\n  \"count\": 18,\n  \"next_page_token\": \"pt1.DwA-xg5BTmAXMLAOw7rzxU6z9Rq-pz5-w8vaB-E39Xb4hA33CItMXogJqbUJSY2ybHihe7zHRnCGULFHJumz9W46qfMvc_c6-taLagA7FRQka7rirZCbb4Tfdk4xn4JfKydhX8mCQtRbqRQ0d1546CAQ1...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"juejin\",\n  \"results\": [\n    {\n      \"author_id\": \"2955079655907879\",\n      \"author_name\": \"狗头大军之江苏分军\",\n      \"bookmark_count\": 99,\n      \"collected_at\": \"2026-12-27T08:40:42+00:00\",\n      \"comment_count\": 164,\n      \"cover_url\": \"https://p3-xtjj-sign.byteimg.com/tos-cn-i-73owjymdk6/83dfdf4010c4471a9c74841e1da6bf9c~tplv-73owjymdk6-jj-mark-v1:0:0:0:0:5o6Y6YeR5oqA5pyv56S-5Yy6IEAg54uX5aS0...\",\n      \"excerpt\": \"本帅背景介绍 我大概是2024年毕业的，大学是在南京上的。今年9月份，我刚好25岁。 今年4月份左右，我开始和公司谈离职。因为一些原因，公司当时没有正式让我离开。后来我的人虽然已经不怎么去公司了，但还\",\n      \"id\": \"7714118505072017408\",\n      \"like_count\": 205,\n      \"platform\": \"juejin\",\n      \"posted_at\": \"2026-12-01T07:53:58+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"后端\"\n      ],\n      \"title\": \"前端转行干能干什么？我转行试了下（被迫）\",\n      \"url\": \"https://juejin.cn/post/7714118505072017408\",\n      \"view_count\": 29166\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of article items returned in the current page. |\n| `next_page_token` | The cursor string to pass into the next request to fetch the subsequent page of articles. |\n| `pagination.has_more` | Indicates whether additional pages are available in the feed. |\n| `results[].id` | Unique identifier for the article, used for deduplication. |\n| `results[].rank` | The numeric position of the article in the recommendation feed, starting at 1. |\n| `results[].title` | The headline title of the article. |\n| `results[].excerpt` | A short summary or opening snippet of the article content. |\n| `results[].author_name` | The display name of the article's author. |\n| `results[].view_count` | Total number of times the article has been viewed. |\n| `results[].tags[]` | Category and topic tags assigned to the article. |\n\n## Notes\n\n- Omit page_token to fetch the initial page, then pass next_page_token exactly as received for subsequent calls.\n- Each page returns up to 18 items, and pagination typically concludes after three or four pages when next_page_token becomes null.\n- Because this is a recommendation feed, articles may appear across multiple pages and should be deduplicated by id.\n\n## Pricing\n\n$0.021584 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/juejin/articles",
+  "created_at": "2026-12-27T08:06:05.682Z"
+}

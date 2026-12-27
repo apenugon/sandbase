@@ -1,0 +1,79 @@
+{
+  "name": "bluesky/post-reposts",
+  "display_name": "Bluesky Post Reposters",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including handles, display names, bios, and avatars.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/post-reposts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+        "description": "Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Opaque pagination cursor from a previous response's nextCursor. Omit for the first page."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# Bluesky Post Reposters API\n\nThis endpoint retrieves profiles of users who reposted a given Bluesky post. It requires a post web URL or AT protocol URI, with an optional pagination cursor for navigating through result pages. Returned records include account DIDs, handles, descriptions, and avatar links.\n\n## Use cases\n\n- Track audience amplification and identify influential accounts sharing specific posts.\n- Monitor how announcements spread across user networks over time.\n- Analyze sharing patterns to spot coordinated or automated account behavior.\n- Compile lists of engaged accounts for community research and audience segmentation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/post-reposts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI. |\n| `cursor` | string | No | Opaque pagination cursor from a previous response's nextCursor. Omit for the first page. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": \"cur_N7gzrzS6i1yGkLIzLDQPbg\",\n    \"users\": [\n      {\n        \"avatarUrl\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:zzwq6jhjnv4irlwhl5okzdut/bafkreifn3aesdhttwbc2vbgalscracsdhryjzfsv5qopgwqmvcdb4ehlnq\",\n        \"createdUtc\": 1691078372,\n        \"description\": \"They/He | 30s | 🔞 (18+) | Furry\\nExtremely part-time Let's Player. Canadian. Severely addicted to FFXIV (Hubris Tymbaent/Bozica Tirasch - Faerie, Aether)! Rod...\",\n        \"displayName\": \"Hunter (XIV 7.x Spoilers)\",\n        \"handle\": \"sykhotic.bsky.social\",\n        \"id\": \"did:plc:zzwq6jhjnv4irlwhl5okzdut\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested post was located. |\n| `data.nextCursor` | Pagination token used to fetch the next set of reposters. |\n| `data.users[].id` | Decentralized identifier (DID) of the reposting account. |\n| `data.users[].handle` | Bluesky handle of the reposting user. |\n| `data.users[].displayName` | Profile display name set by the user. |\n| `data.users[].description` | Profile biography text of the user. |\n| `data.users[].avatarUrl` | Direct link to the user's avatar image. |\n| `data.users[].createdUtc` | Unix timestamp in seconds indicating when the account was registered. |\n\n## Notes\n\n- Accepts standard Bluesky post URLs or at:// URIs in the url parameter.\n- Pass the nextCursor value into the cursor parameter to retrieve subsequent pages.\n- Omit the cursor parameter on the initial request to start from the beginning.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/post-reposts",
+  "created_at": "2026-12-27T04:21:50.342Z"
+}

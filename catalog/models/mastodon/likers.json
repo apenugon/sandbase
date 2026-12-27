@@ -1,0 +1,66 @@
+{
+  "name": "mastodon/likers",
+  "display_name": "Mastodon Accounts That Favourited a Post",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "List accounts that favourited a specific Mastodon post using its numeric ID or public web link.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/likers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "description": "The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.005)",
+    "formula_variables": [],
+    "reference_price": 0.005,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.005
+      }
+    ]
+  },
+  "readme": "# Mastodon Accounts That Favourited a Post API\n\nThis endpoint retrieves profiles of accounts that favourited a given Mastodon post, providing 20 accounts per page. Requests require either the full URL of the post or its numeric ID paired with the host instance domain. To cycle through results, supply the returned token into subsequent calls.\n\n## Use cases\n\n- Audit audience engagement on specific posts across federated servers.\n- Identify community members interacting with announcement posts.\n- Track user reach and interactions for social media performance reports.\n- Collect profile details of users reacting to specific topics for demographic research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/likers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"117711464952153091\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"likers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.leRHUPo5NedwxHyJidqePN_hC8hPpauM5ANGvXe7AYue0jB2pyLmJSTpGfx0hvMxeDA8Ovl8OXjc413v-gBah7U_kMTfybGY6_oydtuRHidQ25Bu-RJ-o7hE5h7gzntVgn0B4aGEz54PybLICytUBZTCg...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://files.mastodon.social/cache/accounts/avatars/114/212/448/945/417/395/original/6bd6f23e79bea4bd.jpeg\",\n      \"banner_url\": \"https://mastodon.social/headers/original/missing.png\",\n      \"bio\": \"Interested in, among many other things, music making, photography, astronomy, software development and Linux.\\n\\nAnarchist, vegan, intersectionel feminist, dee...\",\n      \"created_at\": \"2025-03-23T00:00:00+00:00\",\n      \"display_name\": \"Marcus\",\n      \"follower_count\": 45,\n      \"following_count\": 62,\n      \"handle\": \"@marcusxms@friendica.dk\",\n      \"id\": \"114212448945417395\",\n      \"instance\": \"friendica.dk\",\n      \"is_bot\": false,\n      \"is_discoverable\": true,\n      \"is_locked\": true,\n      \"last_post_at\": \"2026-12-25T00:00:00+00:00\",\n      \"platform\": \"mastodon\",\n      \"post_count\": 537,\n      \"url\": \"https://friendica.dk/profile/marcusxms\",\n      \"username\": \"marcusxms\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Token passed to the next query to retrieve the following batch of results. |\n| `pagination.has_more` | Boolean flag indicating whether additional accounts remain to be fetched. |\n| `results[].id` | The unique account identifier on the target instance. |\n| `results[].username` | The account's local username without the domain. |\n| `results[].handle` | The full federated user handle, including instance domain. |\n| `results[].display_name` | The public display name shown on the user's profile. |\n| `results[].follower_count` | The number of accounts following this user. |\n| `results[].following_count` | The number of accounts this user follows. |\n| `results[].post_count` | The total number of posts shared by this account. |\n\n## Notes\n\n- Provide either a full post URL in post_id or supply a numeric ID alongside its specific instance domain.\n- Each call returns up to 20 profiles; pass the previous next_page_token value into page_token to fetch the next page.\n- The final page of results contains no next_page_token value.\n\n## Pricing\n\n$0.005 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/likers",
+  "created_at": "2026-12-27T08:57:17.023Z"
+}

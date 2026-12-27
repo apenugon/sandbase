@@ -1,0 +1,60 @@
+{
+  "name": "netease-music/top-playlists",
+  "display_name": "NetEase Cloud Music Popular Playlists",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List top-ranked and trending playlists on NetEase Cloud Music across all categories or filtered by a specific music genre.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/top-playlists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "category": {
+        "type": "string",
+        "description": "Playlist category, written in Chinese as on NetEase Cloud Music; leave it out for all music."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Popular Playlists API\n\nThis endpoint returns popular playlists on NetEase Cloud Music, providing 20 results per page with creator profiles, play counts, bookmark metrics, and genre tags. Requests can target a specific Chinese genre category or leave the category blank to retrieve overall popular lists. Pagination is managed through cursor tokens returned with each page.\n\n## Use cases\n\n- Track top-performing playlists across genres such as Rap, J-Pop, and R&B.\n- Monitor play count and bookmark growth to identify trending music collections.\n- Analyze curation patterns by inspecting playlist descriptions, track counts, and assigned tags.\n- Power discovery feeds with popular playlists filtered by user-selected categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/top-playlists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Playlist category, written in Chinese as on NetEase Cloud Music; leave it out for all music. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the same filters. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"top_playlists\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.uGD3zFJMO5geiCfOTN3tGYUzMT1U0EYtl6LqkCeaBLs2ahupNeMP2fsRGvzWp77Bl_L-fZFBbsI9tBcW3Gysnm9qtSFcVtANEzGddv48m84zVeC61fSgCrkZq7Ck0gBCpJYzZpF4KnN5BSspOW1WG1hrq...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"bookmark_count\": 129,\n      \"collected_at\": \"2026-12-27T09:05:15+00:00\",\n      \"comment_count\": 2,\n      \"cover_url\": \"https://p1.music.126.net/GAfMpmsPAdZq-53WS6GqpA==/109951174100331187.jpg\",\n      \"creator_id\": \"1402401358\",\n      \"creator_name\": \"卖黑椒买黑胶\",\n      \"description\": \"粉色的特调，粗粝的黑柏油\\n爵士说唱的温度，恰在于这种反差\\n\\n一半街头烟火，一半咖啡慵懒\\n适合独自散步、发呆、看落叶的午后\\n\\n\\n\\n\\n 秋风落叶，音符微醺\",\n      \"id\": \"18480969427\",\n      \"platform\": \"netease_music\",\n      \"play_count\": 42716,\n      \"rank\": 1,\n      \"tags\": [\n        \"说唱\"\n      ],\n      \"title\": \"秋日逃离 | 藏在街头的 Lo-fi 咖啡馆\",\n      \"track_count\": 24,\n      \"updated_at\": \"2026-10-17T07:36:38+00:00\",\n      \"url\": \"https://music.163.com/#/playlist?id=18480969427\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the playlist. |\n| `results[].title` | Title of the playlist. |\n| `results[].rank` | Popularity ranking position of the playlist. |\n| `results[].creator_name` | Display name of the user who assembled the playlist. |\n| `results[].play_count` | Total stream count for the playlist. |\n| `results[].bookmark_count` | Number of users who have saved the playlist to their library. |\n| `results[].track_count` | Total number of audio tracks contained in the playlist. |\n| `results[].tags[]` | Classification labels and mood tags assigned to the playlist. |\n| `next_page_token` | Pagination token to provide as page_token in the subsequent request to fetch the next 20 items. |\n\n## Notes\n\n- The category parameter requires Chinese text matching the platform's official category naming, or can be omitted to view all categories.\n- Each call returns up to 20 playlist items.\n- To paginate, provide the next_page_token string as the page_token parameter in the following request using identical filter parameters.\n- When the final page of results is reached, next_page_token is absent.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/top-playlists",
+  "created_at": "2026-12-27T09:00:19.719Z"
+}

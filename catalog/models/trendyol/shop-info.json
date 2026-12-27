@@ -1,0 +1,59 @@
+{
+  "name": "trendyol/shop-info",
+  "display_name": "Trendyol Store Profile Details",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "Look up public profile information for a Trendyol merchant using a store ID or store URL.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop"
+    ],
+    "properties": {
+      "shop": {
+        "type": "string",
+        "example": "968",
+        "description": "A store number such as 968 (the shop_id on rows), or a store link with -m-<number> or mid=<number>."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006583)",
+    "formula_variables": [],
+    "reference_price": 0.006583,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006583
+      }
+    ]
+  },
+  "readme": "# Trendyol Store Profile Details API\n\nThis endpoint returns merchant profile data from Trendyol, including registered company names, seller scores, verification status, and catalog counts. Queries require either a numeric store identifier or a direct store link.\n\n## Use cases\n\n- Verify the registered legal entity behind a Trendyol storefront.\n- Monitor merchant rating scores and category ranking badges.\n- Track inventory catalog counts across domestic and international storefronts.\n- Check seller verification status before establishing supplier partnerships.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop\": \"968\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop` | string | Yes | A store number such as 968 (the shop_id on rows), or a store link with -m-<number> or mid=<number>. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"trendyol\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:46:06+00:00\",\n    \"created_at\": \"2024-07-08T11:09:00+00:00\",\n    \"international_product_count\": 100000,\n    \"is_verified\": true,\n    \"logo_url\": \"https://cdn.dsmcdn.com/seller-store/uploads/968/6a36a2f2-e8a1-423b-b804-17cb4835fc8e.jpeg\",\n    \"official_name\": \"DSM GRUP DANIŞMANLIK İLETİŞİM VE SATIŞ TİCARET ANONİM ŞİRKETİ\",\n    \"platform\": \"trendyol\",\n    \"product_count\": 28691,\n    \"profile_url\": \"https://www.trendyol.sa/en/store/profile/trendyol-m-968\",\n    \"ranking_label\": \"Accessories Category – Best-selling Store\",\n    \"rating_score\": 9.7,\n    \"shop_id\": \"968\",\n    \"shop_name\": \"Trendyol\",\n    \"shop_url\": \"https://www.trendyol.com/sr?mid=968\",\n    \"storefront_code\": \"SA\",\n    \"updated_at\": \"2026-11-20T11:13:32+00:00\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.shop_name` | The public merchant display name on the platform. |\n| `results.official_name` | The legal company name registered for the merchant entity. |\n| `results.rating_score` | The merchant performance score measured out of 10. |\n| `results.product_count` | The total number of items listed on the domestic store. |\n| `results.is_verified` | True if Trendyol has verified the merchant account. |\n| `results.ranking_label` | The category ranking or performance badge assigned to the store. |\n| `results.shop_id` | The unique numeric identifier for the store. |\n| `results.logo_url` | The hosted image link for the merchant logo. |\n\n## Notes\n\n- The shop parameter accepts either raw numeric IDs or store URLs containing -m-<number> or mid=<number>.\n- Data points not displayed publicly by the platform are omitted from the results object.\n- Store performance scores use a scale ranging up to 10 points.\n\n## Pricing\n\n$0.006583 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/shop-info",
+  "created_at": "2026-12-27T08:11:48.801Z"
+}

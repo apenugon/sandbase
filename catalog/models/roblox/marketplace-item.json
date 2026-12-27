@@ -1,0 +1,60 @@
+{
+  "name": "roblox/marketplace-item",
+  "display_name": "Roblox Marketplace Item",
+  "type": "api",
+  "vendor": "Roblox",
+  "vendor_slug": "roblox",
+  "description": "Price and details of a specific Roblox avatar item or bundle, including what a limited item resells for.",
+  "tags": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "roblox",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/roblox/marketplace-item"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Marketplace link. Pass exactly one of asset_id, bundle_id or url."
+      },
+      "asset_id": {
+        "type": "number",
+        "example": 1029025,
+        "description": "Asset id, the number in roblox.com/catalog/<id>/<name>."
+      },
+      "bundle_id": {
+        "type": "number",
+        "example": 10,
+        "description": "Bundle id, the number in roblox.com/bundles/<id>/<name>."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.002)",
+    "formula_variables": [],
+    "reference_price": 0.002
+  },
+  "readme": "# Roblox Marketplace Item API\n\nThis API returns metadata, pricing, stock levels, and creator details for a single Roblox avatar catalog asset or bundle. Requests require exactly one identifier: an asset ID, a bundle ID, or a complete Roblox marketplace URL. For limited-edition items, the response also details historical quantities and the lowest active resale price in Robux.\n\n## Use cases\n\n- Track the lowest secondary-market resale price of limited collectible items over time.\n- Display catalog metadata, creator attribution, and asset types within an avatar showcase application.\n- Monitor stock depletion and on-sale status for newly dropped limited items.\n- Fetch item names and original Robux prices given a pasted Roblox catalog link.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/roblox/marketplace-item\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asset_id\": 1029025}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asset_id` | number | No | Asset id, the number in roblox.com/catalog/<id>/<name>. |\n| `bundle_id` | number | No | Bundle id, the number in roblox.com/bundles/<id>/<name>. |\n| `url` | string | No | Marketplace link. Pass exactly one of asset_id, bundle_id or url. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asset_type_id\": 8,\n  \"bundle_items\": null,\n  \"bundle_type\": null,\n  \"created\": \"2007-05-31T06:08:53.027Z\",\n  \"creator\": {\n    \"id\": 1,\n    \"name\": \"Roblox\",\n    \"type\": \"user\",\n    \"url\": \"https://www.roblox.com/users/1/profile\",\n    \"verified\": true\n  },\n  \"description\": \"A black felt fedora. Ideal for 1920s journalists, detectives, and Linux hackers. This hat demonstrates good taste and exudes class.\",\n  \"for_sale\": false,\n  \"id\": 1029025,\n  \"is_limited\": true,\n  \"item_type\": \"asset\",\n  \"lowest_resale_price_robux\": 519990,\n  \"name\": \"The Classic ROBLOX Fedora\",\n  \"observed_at_ms\": 1798333082661,\n  \"price_robux\": 900,\n  \"remaining\": 0,\n  \"sales\": 0,\n  \"total_quantity\": 10647,\n  \"updated\": \"2021-05-25T02:09:30.98Z\",\n  \"url\": \"https://www.roblox.com/catalog/1029025\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `id` | The unique numeric identifier for the catalog asset or bundle. |\n| `name` | The display name of the marketplace item. |\n| `is_limited` | Boolean flag indicating whether the item is a limited collectible available for player resale. |\n| `price_robux` | The original store purchase price of the item denominated in Robux. |\n| `lowest_resale_price_robux` | The lowest active secondary-market listing price in Robux for a limited item. |\n| `total_quantity` | The total number of copies produced or in circulation for this item. |\n| `creator.name` | The username or group name of the entity that authored the item. |\n| `for_sale` | Boolean indicating whether the item is actively available for purchase from the primary shop. |\n| `created` | The ISO 8601 timestamp when the item was first published to the marketplace. |\n\n## Notes\n\n- Requests must provide exactly one lookup field among asset_id, bundle_id, or url.\n- Bundle-specific keys like bundle_items and bundle_type return null when querying standard asset items.\n- To discover item IDs by keyword or category, use [roblox/marketplace-search](/apis/roblox/marketplace-search).\n- Data comes from Roblox and is returned as the source publishes it.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/roblox/marketplace-item",
+  "created_at": "2026-12-27T00:29:51.233Z"
+}

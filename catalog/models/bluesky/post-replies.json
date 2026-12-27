@@ -1,0 +1,75 @@
+{
+  "name": "bluesky/post-replies",
+  "display_name": "Bluesky Post Replies",
+  "type": "api",
+  "vendor": "Bluesky",
+  "vendor_slug": "bluesky",
+  "description": "List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement metrics.",
+  "tags": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "bluesky",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bluesky/post-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+        "description": "Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# Bluesky Post Replies API\n\nThis endpoint returns direct replies to a specific Bluesky post based on its web URL or AT URI. Each reply entry includes the text content, author metadata, and counts for likes, quotes, replies, and reposts.\n\n## Use cases\n\n- Analyze audience feedback and sentiment across discussion threads.\n- Track engagement metrics on responses to public announcements.\n- Extract participant handles and profile identifiers from active conversations.\n- Archive customer inquiries and community responses for external support logs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bluesky/post-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Bluesky post URL, e.g. \"https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l\", or its at:// URI. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"posts\": [\n      {\n        \"authorHandle\": \"bsky.app\",\n        \"authorId\": \"did:plc:z72i7hdynmk6r22z27h6tvur\",\n        \"authorImage\": \"https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka\",\n        \"authorName\": \"Bluesky\",\n        \"createdUtc\": 1729148846,\n        \"id\": \"3l6ovfftinx2m\",\n        \"likes\": 3246,\n        \"quotes\": 41,\n        \"replies\": 63,\n        \"reposts\": 283,\n        \"text\": \"• Anyone can create and subscribe to feeds. There are 50k+ feeds here, like posts from mutuals, news, or cat photos!\\n\\nbsky.app/feeds\\n\\n• The Discover feed sho...\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested post was found. |\n| `data.posts[]` | List of direct reply posts in the thread. |\n| `data.posts[].id` | Record key identifier for the reply post. |\n| `data.posts[].text` | Full text body of the reply post. |\n| `data.posts[].authorHandle` | Bluesky handle of the account that posted the reply. |\n| `data.posts[].authorId` | Decentralized identifier (DID) of the reply author. |\n| `data.posts[].authorName` | Display name of the reply author. |\n| `data.posts[].createdUtc` | Unix timestamp in seconds recording when the reply was posted. |\n| `data.posts[].likes` | Total count of likes on the reply post. |\n| `data.posts[].reposts` | Total count of reposts for the reply post. |\n\n## Notes\n\n- Accepts standard Bluesky post URLs (https://bsky.app/profile/.../post/...) or internal at:// URIs.\n- Returns a single sample of replies for large threads, with no additional pages available.\n- If the post has no responses, data.posts returns an empty list.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bluesky/post-replies",
+  "created_at": "2026-12-27T04:21:47.896Z"
+}

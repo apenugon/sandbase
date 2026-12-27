@@ -1,0 +1,66 @@
+{
+  "name": "alibaba-com/related-products",
+  "display_name": "Alibaba.com Related Products",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "Retrieve recommended items associated with an Alibaba.com listing using a product identifier or page URL.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/related-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "recommendation_type": {
+        "type": "string",
+        "description": "Keep one kind of recommendation on related_products: same_shop (more from this store), bought_together (often bought together) or shop_popular (this store's best sellers); without it all three come."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Related Products API\n\nThis endpoint returns products recommended alongside a given Alibaba.com item, such as items from the same store, frequently bought together sets, or store bestsellers. It requires a target product identifier or detail page link. Users can optionally restrict results to a specific recommendation category or limit the total item count.\n\n## Use cases\n\n- Discover alternative inventory options from the same vendor.\n- Identify complementary goods frequently bundled with a target product.\n- Track top-selling catalog items across competing supplier storefronts.\n- Audit minimum order quantities and pricing spreads across related merchandise.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/related-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"1601725735477\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | On product actions, the product: its ID, a digit string such as 1601725735477 (the id on product rows), or its Alibaba.com product detail link. On buying_request_detail, the url of a buying_requests row (https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=...) or the token after p=; the numeric id of the row is not accepted. Other forms are rejected before any charge. |\n| `recommendation_type` | string | No | Keep one kind of recommendation on related_products: same_shop (more from this store), bought_together (often bought together) or shop_popular (this store's best sellers); without it all three come. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"related_products\",\n  \"count\": 108,\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T09:02:03+00:00\",\n      \"currency\": \"USD\",\n      \"id\": \"1601397787947\",\n      \"image_urls\": [\n        \"https://s.alicdn.com/@sc04/kf/Heb42fed0d1e74035b00847dfc6bc6ac6c.jpg\"\n      ],\n      \"min_order_quantity\": 10,\n      \"min_order_quantity_label\": \"MOQ: 10 pieces\",\n      \"platform\": \"alibaba_intl\",\n      \"price\": 0.7,\n      \"price_label\": \"$0.70\",\n      \"price_max\": 0.7,\n      \"price_min\": 0.7,\n      \"rank\": 1,\n      \"recommendation_type\": \"same_shop\",\n      \"title\": \"Luxury Mobile Phone Cases for iPhone 18 17 Pro 16 15 14 Electroplated Matte Marble Texture Case Phone for iPhone 18 Pro Max case\",\n      \"unit\": \"pieces\",\n      \"url\": \"https://www.alibaba.com/product-detail/Luxury-Mobile-Phone-Cases-for-iPhone_1601397787947.html\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of recommended products returned in the response. |\n| `results[].id` | Unique numerical identifier of the recommended product. |\n| `results[].title` | Title of the recommended product listing. |\n| `results[].recommendation_type` | Category of recommendation, such as same_shop, bought_together, or shop_popular. |\n| `results[].min_order_quantity` | Minimum unit count required to place an order. |\n| `results[].price_min` | Lower bound of the unit price range. |\n| `results[].price_max` | Upper bound of the unit price range. |\n| `results[].image_urls[]` | Direct link to an image of the recommended product. |\n| `results[].url` | Canonical Alibaba.com link to the recommended product detail page. |\n\n## Notes\n\n- The url input accepts either an Alibaba.com product detail link or a numeric product ID string.\n- Setting recommendation_type restricts items to same_shop, bought_together, or shop_popular; omitting it returns all three categories.\n- The limit parameter caps the maximum number of items returned but does not fetch additional pages beyond the initial set.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/related-products",
+  "created_at": "2026-12-27T08:40:39.508Z"
+}

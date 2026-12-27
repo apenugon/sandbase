@@ -1,0 +1,63 @@
+{
+  "name": "amazon-fr/product",
+  "display_name": "Amazon France Product",
+  "type": "api",
+  "vendor": "Amazon France",
+  "vendor_slug": "amazon-fr",
+  "description": "You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French postcode or delivery country.",
+  "tags": [
+    "api",
+    "amazon-fr",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-fr",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-fr/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "HTTPS amazon.fr /dp/ASIN or /gp/product/ASIN URL. Supply this or `asin`."
+      },
+      "asin": {
+        "type": "string",
+        "example": "B0GFBS22KN",
+        "description": "Ten-character Amazon Standard Identification Number. Supply this or `url`. Pattern: ^[A-Za-z0-9]{10}$."
+      },
+      "country": {
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 delivery country outside France, e.g. AT, DE, BE (glow COUNTRY). Mutually exclusive with `postcode`; for France use `postcode`. Pattern: ^[A-Za-z]{2}$."
+      },
+      "postcode": {
+        "type": "string",
+        "description": "French postcode to deliver to (glow LOCATION_INPUT). Mutually exclusive with `country`. Pattern: ^[0-9]{5}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon France Product API\n\nThis API retrieves product details from an Amazon France (amazon.fr) product listing, including featured offer pricing, inventory status, delivery estimates, merchant details, ratings, and image galleries. Requests require either a 10-character ASIN or a product URL. You can optionally supply a French postcode or international country code to retrieve location-specific shipping promises and prices.\n\n## Use cases\n\n- Tracking price fluctuations and stock availability for products sold on Amazon.fr.\n- Checking localized shipping rates and delivery cutoff dates for specific French postal codes.\n- Auditing whether Amazon or a third-party merchant holds the featured Buy Box offer.\n- Extracting product feature bullets, descriptions, and high-resolution image URLs for catalog enrichment.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-fr/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asin\": \"B0GFBS22KN\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | No | Ten-character Amazon Standard Identification Number. Supply this or `url`. Pattern: ^[A-Za-z0-9]{10}$. |\n| `country` | string | No | ISO 3166-1 alpha-2 delivery country outside France, e.g. AT, DE, BE (glow COUNTRY). Mutually exclusive with `postcode`; for France use `postcode`. Pattern: ^[A-Za-z]{2}$. |\n| `postcode` | string | No | French postcode to deliver to (glow LOCATION_INPUT). Mutually exclusive with `country`. Pattern: ^[0-9]{5}$. |\n| `url` | string | No | HTTPS amazon.fr /dp/ASIN or /gp/product/ASIN URL. Supply this or `asin`. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asin\": \"B0GFBS22KN\",\n  \"availability_text\": \"En stock\",\n  \"byline\": \"Visiter la boutique Trust\",\n  \"country\": \"FR\",\n  \"delivery\": {\n    \"benefit_program\": \"paid_shipping\",\n    \"condition\": null,\n    \"cutoff\": null,\n    \"date\": \"samedi 2 janvier\",\n    \"free\": false,\n    \"message\": \"Livraison à 3,99 € samedi 2 janvier . Détails\",\n    \"price_amount\": 3.99,\n    \"price_text\": \"à 3,99 €\",\n    \"type\": \"Livraison\"\n  },\n  \"destination\": {\n    \"city\": null,\n    \"country_code\": null,\n    \"label\": \"États-Unis\",\n    \"location_type\": null,\n    \"postcode\": null,\n    \"state\": null\n  },\n  \"destination_verified\": false,\n  \"fastest_delivery\": null,\n  \"features\": [\n    \"MULTITÂCHE ÉPATANT – Connectez et alternez entre trois appareils Bluetooth à la fois : ce clavier sans fil multi-appareils est taillé pour les pros du multit...\"\n  ],\n  \"in_stock\": true,\n  \"list_price\": {\n    \"amount\": null,\n    \"currency\": null,\n    \"display\": null\n  },\n  \"marketplace_id\": \"A13V1IB3VIYZZH\",\n  \"merchant_id\": \"A1X6FK5RDHNB96\",\n  \"observed_at_ms\": 1798333385785,\n  \"photos\": [\n    \"https://m.media-amazon.com/images/I/71VY7aEFpOL._AC_SL1500_.jpg\"\n  ],\n  \"price\": {\n    \"amount\": 16.66,\n    \"currency\": \"EUR\",\n    \"display\": \"16,66 €\"\n  },\n  \"rating\": {\n    \"count\": 846,\n    \"text\": \"4,3 sur 5 étoiles\",\n    \"value\": 4.3\n  },\n  \"sold_by\": \"Amazon\",\n  \"title\": \"Trust Vira Clavier sans Fil Bluetooth AZERTY Français, Rechargeable, Noir\",\n  \"url\": \"https://www.amazon.fr/dp/B0GFBS22KN\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `asin` | The 10-character Amazon Standard Identification Number identifying the product. |\n| `price.amount` | The current featured offer price as a numeric value. |\n| `price.currency` | ISO currency code for the price, typically EUR. |\n| `in_stock` | Boolean indicating whether the item is available to order. |\n| `delivery.date` | The estimated delivery date string shown to the buyer. |\n| `delivery.price_amount` | Shipping fee for standard delivery as a numeric value. |\n| `rating.value` | Average customer review rating on a scale from 1.0 to 5.0. |\n| `rating.count` | Total count of customer ratings submitted for the product. |\n| `sold_by` | The merchant or entity selling the product offer. |\n| `photos[]` | Direct URLs to the product's gallery images. |\n\n## Notes\n\n- Requests must include either `asin` (10 alphanumeric characters) or `url` (a valid amazon.fr product URL).\n- The `postcode` (5-digit French postal code) and `country` (2-letter ISO code for non-France destinations) parameters are mutually exclusive.\n- To find product ASINs by keyword before calling this endpoint, use [amazon-fr/search](/apis/amazon-fr/search).\n- Data comes from Amazon France and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-fr/product",
+  "created_at": "2026-12-27T00:32:36.597Z"
+}

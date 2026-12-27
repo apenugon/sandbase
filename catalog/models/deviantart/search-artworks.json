@@ -1,0 +1,63 @@
+{
+  "name": "deviantart/search-artworks",
+  "display_name": "DeviantArt Artwork Search",
+  "type": "api",
+  "vendor": "DeviantArt",
+  "vendor_slug": "deviantart",
+  "description": "Search DeviantArt artworks by keyword to retrieve image links, metadata, and artist profiles. Returns up to 60 ranked results per page.",
+  "tags": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/deviantart/search-artworks"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "example": "cyberpunk",
+        "description": "Search words for DeviantArt artworks, such as cyberpunk or landscape."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.216)",
+    "formula_variables": [],
+    "reference_price": 0.216,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.216
+      }
+    ]
+  },
+  "readme": "# DeviantArt Artwork Search API\n\nThis endpoint retrieves DeviantArt artworks matching a specified search query. Each entry includes image dimensions, direct image links, creator details, and maturity ratings. It requires a search keyword and accepts an optional pagination token for retrieving further pages.\n\n## Use cases\n\n- Find illustration references and concept art based on specific themes or styles.\n- Track art submissions across particular genres or subject categories.\n- Discover artists on DeviantArt specializing in specific art mediums.\n- Build image feeds matching user-entered search queries.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/deviantart/search-artworks\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"cyberpunk\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words for DeviantArt artworks, such as cyberpunk or landscape. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search_artworks\",\n  \"count\": 60,\n  \"next_page_token\": \"pt1.9-eVzVSntk9UU2028WuxTKhM_5RossWb3fTcSiTej4Q9m3swy9tKUHE3bFgYvgARAX1yv1lWOhIVHGynwqsQUFJyL0yUWTWGbnN71exJV9kRkXDKI7vFilEBDb_Gef3-kxsdxs-w-jlmgwjYayRLyYZ_4...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"deviantart\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://a.deviantart.net/avatars/k/h/khius.png?6\",\n      \"author_url\": \"https://www.deviantart.com/KHIUS\",\n      \"author_username\": \"KHIUS\",\n      \"collected_at\": \"2026-12-27T09:03:27+00:00\",\n      \"content_rating\": \"nonadult\",\n      \"height\": 663,\n      \"id\": \"1423568692\",\n      \"image_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/u/430f78f5-85f2-4fe7-a800-84b0379dde92/unw19.png/v1/fill/w_1206,h_663,q_70,strp/mist_by_khius_dnjk0ms...\",\n      \"platform\": \"deviantart\",\n      \"published_at\": \"2026-12-19T21:46:33+00:00\",\n      \"rank\": 1,\n      \"tags\": [],\n      \"thumbnail_url\": \"https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/u/430f78f5-85f2-4fe7-a800-84b0379dde92/unw19.png/v1/fill/w_300,h_165,q_70,strp/mist_by_khius_dnjk0ms-...\",\n      \"title\": \"mist\",\n      \"url\": \"https://www.deviantart.com/khius/art/mist-1423568692\",\n      \"width\": 1206\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the artwork on DeviantArt. |\n| `results[].title` | Title of the artwork. |\n| `results[].author_username` | Username of the artist who uploaded the piece. |\n| `results[].author_url` | Web address of the artist's DeviantArt profile. |\n| `results[].image_url` | Direct link to the full-size image file. |\n| `results[].thumbnail_url` | Direct link to the thumbnail preview of the image. |\n| `results[].content_rating` | Maturity classification indicating whether the content is nonadult or adult. |\n| `results[].rank` | Search ranking position of the artwork starting from 1. |\n| `next_page_token` | Token string used to fetch the subsequent page of results. |\n\n## Notes\n\n- Each request yields up to 60 artwork records per page.\n- Leave out page_token on the first search, then provide the received next_page_token value to access the next page.\n- Tags as well as view, favorite, comment, and download statistics are empty here and require an artwork detail lookup.\n- The next_page_token attribute is omitted when reaching the final page of results.\n\n## Pricing\n\n$0.216 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/deviantart/search-artworks",
+  "created_at": "2026-12-27T08:48:52.468Z"
+}

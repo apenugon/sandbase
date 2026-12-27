@@ -1,0 +1,54 @@
+{
+  "name": "instagram/v2/user-about-info",
+  "display_name": "Instagram User About Account Info",
+  "type": "api",
+  "vendor": "Instagram",
+  "vendor_slug": "instagram",
+  "description": "Retrieve metadata from an Instagram profile's About this account panel, including registration date, country of location, and verification details. Accepts either a username, full profile URL, or user ID.",
+  "tags": [
+    "api",
+    "instagram"
+  ],
+  "capabilities": [
+    "api",
+    "instagram"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/instagram/v2/user-about-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "title": "User Id",
+        "example": "217867189",
+        "description": "User ID"
+      },
+      "username": {
+        "type": "string",
+        "title": "Username",
+        "example": "instagram",
+        "description": "Username"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.002
+  },
+  "readme": "# Instagram User About Account Info API\n\nThis endpoint returns the public background details displayed in an Instagram profile's About this account section. It supplies account registration dates, verification dates, country location, and verification status. Requests require either a valid Instagram username, full profile URL, or numeric user ID.\n\n## Use cases\n\n- Verify the geographic origin and registration age of influencer accounts.\n- Inspect verification timestamps during account security audits.\n- Identify newly registered profiles suspected of brand impersonation.\n- Assess account authenticity by reviewing registration dates and location history.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/instagram/v2/user-about-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"instagram\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | No | Username |\n| `user_id` | string | No | User ID |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"accounts_with_shared_followers\": null,\n    \"country\": \"United States\",\n    \"date_joined\": \"February 2012\",\n    \"date_joined_as_timestamp\": 1328054400,\n    \"date_verified\": \"November 2026\",\n    \"date_verified_as_timestamp\": 1793491200,\n    \"former_usernames\": 0,\n    \"id\": 25025320,\n    \"is_verified\": true,\n    \"username\": null\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.country` | The primary country or region associated with the account. |\n| `data.date_joined` | Human-readable month and year when the account joined Instagram. |\n| `data.date_joined_as_timestamp` | Unix timestamp representing the date the account joined. |\n| `data.date_verified` | Human-readable month and year when the account received verification. |\n| `data.date_verified_as_timestamp` | Unix timestamp representing the verification date. |\n| `data.id` | Unique numeric identifier for the Instagram user. |\n| `data.is_verified` | Boolean flag indicating whether the account holds a verified badge. |\n| `data.former_usernames` | Total count of previous usernames associated with the account. |\n\n## Notes\n\n- Provide either username or user_id; passing a full profile URL in the username field is also supported.\n- The data.username and data.accounts_with_shared_followers fields return as null in responses.\n- The former_usernames field returns 0 if previous username history is unavailable.\n\n## Pricing\n\n$0.002 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/instagram/v2/user-about-info",
+  "created_at": "2026-12-27T04:31:54.584Z"
+}

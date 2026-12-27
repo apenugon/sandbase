@@ -1,0 +1,145 @@
+# Sketchfab Get User API: pricing, parameters and code examples
+
+`sketchfab/get-user` · data API · Sketchfab · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/sketchfab.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sketchfab%2Fget-user#inspect)
+
+**Price:** about $0.01 per call · **Modes:** sync
+
+Who made a model, or how active a creator or institution (e.g.
+
+## Pricing
+
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "sketchfab/get-user"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('sketchfab/get-user', {})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("sketchfab/get-user", {});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "sketchfab/get-user", sandbase.Params{})
+```
+
+Same call via the path form: `POST /v1/api/sketchfab/get-user` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `url` | string |  | https://sketchfab.com/{username}; used when username is absent.  |
+| `username` | string |  | Sketchfab username, e.g. Smithsonian (a profile URL is accepted too).  |
+
+## Details
+
+This API retrieves public profile information and activity statistics for a Sketchfab creator or organization. It requires either a Sketchfab username or a complete profile URL. The response includes biographical details, account tier, contact links, and aggregate counts for models, followers, and collections.
+
+### Use cases
+
+- Verify the identity, bio, and external website of a 3D asset creator.
+- Evaluate an artist's or institution's catalog size using total model and collection counts.
+- Display author metadata alongside 3D assets in a digital asset management system.
+- Track community reach and engagement metrics such as follower counts over time.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/sketchfab/get-user" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"username": "Smithsonian"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `url` | string | No | https://sketchfab.com/{username}; used when username is absent. |
+| `username` | string | No | Sketchfab username, e.g. Smithsonian (a profile URL is accepted too). |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "account": "prem",
+  "avatar_url": "https://media.sketchfab.com/avatars/109093e6abba4781a75084e1dc91c376/c82e2b497da1474da172b359c070e517.png",
+  "biography": "The 3D Program is a small group of technologists working within the Smithsonian Institution's Digitization Program Office. We focus on using 3D digitization ...",
+  "city": "Washington",
+  "collection_count": 2,
+  "country": "DC",
+  "date_joined": "2019-07-02T13:07:09.229542",
+  "display_name": "The Smithsonian Institution",
+  "follower_count": 4394,
+  "following_count": 2,
+  "like_count": 0,
+  "model_count": 172,
+  "observed_at_ms": 1798333201173,
+  "profile_url": "https://sketchfab.com/Smithsonian",
+  "source_url": "https://api.sketchfab.com/v3/users/27357ad36f1b4038aa95f6290e6e39be",
+  "tagline": "Now you can download, remix, reuse and share our CC0 content, for free, for any purpose! Send examples of remixes on twitter: @smithsonian3d",
+  "uid": "27357ad36f1b4038aa95f6290e6e39be",
+  "username": "Smithsonian",
+  "website": "http://3d.si.edu"
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `account` | The subscription tier or account type of the user, such as 'prem'. |
+| `display_name` | The public display name configured on the user profile. |
+| `uid` | The unique internal identifier string for the Sketchfab user account. |
+| `date_joined` | The UTC creation timestamp of the account in ISO 8601 format. |
+| `model_count` | The total number of 3D models published by the account. |
+| `follower_count` | The total number of users following this account. |
+| `website` | The external website URL linked in the user's profile. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the profile data was captured. |
+
+### Notes
+
+- You can supply either the raw `username` or a full profile link in `url` (e.g., 'https://sketchfab.com/Smithsonian').
+- To list and inspect individual 3D assets published by this creator, pass the username to [sketchfab/search-models](/apis/sketchfab/search-models).
+- Location values like `city` and `country` are user-provided free-text strings and may be blank or contain abbreviations.
+- Data comes from Sketchfab and is returned as the source publishes it.
+
+### Pricing
+
+$0.01 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/sketchfab/get-user.json`](../../../catalog/models/sketchfab/get-user.json) · Store page: https://www.sandbase.ai/model/sketchfab/get-user

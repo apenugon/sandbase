@@ -1,0 +1,85 @@
+{
+  "name": "firecrawl/research-search",
+  "display_name": "Firecrawl Research Search",
+  "type": "api",
+  "vendor": "Firecrawl",
+  "vendor_slug": "firecrawl",
+  "description": "Find research papers, studies and preprints about a topic or research question, for a literature review or to cite the evidence, then use indexed paperIds for follow-up calls.",
+  "tags": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "capabilities": [
+    "api",
+    "firecrawl",
+    "research"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/firecrawl/research-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "k": {
+        "type": "number",
+        "example": 40,
+        "description": "Maximum results to return."
+      },
+      "to": {
+        "type": "string",
+        "description": "Inclusive end date, YYYY-MM-DD."
+      },
+      "from": {
+        "type": "string",
+        "description": "Inclusive start date, YYYY-MM-DD."
+      },
+      "sort": {
+        "type": "string",
+        "example": "relevance",
+        "description": "relevance (default) or date_desc, which returns the newest of the most relevant papers."
+      },
+      "query": {
+        "type": "string",
+        "example": "attention mechanism transformer language models",
+        "description": "Question or search phrase."
+      },
+      "authors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Author filters."
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Paper categories."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001
+  },
+  "readme": "# Firecrawl Research Search API\n\nThe Firecrawl Research Search API queries academic papers, preprints, and related web documents, returning ranked results with titles, abstracts, author lists, and identifier metadata. It requires a search query string and accepts optional parameters for result count, date filters, author filters, category filters, and sort order.\n\n## Use cases\n\n- Compile relevant studies and preprints for automated literature reviews.\n- Look up standard publication identifiers like arXiv IDs, DOIs, and PMIDs for a research topic.\n- Filter recent publications within a defined date window to track new developments in a field.\n- Retrieve indexed paper identifiers to feed into subsequent document retrieval and analysis pipelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/firecrawl/research-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"attention mechanism transformer language models\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Question or search phrase. |\n| `k` | number | No | Maximum results to return. |\n| `authors` | array<string> | No | Author filters. |\n| `categories` | array<string> | No | Paper categories. |\n| `from` | string | No | Inclusive start date, YYYY-MM-DD. |\n| `to` | string | No | Inclusive end date, YYYY-MM-DD. |\n| `sort` | string | No | relevance (default) or date_desc, which returns the newest of the most relevant papers. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"partial\": false,\n  \"results\": [\n    {\n      \"abstract\": \"The Transformer is a fully attention-based alternative to recurrent networks that has achieved state-of-the-art results across a range of NLP tasks. In this ...\",\n      \"authors\": [\n        \"Jesse Vig\"\n      ],\n      \"createdDate\": \"2019-06-07\",\n      \"fullTextLicensed\": true,\n      \"ids\": {\n        \"arxiv\": [\n          \"1906.04284\"\n        ]\n      },\n      \"paperId\": \"5433133834159573273\",\n      \"primaryId\": \"arxiv:1906.04284\",\n      \"title\": \"Analyzing the Structure of Attention in a Transformer Language Model\",\n      \"updateDate\": \"2019-06-20\"\n    }\n  ],\n  \"success\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `success` | Boolean flag indicating whether the search request completed successfully. |\n| `partial` | Boolean flag indicating whether the returned data is a partial result set from the search pool. |\n| `results[].paperId` | Unique string identifier for the paper, preserved for subsequent API operations. |\n| `results[].primaryId` | Primary external identifier prefixed by source type, such as arXiv or PubMed ID. |\n| `results[].title` | Full title of the paper or document. |\n| `results[].abstract` | Summary text or abstract of the research paper. |\n| `results[].authors[]` | Full name of a contributing author; omitted when author details are unavailable or for web-only results. |\n| `results[].createdDate` | Initial publication or indexing date formatted as YYYY-MM-DD; omitted when unknown. |\n| `results[].updateDate` | Date of the most recent revision or update formatted as YYYY-MM-DD; omitted when unknown. |\n| `results[].fullTextLicensed` | Boolean indicating whether full text reading rights are licensed for the record. |\n\n## Notes\n\n- Date filters `from` and `to` require inclusive ISO date strings formatted as YYYY-MM-DD.\n- Results prefixed with `web:` represent web-only links and omit author lists, creation dates, and update dates.\n- Use the returned `paperId` values to fetch document content via [firecrawl/research-read](/apis/firecrawl/research-read) or discover citations via [firecrawl/research-related](/apis/firecrawl/research-related).\n- Data comes from Firecrawl Research and is returned as the source publishes it.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/firecrawl/research-search",
+  "created_at": "2026-12-27T00:48:49.263Z"
+}

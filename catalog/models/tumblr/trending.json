@@ -1,0 +1,56 @@
+{
+  "name": "tumblr/trending",
+  "display_name": "Tumblr Trending Posts",
+  "type": "api",
+  "vendor": "Tumblr",
+  "vendor_slug": "tumblr",
+  "description": "Get posts currently trending on Tumblr's Explore page with their like, reblog, and reply totals. Accepts an optional limit parameter to restrict the number of results.",
+  "tags": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tumblr/trending"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.010062)",
+    "formula_variables": [],
+    "reference_price": 0.010062,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.010062
+      }
+    ]
+  },
+  "readme": "# Tumblr Trending Posts API\n\nThis endpoint returns the top 20 trending posts featured on Tumblr's Explore page, including engagement metrics like likes, reblogs, and replies. No request parameters are required to fetch the standard set of posts. An optional limit integer can be supplied to cap the response size.\n\n## Use cases\n\n- Monitor viral media and emerging meme formats across Tumblr in real time.\n- Track engagement benchmarks for top-performing content by comparing like and reblog counts.\n- Feed trending Tumblr discussions into an external social intelligence dashboard.\n- Identify influential blogs and creators currently gaining visibility on the Explore tab.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tumblr/trending\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Notes\n\n- Returns at most 20 trending posts in a single call.\n- The limit parameter must be an integer greater than or equal to 1, which trims the result count without fetching extra items.\n- Omitting all parameters returns the full standard batch of trending posts.\n\n## Pricing\n\n$0.010062 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tumblr/trending",
+  "created_at": "2026-12-27T08:14:19.49Z"
+}

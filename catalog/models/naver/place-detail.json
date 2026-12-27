@@ -1,0 +1,54 @@
+{
+  "name": "naver/place-detail",
+  "display_name": "Naver Place Detail",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "After place_search, or with an id from a pcmap.place.naver.com / m.place.naver.com / map.naver.com/p/entry/place URL.",
+  "tags": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/place-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "A Naver Place URL instead of place_id: pcmap.place.naver.com/{type}/{id}/..., m.place.naver.com/{type}/{id}/..., map.naver.com/p/entry/place/{id}."
+      },
+      "place_id": {
+        "type": "string",
+        "description": "Naver Place business id (e.g. 1501340733). Pattern: ^[0-9]{1,20}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Naver Place Detail API\n\nThe Naver Place Detail API retrieves complete profile information for a single location on Naver Maps, including addresses, operating hours, menus, contact links, coordinates, and aggregate review counts. It accepts either a numeric Naver Place business ID or a direct place URL from pcmap, mobile, or entry domains.\n\n## Use cases\n\n- Displaying up-to-date business hours and break times on a restaurant directory.\n- Importing restaurant menu items, descriptions, and current prices into a food delivery database.\n- Extracting geographic coordinates, parking details, and walking directions for mapping applications.\n- Tracking visitor rating scores and total review counts across competitor retail locations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/place-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"place_id\": \"1501340733\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `place_id` | string | No | Naver Place business id (e.g. 1501340733). Pattern: ^[0-9]{1,20}$. |\n| `url` | string | No | A Naver Place URL instead of place_id: pcmap.place.naver.com/{type}/{id}/..., m.place.naver.com/{type}/{id}/..., map.naver.com/p/entry/place/{id}. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"address\": \"서울 강남구 역삼동 697-44\",\n  \"blog_cafe_reviews_total\": 489,\n  \"booking\": {\n    \"booking_business_id\": \"1174717\",\n    \"business_type_id\": \"6\",\n    \"display_name\": \"방문\",\n    \"url\": \"https://m.booking.naver.com/booking/6/bizes/1174717\"\n  },\n  \"business_hours\": {\n    \"days\": [\n      {\n        \"break_hours\": [],\n        \"close\": \"24:00\",\n        \"day\": \"일\",\n        \"description\": null,\n        \"ends_next_day\": false,\n        \"open\": \"16:00\"\n      }\n    ],\n    \"status\": \"영업 종료\",\n    \"status_description\": \"16:00에 영업 시작\"\n  },\n  \"business_type\": \"restaurant\",\n  \"category\": \"돼지고기구이\",\n  \"category_code\": \"1005869\",\n  \"category_codes\": [\n    \"220036\"\n  ],\n  \"conveniences\": [\n    \"예약\"\n  ],\n  \"coordinate\": {\n    \"x\": \"127.0464721\",\n    \"y\": \"37.5050474\"\n  },\n  \"description\": \"'솜씨는 올리고, 거품은 확 줄였다!'\\n\\n가장 맛있는 고기를 부담 없이 즐기는 일상 외식 참숯 생고기, 생활생돈입니다.\\n\\n부산에서 사랑받아온 생활생돈이 드디어 서울에 상륙했습니다!\\n\\n생활생돈 선릉본점에서 참숯으로 구워 더욱 맛있게 즐기는 생고기를 만나보세요.\\n\\n선릉역 직장인들의 삼...\",\n  \"directions\": \"선릉역 5번 출구에서 200m, 도보로 3분 거리에 위치하고 있습니다.\",\n  \"homepage\": \"https://www.instagram.com/daily.oo.meat/\",\n  \"image_count\": 22,\n  \"images\": [\n    {\n      \"height\": 1000,\n      \"url\": \"https://ldb-phinf.pstatic.net/20261127_1/1795745713175pupck_JPEG/KakaoTalk_20261127_095902851_13.jpg\",\n      \"width\": 1500\n    }\n  ],\n  \"keywords\": [\n    \"선릉삼겹살\"\n  ],\n  \"links\": [\n    {\n      \"is_dead\": false,\n      \"landing_url\": \"https://www.instagram.com/daily.oo.meat/\",\n      \"type\": \"인스타그램\",\n      \"url\": \"https://www.instagram.com/daily.oo.meat/\"\n    }\n  ],\n  \"menu_images\": [\n    \"https://ldb-phinf.pstatic.net/20251231_2/1767167345389JfD6M_JPEG/1000019834.jpg\"\n  ],\n  \"menus\": {\n    \"categories\": [\n      {\n        \"id\": \"recommend\",\n        \"item_ids\": [\n          \"zfwjHNfg76NH8LF7kdcC\"\n        ],\n        \"kind\": \"recommend\",\n        \"name\": \"추천 메뉴\"\n      }\n    ],\n    \"count\": 19,\n    \"course_count\": 0,\n    \"items\": [\n      {\n        \"description\": null,\n        \"has_image\": false,\n        \"id\": \"TrnJmLpTqRDqrdmwBQnJ\",\n        \"is_set_menu\": false,\n        \"name\": \"(점심특선)제육볶음+된장찌개\",\n        \"price\": \"10,000원\",\n        \"price_type\": \"fixed\",\n        \"type\": \"normal\"\n      }\n    ],\n    \"updated_at\": \"26.10.02\"\n  },\n  \"name\": \"생활생돈 선릉본점\",\n  \"new_opening\": false,\n  \"observed_at_ms\": 1798333145030,\n  \"parking\": {\n    \"description\": \"건물 주차장 이용 가능, 2시간 주차 지원\",\n    \"extra_fee\": null,\n    \"is_free\": true,\n    \"normal_fee\": null\n  },\n  \"phone\": null,\n  \"place_id\": \"1501340733\",\n  \"region_code\": \"09680101\",\n  \"related_links\": [\n    {\n      \"name\": \"식신\",\n      \"url\": \"https://www.siksinhot.com/P/1708377\"\n    }\n  ],\n  \"road_address\": \"서울 강남구 테헤란로51길 16 지상1층\",\n  \"source_url\": \"https://pcmap.place.naver.com/restaurant/1501340733/home\",\n  \"static_map_url\": \"https://simg.pstatic.net/static.map/v2/map/staticmap.bin?center=127.0464721%2C37.5050474&level=16&dataversion=179.054&caller=naver_mstore&markers=pos%3A127.0...\",\n  \"url\": \"https://pcmap.place.naver.com/restaurant/1501340733/home\",\n  \"virtual_phone\": \"0507-1471-9236\",\n  \"visitor_review_media_total\": 955,\n  \"visitor_reviews_score\": 4.97,\n  \"visitor_reviews_text_total\": 755,\n  \"visitor_reviews_total\": 825\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `place_id` | The numeric identifier assigned to the business location on Naver Place. |\n| `coordinate.x` | The longitude coordinate of the place as a string in WGS84 format. |\n| `coordinate.y` | The latitude coordinate of the place as a string in WGS84 format. |\n| `business_hours.days[].break_hours` | An array of operational breaks for that day with start and end times in 24-hour HH:mm format. |\n| `parking.is_free` | Boolean indicating whether free on-site or supported parking is available. |\n| `menus.items[].price` | The item price formatted as a string including currency units (e.g., '10,000원'). |\n| `visitor_reviews_score` | The aggregate visitor review score as a decimal float out of 5.0. |\n| `visitor_reviews_total` | The total number of registered visitor reviews for the place. |\n| `booking.url` | The direct web link for making a reservation through Naver Booking. |\n\n## Notes\n\n- Provide either `place_id` (a 1 to 20 digit numeric string) or a supported Naver Place URL under `pcmap.place.naver.com`, `m.place.naver.com`, or `map.naver.com/p/entry/place`.\n- To read individual user feedback rather than total counts, use [naver/place-visitor-reviews](/apis/naver/place-visitor-reviews).\n- For the complete image gallery beyond the sample images in this response, query [naver/place-photos](/apis/naver/place-photos).\n- Data comes from Naver Place and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/place-detail",
+  "created_at": "2026-12-27T00:53:51.205Z"
+}

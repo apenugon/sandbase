@@ -1,0 +1,56 @@
+{
+  "name": "hongguo/release-calendar",
+  "display_name": "Hongguo Short Drama Release Calendar",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List upcoming short drama series from Hongguo's reservation chart sorted by expected release date, with an optional limit parameter to cap results.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/release-calendar"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Release Calendar API\n\nThis endpoint delivers the top 100 upcoming releases from the Hongguo Short Drama reservations chart, ordered with the nearest expected release first. Each item includes metadata such as title, plot description, genre tags, exact subscriber counts, and chart rank. A single optional parameter allows restricting the number of returned records without pagination.\n\n## Use cases\n\n- Track upcoming Hongguo short drama release schedules to forecast platform content trends.\n- Monitor top-ranking reserved series based on audience subscription numbers.\n- Aggregate release dates and genre tags for entertainment scheduling calendars.\n- Identify high-demand upcoming drama titles to plan editorial review coverage.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/release-calendar\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"release_calendar\",\n  \"count\": 100,\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"bookmark_count\": 88,\n      \"bookmark_count_label\": \"88收藏\",\n      \"collected_at\": \"2026-12-27T08:40:20+00:00\",\n      \"cover_url\": \"https://p3-reading-sign.fqnovelpic.com/novel-pic/b1337d9383a209a01571eff16dd8ad92~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=253f70db&x-expires=1803543...\",\n      \"description\": \"谁都以为神堂防御系神子稳操胜券，结果夜修罗当场一刀斩碎神印，把神堂脸面按在地上摩擦。公会九子齐聚设局，直接玩死神子；桃子假意赴死，反手掀翻神堂筹谋已久的神征计划。化妖池底兄弟几人拿命硬破三厄劫，陈昊宇更是胆大包天，坑走妖皇本命东皇钟，还借神躯复活颜迟迟。本以为神堂大军压境稳赢，不料方烈直接全军亮剑，扬言一挑全世界...\",\n      \"expected_release_at\": \"2026-12-30T00:00:00+00:00\",\n      \"expected_release_label\": \"预计12月30日上线\",\n      \"id\": \"7719154496340773912\",\n      \"is_paid\": false,\n      \"platform\": \"hongguo\",\n      \"rank\": 23,\n      \"reservation_only\": true,\n      \"subscribe_count\": 3644010,\n      \"tags\": [\n        \"奇幻脑洞\"\n      ],\n      \"title\": \"觉醒伪神：神明弃我我自为神11\",\n      \"url\": \"https://hongguoduanju.com/detail?series_id=7719154496340773912\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The title of the upcoming short drama series. |\n| `results[].rank` | The position of the series on the platform reservation chart. |\n| `results[].expected_release_at` | The estimated release date and time formatted as an ISO 8601 timestamp. |\n| `results[].expected_release_label` | The display label indicating the expected release date on the platform. |\n| `results[].subscribe_count` | The total number of users who subscribed to notifications for the series. |\n| `results[].bookmark_count` | The total count of user bookmarks for the series. |\n| `results[].tags[]` | Category and genre tags assigned to the series. |\n| `results[].description` | The plot summary or synopsis of the series. |\n\n## Notes\n\n- Results are delivered in a single response with no pagination.\n- The optional limit parameter caps the returned array size but does not retrieve additional records beyond the default maximum.\n- Series with unannounced release dates appear at the end of the results list with no expected_release_at field.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/release-calendar",
+  "created_at": "2026-12-27T07:57:42.945Z"
+}

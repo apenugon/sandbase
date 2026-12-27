@@ -1,0 +1,64 @@
+{
+  "name": "lemmy/federated-instances",
+  "display_name": "Lemmy Federated Servers",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "List the servers that a Lemmy instance links to or blocks, with filtering options for domain keywords.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/federated-instances"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Part of a server's domain, such as mastodon; leave it out for all."
+      },
+      "section": {
+        "type": "string",
+        "description": "Which list: linked (default, servers it exchanges posts with) or blocked."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012605)",
+    "formula_variables": [],
+    "reference_price": 0.012605,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012605
+      }
+    ]
+  },
+  "readme": "# Lemmy Federated Servers API\n\nThis endpoint returns federated servers associated with a chosen Lemmy instance, detailing their connection status, software type, and release version. It accepts filters for linked or blocked domains and can narrow results using a domain keyword. Queries target lemmy.zip by default.\n\n## Use cases\n\n- Audit the domain blocklist of a Lemmy community for moderation analysis.\n- Map out Fediverse network connections between Lemmy and remote instances.\n- Search for specific Mastodon or Lemmy domains federated with a target server.\n- Track the software types and versions running across linked Fediverse instances.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/federated-instances\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `instance` | string | No | Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too. |\n| `keyword` | string | No | Part of a server's domain, such as mastodon; leave it out for all. |\n| `section` | string | No | Which list: linked (default, servers it exchanges posts with) or blocked. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"federated_instances\",\n  \"count\": 300,\n  \"platform\": \"lemmy\",\n  \"results\": [\n    {\n      \"created_at\": \"2025-06-11T13:06:43+00:00\",\n      \"domain\": \"bandwagon.fm\",\n      \"id\": \"6875\",\n      \"instance\": \"lemmy.zip\",\n      \"platform\": \"lemmy\",\n      \"rank\": 1,\n      \"section\": \"linked\",\n      \"software\": \"emissary\",\n      \"updated_at\": \"2026-12-27T00:03:09+00:00\",\n      \"version\": \"0.9.0\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of server records returned in the response. |\n| `results[].id` | Unique identifier assigned to the federation record. |\n| `results[].domain` | Domain name of the federated server. |\n| `results[].instance` | Host server providing the federation list. |\n| `results[].rank` | Position index of the domain in the result list. |\n| `results[].section` | Federation category indicating whether the server is linked or blocked. |\n| `results[].software` | Application running on the remote domain, such as Mastodon or Emissary. |\n| `results[].version` | Software release version reported by the remote domain. |\n| `results[].created_at` | Timestamp marking when the federation record was first logged. |\n\n## Notes\n\n- Each call returns up to 300 servers.\n- The section parameter accepts either linked or blocked.\n- Leaving the keyword parameter blank returns all domains in the selected section.\n- Certain servers like lemmy.world block direct querying, so queries default to lemmy.zip.\n\n## Pricing\n\n$0.012605 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/federated-instances",
+  "created_at": "2026-12-27T08:55:23.336Z"
+}

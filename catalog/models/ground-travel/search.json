@@ -1,0 +1,151 @@
+{
+  "name": "ground-travel/search",
+  "display_name": "Ground Travel Train and Bus Search",
+  "type": "api",
+  "vendor": "Ground Travel",
+  "vendor_slug": "ground-travel",
+  "description": "Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations, departure and arrival times, transfers, and total fares.",
+  "tags": [
+    "api",
+    "ground-travel",
+    "travel"
+  ],
+  "capabilities": [
+    "api",
+    "ground-travel",
+    "travel"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/ground-travel/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "origin",
+      "destination",
+      "date"
+    ],
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date",
+        "example": "2027-01-26",
+        "description": "Departure date in YYYY-MM-DD format (e.g. 2027-01-26), from today up to 364 days ahead."
+      },
+      "mode": {
+        "enum": [
+          "train",
+          "bus",
+          "both"
+        ],
+        "type": "string",
+        "default": "both",
+        "description": "Which trips to return: train, bus or both (default both)."
+      },
+      "sort": {
+        "enum": [
+          "departure",
+          "arrival",
+          "price",
+          "duration"
+        ],
+        "type": "string",
+        "default": "departure",
+        "description": "Order of the trips: departure (earliest first, the default), arrival, price (cheapest first) or duration (shortest first)."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 100,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Trips per page (1-100, default 100). A search has at most 50 pages, so on a busy route a very small limit does not reach every trip."
+      },
+      "adults": {
+        "type": "integer",
+        "default": 1,
+        "maximum": 9,
+        "minimum": 1,
+        "description": "Number of adults (1-9, default 1). Prices are for the whole party. At most 9 travelers in total."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "The nextCursor of the previous page, to get the next one. Omit it for the first page."
+      },
+      "origin": {
+        "type": "string",
+        "example": "Berlin",
+        "description": "Departure city by name (e.g. Berlin). Add the country when the name is common (e.g. Valencia, Spain)."
+      },
+      "children": {
+        "type": "integer",
+        "maximum": 8,
+        "minimum": 0,
+        "description": "Number of children aged 6 to 11 (e.g. 1)."
+      },
+      "currency": {
+        "enum": [
+          "EUR",
+          "USD",
+          "GBP",
+          "CHF",
+          "PLN",
+          "CZK",
+          "SEK",
+          "NOK",
+          "DKK",
+          "HUF",
+          "RON"
+        ],
+        "type": "string",
+        "default": "EUR",
+        "description": "Currency of the prices (default EUR)."
+      },
+      "destination": {
+        "type": "string",
+        "example": "Prague",
+        "description": "Arrival city by name (e.g. Prague)."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00085
+  },
+  "readme": "# Ground Travel Train and Bus Search API\n\nThis endpoint returns scheduled train and bus connections between two European cities on a chosen calendar date. Each trip entry details departure and arrival stations, local timings, transit duration, intermediate legs, and total fares for all passengers. Requests require an origin city, a destination city, and a departure date.\n\n## Use cases\n\n- Compare schedules and journey durations across multiple rail and bus operators on a European transit corridor.\n- Display available one-way intercity connections between European destinations inside a travel planning interface.\n- Order transit choices by departure time, arrival time, total duration, or overall fare.\n- Inspect multi-segment journeys by reviewing individual route legs, line numbers, and operating carriers.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/ground-travel/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"date\": \"2027-01-26\", \"origin\": \"Berlin\", \"destination\": \"Prague\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `origin` | string | Yes | Departure city by name (e.g. Berlin). Add the country when the name is common (e.g. Valencia, Spain). |\n| `destination` | string | Yes | Arrival city by name (e.g. Prague). |\n| `date` | string | Yes | Departure date in YYYY-MM-DD format (e.g. 2027-01-26), from today up to 364 days ahead. |\n| `mode` | string | No | Which trips to return: train, bus or both (default both). |\n| `sort` | string | No | Order of the trips: departure (earliest first, the default), arrival, price (cheapest first) or duration (shortest first). |\n| `limit` | integer | No | Trips per page (1-100, default 100). A search has at most 50 pages, so on a busy route a very small limit does not reach every trip. |\n| `adults` | integer | No | Number of adults (1-9, default 1). Prices are for the whole party. At most 9 travelers in total. |\n| `cursor` | string | No | The nextCursor of the previous page, to get the next one. Omit it for the first page. |\n| `children` | integer | No | Number of children aged 6 to 11 (e.g. 1). |\n| `currency` | string | No | Currency of the prices (default EUR). |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"nextCursor\": null,\n    \"trips\": [\n      {\n        \"arrivalCountry\": \"CZ\",\n        \"arrivalDate\": \"2027-01-26\",\n        \"arrivalStation\": \"Praha, ÚAN Florenc\",\n        \"arrivalTime\": \"04:40\",\n        \"changes\": 0,\n        \"currency\": \"EUR\",\n        \"departureCountry\": \"DE\",\n        \"departureDate\": \"2027-01-26\",\n        \"departureStation\": \"Berlin, Bahnhof Südkreuz\",\n        \"departureTime\": \"00:15\",\n        \"durationMinutes\": 265,\n        \"legs\": [\n          {\n            \"arrivalDate\": \"2027-01-26\",\n            \"arrivalTime\": \"04:40\",\n            \"departureDate\": \"2027-01-26\",\n            \"departureTime\": \"00:15\",\n            \"durationMinutes\": 265,\n            \"lineNumber\": \"FlixBus\",\n            \"mode\": \"bus\",\n            \"operator\": \"FlixBus\"\n          }\n        ],\n        \"mode\": \"bus\",\n        \"operator\": \"FlixBus\",\n        \"price\": 20.58,\n        \"ticketsLeft\": null\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.nextCursor` | Token used to retrieve the subsequent page of results, or null if no further results exist. |\n| `data.trips[].departureStation` | Name of the departure station or bus stop. |\n| `data.trips[].arrivalStation` | Name of the arrival station or bus stop. |\n| `data.trips[].departureTime` | Local departure time in 24-hour HH:MM format. |\n| `data.trips[].durationMinutes` | Total travel duration in minutes from departure to arrival, including transfers. |\n| `data.trips[].changes` | Number of vehicle transfers required between origin and destination. |\n| `data.trips[].legs[].operator` | Name of the carrier operating that specific travel segment. |\n| `data.trips[].price` | Total ticket fare for the requested number of adult and child passengers. |\n\n## Notes\n\n- Dates must follow YYYY-MM-DD format and cannot exceed 364 days into the future.\n- City names serve as input for origin and destination without requiring specific station codes.\n- Pagination utilizes cursor tokens with a maximum of 100 trips per page across up to 50 pages.\n- Rail schedules in Germany, Great Britain, Sweden, Denmark, and Poland provide partial daily coverage centered on morning departures.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00085 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/ground-travel/search",
+  "created_at": "2026-12-27T04:31:22.809Z"
+}

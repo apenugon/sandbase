@@ -1,0 +1,59 @@
+{
+  "name": "tumblr/profile",
+  "display_name": "Tumblr Blog Profile Details",
+  "type": "api",
+  "vendor": "Tumblr",
+  "vendor_slug": "tumblr",
+  "description": "Look up public profile metadata and blog information for a Tumblr username.",
+  "tags": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "tumblr",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tumblr/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "staff",
+        "description": "Blog short name or name.tumblr.com domain. Do not pass a full link containing https:// in this field; complete addresses belong in url. profile queries aggregate public blog data only."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Tumblr Blog Profile Details API\n\nThis endpoint retrieves public blog information from Tumblr, including display names, blog URLs, and activity timestamps. It requires a Tumblr username or blog subdomain as input.\n\n## Use cases\n\n- Verify whether a specific Tumblr blog exists and retrieve its official display name.\n- Check the most recent post timestamp to identify active blogs.\n- Resolve a Tumblr username into its canonical blog web address.\n- Ingest public Tumblr profile details into a creator analytics database.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tumblr/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"staff\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Blog short name or name.tumblr.com domain. Do not pass a full link containing https:// in this field; complete addresses belong in url. profile queries aggregate public blog data only. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"tumblr\",\n  \"results\": {\n    \"display_name\": \"Tumblr Staff\",\n    \"latest_post_at\": \"2026-11-12T18:58:29+00:00\",\n    \"platform\": \"tumblr\",\n    \"url\": \"https://staff.tumblr.com/\",\n    \"username\": \"staff\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The query type executed by the platform. |\n| `platform` | The social network queried for the request. |\n| `results` | The container object holding the blog profile details. |\n| `results.display_name` | The public title or display name of the blog. |\n| `results.latest_post_at` | The ISO 8601 timestamp of the blog's most recent post. |\n| `results.platform` | The platform name associated with the blog result. |\n| `results.url` | The full web address of the Tumblr blog. |\n| `results.username` | The short handle or subdomain of the blog. |\n\n## Notes\n\n- Pass only the blog short name or subdomain rather than a full address containing 'https://'.\n- The endpoint returns data exclusively for public blogs.\n- Timestamps use ISO 8601 format with UTC offset.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tumblr/profile",
+  "created_at": "2026-12-27T08:14:10.137Z"
+}

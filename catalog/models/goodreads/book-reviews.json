@@ -1,0 +1,80 @@
+{
+  "name": "goodreads/book-reviews",
+  "display_name": "Goodreads Book Reviews",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "What readers say about a book beyond the average rating.",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/book-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "book"
+    ],
+    "properties": {
+      "book": {
+        "type": "string",
+        "example": "5907",
+        "description": "A Goodreads book id (`5907`, `5907.The_Hobbit`), a book URL (`https://www.goodreads.com/book/show/5907.The_Hobbit`, `/book/isbn/<isbn>`) or an ISBN-10/ISBN-13 (Goodreads resolves an ISBN to that edition's page)."
+      },
+      "sort": {
+        "type": "string",
+        "example": "default",
+        "description": "default (Goodreads' community order, as on the book page), newest or oldest."
+      },
+      "limit": {
+        "type": "number",
+        "example": 10,
+        "description": "Reviews per page, default 30."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "`next_cursor` from the previous page (only valid with the same book, sort and filters)."
+      },
+      "rating": {
+        "type": "number",
+        "example": 5,
+        "description": "Only reviews with this many stars."
+      },
+      "search": {
+        "type": "string",
+        "description": "Only reviews whose text contains these words."
+      },
+      "language": {
+        "type": "string",
+        "description": "Only reviews in this language (ISO 639-1 code such as en, es, de)."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Book Reviews API\n\nThis API retrieves community reviews for all editions of a Goodreads book work. It accepts a book identifier—such as an ID, URL, or ISBN—along with optional filters for star rating, text search, language, sorting, and pagination. Each response includes the review text, engagement metrics, spoiler indicators, and reviewer profile details.\n\n## Use cases\n\n- Analyze reader sentiment and recurring feedback themes for a specific title.\n- Filter for low-star reviews to surface specific critiques and content warnings.\n- Extract top-rated community reviews to display on external bookstore or library catalog pages.\n- Identify influential book reviewers based on follower counts and engagement metrics.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/book-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"book\": \"5907\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `book` | string | Yes | A Goodreads book id (`5907`, `5907.The_Hobbit`), a book URL (`https://www.goodreads.com/book/show/5907.The_Hobbit`, `/book/isbn/<isbn>`) or an ISBN-10/ISBN-13 (Goodreads resolves an ISBN to that edition's page). |\n| `cursor` | string | No | `next_cursor` from the previous page (only valid with the same book, sort and filters). |\n| `language` | string | No | Only reviews in this language (ISO 639-1 code such as en, es, de). |\n| `limit` | number | No | Reviews per page, default 30. |\n| `rating` | number | No | Only reviews with this many stars. |\n| `search` | string | No | Only reviews whose text contains these words. |\n| `sort` | string | No | default (Goodreads' community order, as on the book page), newest or oldest. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"book_id\": 5907,\n  \"language\": null,\n  \"next_cursor\": \"5907.default.all.all.811c9dc5~MTU2MDEsMTY4Nzk4ODA3Mjc3Mw\",\n  \"observed_at_ms\": 1798333216624,\n  \"rating\": null,\n  \"reviews\": [\n    {\n      \"comment_count\": 155,\n      \"created_at\": \"2008-11-05T15:18:37Z\",\n      \"like_count\": 940,\n      \"rating\": 5,\n      \"review_id\": \"36953286\",\n      \"reviewer\": {\n        \"followers_count\": 121567,\n        \"image_url\": \"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1291462190i/1526851._UX200_CR0,50,200,200_.jpg\",\n        \"is_author\": false,\n        \"name\": \"Will Byrnes\",\n        \"reviews_count\": 1373,\n        \"url\": \"https://www.goodreads.com/user/show/1526851-will-byrnes\",\n        \"user_id\": 1526851\n      },\n      \"shelf\": \"read\",\n      \"spoiler\": false,\n      \"tags\": [\n        \"all-time-favorites-fiction\"\n      ],\n      \"text\": \"In a hole in the ground there lived a hobbit.\\nBooks exist in time and place and our experience of them is affected by the specific time and place in which we...\",\n      \"updated_at\": \"2026-10-23T05:36:45Z\",\n      \"url\": \"https://www.goodreads.com/review/show/36953286\"\n    }\n  ],\n  \"search\": null,\n  \"sort\": \"default\",\n  \"title\": \"The Hobbit, or There and Back Again\",\n  \"total_count\": 96951,\n  \"url\": \"https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again\",\n  \"work_id\": 1540236\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `total_count` | The total number of community reviews matching the specified filters across all editions of the book. |\n| `next_cursor` | Opaque pagination token to pass as cursor in the next request to fetch the subsequent page of reviews. |\n| `reviews[].review_id` | Unique Goodreads identifier for the individual review as a string. |\n| `reviews[].rating` | Star rating assigned by the reviewer, on a scale from 1 to 5. |\n| `reviews[].text` | The full text content of the book review. |\n| `reviews[].spoiler` | Boolean flag indicating whether the review has been marked as containing plot spoilers. |\n| `reviews[].like_count` | Total number of likes the review has received from community members. |\n| `reviews[].created_at` | Timestamp when the review was originally published, formatted in ISO 8601 UTC. |\n| `reviews[].reviewer.name` | Display name of the user who authored the review. |\n| `reviews[].reviewer.followers_count` | Total number of Goodreads followers the reviewer currently has. |\n\n## Notes\n\n- Accepts a Goodreads numeric ID, slugged ID (`5907.The_Hobbit`), full book URL, or an ISBN-10/ISBN-13 in the `book` field.\n- To paginate, pass the returned `next_cursor` into `cursor` while keeping the original `book`, `sort`, and filter values unchanged.\n- Sort order defaults to Goodreads community ranking via `default`, but can also be set to `newest` or `oldest`.\n- Use [goodreads/book](/apis/goodreads/book) to retrieve core metadata, genres, and aggregate ratings for the target title.\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/book-reviews",
+  "created_at": "2026-12-27T00:40:44.476Z"
+}

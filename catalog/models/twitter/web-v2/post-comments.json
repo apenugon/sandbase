@@ -1,0 +1,55 @@
+{
+  "name": "twitter/web-v2/post-comments",
+  "display_name": "Twitter Post Replies",
+  "type": "api",
+  "vendor": "Twitter",
+  "vendor_slug": "twitter",
+  "description": "Retrieve the threaded reply conversation for a specific post, ranked by relevance. Requires a post ID and supports cursor-based pagination.",
+  "tags": [
+    "api",
+    "twitter"
+  ],
+  "capabilities": [
+    "api",
+    "twitter"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/twitter/web-v2/post-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "tweet_id"
+    ],
+    "properties": {
+      "cursor": {
+        "type": "string",
+        "title": "Cursor",
+        "description": "Cursor"
+      },
+      "tweet_id": {
+        "type": "string",
+        "title": "Tweet Id",
+        "example": "1808168603721650364",
+        "description": "Tweet ID"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.02
+  },
+  "readme": "# Twitter Post Replies API\n\nThis endpoint returns the full conversation thread and replies associated with a specific post on Twitter. It requires the unique post ID to locate the conversation. An optional cursor string allows navigation through subsequent pages of comments.\n\n## Use cases\n\n- Analyze public sentiment and community feedback on a specific post.\n- Extract audience comments for social media engagement tracking.\n- Monitor discussion threads for brand mentions and customer service inquiries.\n- Gather discussion datasets for natural language processing and topic modeling.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/twitter/web-v2/post-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"tweet_id\": \"1808168603721650364\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `tweet_id` | string | Yes | Tweet ID |\n| `cursor` | string | No | Cursor |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"threaded_conversation_with_injections_v2\": {\n      \"instructions\": [\n        {\n          \"type\": \"TimelineClearCache\"\n        }\n      ],\n      \"metadata\": {\n        \"scribeConfig\": {\n          \"page\": \"ranked_replies\"\n        }\n      }\n    }\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.threaded_conversation_with_injections_v2.instructions[]` | Timeline instruction objects that contain entry items and conversation threads. |\n| `data.threaded_conversation_with_injections_v2.instructions[].entries[].content.itemContent.tweet_results.result.legacy.conversation_id_str` | Identifier of the root post that anchors the conversation thread. |\n| `data.threaded_conversation_with_injections_v2.instructions[].entries[].content.itemContent.tweet_results.result.legacy.created_at` | Timestamp indicating when the post or reply was added. |\n| `data.threaded_conversation_with_injections_v2.instructions[].entries[].content.itemContent.tweet_results.result.core.user_results.result.core.name` | Display name of the user who made the comment or tweet. |\n| `data.threaded_conversation_with_injections_v2.instructions[].entries[].content.itemContent.tweet_results.result.core.user_results.result.core.screen_name` | Handle of the user who made the comment or tweet. |\n| `data.threaded_conversation_with_injections_v2.instructions[].entries[].content.itemContent.tweet_results.result.legacy.bookmark_count` | Total number of times the post has been bookmarked. |\n| `data.threaded_conversation_with_injections_v2.instructions[].entries[].content.itemContent.tweet_results.result.legacy.entities.media[].media_url_https` | Direct HTTPS link to an image or video asset attached to the post. |\n\n## Notes\n\n- Pass tweet_id as a string containing the numeric identifier of the post.\n- Supply the bottom cursor string from the previous page into the cursor parameter to paginate through additional replies.\n- Replies return ranked by relevance rather than strict chronological order.\n\n## Pricing\n\n$0.02 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/twitter/web-v2/post-comments",
+  "created_at": "2026-12-27T04:36:42.691Z"
+}

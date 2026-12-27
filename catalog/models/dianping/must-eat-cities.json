@@ -1,0 +1,60 @@
+{
+  "name": "dianping/must-eat-cities",
+  "display_name": "Dianping Must-Eat List Cities",
+  "type": "api",
+  "vendor": "Dianping",
+  "vendor_slug": "dianping",
+  "description": "List domestic and international cities featured on Dianping's Must-Eat List (必吃榜) for a selected year. Accepts an optional list year and an optional result limit.",
+  "tags": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "dianping",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dianping/must-eat-cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "year": {
+        "type": "integer",
+        "description": "Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Dianping Must-Eat List Cities API\n\nReturns all cities included in Dianping's Must-Eat List across domestic and overseas locations for a designated edition. Each record contains city identifiers, names, pinyin representations, and the count of featured shops. You can optionally filter by list year or restrict the total number of entries returned.\n\n## Use cases\n\n- Obtain city IDs to query specific Must-Eat restaurant entries across target regions.\n- Track the annual expansion of Dianping's food guide across domestic and international markets.\n- Identify trending or newly added culinary destinations based on annual list classifications.\n- Compare the volume of featured dining establishments between different cities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dianping/must-eat-cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `year` | integer | No | Optional: the list year, this year by default. must_eat_cities takes 2026, 2025, 2024, 2022 or 2021; must_eat_list takes 2026, 2024, 2022 or 2021; must_play_cities and must_play_list take 2026, 2025 or 2021. Other years are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_eat_cities\",\n  \"count\": 264,\n  \"platform\": \"dianping\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:38:31+00:00\",\n      \"id\": \"255\",\n      \"is_hot\": false,\n      \"is_new\": true,\n      \"is_overseas\": false,\n      \"name\": \"阿坝\",\n      \"pinyin\": \"aba\",\n      \"platform\": \"dianping\",\n      \"rank\": 1,\n      \"shop_count\": 12,\n      \"year\": 2026\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of city records returned in the response. |\n| `results[].id` | Unique city identifier used as city_id when querying list details. |\n| `results[].name` | City name displayed in Chinese. |\n| `results[].pinyin` | Romanized Pinyin representation of the city name. |\n| `results[].is_overseas` | Flag indicating whether the location is outside mainland China, including Hong Kong, Macau, and Taiwan. |\n| `results[].is_new` | Flag indicating whether the city is a new addition to the selected year's list. |\n| `results[].is_hot` | Flag indicating whether the city is categorized as a popular or hot destination. |\n| `results[].shop_count` | Number of restaurants featured on the Must-Eat List for this city in the given year. |\n| `results[].rank` | Position of the city in the alphabetical Pinyin sorting order. |\n| `results[].year` | Edition year of the Must-Eat List. |\n\n## Notes\n\n- Supported values for the year parameter are 2026, 2025, 2024, 2022, and 2021 (no 2023 edition exists).\n- A single call returns all cities for the selected year without pagination.\n- The limit parameter accepts integers of 1 or greater to restrict the number of rows returned.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dianping/must-eat-cities",
+  "created_at": "2026-12-27T07:16:10.47Z"
+}

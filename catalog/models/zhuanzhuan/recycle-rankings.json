@@ -1,0 +1,60 @@
+{
+  "name": "zhuanzhuan/recycle-rankings",
+  "display_name": "Zhuanzhuan Trade-In Rankings",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "List popular trade-in device models and price-reducing defect rankings on Zhuanzhuan by board category.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/recycle-rankings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "board": {
+        "type": "string",
+        "description": "Which list: hot_all (default), hot_apple or hot_android for the models people sell most; defect_appearance, defect_display, defect_repair, defect_function or defect_specs for the faults that lower a trade-in price."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Trade-In Rankings API\n\nThis endpoint retrieves Zhuanzhuan trade-in leaderboards, including the most traded phone models and lists of hardware defects that lower appraisal values. Callers select a target category using the board parameter and advance through pages using pagination tokens. Hot model boards deliver 10 models per page, while defect boards return between 4 and 8 items per page.\n\n## Use cases\n\n- Identify the most frequently recycled smartphone models across iOS and Android ecosystems.\n- Analyze which hardware defects have the largest negative impact on used device trade-in valuations.\n- Track shifting consumer trade-in volumes to monitor device replacement cycles over time.\n- Surface high-demand secondhand phone models to prioritize refurbishment intake catalogs.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/recycle-rankings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `board` | string | No | Which list: hot_all (default), hot_apple or hot_android for the models people sell most; defect_appearance, defect_display, defect_repair, defect_function or defect_specs for the faults that lower a trade-in price. |\n| `page_token` | string | No | Page token for search, seller_items, reviews, new_arrivals, recycle_market, recycle_deals, recycle_rankings and model_reviews. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. search and seller_items pages hold 16 items; model_reviews gives 23 on the first page and about 20 after. Each page is one call, and the last page has no next_page_token. reviews and recycle_market pages hold 20 rows; new_arrivals, recycle_deals and recycle_rankings pages hold 10. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"recycle_rankings\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.3d6Vg1rlfvTPB5VMbSI_m2_JuC73JpB8OiO8YICVH9v2K1Vm8repUvuKtD4Dkp9mtzy-K4Dp_7VL52A7MhAe_3N2GPPiwnbRtdkcQdTWr0yan5SZ7popH9VA5FXz0u3-s8es8a7CMzENTfSeIWKd_A8rz...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"board_name\": \"热门总榜\",\n      \"collected_at\": \"2026-12-27T08:48:13+00:00\",\n      \"details\": [],\n      \"hot_value\": 386385,\n      \"image_url\": \"https://pic1.zhuanstatic.com/zhuanzh/379e43d7-3897-4871-9cd9-729d5af33591.jpg\",\n      \"model_id\": \"1011386\",\n      \"platform\": \"zhuanzhuan\",\n      \"rank\": 1,\n      \"rank_type\": \"hot\",\n      \"title\": \"iPhone 17 Pro Max\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].board_name` | Localized name of the active trade-in leaderboard. |\n| `results[].model_id` | Unique identifier for the device model. |\n| `results[].title` | Name of the device model. |\n| `results[].rank` | Numerical position of the item on the selected board. |\n| `results[].hot_value` | Popularity score reflecting trade-in frequency for the model. |\n| `results[].image_url` | Web address for the product image. |\n| `results[].rank_type` | Board classification type for the ranking entry. |\n| `next_page_token` | Token to pass into page_token on the following call to retrieve the next page. |\n| `pagination.has_more` | Boolean indicator showing if additional result pages exist. |\n\n## Notes\n\n- Set board to hot_all, hot_apple, or hot_android for volume rankings, or choose defect_appearance, defect_display, defect_repair, defect_function, or defect_specs for defect impacts.\n- Omit page_token on the first request, then pass the returned next_page_token without modifying other parameters.\n- Model boards return 10 items per page, while defect boards return between 4 and 8 items per page; the final page omits next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/recycle-rankings",
+  "created_at": "2026-12-27T08:21:45.379Z"
+}

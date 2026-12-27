@@ -1,0 +1,60 @@
+{
+  "name": "dribbble/jobs",
+  "display_name": "Dribbble Open Design Jobs",
+  "type": "api",
+  "vendor": "Dribbble",
+  "vendor_slug": "dribbble",
+  "description": "List currently open design jobs on Dribbble with optional filtering by title, company, or location.",
+  "tags": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "dribbble",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/dribbble/jobs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Keeps jobs whose title, company or location contains this word, such as Remote or Senior. Left out, all open jobs."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.088355)",
+    "formula_variables": [],
+    "reference_price": 0.088355,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.088355
+      }
+    ]
+  },
+  "readme": "# Dribbble Open Design Jobs API\n\nThis endpoint returns active design job postings on Dribbble, including role titles, company names, locations, and posting timestamps. You can filter the listings by providing a keyword matching role or location details, or set a limit to control the number of returned entries.\n\n## Use cases\n\n- Track newly listed remote design positions for internal job boards.\n- Monitor hiring activity across specific design studios and agencies.\n- Filter design listings by specific role titles such as Motion Designer or UI/UX Designer.\n- Collect direct application URLs for active creative job vacancies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/dribbble/jobs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Keeps jobs whose title, company or location contains this word, such as Remote or Senior. Left out, all open jobs. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"jobs\",\n  \"count\": 37,\n  \"platform\": \"dribbble\",\n  \"results\": [\n    {\n      \"company_logo_url\": \"https://cdn.dribbble.com/userupload/48846896/file/b77970cea67bb21a2a54bc243d85ca36.png?resize=24x24\",\n      \"company_name\": \"EFK\",\n      \"id\": \"309746\",\n      \"is_remote\": true,\n      \"location\": \"Remote\",\n      \"platform\": \"dribbble\",\n      \"posted_at\": \"2026-08-27T16:30:08+00:00\",\n      \"posted_text\": \"Posted 1 day ago\",\n      \"title\": \"Motion Designer / Video Editor\",\n      \"url\": \"https://dribbble.com/jobs/309746-Motion-Designer-Video-Editor\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of job listings returned in the response. |\n| `results[].id` | Unique identifier for the job posting on Dribbble. |\n| `results[].title` | Title of the open position. |\n| `results[].company_name` | Name of the hiring company. |\n| `results[].company_logo_url` | URL to the image file of the company logo. |\n| `results[].location` | Stated geographic location or remote status for the role. |\n| `results[].is_remote` | Boolean indicating whether the position permits remote work. |\n| `results[].posted_at` | ISO 8601 timestamp representing when the job was originally posted. |\n| `results[].posted_text` | Relative time display text visible on the Dribbble job listing page. |\n| `results[].url` | Direct URL to view the job posting on Dribbble. |\n\n## Notes\n\n- A single call returns approximately 35 open listings when keyword is omitted.\n- The keyword parameter matches text found within the title, company name, or location fields.\n- Setting limit trims the maximum number of items in results to that integer without retrieving additional pages.\n\n## Pricing\n\n$0.088355 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/dribbble/jobs",
+  "created_at": "2026-12-27T07:32:34.453Z"
+}

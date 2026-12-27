@@ -1,0 +1,20 @@
+# VK API: 4 endpoints with pricing and code examples
+
+Call 4 VK endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`vk/community-info`](../models/vk/community-info.md) | Look up public profile data for a VK community using its numeric identifier or standard URL. | from $0.001791 per run, depending on parameters |
+| [`vk/community-posts`](../models/vk/community-posts.md) | List the latest posts from a public VK community wall using its numeric identifier or link. Returns up to 10 recent entries with text,… | from $0.018 per run, depending on parameters |
+| [`vk/user-posts`](../models/vk/user-posts.md) | Retrieve wall posts from a specific VK profile or community by handle, numeric ID, or page URL. Returns post content, attached media URLs,… | from $0.007645 to $0.038225 per run, depending on parameters |
+| [`vk/video-search`](../models/vk/video-search.md) | Search for videos on VK using text queries and retrieve video metadata, metrics, and owner details. | from $0.024 to $0.12 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "vk/community-info", "community_id": "22822305"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

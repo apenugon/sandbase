@@ -1,0 +1,75 @@
+{
+  "name": "coinmarketcap/listings",
+  "display_name": "CoinMarketCap Top Cryptocurrencies",
+  "type": "api",
+  "vendor": "CoinMarketCap",
+  "vendor_slug": "coinmarketcap",
+  "description": "List the top cryptocurrencies ranked by CoinMarketCap with their current prices, market capitalization, and trading metrics. Accepts an optional limit parameter to control the number of returned assets.",
+  "tags": [
+    "api",
+    "coinmarketcap",
+    "crypto"
+  ],
+  "capabilities": [
+    "api",
+    "coinmarketcap",
+    "crypto"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/coinmarketcap/listings"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "example": 5,
+        "maximum": 25,
+        "minimum": 1,
+        "description": "Maximum number of results to return (1-25, default 25). You are billed per result returned, so a lower limit costs less."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.054
+  },
+  "readme": "# CoinMarketCap Top Cryptocurrencies API\n\nReturns a ranked list of leading cryptocurrencies from CoinMarketCap along with market metrics such as price, trading volume, supply, and percentage changes. The endpoint accepts a single numeric limit parameter to specify how many assets to retrieve. Each entry includes identifiers, all-time records, and timestamps for the latest quote.\n\n## Use cases\n\n- Displaying live cryptocurrency market overviews on financial dashboards.\n- Tracking 24-hour trading volume and price fluctuations for market analytics.\n- Comparing circulating and total supply across top digital assets.\n- Monitoring market capitalization rankings for portfolio valuation.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/coinmarketcap/listings\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"limit\": 5}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Maximum number of results to return (1-25, default 25). You are billed per result returned, so a lower limit costs less. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"ath\": 126198.06960343386,\n        \"atl\": 0.04864654,\n        \"circulatingSupply\": 20130567.91655096,\n        \"id\": \"1\",\n        \"lastUpdated\": \"2026-12-27T04:43:02+00:00\",\n        \"marketCap\": 991477995247.7141,\n        \"marketPairCount\": 12827,\n        \"name\": \"Bitcoin\",\n        \"percentChange1h\": 0.009843614275,\n        \"percentChange24h\": 0.671747391371,\n        \"percentChange7d\": 6.235301786265,\n        \"price\": 49252.3608552812,\n        \"slug\": \"bitcoin\",\n        \"symbol\": \"BTC\",\n        \"totalSupply\": 20130567.91655096,\n        \"volume24h\": 12550052331.804893\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the query successfully returned data. |\n| `data.items[].id` | Unique numeric identifier assigned to the cryptocurrency. |\n| `data.items[].name` | Full name of the cryptocurrency asset. |\n| `data.items[].symbol` | Ticker symbol used to represent the currency. |\n| `data.items[].price` | Current trading price in USD. |\n| `data.items[].marketCap` | Total market capitalization based on current price and circulating supply. |\n| `data.items[].percentChange24h` | Percentage change in price over the previous 24 hours. |\n| `data.items[].volume24h` | Total trading volume recorded across all pairs in the last 24 hours. |\n| `data.items[].circulatingSupply` | Number of coins or tokens currently circulating in the market. |\n| `data.items[].lastUpdated` | ISO 8601 timestamp representing the last time the asset metrics were refreshed. |\n\n## Notes\n\n- The limit parameter must be an integer between 1 and 25, defaulting to 25 if omitted.\n- Cryptocurrency items are returned in order of market rank.\n- Timestamps in lastUpdated use the ISO 8601 standard with UTC offset.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.054 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/coinmarketcap/listings",
+  "created_at": "2026-12-27T04:22:35.17Z"
+}

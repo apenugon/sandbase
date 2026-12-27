@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/huahuo/upper-by-nickname",
+  "display_name": "Bilibili Creator Search by Nickname",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Search for Bilibili creators by full or partial nickname to retrieve their account identifiers, profile names, and avatars.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/upper-by-nickname"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "nickname"
+    ],
+    "properties": {
+      "nickname": {
+        "type": "string",
+        "title": "Nickname",
+        "example": "大乾乾是顾乾宇",
+        "description": "Nickname."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Search by Nickname API\n\nThis endpoint resolves Bilibili creator identities using a full or partial account nickname. It takes a nickname query string and returns matching member accounts containing their member ID, display name, and avatar image link. These details allow applications to verify creator accounts and locate specific channels on the platform.\n\n## Use cases\n\n- Resolve a creator's numeric member ID (MID) from their public screen name.\n- Power autocomplete search bars in analytics platforms tracking video influencers.\n- Verify channel identity and display details prior to ingesting creator statistics.\n- Discover creator accounts when only a partial or fragmented nickname is known.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/upper-by-nickname\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"nickname\": \"大乾乾是顾乾宇\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `nickname` | string | Yes | Nickname. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"head_img\": null,\n    \"mid\": 359844033,\n    \"nickname\": \"大乾乾是顾乾宇\"\n  }\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[]` | List of creator profiles matching the search query. |\n| `[].head_img` | The URL of the creator's avatar image, or null if unavailable. |\n| `[].mid` | The unique numeric member identifier (MID) of the creator. |\n| `[].nickname` | The public display name of the creator account. |\n\n## Notes\n\n- The nickname parameter accepts either complete creator handles or partial name fragments.\n- Results return as an array of matching profiles, which is empty when no creators match the query.\n- The head_img property can return null if an avatar is missing or unavailable.\n- The request schema does not include pagination parameters.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/upper-by-nickname",
+  "created_at": "2026-12-27T04:19:11.213Z"
+}

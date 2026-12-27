@@ -1,0 +1,62 @@
+{
+  "name": "mastodon/post-thread",
+  "display_name": "Mastodon Post Thread and Replies",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Fetch a specific Mastodon post along with its entire conversation context, including parent posts and reply threads. Provide a post ID with a server domain, or input a direct post URL.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/post-thread"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "post_id": {
+        "type": "string",
+        "description": "The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Mastodon Post Thread and Replies API\n\nThis endpoint retrieves a target Mastodon post alongside its thread history. It outputs parent posts in the ancestor list, the requested post metadata, and subsequent replies in the descendants list. You can query using a numeric post ID paired with its host instance, or directly provide the post URL.\n\n## Use cases\n\n- Archive entire public discussion threads surrounding a specific Mastodon post.\n- Monitor user sentiment and community feedback across replies to official announcements.\n- Extract conversational context and parent exchanges leading up to a specific status.\n- Display structured social media discussions and comment trees within external dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/post-thread\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"117711464952153091\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | The post's numeric ID, or its link such as https://mastodon.social/@Mastodon/117711464952153091. The same post has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Mastodon server's domain, such as mastodon.social (default) or fosstodon.org. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_thread\",\n  \"platform\": \"mastodon\",\n  \"results\": {\n    \"ancestors\": [],\n    \"author_avatar_url\": \"https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png\",\n    \"author_id\": \"13179\",\n    \"author_name\": \"Mastodon\",\n    \"author_url\": \"https://mastodon.social/@Mastodon\",\n    \"author_username\": \"Mastodon\",\n    \"comment_count\": 32,\n    \"descendants\": [\n      {\n        \"author_avatar_url\": \"https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png\",\n        \"author_id\": \"13179\",\n        \"author_name\": \"Mastodon\",\n        \"author_url\": \"https://mastodon.social/@Mastodon\",\n        \"author_username\": \"Mastodon\",\n        \"comment_count\": 3,\n        \"hashtags\": [],\n        \"id\": \"117711469137782691\",\n        \"instance\": \"mastodon.social\",\n        \"is_nsfw\": false,\n        \"is_reblog\": false,\n        \"is_reply\": true,\n        \"language\": \"en\",\n        \"like_count\": 164,\n        \"platform\": \"mastodon\",\n        \"posted_at\": \"2026-12-01T14:14:37+00:00\",\n        \"quote_count\": 2,\n        \"reblog_count\": 82,\n        \"reply_to_id\": \"117711464952153091\",\n        \"text\": \"Here is the link to the statement: https://socialwebfoundation.org/wp-content/uploads/2026/11/Fediverse-Statement-on-KIDS-Act_final.pdf\",\n        \"url\": \"https://mastodon.social/@Mastodon/117711469137782691\",\n        \"visibility\": \"public\"\n      }\n    ],\n    \"hashtags\": [],\n    \"id\": \"117711464952153091\",\n    \"instance\": \"mastodon.social\",\n    \"is_nsfw\": false,\n    \"is_reblog\": false,\n    \"is_reply\": false,\n    \"language\": \"en\",\n    \"like_count\": 1186,\n    \"mentions\": [\n      {\n        \"acct\": \"EUCommission@ec.social-network.europa.eu\",\n        \"id\": \"112451713680179619\",\n        \"url\": \"https://ec.social-network.europa.eu/@EUCommission\"\n      }\n    ],\n    \"platform\": \"mastodon\",\n    \"posted_at\": \"2026-12-01T14:13:33+00:00\",\n    \"quote_count\": 17,\n    \"reblog_count\": 1082,\n    \"text\": \"The @EUCommission has proposed the KIDS Act, a law meant to protect young people from harmful social media platforms. In practice it will fall short of that ...\",\n    \"url\": \"https://mastodon.social/@Mastodon/117711464952153091\",\n    \"visibility\": \"public\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | The unique identifier of the queried post on the host server. |\n| `results.text` | The plain content of the queried post. |\n| `results.ancestors` | The list of parent posts that preceded the queried status in the conversation chain. |\n| `results.descendants` | The list of all direct and indirect replies following the queried status. |\n| `results.descendants[].reply_to_id` | The identifier of the specific post that the reply responds to. |\n| `results.descendants[].author_username` | The username or federated handle of the reply author. |\n| `results.like_count` | The total number of favorites received by the main post. |\n| `results.mentions[].url` | The profile link for an account tagged in the post. |\n\n## Notes\n\n- Pass a full URL to 'post_id' to omit the 'instance' parameter.\n- When supplying a numeric ID to 'post_id', define the originating server in 'instance' because post IDs differ across instances.\n- The 'ancestors' array will return empty if the queried post is the root of the thread.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/post-thread",
+  "created_at": "2026-12-27T08:57:22.249Z"
+}

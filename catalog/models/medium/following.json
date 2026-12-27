@@ -1,0 +1,63 @@
+{
+  "name": "medium/following",
+  "display_name": "Medium Following List",
+  "type": "api",
+  "vendor": "Medium",
+  "vendor_slug": "medium",
+  "description": "List the accounts that a specific Medium author follows using their username or profile link.",
+  "tags": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "medium",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/medium/following"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "medium",
+        "description": "A Medium username such as medium, with or without @, or a profile link."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009291)",
+    "formula_variables": [],
+    "reference_price": 0.009291,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009291
+      }
+    ]
+  },
+  "readme": "# Medium Following List API\n\nThis endpoint returns the accounts followed by a designated Medium user, delivering profile information such as usernames, display names, follower counts, and biographies. It requires a Medium username or profile URL and supports cursor-based pagination to traverse the full list of followed accounts.\n\n## Use cases\n\n- Map the reading and following habits of influential Medium authors.\n- Discover related content creators and publications within a specific niche.\n- Analyze network connections and mutual follow relationships across accounts.\n- Monitor changes in the accounts an industry leader chooses to follow over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/medium/following\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"medium\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | A Medium username such as medium, with or without @, or a profile link. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"following\",\n  \"count\": 3,\n  \"next_page_token\": \"pt1.x1cm9B9a2N5I0YSxLHY3gPj1yHAMulbHpaqrXiD8_wU37d6BC5Fn8XKIG9ejZaCzvDkHpRpvoYvu3ZOmXIWQPNX7e4_P37lOuR-m2-MCKSbfpSdDAJk23EGW9B3bLc8u5PQ43z_EFVUFOJGR6MHtjxcnF...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"medium\",\n  \"results\": [\n    {\n      \"avatar_url\": \"https://miro.medium.com/v2/resize:fit:1200/1*L4PRnItQQO4uX0Nn1sRQAg.jpeg\",\n      \"bio\": \"I̵̡̭̬̲̮̖͓͒̓́̔ b̧̛̲̱ͤ̍̑ͨ͛̚͜͞ù̱̜̱̹̦̰͍ͦͥ͛ͅi̯̰̥͎̠̓̐̒͐͘͢͠l̵̻̫̟̖̗̜̠̇̌̅̓ţ̶̢̨̩̟̞̫͉̤̏̋̌̒̂͋̄̚̕ ḩ̭̹̲̰͓̘̱̐͐ͭ͠ȩ̢̹̼̤͙̫̔̎̔̎͆r̨̭̻̺̙̯͈ͦͤͦ̽ͣe̫̤̪̠̙̅̊ͮ̇ͧ̚͜ 🙂 It was a good run\",\n      \"display_name\": \"Jonathan Moody\",\n      \"follower_count\": 525,\n      \"following_count\": 141,\n      \"id\": \"2ffb848dfdd1\",\n      \"is_partner\": true,\n      \"platform\": \"medium\",\n      \"rank\": 1,\n      \"total_count\": 3,\n      \"url\": \"https://medium.com/@moody\",\n      \"username\": \"moody\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].username` | The unique handle of the followed Medium account. |\n| `results[].display_name` | The public display name on the user's Medium profile. |\n| `results[].id` | The unique identifier of the followed user. |\n| `results[].bio` | The short biography or description from the profile. |\n| `results[].follower_count` | The total number of accounts following this user. |\n| `results[].following_count` | The total number of accounts this user follows. |\n| `results[].url` | The direct URL to the followed user's Medium profile. |\n| `results[].is_partner` | A boolean indicating whether the author participates in the Medium Partner Program. |\n| `next_page_token` | The pagination token required to access the subsequent page of followed accounts. |\n| `pagination.has_more` | A boolean value indicating whether additional results exist. |\n\n## Notes\n\n- Usernames can be provided with or without a leading '@' character, or as a full profile URL.\n- Each request returns up to 25 accounts per page.\n- To retrieve subsequent pages, pass the returned next_page_token into the page_token parameter while keeping the username unchanged.\n- The final page of results contains no next_page_token.\n\n## Pricing\n\n$0.009291 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/medium/following",
+  "created_at": "2026-12-27T08:14:49.058Z"
+}

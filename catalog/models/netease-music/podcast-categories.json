@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/podcast-categories",
+  "display_name": "NetEase Cloud Music Podcast Categories",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List podcast categories available on NetEase Cloud Music along with category identifiers, display names, and icon URLs. Accepts an optional limit parameter to cap the number of returned entries.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/podcast-categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music Podcast Categories API\n\nThis endpoint retrieves the official list of podcast categories from NetEase Cloud Music, including their unique IDs, Chinese names, ranks, and associated category icon links. No parameters are required to fetch the full catalog. An optional limit parameter can be supplied to restrict the number of returned items.\n\n## Use cases\n\n- Building navigation menus and taxonomy filters for podcast discovery interfaces.\n- Mapping NetEase Cloud Music category IDs to external audio tagging systems.\n- Displaying category cards with official icons and localized labels in audio apps.\n- Tracking additions or structural changes to NetEase podcast genre classifications over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/podcast-categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"podcast_categories\",\n  \"count\": 19,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T09:05:32+00:00\",\n      \"icon_url\": \"https://p3.music.126.net/icULXvfqWJMFvcjTrXSLeA==/109951165406422565.jpg\",\n      \"id\": \"3\",\n      \"name\": \"情感\",\n      \"platform\": \"netease_music\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Name of the executed API action. |\n| `count` | Total number of category records returned in the response. |\n| `platform` | Identifier of the source platform. |\n| `results[].collected_at` | UTC timestamp recording when the category data was retrieved. |\n| `results[].icon_url` | Direct URL pointing to the visual icon image for the category. |\n| `results[].id` | Unique identifier for the podcast category. |\n| `results[].name` | Display title of the podcast category in Chinese. |\n| `results[].rank` | Numerical display position or sort rank of the category. |\n\n## Notes\n\n- No parameters are required to fetch the full set of podcast categories.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of results returned.\n- The complete dataset typically contains around 19 standard categories.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/podcast-categories",
+  "created_at": "2026-12-27T09:00:02.208Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "hongguo/performer-works",
+  "display_name": "Hongguo Short Drama Performer Works",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List short drama series associated with a specific performer or director on Hongguo using their profile link or ID. Returns up to 70 series entries including titles, heat metrics, episode counts, completion status, and tags.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/performer-works"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://hongguoduanju.com/character/7410379519074260249",
+        "description": "The performer or director to read: the performer ID (a long digit string, the id of an entry in cast on series_detail) or a link such as https://hongguoduanju.com/character/7377326069864486169. Other forms are rejected."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012)",
+    "formula_variables": [],
+    "reference_price": 0.012,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Performer Works API\n\nThis endpoint retrieves the filmography of a Hongguo performer or director, returning up to 70 short drama titles they appear in. It accepts a performer profile URL or ID and provides series metadata such as cover image links, descriptions, total episodes, and popularity scores. You can also specify an optional limit parameter to cap the number of returned entries.\n\n## Use cases\n\n- Compile the complete Hongguo acting or directing filmography for a specific talent.\n- Track heat scores and popularity metrics across all productions featuring a given performer.\n- Filter and analyze the genre tags and episode formats an actor most frequently appears in.\n- Display recent short drama releases for a chosen director within an entertainment catalog.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/performer-works\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://hongguoduanju.com/character/7410379519074260249\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The performer or director to read: the performer ID (a long digit string, the id of an entry in cast on series_detail) or a link such as https://hongguoduanju.com/character/7377326069864486169. Other forms are rejected. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"performer_works\",\n  \"count\": 69,\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:40:17+00:00\",\n      \"cover_url\": \"https://p3-novel.byteimg.com/novel-pic/8dc13e3aeb1d92307f798ba37c2a6276~tplv-shrink:640:0.image\",\n      \"created_at\": \"2025-10-28T07:49:43+00:00\",\n      \"description\": \"百乐门舞后白蝶惨死密室，身旁符咒与彼岸花诡艳夺目。是自杀还是献祭？警察副局长靳砚卿力排众议，断定这是一场完美谋杀。街头神婆凌薇听闻案件细节，手中茶杯骤然碎裂——彼岸花、密室、符咒，竟与三年前姐姐的死亡现场一模一样。她伪装潜入现场，与靳砚卿狭路相逢。一个循科学追凶，一个借玄学探秘。当所有线索指向同一个目标时，他们发...\",\n      \"episode_count\": 58,\n      \"hot_score\": 18624973,\n      \"hot_score_label\": \"1862万热度\",\n      \"id\": \"7566176665785617470\",\n      \"is_finished\": true,\n      \"is_paid\": false,\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"status_label\": \"全58集\",\n      \"tags\": [\n        \"悬疑\"\n      ],\n      \"title\": \"沪上神探之彼岸花开\",\n      \"url\": \"https://hongguoduanju.com/detail?series_id=7566176665785617470\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The name of the endpoint action executed. |\n| `count` | The total number of series returned in the results array. |\n| `results[].id` | The unique numerical identifier of the drama series. |\n| `results[].title` | The title of the short drama series. |\n| `results[].cover_url` | The direct image link to the poster or cover of the series. |\n| `results[].episode_count` | The total number of episodes in the series. |\n| `results[].hot_score` | The exact numeric heat or popularity score assigned by the platform. |\n| `results[].is_finished` | Whether the drama has concluded its release run or is ongoing. |\n| `results[].tags[]` | Genre and thematic tags assigned to the series. |\n| `results[].url` | The Hongguo web link to the drama series detail page. |\n\n## Notes\n\n- Accepts either a full character URL (such as https://hongguoduanju.com/character/7410379519074260249) or a raw numeric performer ID string.\n- Returns up to 70 series in a single request without multi-page pagination.\n- The optional limit parameter restricts the number of series returned in the results list but does not fetch additional records beyond the platform cap.\n\n## Pricing\n\n$0.012 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/performer-works",
+  "created_at": "2026-12-27T07:57:35.899Z"
+}

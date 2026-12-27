@@ -1,0 +1,71 @@
+{
+  "name": "lemmy/post-comments",
+  "display_name": "Lemmy Post Comments",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "List comments on a specific Lemmy post, including replies, author profiles, and vote counts. Requires a post ID or full post link.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/post-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "post_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order: top (default), hot, new, old or controversial."
+      },
+      "post_id": {
+        "type": "string",
+        "example": "77457883",
+        "description": "Numeric post ID on instance, or the post's link such as https://lemmy.zip/post/77457883. The same post has a different ID on each server."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Each page has 50 comments and is one call, up to 6 pages for one post. Leave it out for the first page, then pass back next_page_token as received, with the other parameters unchanged; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004188)",
+    "formula_variables": [],
+    "reference_price": 0.004188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004188
+      }
+    ]
+  },
+  "readme": "# Lemmy Post Comments API\n\nThis endpoint returns comments from a single Lemmy post, arranged by selected sorting orders. It provides comment text, nesting depth, author identifiers, and score metrics. Requests require a numeric post ID or post URL, with optional instance selection.\n\n## Use cases\n\n- Analyze audience sentiment and discussion trends on Lemmy discussion threads.\n- Track top-rated user responses to specific community posts.\n- Monitor discussion activity and reply volumes across federated servers.\n- Extract nested comment structures for community archival.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/post-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"post_id\": \"77457883\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `post_id` | string | Yes | Numeric post ID on instance, or the post's link such as https://lemmy.zip/post/77457883. The same post has a different ID on each server. |\n| `instance` | string | No | Lemmy server that answers, lemmy.zip by default. Some servers, lemmy.world among them, do not allow this; their content is on lemmy.zip too. |\n| `page_token` | string | No | Page token. Each page has 50 comments and is one call, up to 6 pages for one post. Leave it out for the first page, then pass back next_page_token as received, with the other parameters unchanged; the last page has no next_page_token. |\n| `sort` | string | No | Order: top (default), hot, new, old or controversial. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"post_comments\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.2iEqpJlZWZLiJUatjVHQn0PKtcHHdkrDjUMs9MTGX6uyH5QGSJGR0AYT2DrEbJ-8xAWMjKvRjWeh32CAFNEKsycdeCHYsi2TfRQLrQTz69oqXiViPmp7QAr1_rSfGYIgcTzoH6KORVcjYNJjRjolE9oPS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"lemmy\",\n  \"results\": [\n    {\n      \"author_id\": \"9357241\",\n      \"author_name\": \"TediousLength\",\n      \"author_url\": \"https://lemmy.ca/u/TediousLength\",\n      \"author_username\": \"TediousLength\",\n      \"community\": \"memes\",\n      \"depth\": 1,\n      \"downvote_count\": 17,\n      \"id\": \"31140186\",\n      \"instance\": \"lemmy.zip\",\n      \"origin_url\": \"https://lemmy.ca/comment/27350095\",\n      \"platform\": \"lemmy\",\n      \"post_id\": \"77457883\",\n      \"post_title\": \"climate struggle means class struggle\",\n      \"posted_at\": \"2026-12-23T20:49:08+00:00\",\n      \"reply_count\": 17,\n      \"score\": 70,\n      \"text\": \"Who came up with capitalism? Accountability is for everyone.\",\n      \"upvote_count\": 87,\n      \"url\": \"https://lemmy.zip/comment/31140186\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the comment on the queried instance. |\n| `results[].author_username` | Username of the account that posted the comment. |\n| `results[].text` | Body text of the comment. |\n| `results[].depth` | Nesting level of the comment in the reply thread. |\n| `results[].score` | Net score calculated from upvotes minus downvotes. |\n| `results[].reply_count` | Number of direct and nested replies to the comment. |\n| `results[].posted_at` | Timestamp indicating when the comment was added. |\n| `next_page_token` | Token used to retrieve the subsequent page of comments. |\n\n## Notes\n\n- Input post_id accepts either a numeric ID or a full post URL.\n- Each page returns up to 50 comments, with a maximum of 300 comments across 6 pages for a single post.\n- Pass next_page_token into page_token to fetch subsequent pages until next_page_token is null.\n- The instance parameter defaults to lemmy.zip, as servers such as lemmy.world block direct external queries.\n\n## Pricing\n\n$0.004188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/post-comments",
+  "created_at": "2026-12-27T08:55:28.005Z"
+}

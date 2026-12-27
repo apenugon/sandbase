@@ -1,0 +1,83 @@
+{
+  "name": "mastodon/timeline",
+  "display_name": "Mastodon Public Timeline",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "List recent public posts from a specified Mastodon instance timeline. Accepts an instance domain, a result limit, and pagination tokens.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/timeline"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 100 (default 20). Billed per block of 20 rows."
+      },
+      "instance": {
+        "type": "string",
+        "description": "Selects a Mastodon instance domain without a scheme or path. Timeline defaults to fosstodon.org and other actions default to mastodon.social. An explicit instance takes precedence over the domain in username, so keep the two values consistent."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(100.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 100
+        },
+        "usd": 0.01042
+      }
+    ]
+  },
+  "readme": "# Mastodon Public Timeline API\n\nThis endpoint returns public status posts appearing on a Mastodon instance timeline, along with author details, interaction statistics, and attached media. Callers can specify an instance domain or use the default server. Pagination is handled via cursor tokens to browse through older posts.\n\n## Use cases\n\n- Monitor trending hashtags and community discussions across different federated servers.\n- Collect text content and interaction metrics from public feeds for sentiment analysis.\n- Aggregate external announcements and status updates from open-source community servers.\n- Archive public posts and media URLs for academic or social media research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/timeline\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `instance` | string | No | Selects a Mastodon instance domain without a scheme or path. Timeline defaults to fosstodon.org and other actions default to mastodon.social. An explicit instance takes precedence over the domain in username, so keep the two values consistent. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 100 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"timeline\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.v0cOD9jo2VBIPoXzzvD_Qmowi3FcYOCh6epQfbkB15G2Okw9bmnAwVue17FHj6VPFq80qecA9-RICBh7NVDOCSUikf3Pbly_Mauu128nFKqBNmX_ozEs1iBDyNPVVA6BlukRtvXeC0TXIWCN2jwxCC6xw...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"mastodon\",\n  \"results\": [\n    {\n      \"author_name\": \"Christian\",\n      \"author_username\": \"cschabetsberger\",\n      \"comment_count\": 0,\n      \"hashtags\": [\n        \"40c3\"\n      ],\n      \"id\": \"117857470501676086\",\n      \"instance\": \"mstdn.social\",\n      \"language\": \"de\",\n      \"like_count\": 0,\n      \"platform\": \"mastodon\",\n      \"posted_at\": \"2026-12-27T09:04:41+00:00\",\n      \"reblog_count\": 0,\n      \"text\": \"Good morning Hamburg!\\n\\nI‘m here, you are here, let‘s be model citizens and create some chaos!\\n\\n#40c3\",\n      \"url\": \"https://mstdn.social/@cschabetsberger/117857470501676086\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | The unique identifier of the timeline post. |\n| `results[].author_username` | The username handle of the post author. |\n| `results[].author_name` | The display name of the post author. |\n| `results[].text` | The text content of the status post. |\n| `results[].instance` | The home instance domain of the author account. |\n| `results[].posted_at` | The ISO 8601 timestamp recording when the post appeared. |\n| `results[].reblog_count` | The number of times the post has been boosted or reblogged. |\n| `results[].hashtags[]` | A hashtag tag extracted from the post body. |\n| `next_page_token` | The token required to retrieve the subsequent page of timeline results. |\n\n## Notes\n\n- Provide the instance domain without protocol prefixes or paths (for example, fosstodon.org).\n- The limit parameter controls the number of posts returned, accepting values between 1 and 100 with a default of 20.\n- To fetch the next page, provide next_page_token into the page_token parameter while keeping other inputs unchanged.\n- Page tokens remain valid for 24 hours, and the final page omits next_page_token.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 100 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/timeline",
+  "created_at": "2026-12-27T08:57:31.5Z"
+}

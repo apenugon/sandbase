@@ -1,0 +1,63 @@
+{
+  "name": "juejin/comments",
+  "display_name": "Juejin Article Comments",
+  "type": "api",
+  "vendor": "Juejin",
+  "vendor_slug": "juejin",
+  "description": "List comments from a Juejin article by providing the article URL or article ID.",
+  "tags": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/juejin/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://juejin.cn/post/7714118505072017408",
+        "description": "A Juejin article link such as https://juejin.cn/post/7714118505072017408, or just the article ID in it. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold 10 comments, and paging runs to the last comment."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Juejin Article Comments API\n\nThis endpoint retrieves comment threads for a specific Juejin article, returning ten comments per page along with rank positions, author profiles, and engagement metrics. It requires either the full Juejin article URL or the numeric article ID. Additional pages are retrieved by providing the pagination token from the previous response.\n\n## Use cases\n\n- Analyze reader sentiment and feedback on technical articles.\n- Track active discussions and frequent contributors across developer posts.\n- Extract community questions and follow-up replies for technical research.\n- Monitor comment engagement metrics such as like counts and reply counts over time.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/juejin/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://juejin.cn/post/7714118505072017408\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Juejin article link such as https://juejin.cn/post/7714118505072017408, or just the article ID in it. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold 10 comments, and paging runs to the last comment. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.zbebbSkBoR186AbJzHsP6kGyJDjvReaBlF4Ax4GwXi0zWcYfUd9uqb0OXbR6mCgQZdpzqoYqHicNFUgbjnRq_glpcAYWy-uLOaJ3BL6Zo3toW0fdi0T6989MXvlRC1lIlnUWmiE-nmBabhtsZTRRa891d...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"juejin\",\n  \"results\": [\n    {\n      \"author_id\": \"1341867349258375\",\n      \"author_name\": \"妄念鹿\",\n      \"collected_at\": \"2026-12-27T08:40:46+00:00\",\n      \"id\": \"7723128074225255208\",\n      \"like_count\": 0,\n      \"platform\": \"juejin\",\n      \"post_id\": \"7714118505072017408\",\n      \"post_url\": \"https://juejin.cn/post/7714118505072017408\",\n      \"posted_at\": \"2026-12-25T06:56:50+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"text\": \"我也是，前端失业5个月了，之前自行探索外贸，发现真的需要人带，不然基本找不到门路，身边又没有干这个的，只能放弃了\",\n      \"total_count\": 161\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the comment. |\n| `results[].text` | Text content of the comment. |\n| `results[].author_name` | Display name of the comment author. |\n| `results[].author_id` | User identifier of the comment author. |\n| `results[].like_count` | Number of likes received on the comment. |\n| `results[].reply_count` | Number of replies nested under the comment. |\n| `results[].rank` | Sequential rank order of the comment. |\n| `results[].total_count` | Total count of comments on the target article. |\n| `next_page_token` | Token used in subsequent requests to retrieve the next page of comments. |\n\n## Notes\n\n- The url parameter accepts a full Juejin article link or just the numeric article ID.\n- Each page contains up to 10 comments ordered by rank starting from 1.\n- Pass next_page_token as the page_token value to load subsequent pages; the final page leaves next_page_token empty.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/juejin/comments",
+  "created_at": "2026-12-27T08:06:08.215Z"
+}

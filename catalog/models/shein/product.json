@@ -1,0 +1,75 @@
+{
+  "name": "shein/product",
+  "display_name": "SHEIN Product Details",
+  "type": "api",
+  "vendor": "SHEIN",
+  "vendor_slug": "shein",
+  "description": "Look up comprehensive product details for a SHEIN US catalog item using its product ID. Get pricing, stock counts, size variants, specifications, and media URLs in a single response.",
+  "tags": [
+    "api",
+    "shein",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "shein",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/shein/product"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "productId"
+    ],
+    "properties": {
+      "productId": {
+        "type": "string",
+        "example": "462679564",
+        "description": "Shein product id (goods_id), the number at the end of the product URL (https://us.shein.com/<name>-p-<id>.html), e.g. 462679564. The Shein Search SKU returns it as productId."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0048
+  },
+  "readme": "# SHEIN Product Details API\n\nThis endpoint provides complete product data for items listed on the SHEIN US store. It requires a single numeric product ID found in product URLs or search responses. The response contains item metadata such as category, current and original pricing, stock availability by size, and image links.\n\n## Use cases\n\n- Monitor stock levels and availability across individual clothing sizes.\n- Track price changes and discounts for specific product listings over time.\n- Extract product specifications and material attributes for catalog enrichment.\n- Retrieve product image and video links for digital asset archival.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/shein/product\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"productId\": \"462679564\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `productId` | string | Yes | Shein product id (goods_id), the number at the end of the product URL (https://us.shein.com/<name>-p-<id>.html), e.g. 462679564. The Shein Search SKU returns it as productId. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"category\": \"Women Dresses\",\n        \"currency\": \"USD\",\n        \"image\": \"https://img.ltwebstatic.com/v4/j/spmp/2026/11/19/81/1795052882a6a92bf350ab6723611eb88e4a56ba1c_thumbnail_405x552.jpg\",\n        \"images\": [\n          \"https://img.ltwebstatic.com/v4/j/spmp/2026/11/19/81/1795052882a6a92bf350ab6723611eb88e4a56ba1c_thumbnail_405x552.jpg\"\n        ],\n        \"inStock\": true,\n        \"originalPrice\": 20.79,\n        \"price\": 17.75,\n        \"productId\": \"462679564\",\n        \"quantityAvailable\": 80,\n        \"sizes\": [\n          {\n            \"inStock\": true,\n            \"originalPrice\": null,\n            \"price\": null,\n            \"quantityAvailable\": 20,\n            \"size\": \"XS\",\n            \"skuId\": \"I5modr0fd74wro\"\n          }\n        ],\n        \"specifications\": [\n          {\n            \"name\": \"Details\",\n            \"value\": \"Backless\"\n          }\n        ],\n        \"storeName\": \"Misty Glow\",\n        \"title\": \"New Beach Women's Summer Dress, Elegant Women's Dress, Lightweight Slightly Sheer Woven Spaghetti Strap Backless Dress In Yellow, Suitable For Commuting, Par...\",\n        \"url\": \"https://us.shein.com/x-p-462679564.html\",\n        \"video\": \"https://api-shein.shein.com/h5/playVimeo?video_url=1790243451c4e8996ddde226dd7d146c20343e6910.mp4\"\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the requested product was located. |\n| `data.items[].productId` | Unique product identifier from SHEIN. |\n| `data.items[].title` | Full name or title of the product listing. |\n| `data.items[].price` | Current listing price of the item. |\n| `data.items[].originalPrice` | Original list price before discounts. |\n| `data.items[].quantityAvailable` | Total units available in inventory across all variants. |\n| `data.items[].sizes[].size` | Label of the size variant. |\n| `data.items[].sizes[].quantityAvailable` | Units available in inventory for the specific size variant. |\n| `data.items[].specifications[].name` | Name of the item specification or attribute. |\n| `data.items[].images[]` | URL pointing to a gallery image for the product. |\n\n## Notes\n\n- The productId parameter must be the numeric identifier from the product URL.\n- The found field indicates whether the item exists in the US store catalog.\n- Prices and stock numbers inside individual size objects can be null if pricing is uniform across all variants.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0048 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/shein/product",
+  "created_at": "2026-12-27T04:34:11.534Z"
+}

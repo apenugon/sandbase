@@ -1,0 +1,64 @@
+{
+  "name": "tokopedia/categories",
+  "display_name": "Tokopedia Category Tree",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "List Tokopedia top-level and second-level product categories, optionally filtered by keyword or parent category identifier.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as kopi bubuk, up to 100 characters. In shop_products it searches inside the store; in categories it filters by name. In shop_search it searches store names."
+      },
+      "parent_id": {
+        "type": "string",
+        "description": "A top-level category number such as 65, the id on categories rows; returns only its second level."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Tokopedia Category Tree API\n\nThis endpoint returns the Tokopedia category hierarchy, including level-one categories and their nested children. Users can query the entire category tree or filter results using a specific category identifier or search term. The response provides all matching category data in a single call without pagination.\n\n## Use cases\n\n- Map internal product taxonomies to standard Tokopedia category structures.\n- Look up category identifiers and web URLs for catalog navigation.\n- Retrieve all subcategories that belong to a specific top-level department.\n- Search for category names matching specific merchandise terms.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | No | Search words such as kopi bubuk, up to 100 characters. In shop_products it searches inside the store; in categories it filters by name. In shop_search it searches store names. |\n| `parent_id` | string | No | A top-level category number such as 65, the id on categories rows; returns only its second level. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"categories\",\n  \"count\": 29,\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"child_count\": 1,\n      \"children\": [\n        {\n          \"id\": \"7735\",\n          \"name\": \"Voucher\",\n          \"url\": \"https://www.tokopedia.com/p/virtual-products/voucher\"\n        }\n      ],\n      \"collected_at\": \"2026-12-27T08:45:49+00:00\",\n      \"id\": \"5762\",\n      \"level\": 1,\n      \"name\": \"Virtual Products\",\n      \"platform\": \"tokopedia\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of category entries returned in the response. |\n| `results[].id` | Unique identifier for the top-level category. |\n| `results[].name` | Name of the top-level category. |\n| `results[].level` | Depth level of the category in the hierarchy. |\n| `results[].child_count` | Number of second-level child categories nested under this category. |\n| `results[].rank` | Display order rank of the category. |\n| `results[].children[].id` | Unique identifier for the child category. |\n| `results[].children[].name` | Name of the child category. |\n| `results[].children[].url` | Web address for the child category page on Tokopedia. |\n\n## Notes\n\n- This endpoint does not support pagination and returns all available categories at once.\n- Set parent_id to a category identifier to isolate only its direct child categories.\n- The limit parameter restricts the maximum count of returned categories to the specified integer.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/categories",
+  "created_at": "2026-12-27T08:11:37.313Z"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "meituan/cities",
+  "display_name": "Meituan City List",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List all cities available on Meituan along with their IDs, geographic coordinates, pinyin, and operational status. Accepts an optional limit parameter to cap the number of returned records.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/cities"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006)",
+    "formula_variables": [],
+    "reference_price": 0.006,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006
+      }
+    ]
+  },
+  "readme": "# Meituan City List API\n\nThis endpoint returns the full catalog of approximately 1,200 Meituan cities, including platform identifiers, Chinese names, center coordinates, and operational status. It requires no inputs by default and returns the entire directory in one response. Callers can supply an optional limit parameter to restrict the total number of returned entries.\n\n## Use cases\n\n- Resolve city IDs required by downstream endpoints like district areas, food filters, and local attraction lists.\n- Verify whether Meituan actively operates services in a given municipality using the operational status flag.\n- Obtain central latitude and longitude coordinates for cities across mainland China.\n- Populate city selector interfaces using standardized Chinese names and pinyin romanization.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/cities\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cities\",\n  \"count\": 1212,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:41:45+00:00\",\n      \"division_label\": \"北京--北京\",\n      \"id\": \"1\",\n      \"is_open\": true,\n      \"latitude\": 39.9049873,\n      \"longitude\": 116.4052887,\n      \"name\": \"北京\",\n      \"pinyin\": \"beijing\",\n      \"platform\": \"meituan\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of city records returned in the response. |\n| `results[].id` | Unique city identifier used as input for other location-dependent Meituan endpoints. |\n| `results[].name` | Official Chinese name of the city. |\n| `results[].pinyin` | Pinyin spelling of the city name in lowercase Latin characters. |\n| `results[].latitude` | Latitude coordinate of the city center. |\n| `results[].longitude` | Longitude coordinate of the city center. |\n| `results[].is_open` | Boolean indicator showing whether Meituan services operate in this city. |\n| `results[].division_label` | Parent administrative hierarchy for the city, present only for certain locations. |\n| `results[].rank` | Numeric rank indicating the platform priority or sorting order of the city. |\n\n## Notes\n\n- A single request returns the complete dataset without pagination when the limit parameter is omitted.\n- The limit parameter accepts an integer of 1 or greater to restrict the number of entries returned in the results array.\n- The division_label field is optional and only appears on specific municipal entries.\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/cities",
+  "created_at": "2026-12-27T08:16:14.474Z"
+}

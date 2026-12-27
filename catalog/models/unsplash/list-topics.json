@@ -1,0 +1,45 @@
+{
+  "name": "unsplash/list-topics",
+  "display_name": "Unsplash List Topics",
+  "type": "api",
+  "vendor": "Unsplash",
+  "vendor_slug": "unsplash",
+  "description": "Discovering topic slugs for get_topic.",
+  "tags": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "capabilities": [
+    "api",
+    "unsplash",
+    "stock-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/unsplash/list-topics"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Unsplash List Topics API\n\nThis API retrieves current featured photo and illustration topics from Unsplash's topic navigation. It requires no input parameters and returns a list of active topic objects with their slugs, titles, and metadata.\n\n## Use cases\n\n- Populate category navigation menus or filters in a media application.\n- Discover valid topic slugs to use with the [unsplash/get-topic](/apis/unsplash/get-topic) API.\n- Identify seasonal or time-limited photo topics based on expiration dates.\n- Filter and display available media channels by supported media types such as photos.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/unsplash/list-topics\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"count\": 18,\n  \"observed_at_ms\": 1798333056171,\n  \"results\": [\n    {\n      \"ends_at\": \"2026-12-31T23:59:59Z\",\n      \"featured\": true,\n      \"media_types\": [\n        \"photo\"\n      ],\n      \"slug\": \"the-holidays\",\n      \"title\": \"The Holidays\",\n      \"url\": \"https://unsplash.com/t/the-holidays\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of topic items returned in the results array. |\n| `observed_at_ms` | Unix timestamp in milliseconds when the topic list was fetched. |\n| `results` | List of active topic objects featured in the platform's navigation. |\n| `results[].ends_at` | ISO 8601 UTC timestamp indicating when the topic closes, or null if it does not expire. |\n| `results[].featured` | Boolean flag showing whether the topic is currently promoted as featured. |\n| `results[].media_types` | Array of strings indicating the types of media included, such as \"photo\". |\n| `results[].slug` | URL-friendly string identifier for the topic, used in topic-specific API calls. |\n| `results[].title` | Human-readable display name of the topic. |\n| `results[].url` | Full web URL to the topic's public page on Unsplash. |\n\n## Notes\n\n- Requests require an empty JSON object (`{}`) with no parameters.\n- Use the values in `results[].slug` to fetch detailed data for a specific topic using [unsplash/get-topic](/apis/unsplash/get-topic).\n- Some topics have an expiration date in `ends_at`, while ongoing topics return `null`.\n- Data comes from Unsplash and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/unsplash/list-topics",
+  "created_at": "2026-12-27T00:27:35.463Z"
+}

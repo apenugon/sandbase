@@ -1,0 +1,76 @@
+{
+  "name": "kleinanzeigen/search",
+  "display_name": "Kleinanzeigen Classified Listing Search",
+  "type": "api",
+  "vendor": "Kleinanzeigen",
+  "vendor_slug": "kleinanzeigen",
+  "description": "Search classified advertisements on Kleinanzeigen using keywords, categories, locations, and price ranges. Returns listing details including prices, locations, seller types, and item URLs.",
+  "tags": [
+    "api",
+    "kleinanzeigen",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "kleinanzeigen",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/kleinanzeigen/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "keyword": {
+        "type": "string",
+        "description": "Search words, up to 100 characters. German words find the most, such as fahrrad (bicycle) or sofa. Leave it out to list a category or place."
+      },
+      "max_price": {
+        "type": "integer",
+        "description": "Highest price in whole euros. Together with location_id, a page can hold fewer rows."
+      },
+      "min_price": {
+        "type": "integer",
+        "description": "Lowest price in whole euros. Together with location_id, a page can hold fewer rows."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 5 pages; each page is one call."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "Category number, such as 217 for bicycles: pick the category on kleinanzeigen.de and copy the number after the last c in the address. Leave it out for all categories."
+      },
+      "location_id": {
+        "type": "string",
+        "description": "Place number, such as 3331 for Berlin: pick the place on kleinanzeigen.de and copy the number after the last l in the address. Leave it out for all of Germany."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.012687)",
+    "formula_variables": [],
+    "reference_price": 0.012687,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.012687
+      }
+    ]
+  },
+  "readme": "# Kleinanzeigen Classified Listing Search API\n\nReturns classified item listings from Kleinanzeigen with pricing, location, seller type, and item attributes. Searches accept optional query terms, category numbers, location identifiers, and price bounds. Each query returns approximately 25 standard listings plus up to 2 top ads per page.\n\n## Use cases\n\n- Track second-hand furniture listings and price fluctuations across specific German postal codes.\n- Monitor commercial equipment inventory within targeted industrial categories.\n- Identify negotiable vehicle listings within defined budget thresholds.\n- Aggregate regional consumer electronics listings for local price analysis.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/kleinanzeigen/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | Category number, such as 217 for bicycles: pick the category on kleinanzeigen.de and copy the number after the last c in the address. Leave it out for all categories. |\n| `keyword` | string | No | Search words, up to 100 characters. German words find the most, such as fahrrad (bicycle) or sofa. Leave it out to list a category or place. |\n| `location_id` | string | No | Place number, such as 3331 for Berlin: pick the place on kleinanzeigen.de and copy the number after the last l in the address. Leave it out for all of Germany. |\n| `max_price` | integer | No | Highest price in whole euros. Together with location_id, a page can hold fewer rows. |\n| `min_price` | integer | No | Lowest price in whole euros. Together with location_id, a page can hold fewer rows. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Up to 5 pages; each page is one call. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 27,\n  \"next_page_token\": \"pt1.TaFWbOsAnznAbt8YxrygeZTeEsfM_VWWFKfwzcnso3ynMzd0jd14mfmCkJP8U9FluboUtqWHsbynDZTkgi2ptmtTGdO4V8wiebFPdfCiABMistk0YtFyI1yE-2BOsEBpqcGQwg5j2eHGxUoKpsDHxkiCm...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"kleinanzeigen\",\n  \"results\": [\n    {\n      \"category_id\": \"81\",\n      \"city\": \"Innenstadt-West\",\n      \"collected_at\": \"2026-12-27T08:40:49+00:00\",\n      \"currency\": \"EUR\",\n      \"description\": \"Sonderposten Deal Welserstr. 5 59557 Lippstadt Öffnungszeiten: Mo-Fr: 10-19 Uhr, Sa 10 bis 18...\",\n      \"image_count\": 6,\n      \"image_url\": \"https://img.kleinanzeigen.de/api/v1/prod-ads/images/29/29cef3c9-22ce-4d81-a653-84d37920efc1?rule=$_59.AUTO\",\n      \"is_negotiable\": false,\n      \"is_shipping_available\": false,\n      \"is_top_ad\": true,\n      \"listing_id\": \"3442340922\",\n      \"platform\": \"kleinanzeigen\",\n      \"postal_code\": \"44139\",\n      \"price\": 298,\n      \"price_text\": \"298 €\",\n      \"rank\": 1,\n      \"seller_type\": \"pro\",\n      \"shop_name\": \"Deal Sonderposten Vetriebsagentur Dortmund UG\",\n      \"title\": \"Kleider-Schrank »SPAZIO« 4-trg. inkl. Spiegel weiß UVP 599,- NEU\",\n      \"url\": \"https://www.kleinanzeigen.de/s-anzeige/-kleider-schrank-spazio-4-trg-inkl-spiegel-weiss-uvp-599-neu/3442340922-81-1112\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].listing_id` | Unique identifier for the classified listing. |\n| `results[].title` | Headline title of the advertisement. |\n| `results[].price` | Item cost in whole euros, where 0 indicates items given away for free. |\n| `results[].price_text` | Raw price string as displayed by the seller, including indicators for negotiable terms. |\n| `results[].is_negotiable` | Indicates whether the seller marked the listing as negotiable. |\n| `results[].is_top_ad` | Indicates whether the item holds a featured top ad placement. |\n| `results[].seller_type` | Category of the account, such as private or pro. |\n| `results[].city` | City or neighborhood name associated with the listing. |\n| `results[].posted_at` | Timestamp showing when standard listings appeared on the platform, absent for top ads. |\n| `next_page_token` | Pagination token required to retrieve the subsequent page of search results. |\n\n## Notes\n\n- Searches allow up to 5 pages per query; supply narrower category, place, or price parameters to access deeper inventory.\n- Pass next_page_token as the page_token parameter in subsequent calls while keeping all other parameters identical.\n- Using location_id and price bounds together can cause a page to return fewer rows.\n- Top advertisements do not provide a posted_at timestamp.\n\n## Pricing\n\n$0.012687 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/kleinanzeigen/search",
+  "created_at": "2026-12-27T08:07:22.961Z"
+}

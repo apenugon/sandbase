@@ -1,6 +1,6 @@
-# Douyin API: 319 endpoints with pricing and code examples
+# Douyin API: 322 endpoints with pricing and code examples
 
-Call 319 Douyin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 322 Douyin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -159,6 +159,7 @@ Call 319 Douyin endpoints through SandBase with one API key: no separate account
 | [`douyin/search/experience-search`](../models/douyin/search/experience-search.md) | Returns Douyin search results for tutorial, knowledge, and experience videos based on keyword queries. Supports filtering by release… | $0.01 per call |
 | [`douyin/search/general-search-v1`](../models/douyin/search/general-search-v1.md) | Search Douyin (Chinese TikTok) from the app's general search tab and get videos with descriptions, authors and play, like, comment and… | $0.01 per call |
 | [`douyin/search/general-search-v2`](../models/douyin/search/general-search-v2.md) | Returns search results from Douyin's general search tab. Supports filtering by keyword, sort method, post date, video duration, and… | $0.01 per call |
+| [`douyin/search/general-search-v3`](../models/douyin/search/general-search-v3.md) | Search Douyin by keyword to retrieve mixed result cards including videos, user accounts, and related keywords. | $0.01 per call |
 | [`douyin/search/image-search`](../models/douyin/search/image-search.md) | Returns image-based search results from Douyin matching a search keyword. Supports sorting, content filtering, post date filters, and… | $0.01 per call |
 | [`douyin/search/image-search-v3`](../models/douyin/search/image-search-v3.md) | Returns image-text content search results from Douyin based on a target query keyword. Supports pagination using cursor and search session… | $0.01 per call |
 | [`douyin/search/live-search-v2`](../models/douyin/search/live-search-v2.md) | Fetch live search V2 on Douyin. Returns the platform data as structured JSON. | $0.01 per call |
@@ -197,6 +198,7 @@ Call 319 Douyin endpoints through SandBase with one API key: no separate account
 | [`douyin/web/live-im-fetch`](../models/douyin/web/live-im-fetch.md) | Retrieves chat and danmaku parameters for a Douyin broadcast session. Requires the target room identifier and user unique identifier. | $0.001 per call (free daily quota) |
 | [`douyin/web/multi-video`](../models/douyin/web/multi-video.md) | Retrieves details for multiple Douyin videos in a single batch request via the web interface. Accepts an array of video identifiers in the… | $0.05 per call |
 | [`douyin/web/multi-video-high-quality-play-url`](../models/douyin/web/multi-video-high-quality-play-url.md) | Returns direct high-quality playback URLs for multiple Douyin videos using comma-separated video IDs and an optional region code. | $0.25 per call |
+| [`douyin/web/multi-video-play-count`](../models/douyin/web/multi-video-play-count.md) | Get public play counts and engagement metrics for multiple Douyin videos using a list of video IDs. | $0.02 per call |
 | [`douyin/web/music-aweme`](../models/douyin/web/music-aweme.md) | Retrieves music videos from Douyin Web based on pagination settings. Returns a list of video items using the specified count and refresh… | $0.001 per call |
 | [`douyin/web/one-video`](../models/douyin/web/one-video.md) | Returns detailed metadata for a single Douyin video using its video ID. Supports optional inclusion of anchor details such as location and… | $0.001 per call (free daily quota) |
 | [`douyin/web/one-video-by-share-url`](../models/douyin/web/one-video-by-share-url.md) | Returns detailed video information and available stream bitrate qualities for a single Douyin video using its web sharing link. | $0.001 per call |
@@ -224,6 +226,7 @@ Call 319 Douyin endpoints through SandBase with one API key: no separate account
 | [`douyin/web/video-comment-replies`](../models/douyin/web/video-comment-replies.md) | Returns reply data for a specific comment on a Douyin video. Supports pagination controls through cursor and count parameters. | $0.001 per call |
 | [`douyin/web/video-comments`](../models/douyin/web/video-comments.md) | Returns comments for a specific Douyin video using its video ID. Supports pagination controls via cursor and item count parameters. | $0.001 per call (free daily quota) |
 | [`douyin/web/video-high-quality-play-url`](../models/douyin/web/video-high-quality-play-url.md) | Returns the highest quality playback URL for a Douyin video using a video ID or share URL, with an optional exit region specification. | $0.005 per call |
+| [`douyin/web/video-play-count`](../models/douyin/web/video-play-count.md) | Look up public view counts, like counts, and release timestamps for a specific Douyin video using its video ID. | $0.001 per call |
 | [`douyin/web/web-guest-cookie`](../models/douyin/web/web-guest-cookie.md) | Returns a guest cookie for Douyin Web based on a specified browser user agent string. This cookie helps establish identity for browsing… | $0.001 per call |
 | [`douyin/web/webcast-id`](../models/douyin/web/webcast-id.md) | Resolves and returns the webcast ID from a Douyin live stream web link. Requires the stream URL as input to retrieve internal webcast… | $0.001 per call |
 | [`douyin/web/webcast-id-2-room-id`](../models/douyin/web/webcast-id-2-room-id.md) | Converts a Douyin webcast ID into its corresponding room ID. Submit a webcast ID to retrieve the matching livestream room identifier for… | $0.001 per call |

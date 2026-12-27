@@ -1,6 +1,6 @@
-# TikTok API: 175 endpoints with pricing and code examples
+# TikTok API: 176 endpoints with pricing and code examples
 
-Call 175 TikTok endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 176 TikTok endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -122,6 +122,7 @@ Call 175 TikTok endpoints through SandBase with one API key: no separate account
 | [`tiktok/trending-feed`](../models/tiktok/trending-feed.md) | Sample TikTok's For You feed as served to a viewer in one country (caption, views, likes, comments, author). Returns a rotating sample,… | about $0.0008 per call |
 | [`tiktok/trending-hashtags`](../models/tiktok/trending-hashtags.md) | Rank TikTok's trending hashtags for one country and industry, with each hashtag's daily popularity curve, post count, video views, and… | about $0.0012 per call |
 | [`tiktok/user-post`](../models/tiktok/user-post.md) | Get posts published by a TikTok user identified by secUid, with cursor pagination and latest or popular sorting. Use it to browse a… | $0.014286 per call |
+| [`tiktok/user-stories`](../models/tiktok/user-stories.md) | Get active public stories and engagement metrics for a TikTok user by handle. | about $0.0011 per call |
 | [`tiktok/video`](../models/tiktok/video.md) | Fetch a single TikTok video by URL with its caption and engagement counts (views, likes, comments, shares, saves). | about $0.0004 per call |
 | [`tiktok/video-download`](../models/tiktok/video-download.md) | Get the playable media files behind a TikTok video URL: the clean no-watermark MP4, the watermarked one TikTok's own save button produces,… | about $0.0008 per call |
 | [`tiktok/video-transcript`](../models/tiktok/video-transcript.md) | Fetch the caption track TikTok itself published for a video, as TikTok wrote it. It is the cheapest way to get the words, and it is only… | about $0.0011 per call |

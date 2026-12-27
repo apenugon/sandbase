@@ -1,0 +1,59 @@
+{
+  "name": "deviantart/profile",
+  "display_name": "DeviantArt User Profile",
+  "type": "api",
+  "vendor": "DeviantArt",
+  "vendor_slug": "deviantart",
+  "description": "Get public profile details for a DeviantArt artist using their username.",
+  "tags": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "deviantart",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/deviantart/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "username": {
+        "type": "string",
+        "example": "pixelbypixel",
+        "description": "The DeviantArt artist username as it appears after deviantart.com/ in the profile URL, without an @ symbol, domain name, or path. gallery returns the artist's works and profile returns the artist's public profile."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# DeviantArt User Profile API\n\nThis endpoint retrieves public profile information for a specified DeviantArt user. It returns account metadata including the user's avatar URL, display name, and canonical profile link. A valid artist username is required as input.\n\n## Use cases\n\n- Display artist avatars and profile links on an external portfolio aggregator.\n- Verify the existence of a DeviantArt account during community onboarding.\n- Index digital artist identities and profile URLs in an art directory.\n- Retrieve current avatar image links for creator profile cards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/deviantart/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"pixelbypixel\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | The DeviantArt artist username as it appears after deviantart.com/ in the profile URL, without an @ symbol, domain name, or path. gallery returns the artist's works and profile returns the artist's public profile. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"deviantart\",\n  \"results\": {\n    \"avatar_url\": \"https://a.deviantart.net/avatars/p/i/pixelbypixel.jpg?4\",\n    \"display_name\": \"pixelbypixel\",\n    \"platform\": \"deviantart\",\n    \"url\": \"https://www.deviantart.com/pixelbypixel\",\n    \"username\": \"pixelbypixel\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The type of profile operation executed. |\n| `platform` | The platform queried, which is deviantart. |\n| `results.avatar_url` | The direct web address of the user's avatar image. |\n| `results.display_name` | The public display name set by the artist. |\n| `results.platform` | The name of the platform associated with the profile results. |\n| `results.url` | The full URL to the artist's DeviantArt profile page. |\n| `results.username` | The unique DeviantArt account handle. |\n\n## Notes\n\n- Provide the username string without an @ symbol, domain name, or URL path prefixes.\n- Certain fields such as display_name and bio may be missing depending on user profile configurations.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/deviantart/profile",
+  "created_at": "2026-12-27T08:48:46.735Z"
+}

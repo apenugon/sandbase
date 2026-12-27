@@ -1,0 +1,63 @@
+{
+  "name": "meituan/must-eat-list",
+  "display_name": "Meituan City Must-Eat List",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List all restaurants featured on Meituan's annual Must-Eat List for a designated city using its city ID.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/must-eat-list"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "city_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "20",
+        "description": "A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Meituan City Must-Eat List API\n\nThis endpoint returns the complete annual Must-Eat List of restaurants compiled for a specific city. Input a valid Meituan city ID to retrieve all featured shops in a single response without pagination. Detailed metadata is provided for the first ten entries, while subsequent listings return identifiers for lookup via shop detail endpoints.\n\n## Use cases\n\n- Compile annual restaurant award winners across major Chinese dining hubs.\n- Track dining trends and popular culinary categories in specific metropolitan areas.\n- Extract verified shop identifiers to enrich internal venue directories.\n- Analyze average customer spend and neighborhood distributions for top-tier dining spots.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/must-eat-list\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"city_id\": \"20\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `city_id` | string | Yes | A Meituan city ID, a digit string such as 1 (Beijing), 10 (Shanghai) or 20 (Guangzhou): the id on cities rows, or on must_eat_cities and must_play_cities rows for the two lists, which also cover overseas cities. Other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"must_eat_list\",\n  \"count\": 85,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"avg_price\": 32,\n      \"category\": \"茶餐厅\",\n      \"city\": \"广州\",\n      \"city_id\": \"20\",\n      \"collected_at\": \"2026-12-27T08:41:49+00:00\",\n      \"currency\": \"CNY\",\n      \"has_details\": true,\n      \"image_urls\": [\n        \"https://p0.meituan.net/ugcpic/a26679d50b2cdc8307c1b61c8b250d3a%40690w_389h_1e_1c_1l%7Cwatermark%3D0\"\n      ],\n      \"landmarks\": [\n        \"南越王博物院\"\n      ],\n      \"neighborhood\": \"西村/西场\",\n      \"platform\": \"meituan\",\n      \"rank\": 1,\n      \"rating\": 4.7,\n      \"rating_scale\": 5,\n      \"recommend_reasons\": [\n        \"现点现做锅气足，滑蛋叉烧饭蛋滑肉嫩口感丰富\"\n      ],\n      \"shop_id\": \"159486740\",\n      \"shop_name\": \"公仔堂港式茶餐厅（西村店）\",\n      \"shop_url\": \"https://www.meituan.com/shop/159486740\",\n      \"star_rating\": 4.4,\n      \"tags\": [\n        \"12人推荐\\\"柠檬冰橙\\\"\"\n      ],\n      \"year\": 2026,\n      \"years_on_list\": 1,\n      \"years_on_list_label\": \"2026年新上榜\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of restaurants returned on the list for the city. |\n| `results[].shop_id` | Meituan unique identifier for the restaurant venue. |\n| `results[].shop_name` | Display name of the restaurant on Meituan. |\n| `results[].has_details` | Indicates whether extended metadata fields such as ratings and prices are present in the row. |\n| `results[].rank` | Display order of the restaurant on the original page listing. |\n| `results[].rating` | Dianping customer review score measured on a 5-point scale. |\n| `results[].avg_price` | Average per-person spending amount in Chinese Yuan. |\n| `results[].category` | Primary cuisine or dining category assigned to the venue. |\n| `results[].years_on_list` | Number of consecutive or cumulative years the venue has appeared on the list. |\n| `results[].recommend_reasons[]` | Curated highlights describing why the restaurant is featured. |\n\n## Notes\n\n- Supply city_id as a numeric string, corresponding to valid Meituan city identifiers.\n- Only the first 10 items contain full metadata fields; remaining rows return only identifiers and basic location attributes.\n- Results return in a single call without pagination; cities with no annual list return an empty results array.\n- The optional limit parameter restricts the maximum count of returned records without changing underlying result order.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/must-eat-list",
+  "created_at": "2026-12-27T08:16:24.077Z"
+}

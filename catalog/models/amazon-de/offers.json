@@ -1,0 +1,53 @@
+{
+  "name": "amazon-de/offers",
+  "display_name": "Amazon Germany Offers",
+  "type": "api",
+  "vendor": "Amazon Germany",
+  "vendor_slug": "amazon-de",
+  "description": "You need who sells and ships an ASIN and at what displayed price; the seller set depends on the delivery location amazon.de derives from the exit IP.",
+  "tags": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "amazon-de",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/amazon-de/offers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "asin"
+    ],
+    "properties": {
+      "asin": {
+        "type": "string",
+        "example": "B07CNDW1TW",
+        "description": "10-character Amazon ASIN. Pattern: ^[A-Za-z0-9]{10}$."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Amazon Germany Offers API\n\nThis API retrieves the all-offers listing panel for an ASIN on amazon.de, covering both the featured buy-box offer and secondary marketplace sellers. It requires a single 10-character Amazon Standard Identification Number (ASIN). All offer prices, fulfillment options, and delivery estimates are evaluated for delivery to Berlin, Germany (postcode 10115).\n\n## Use cases\n\n- Identify which merchant currently holds the featured Buy Box position on an amazon.de product listing.\n- Monitor competitor pricing and fulfillment methods across all listed third-party sellers for an ASIN.\n- Extract localized German shipping timeframes and delivery terms for an item.\n- Verify product conditions and pricing tiers across new and used seller inventory.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/amazon-de/offers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"asin\": \"B07CNDW1TW\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `asin` | string | Yes | 10-character Amazon ASIN. Pattern: ^[A-Za-z0-9]{10}$. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"asin\": \"B07CNDW1TW\",\n  \"delivery_location\": {\n    \"city\": \"Berlin\",\n    \"country\": \"DE\",\n    \"postcode\": \"10115\"\n  },\n  \"featured_offer\": {\n    \"condition\": \"Neu\",\n    \"delivery_text\": \"GRATIS Lieferung Mittwoch, 13. Januar für qualifizierte Erstbestellung\",\n    \"price\": {\n      \"amount\": 0.28,\n      \"currency\": \"EUR\",\n      \"display\": \"0,28 €\"\n    },\n    \"seller\": \"Amazon\",\n    \"ships_from\": \"Amazon\"\n  },\n  \"marketplace\": \"amazon.de\",\n  \"message\": \"Derzeit gibt es keine anderen Verkäufer, die deinem Standort und/oder deiner Artikelspezifikation entsprechen. Versuche, die Filter oder deinen Standort zu a...\",\n  \"observed_at_ms\": 1798333101091,\n  \"other_offer_count\": 0,\n  \"other_offers\": [],\n  \"title\": \"Bosch Professional 1x Schleifpapier C420 Standard for Wood and Paint (Holz und Farbe, 230 x 280 mm, Körnung P80, Zubehör Schwingschleifer)\",\n  \"url\": \"https://www.amazon.de/dp/B07CNDW1TW\"\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `asin` | The 10-character Amazon Standard Identification Number for the queried product. |\n| `delivery_location.postcode` | The German postal code used to determine offer availability and shipping calculation. |\n| `featured_offer.condition` | The item condition of the featured offer, such as Neu (New). |\n| `featured_offer.delivery_text` | The localized delivery promise text displayed on the storefront for the featured offer. |\n| `featured_offer.price.amount` | The numeric cost of the featured offer as a floating-point number. |\n| `featured_offer.price.currency` | The three-letter ISO currency code for the offer price, such as EUR. |\n| `featured_offer.seller` | The name of the merchant selling the product in the featured offer. |\n| `featured_offer.ships_from` | The company or logistics provider responsible for shipping the featured offer. |\n| `other_offer_count` | The total number of secondary seller offers available for the configured delivery location. |\n| `observed_at_ms` | Unix timestamp in milliseconds recording when the offer data was retrieved. |\n\n## Notes\n\n- The `asin` parameter must be a valid 10-character alphanumeric string matching pattern `^[A-Za-z0-9]{10}$`.\n- All prices and shipping promises are fixed to Berlin postcode 10115 and reflect regional delivery availability.\n- When no secondary merchants service the delivery area, `other_offers` returns an empty array and `other_offer_count` returns 0.\n- To retrieve core product details such as descriptions, ratings, and specifications, use [amazon-de/product](/apis/amazon-de/product).\n- Data comes from Amazon Germany and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/amazon-de/offers",
+  "created_at": "2026-12-27T00:31:40.558Z"
+}

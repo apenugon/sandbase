@@ -1,0 +1,59 @@
+{
+  "name": "odysee/video-stream",
+  "display_name": "Odysee Video Stream Link",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "Get the direct media stream URL for an Odysee video using its web link or LBRY URI.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/video-stream"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://odysee.com/@Lilllyu:2/FortuneSeller:a",
+        "description": "The video's Odysee link, such as https://odysee.com/@Lilllyu:2/FortuneSeller:a, or its lbry:// address."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# Odysee Video Stream Link API\n\nThis API resolves direct media file URLs for videos hosted on Odysee. It accepts a single video page URL or an LBRY protocol address as input. The returned data provides direct access to the stream file along with canonical URI identifiers.\n\n## Use cases\n\n- Play Odysee videos directly inside custom web or mobile media players.\n- Download video files for offline storage and local backup.\n- Inspect raw media endpoint URLs and associated LBRY canonical identifiers.\n- Extract media files for automated audio transcription or video analysis pipelines.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/video-stream\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://odysee.com/@Lilllyu:2/FortuneSeller:a\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The video's Odysee link, such as https://odysee.com/@Lilllyu:2/FortuneSeller:a, or its lbry:// address. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"video_stream\",\n  \"platform\": \"odysee\",\n  \"results\": {\n    \"collected_at\": \"2026-12-27T08:42:22+00:00\",\n    \"platform\": \"odysee\",\n    \"stream_url\": \"https://player.odycdn.com/v6/streams/a235d1d8365baa6a494c86b04d2e1ea8ba0b492c/de5dbb.mp4\",\n    \"uri\": \"lbry://@Lilllyu#2/FortuneSeller#a\",\n    \"url\": \"https://odysee.com/@Lilllyu:2/FortuneSeller:a\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The specific operation executed by the endpoint. |\n| `platform` | The platform targeted by the request. |\n| `results` | The container object holding the video stream details. |\n| `results.collected_at` | The timestamp indicating when the video stream data was retrieved. |\n| `results.platform` | The platform name associated with the retrieved stream. |\n| `results.stream_url` | The direct URL to the playable media file. |\n| `results.uri` | The canonical LBRY protocol address for the video claim. |\n| `results.url` | The original web page link for the Odysee video. |\n\n## Notes\n\n- Accepts standard Odysee web URLs or addresses using the lbry:// scheme.\n- Each request evaluates exactly one video URL at a time.\n- Direct stream URLs point to media files such as MP4 formats.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/video-stream",
+  "created_at": "2026-12-27T08:28:29.533Z"
+}

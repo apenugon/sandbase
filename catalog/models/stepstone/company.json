@@ -1,0 +1,63 @@
+{
+  "name": "stepstone/company",
+  "display_name": "StepStone Company Profile Details",
+  "type": "api",
+  "vendor": "StepStone",
+  "vendor_slug": "stepstone",
+  "description": "Fetch company profile details from StepStone using a company page URL, slug, or company identifier.",
+  "tags": [
+    "api",
+    "stepstone",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "stepstone",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/stepstone/company"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "company"
+    ],
+    "properties": {
+      "domain": {
+        "type": "string",
+        "description": "Which site a bare number or short name belongs to: stepstone.de (default) or stepstone.at. A link already says it."
+      },
+      "company": {
+        "type": "string",
+        "example": "https://www.stepstone.de/cmp/de/lekker-Energie-GmbH-19266/jobs.html",
+        "description": "The company page link, the company_url from search or job_detail, or its short name with the number, such as lekker-energie-gmbh-19266."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# StepStone Company Profile Details API\n\nThis endpoint returns organization metadata from StepStone, including physical address, branding assets, and active job counts. It accepts a full company URL or a company slug identifier along with an optional domain parameter. You can use values extracted from StepStone search results or job posting details.\n\n## Use cases\n\n- Enrich company profiles in applicant tracking and recruitment databases.\n- Monitor active job opening volumes across competitor organizations.\n- Verify employer office addresses and corporate entity naming.\n- Collect company logo URLs for employer directory listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/stepstone/company\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"company\": \"https://www.stepstone.de/cmp/de/lekker-Energie-GmbH-19266/jobs.html\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `company` | string | Yes | The company page link, the company_url from search or job_detail, or its short name with the number, such as lekker-energie-gmbh-19266. |\n| `domain` | string | No | Which site a bare number or short name belongs to: stepstone.de (default) or stepstone.at. A link already says it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"company\",\n  \"platform\": \"stepstone\",\n  \"results\": {\n    \"address\": \"Invalidenstraße 17a, Berlin\",\n    \"domain\": \"stepstone.de\",\n    \"id\": \"19266\",\n    \"is_parent_company\": false,\n    \"logo_url\": \"https://recruit.stepstone.com/media-library/logo/ba039581-5b8a-5e2d-95f8-83a4191e26fb.png\",\n    \"name\": \"lekker Energie GmbH\",\n    \"open_job_count\": 4,\n    \"platform\": \"stepstone\",\n    \"slug\": \"lekker-energie-gmbh-19266\",\n    \"url\": \"https://www.stepstone.de/cmp/de/lekker-Energie-GmbH-19266/jobs.html\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numeric identifier assigned to the company on StepStone. |\n| `results.name` | Full registered name of the employer or company. |\n| `results.slug` | URL-friendly name and identifier segment used in StepStone profile links. |\n| `results.address` | Physical street address and city of the company. |\n| `results.logo_url` | Direct URL linking to the company logo image asset. |\n| `results.open_job_count` | Total count of active job listings associated with the company and its group. |\n| `results.is_parent_company` | Boolean flag indicating whether the entity acts as a parent organization. |\n| `results.domain` | StepStone regional site domain where the profile is hosted. |\n| `results.url` | Direct canonical link to the company profile page on StepStone. |\n\n## Notes\n\n- Accepts a full profile link, a company URL from search/detail endpoints, or a bare slug identifier like lekker-energie-gmbh-19266.\n- The domain parameter defaults to stepstone.de when supplying a bare identifier, but can be set to stepstone.at.\n- Passing a complete URL overrides the domain parameter automatically.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/stepstone/company",
+  "created_at": "2026-12-27T08:09:26.016Z"
+}

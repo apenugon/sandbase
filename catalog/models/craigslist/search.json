@@ -1,0 +1,114 @@
+{
+  "name": "craigslist/search",
+  "display_name": "Craigslist Classifieds Search",
+  "type": "api",
+  "vendor": "Craigslist",
+  "vendor_slug": "craigslist",
+  "description": "Search Craigslist classified ads by keyword, category, and regional city subdomain. Retrieve matching listings with prices, geographic coordinates, post timestamps, and item details.",
+  "tags": [
+    "api",
+    "craigslist",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "craigslist",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/craigslist/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Sorts results by post date (newest), ascending price (price_asc), or relevance (relevance), defaulting to post date if omitted. Does not sort by seller reputation or transaction volume."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 20). Billed per block of 20 rows."
+      },
+      "region": {
+        "type": "string",
+        "description": "The city site, such as newyork, sfbay or london; every city listed by craigslist.areas is accepted, as are aliases such as nyc, la, dc and sanfrancisco. Without it the search runs on newyork. A city that is not in that list is rejected with a 422. Supported countries: US, CA, GB, AU, NZ, IE, AE, AR, AT, BD, BE, BG, BO, BR, CH, CL, CN, CO, CR, CZ, DE, DK, DO, EC, EG, ES, ET, FI, FR, GH, GR, GT, GU, HK, HR, HU, ID, IL, IN, IQ, IR, IS, IT, JP, KE, KR, KW, LB, LU, MA, MX, MY, NI, NL, NO, PA, PE, PH, PK, PL, PR, PS, PT, RO, RU, SE, SG, SV, TH, TN, TR, TW, UA, UY, VE, VI, VN, ZA."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the target city subdomain rather than a country code. Accepts values listed in the schema, such as newyork, sfbay, or toronto. When provided, overrides subdomain selections made by region or location."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "bicycle",
+        "description": "For search, the search term for Craigslist classifieds, such as bicycle; the resulting listings depend on the selected category, so the same term can query sales, housing, or jobs. For search_suggest, what someone has typed into the search box so far, such as bik, up to 200 characters."
+      },
+      "category": {
+        "type": "string",
+        "description": "Specifies the listing category slug: for_sale (default), cars_trucks, electronics, furniture, housing_apartments_houses, housing_rooms_shares, housing_sublets_temporary, jobs, gigs, resumes, services, community, or events."
+      },
+      "location": {
+        "type": "string",
+        "description": "Acts as a fallback input for region, evaluated only when region is omitted. Maps to a Craigslist city subdomain, not street addresses, zip codes, or geographic coordinates."
+      },
+      "max_price": {
+        "type": "string",
+        "description": "Sets the maximum listing price for the selected city subdomain and category. Used alongside min_price, with currency and billing cycles determined by individual listings. Filtering uses whole numbers: decimals round up (145.98 becomes 146)."
+      },
+      "min_price": {
+        "type": "string",
+        "description": "Sets the minimum listing price for the selected city subdomain and category. Does not represent API request costs, and price meanings vary across categories (such as resale items versus housing rent). Filtering uses whole numbers: decimals round down (39.81 becomes 39)."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.02084
+      }
+    ]
+  },
+  "readme": "# Craigslist Classifieds Search API\n\nThis endpoint returns classified listings matching specified search terms and filters across global Craigslist city sites. You supply a search keyword along with optional parameters such as category slugs, target city subdomains, price boundaries, and sort orders. Each response returns structured listing data alongside cursor tokens for retrieving subsequent result pages.\n\n## Use cases\n\n- Track second-hand electronics and bicycle listings across specific metropolitan areas.\n- Monitor rental apartment availability within defined price ranges in target city subdomains.\n- Gather local job and gig listings matching specific skill keywords for workforce research.\n- Analyze used car and truck listing prices across multiple regional boards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/craigslist/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"bicycle\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | For search, the search term for Craigslist classifieds, such as bicycle; the resulting listings depend on the selected category, so the same term can query sales, housing, or jobs. For search_suggest, what someone has typed into the search box so far, such as bik, up to 200 characters. |\n| `category` | string | No | Specifies the listing category slug: for_sale (default), cars_trucks, electronics, furniture, housing_apartments_houses, housing_rooms_shares, housing_sublets_temporary, jobs, gigs, resumes, services, community, or events. |\n| `country` | string | No | Selects the target city subdomain rather than a country code. Accepts values listed in the schema, such as newyork, sfbay, or toronto. When provided, overrides subdomain selections made by region or location. |\n| `location` | string | No | Acts as a fallback input for region, evaluated only when region is omitted. Maps to a Craigslist city subdomain, not street addresses, zip codes, or geographic coordinates. |\n| `max_price` | string | No | Sets the maximum listing price for the selected city subdomain and category. Used alongside min_price, with currency and billing cycles determined by individual listings. Filtering uses whole numbers: decimals round up (145.98 becomes 146). |\n| `min_price` | string | No | Sets the minimum listing price for the selected city subdomain and category. Does not represent API request costs, and price meanings vary across categories (such as resale items versus housing rent). Filtering uses whole numbers: decimals round down (39.81 becomes 39). |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `region` | string | No | The city site, such as newyork, sfbay or london; every city listed by craigslist.areas is accepted, as are aliases such as nyc, la, dc and sanfrancisco. Without it the search runs on newyork. A city that is not in that list is rejected with a 422. Supported countries: US, CA, GB, AU, NZ, IE, AE, AR, AT, BD, BE, BG, BO, BR, CH, CL, CN, CO, CR, CZ, DE, DK, DO, EC, EG, ES, ET, FI, FR, GH, GR, GT, GU, HK, HR, HU, ID, IL, IN, IQ, IR, IS, IT, JP, KE, KR, KW, LB, LU, MA, MX, MY, NI, NL, NO, PA, PE, PH, PK, PL, PR, PS, PT, RO, RU, SE, SG, SV, TH, TN, TR, TW, UA, UY, VE, VI, VN, ZA. |\n| `sort` | string | No | Sorts results by post date (newest), ascending price (price_asc), or relevance (relevance), defaulting to post date if omitted. Does not sort by seller reputation or transaction volume. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.i61wAzbQC6LvTURVDAQbjA8FN6aJc-Na6CN9NViSl5yvrlY2Vg3KdnUxNt6_qVzKfLaONKNKov6nhGG18PeBdLi0XqjCfecviZzkpOUWVkm-G0b5BPsMosxVH9TdgcJ485iwyk_m6OUkXjUpQGIg0RQDy...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"craigslist\",\n  \"results\": [\n    {\n      \"category\": \"For Sale\",\n      \"currency\": \"USD\",\n      \"id\": \"8008973586\",\n      \"lat\": 40.6336,\n      \"lng\": -73.996,\n      \"location\": \"bklyn  1ST FLR 24  sales props rentals\",\n      \"platform\": \"craigslist\",\n      \"posted_at\": \"2026-12-01T02:22:24-05:00\",\n      \"price\": 245,\n      \"text\": \"mirrors galore shadow MIRRORS pier, beveled *P - $150 (bklyn props  sales) mirors $10- $500 for the winged edge\\nheavy beautiful piece about 60 wide and 50 hi...\",\n      \"title\": \"shadow mirrors beveled rectangle round vintage, mod too many sizes\",\n      \"url\": \"https://www.craigslist.org/view/d/brooklyn-shadow-mirrors-beveled/mFWt2Gp3TktwPmBdPztF6d\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Number of listings returned in the current response page. |\n| `next_page_token` | Cursor string passed into subsequent requests to fetch the next page of results. |\n| `pagination.has_more` | Boolean indicator showing if additional listings remain beyond the current page. |\n| `results[].id` | Unique identifier assigned to the classified listing. |\n| `results[].title` | Headline of the classified post. |\n| `results[].price` | Numerical price specified on the listing. |\n| `results[].currency` | Three-letter currency code corresponding to the listing price. |\n| `results[].posted_at` | ISO 8601 timestamp indicating when the post appeared. |\n| `results[].location` | Text description of the neighborhood or local area provided by the poster. |\n| `results[].url` | Web address linking directly to the listing on Craigslist. |\n\n## Notes\n\n- City targets accept Craigslist subdomain handles or aliases such as newyork, nyc, sfbay, or toronto rather than street addresses or postal codes.\n- Price filtering uses whole integers: min_price rounds decimals down, while max_price rounds decimals up.\n- Page tokens remain valid for 24 hours and must be passed into page_token with all other query parameters unchanged.\n- Listings may omit phone numbers and email addresses, and categories can occasionally appear as abbreviated codes.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/craigslist/search",
+  "created_at": "2026-12-27T07:04:40.007Z"
+}

@@ -1,0 +1,19 @@
+# Amazon France API: 3 endpoints with pricing and code examples
+
+Call 3 Amazon France endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`amazon-fr/product`](../models/amazon-fr/product.md) | You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French… | about $0.01 per call |
+| [`amazon-fr/search`](../models/amazon-fr/search.md) | Find amazon.fr products by keyword before reading one with `product`. | about $0.01 per call |
+| [`amazon-fr/suggestions`](../models/amazon-fr/suggestions.md) | Expand or correct a shopper's partial query before calling `search`. | about $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "amazon-fr/product"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

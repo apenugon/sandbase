@@ -37,8 +37,9 @@
       "cache_read_multiplier": 0.2,
       "cache_write_multiplier": 1.25
     },
-    "formula": "usage.prompt_tokens >= 256000 ? (usage.prompt_tokens * 1.2 / 1000000 + usage.completion_tokens * 4.8 / 1000000 - usage.cached_tokens * 0.64 / 1000000) : (usage.prompt_tokens * 0.4 / 1000000 + usage.completion_tokens * 1.6 / 1000000)",
+    "formula": "usage.prompt_tokens >= 256000 ? (usage.prompt_tokens * 1.2 / 1000000 + usage.completion_tokens * 4.8 / 1000000 - usage.cached_tokens * 0.64 / 1000000 + usage.cache_creation_tokens * 0.2 / 1000000) : (usage.prompt_tokens * 0.4 / 1000000 + usage.completion_tokens * 1.6 / 1000000)",
     "formula_variables": [
+      "usage.cache_creation_tokens",
       "usage.cached_tokens",
       "usage.completion_tokens",
       "usage.prompt_tokens"

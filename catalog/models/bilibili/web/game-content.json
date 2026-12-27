@@ -1,0 +1,50 @@
+{
+  "name": "bilibili/web/game-content",
+  "display_name": "Bilibili Game Details and Media",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Retrieves comprehensive game profile information, including release notes, promotional screenshots, descriptions, and metadata for a specific game identifier.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/web/game-content"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "game_base_id"
+    ],
+    "properties": {
+      "game_base_id": {
+        "type": "integer",
+        "title": "Game Base Id",
+        "example": 103496,
+        "description": "Game ID from the detail URL"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.001
+  },
+  "readme": "# Bilibili Game Details and Media API\n\nThis endpoint provides complete game listing details from Bilibili using a unique game base identifier. The response includes text descriptions, patch notes, version numbers, support URLs, and promotional image URLs with dimensions.\n\n## Use cases\n\n- Displaying game overview pages with official screenshots and descriptions.\n- Tracking version releases and changelog notes across Android and iOS platforms.\n- Categorizing titles using assigned genre tags and topic IDs.\n- Providing direct links to game customer service and external communication channels.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/web/game-content\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"game_base_id\": 103496}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `game_base_id` | integer | Yes | Game ID from the detail URL |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"code\": 0,\n  \"data\": {\n    \"android_latest_update\": \"全新7.3版本「她所眷爱的世界」现已推出！\\n\\n【新角色】安娜丝塔夏、达妮卡\\n「霜冕昭苏 · 安娜丝塔夏(冰)」，全至冬的女皇，使用弓的五星冰元素角色，具备使队伍触发星超导/星扩散反应的能力；\\n「冬宫侍影 · 达妮卡(雷)」，至冬宫宫廷女仆长，使用双手剑的五星雷元素角色，具备使队伍触发星超导反应的能力。\\n\\n【新剧情...\",\n    \"android_latest_update_time\": \"2026-12-16 07:00:00\",\n    \"android_update_time\": \"2026-12-16 07:00:00\",\n    \"android_version\": \"7.3.0_49735282_49816948\",\n    \"book_award\": \"\",\n    \"custom_desc\": \"\",\n    \"custom_title\": \"\",\n    \"customer_service_url\": \"https://bilibiligame.aihelpcn.net/webchatv5/#/bilibiligame_platform_39d418738fd10c47828f973fcbb0c73d?entranceId=E001&applicationName=原神\",\n    \"desc\": \"在七种元素交汇的大陆——「提瓦特」，每个人都可以成为神。\\n\\n你从世界之外漂流而来，降临大地。在这广阔的世界中，你自由旅行、结识同伴、寻找掌控尘世元素的七神，直到与分离的血亲重聚，在终点见证一切旅途的沉淀。\\n\\n维系者正在死去，创造者尚未到来。面对无法掌控的境遇，人类总会喟叹自身的无力……\\n但在人生最陡峭的转折处，若...\",\n    \"dev_introduction\": \"亲爱的旅行者：\\n全新7.3版本「她所眷爱的世界」现已推出！\\n各位旅行者重新下载客户端后即可继续进行体验。此次更新资源较大，建议旅行者在WiFi环境下进行版本升级。\\n\\n〓更新内容简介〓\\n【新角色】安娜丝塔夏、达妮卡\\n「霜冕昭苏 · 安娜丝塔夏(冰)」，全至冬的女皇，使用弓的五星冰元素角色，具备使队伍触发星超导/星扩...\",\n    \"editor_recommend\": \"\",\n    \"forum_link\": \"\",\n    \"game_base_id\": 103496,\n    \"game_weibo_url\": \"\",\n    \"game_weixin_image\": \"\",\n    \"ios_latest_update\": \"\",\n    \"ios_latest_update_time\": \"\",\n    \"ios_update_time\": \"\",\n    \"ios_version\": \"\",\n    \"qq_group_list\": [],\n    \"screen_shots\": [\n      {\n        \"height\": 720,\n        \"url\": \"//i0.hdslb.com/bfs/game/5ed96a2778891ebd9932618fa704a5fa4ccda943.jpg\",\n        \"width\": 1280\n      }\n    ],\n    \"tag_list\": [\n      {\n        \"name\": \"角色扮演\",\n        \"tag_id\": \"101484810399608196\",\n        \"type\": 0\n      }\n    ],\n    \"title\": \"原神\"\n  },\n  \"message\": \"成功\",\n  \"request_id\": \"67775cef944d48df9fb78a41b4fc6ef5\",\n  \"ts\": 1798346874486\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `data.title` | Official name of the game. |\n| `data.desc` | Full text description and story premise of the game. |\n| `data.android_version` | Current build and release version string for Android. |\n| `data.customer_service_url` | Direct link to the dedicated customer support portal. |\n| `data.screen_shots[].url` | Direct URL path to the promotional screenshot image. |\n| `data.screen_shots[].width` | Width of the screenshot image in pixels. |\n| `data.tag_list[].name` | Label for the genre or classification tag. |\n| `data.tag_list[].tag_id` | Unique numeric string identifying the classification tag. |\n\n## Notes\n\n- Requires game_base_id as an integer parameter corresponding to the title ID.\n- Fields for platforms with no release data, such as iOS fields in the sample, return empty strings.\n- Image URLs in screen_shots use protocol-relative format and require prepending https: for standard web access.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/web/game-content",
+  "created_at": "2026-12-27T04:19:33.229Z"
+}

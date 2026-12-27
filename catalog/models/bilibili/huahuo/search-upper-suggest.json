@@ -1,0 +1,92 @@
+{
+  "name": "bilibili/huahuo/search-upper-suggest",
+  "display_name": "Bilibili Creator Search Suggestions",
+  "type": "api",
+  "vendor": "Bilibili",
+  "vendor_slug": "bilibili",
+  "description": "Search for Bilibili creator suggestions using a nickname fragment or user ID. Returns matching creator profiles with their avatar, nickname, and account ID.",
+  "tags": [
+    "api",
+    "bilibili"
+  ],
+  "capabilities": [
+    "api",
+    "bilibili"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/bilibili/huahuo/search-upper-suggest"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "nickname_or_mids"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "title": "Page",
+        "example": 1,
+        "description": "One-based page number"
+      },
+      "cpm_type": {
+        "type": "integer",
+        "title": "Cpm Type",
+        "example": 1,
+        "description": "CPM traffic scope: 1=all, 2=organic"
+      },
+      "cpm_cycle": {
+        "type": "integer",
+        "title": "Cpm Cycle",
+        "example": 3,
+        "description": "CPM window: 1=7, 2=15, 3=30 days"
+      },
+      "panel_type": {
+        "type": "integer",
+        "title": "Panel Type",
+        "example": 0,
+        "description": "Industry strategy panel; values match search_upper"
+      },
+      "marketing_target": {
+        "type": "integer",
+        "title": "Marketing Target",
+        "example": 1,
+        "description": "Marketing objective; values match search_upper"
+      },
+      "nickname_or_mids": {
+        "type": "string",
+        "title": "Nickname Or Mids",
+        "example": "大乾乾",
+        "description": "Creator nickname fragment or UID"
+      },
+      "play_median_cycle": {
+        "type": "integer",
+        "title": "Play Median Cycle",
+        "example": 3,
+        "description": "Median-view window: 1=7, 2=15, 3=30 days"
+      },
+      "play_median_traffic_type": {
+        "type": "integer",
+        "title": "Play Median Traffic Type",
+        "example": 1,
+        "description": "Median-view traffic scope: 1=all, 2=organic"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_call",
+    "per_call": 0.006
+  },
+  "readme": "# Bilibili Creator Search Suggestions API\n\nThis endpoint returns candidate creators matching a given nickname fragment or user ID. It supports filtering by marketing objective, strategy panel, and engagement traffic cycles. Each suggestion provides the creator's avatar image URL, nickname, and unique account ID.\n\n## Use cases\n\n- Populate autocomplete dropdowns in creator discovery tools.\n- Locate a creator account using an incomplete or partial nickname.\n- Resolve ambiguous creator names to an exact member ID.\n- Filter creator candidates by marketing target and traffic measurement cycles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/bilibili/huahuo/search-upper-suggest\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"nickname_or_mids\": \"大乾乾\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `nickname_or_mids` | string | Yes | Creator nickname fragment or UID |\n| `page` | integer | No | One-based page number |\n| `panel_type` | integer | No | Industry strategy panel; values match search_upper |\n| `marketing_target` | integer | No | Marketing objective; values match search_upper |\n| `cpm_type` | integer | No | CPM traffic scope: 1=all, 2=organic |\n| `cpm_cycle` | integer | No | CPM window: 1=7, 2=15, 3=30 days |\n| `play_median_traffic_type` | integer | No | Median-view traffic scope: 1=all, 2=organic |\n| `play_median_cycle` | integer | No | Median-view window: 1=7, 2=15, 3=30 days |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n[\n  {\n    \"head_img\": \"https://i0.hdslb.com/bfs/face/f42f8da945b08e70351a03b26f409c048135ad93.jpg\",\n    \"mid\": 359844033,\n    \"nickname\": \"大乾乾是顾乾宇\"\n  }\n]\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `[].head_img` | URL of the creator's profile avatar image. |\n| `[].mid` | Unique Bilibili member identifier of the creator. |\n| `[].nickname` | Screen name or nickname of the creator. |\n\n## Notes\n\n- The nickname_or_mids parameter accepts either a creator UID or a nickname fragment.\n- Results support one-based pagination through the page parameter.\n- Measurement windows for CPM and median views accept 1 for 7 days, 2 for 15 days, and 3 for 30 days.\n- Traffic scope parameters distinguish between all traffic (1) and organic traffic (2).\n\n## Pricing\n\n$0.006 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/bilibili/huahuo/search-upper-suggest",
+  "created_at": "2026-12-27T04:19:05.052Z"
+}

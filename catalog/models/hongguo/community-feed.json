@@ -1,0 +1,60 @@
+{
+  "name": "hongguo/community-feed",
+  "display_name": "Hongguo Short Drama Community Feed",
+  "type": "api",
+  "vendor": "Hongguo Short Drama",
+  "vendor_slug": "hongguo",
+  "description": "List recommended community posts and fan-made videos from Hongguo Short Drama with optional content type filtering.",
+  "tags": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "hongguo",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/hongguo/community-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "post_type": {
+        "type": "string",
+        "description": "Optional: keep only post (drama-list posts) or video (fan-made videos); both kinds when left out. The filter applies within each page the platform returns, so a page can be empty while more pages follow."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. About 10 items per page; it is a recommendation feed, so starting again gives different items. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Hongguo Short Drama Community Feed API\n\nThis endpoint retrieves recommended community items, including drama-list posts and fan-made short videos. It accepts an optional content type filter and an optional pagination token. Each item contains engagement metrics, creator details, and linked drama series metadata.\n\n## Use cases\n\n- Track engagement metrics such as likes and views on trending community drama clips.\n- Discover fan-made promotional content linked to specific short drama titles.\n- Monitor community discussions and drama recommendations from platform creators.\n- Aggregate video durations and related drama metadata for audience interest research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/hongguo/community-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. About 10 items per page; it is a recommendation feed, so starting again gives different items. Each page is one call; the last page has no next_page_token. |\n| `post_type` | string | No | Optional: keep only post (drama-list posts) or video (fan-made videos); both kinds when left out. The filter applies within each page the platform returns, so a page can be empty while more pages follow. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"community_feed\",\n  \"count\": 10,\n  \"next_page_token\": \"pt1.aElLPeXMMRVSxwsxVQc1lIvr7ye6DSZLKAzUALxfe5A5JkeJQKV8AsP4GcdDEQTXItk00zxRKFEJQ6_0n7Jkok7XYntZ0iP279qUFc8S-6NaxCUUBslN3MCziOgvXWTa50F28X4MEhX1H8xZVtRZ2tqbs...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"hongguo\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"http://p3-reading-sign.fqnovelpic.com/novel-pic/07214cdc8ebfcbe3566af655365b687b~tplv-s85hriknmn-jpeg-v1:144:0.jpeg?lk3s=9b9bd2b1&x-expires=1800899662&x-sign...\",\n      \"author_id\": \"2601881074671707\",\n      \"author_name\": \"梦露\",\n      \"bookmark_count\": 1899,\n      \"collected_at\": \"2026-12-27T08:40:27+00:00\",\n      \"duration_sec\": 17,\n      \"duration_seconds\": 17,\n      \"id\": \"7598983368163724312\",\n      \"like_count\": 4499,\n      \"platform\": \"hongguo\",\n      \"rank\": 1,\n      \"series\": [\n        {\n          \"bookmark_count\": 2648,\n          \"cover_url\": \"https://p3-reading-sign.fqnovelpic.com/novel-pic/8f978be13e2eb50901186d216e8a0b4c~tplv-81nmtwyey9-superreso-aifit:400:0.image?lk3s=64477e16&x-expires=1803544...\",\n          \"duration_sec\": 6698,\n          \"episode_count\": 70,\n          \"id\": \"7591763587622784024\",\n          \"is_finished\": true,\n          \"title\": \"野性\",\n          \"url\": \"https://hongguoduanju.com/detail?series_id=7591763587622784024\",\n          \"view_count\": 160536\n        }\n      ],\n      \"thumbnail_url\": \"https://p3-reading-sign.fqnovelpic.com/novel-pic/47eb459c5d5ccd9063a77dc73e823959~tplv-s85hriknmn-ugctab_double:400:0.jpeg?lk3s=2f66d365&x-expires=1798447229...\",\n      \"title\": \"上千万人看过的借位💋戏后续来了！#野性 #分手后顶头上司要嫁我 #沈静扮演者 #演员梦露 #短剧女主\",\n      \"type\": \"video\",\n      \"url\": \"https://hongguoduanju.com/community/pugc/7598983368163724312\",\n      \"view_count\": 1113819\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the community post or video. |\n| `results[].title` | Caption or title text of the item, often containing hashtags. |\n| `results[].type` | Content format classification, such as post or video. |\n| `results[].author_name` | Display name of the user who posted the content. |\n| `results[].view_count` | Total view count for the video or post. |\n| `results[].like_count` | Total count of likes received by the item. |\n| `results[].duration_sec` | Length of the video in seconds. |\n| `results[].series[].title` | Title of the drama series referenced by the post. |\n| `next_page_token` | Opaque token to pass into page_token for the next page of results. |\n\n## Notes\n\n- Each page contains approximately 10 items, and starting without a token yields fresh recommendations.\n- Pass next_page_token back as page_token to retrieve the next page; the last page omits this field.\n- The post_type filter operates within each fetched page, so a response list may be empty while next_page_token remains present.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/hongguo/community-feed",
+  "created_at": "2026-12-27T07:57:21.617Z"
+}

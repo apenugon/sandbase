@@ -1,0 +1,25 @@
+# Goodreads API: 9 endpoints with pricing and code examples
+
+Call 9 Goodreads endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`goodreads/author`](../models/goodreads/author.md) | Pass an author id or URL (book.authors[].author_id). | about $0.01 per call |
+| [`goodreads/author-books`](../models/goodreads/author-books.md) | An author's bibliography with ratings, most popular first. | about $0.01 per call |
+| [`goodreads/book`](../models/goodreads/book.md) | Ratings, genres, series and identifiers for one book. | about $0.01 per call |
+| [`goodreads/book-reviews`](../models/goodreads/book-reviews.md) | What readers say about a book beyond the average rating. | about $0.01 per call |
+| [`goodreads/choice-awards`](../models/goodreads/choice-awards.md) | Readers' book-of-the-year picks by genre. | about $0.01 per call |
+| [`goodreads/list-books`](../models/goodreads/list-books.md) | Community-voted book lists such as 'Best Books Ever' (list 1). | about $0.01 per call |
+| [`goodreads/quotes`](../models/goodreads/quotes.md) | Pass exactly one of `book` (id, URL or ISBN) or `author` (id or URL). | about $0.01 per call |
+| [`goodreads/search-books`](../models/goodreads/search-books.md) | Find the Goodreads book id for a title or author before calling book, book_reviews or quotes. | about $0.01 per call |
+| [`goodreads/series`](../models/goodreads/series.md) | Reading order and ratings across a series. | about $0.01 per call |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "goodreads/author", "author": "656983"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

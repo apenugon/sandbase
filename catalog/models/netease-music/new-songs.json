@@ -1,0 +1,56 @@
+{
+  "name": "netease-music/new-songs",
+  "display_name": "NetEase Cloud Music New Songs",
+  "type": "api",
+  "vendor": "NetEase Cloud Music",
+  "vendor_slug": "netease-music",
+  "description": "List the 100 newest featured tracks on NetEase Cloud Music filtered by geographic area. Each entry includes track names, artist details, album metadata, and chart rankings.",
+  "tags": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "netease-music",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/netease-music/new-songs"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "area": {
+        "type": "string",
+        "description": "Music from: all (default), chinese, western, japanese or korean."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.019022)",
+    "formula_variables": [],
+    "reference_price": 0.019022,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.019022
+      }
+    ]
+  },
+  "readme": "# NetEase Cloud Music New Songs API\n\nThis endpoint retrieves the top 100 new songs featured on NetEase Cloud Music. Results can cover all music or focus on regions such as Chinese, Western, Japanese, or Korean releases. Each record contains song IDs, artist names, album titles, cover images, and playback durations.\n\n## Use cases\n\n- Track newly released songs across specific regional music markets.\n- Populate discovery feeds with the latest trending releases.\n- Monitor chart positions and popularity metrics for target artists.\n- Build automated playlists based on recent music additions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/netease-music/new-songs\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `area` | string | No | Music from: all (default), chinese, western, japanese or korean. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"new_songs\",\n  \"count\": 100,\n  \"platform\": \"netease_music\",\n  \"results\": [\n    {\n      \"album_id\": \"616904961\",\n      \"album_name\": \"女也 2\",\n      \"aliases\": [],\n      \"artist_ids\": [\n        \"10204\"\n      ],\n      \"artists\": [\n        \"杨千嬅\"\n      ],\n      \"collected_at\": \"2026-12-27T09:05:20+00:00\",\n      \"cover_url\": \"https://p1.music.126.net/8fSDd9ELFLGj9B8bvDJPgQ==/109951174502381080.jpg\",\n      \"duration_ms\": 278133,\n      \"fee_code\": 8,\n      \"id\": \"3676213486\",\n      \"is_vip\": false,\n      \"platform\": \"netease_music\",\n      \"popularity_score\": 100,\n      \"rank\": 1,\n      \"title\": \"纯真\",\n      \"url\": \"https://music.163.com/#/song?id=3676213486\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier for the song. |\n| `results[].title` | Title of the song. |\n| `results[].rank` | Current position of the song in the new releases list. |\n| `results[].artists[]` | Names of the artists credited on the track. |\n| `results[].album_name` | Title of the album that features the track. |\n| `results[].duration_ms` | Length of the track in milliseconds. |\n| `results[].popularity_score` | Relative popularity metric assigned by the platform. |\n| `results[].cover_url` | Direct link to the album artwork image. |\n\n## Notes\n\n- The area parameter accepts all, chinese, western, japanese, or korean.\n- Omitting the area parameter defaults to retrieving songs from all regions.\n- Responses return a maximum fixed count of 100 tracks.\n\n## Pricing\n\n$0.019022 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/netease-music/new-songs",
+  "created_at": "2026-12-27T08:59:57.971Z"
+}

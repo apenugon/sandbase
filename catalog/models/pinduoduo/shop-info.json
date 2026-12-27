@@ -1,0 +1,58 @@
+{
+  "name": "pinduoduo/shop-info",
+  "display_name": "Pinduoduo Shop Details",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "Retrieve profile information, follower counts, sales volume labels, and category catalogs for a Pinduoduo shop using its shop ID or store link.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/shop-info"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop_id"
+    ],
+    "properties": {
+      "shop_id": {
+        "type": "string",
+        "description": "The shop to read: its shop ID (mall_id, a digit string such as 815566846, the shop_id on live_ranking rows) or a shop link carrying mall_id. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Shop Details API\n\nThis API returns profile data for a single Pinduoduo storefront, including operating status, follower numbers, service commitments, and internal category listings. It requires a numerical shop ID (mall_id) or a shop URL containing the mall identifier. If the target shop does not exist or has closed, the response yields empty results.\n\n## Use cases\n\n- Assess competitor catalog sizes and service guarantees across specific retail categories.\n- Track follower growth and estimated sales milestones for target merchant storefronts.\n- Verify whether a merchant storefront remains active and currently carries inventory.\n- Extract category structures and product distribution across an individual shop.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/shop-info\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop_id\": \"815566846\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop_id` | string | Yes | The shop to read: its shop ID (mall_id, a digit string such as 815566846, the shop_id on live_ranking rows) or a shop link carrying mall_id. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_info\",\n  \"platform\": \"pinduoduo\",\n  \"results\": {\n    \"categories\": [\n      {\n        \"id\": \"20493\",\n        \"level\": 1,\n        \"name\": \"内衣\",\n        \"product_count\": 21\n      }\n    ],\n    \"collected_at\": \"2026-12-27T08:42:59+00:00\",\n    \"description\": \"小店主营各种时尚女装\",\n    \"follower_count\": 1640000,\n    \"follower_count_estimated\": true,\n    \"follower_count_label\": \"164万\",\n    \"has_goods\": true,\n    \"is_open\": true,\n    \"logo_url\": \"https://promotion.pddpic.com/push-ai-generate-logo-tx/20251029/20251029194923_a605a31207d94a76.png\",\n    \"open_years_label\": \"7年老店\",\n    \"platform\": \"pinduoduo\",\n    \"product_count\": 22,\n    \"sales_count_label\": \"本店已拼: 62.7万+件\",\n    \"service_tags\": [\n      \"退货包运费\"\n    ],\n    \"shop_id\": \"815566846\",\n    \"shop_name\": \"宁昕服饰\",\n    \"tags\": [\n      \"保暖裤热门关注榜第2名\"\n    ],\n    \"url\": \"https://mobile.yangkeduo.com/mall_page.html?mall_id=815566846\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.shop_id` | The unique numerical identifier for the shop. |\n| `results.shop_name` | The public display name of the shop. |\n| `results.is_open` | Indicates whether the merchant storefront is actively open. |\n| `results.follower_count` | The total count of shop followers, converted to an integer when displayed in abbreviated Chinese units. |\n| `results.follower_count_estimated` | Indicates whether the follower count is estimated from an abbreviated platform display label. |\n| `results.sales_count_label` | The formatted text string representing items sold by the store as displayed on the platform. |\n| `results.service_tags[]` | Service guarantees and return policies provided by the merchant. |\n| `results.categories[].name` | The name of an internal product category defined by the shop. |\n| `results.categories[].product_count` | The number of active products listed under the specific shop category. |\n\n## Notes\n\n- The shop_id parameter accepts either a numerical mall_id string or a store URL containing the mall_id parameter.\n- Shops that do not exist or have closed return an empty results object.\n- Large follower numbers presented in abbreviated platform notation are converted to integers, setting follower_count_estimated to true.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/shop-info",
+  "created_at": "2026-12-27T08:33:33.812Z"
+}

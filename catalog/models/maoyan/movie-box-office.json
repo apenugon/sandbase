@@ -1,0 +1,71 @@
+{
+  "name": "maoyan/movie-box-office",
+  "display_name": "Maoyan Daily Movie Box Office",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "Get daily mainland China box office revenue and performance figures for a movie using its Maoyan ID or web link.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/movie-box-office"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "movie_id"
+    ],
+    "properties": {
+      "end_date": {
+        "type": "string",
+        "description": "Last day, a Beijing-time date YYYY-MM-DD from a year ago to today and not before start_date; leave it out to end today."
+      },
+      "movie_id": {
+        "type": "string",
+        "example": "1552906",
+        "description": "A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold up to 30 days."
+      },
+      "start_date": {
+        "type": "string",
+        "description": "First day, a Beijing-time date YYYY-MM-DD from a year ago to today; leave it out to start from the release day, at most a year back."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Maoyan Daily Movie Box Office API\n\nThis endpoint returns chronological day-by-day box office earnings for a single film in mainland China. It provides total gross in Chinese Yuan, display labels, daily ranks, and release day markers. Requests require a Maoyan film identifier or URL, with optional start and end dates.\n\n## Use cases\n\n- Track daily theatrical gross revenue curves across a film's theatrical run.\n- Analyze opening-day and holiday box office performance for industry research.\n- Compare daily revenue trajectory between competing theatrical releases.\n- Feed verified daily cinema earnings into media analytics dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/movie-box-office\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"movie_id\": \"1552906\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `movie_id` | string | Yes | A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge. |\n| `end_date` | string | No | Last day, a Beijing-time date YYYY-MM-DD from a year ago to today and not before start_date; leave it out to end today. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. Pages hold up to 30 days. |\n| `start_date` | string | No | First day, a Beijing-time date YYYY-MM-DD from a year ago to today; leave it out to start from the release day, at most a year back. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"movie_box_office\",\n  \"count\": 30,\n  \"next_page_token\": \"pt1.tvoAM-xUY8dNusIUKvcZp50bua3MoYFM2bn2_o9rJEzFcSmtqeODgF0HAR1rcgRT4Z3ZISt7tgofTkIwBe1ixa5ZpRoIHH2otnkTZ5bd9PIqKRphYGjhXdSM6ypUMEb90uhGLz4Z-jz9UCA1OWXj9QvnY...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"box_office\": 71152129,\n      \"box_office_label\": \"7115.2万\",\n      \"collected_at\": \"2026-12-27T08:41:31+00:00\",\n      \"cover_url\": \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429589aea4b81e327392a78653c491a0764b.jpg?imageMogr2/quality/80\",\n      \"currency\": \"CNY\",\n      \"date\": \"2026-10-01\",\n      \"day_status\": \"closed\",\n      \"earliest_date\": \"2025-12-27\",\n      \"end_date\": \"2026-12-27\",\n      \"genres\": [\n        \"犯罪\"\n      ],\n      \"is_release_day\": true,\n      \"movie_id\": \"1552906\",\n      \"platform\": \"maoyan\",\n      \"rank\": 1,\n      \"release_date\": \"2026-10-01\",\n      \"start_date\": \"2026-10-01\",\n      \"title\": \"神探之痕迹\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].date` | Calendar date of the box office record in YYYY-MM-DD format. |\n| `results[].box_office` | Daily gross box office total measured in Chinese Yuan. |\n| `results[].box_office_label` | Formatted box office revenue text string as presented on Maoyan. |\n| `results[].day_status` | Completion state of the day, marked as closed for past dates or realtime for the current date. |\n| `results[].is_release_day` | Boolean flag indicating whether the given date is the film's official premiere day. |\n| `results[].rank` | Daily box office chart ranking for the movie. |\n| `results[].title` | Official title of the film. |\n| `next_page_token` | Pagination string to supply in page_token to fetch the subsequent page of results. |\n\n## Notes\n\n- The movie_id parameter accepts either a numeric identifier or a full Maoyan film URL.\n- Dates use Beijing-time YYYY-MM-DD format and must fall between one year ago and today.\n- Each page contains up to 30 records, skipping dates without recorded box office revenue.\n- Queries for unreleased titles return an empty list.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/movie-box-office",
+  "created_at": "2026-12-27T08:12:00.257Z"
+}

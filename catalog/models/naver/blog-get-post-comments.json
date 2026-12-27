@@ -1,0 +1,68 @@
+{
+  "name": "naver/blog-get-post-comments",
+  "display_name": "Naver Blog Get Post Comments",
+  "type": "api",
+  "vendor": "Naver",
+  "vendor_slug": "naver",
+  "description": "You have blog_id and log_no and need reader comments; comment_count on get_post says whether there are any.",
+  "tags": [
+    "api",
+    "naver",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "naver",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/naver/blog-get-post-comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "blog_id",
+      "log_no"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 1,
+        "description": "Page."
+      },
+      "log_no": {
+        "type": "string",
+        "description": "Pattern: ^[0-9]{1,20}$."
+      },
+      "blog_id": {
+        "type": "string",
+        "example": "just_do_it2023",
+        "description": "Pattern: ^[A-Za-z0-9_.-]{1,64}$."
+      },
+      "page_size": {
+        "type": "number",
+        "example": 20,
+        "description": "Page size."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Naver Blog Get Post Comments API\n\nThis API retrieves comments and replies for a specific Naver blog post ordered newest first. It returns comment text, author nicknames, profile picture URLs, reply depth levels, timestamps, and reaction counts. It requires the blog identifier `blog_id` and post identifier `log_no`, with optional pagination parameters.\n\n## Use cases\n\n- Analyzing reader feedback and audience sentiment on specific Naver blog articles.\n- Monitoring incoming inquiries and responses on sponsored or brand-owned blog posts.\n- Reconstructing threaded conversations and author replies under a post.\n- Measuring user engagement by aggregating sympathy and antipathy reaction counts.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/naver/blog-get-post-comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"blog_id\": \"just_do_it2023\", \"log_no\": \"224420683845\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `blog_id` | string | Yes | Pattern: ^[A-Za-z0-9_.-]{1,64}$. |\n| `log_no` | string | Yes | Pattern: ^[0-9]{1,20}$. |\n| `page` | number | No | Page. |\n| `page_size` | number | No | Page size. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"blog_id\": \"just_do_it2023\",\n  \"blog_no\": 27253103,\n  \"comment_count\": 25,\n  \"comments\": [\n    {\n      \"antipathy_count\": 0,\n      \"comment_no\": \"906509687434772547\",\n      \"comment_type\": \"txt\",\n      \"contents\": \"오~ '왕사남' 확장판 TV 최초 방영이라니 본방 사수해야겠어요! ^^\",\n      \"created_at\": \"2026-10-02T10:42:16+0000\",\n      \"image_count\": 0,\n      \"is_blind\": false,\n      \"is_deleted\": false,\n      \"is_secret\": false,\n      \"modified_at\": \"2026-10-02T10:42:16+0000\",\n      \"parent_comment_no\": \"906509687434772547\",\n      \"reply_count\": 0,\n      \"reply_level\": 1,\n      \"sticker_id\": null,\n      \"sympathy_count\": 0,\n      \"user_name\": \"COPENHOTEL\",\n      \"user_profile_image_url\": \"https://blogimgs.pstatic.net/imgs/emot/emo11.gif\"\n    }\n  ],\n  \"log_no\": \"224420683845\",\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333130337,\n  \"page\": 1,\n  \"page_size\": 20,\n  \"post_title\": \"2026년 추석 특선 영화 TV 편성표 _ 왕사남, 어쩔수가없다 확장판 TV 최초 방영\",\n  \"reply_count\": 24,\n  \"total_count\": 49,\n  \"total_pages\": 3\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `comments[]` | List of comments and replies associated with the post. |\n| `comments[].comment_no` | Unique identifier string for the individual comment. |\n| `comments[].contents` | Text body of the comment, which is null if the comment is secret or deleted. |\n| `comments[].reply_level` | Threading depth level of the comment, where 1 indicates a top-level comment and higher values represent nested replies. |\n| `comments[].parent_comment_no` | Identifier string of the top-level or parent comment that this entry replies to. |\n| `comments[].created_at` | ISO 8601 timestamp with timezone offset indicating when the comment was published. |\n| `comments[].sympathy_count` | Count of positive reactions or likes received by the comment. |\n| `comments[].is_secret` | Boolean flag indicating whether the comment is marked as private between the author and blog owner. |\n| `total_count` | Total count of all top-level comments and replies combined for the post. |\n| `next_page` | Page number to fetch the next batch of comments, or null if no further pages exist. |\n\n## Notes\n\n- You can verify if comments exist on a post by inspecting the `comment_count` field from [naver/blog-get-post](/apis/naver/blog-get-post) before requesting comment threads.\n- Paginate through results by providing integer values for `page` and `page_size`; pagination progress is tracked via `next_page` and `total_pages`.\n- Deleted or secret comments remain in the `comments[]` array to preserve thread structure, but their `contents` value will be null and their respective `is_deleted` or `is_secret` flag will be true.\n- Data comes from Naver Blog and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/naver/blog-get-post-comments",
+  "created_at": "2026-12-27T00:51:37.439Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "meituan/shop-photos",
+  "display_name": "Meituan Shop Photo Album",
+  "type": "api",
+  "vendor": "Meituan",
+  "vendor_slug": "meituan",
+  "description": "List photos from a Meituan merchant album by providing a shop ID or store link.",
+  "tags": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "capabilities": [
+    "api",
+    "meituan",
+    "places"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/meituan/shop-photos"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "1948692",
+        "description": "The shop: its Meituan shop ID, a digit string such as 1017683353 (the shop_id on must_eat_list and must_play_list rows), or a Meituan shop link such as https://www.meituan.com/shop/1017683353 or https://i.meituan.com/poi/1017683353. Links from other sites and other forms are rejected before any charge."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Meituan Shop Photo Album API\n\nThis endpoint returns the photo gallery of a specific Meituan merchant, categorized into types such as dishes, interior environment, and price lists. It accepts a numeric shop ID or a direct Meituan store URL. Each record includes full-size image links, category ranks, and descriptions.\n\n## Use cases\n\n- Extract dish images and labels to display food options in local dining directories.\n- Review restaurant interior and environment photos to verify seating layout and store atmosphere.\n- Differentiate merchant-uploaded official photos from general gallery submissions.\n- Collect price list photos to monitor merchant menu pricing and offerings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/meituan/shop-photos\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"1948692\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | The shop: its Meituan shop ID, a digit string such as 1017683353 (the shop_id on must_eat_list and must_play_list rows), or a Meituan shop link such as https://www.meituan.com/shop/1017683353 or https://i.meituan.com/poi/1017683353. Links from other sites and other forms are rejected before any charge. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_photos\",\n  \"count\": 72,\n  \"platform\": \"meituan\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:41:45+00:00\",\n      \"description\": \"海胆刺身\",\n      \"image_url\": \"https://img.meituan.net/msmerchant/a941c2744150bdbe486c643596a7bf47228413.jpg\",\n      \"is_official\": true,\n      \"photo_type\": \"dish\",\n      \"photo_type_label\": \"菜品\",\n      \"platform\": \"meituan\",\n      \"rank\": 1,\n      \"shop_id\": \"1948692\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of photo items returned in the response. |\n| `results[].description` | Caption or item name associated with the photo, such as the dish name. |\n| `results[].image_url` | Direct URL to the full-size image file. |\n| `results[].is_official` | Indicates whether the image was uploaded directly by the shop merchant. |\n| `results[].photo_type` | Category code of the photo, such as dish, environment, or price_list. |\n| `results[].photo_type_label` | Localized display label corresponding to the photo category. |\n| `results[].rank` | Sorting position of the photo within its specific category. |\n| `results[].shop_id` | Numeric Meituan identifier for the shop. |\n\n## Notes\n\n- The url parameter accepts raw numeric shop IDs as well as web or mobile Meituan shop URLs.\n- A single call outputs the full photo album without pagination, displaying at most 20 photos per category.\n- Invalid shop IDs or stores without an album yield an empty results array.\n- Setting the limit parameter restricts the total count of returned photo objects.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/meituan/shop-photos",
+  "created_at": "2026-12-27T08:16:36.209Z"
+}

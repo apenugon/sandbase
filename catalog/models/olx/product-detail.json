@@ -1,0 +1,59 @@
+{
+  "name": "olx/product-detail",
+  "display_name": "OLX Brazil Product Details",
+  "type": "api",
+  "vendor": "OLX",
+  "vendor_slug": "olx",
+  "description": "Retrieve product attributes and availability status for a specific OLX Brazil classified listing using its page URL.",
+  "tags": [
+    "api",
+    "olx",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "olx",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/olx/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-15-pro-max-white-titanium-1331424006",
+        "description": "OLX Brazil listing link, ending in the listing number, such as https://sp.olx.com.br/sao-paulo-e-regiao/celulares/iphone-15-128gb-1234567890."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001791)",
+    "formula_variables": [],
+    "reference_price": 0.001791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001791
+      }
+    ]
+  },
+  "readme": "# OLX Brazil Product Details API\n\nThis API retrieves product information from OLX Brazil for a specified item URL. It extracts listing attributes when active or returns status information if the item is no longer accessible. Requests require the complete listing link ending with the numerical ad identifier.\n\n## Use cases\n\n- Verify whether a specific secondhand item is still active on OLX Brazil.\n- Collect item specifications and pricing data from targeted classified ads.\n- Track historical price points for used consumer electronics over time.\n- Monitor listing availability across regional classified categories.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/olx/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-15-pro-max-white-titanium-1331424006\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | OLX Brazil listing link, ending in the listing number, such as https://sp.olx.com.br/sao-paulo-e-regiao/celulares/iphone-15-128gb-1234567890. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"product_detail\",\n  \"empty_reason\": {\n    \"code\": \"item_not_found\",\n    \"message\": \"This product is no longer available; it was taken down or deleted.\"\n  },\n  \"platform\": \"olx\",\n  \"refund\": {\n    \"credits\": 86,\n    \"status\": \"succeeded\"\n  },\n  \"results\": {}\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | The action executed by the endpoint, such as product_detail. |\n| `platform` | The marketplace platform identifier. |\n| `empty_reason` | Details explaining why the query returned no item data. |\n| `empty_reason.code` | A short machine-readable status code indicating why the item is missing, such as item_not_found. |\n| `empty_reason.message` | A descriptive message explaining why the listing is unavailable. |\n| `refund` | Information about credit adjustments when an item cannot be retrieved. |\n| `refund.credits` | The number of usage credits returned for the query. |\n| `refund.status` | The completion status of the credit refund. |\n| `results` | The object containing product details, which remains empty when an item is unavailable. |\n\n## Notes\n\n- The url input must be a full OLX Brazil listing link ending in the unique listing number.\n- When a listing is unavailable or has expired, results returns an empty object and empty_reason indicates item_not_found.\n- Credits are automatically returned if the target listing cannot be located.\n\n## Pricing\n\n$0.001791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/olx/product-detail",
+  "created_at": "2026-12-27T08:29:21.082Z"
+}

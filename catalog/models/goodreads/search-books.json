@@ -1,0 +1,58 @@
+{
+  "name": "goodreads/search-books",
+  "display_name": "Goodreads Search Books",
+  "type": "api",
+  "vendor": "Goodreads",
+  "vendor_slug": "goodreads",
+  "description": "Find the Goodreads book id for a title or author before calling book, book_reviews or quotes.",
+  "tags": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "capabilities": [
+    "api",
+    "goodreads",
+    "entertainment"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/goodreads/search-books"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "number",
+        "example": 10,
+        "description": "1-based page; pass `next_page` from the previous call."
+      },
+      "query": {
+        "type": "string",
+        "example": "the hobbit",
+        "description": "Title, author name or ISBN."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "output.data?.alexandria != nil ? 0.0 : (0.01)",
+    "formula_variables": [],
+    "reference_price": 0.01
+  },
+  "readme": "# Goodreads Search Books API\n\nThis API searches Goodreads books by title, author name, or ISBN, returning matching book records with author details, ratings, and identifiers. It requires a query string and accepts an optional page number. Standard search pages return up to 20 results per page.\n\n## Use cases\n\n- Find a Goodreads book_id by title or author to pass into the book details API.\n- Resolve an exact ISBN into a specific Goodreads book edition record.\n- Display Goodreads search suggestions and book covers in a reading application.\n- Check average ratings and total ratings counts across multiple matching editions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/goodreads/search-books\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"the hobbit\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page` | number | No | 1-based page; pass `next_page` from the previous call. |\n| `query` | string | Yes | Title, author name or ISBN. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"next_page\": 2,\n  \"observed_at_ms\": 1798333225941,\n  \"page\": 1,\n  \"query\": \"the hobbit\",\n  \"results\": [\n    {\n      \"authors\": [\n        {\n          \"author_id\": 656983,\n          \"name\": \"J.R.R. Tolkien\",\n          \"url\": \"https://www.goodreads.com/author/show/656983.J_R_R_Tolkien\"\n        }\n      ],\n      \"average_rating\": 4.3,\n      \"book_id\": 5907,\n      \"editions_count\": 1449,\n      \"image_url\": \"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907.jpg\",\n      \"published_year\": 2002,\n      \"ratings_count\": 4696233,\n      \"title\": \"The Hobbit, or There and Back Again\",\n      \"url\": \"https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again\",\n      \"work_id\": 1540236\n    }\n  ],\n  \"total_results\": 1446\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].book_id` | Unique numeric identifier for the book edition on Goodreads. |\n| `results[].work_id` | Numeric identifier for the overarching work grouping all its editions. |\n| `results[].title` | Title of the book edition. |\n| `results[].authors[].name` | Display name of a contributing author. |\n| `results[].average_rating` | Average user rating on a 1.00 to 5.00 scale. |\n| `results[].ratings_count` | Total count of user ratings submitted for this title. |\n| `results[].published_year` | Four-digit publication year of the edition or work. |\n| `results[].editions_count` | Total number of alternate editions recorded for the work. |\n| `next_page` | Integer page number to supply in the next request, or null if no further pages exist. |\n| `total_results` | Total number of search matches found across all pages. |\n\n## Notes\n\n- Pagination uses 1-based indexing; supply the value from `next_page` to the `page` parameter to fetch the next 20 results.\n- An exact ISBN query returns only the matching single edition, whereas unknown queries return an empty `results` list.\n- Use the retrieved `book_id` to query [goodreads/book](/apis/goodreads/book) for full metadata or [goodreads/book-reviews](/apis/goodreads/book-reviews) for user commentary.\n- If the standard search page is unavailable, page 1 returns search-box suggestions with at most 5 results, null values for `published_year` and `editions_count`, and no subsequent pages.\n- Data comes from Goodreads and is returned as the source publishes it.\n\n## Pricing\n\n$0.01 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/goodreads/search-books",
+  "created_at": "2026-12-27T00:40:53.688Z"
+}

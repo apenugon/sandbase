@@ -1,0 +1,58 @@
+{
+  "name": "pinduoduo/product-detail",
+  "display_name": "Pinduoduo Product Details",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "Retrieve detailed product information, pricing tiers, stock levels, and SKU specifications from Pinduoduo using a product ID or link.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/product-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "string",
+        "description": "The product: its product ID (goods_id, a digit string such as 850985853262, the id on search and other product rows) or a product link carrying goods_id. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008334)",
+    "formula_variables": [],
+    "reference_price": 0.008334,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008334
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Product Details API\n\nThis endpoint returns complete catalog details for an individual Pinduoduo item, covering single-item and group-buy prices, inventory, seller attributes, and SKU variants. It accepts either a numeric goods ID or a standard item link. Products that are inactive or missing return an empty response.\n\n## Use cases\n\n- Track group-buy versus single-order pricing across all SKU configurations.\n- Monitor live stock counts and catalog availability for specific merchandise.\n- Extract category IDs, brand IDs, and seller IDs for e-commerce market mapping.\n- Inspect review volumes and customer review tags across competitor items.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/product-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"product_id\": \"895891365877\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `product_id` | string | Yes | The product: its product ID (goods_id, a digit string such as 850985853262, the id on search and other product rows) or a product link carrying goods_id. Other forms are rejected. |\n\n## Notes\n\n- Input requires a numeric product ID (goods_id) or a product URL containing the goods_id.\n- Items that do not exist or have been taken down return an empty result.\n- Counts originally displayed on the platform in 万 are converted to integers, setting the estimated flags to true.\n- Full-length promotional images from the bottom of the product description are excluded.\n\n## Pricing\n\n$0.008334 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/product-detail",
+  "created_at": "2026-12-27T08:33:21.928Z"
+}

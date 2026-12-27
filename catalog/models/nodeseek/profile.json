@@ -1,0 +1,59 @@
+{
+  "name": "nodeseek/profile",
+  "display_name": "NodeSeek User Profile",
+  "type": "api",
+  "vendor": "NodeSeek",
+  "vendor_slug": "nodeseek",
+  "description": "Look up public profile metrics and account attributes for a NodeSeek user using their user identifier or space link.",
+  "tags": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nodeseek/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "user_id"
+    ],
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A NodeSeek user number such as 1, the digits in a space link like https://www.nodeseek.com/space/1, or that link itself. Other forms are rejected."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.009)",
+    "formula_variables": [],
+    "reference_price": 0.009,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.009
+      }
+    ]
+  },
+  "readme": "# NodeSeek User Profile API\n\nThis endpoint returns public account information for a single NodeSeek user, including their level, roles, coin balances, and engagement counts. It requires a numeric user identifier or a direct profile link to retrieve the record.\n\n## Use cases\n\n- Verify member levels and administrative roles before assigning community permissions.\n- Track member activity metrics such as post and comment counts over time.\n- Inspect coin and stardust balances to monitor forum participation tiers.\n- Display public forum biography and follower statistics inside external dashboards.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nodeseek/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `user_id` | string | Yes | A NodeSeek user number such as 1, the digits in a space link like https://www.nodeseek.com/space/1, or that link itself. Other forms are rejected. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"nodeseek\",\n  \"results\": {\n    \"bio\": \"本论坛的创建者\",\n    \"coin\": 8572,\n    \"collected_at\": \"2026-12-27T08:42:03+00:00\",\n    \"comment_count\": 90,\n    \"follower_count\": 86,\n    \"following_count\": 0,\n    \"id\": \"1\",\n    \"is_admin\": true,\n    \"joined_at\": \"2022-11-23T17:11:12+00:00\",\n    \"level\": 6,\n    \"platform\": \"nodeseek\",\n    \"post_count\": 26,\n    \"roles\": [\n      \"服主\"\n    ],\n    \"stardust\": 21,\n    \"url\": \"https://www.nodeseek.com/space/1\",\n    \"username\": \"Lloyd\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.id` | Unique numerical identifier of the forum member. |\n| `results.username` | Forum handle chosen by the user. |\n| `results.bio` | Public biography text displayed on the user profile. |\n| `results.level` | Account progression rank reached by the user. |\n| `results.coin` | Total amount of forum coins possessed by the account. |\n| `results.stardust` | Total amount of stardust currency held by the user. |\n| `results.post_count` | Total count of discussion threads started by the user. |\n| `results.comment_count` | Total count of responses submitted by the user across discussions. |\n| `results.roles[]` | Designated administrative or staff titles assigned to the user. |\n| `results.is_admin` | Indicates whether the user possesses forum administrator privileges. |\n\n## Notes\n\n- The user_id parameter accepts a plain numeric user number or a complete profile space link like https://www.nodeseek.com/space/1.\n- Supplying alternative identifier formats or malformed URLs leads to an error.\n- Results are delivered as a single user object without pagination.\n\n## Pricing\n\n$0.009 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nodeseek/profile",
+  "created_at": "2026-12-27T08:23:54.51Z"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "odysee/superchats",
+  "display_name": "Odysee Video Hyperchats",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "List tip-backed comments and hyperchats for an Odysee video using its video identifier. Returns comment text, author channel details, individual tip amounts, and aggregate totals.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/superchats"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video_id"
+    ],
+    "properties": {
+      "video_id": {
+        "type": "string",
+        "example": "e86b0b9b50e3d9ad85ec6ea1791aee7c76599318",
+        "description": "The video's 40-character ID, returned as video_id by search and video."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.018)",
+    "formula_variables": [],
+    "reference_price": 0.018,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.018
+      }
+    ]
+  },
+  "readme": "# Odysee Video Hyperchats API\n\nThis endpoint retrieves tipped comments, also known as hyperchats, associated with a specific Odysee video. It requires the video's 40-character identifier and supports cursor pagination for iterating through results. Each entry contains the message content, author information, contribution value, and cumulative support totals.\n\n## Use cases\n\n- Track financial contributions and hyperchats left on specific video uploads.\n- Identify top financial supporters and frequent tip contributors across a channel's audience.\n- Monitor user commentary attached to monetary tips for community sentiment analysis.\n- Calculate cumulative tip earnings across comment threads on specific videos.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/superchats\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"video_id\": \"e86b0b9b50e3d9ad85ec6ea1791aee7c76599318\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `video_id` | string | Yes | The video's 40-character ID, returned as video_id by search and video. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"superchats\",\n  \"count\": 3,\n  \"next_page_token\": null,\n  \"pagination\": {\n    \"has_more\": false,\n    \"page\": 1,\n    \"stop_reason\": \"end_of_list\"\n  },\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"amount\": 5,\n      \"author_channel_id\": \"9efcbf13d0c9b1c075428bd590473421d37ec7f5\",\n      \"author_name\": \"@The_Alkalie\",\n      \"author_url\": \"https://odysee.com/@The_Alkalie:9efcbf13d0c9b1c075428bd590473421d37ec7f5\",\n      \"collected_at\": \"2026-12-27T08:42:22+00:00\",\n      \"comment_id\": \"c41d629882127bab2c980bfb32fa22deacac59bf81eb926799cda743e77332f0\",\n      \"is_creator\": false,\n      \"is_fiat\": false,\n      \"is_pinned\": false,\n      \"platform\": \"odysee\",\n      \"posted_at\": \"2022-03-08T03:08:31+00:00\",\n      \"rank\": 1,\n      \"reply_count\": 0,\n      \"text\": \"Possibly the best piece ever. I don't want to call it propaganda,Anti propaganda, well researched and edited \\\"mini documentary\\\". I'm calling it Gold.\\nDon't f...\",\n      \"total_amount\": 7,\n      \"total_count\": 3,\n      \"video_id\": \"e86b0b9b50e3d9ad85ec6ea1791aee7c76599318\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].comment_id` | Unique identifier for the specific comment. |\n| `results[].author_name` | Display handle of the user who posted the comment. |\n| `results[].author_channel_id` | Channel identifier belonging to the comment author. |\n| `results[].amount` | Tip amount attached to this individual comment. |\n| `results[].total_amount` | Cumulative tip amount across all hyperchats on the video. |\n| `results[].text` | Text body of the comment. |\n| `results[].posted_at` | Timestamp indicating when the comment was submitted. |\n| `results[].reply_count` | Number of direct replies to this comment. |\n| `next_page_token` | Token to pass as page_token in the next request to fetch subsequent entries. |\n\n## Notes\n\n- The video_id must be a valid 40-character hexadecimal string.\n- To paginate, pass the next_page_token string from the previous response into the page_token parameter.\n- Videos with no hyperchats return an empty results list and null next_page_token.\n- Each page delivers up to 20 comments per request.\n\n## Pricing\n\n$0.018 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/superchats",
+  "created_at": "2026-12-27T08:27:46.552Z"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "lemmy/comment-replies",
+  "display_name": "Lemmy Comment Replies",
+  "type": "api",
+  "vendor": "Lemmy",
+  "vendor_slug": "lemmy",
+  "description": "Get a Lemmy comment and its nested replies up to eight levels deep using a comment ID or link.",
+  "tags": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "lemmy",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/lemmy/comment-replies"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "comment_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "instance": {
+        "type": "string",
+        "description": "A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip."
+      },
+      "comment_id": {
+        "type": "string",
+        "example": "30561697",
+        "description": "The comment's numeric ID, or its link such as https://lemmy.zip/comment/30561697. The same comment has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.004791)",
+    "formula_variables": [],
+    "reference_price": 0.004791,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.004791
+      }
+    ]
+  },
+  "readme": "# Lemmy Comment Replies API\n\nThis endpoint returns a target comment along with its discussion thread up to eight levels deep. It accepts a comment ID or full comment link, with an optional instance domain and result limit. The first item in the results represents the root comment, and subsequent items include depth and parent identifiers to rebuild the conversation tree.\n\n## Use cases\n\n- Extract conversation threads under a specific Lemmy comment for sentiment analysis.\n- Reconstruct hierarchical comment trees for display in external forum readers.\n- Track user feedback and follow-up discussions on announcements across federated communities.\n- Audit user interactions and conversation depth within a specific comment branch.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/lemmy/comment-replies\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"comment_id\": \"30561697\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `comment_id` | string | Yes | The comment's numeric ID, or its link such as https://lemmy.zip/comment/30561697. The same comment has a different ID on each server: with an ID, set instance to the server it came from; a link needs no instance. |\n| `instance` | string | No | A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comment_replies\",\n  \"count\": 20,\n  \"platform\": \"lemmy\",\n  \"results\": [\n    {\n      \"author_id\": \"16290844\",\n      \"author_name\": \"Fiery\",\n      \"author_url\": \"https://lemmy.dbzer0.com/u/Fiery\",\n      \"author_username\": \"Fiery\",\n      \"community\": \"lemmyshitpost\",\n      \"depth\": 1,\n      \"downvote_count\": 5,\n      \"id\": \"30561697\",\n      \"instance\": \"lemmy.zip\",\n      \"origin_url\": \"https://lemmy.dbzer0.com/comment/29669848\",\n      \"platform\": \"lemmy\",\n      \"post_id\": \"75839401\",\n      \"post_title\": \"PSA\",\n      \"posted_at\": \"2026-11-28T23:07:08+00:00\",\n      \"reply_count\": 61,\n      \"score\": 277,\n      \"text\": \"I'd rather people vibecode a website for their event than have to go to a big social media platform controlled by a billionaire.\",\n      \"upvote_count\": 282,\n      \"url\": \"https://lemmy.zip/comment/30561697\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of comment records returned in the current response. |\n| `results[].id` | Unique identifier of the comment on the queried server instance. |\n| `results[].parent_comment_id` | Identifier of the parent comment, omitted on the root comment. |\n| `results[].depth` | Nesting level of the comment within the thread hierarchy, starting at 1 for the root comment. |\n| `results[].reply_count` | Total count of direct and indirect replies under this comment. |\n| `results[].author_username` | Username of the account that posted the comment. |\n| `results[].text` | Markdown or plain text body of the comment. |\n| `results[].score` | Net vote score calculated by subtracting downvotes from upvotes. |\n\n## Notes\n\n- The first item in the results array is the root comment specified in the request.\n- Comment IDs vary across different Lemmy servers; provide the source server in the instance parameter when using a numeric ID, or provide a full URL.\n- Responses contain at most 20 comments up to eight levels deep in a single request.\n\n## Pricing\n\n$0.004791 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/lemmy/comment-replies",
+  "created_at": "2026-12-27T08:55:10.782Z"
+}

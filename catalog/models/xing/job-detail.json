@@ -1,0 +1,59 @@
+{
+  "name": "xing/job-detail",
+  "display_name": "XING Job Details",
+  "type": "api",
+  "vendor": "XING",
+  "vendor_slug": "xing",
+  "description": "Retrieves comprehensive information about a specific XING job posting using its URL.",
+  "tags": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xing/job-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.xing.com/jobs/bietigheim-bissingen-senior-berater-sap-mm-wm-159497530",
+        "description": "Specifies the target XING URL. The job_detail action requires a /jobs/ link, while the profile action requires a /profile/ link; these object types cannot be used interchangeably."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# XING Job Details API\n\nThis endpoint extracts structured job vacancy data from a specified XING job URL. It returns details such as job title, company name, employment type, location, and salary ranges. Note that certain fields like remote work options, keywords, and apply links appear only when present on the original listing.\n\n## Use cases\n\n- Track hiring trends and active job openings for specific target companies.\n- Aggregate employment requirements and qualifications across the DACH region.\n- Extract structured salary benchmarks for specific professional disciplines.\n- Sync external job listings into internal applicant and lead tracking systems.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xing/job-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.xing.com/jobs/bietigheim-bissingen-senior-berater-sap-mm-wm-159497530\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target XING URL. The job_detail action requires a /jobs/ link, while the profile action requires a /profile/ link; these object types cannot be used interchangeably. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"job_detail\",\n  \"platform\": \"xing\",\n  \"results\": {\n    \"career_level\": \"Mit Berufserfahrung\",\n    \"company\": \"Leuchtmehr GmbH\",\n    \"company_size\": \"1-10 Mitarbeitende\",\n    \"company_url\": \"https://www.xing.com/pages/leuchtmehr-gmbh\",\n    \"country\": \"DE\",\n    \"description\": \"Ihr neuer Arbeitgeber\\nMöchten Sie Ihre Karriere aktiv gestalten und dabei in einem motivierenden Umfeld arbeiten? In Ihrem neuen Job im Raum Bietigheim-Bissi...\",\n    \"discipline\": \"IT und Softwareentwicklung\",\n    \"employment_type\": \"Full-time\",\n    \"id\": \"159497530.f345d1\",\n    \"industry\": \"Industrie und Maschinenbau\",\n    \"keywords\": [\n      \"sap\"\n    ],\n    \"language\": \"de\",\n    \"location\": \"Bietigheim-Bissingen, Baden-Württemberg, DE\",\n    \"platform\": \"xing\",\n    \"posted_at\": \"2026-12-02T08:40:28+00:00\",\n    \"remote_option\": \"PARTLY_REMOTE\",\n    \"salary_currency\": \"EUR\",\n    \"salary_max\": 95000,\n    \"salary_min\": 70000,\n    \"title\": \"Senior Berater SAP MM / WM (m/w/d)\",\n    \"url\": \"https://www.xing.com/jobs/bietigheim-bissingen-senior-berater-sap-mm-wm-159497530\",\n    \"valid_through\": \"2027-01-01T08:40:34+00:00\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `action` | Indicates the specific operation performed by the endpoint. |\n| `platform` | Identifies the source platform of the listing. |\n| `results.company` | The name of the hiring organization. |\n| `results.description` | The complete text of the job description and requirements. |\n| `results.employment_type` | The type of employment offered, such as full-time or part-time. |\n| `results.keywords[]` | Relevant tags and skill keywords associated with the vacancy. |\n| `results.posted_at` | The ISO timestamp representing when the job was posted. |\n| `results.remote_option` | The remote work arrangement permitted by the employer. |\n| `results.salary_max` | The upper bound of the expected salary range. |\n| `results.title` | The job position title. |\n\n## Notes\n\n- The url parameter must point to a valid XING job path containing /jobs/ rather than a /profile/ link.\n- Fields such as remote_option, apply_url, keywords, language, and kununu_rating are omitted if not provided in the original listing.\n- All date and time values follow ISO 8601 formatting.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xing/job-detail",
+  "created_at": "2026-12-27T08:19:17.928Z"
+}

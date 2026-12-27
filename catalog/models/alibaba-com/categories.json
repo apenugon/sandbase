@@ -1,0 +1,60 @@
+{
+  "name": "alibaba-com/categories",
+  "display_name": "Alibaba.com Category Tree",
+  "type": "api",
+  "vendor": "Alibaba.com",
+  "vendor_slug": "alibaba-com",
+  "description": "List Alibaba.com product categories level by level, either from the root tier or under a specified parent category identifier.",
+  "tags": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "alibaba-com",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/alibaba-com/categories"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "category_id": {
+        "type": "string",
+        "description": "A category ID, a digit string. On category_products and image_search, any category, such as the category_id on product rows. On top_suppliers, a leaf category (is_leaf on categories, or shop_rank_category_id on product_detail). On categories, the parent whose children you want (leave it out for top-level categories). On customizable_products and buying_requests, a top-level category, such as 36 or 39."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Alibaba.com Category Tree API\n\nThis endpoint returns Alibaba.com category hierarchies one level per request. Omit the category identifier to inspect top-level categories, or supply an existing category ID to fetch its immediate subcategories. Each entry specifies its tree depth and whether it is a terminal leaf node.\n\n## Use cases\n\n- Map internal product taxonomies to standard Alibaba.com category identifiers.\n- Discover leaf category IDs required to query supplier rankings.\n- Build category navigation menus for B2B catalog integration.\n- Validate category parameters used across product and request search endpoints.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/alibaba-com/categories\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category_id` | string | No | A category ID, a digit string. On category_products and image_search, any category, such as the category_id on product rows. On top_suppliers, a leaf category (is_leaf on categories, or shop_rank_category_id on product_detail). On categories, the parent whose children you want (leave it out for top-level categories). On customizable_products and buying_requests, a top-level category, such as 36 or 39. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"categories\",\n  \"count\": 43,\n  \"platform\": \"alibaba_intl\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T09:02:20+00:00\",\n      \"id\": \"36\",\n      \"is_leaf\": false,\n      \"level\": 1,\n      \"name\": \"Jewelry, Eyewear, Watches & Accessories\",\n      \"platform\": \"alibaba_intl\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total number of category entries returned in this response. |\n| `results[]` | The list of category records returned for the requested hierarchy level. |\n| `results[].id` | The unique numerical identifier for the category as a string. |\n| `results[].name` | The English display name of the category. |\n| `results[].level` | The hierarchy depth of the category, where 1 indicates a top-level category. |\n| `results[].is_leaf` | A boolean flag indicating whether the category is a terminal node with no subcategories. |\n| `results[].rank` | The sort position of the category relative to other categories at the same level. |\n| `results[].collected_at` | The ISO 8601 timestamp indicating when the category record was captured. |\n\n## Notes\n\n- Omit category_id to receive all top-level categories; provide a category_id string to receive its immediate children.\n- Entries with is_leaf set to true have no child categories and can be used directly in supplier ranking endpoints.\n- The limit parameter accepts a positive integer to cap the number of returned entries.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/alibaba-com/categories",
+  "created_at": "2026-12-27T08:40:12.931Z"
+}

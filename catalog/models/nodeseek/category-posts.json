@@ -1,0 +1,63 @@
+{
+  "name": "nodeseek/category-posts",
+  "display_name": "NodeSeek Category Posts",
+  "type": "api",
+  "vendor": "NodeSeek",
+  "vendor_slug": "nodeseek",
+  "description": "List posts from a specific NodeSeek category using its category slug or identifier.",
+  "tags": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "nodeseek",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/nodeseek/category-posts"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "category"
+    ],
+    "properties": {
+      "category": {
+        "type": "string",
+        "example": "daily",
+        "description": "The slug of a NodeSeek category, the last part of its link, such as daily, tech, review or trade; the category_id from post_detail works too. Case does not matter."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token for category_posts and comments. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. category_posts pages hold up to 30 posts and comments pages up to 10 replies; each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001188)",
+    "formula_variables": [],
+    "reference_price": 0.001188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001188
+      }
+    ]
+  },
+  "readme": "# NodeSeek Category Posts API\n\nThis endpoint returns a feed of posts listed within a specified NodeSeek category, such as tech, trade, or daily discussions. It requires a category slug or identifier and accepts an optional page token for browsing sequential pages. Each page provides summary metadata including post titles, links, author names, and category tags.\n\n## Use cases\n\n- Track new discussion threads within specialized topic categories like trade or tech.\n- Collect thread URLs and post IDs to retrieve full body text with the detail endpoint.\n- Monitor community activity levels across different forum categories over time.\n- Build category-specific feeds for community dashboards and forum aggregators.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/nodeseek/category-posts\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"category\": \"daily\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | Yes | The slug of a NodeSeek category, the last part of its link, such as daily, tech, review or trade; the category_id from post_detail works too. Case does not matter. |\n| `page_token` | string | No | Page token for category_posts and comments. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. category_posts pages hold up to 30 posts and comments pages up to 10 replies; each page is one call, and the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"category_posts\",\n  \"count\": 101,\n  \"next_page_token\": \"pt1.qPZ9L4oDEZvxruFLSO8MC9Ai7qsgj8_PK-ixIeQe3e7VCXTwtDxJf4kMcsldoj2Jr3bqxV_QB-KNnhX4oP3uxvsiuzKEEj6M-Fn1Ee0HSIT58e0ZfDBfe0wfVYe9g8YRM_BQ5hSGKCiRmjBDbWSC0SNaS...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"nodeseek\",\n  \"results\": [\n    {\n      \"author_username\": \"斯巴达\",\n      \"category\": \"日常\",\n      \"collected_at\": \"2026-12-27T08:41:57+00:00\",\n      \"id\": \"1033\",\n      \"platform\": \"nodeseek\",\n      \"rank\": 1,\n      \"title\": \"[小白入门科普]   服务器行业黑话大全  持续更新中.......\",\n      \"url\": \"https://www.nodeseek.com/post-1033-1\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The total count of items found or processed for the listing. |\n| `next_page_token` | The token needed to retrieve the next page of results. |\n| `pagination.has_more` | Indicates whether additional pages of posts are available. |\n| `pagination.page` | The numerical index of the current results page. |\n| `results[].id` | The unique numerical identifier for the post thread. |\n| `results[].title` | The title of the forum post. |\n| `results[].author_username` | The username of the forum member who started the thread. |\n| `results[].category` | The localized display name of the category containing the post. |\n| `results[].url` | The direct web address of the forum thread. |\n\n## Notes\n\n- Each page delivers up to 30 posts in forum order.\n- To access subsequent pages, pass the returned next_page_token value into page_token while keeping the category unchanged.\n- Full post body content is not included in this endpoint; use post_detail to retrieve thread content.\n- Pinned posts can appear at the top of the list and may omit author_username or category values.\n\n## Pricing\n\n$0.001188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/nodeseek/category-posts",
+  "created_at": "2026-12-27T08:23:40.704Z"
+}

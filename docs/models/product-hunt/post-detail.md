@@ -1,0 +1,146 @@
+# Product Hunt Launch Votes and Details API: pricing, parameters and code examples
+
+`product-hunt/post-detail` · data API · Product Hunt · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+[Platform directory](../../../docs/platforms/product-hunt.md) · [Browse by type](../../../docs/INDEX.md#api) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=product-hunt%2Fpost-detail#inspect)
+
+**Price:** from $0.001 per run, depending on parameters · **Modes:** sync
+
+Get the current vote count, status, and metadata for an individual Product Hunt launch using its numeric post ID.
+
+## Pricing
+
+- Depends on parameters ().
+
+| parameters | USD |
+|---|---|
+| defaults | 0.001 |
+
+Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == "succeeded" ? 0.0 : (0.001)`
+
+## Call it
+
+Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "product-hunt/post-detail", "post_id": "1373532"}'
+```
+
+**Python** ([sdk/python](../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('product-hunt/post-detail', {'post_id': '1373532'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("product-hunt/post-detail", {
+  "post_id": "1373532"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "product-hunt/post-detail", sandbase.Params{
+	"post_id": "1373532",
+})
+```
+
+Same call via the path form: `POST /v1/api/product-hunt/post-detail` with the body above minus `model`.
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `post_id` | string | yes | The numeric ID of one launch, the id on category_posts rows.  |
+
+## Details
+
+This endpoint retrieves details for a single Product Hunt launch, including its vote tally, product name, tagline, and media asset links. It requires a numeric post ID as input to locate the specific launch record.
+
+### Use cases
+
+- Monitor real-time vote counts for an active product launch.
+- Retrieve embeddable badge and preview card URLs for display on external websites.
+- Track whether a specific submission has received featured status on the platform.
+- Inspect launch metadata such as product titles, taglines, and post URLs for market research.
+
+### Request
+
+```bash
+curl -X POST "https://api.sandbase.ai/v1/api/product-hunt/post-detail" \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"post_id": "1373532"}'
+```
+
+The result is returned in `outputs[0].data`.
+
+### Parameters
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `post_id` | string | Yes | The numeric ID of one launch, the id on category_posts rows. |
+
+### Example response
+
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
+
+```json
+{
+  "action": "post_detail",
+  "platform": "producthunt",
+  "results": {
+    "badge_url": "https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1373532",
+    "card_url": "https://cards.producthunt.com/cards/posts/1373532",
+    "id": "1373532",
+    "is_featured": true,
+    "name": "Cape",
+    "platform": "producthunt",
+    "tagline": "Visual canvas for agents + humans to design together",
+    "url": "https://www.producthunt.com/posts/1373532",
+    "vote_count": 88
+  }
+}
+```
+
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `action` | The specific query action executed by the endpoint. |
+| `platform` | The name of the source platform. |
+| `results.id` | The unique numeric identifier of the launch post. |
+| `results.name` | The title or brand name of the launched product. |
+| `results.tagline` | The short description or slogan of the product. |
+| `results.url` | The canonical web link to the launch page on Product Hunt. |
+| `results.vote_count` | The total number of votes logged for the post. |
+| `results.is_featured` | A boolean indicating whether the post is featured on the main feed. |
+| `results.badge_url` | The web address for the embeddable featured badge image. |
+| `results.card_url` | The URL for the social preview card image of the post. |
+
+### Notes
+
+- The post_id parameter must be supplied as a numeric string.
+- The endpoint queries one post per request and does not use pagination.
+- Image assets in badge_url and card_url link directly to hosted Product Hunt media.
+
+### Pricing
+
+$0.001 per successful call. Failed calls are not charged.
+
+---
+Machine-readable: [`catalog/models/product-hunt/post-detail.json`](../../../catalog/models/product-hunt/post-detail.json) · Store page: https://www.sandbase.ai/model/product-hunt/post-detail

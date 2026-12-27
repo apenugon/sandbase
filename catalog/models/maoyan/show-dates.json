@@ -1,0 +1,69 @@
+{
+  "name": "maoyan/show-dates",
+  "display_name": "Maoyan Movie Showtime Dates",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "List upcoming showtime dates for a specific film in a selected city using Maoyan movie and city identifiers.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/show-dates"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "movie_id",
+      "city_id"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "city_id": {
+        "type": "string",
+        "example": "1",
+        "description": "A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu."
+      },
+      "movie_id": {
+        "type": "string",
+        "example": "1474442",
+        "description": "A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.0045)",
+    "formula_variables": [],
+    "reference_price": 0.0045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.0045
+      }
+    ]
+  },
+  "readme": "# Maoyan Movie Showtime Dates API\n\nThis endpoint returns the calendar dates from today onward where a movie has scheduled screenings in a target city. It requires a Maoyan movie ID or movie URL alongside a valid city ID. Each entry includes the screening date in Beijing time, presale status, and city identifiers.\n\n## Use cases\n\n- Determine which upcoming calendar days have active screenings for a film in a specific metropolitan area.\n- Check whether advance ticket presales are enabled for upcoming film release dates.\n- Retrieve valid date values required to query cinema schedules and screening filters.\n- Monitor the screening window duration and theatrical run of movies across different cities.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/show-dates\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"movie_id\": \"1474442\", \"city_id\": \"1\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `movie_id` | string | Yes | A Maoyan film ID (the id on now_showing, search and other film rows, such as 1552906) or a film link such as https://m.maoyan.com/movie/1552906, https://m.maoyan.com/asgard/movie/1552906 or https://www.maoyan.com/films/1552906. Other forms are rejected before any charge. |\n| `city_id` | string | Yes | A Maoyan city ID, a digit string: the id on cities rows, such as 1 for Beijing, 10 for Shanghai or 59 for Chengdu. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"show_dates\",\n  \"count\": 9,\n  \"platform\": \"maoyan\",\n  \"results\": [\n    {\n      \"city_id\": \"1\",\n      \"city_name\": \"北京\",\n      \"collected_at\": \"2026-12-27T08:41:17+00:00\",\n      \"date\": \"2026-12-27\",\n      \"is_presale\": false,\n      \"movie_id\": \"1474442\",\n      \"platform\": \"maoyan\",\n      \"rank\": 1\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of showtime date records returned in the response. |\n| `results[].city_id` | Maoyan city identifier corresponding to the query. |\n| `results[].city_name` | Name of the city in Chinese. |\n| `results[].collected_at` | UTC timestamp showing when the record was captured. |\n| `results[].date` | Screening date formatted as YYYY-MM-DD in Beijing time. |\n| `results[].is_presale` | Indicates whether tickets for this date are in advance presale status. |\n| `results[].movie_id` | Maoyan movie identifier corresponding to the query. |\n| `results[].rank` | Sequential order rank of the screening date. |\n\n## Notes\n\n- The movie_id parameter accepts either a numeric Maoyan film identifier or a standard Maoyan movie URL.\n- Results return without pagination; all available dates appear in a single response unless constrained by the limit parameter.\n- Queries for films with no active or presale showtimes in the specified city return an empty results list.\n\n## Pricing\n\n$0.0045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/show-dates",
+  "created_at": "2026-12-27T08:12:20.041Z"
+}

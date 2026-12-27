@@ -1,0 +1,59 @@
+{
+  "name": "taptap/app-detail",
+  "display_name": "TapTap Game Details",
+  "type": "api",
+  "vendor": "TapTap",
+  "vendor_slug": "taptap",
+  "description": "Look up comprehensive metadata for a specific TapTap game listing using its numeric ID or page link.",
+  "tags": [
+    "api",
+    "taptap",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "taptap",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/taptap/app-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "app_id"
+    ],
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "example": "168332",
+        "description": "Game number, such as 168332, or the game's taptap.cn link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002313)",
+    "formula_variables": [],
+    "reference_price": 0.002313,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002313
+      }
+    ]
+  },
+  "readme": "# TapTap Game Details API\n\nThis endpoint returns detailed store information for a single game on TapTap, including overall and recent ratings, total downloads, developer info, and chart rankings. It requires a valid game identifier or full TapTap URL. The output also includes category tags, screenshots, and platform system requirements.\n\n## Use cases\n\n- Track long-term and recent player rating metrics for specific mobile games.\n- Monitor total download counts and chart rankings for competitive market analysis.\n- Extract game descriptions, promotional screenshots, and genre tags for media catalogs.\n- Inspect minimum hardware and operating system specifications for cross-platform titles.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/taptap/app-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"app_id\": \"168332\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `app_id` | string | Yes | Game number, such as 168332, or the game's taptap.cn link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"app_detail\",\n  \"platform\": \"taptap\",\n  \"results\": {\n    \"app_id\": \"168332\",\n    \"banner_url\": \"https://img-tc.tapimg.com/market/images/06ebf056f83621b563b642976a90a802.jpg/_tap_banner.jpg\",\n    \"description\": \"在七种元素交汇的大陆——「提瓦特」，每个人都可以成为神。你从世界之外漂流而来，降临大地。在这广阔的世界中，你自由旅行、结识同伴、寻找掌控尘世元素的七神，直到与分离的血亲重聚，在终点见证一切旅途的沉淀。维系者正在死去，创造者尚未到来。面对无法掌控的境遇，人类总会喟叹自身的无力……\\n但在人生最陡峭的转折处，若有凡人的...\",\n    \"developer\": \"miHoYo\",\n    \"developer_id\": \"3103\",\n    \"download_count\": 95079405,\n    \"follower_count\": 39875605,\n    \"icon_url\": \"https://img-tc.tapimg.com/market/images/4c441769b5fb3b670c8b59a6124d9ff2.png/_tap_appicon.jpg\",\n    \"package_name\": \"com.miHoYo.Yuanshen\",\n    \"platform\": \"taptap\",\n    \"rank_label\": \"热门下载榜 #7\",\n    \"rating\": 7.9,\n    \"rating_scale\": 10,\n    \"recent_rating\": 6.6,\n    \"released_at\": \"2020-09-27T16:00:00+00:00\",\n    \"review_count\": 510302,\n    \"screenshot_urls\": [\n      \"https://img-tc.tapimg.com/market/images/b2a614a46cfd56c4d6cb0d48c3877e1f.jpg/_tap_screenshot.jpg\"\n    ],\n    \"supported_platforms\": [\n      \"android\"\n    ],\n    \"system_requirements\": {\n      \"windows\": {\n        \"lowest\": [\n          {\n            \"text\": \"Windows 10（64 位）\",\n            \"title\": \"操作系统\",\n            \"type\": \"text\"\n          }\n        ],\n        \"recommend\": []\n      }\n    },\n    \"tags\": [\n      \"开放世界\"\n    ],\n    \"title\": \"原神\",\n    \"updated_at\": \"2026-11-20T03:00:02+00:00\",\n    \"url\": \"https://www.taptap.cn/app/168332\",\n    \"wish_count\": 1552\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The localized title of the game. |\n| `results.app_id` | The unique numeric identifier for the game on TapTap. |\n| `results.developer` | The name of the studio or entity responsible for the game. |\n| `results.rating` | The all-time average user rating score out of 10. |\n| `results.recent_rating` | The average user rating score based on recent reviews. |\n| `results.download_count` | The cumulative number of downloads recorded on the platform. |\n| `results.rank_label` | The current leaderboard placement and chart name. |\n| `results.screenshot_urls[]` | Direct URLs to official game preview images. |\n| `results.tags[]` | Category and genre tags associated with the game. |\n| `results.system_requirements.windows.lowest[].text` | Specific hardware or software criteria required to run the game on Windows. |\n\n## Notes\n\n- The app_id parameter accepts either the numeric game ID or the complete taptap.cn game page link.\n- Ratings use a scale out of 10 as indicated by the rating_scale field.\n- Hardware requirement objects are populated only for games that support desktop platforms such as Windows.\n\n## Pricing\n\n$0.002313 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/taptap/app-detail",
+  "created_at": "2026-12-27T08:09:56.052Z"
+}

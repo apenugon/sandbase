@@ -1,0 +1,56 @@
+{
+  "name": "pinduoduo/home-feed",
+  "display_name": "Pinduoduo Home Feed",
+  "type": "api",
+  "vendor": "Pinduoduo",
+  "vendor_slug": "pinduoduo",
+  "description": "List products featured on the standard Pinduoduo mobile home page using page tokens for pagination.",
+  "tags": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "pinduoduo",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/pinduoduo/home-feed"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "page_token": {
+        "type": "string",
+        "description": "Page token for home_feed and channel_feed. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds about 20 products and counts as one call; home_feed runs to 80 to 90 products in all, and channel_feed accepts only the last 3 page tokens. The last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.015)",
+    "formula_variables": [],
+    "reference_price": 0.015,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015
+      }
+    ]
+  },
+  "readme": "# Pinduoduo Home Feed API\n\nThis endpoint returns the non-personalized product list displayed on the Pinduoduo mobile home page. It yields about 20 items per page and between 80 to 90 items in total across all pages. A page token from a previous response is required to fetch subsequent pages.\n\n## Use cases\n\n- Monitor featured items and pricing displayed on the default mobile landing page.\n- Track changes in storefront sales volume labels over time for highlighted inventory.\n- Audit service tags and guarantees assigned to front-page promotions.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/pinduoduo/home-feed\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `page_token` | string | No | Page token for home_feed and channel_feed. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page holds about 20 products and counts as one call; home_feed runs to 80 to 90 products in all, and channel_feed accepts only the last 3 page tokens. The last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"home_feed\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.D2Bc4nTaBB57PHbs9iHQ3sqJBs8frYYbWsUNthNFFAvURq2Uvyz2ild9EmLDmmttC4eKM1ZDPSLyDBNv3hUrOlN_w_s_2Okvc35EYtofOOdjm4fe7aOFNu3VcbyaiLX10dlPU97JWyXaTWd6g1CAwVwxu...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"pinduoduo\",\n  \"results\": [\n    {\n      \"collected_at\": \"2026-12-27T08:42:37+00:00\",\n      \"currency\": \"CNY\",\n      \"group_member_count\": 2,\n      \"id\": \"1008362944021\",\n      \"image_urls\": [\n        \"https://img.pddpic.com/open-gw/2024-07-24/5dbe7d9bdbb5857b7c9d687e8b388cf8.jpg\"\n      ],\n      \"original_price\": 219.9,\n      \"platform\": \"pinduoduo\",\n      \"price\": 195,\n      \"rank\": 1,\n      \"sales_count_label\": \"本店已拼4.9万件\",\n      \"single_buy_price\": 218.9,\n      \"tags\": [\n        \"退货包运费\"\n      ],\n      \"title\": \"外贸出口SOKANY15030热风梳美容美发干卷直4in1卷发棒电动美发梳\",\n      \"url\": \"https://mobile.yangkeduo.com/goods.html?goods_id=1008362944021\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `next_page_token` | Pagination token to provide in the subsequent request to fetch the next set of results. |\n| `results[].id` | Unique numeric identifier for the product. |\n| `results[].title` | Full display title of the product listing. |\n| `results[].price` | Active group-buy price for the product denominated in Chinese Yuan (CNY). |\n| `results[].single_buy_price` | Price for purchasing the item individually without joining a group buy. |\n| `results[].original_price` | Struck-through list price of the product. |\n| `results[].group_member_count` | Number of participants required to complete the group-buying tier. |\n| `results[].sales_count_label` | Raw text label indicating aggregate sales volume, typically measured across the entire shop. |\n| `results[].rank` | Sequential position index of the product across all feed pages. |\n| `results[].tags` | List of promotional, service, or guarantee badges applied to the listing. |\n\n## Notes\n\n- Omit page_token on the first call, then pass back next_page_token from the previous response without modifying other parameters.\n- The feed contains approximately 80 to 90 total products across all pages, and the final page has no next_page_token.\n- Duplicate products from prior pages are omitted, which can cause individual pages to contain fewer than 20 items.\n- The listing is not personalized by user and cannot be filtered by category or shop.\n\n## Pricing\n\n$0.015 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/pinduoduo/home-feed",
+  "created_at": "2026-12-27T08:33:17.177Z"
+}

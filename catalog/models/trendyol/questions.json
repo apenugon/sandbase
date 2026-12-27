@@ -1,0 +1,63 @@
+{
+  "name": "trendyol/questions",
+  "display_name": "Trendyol Product Questions and Answers",
+  "type": "api",
+  "vendor": "Trendyol",
+  "vendor_slug": "trendyol",
+  "description": "List customer inquiries and merchant responses for a specified Trendyol product link or ID.",
+  "tags": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "trendyol",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/trendyol/questions"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417",
+        "description": "A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.008396)",
+    "formula_variables": [],
+    "reference_price": 0.008396,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.008396
+      }
+    ]
+  },
+  "readme": "# Trendyol Product Questions and Answers API\n\nThis endpoint returns customer questions and seller answers for a single Trendyol item, yielding 20 records per page. Each entry provides question and answer text, response time labels, merchant identifiers, and topic tags. Requests require a Trendyol product URL or numeric product ID.\n\n## Use cases\n\n- Analyze recurring customer inquiries to identify missing specifications in catalog listings.\n- Monitor merchant response turnaround times across competing product listings.\n- Identify common pre-order concerns and product fit questions across product categories.\n- Extract customer topic tags to map common consumer interests and requested features.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/trendyol/questions\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | A Trendyol product link such as https://www.trendyol.com/kiwi/kmx-3608-el-mikseri-p-33126417, or the product number alone. Other forms are rejected before any charge. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"questions\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.s1c4Ha_zL1-Vd0GG-oQiIHjTgBBneDArc21UuCvnUV2XmrZayzJhmpJt39m5CVuhWxlLrNMLgiICtzoqfPdohwUhPV6_LM05B7VY-3L7qsUuKIylQVY49fpiPxALpFg-UeJAfHyK3i8e0qUJ_V3bSSJUo...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"trendyol\",\n  \"results\": [\n    {\n      \"answer_text\": \"Merhaba   Siyah renk mevcut değildir.\",\n      \"answered_label\": \"8 saat içinde cevaplandı.\",\n      \"author_name\": \"**** ****\",\n      \"collected_at\": \"2026-12-27T08:46:14+00:00\",\n      \"id\": \"227449153\",\n      \"is_translated\": false,\n      \"is_verified_purchase\": false,\n      \"platform\": \"trendyol\",\n      \"posted_at\": \"2024-05-27T20:23:18+00:00\",\n      \"product_id\": \"33126417\",\n      \"question_tags\": [\n        {\n          \"count\": 92,\n          \"name\": \"Fonksiyon/Özellik\",\n          \"tag_key\": \"FONKSIYONLAR_VE_OZELLIKLER\"\n        }\n      ],\n      \"rank\": 1,\n      \"shop_id\": \"120843\",\n      \"shop_name\": \"ONUR MARKET\",\n      \"text\": \"Siyah rengi var mı\",\n      \"total_questions\": 948\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].text` | The text of the question submitted by the shopper. |\n| `results[].answer_text` | The text of the response provided by the merchant. |\n| `results[].answered_label` | A display label indicating how quickly the merchant answered. |\n| `results[].posted_at` | The ISO 8601 timestamp indicating when the question was posted. |\n| `results[].shop_name` | The display name of the merchant store that answered the question. |\n| `results[].is_verified_purchase` | A boolean indicating whether the author bought the product on the platform. |\n| `results[].question_tags[].name` | The category topic name associated with the question. |\n| `results[].total_questions` | The overall number of questions logged for this item. |\n| `next_page_token` | A pagination token used to retrieve the subsequent page of questions. |\n\n## Notes\n\n- Supply either a full Trendyol product URL or the numeric product ID in the url parameter.\n- Responses contain up to 20 questions per page.\n- To retrieve subsequent pages, provide the next_page_token value into page_token while keeping the url parameter unchanged.\n\n## Pricing\n\n$0.008396 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/trendyol/questions",
+  "created_at": "2026-12-27T08:11:33.671Z"
+}

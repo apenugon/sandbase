@@ -1,6 +1,6 @@
-# SandBase api · `channel3/lookup` to `dataforseo/v3/backlinks/bulk_spam_score/live`
+# SandBase api · `bilibili/web/one-video-v3` to `coinbase-exchange/get-order-book`
 
-Page 3 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)
+Page 3 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)
 
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
@@ -8,12 +8,100 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
+| [`bilibili/web/one-video-v3`](../models/bilibili/web/one-video-v3.md) | 0.001 / call | sync | Returns detailed metadata for a single Bilibili video, including season information, episode titles, duration, and… |
+| [`bilibili/web/related-games`](../models/bilibili/web/related-games.md) | 0.001 / call | sync | List related games for a specified game ID along with metadata, ratings, and download links. |
+| [`bilibili/web/search-game-guides`](../models/bilibili/web/search-game-guides.md) | 0.001 / call | sync | Search game guides and strategy articles on Bilibili using keywords. Returns matching guides with author details,… |
+| [`bilibili/web/search-games`](../models/bilibili/web/search-games.md) | 0.001 / call | sync | Search for video games on Bilibili using text keywords. Returns matching game entries with IDs, titles, user ratings,… |
+| [`bilibili/web/user-collection-videos`](../models/bilibili/web/user-collection-videos.md) | 0.001 / call | sync | Returns video data stored within a specified collection folder on Bilibili. Supports pagination to browse through… |
+| [`bilibili/web/user-dynamic`](../models/bilibili/web/user-dynamic.md) | 0.001 / call | sync | Retrieves dynamic feed posts and timeline updates for a specified Bilibili user by UID, with optional offset-based… |
+| [`bilibili/web/user-post-videos`](../models/bilibili/web/user-post-videos.md) | 0.001 / call (free quota) | sync | Returns videos posted on a Bilibili user's homepage. Query by user identifier with options to control sorting order… |
+| [`bilibili/web/user-post-videos-v2`](../models/bilibili/web/user-post-videos-v2.md) | 0.001 / call (free quota) | sync | Get user homepage video data V2 on Bilibili. Returns the platform data as structured JSON. |
+| [`bilibili/web/user-profile`](../models/bilibili/web/user-profile.md) | 0.001 / call (free quota) | sync | Returns profile details and charging sponsor information for a specified Bilibili account based on the provided user… |
+| [`bilibili/web/user-relation-stat`](../models/bilibili/web/user-relation-stat.md) | 0.001 / call (free quota) | sync | Returns relationship statistics, including following and follower counts, for a specified Bilibili account using their… |
+| [`bilibili/web/user-up-stat`](../models/bilibili/web/user-up-stat.md) | 0.001 / call | sync | Returns total video view and like counts for a specified Bilibili creator account. Lookup requires the user unique… |
+| [`bilibili/web/video-comments`](../models/bilibili/web/video-comments.md) | 0.001 / call (free quota) | sync | Returns comment threads and reply metadata for a specific Bilibili video. Query by video ID with optional page… |
+| [`bilibili/web/video-danmaku`](../models/bilibili/web/video-danmaku.md) | 0.001 / call | sync | Returns timed on-screen danmaku comments for a specified Bilibili video in XML format using the video content… |
+| [`bilibili/web/video-detail`](../models/bilibili/web/video-detail.md) | 0.001 / call | sync | Returns detailed metadata, season sections, and episode listings for a specific Bilibili video using its unique video… |
+| [`bilibili/web/video-parts`](../models/bilibili/web/video-parts.md) | 0.001 / call | sync | Returns video part details for a specified Bilibili video using its video ID. The response includes the duration and… |
+| [`bilibili/web/video-play-info`](../models/bilibili/web/video-play-info.md) | 0.001 / call | sync | Returns playback stream information, including video stream URLs, MIME types, and frame rates, for a single Bilibili… |
+| [`bilibili/web/video-playurl`](../models/bilibili/web/video-playurl.md) | 0.001 / call | sync | Returns video playback stream URLs and DASH metadata for a specified Bilibili video. Requires both the video… |
+| [`bilibili/web/video-subtitle`](../models/bilibili/web/video-subtitle.md) | 0.001 / call (free quota) | sync | Returns subtitle data for a specified Bilibili video based on its video ID and CID. Helps retrieve available caption… |
+| [`bing-maps/maps`](../models/bing-maps/maps.md) | 0.00015 / call (free quota) | async | Search Bing Maps listings around a map center, or look up one entity by id. |
+| [`bing-shopping/product`](../models/bing-shopping/product.md) | 0.01 / call | sync | Get a Bing Shopping product by product token with title, specifications, rating, reviews and offers from each merchant. |
+| [`bing-shopping/search`](../models/bing-shopping/search.md) | 0.015 / call | async | Search Bing Shopping by keyword: product title, price, old price, seller, rating, reviews and shipping, with market… |
+| [`bing/copilot`](../models/bing/copilot.md) | 0.015 / call | sync | Bing Copilot's conversational answer to a prompt, with the text blocks and cited references. |
+| [`bing/images`](../models/bing/images.md) | 0.015 / call | sync | Bing Images results for a keyword: image URLs, thumbnails, titles, sizes and source pages. |
+| [`bing/news`](../models/bing/news.md) | 0.01 / call | sync | Search Bing News by keyword and get headlines with source, date, snippet and thumbnail, filtered by freshness and… |
+| [`bing/reverse-image`](../models/bing/reverse-image.md) | 0.01 / call | sync | Search Bing Visual Search with an image URL and get visually similar images, pages that contain the image and related… |
+| [`bing/search`](../models/bing/search.md) | 0.01 / call | sync | Get Bing web results for a query with organic results, answer boxes, related searches and pagination, localized by… |
+| [`bing/videos`](../models/bing/videos.md) | 0.015 / call | sync | Bing Videos results for a keyword: titles, thumbnails, durations, views and source sites. |
+| [`bluesky/feed-posts`](../models/bluesky/feed-posts.md) | ~0.00282 | sync | List posts from any public Bluesky custom feed using its URL or AT-URI. Returns post text, author profiles, and… |
+| [`bluesky/followers`](../models/bluesky/followers.md) | ~0.00197 | sync | List the accounts following a Bluesky user in reverse chronological order using their handle, DID, or profile URL. |
+| [`bluesky/following`](../models/bluesky/following.md) | ~0.00197 | sync | List the accounts that a specific Bluesky user follows, ordered newest first. Accepts a Bluesky handle, DID, or… |
+| [`bluesky/post`](../models/bluesky/post.md) | ~0.0011 | sync | Get a single Bluesky post by URL - text, author handle, like, reply, and repost counts as clean JSON. |
+| [`bluesky/post-likes`](../models/bluesky/post-likes.md) | ~0.00085 | sync | List user accounts that liked a specific Bluesky post using its post URL or AT URI. |
+| [`bluesky/post-quotes`](../models/bluesky/post-quotes.md) | ~0.00085 | sync | List posts that quote a specific Bluesky post using its web URL or AT Protocol URI. |
+| [`bluesky/post-replies`](../models/bluesky/post-replies.md) | ~0.00085 | sync | List direct replies to a Bluesky post using its URL or AT URI. Returns reply text, author details, and engagement… |
+| [`bluesky/post-reposts`](../models/bluesky/post-reposts.md) | ~0.00085 | sync | List accounts that reposted a specific Bluesky post using the post URL or URI. Returns profile details including… |
+| [`bluesky/profile`](../models/bluesky/profile.md) | ~0.0011 | sync | Get a Bluesky user's public profile by handle - display name, bio, follower and post counts as clean JSON. |
+| [`bluesky/search`](../models/bluesky/search.md) | ~0.00282 | sync | Search public Bluesky posts by keyword, sorted by recency or engagement rank. Returns post content, author details,… |
+| [`bluesky/search-users`](../models/bluesky/search-users.md) | ~0.00197 | sync | Search Bluesky user accounts by matching query terms against display names, handles, and profile bios. |
+| [`bluesky/user-posts`](../models/bluesky/user-posts.md) | ~0.0011 | sync | List a Bluesky account's recent posts (text, author handle, like, reply, and repost counts) by handle as clean JSON. |
+| [`bol/product`](../models/bol/product.md) | ~0.01 | sync | Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price,… |
+| [`bol/search`](../models/bol/search.md) | ~0.01 | sync | Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand,… |
+| [`booking/search`](../models/booking/search.md) | 0.01 / call | sync | Search Booking.com properties by destination and dates, with property name, price, rating, review score, address and… |
+| [`boss-zhipin/recommend-jobs`](../models/boss-zhipin/recommend-jobs.md) | 0.03 / call | sync | Retrieve recommended and trending job listings from the BOSS直聘 homepage. |
+| [`brave/ai-mode`](../models/brave/ai-mode.md) | 0.01 / call | sync | Get the AI-generated answer Brave Search shows for a query, with answer text, cited sources and location and language… |
+| [`brave/images`](../models/brave/images.md) | 0.005 / call | sync | Image Search from Brave. Returns the official Brave API response unchanged. |
+| [`brave/llm-context`](../models/brave/llm-context.md) | 0.005 / call | sync | LLM Context from Brave. Returns the official Brave API response unchanged. |
+| [`brave/local-descriptions`](../models/brave/local-descriptions.md) | 0.005 / call | sync | POI Descriptions from Brave. Returns the official Brave API response unchanged. |
+| [`brave/local-place-search`](../models/brave/local-place-search.md) | 0.005 / call | sync | Place Search from Brave. Returns the official Brave API response unchanged. |
+| [`brave/local-pois`](../models/brave/local-pois.md) | 0.005 / call | sync | Local POIs from Brave. Returns the official Brave API response unchanged. |
+| [`brave/news`](../models/brave/news.md) | 0.005 / call | sync | News Search from Brave. Returns the official Brave API response unchanged. |
+| [`brave/videos`](../models/brave/videos.md) | 0.005 / call | sync | Video Search from Brave. Returns the official Brave API response unchanged. |
+| [`brave/web`](../models/brave/web.md) | 0.005 / call | sync | Web Search from Brave. Returns the official Brave API response unchanged. |
+| [`brave/web-rich`](../models/brave/web-rich.md) | 0.005 / call | sync | Rich Search from Brave. Returns the official Brave API response unchanged. |
+| [`builtin/suggest-job-titles`](../models/builtin/suggest-job-titles.md) | 0.01 / call | async | Returns up to 10 autocomplete suggestions for job title searches, matching the query prefix against Built In's job… |
+| [`capterra/category-products`](../models/capterra/category-products.md) | 0.01 / call | async | Retrieve products listed within a specific software category. Returns product names, numeric IDs, URL slugs, and full… |
+| [`capterra/product-details`](../models/capterra/product-details.md) | 0.01 / call | async | Retrieve detailed information about a specific software product, including description, overall rating, review count,… |
+| [`capterra/product-reviews`](../models/capterra/product-reviews.md) | ~0.0077 | sync | Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company… |
+| [`capterra/search-software`](../models/capterra/search-software.md) | 0.01 / call | async | Search for software products by keyword. Returns matching products with name, numeric ID, URL slug, and full URL. |
+| [`cargurus/get-listing`](../models/cargurus/get-listing.md) | ~0.01 | sync | After search_listings, to read the full record of one vehicle. |
+| [`cargurus/list-makes`](../models/cargurus/list-makes.md) | ~0.01 | sync | To enumerate makes or find a make's id for list_models and search_listings. |
+| [`cargurus/list-models`](../models/cargurus/list-models.md) | ~0.01 | sync | After list_makes or suggest_vehicles, to pick the model entity_id for search_listings or model_owner_reviews. |
+| [`cargurus/model-owner-reviews`](../models/cargurus/model-owner-reviews.md) | ~0.01 | sync | Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion. |
+| [`cargurus/search-listings`](../models/cargurus/search-listings.md) | ~0.01 | sync | Finding used vehicles for sale near a US ZIP code, comparing prices against CarGurus' market value, or enumerating… |
+| [`cargurus/suggest-vehicles`](../models/cargurus/suggest-vehicles.md) | ~0.01 | sync | To turn a vehicle name typed by a user into the entity_id / make_model_trim_paths that search_listings and… |
+| [`census/cbp`](../models/census/cbp.md) | ~0.01 | sync | Count employers and jobs in an industry for an area: 'How many plastics manufacturers (NAICS 326) are in Ohio and what… |
+| [`census/datasets`](../models/census/datasets.md) | ~0.01 | sync | Search the Census Data API catalog. |
+| [`census/geographies`](../models/census/geographies.md) | ~0.01 | sync | Geography resolver. |
+| [`census/m3`](../models/census/m3.md) | ~0.01 | sync | Latest factory orders or durable goods numbers and their trend: 'latest durable goods new orders and the monthly… |
+| [`census/manufacturing`](../models/census/manufacturing.md) | ~0.01 | sync | Size a manufacturing industry by output: 'value of shipments and value added of plastics product manufacturing in… |
+| [`census/popest-get`](../models/census/popest-get.md) | ~0.01 | sync | Fetch one county (Gallatin County 30 031) or one place (Billings city, place 06550) with every estimate year. |
+| [`census/popest-list`](../models/census/popest-list.md) | ~0.01 | sync | Full collection of county or sub-county population estimates (annual population, births, deaths, migration) for a… |
+| [`census/popest-status`](../models/census/popest-status.md) | ~0.01 | sync | Before a collection run, to learn the current vintage and whether a PEP file changed since the last run. |
+| [`census/saipe-get`](../models/census/saipe-get.md) | ~0.01 | sync | Fetch one county's poverty and median household income estimates (Gallatin County: state 30, county 031). |
+| [`census/saipe-list`](../models/census/saipe-list.md) | ~0.01 | sync | Full collection of county poverty counts/rates and median household income for a year, optionally for one state. |
+| [`census/saipe-status`](../models/census/saipe-status.md) | ~0.01 | sync | Before a collection run, to learn the current SAIPE year and whether the files changed. |
+| [`census/variables`](../models/census/variables.md) | ~0.01 | sync | List variables of one dataset vintage. |
+| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | 0 | async | Discover which US Census variables exist for a topic keyword. |
+| [`censusdata-xyz/query`](../models/censusdata-xyz/query.md) | 0.01 / call | async | Ask any US Census question in plain English for a state, county, city, metro area, or ZIP code. |
+| [`channel3/brands`](../models/channel3/brands.md) | 0 | async | List top brands, optionally only those selling given categories, with cursor paging. |
+| [`channel3/brands-search`](../models/channel3/brands-search.md) | 0 | async | Find brands by name or keyword, optionally within categories, to filter product searches. |
+| [`channel3/browse`](../models/channel3/browse.md) | 0.007 / call | async | Page through products for a set of brands, retailers or categories, with offers. |
+| [`channel3/categories`](../models/channel3/categories.md) | 0 | async | List product categories page by page, optionally only the top-level ones. |
+| [`channel3/categories-search`](../models/channel3/categories-search.md) | 0 | async | Find product categories by keyword or meaning, to filter product searches by slug. |
+| [`channel3/image-search`](../models/channel3/image-search.md) | 0.007 / call | async | Find products across retailers that match an image URL, with offers. |
 | [`channel3/lookup`](../models/channel3/lookup.md) | 0.007 / call | async | Resolve a retailer product-page URL to a canonical product with offers and variants. |
 | [`channel3/search`](../models/channel3/search.md) | 0.007 / call | async | Search products across retailers by text or image URL, with offers and pagination. |
 | [`channel3/similar`](../models/channel3/similar.md) | 0.007 / call | async | Find products similar to a given product, in the same category, with offers. |
 | [`channel3/websites`](../models/channel3/websites.md) | 0 | async | List top retailers, optionally only those selling given categories, with cursor paging. |
 | [`channel3/websites-search`](../models/channel3/websites-search.md) | 0 | async | Find retailers by name or domain, optionally within categories, to filter product search. |
 | [`chatgpt/search`](../models/chatgpt/search.md) | ~0.0018 | sync | Ask ChatGPT a web-grounded question and receive an answer with source citations. ChatGPT composes each answer per… |
+| [`china-gov-procurement/latest-tenders`](../models/china-gov-procurement/latest-tenders.md) | 0.048 | sync | List recent public procurement notices across multiple categories with optional keyword, region, and government scope… |
+| [`china-gov-procurement/tender-categories`](../models/china-gov-procurement/tender-categories.md) | 0.0045 | sync | List the procurement notice categories from China Government Procurement, including category codes and paging limits,… |
+| [`china-gov-procurement/tender-detail`](../models/china-gov-procurement/tender-detail.md) | 0.001188 | sync | Look up Chinese government procurement notice details, including buyer information, budget amounts, and full text,… |
+| [`china-gov-procurement/tenders`](../models/china-gov-procurement/tenders.md) | 0.024 | sync | List government procurement notices across China sorted by newest first, filtered by category, province, and keyword. |
 | [`cisa-kev/aa-advisory`](../models/cisa-kev/aa-advisory.md) | ~0.01 | sync | You have an AA- alert code or a cisa.gov advisory or alert URL and need what CISA says: who is behind it, which CVEs… |
 | [`cisa-kev/aa-indicators`](../models/cisa-kev/aa-indicators.md) | ~0.01 | sync | You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA advisory for detection or enrichment. |
 | [`cisa-kev/aa-latest`](../models/cisa-kev/aa-latest.md) | ~0.01 | sync | What did CISA post this week or this month: the latest joint advisories or alerts, with their CVEs. |
@@ -70,93 +158,5 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`coinbase-exchange/get-candles`](../models/coinbase-exchange/get-candles.md) | ~0.01 | sync | Backtests and price history, e.g. |
 | [`coinbase-exchange/get-currency`](../models/coinbase-exchange/get-currency.md) | ~0.01 | sync | Networks and precision of an asset before interpreting sizes or addresses. |
 | [`coinbase-exchange/get-order-book`](../models/coinbase-exchange/get-order-book.md) | ~0.01 | sync | Liquidity and spread at a point in time; use `depth` to bound the payload. |
-| [`coinbase-exchange/get-product`](../models/coinbase-exchange/get-product.md) | ~0.01 | sync | Validate a product id or read its tick sizes before interpreting prices and sizes. |
-| [`coinbase-exchange/get-ticker`](../models/coinbase-exchange/get-ticker.md) | ~0.01 | sync | Current price and 24h range of a pair; poll it instead of the order book when you only need best bid/ask. |
-| [`coinbase-exchange/get-wrapped-asset`](../models/coinbase-exchange/get-wrapped-asset.md) | ~0.01 | sync | The cbETH:ETH conversion rate, APY and circulating supply. |
-| [`coinbase-exchange/list-currencies`](../models/coinbase-exchange/list-currencies.md) | ~0.01 | sync | Find a currency id, or list every online crypto or fiat currency. |
-| [`coinbase-exchange/list-products`](../models/coinbase-exchange/list-products.md) | ~0.01 | sync | Find the `product_id` (e.g. |
-| [`coinbase-exchange/list-trades`](../models/coinbase-exchange/list-trades.md) | ~0.01 | sync | Tick-level trade history; walk `next_after` backwards for a backfill, or poll with `before` set to the newest trade id… |
-| [`coinbase-exchange/list-volume-summary`](../models/coinbase-exchange/list-volume-summary.md) | ~0.01 | sync | Rank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions. |
-| [`coingecko/api-volume-chart`](../models/coingecko/api-volume-chart.md) | 0.008 / call | sync | Get the historical volume chart data with time in UNIX and trading volume data in BTC based on exchange's ID |
-| [`coingecko/coins`](../models/coingecko/coins.md) | 0.008 / call | sync | Get all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH,… |
-| [`coingecko/coins-categories`](../models/coingecko/coins-categories.md) | 0.008 / call | sync | Get all the coins categories with market data (market cap, volume, ...) on CoinGecko |
-| [`coingecko/coins-categories-list`](../models/coingecko/coins-categories-list.md) | 0.008 / call | sync | Coins Categories List (ID Map) from CoinGecko. Returns the official CoinGecko API response unchanged. |
-| [`coingecko/coins-contract`](../models/coingecko/coins-contract.md) | 0.008 / call | sync | Get all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH,… |
-| [`coingecko/coins-contract-market-chart`](../models/coingecko/coins-contract-market-chart.md) | 0.008 / call | sync | Get the historical chart data including time in UNIX, price, market cap and 24hr volume based on asset platform and… |
-| [`coingecko/coins-contract-market-chart-range`](../models/coingecko/coins-contract-market-chart-range.md) | 0.008 / call | sync | Get the historical chart data within certain time range in UNIX along with price, market cap and 24hr volume based on… |
-| [`coingecko/coins-history`](../models/coingecko/coins-history.md) | 0.008 / call | sync | Get the historical data (price, market cap, 24hrs volume, ...) at a given date for a coin based on a particular coin ID |
-| [`coingecko/coins-list`](../models/coingecko/coins-list.md) | 0.008 / call | sync | Get all the supported coins on CoinGecko with coins ID, name and symbol |
-| [`coingecko/coins-market-chart`](../models/coingecko/coins-market-chart.md) | 0.008 / call | sync | Get the historical chart data of a coin including time in UNIX, price, market cap and 24hr volume based on particular… |
-| [`coingecko/coins-market-chart-range`](../models/coingecko/coins-market-chart-range.md) | 0.008 / call | sync | Get the historical chart data of a coin within certain time range in UNIX along with price, market cap and 24hr volume… |
-| [`coingecko/coins-markets`](../models/coingecko/coins-markets.md) | 0.008 / call | sync | Get all the supported coins with price, market cap, volume and market related data |
-| [`coingecko/coins-ohlc`](../models/coingecko/coins-ohlc.md) | 0.008 / call | sync | Get the OHLC chart (Open, High, Low, Close) of a coin based on particular coin ID |
-| [`coingecko/coins-tickers`](../models/coingecko/coins-tickers.md) | 0.008 / call | sync | Get the coin tickers on both centralized exchange (CEX) and decentralized exchange (DEX) based on a particular coin ID |
-| [`coingecko/exchanges`](../models/coingecko/exchanges.md) | 0.008 / call | sync | Get all the supported exchanges with exchanges' data (ID, name, country, ...) that have active trading volumes on… |
-| [`coingecko/exchanges-by-id`](../models/coingecko/exchanges-by-id.md) | 0.008 / call | sync | Get exchange's data (name, year established, country, ...), exchange volume in BTC and top 100 tickers based on… |
-| [`coingecko/exchanges-list`](../models/coingecko/exchanges-list.md) | 0.008 / call | sync | Exchanges List (ID Map) from CoinGecko. Returns the official CoinGecko API response unchanged. |
-| [`coingecko/exchanges-tickers`](../models/coingecko/exchanges-tickers.md) | 0.008 / call | sync | Exchange Tickers by ID from CoinGecko. Returns the official CoinGecko API response unchanged. |
-| [`coingecko/search-trending`](../models/coingecko/search-trending.md) | 0.008 / call | sync | This endpoint allows you query trending search coins, NFTs and categories on CoinGecko in the last 24 hours |
-| [`coingecko/simple-price`](../models/coingecko/simple-price.md) | 0.008 / call | sync | Get the prices of one or more coins by using their unique Coin API IDs, symbols, or names |
-| [`coingecko/simple-supported-vs-currencies`](../models/coingecko/simple-supported-vs-currencies.md) | 0.008 / call | sync | Supported Currencies List from CoinGecko. Returns the official CoinGecko API response unchanged. |
-| [`coingecko/simple-token-price`](../models/coingecko/simple-token-price.md) | 0.008 / call | sync | Get one or more token prices using their token contract addresses |
-| [`companies-house/advanced-search`](../models/companies-house/advanced-search.md) | ~0.01 | sync | Search companies by name, free-text registered-office address, dates, status, type and one SIC code. |
-| [`companies-house/alphabetical-search`](../models/companies-house/alphabetical-search.md) | ~0.01 | sync | Read an alphabetical window of company names with opaque previous/next cursors. |
-| [`companies-house/charge`](../models/companies-house/charge.md) | ~0.01 | sync | Read a returned charge identifier, dates, status, entitled parties, particulars and filing links. |
-| [`companies-house/charges`](../models/companies-house/charges.md) | ~0.01 | sync | Read one company-charge page, optionally outstanding charges only. |
-| [`companies-house/company`](../models/companies-house/company.md) | ~0.01 | sync | Read a company overview, deadlines, SICs, former names and available sections. |
-| [`companies-house/disqualification`](../models/companies-house/disqualification.md) | ~0.01 | sync | Read a returned natural-person or corporate disqualification record, preserving the published… |
-| [`companies-house/dissolved-search`](../models/companies-house/dissolved-search.md) | ~0.01 | sync | Search the historic 1989–2009 dissolved-company index by name, previous name or alphabetical window. |
-| [`companies-house/filing-document`](../models/companies-house/filing-document.md) | ~0.01 | sync | Return a stable public PDF filing link; optionally retrieve PDF bytes through validated redirects, capped at 5 MiB. |
-| [`companies-house/filings`](../models/companies-house/filings.md) | ~0.01 | sync | Read one filing-history page, optionally filtered by category, with annotations and stable document links. |
-| [`companies-house/insolvency`](../models/companies-house/insolvency.md) | ~0.01 | sync | Read published insolvency cases for a company with an available insolvency page. |
-| [`companies-house/name-availability`](../models/companies-house/name-availability.md) | ~0.01 | sync | Read the source name-conflict check. |
-| [`companies-house/officer-appointments`](../models/companies-house/officer-appointments.md) | ~0.01 | sync | Read one page of appointments for an officer identifier returned by the website, optionally current appointments only. |
-| [`companies-house/officers`](../models/companies-house/officers.md) | ~0.01 | sync | Read one company-officer page, including public appointment details; optionally current officers only. |
-| [`companies-house/persons-with-significant-control`](../models/companies-house/persons-with-significant-control.md) | ~0.01 | sync | Read public PSC records, statements or explicit exemption information for a company. |
-| [`companies-house/psc-latest-part`](../models/companies-house/psc-latest-part.md) | ~0.01 | sync | To collect the statements, exemptions and late PSC filings in the latest daily snapshot part. |
-| [`companies-house/psc-status`](../models/companies-house/psc-status.md) | ~0.01 | sync | Before loading or refreshing a copy of the whole PSC register, to learn which daily snapshot is current, fetch its… |
-| [`companies-house/search`](../models/companies-house/search.md) | ~0.01 | sync | Search one page of public company, officer or disqualification results. |
-| [`congress/trades`](../models/congress/trades.md) | ~0.00905 | sync | Get US Congress members' financial disclosures and stock trades (member, ticker, transaction type, amount range, and… |
-| [`courtlistener/courts-courts`](../models/courtlistener/courts-courts.md) | ~0.01 | sync | List the courts CourtListener indexes, with their ids for the court filter of the search functions. |
-| [`courtlistener/dockets-docket-entries`](../models/courtlistener/dockets-docket-entries.md) | ~0.01 | sync | List the most recent docket entries of one federal PACER docket identified by its CourtListener docket_id (from… |
-| [`courtlistener/dockets-search-dockets`](../models/courtlistener/dockets-search-dockets.md) | ~0.01 | sync | Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number,… |
-| [`courtlistener/opinions-search-opinions`](../models/courtlistener/opinions-search-opinions.md) | ~0.01 | sync | Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name,… |
-| [`crunchbase/investor-profile`](../models/crunchbase/investor-profile.md) | 0.01 / call | async | Fetch a comprehensive investor profile by permalink/slug. Makes two API calls: one to retrieve investor-specific data… |
-| [`crunchbase/organization-profile`](../models/crunchbase/organization-profile.md) | 0.02 / call | async | Fetch a single organization's full profile by its slug (permalink). Returns the organization's properties including… |
-| [`crunchbase/search-investors`](../models/crunchbase/search-investors.md) | 0.02 / call | async | Full-text search over Crunchbase investors. Returns results with investor details including number of investments,… |
-| [`crunchbase/search-organizations`](../models/crunchbase/search-organizations.md) | 0.02 / call | async | Full-text search over Crunchbase organizations. Returns results with organization details including categories,… |
-| [`dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live`](../models/dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live.md) | ~0.0102 | sync | Estimated search volume of keywords inside AI tools such as ChatGPT and AI Overviews. |
-| [`dataforseo/v3/ai_optimization/chat_gpt/llm_responses/live`](../models/dataforseo/v3/ai_optimization/chat_gpt/llm_responses/live.md) | ~0.000724 | sync | Ask ChatGPT a prompt and get its answer with token usage, for AI visibility checks. |
-| [`dataforseo/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced`](../models/dataforseo/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced.md) | 0.004 / call | sync | Get ChatGPT's answer to a query as a signed-out user would see it. ChatGPT (chatgpt.com) response for a keyword,… |
-| [`dataforseo/v3/ai_optimization/claude/llm_responses/live`](../models/dataforseo/v3/ai_optimization/claude/llm_responses/live.md) | ~0.00162 | sync | Ask Claude a prompt and get its answer with token usage, for AI visibility checks. |
-| [`dataforseo/v3/ai_optimization/gemini/llm_responses/live`](../models/dataforseo/v3/ai_optimization/gemini/llm_responses/live.md) | ~0.001105 | sync | Ask Gemini a prompt and get its answer with token usage, for AI visibility checks. |
-| [`dataforseo/v3/ai_optimization/gemini/llm_scraper/live/advanced`](../models/dataforseo/v3/ai_optimization/gemini/llm_scraper/live/advanced.md) | 0.004 / call | sync | Get Gemini's answer to a query as a signed-out user would see it. Gemini (gemini.google.com) response for a keyword,… |
-| [`dataforseo/v3/ai_optimization/llm_mentions/historical/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/historical/live.md) | ~0.101 | sync | Monthly mention counts and AI search volume for a domain or keyword since August 2025. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/multi_target_metrics/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/multi_target_metrics/live.md) | ~0.102 | sync | Mention metrics for 2 to 10 domains or keywords side by side, for share-of-voice comparisons in AI answers. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/search_mentions/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/search_mentions/live.md) | ~0.105 | sync | AI answers (Google AI Overviews, ChatGPT) that mention a domain or keyword, with the question, answer and sources. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/target_metrics/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/target_metrics/live.md) | ~0.101 | sync | Mention counts and AI search volume for a domain or keyword in AI answers, with breakdowns by platform, location and… |
-| [`dataforseo/v3/ai_optimization/llm_mentions/target_metrics_lite/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/target_metrics_lite/live.md) | ~0.102 | sync | Headline mention counts and AI search volume for a domain or keyword in AI answers. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/timeseries_delta/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/timeseries_delta/live.md) | ~0.104 | sync | Change in mention count and AI search volume for a domain or keyword between periods. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/timeseries_new_lost/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/timeseries_new_lost/live.md) | ~0.104 | sync | New and lost mentions of a domain or keyword in AI answers per period. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brand_categories/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brand_categories/live.md) | ~0.105 | sync | The brand categories most often mentioned in AI answers that match a keyword or domain, with mention counts and AI… |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brand_categories_lite/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brand_categories_lite/live.md) | ~0.105 | sync | The brand categories most often mentioned in AI answers that match a keyword or domain, with counts only. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands/live.md) | ~0.105 | sync | The brands most often mentioned in AI answers that match a keyword or domain, with mention counts and AI search volume. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands_lite/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands_lite/live.md) | ~0.105 | sync | The brands most often mentioned in AI answers that match a keyword or domain, with counts only. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains/live.md) | ~0.105 | sync | The domains most often mentioned in AI answers that match a keyword or domain, with mention counts and AI search volume. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains_lite/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_domains_lite/live.md) | ~0.105 | sync | The domains most often mentioned in AI answers that match a keyword or domain, with counts only. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages/live.md) | ~0.105 | sync | The pages most often mentioned in AI answers that match a keyword or domain, with mention counts and AI search volume. |
-| [`dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages_lite/live`](../models/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_pages_lite/live.md) | ~0.105 | sync | The pages most often mentioned in AI answers that match a keyword or domain, with counts only. |
-| [`dataforseo/v3/ai_optimization/perplexity/llm_responses/live`](../models/dataforseo/v3/ai_optimization/perplexity/llm_responses/live.md) | ~0.005824 | sync | Ask Perplexity a prompt and get its answer with token usage, for AI visibility checks. |
-| [`dataforseo/v3/app_data/apple/app_listings/search/live`](../models/dataforseo/v3/app_data/apple/app_listings/search/live.md) | ~0.11 | sync | Search the Apple App Store catalog by app title or description and get ratings, review counts and prices for each match. |
-| [`dataforseo/v3/app_data/google/app_listings/search/live`](../models/dataforseo/v3/app_data/google/app_listings/search/live.md) | ~0.11 | sync | Search the Google Play catalog by app title or description and get ratings, review counts, installs and prices for… |
-| [`dataforseo/v3/backlinks/anchors/live`](../models/dataforseo/v3/backlinks/anchors/live.md) | ~0.02418 | sync | Returns anchor text distribution metrics for backlinks pointing to a target website or page. Helps SEO professionals… |
-| [`dataforseo/v3/backlinks/backlinks/live`](../models/dataforseo/v3/backlinks/backlinks/live.md) | ~0.02418 | sync | Returns a list of external backlinks pointing to a specified target domain or webpage. Helps SEO teams audit incoming… |
-| [`dataforseo/v3/backlinks/bulk_backlinks/live`](../models/dataforseo/v3/backlinks/bulk_backlinks/live.md) | ~0.024072 | sync | Backlink counts for up to 1,000 domains, subdomains or pages in one request. |
-| [`dataforseo/v3/backlinks/bulk_new_lost_backlinks/live`](../models/dataforseo/v3/backlinks/bulk_new_lost_backlinks/live.md) | ~0.024072 | sync | New and lost backlink counts since a date for up to 1,000 targets. |
-| [`dataforseo/v3/backlinks/bulk_new_lost_referring_domains/live`](../models/dataforseo/v3/backlinks/bulk_new_lost_referring_domains/live.md) | ~0.024072 | sync | New and lost referring domain counts since a date for up to 1,000 targets. |
-| [`dataforseo/v3/backlinks/bulk_pages_summary/live`](../models/dataforseo/v3/backlinks/bulk_pages_summary/live.md) | ~0.024072 | sync | Backlink summary metrics (backlinks, referring domains, rank, spam score) for up to 1,000 pages, domains or subdomains. |
-| [`dataforseo/v3/backlinks/bulk_ranks/live`](../models/dataforseo/v3/backlinks/bulk_ranks/live.md) | ~0.024072 | sync | Returns rank metrics for multiple domains or pages in bulk. Evaluates backlink authority and score indicators across a… |
-| [`dataforseo/v3/backlinks/bulk_referring_domains/live`](../models/dataforseo/v3/backlinks/bulk_referring_domains/live.md) | ~0.024072 | sync | Referring domain counts for up to 1,000 domains, subdomains or pages in one request. |
-| [`dataforseo/v3/backlinks/bulk_spam_score/live`](../models/dataforseo/v3/backlinks/bulk_spam_score/live.md) | ~0.024072 | sync | Backlink spam scores for up to 1,000 domains, subdomains or pages. |
 
-Page 3 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)
+Page 3 of 25 · [All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)

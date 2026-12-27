@@ -1,0 +1,59 @@
+{
+  "name": "xing/profile",
+  "display_name": "XING Profile and Job Details",
+  "type": "api",
+  "vendor": "XING",
+  "vendor_slug": "xing",
+  "description": "Retrieve profile information or job posting details from XING using a target page link.",
+  "tags": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "xing",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/xing/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.xing.com/profile/Lars_Hinrichs",
+        "description": "Specifies the target XING URL. The job_detail action requires a /jobs/ link, while the profile action requires a /profile/ link; these object types cannot be used interchangeably."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# XING Profile and Job Details API\n\nThis endpoint extracts structured data from a specified XING profile or job page. It requires a direct URL pointing to either a /profile/ or /jobs/ path. For user profiles, it returns personal background, employment history, spoken languages, and listed skills.\n\n## Use cases\n\n- Extract candidate employment history and language proficiencies for recruiting workflows.\n- Verify professional titles and current employers for business intelligence research.\n- Enrich contact records with location details and listed professional skills.\n- Analyze career progressions across past roles and organizations.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/xing/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.xing.com/profile/Lars_Hinrichs\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Specifies the target XING URL. The job_detail action requires a /jobs/ link, while the profile action requires a /profile/ link; these object types cannot be used interchangeably. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"xing\",\n  \"results\": {\n    \"avatar_url\": \"https://profile-images.xing.com/images/8e9591eb8417c8a8f259270b0aa2dfb0-2/lars-hinrichs.1024x1024.jpg\",\n    \"city\": \"Hamburg\",\n    \"country\": \"Germany\",\n    \"current_company\": \"Deutsche Telekom AG\",\n    \"current_title\": \"Member of the Supersisory Board\",\n    \"headline\": \"Member of the Supersisory Board\",\n    \"interests\": [\n      \"Yoga\"\n    ],\n    \"is_premium\": true,\n    \"languages\": [\n      {\n        \"level\": \"First Language\",\n        \"name\": \"German\"\n      }\n    ],\n    \"location\": \"Hamburg, Germany\",\n    \"name\": \"Lars Hinrichs\",\n    \"platform\": \"xing\",\n    \"skills\": [\n      \"new finance product - for geeks only\"\n    ],\n    \"timeline\": [\n      {\n        \"organization\": \"Deutsche Telekom AG\",\n        \"period\": \"Current 13 years and 3 months, since Oct 2013\",\n        \"title\": \"Member of the Supersisory Board\"\n      }\n    ],\n    \"url\": \"https://www.xing.com/profile/Lars_Hinrichs\",\n    \"username\": \"Lars_Hinrichs\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.name` | The full name of the user. |\n| `results.headline` | The primary professional headline displayed on the profile. |\n| `results.current_company` | The organization where the user currently works. |\n| `results.location` | The geographical city and country associated with the user. |\n| `results.is_premium` | Indicates whether the account has a premium membership tier. |\n| `results.skills[]` | A professional skill or competency listed on the profile. |\n| `results.languages[].name` | The name of a language spoken by the user. |\n| `results.languages[].level` | The proficiency rating reported for the language. |\n| `results.timeline[].organization` | The company or institution associated with a career history entry. |\n| `results.timeline[].period` | The duration and start timeframe for a specific role. |\n\n## Notes\n\n- The url parameter must point to a specific XING /profile/ or /jobs/ link.\n- Profile and job URLs are distinct object types and cannot be used interchangeably.\n- Career history items list both current and past roles alongside reported duration strings.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/xing/profile",
+  "created_at": "2026-12-27T08:19:22.507Z"
+}

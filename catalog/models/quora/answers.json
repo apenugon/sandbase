@@ -1,0 +1,90 @@
+{
+  "name": "quora/answers",
+  "display_name": "Quora Answer Search",
+  "type": "api",
+  "vendor": "Quora",
+  "vendor_slug": "quora",
+  "description": "Search Quora answers matching specific keywords. Returns answer text, author profiles, question links, and engagement counts.",
+  "tags": [
+    "api",
+    "quora",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "quora",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/quora/answers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 200 (default 20). Billed per block of 20 rows."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "programming",
+        "description": "Specifies search keywords across Quora search actions including questions, answers, posts, profiles, and topics. It performs keyword search across those entity types and does not fetch single objects by direct URL."
+      },
+      "date_range": {
+        "type": "string",
+        "description": "Filters results by publishing window across Quora actions. Supported values are all_time_broadest_discovery, past_hour_very_recent_results, past_day_last_24_hours, past_week_last_7_days, past_month_last_30_days, and past_year_last_12_months. Right now windows shorter than a year, and any window on questions, can't be fetched: the call returns an error at once and isn't charged, so call again without it. Setting this parameter overrides any legacy time_filter values."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084 * Math.ceil(Math.min(200.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.002084
+      },
+      {
+        "params": {
+          "limit": 200
+        },
+        "usd": 0.02084
+      }
+    ]
+  },
+  "readme": "# Quora Answer Search API\n\nSearch for user answers across Quora using keyword queries. Each result provides the answer text, author credentials, upvote and view counts, and references to the parent question. Requests require a search keyword and accept optional page limits and date filters.\n\n## Use cases\n\n- Analyze community opinions and detailed feedback on specific industry topics.\n- Track engagement metrics like views and upvotes for top answers across target subjects.\n- Collect expert credentials and author profiles contributing to specialized fields.\n- Aggregate common explanations and technical tutorials shared for software tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/quora/answers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"programming\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Specifies search keywords across Quora search actions including questions, answers, posts, profiles, and topics. It performs keyword search across those entity types and does not fetch single objects by direct URL. |\n| `date_range` | string | No | Filters results by publishing window across Quora actions. Supported values are all_time_broadest_discovery, past_hour_very_recent_results, past_day_last_24_hours, past_week_last_7_days, past_month_last_30_days, and past_year_last_12_months. Right now windows shorter than a year, and any window on questions, can't be fetched: the call returns an error at once and isn't charged, so call again without it. Setting this parameter overrides any legacy time_filter values. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call, however many rows it holds. A token is valid for 24 hours; the last page has no next_page_token. |\n| `limit` | integer | No | Rows to return, 1 to 200 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"answers\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.8X7wM-7kXEzHbdeOF6H87ORT9vin-ENF9dCmSHrP17PTAHz1rNkE9XgMT1GrDSDVr_nID0box0ZYY-uEAeEgVGpSHr7ykWlur2gvaWO-MweO0qxWjqCGDgFYo9lD0lFyO8FiqFvW5Jru96feyQ69_IRh_...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"quora\",\n  \"results\": [\n    {\n      \"author_credential\": \"Data Scientist (2019-present)\",\n      \"author_name\": \"Ajay Halthor\",\n      \"author_url\": \"https://www.quora.com/profile/Ajay-Halthor\",\n      \"comment_count\": 5,\n      \"platform\": \"quora\",\n      \"posted_at\": \"2016-07-23T17:43:24.916000+00:00\",\n      \"question_id\": \"1008380\",\n      \"question_url\": \"https://www.quora.com/What-is-coding\",\n      \"share_count\": 0,\n      \"text\": \"Though coding and programming are sometimes used interchangeably, there actually is a giant disparity between the two!\\nProgramming is more along the lines of...\",\n      \"title\": \"What is coding?\",\n      \"type\": \"answer\",\n      \"upvote_count\": 34,\n      \"url\": \"https://www.quora.com/What-is-coding/answer/Ajay-Halthor\",\n      \"view_count\": 6141\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].title` | The title of the question associated with the answer. |\n| `results[].text` | The text body of the answer. |\n| `results[].author_name` | The full name of the user who provided the answer. |\n| `results[].author_credential` | The professional role or background snippet listed on the author's profile. |\n| `results[].posted_at` | The timestamp indicating when the answer appeared on the site. |\n| `results[].upvote_count` | The total number of upvotes the answer received. |\n| `results[].view_count` | The total number of views recorded on the answer. |\n| `results[].url` | The direct web address of the answer. |\n| `next_page_token` | The token string passed into subsequent requests to fetch the next page of results. |\n\n## Notes\n\n- Pass the next_page_token value into subsequent calls with unchanged parameters to paginate through result lists.\n- The limit parameter accepts integer values from 1 to 200, defaulting to 20.\n- Date filter windows shorter than one year cause errors and must be omitted or broadened.\n\n## Pricing\n\n$0.002084 per block of 20 rows: the default 20 rows cost $0.002084, up to 200 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/quora/answers",
+  "created_at": "2026-12-27T08:06:06.053Z"
+}

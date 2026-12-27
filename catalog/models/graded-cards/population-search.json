@@ -1,0 +1,82 @@
+{
+  "name": "graded-cards/population-search",
+  "display_name": "Graded Cards Population Search",
+  "type": "api",
+  "vendor": "Graded Cards",
+  "vendor_slug": "graded-cards",
+  "description": "Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem mint counts.",
+  "tags": [
+    "api",
+    "graded-cards",
+    "collectibles"
+  ],
+  "capabilities": [
+    "api",
+    "graded-cards",
+    "collectibles"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/graded-cards/population-search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "query"
+    ],
+    "properties": {
+      "page": {
+        "type": "integer",
+        "default": 1,
+        "maximum": 5,
+        "minimum": 1,
+        "description": "1-based results page of 10 cards, up to 5 pages. Each page is billed as one request."
+      },
+      "query": {
+        "type": "string",
+        "example": "1999 Pokemon Base Charizard",
+        "description": "Free text describing the card: year, set, player or character, card number and parallel, e.g. \"2018 Topps Chrome Change Shohei Ohtani Refractor\"."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.00225
+  },
+  "readme": "# Graded Cards Population Search API\n\nThis endpoint queries graded card records using free-text search terms such as player name, set, year, and parallel. It returns matching card entries with aggregate population totals, gem mint quantities, gem rates, and unique card IDs. These card IDs can then serve as inputs for detailed grade breakdown queries.\n\n## Use cases\n\n- Locate specific trading card IDs by searching player names, sets, and card numbers.\n- Compare total graded volume and gem mint rates across different card parallels.\n- Identify which grading companies have evaluated copies of a specific card.\n- Retrieve preview images and card metadata for inventory cataloging tools.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/graded-cards/population-search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"query\": \"1999 Pokemon Base Charizard\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `query` | string | Yes | Free text describing the card: year, set, player or character, card number and parallel, e.g. \"2018 Topps Chrome Change Shohei Ohtani Refractor\". |\n| `page` | integer | No | 1-based results page of 10 cards, up to 5 pages. Each page is billed as one request. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"hasMore\": true,\n    \"items\": [\n      {\n        \"cardId\": \"ffb8699bb7f435eff4e9761f8e29358e351d777e\",\n        \"cardNumber\": \"4\",\n        \"category\": \"tcg-cards\",\n        \"description\": \"1999 Pokemon Game Charizard-Holo Base 4\",\n        \"gemRatePercent\": 0.75,\n        \"gems\": 1044,\n        \"graders\": [\n          \"psa\"\n        ],\n        \"image\": \"https://images.gemrate.com/i/ipPkFoUPlcAvDbRMrmypQHiAJjqEDPxF5zNvGqtBP_nH4skmiP4V760WFi3nUDPFG8KYK5x9Z5f1RKA3DnNUK0bOHSrkxB50Cw\",\n        \"name\": \"Charizard-Holo\",\n        \"parallel\": \"Base\",\n        \"set\": \"Pokemon Game\",\n        \"totalPopulation\": 138512,\n        \"year\": 1999\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Indicates whether the search returned any matching records. |\n| `data.hasMore` | Indicates if additional pages of results are available. |\n| `data.items[].cardId` | Unique identifier for the card variant. |\n| `data.items[].description` | Full descriptive title of the card variant including year, set, name, and number. |\n| `data.items[].gemRatePercent` | Percentage of graded copies that received a gem mint grade. |\n| `data.items[].gems` | Total count of copies that received a gem mint grade. |\n| `data.items[].graders[]` | Grading companies included in the card's recorded population data. |\n| `data.items[].totalPopulation` | Total count of submitted copies graded across all recorded grading companies. |\n| `data.items[].year` | Release year of the card set. |\n\n## Notes\n\n- The query string accepts combinations of year, set, player or character name, card number, and parallel.\n- Results paginate in increments of 10 items, with page numbers supported from 1 to 5.\n- The cardId value can be passed to population detail endpoints to inspect counts for individual numeric grades.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.00225 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/graded-cards/population-search",
+  "created_at": "2026-12-27T04:30:47.454Z"
+}

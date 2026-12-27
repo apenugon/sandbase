@@ -1,0 +1,79 @@
+{
+  "name": "tokopedia/shop-reviews",
+  "display_name": "Tokopedia Store Reviews",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "List customer reviews across all products sold by a Tokopedia store, with optional filters for ratings, topics, and media.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/shop-reviews"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop"
+    ],
+    "properties": {
+      "shop": {
+        "type": "string",
+        "example": "ky-fast-indonesia",
+        "description": "A store domain such as ky-fast-indonesia (the shop_domain on rows), a store link, or the store number."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc."
+      },
+      "topic": {
+        "type": "string",
+        "description": "Keep reviews that mention one topic: quality, service, packaging, price, as_described, delivery."
+      },
+      "rating": {
+        "type": "integer",
+        "description": "Keep reviews with this many stars, a whole number from 1 to 5."
+      },
+      "has_media": {
+        "type": "string",
+        "description": "true keeps reviews with photos or videos."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.006478)",
+    "formula_variables": [],
+    "reference_price": 0.006478,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.006478
+      }
+    ]
+  },
+  "readme": "# Tokopedia Store Reviews API\n\nThis endpoint retrieves customer reviews and ratings across an entire Tokopedia shop catalog. It requires a shop domain, store URL, or shop ID, returning 20 reviews per page sorted by newest first by default. Results include review text, star ratings, reviewer handles, attached media, and the specific product and variant reviewed.\n\n## Use cases\n\n- Monitor buyer sentiment and recurring feedback across a merchant's entire inventory.\n- Inspect customer-uploaded images and videos for product quality audits.\n- Track low-score reviews and seller responses to evaluate customer service performance.\n- Analyze common review topics such as delivery speed, packaging, and item accuracy.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/shop-reviews\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop\": \"ky-fast-indonesia\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop` | string | Yes | A store domain such as ky-fast-indonesia (the shop_domain on rows), a store link, or the store number. |\n| `has_media` | string | No | true keeps reviews with photos or videos. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `rating` | integer | No | Keep reviews with this many stars, a whole number from 1 to 5. |\n| `sort` | string | No | Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc. |\n| `topic` | string | No | Keep reviews that mention one topic: quality, service, packaging, price, as_described, delivery. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_reviews\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.FR-sqVp7fySVlyl_zu58YKG3l88QXiRULtEPbYDeruxX4mqxsI2w3kogdXTcVuzBPjesV07WzOK-_9wDyyhLUa-fljFWzCa4y7FzHRWn8Ya5UGeqyPSLnZWlTBWkah72X5XT4LLhb-ypWJPdjrNuBSJiq...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"author_avatar_url\": \"https://images.tokopedia.net/img/cache/100-square/default_v3-usrnophoto.png\",\n      \"author_name\": \"K***f\",\n      \"collected_at\": \"2026-12-27T08:45:57+00:00\",\n      \"id\": \"2470377698\",\n      \"image_urls\": [\n        \"https://p19-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/1a670e7160b14cc5a576845cc132a538~tplv-aphluv4xwc-resize-jpeg:600:0.jpeg?lk3s=fddc9f...\"\n      ],\n      \"is_anonymous\": true,\n      \"like_count\": 0,\n      \"platform\": \"tokopedia\",\n      \"posted_at_label\": \"Hari ini\",\n      \"product_id\": \"100520058532\",\n      \"product_image_url\": \"https://images.tokopedia.net/img/cache/200-square/aphluv/1997/1/1/57eb485662474a34b7b05f1028fb16f3~.jpeg\",\n      \"product_title\": \"KY X55 Earphone Tidur Suara Stereo Level HiFi, Tahan Air iPX5, Mikrofon Internal, ENC Noise Reduction Layar Digital Cerdas Kontrol Sentuh untuk iPhone dan An...\",\n      \"product_url\": \"https://www.tokopedia.com/ky-fast-indonesia/ky-x55-earphone-tidur-suara-stereo-level-hifi-tahan-air-ipx5-mikrofon-internal-enc-noise-reduction-layar-digital-...\",\n      \"rank\": 1,\n      \"rating_score\": 5,\n      \"shop_id\": \"7496156860489960224\",\n      \"text\": \"Bagus, berfungsi dengan baik n dapat harga disct.. thank seller..\",\n      \"total_reviews\": 10000,\n      \"variant_label\": \"Hitam\",\n      \"video_urls\": []\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique identifier of the review. |\n| `results[].rating_score` | Rating score out of 5 stars given by the customer. |\n| `results[].text` | Review text submitted by the buyer. |\n| `results[].product_id` | Identifier of the reviewed product. |\n| `results[].product_title` | Title of the product associated with the review. |\n| `results[].variant_label` | Specific variation or option chosen by the buyer, such as color or size. |\n| `results[].image_urls[]` | Web address of a photo uploaded with the review. |\n| `results[].posted_at_label` | Time label indicating when the review was posted as formatted by the platform. |\n| `results[].total_reviews` | Total count of reviews matching the selected filters, reporting 10000 when 10,000 or more exist. |\n| `next_page_token` | Token used to retrieve the next page of results. |\n\n## Notes\n\n- The shop parameter accepts a store domain, a full store URL, or a numeric store ID.\n- To retrieve subsequent pages, supply next_page_token into page_token while keeping all other parameters identical, up to a maximum of 100 pages.\n- Each call returns up to 20 reviews per page; the final page returns no next_page_token.\n\n## Pricing\n\n$0.006478 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/shop-reviews",
+  "created_at": "2026-12-27T08:12:12.288Z"
+}

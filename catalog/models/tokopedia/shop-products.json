@@ -1,0 +1,75 @@
+{
+  "name": "tokopedia/shop-products",
+  "display_name": "Tokopedia Store Products",
+  "type": "api",
+  "vendor": "Tokopedia",
+  "vendor_slug": "tokopedia",
+  "description": "List products on sale from a Tokopedia merchant store with pricing, ratings, and platform sales counts. Filter by keyword or shelf identifier and order by criteria such as newest or best seller.",
+  "tags": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "tokopedia",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/tokopedia/shop-products"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "shop"
+    ],
+    "properties": {
+      "shop": {
+        "type": "string",
+        "example": "ky-fast-indonesia",
+        "description": "A store domain such as ky-fast-indonesia (the shop_domain on rows), a store link, or the store number."
+      },
+      "sort": {
+        "type": "string",
+        "description": "Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc."
+      },
+      "keyword": {
+        "type": "string",
+        "description": "Search words such as kopi bubuk, up to 100 characters. In shop_products it searches inside the store; in categories it filters by name. In shop_search it searches store names."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token."
+      },
+      "showcase_id": {
+        "type": "string",
+        "description": "Keep one shelf of the store: a numeric id from shop_showcases."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.013188)",
+    "formula_variables": [],
+    "reference_price": 0.013188,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.013188
+      }
+    ]
+  },
+  "readme": "# Tokopedia Store Products API\n\nThis endpoint retrieves product listings from a specified Tokopedia store. It requires a store identifier, URL, or store domain, with optional parameters for keywords, showcase shelves, and sort orders. Results return 20 items per page along with a pagination token.\n\n## Use cases\n\n- Monitor inventory and product assortment for specific Tokopedia merchants.\n- Track price fluctuations across an entire store catalog.\n- Extract item listings categorized under a specific store shelf or showcase.\n- Analyze popular items using platform sales count labels and rating scores.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/tokopedia/shop-products\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"shop\": \"ky-fast-indonesia\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `shop` | string | Yes | A store domain such as ky-fast-indonesia (the shop_domain on rows), a store link, or the store number. |\n| `keyword` | string | No | Search words such as kopi bubuk, up to 100 characters. In shop_products it searches inside the store; in categories it filters by name. In shop_search it searches store names. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call; the last page has no next_page_token. |\n| `showcase_id` | string | No | Keep one shelf of the store: a numeric id from shop_showcases. |\n| `sort` | string | No | Order. search, category_products and shop_products: default, best_seller, most_reviewed, price_asc, price_desc, newest; in shop_products, default is the store's own order. reviews: helpful (default), newest, rating_desc, rating_asc. shop_reviews: newest (default), helpful, rating_desc, rating_asc. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"shop_products\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.OgWT_KFCTS_ZeQU0aGF2dZo3E8c-o2JH76_xctW3ELcMMGtqZK1E2vYrR7gtTcQ1uiLW9p60RJ-pjks7oXMQfXT2ViBEU6lNu-aSNtNDXthRZHjV2f8Swk5_HFNXO2_2z8z_us1R8TXzeBYbFIybp0X66...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"tokopedia\",\n  \"results\": [\n    {\n      \"badges\": [\n        \"Bisa COD\"\n      ],\n      \"collected_at\": \"2026-12-27T08:45:44+00:00\",\n      \"currency\": \"IDR\",\n      \"id\": \"103221790754\",\n      \"image_url\": \"https://p16-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/036750ad5a074524b6658dd28b67c55c~tplv-aphluv4xwc-origin-jpeg.jpeg?lk3s=7a10017b&x-e...\",\n      \"is_in_stock\": true,\n      \"location\": \"Kab. Tangerang\",\n      \"platform\": \"tokopedia\",\n      \"price\": 119000,\n      \"product_key\": \"ky-x19-earphone-tidur-g89-kacamata-headset-nirkabel-suara-stereo-level-hifi-kacamata-hitam-cerdas-ai-headphone-hubungkan-kacamata-untuk-iphone-dan-android-17...\",\n      \"rank\": 1,\n      \"rating_score\": 5,\n      \"sales_count_label\": \"100+ terjual\",\n      \"shop_domain\": \"ky-fast-indonesia\",\n      \"shop_id\": \"7496156860489960224\",\n      \"shop_name\": \"KY FAST INDONESIA\",\n      \"shop_url\": \"https://www.tokopedia.com/ky-fast-indonesia\",\n      \"title\": \"[Steven Stenly Exclusive]  G89 Kacamata Headset Nirkabel + X19 Earphone Ringan Terbaru, Suara Stereo Level HiFi, Kacamata Hitam Cerdas AI Headphone Hubungkan...\",\n      \"total_count\": 47,\n      \"url\": \"https://www.tokopedia.com/ky-fast-indonesia/ky-x19-earphone-tidur-g89-kacamata-headset-nirkabel-suara-stereo-level-hifi-kacamata-hitam-cerdas-ai-headphone-hu...\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique product identifier. |\n| `results[].title` | Title of the product listing. |\n| `results[].price` | Current listing price in Indonesian Rupiah (IDR). |\n| `results[].rating_score` | Average user rating score for the item. |\n| `results[].sales_count_label` | Sales volume display text shown on Tokopedia, such as 100+ terjual. |\n| `results[].shop_domain` | Store domain slug assigned to the seller. |\n| `results[].total_count` | Total count of items matching the query within the store. |\n| `next_page_token` | Token to fetch the subsequent page of results. |\n\n## Notes\n\n- The shop parameter accepts a store domain slug, full store link, or numeric store ID.\n- Pass next_page_token into page_token with all other parameters identical to fetch up to 100 pages.\n- Sorting options include default, best_seller, most_reviewed, price_asc, price_desc, and newest.\n- The keyword parameter searches item names within the designated store up to 100 characters.\n\n## Pricing\n\n$0.013188 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/tokopedia/shop-products",
+  "created_at": "2026-12-27T08:12:07.354Z"
+}

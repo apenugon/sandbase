@@ -1,0 +1,75 @@
+{
+  "name": "snapchat/spotlight",
+  "display_name": "Snapchat Spotlight Video Details",
+  "type": "api",
+  "vendor": "Snapchat",
+  "vendor_slug": "snapchat",
+  "description": "Get metadata, engagement statistics, and media links for a public Snapchat Spotlight post using its URL or video identifier.",
+  "tags": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "snapchat",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/snapchat/spotlight"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA",
+        "description": "Snapchat Spotlight URL, e.g. https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<user>/spotlight/<id>. The bare Spotlight id also works."
+      }
+    },
+    "additionalProperties": false
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "description": "Normalized result for this request."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 0.0012
+  },
+  "readme": "# Snapchat Spotlight Video Details API\n\nThis endpoint retrieves information for public Snapchat Spotlight videos. It returns engagement counts, creator details, post timestamps, video dimensions, thumbnails, and direct video URLs. Queries require a full Spotlight URL or a bare Spotlight post ID.\n\n## Use cases\n\n- Track view, like, and share metrics across public Spotlight clips.\n- Extract direct video and thumbnail links for media archival.\n- Monitor sports and creator highlights across public Snapchat accounts.\n- Analyze video caption text and hashtags for social trend research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/snapchat/spotlight\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Snapchat Spotlight URL, e.g. https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<user>/spotlight/<id>. The bare Spotlight id also works. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"data\": {\n    \"items\": [\n      {\n        \"author\": \"nba\",\n        \"authorName\": \"NBA\",\n        \"authorUrl\": \"https://www.snapchat.com/@nba\",\n        \"comments\": 0,\n        \"createdUtc\": 1797915023,\n        \"description\": \"In a stunning display of court vision, Nikola Jokić delivers a perfect no-look pass to Jalen Hurts for a dunk. This highlight captures the magic of elite bas...\",\n        \"durationMs\": 8000,\n        \"height\": 960,\n        \"id\": \"W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA\",\n        \"image\": \"https://cf-st.sc-cdn.net/d/QJDUhrXpSQE1vQhmvomCI.256.IRZXSOY?mo=GlAaCzIBBEgCUC5gAWgNUKABWhBEZkxhcmdlVGh1bWJuYWlsogEUCIACIg8KAmgNEgAqB0lSWlhTT1miARQImgoiDwoCa...\",\n        \"likes\": 219,\n        \"shares\": 3,\n        \"title\": \"He makes it look so easy 👏🔥 #NBA\",\n        \"url\": \"https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYY3VxcnZ3eGVsAaKcFpVUAaKcFho4AAAAAA\",\n        \"videoUrl\": \"https://cf-st.sc-cdn.net/d/QJDUhrXpSQE1vQhmvomCI.27.IRZXSOY?mo=GmQaCzIBBEgCUC5gAWgNUKIBWhBTcG90bGlnaHRTaGFyaW5nogE7CBsSJgokCMrKWyABMJwEOMAHQAFKDwoKmAFbX1tMVl...\",\n        \"views\": 9622,\n        \"width\": 540\n      }\n    ]\n  },\n  \"found\": true\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `found` | Boolean indicating whether the requested video was located. |\n| `data.items[].id` | Unique identifier for the Spotlight video. |\n| `data.items[].author` | Snapchat username of the video creator. |\n| `data.items[].title` | Headline or caption text assigned to the video. |\n| `data.items[].views` | Total view count for the video. |\n| `data.items[].likes` | Total like count for the video. |\n| `data.items[].durationMs` | Total playback duration in milliseconds. |\n| `data.items[].createdUtc` | Upload timestamp expressed in UTC seconds. |\n| `data.items[].image` | URL pointing to the preview thumbnail image. |\n| `data.items[].videoUrl` | Direct URL for streaming or downloading the video file. |\n\n## Notes\n\n- The url parameter accepts full Spotlight URLs with or without creator usernames, as well as bare Spotlight ID strings.\n- The found field indicates whether the video exists and is publicly accessible.\n- Video and thumbnail links point directly to public content delivery network URLs.\n\n## Pricing\n\nBilled at the data source's reported cost for the call, at most $0.0012 per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/snapchat/spotlight",
+  "created_at": "2026-12-27T04:34:42.333Z"
+}

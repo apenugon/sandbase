@@ -1,0 +1,63 @@
+{
+  "name": "maoyan/cinema-detail",
+  "display_name": "Maoyan Cinema Showtimes and Prices",
+  "type": "api",
+  "vendor": "Maoyan",
+  "vendor_slug": "maoyan",
+  "description": "Look up showtimes, ticket rates, movie schedules, and snack deals for a specified Maoyan cinema.",
+  "tags": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "maoyan",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/maoyan/cinema-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "cinema_id"
+    ],
+    "properties": {
+      "movie_id": {
+        "type": "string",
+        "description": "Optional: keep only this film's showtimes, as a film ID or link in the same forms as on movie_detail; movies is empty when the cinema is not showing it."
+      },
+      "cinema_id": {
+        "type": "string",
+        "example": "26171",
+        "description": "A Maoyan cinema ID (the id on cinemas and movie_cinemas rows, such as 26171) or a cinema link such as https://m.maoyan.com/shows/26171 or https://www.maoyan.com/cinema/26171. Other forms are rejected before any charge; a cinema Maoyan does not have returns an empty result."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.025001)",
+    "formula_variables": [],
+    "reference_price": 0.025001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.025001
+      }
+    ]
+  },
+  "readme": "# Maoyan Cinema Showtimes and Prices API\n\nReturns comprehensive details for a specific theater on Maoyan, including its address, geographic coordinates, and contact numbers. It lists every scheduled movie with hall names, languages, and pricing tiers such as standard, original, and member rates. You can supply a cinema identifier or direct link, with an optional filter for a specific film.\n\n## Use cases\n\n- Compare ticket rates and member discounts across showtimes at a designated theater.\n- Verify hall specifications, formats, and start times for specific movie screenings.\n- Retrieve cinema contact numbers, physical addresses, and map coordinates for venue listings.\n- Check available concession packages and snack combos sold at the cinema.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/maoyan/cinema-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"cinema_id\": \"26171\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `cinema_id` | string | Yes | A Maoyan cinema ID (the id on cinemas and movie_cinemas rows, such as 26171) or a cinema link such as https://m.maoyan.com/shows/26171 or https://www.maoyan.com/cinema/26171. Other forms are rejected before any charge; a cinema Maoyan does not have returns an empty result. |\n| `movie_id` | string | No | Optional: keep only this film's showtimes, as a film ID or link in the same forms as on movie_detail; movies is empty when the cinema is not showing it. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"cinema_detail\",\n  \"platform\": \"maoyan\",\n  \"results\": {\n    \"address\": \"新津区五津镇泰晖城市之星2幢2层202室\",\n    \"collected_at\": \"2026-12-27T08:41:13+00:00\",\n    \"id\": \"26171\",\n    \"is_on_sale\": true,\n    \"latitude\": 30.41,\n    \"longitude\": 103.81,\n    \"meituan_poi_id\": \"189470294\",\n    \"movie_count\": 17,\n    \"movies\": [\n      {\n        \"cover_url\": \"https://p0.pipi.cn/mediaplus/friday_image_fe/e429581425c14d25ced8185c7ed8d10d6fc0a.jpeg?imageMogr2/quality/80\",\n        \"description_label\": \"151分钟 | 动作 | 小罗伯特·唐尼\",\n        \"duration_sec\": 9060,\n        \"id\": \"1474442\",\n        \"show_count\": 63,\n        \"shows\": [\n          {\n            \"currency\": \"CNY\",\n            \"format_label\": \"2D\",\n            \"hall_name\": \"3楼成都银行厅巨幕（8周年庆特惠）\",\n            \"id\": \"202612270019661\",\n            \"is_next_day\": false,\n            \"is_on_sale\": true,\n            \"language\": \"原版\",\n            \"member_card_label\": \"影城卡\",\n            \"member_price\": 15.9,\n            \"original_price\": 19.9,\n            \"price\": 19.9,\n            \"price_status\": \"ok\",\n            \"price_suffix_label\": \"起\",\n            \"show_date\": \"2026-12-27\",\n            \"start_time_label\": \"16:50\",\n            \"starts_at\": \"2026-12-27T08:50:00+00:00\"\n          }\n        ],\n        \"title\": \"复仇者联盟5\",\n        \"wish_count\": 1493793\n      }\n    ],\n    \"name\": \"中影千幕影城（新津店）\",\n    \"phones\": [\n      \"028-82580967\"\n    ],\n    \"platform\": \"maoyan\",\n    \"show_count\": 117,\n    \"snack_deals\": [\n      {\n        \"currency\": \"CNY\",\n        \"id\": \"100172798\",\n        \"image_url\": \"https://img.meituan.net/maoyaneticketimage/d8e207f19995e73e4c1e5f1f322f412624148.jpg@750w_750h_2e\",\n        \"people_count\": 2,\n        \"price\": 30.8,\n        \"sales_count\": 2620,\n        \"sales_count_label\": \"已售2620\",\n        \"tag_label\": \"HOT\",\n        \"title\": \"中桶爆米花×1桶、中杯可口可乐×2杯\"\n      }\n    ],\n    \"url\": \"https://m.maoyan.com/shows/26171\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.address` | Physical street address of the cinema. |\n| `results.latitude` | Latitude coordinate of the cinema using China's GCJ-02 datum. |\n| `results.longitude` | Longitude coordinate of the cinema using China's GCJ-02 datum. |\n| `results.movies[].title` | Name of the film scheduled at the cinema. |\n| `results.movies[].shows[].hall_name` | Auditorium or theater room name hosting the screening. |\n| `results.movies[].shows[].starts_at` | Screening start timestamp formatted in UTC. |\n| `results.movies[].shows[].price` | Current baseline ticket price for the screening in CNY. |\n| `results.movies[].shows[].member_price` | Discounted ticket price available to theater cardholders. |\n| `results.snack_deals[].title` | Name and item breakdown of the concession package. |\n\n## Notes\n\n- The cinema_id parameter accepts either a raw numeric ID or a complete Maoyan cinema URL.\n- Passing movie_id limits the movies array to that specific film, returning an empty list if it is not screening.\n- If a cinema does not exist on Maoyan, the endpoint returns an empty result.\n- A screening with an unread rate displays price_status as unavailable and omits the numeric price value.\n\n## Pricing\n\n$0.025001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/maoyan/cinema-detail",
+  "created_at": "2026-12-27T08:11:37.774Z"
+}

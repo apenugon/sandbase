@@ -1,0 +1,71 @@
+{
+  "name": "odysee/comments",
+  "display_name": "Odysee Video Comments",
+  "type": "api",
+  "vendor": "Odysee",
+  "vendor_slug": "odysee",
+  "description": "List comments and thread replies for an Odysee video using its unique video identifier.",
+  "tags": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "odysee",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/odysee/comments"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video_id"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "newest (default), popular or controversial."
+      },
+      "video_id": {
+        "type": "string",
+        "example": "6d23b22a90da23498de75dfc583e5f920460019c",
+        "description": "The 40-character ID of the video, the id on search, category_videos or video results."
+      },
+      "parent_id": {
+        "type": "string",
+        "description": "Read the replies to one comment: its id. Left out, top-level comments are returned."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Odysee Video Comments API\n\nThis endpoint returns top-level comments or specific reply threads for an Odysee video. It requires a 40-character video ID and supports optional sorting and reply filtering. Results return in batches of 50 items per page.\n\n## Use cases\n\n- Analyze viewer sentiment and reactions on specific video uploads.\n- Monitor discussions and user feedback on Odysee content.\n- Extract structured comment threads for natural language processing models.\n- Track engagement metrics like reply counts and tip support on individual comments.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/odysee/comments\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"video_id\": \"6d23b22a90da23498de75dfc583e5f920460019c\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `video_id` | string | Yes | The 40-character ID of the video, the id on search, category_videos or video results. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page is one call, and the last page has no next_page_token. |\n| `parent_id` | string | No | Read the replies to one comment: its id. Left out, top-level comments are returned. |\n| `sort` | string | No | newest (default), popular or controversial. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"comments\",\n  \"count\": 50,\n  \"next_page_token\": \"pt1.ne1j9QkFItQLaFVrJvD84s6hTPH9jAI-h4L-nXQTa5bJIRqjqv6WM9JH-0BzGgAsibRC09QlihZIU_Y7ZZQMO1gb2WZOvxhcpKC-d_CC_w9IF1yFezWNYw6UrLPhm8hGUFZNarPhKnh20VNq00IQCOipk...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"odysee\",\n  \"results\": [\n    {\n      \"author_id\": \"0ae0b4873a1281c28a92779d0b37d83b32679d01\",\n      \"author_name\": \"@Im-not-an-elephant,-man...\",\n      \"author_url\": \"https://odysee.com/@Im-not-an-elephant,-man...:0ae0b4873a1281c28a92779d0b37d83b32679d01\",\n      \"id\": \"92ea8042bef2ef706cd112efd4b87e29c93f09a1ded1ef35e700168eab79db49\",\n      \"is_creator\": false,\n      \"is_pinned\": false,\n      \"platform\": \"odysee\",\n      \"posted_at\": \"2026-12-26T19:56:18+00:00\",\n      \"reply_count\": 0,\n      \"support_amount\": 0,\n      \"text\": \"off topic, as ever,  i heard RizLA are code for secret papers or documents that can get one to the Golden coast, \\nbut, that said? what i want to know is? wha...\",\n      \"total_count\": 292,\n      \"video_id\": \"6d23b22a90da23498de75dfc583e5f920460019c\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | The number of comment items included in the current page. |\n| `next_page_token` | The token used to retrieve the next page of comments. |\n| `pagination.has_more` | Indicates whether additional pages of comments are available. |\n| `results[].author_name` | The display handle or username of the comment author. |\n| `results[].id` | The unique identifier of the comment. |\n| `results[].posted_at` | The timestamp indicating when the comment was posted, formatted in ISO 8601. |\n| `results[].reply_count` | The total number of direct replies attached to the comment. |\n| `results[].support_amount` | The amount of support credits pledged with the comment. |\n| `results[].text` | The text content of the comment. |\n| `results[].total_count` | The total number of comments across the entire video. |\n\n## Notes\n\n- Each call returns up to 50 comments, sorted by newest first by default unless sort is specified as popular or controversial.\n- To read replies to a specific comment, set parent_id to that comment's id.\n- For pagination, provide the next_page_token string into the page_token parameter on the subsequent call while keeping other parameters identical.\n- The last page of comments does not contain a next_page_token.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/odysee/comments",
+  "created_at": "2026-12-27T08:27:34.298Z"
+}

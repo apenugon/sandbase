@@ -1,0 +1,67 @@
+{
+  "name": "juejin/search",
+  "display_name": "Juejin Article Search",
+  "type": "api",
+  "vendor": "Juejin",
+  "vendor_slug": "juejin",
+  "description": "Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance, latest, or popular.",
+  "tags": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "juejin",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/juejin/search"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "keyword"
+    ],
+    "properties": {
+      "sort": {
+        "type": "string",
+        "description": "Order of the articles: relevance (the default), latest (favors recent articles, not in strict date order) or popular."
+      },
+      "keyword": {
+        "type": "string",
+        "example": "前端性能优化",
+        "description": "Search words, up to 200 characters."
+      },
+      "page_token": {
+        "type": "string",
+        "description": "Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.024)",
+    "formula_variables": [],
+    "reference_price": 0.024,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.024
+      }
+    ]
+  },
+  "readme": "# Juejin Article Search API\n\nThis endpoint returns article listings from Juejin matching a text query, providing up to 20 results per page. Each entry includes metadata such as post title, excerpt, author details, view count, and social metrics. Requests require a keyword and accept optional parameters for sorting and pagination tokens.\n\n## Use cases\n\n- Track trending technical topics and tutorials across the Juejin developer community.\n- Monitor engagement benchmarks like bookmarks and views for specific programming terms.\n- Gather post links and IDs to fetch full contents using the article detail endpoint.\n- Analyze which author accounts produce top-ranked content for specific technologies.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/juejin/search\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keyword\": \"前端性能优化\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `keyword` | string | Yes | Search words, up to 200 characters. |\n| `page_token` | string | No | Page token. Leave it out for the first page, then pass back the previous response's next_page_token exactly as received, with the other parameters unchanged. Each page counts as one call; the last page has no next_page_token. |\n| `sort` | string | No | Order of the articles: relevance (the default), latest (favors recent articles, not in strict date order) or popular. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"search\",\n  \"count\": 20,\n  \"next_page_token\": \"pt1.BYWwNE-RlTmhsPB1EMM9Aq-k2K-6pHEYhS__ou5m3fr7kzTzafTWAhE2zsgZ6dhcHLCmoQlDvZX3vxlqVWSoKLfaeLwN1eZlvN8ABZ4pU2GE2iAobZMKqwZCMnF1RWcW2FXUUkl-lAZdA_kReVP7SvKuJ...\",\n  \"pagination\": {\n    \"has_more\": true,\n    \"page\": 1,\n    \"stop_reason\": null\n  },\n  \"platform\": \"juejin\",\n  \"results\": [\n    {\n      \"author_id\": \"413072100963847\",\n      \"author_name\": \"Cassie1492949236626\",\n      \"bookmark_count\": 149,\n      \"collected_at\": \"2026-12-27T08:40:41+00:00\",\n      \"comment_count\": 2,\n      \"excerpt\": \"在之前的开发中，经常会接触到前端性能优化的问题，这段时间看了一系列大佬的课程与博客，下面主要对前端性能优化进行一个总结。 用户首先在浏览器中输入一个url，浏览器中的核心代码会将url进行拆分解析。浏览器会将domain发送到dns服务器，dns服务器会根据domain查询对应…\",\n      \"id\": \"6844903639115366408\",\n      \"like_count\": 134,\n      \"platform\": \"juejin\",\n      \"posted_at\": \"2018-07-16T09:10:19+00:00\",\n      \"rank\": 1,\n      \"tags\": [\n        \"JavaScript\"\n      ],\n      \"title\": \"前端性能优化\",\n      \"url\": \"https://juejin.cn/post/6844903639115366408\",\n      \"view_count\": 8282\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].id` | Unique numeric identifier for the Juejin article. |\n| `results[].title` | Headline title of the article. |\n| `results[].url` | Direct URL link to the article on Juejin. |\n| `results[].rank` | Position index of the article within the search result set. |\n| `results[].posted_at` | Timestamp indicating when the article appeared on the platform. |\n| `results[].author_name` | Display name of the author. |\n| `results[].view_count` | Total count of views accumulated by the article. |\n| `results[].like_count` | Total count of likes received by the article. |\n| `results[].tags[]` | Topic categories and tags associated with the article. |\n| `next_page_token` | Pagination token required to retrieve the subsequent page of search results. |\n\n## Notes\n\n- Pass next_page_token back as page_token without altering other parameters to retrieve consecutive pages.\n- Duplicate articles can appear across page boundaries, so deduplication by id is recommended.\n- The latest sort option favors recent posts without strictly guaranteeing chronological order.\n- Queries with rare keywords may return loosely related articles rather than an empty result set.\n\n## Pricing\n\n$0.024 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/juejin/search",
+  "created_at": "2026-12-27T08:06:10.58Z"
+}

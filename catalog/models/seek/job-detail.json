@@ -1,0 +1,63 @@
+{
+  "name": "seek/job-detail",
+  "display_name": "SEEK Job Details",
+  "type": "api",
+  "vendor": "SEEK",
+  "vendor_slug": "seek",
+  "description": "Look up detailed information for a single job posting on SEEK, Jobstreet, or JobsDB using its URL or job ID.",
+  "tags": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "capabilities": [
+    "api",
+    "seek",
+    "jobs"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/seek/job-detail"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string",
+        "example": "https://www.seek.com.au/job/96579700",
+        "description": "Job link on any of the eight SEEK, Jobstreet or JobsDB sites, such as https://www.seek.com.au/job/96579700, or just the job number, which is the id from search."
+      },
+      "country": {
+        "type": "string",
+        "description": "Selects the job market using the full lowercase country name. Allowed values are australia (default), new zealand, hongkong, indonesia, malaysia, philippines, singapore, and thailand. NZ is not read as New Zealand; record new zealand. Results for markets other than Australia and New Zealand may be incomplete. Rows carry no country field, so check location and the job link."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.001)",
+    "formula_variables": [],
+    "reference_price": 0.001,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.001
+      }
+    ]
+  },
+  "readme": "# SEEK Job Details API\n\nThis endpoint returns full job post data, including the job title, text description, compensation, application link, and posting dates. It accepts a job link or numeric job identifier along with an optional country selection. Output covers job postings across SEEK, Jobstreet, and JobsDB regional networks.\n\n## Use cases\n\n- Extract full job descriptions and requirement highlights for role analysis.\n- Check expiration status and application deadlines for active job postings.\n- Collect employer details and compensation text across regional job boards.\n- Direct job seekers to external application links using verified job listings.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/seek/job-detail\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://www.seek.com.au/job/96579700\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `url` | string | Yes | Job link on any of the eight SEEK, Jobstreet or JobsDB sites, such as https://www.seek.com.au/job/96579700, or just the job number, which is the id from search. |\n| `country` | string | No | Selects the job market using the full lowercase country name. Allowed values are australia (default), new zealand, hongkong, indonesia, malaysia, philippines, singapore, and thailand. NZ is not read as New Zealand; record new zealand. Results for markets other than Australia and New Zealand may be incomplete. Rows carry no country field, so check location and the job link. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"job_detail\",\n  \"platform\": \"seek\",\n  \"results\": {\n    \"advertiser_id\": \"35874096\",\n    \"apply_url\": \"https://au.seek.com/job/96579700/apply\",\n    \"category\": \"Engineering - Software (Information & Communication Technology)\",\n    \"company_id\": \"171409234096775\",\n    \"company_name\": \"One Playground\",\n    \"employment_type\": \"Full time\",\n    \"expires_at\": \"2027-01-20T12:59:59+00:00\",\n    \"highlights\": [\n      \"Build software and integrations that make a real impact across our clubs\"\n    ],\n    \"id\": \"96579700\",\n    \"is_expired\": false,\n    \"is_verified\": true,\n    \"location\": \"Sydney NSW\",\n    \"platform\": \"seek\",\n    \"posted_at\": \"2026-12-21T02:35:02+00:00\",\n    \"salary\": \"Competitive salary package + bonuses\",\n    \"text\": \"ONE PLAYGROUND PHILOSOPHY: “GREAT HUMANS”.\\nWe are driven by our core values including “One Team” of “Great Humans” who “Master their Craft” and of course “Do...\",\n    \"title\": \"Software Engineer (In Club Technology)\",\n    \"url\": \"https://au.seek.com/job/96579700?tracking=SHR-WEB-SharedJob-anz-1\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.title` | The title of the job listing. |\n| `results.company_name` | The name of the hiring organization. |\n| `results.location` | The geographic location or city associated with the role. |\n| `results.employment_type` | The work arrangement type, such as full time. |\n| `results.salary` | The compensation details as displayed in the posting. |\n| `results.highlights[]` | A key point or summary highlight listed for the job. |\n| `results.text` | The complete text of the job description. |\n| `results.apply_url` | The direct web link for job applications. |\n| `results.expires_at` | The timestamp indicating when the job listing expires. |\n| `results.is_expired` | A boolean flag indicating whether the listing has ended. |\n\n## Notes\n\n- The url parameter accepts either a full job URL or just the numeric job identifier.\n- The country parameter requires full lowercase country names, such as australia or new zealand, rather than country codes.\n- Response records do not include an explicit country field, requiring market verification through the location text or listing URL.\n\n## Pricing\n\n$0.001 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/seek/job-detail",
+  "created_at": "2026-12-27T08:07:11.683Z"
+}

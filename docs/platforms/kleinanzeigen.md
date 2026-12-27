@@ -1,0 +1,17 @@
+# Kleinanzeigen API: 1 endpoints with pricing and code examples
+
+Call 1 Kleinanzeigen endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`kleinanzeigen/search`](../models/kleinanzeigen/search.md) | Search classified advertisements on Kleinanzeigen using keywords, categories, locations, and price ranges. Returns listing details… | from $0.012687 per run, depending on parameters |
+
+## Quick start
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "kleinanzeigen/search"}'
+```
+
+Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

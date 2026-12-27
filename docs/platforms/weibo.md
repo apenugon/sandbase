@@ -1,6 +1,6 @@
-# Weibo API: 63 endpoints with pricing and code examples
+# Weibo API: 65 endpoints with pricing and code examples
 
-Call 63 Weibo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 65 Weibo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -66,6 +66,8 @@ Call 63 Weibo endpoints through SandBase with one API key: no separate account, 
 | [`weibo/web-v2/user-video-collection-detail`](../models/weibo/web-v2/user-video-collection-detail.md) | Retrieves detailed information and video listings for a specified Weibo video collection. Supports sorting by default, hottest, or latest… | $0.001 per call |
 | [`weibo/web-v2/user-video-collection-list`](../models/weibo/web-v2/user-video-collection-list.md) | Returns the video collection list belonging to a specified Weibo user. Provide the target account identifier using the uid parameter to… | $0.001 per call |
 | [`weibo/web-v2/user-video-list`](../models/weibo/web-v2/user-video-list.md) | Retrieves a waterfall list of videos posted by a specified user. Supports pagination via cursor parameters to browse historical video… | $0.001 per call |
+| [`weibo/web-v2/video-comments`](../models/weibo/web-v2/video-comments.md) | Get top-level comments for a Weibo video post using its video object ID. Returns comment text, engagement statistics, author details, and… | $0.001 per call |
+| [`weibo/web-v2/video-detail`](../models/weibo/web-v2/video-detail.md) | Retrieve metadata, author information, and direct stream links for a Weibo video using its object ID. | $0.001 per call |
 | [`weibo/web-v2/video-search`](../models/weibo/web-v2/video-search.md) | Searches Weibo video posts by keyword with sorting options for popular or all results, returning matching posts, user details, and… | $0.001 per call |
 
 ## Quick start

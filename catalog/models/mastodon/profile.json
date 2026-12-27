@@ -1,0 +1,62 @@
+{
+  "name": "mastodon/profile",
+  "display_name": "Mastodon Account Details",
+  "type": "api",
+  "vendor": "Mastodon",
+  "vendor_slug": "mastodon",
+  "description": "Get profile metadata, statistics, and bio details for a specific Mastodon user handle and instance.",
+  "tags": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "capabilities": [
+    "api",
+    "mastodon",
+    "social-media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/mastodon/profile"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "username"
+    ],
+    "properties": {
+      "instance": {
+        "type": "string",
+        "description": "Selects a Mastodon instance domain without a scheme or path. Timeline defaults to fosstodon.org and other actions default to mastodon.social. An explicit instance takes precedence over the domain in username, so keep the two values consistent."
+      },
+      "username": {
+        "type": "string",
+        "description": "Specifies the Mastodon account handle or full user@instance format, with an optional leading @ symbol. Providing a short handle without specifying an instance defaults to mastodon.social, and identical usernames across different instances represent distinct accounts."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.002084)",
+    "formula_variables": [],
+    "reference_price": 0.002084,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.002084
+      }
+    ]
+  },
+  "readme": "# Mastodon Account Details API\n\nThis endpoint returns public account metadata, including bio descriptions, avatar URLs, post totals, and follower metrics. It requires a username handle and accepts an optional instance domain.\n\n## Use cases\n\n- Track changes in follower numbers and post totals over time.\n- Verify account details and display names across federated instances.\n- Show account avatars and bios inside external analytics dashboards.\n- Review account registration timestamps and server domains for profile research.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/mastodon/profile\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"Mastodon@mastodon.social\"}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `username` | string | Yes | Specifies the Mastodon account handle or full user@instance format, with an optional leading @ symbol. Providing a short handle without specifying an instance defaults to mastodon.social, and identical usernames across different instances represent distinct accounts. |\n| `instance` | string | No | Selects a Mastodon instance domain without a scheme or path. Timeline defaults to fosstodon.org and other actions default to mastodon.social. An explicit instance takes precedence over the domain in username, so keep the two values consistent. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"profile\",\n  \"platform\": \"mastodon\",\n  \"results\": {\n    \"avatar_url\": \"https://files.mastodon.social/accounts/avatars/000/013/179/original/b4ceb19c9c54ec7e.png\",\n    \"bio\": \"Our mission is to connect the world through thriving online communities.\\n\\nThis is the primary account for the Mastodon project.\\n\\nFor technical software updat...\",\n    \"created_at\": \"2016-11-23T00:00:00+00:00\",\n    \"display_name\": \"Mastodon\",\n    \"follower_count\": 882529,\n    \"following_count\": 51,\n    \"handle\": \"@Mastodon@mastodon.social\",\n    \"instance\": \"mastodon.social\",\n    \"platform\": \"mastodon\",\n    \"post_count\": 575,\n    \"url\": \"https://mastodon.social/@Mastodon\",\n    \"username\": \"Mastodon\"\n  }\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results.username` | The local username assigned on the host instance. |\n| `results.display_name` | The public display name set by the user. |\n| `results.handle` | The full account handle including the username and instance domain. |\n| `results.bio` | The user bio or account description text. |\n| `results.avatar_url` | The direct web link to the account avatar image. |\n| `results.follower_count` | The total number of accounts following this user. |\n| `results.following_count` | The total number of accounts this user follows. |\n| `results.post_count` | The total count of public posts shared by the account. |\n| `results.created_at` | The timestamp indicating when the profile registered on the instance. |\n| `results.url` | The web address of the public profile page. |\n\n## Notes\n\n- Usernames provided without a specified instance domain default to mastodon.social.\n- Supplying an explicit instance parameter overrides any domain name formatted inside the username string.\n- Usernames may optionally include a leading @ symbol.\n\n## Pricing\n\n$0.002084 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/mastodon/profile",
+  "created_at": "2026-12-27T08:57:24.811Z"
+}

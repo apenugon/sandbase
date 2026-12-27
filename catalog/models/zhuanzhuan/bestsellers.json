@@ -1,0 +1,64 @@
+{
+  "name": "zhuanzhuan/bestsellers",
+  "display_name": "Zhuanzhuan Best-Selling Models",
+  "type": "api",
+  "vendor": "Zhuanzhuan",
+  "vendor_slug": "zhuanzhuan",
+  "description": "Retrieve the top-selling product models over the trailing 30 days across categories on Zhuanzhuan, along with sub-rank identifiers and minimum listing prices.",
+  "tags": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "capabilities": [
+    "api",
+    "zhuanzhuan",
+    "ecommerce"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/zhuanzhuan/bestsellers"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "description": "Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value."
+      },
+      "rank_id": {
+        "type": "string",
+        "description": "Read one narrower ranking, such as 440 (Apple): a rank_id in the first row's sub_ranks, used with the same category. Leave it out for the overall list."
+      },
+      "category": {
+        "type": "string",
+        "description": "Which category's bestsellers: phones (default), tablets, computers, cameras, digital, appliances, styluses, computer_accessories, computer_parts, gaming, office or chargers."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.045)",
+    "formula_variables": [],
+    "reference_price": 0.045,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.045
+      }
+    ]
+  },
+  "readme": "# Zhuanzhuan Best-Selling Models API\n\nThis endpoint returns the top 20 best-selling device models on Zhuanzhuan over the previous 30 days for a given category. It outputs sales counts, lowest current listing values, and available sub-rank category IDs. Users can query by product category and filter into specific brand, highlight, or price-tier rankings via rank ID.\n\n## Use cases\n\n- Track secondary-market demand and unit volume trends for consumer electronics.\n- Benchmark lowest listing values for popular pre-owned phone models.\n- Monitor top-performing brands and price tiers across specific hardware categories.\n- Collect sales metrics to guide used-device inventory acquisition.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/zhuanzhuan/bestsellers\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Which category's bestsellers: phones (default), tablets, computers, cameras, digital, appliances, styluses, computer_accessories, computer_parts, gaming, office or chargers. |\n| `rank_id` | string | No | Read one narrower ranking, such as 440 (Apple): a rank_id in the first row's sub_ranks, used with the same category. Leave it out for the overall list. |\n| `limit` | integer | No | Positive integer (≥1): the maximum number of results to return; omit it to get every result from this call. Setting it only trims the response to at most this many and never fetches more; billing is the same with or without limit, whatever the value. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"bestsellers\",\n  \"count\": 20,\n  \"platform\": \"zhuanzhuan\",\n  \"results\": [\n    {\n      \"brand_id\": \"10530\",\n      \"category_id\": \"101\",\n      \"collected_at\": \"2026-12-27T08:48:04+00:00\",\n      \"currency\": \"CNY\",\n      \"image_url\": \"https://pic1.zhuanstatic.com/zhuanzh/0eea280d-82cf-4291-9854-1080875e1bfb.jpg\",\n      \"model\": \"苹果 iPhone 16 Pro Max\",\n      \"model_id\": \"381412\",\n      \"platform\": \"zhuanzhuan\",\n      \"price_min\": 4528,\n      \"rank\": 1,\n      \"rank_id\": \"463\",\n      \"rank_name\": \"总榜\",\n      \"recommend_label\": \"月销量400+\",\n      \"rule_label\": \"根据近30日销量数据排序，每天中午12点更新\",\n      \"sales_count\": 457,\n      \"sales_count_label\": \"月销量400+\",\n      \"sub_ranks\": {\n        \"brands\": [\n          {\n            \"name\": \"安卓\",\n            \"rank_id\": \"6840\"\n          }\n        ],\n        \"highlights\": [\n          {\n            \"name\": \"畅玩游戏\",\n            \"rank_id\": \"6860\"\n          }\n        ],\n        \"prices\": [\n          {\n            \"name\": \"1000以下\",\n            \"rank_id\": \"6421\"\n          }\n        ]\n      },\n      \"title\": \"苹果 iPhone 16 Pro Max\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `results[].model` | The name and model designation of the ranked product. |\n| `results[].model_id` | The internal identifier for the product model. |\n| `results[].sales_count` | The number of units sold over the previous 30 days. |\n| `results[].price_min` | The lowest current listing price for the model in CNY. |\n| `results[].rank` | The numerical ranking position of the model in the list. |\n| `results[].sub_ranks` | Available sub-rank groupings and their identifiers for brands, price ranges, and feature highlights. |\n| `results[].new_price_label` | A comparative label detailing the difference from original retail value, when available. |\n| `results[].image_url` | The direct URL to the product image thumbnail. |\n\n## Notes\n\n- Rankings refresh once daily at 12:00 PM Beijing time.\n- Pagination is not supported; each query returns at most 20 models.\n- Sub-ranking categories and their corresponding rank IDs appear only within the first result item.\n- The limit parameter restricts the count of returned records but does not alter the underlying dataset.\n\n## Pricing\n\n$0.045 per successful call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/zhuanzhuan/bestsellers",
+  "created_at": "2026-12-27T08:20:47.626Z"
+}

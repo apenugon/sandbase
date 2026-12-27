@@ -1,0 +1,73 @@
+{
+  "name": "iqiyi/hot-lists",
+  "display_name": "iQIYI Category Hot Lists",
+  "type": "api",
+  "vendor": "iQIYI",
+  "vendor_slug": "iqiyi",
+  "description": "List trending titles across iQIYI search categories, including TV series, movies, and animations. Filter by category name and specify the number of results up to 20.",
+  "tags": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "capabilities": [
+    "api",
+    "iqiyi",
+    "media"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/iqiyi/hot-lists"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "maximum": 20,
+        "minimum": 1,
+        "description": "Rows to return, 1 to 20 (default 20). Billed per block of 20 rows."
+      },
+      "category": {
+        "type": "string",
+        "description": "Which list: trending (default), tv_series, short_drama, free, movie, variety_shows, animation, kids, comic_drama, documentary or knowledge."
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": true
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(output.data?.refund?.status ?? output.body?.refund?.status ?? \"\") == \"succeeded\" ? 0.0 : (0.011749 * Math.ceil(Math.min(20.0, Math.max(1.0, (params.limit ?? 20) * 1.0)) / 20.0))",
+    "formula_variables": [
+      "params.limit"
+    ],
+    "reference_price": 0.011749,
+    "price_examples": [
+      {
+        "params": {
+          "limit": 1
+        },
+        "usd": 0.011749
+      },
+      {
+        "params": {
+          "limit": 20
+        },
+        "usd": 0.011749
+      }
+    ]
+  },
+  "readme": "# iQIYI Category Hot Lists API\n\nThis endpoint returns ranked search hot lists from iQIYI across 11 content categories such as movies, animations, and variety shows. Users can specify the category name and set a result limit up to 20 titles. Returned album identifiers can connect directly to downstream episode and popularity endpoints.\n\n## Use cases\n\n- Track top-ranked drama series and movies on iQIYI in real time.\n- Collect popular album identifiers to feed into episode and viewership analysis pipelines.\n- Compare category-level popularity trends across Chinese entertainment genres like variety shows and animations.\n- Display current streaming leaderboards on media dashboards and entertainment apps.\n\n## Request\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/iqiyi/hot-lists\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{}'\n```\n\nThe result is returned in `outputs[0].data`.\n\n## Parameters\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `category` | string | No | Which list: trending (default), tv_series, short_drama, free, movie, variety_shows, animation, kids, comic_drama, documentary or knowledge. |\n| `limit` | integer | No | Rows to return, 1 to 20 (default 20). Billed per block of 20 rows. |\n\n## Example response\n\nReal response for the request above, trimmed: lists keep their first item and long strings are cut.\n\n```json\n{\n  \"action\": \"hot_lists\",\n  \"count\": 20,\n  \"platform\": \"iqiyi\",\n  \"results\": [\n    {\n      \"album_id\": \"6291888097295101\",\n      \"category\": \"热搜\",\n      \"corner_icon_url\": \"https://pic0.iqiyipic.com/lequ/20230919/re.svg\",\n      \"id\": \"6958487920561200\",\n      \"image_url\": \"https://pic0.iqiyipic.com/image/20261208/21/d4/a_101912251_m_601_m1.jpg\",\n      \"platform\": \"iqiyi\",\n      \"rank\": 1,\n      \"tags_text\": \"综艺 / 9.3分 / 邓超 陈赫\",\n      \"title\": \"哈哈哈哈哈特别篇\",\n      \"update_text\": \"今日更新\"\n    }\n  ]\n}\n```\n\n## Response fields\n\n| Field | Meaning |\n|---|---|\n| `count` | Total number of items returned in the response. |\n| `results[].album_id` | Unique identifier for the album or series on iQIYI. |\n| `results[].rank` | Current position of the title on the hot list. |\n| `results[].title` | Official name of the video title or series. |\n| `results[].image_url` | URL for the title poster or thumbnail image. |\n| `results[].tags_text` | Metadata summary displaying genre, score, release year, or cast members. |\n| `results[].update_text` | Status text displaying schedule or renewal information. |\n\n## Notes\n\n- Supported categories include trending, tv_series, short_drama, free, movie, variety_shows, animation, kids, comic_drama, documentary, and knowledge.\n- The limit parameter accepts an integer from 1 to 20 and defaults to 20.\n- Each call returns at most 20 entries for the selected category without pagination.\n\n## Pricing\n\n$0.011749 per block of 20 rows: the default 20 rows cost $0.011749, up to 20 rows per call. Failed calls are not charged.\n",
+  "page_url": "https://www.sandbase.ai/model/iqiyi/hot-lists",
+  "created_at": "2026-12-27T08:53:58.558Z"
+}
