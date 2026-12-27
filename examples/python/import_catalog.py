@@ -218,6 +218,20 @@ def shared_filters(link, parser):
     return query.strip() or None, kind or None, free == "1", sort
 
 
+def input_type(field, depth=0):
+    if not isinstance(field, dict) or depth > 3:
+        return "?"
+    alternatives = field.get("anyOf") or field.get("oneOf")
+    if not field.get("type") and isinstance(alternatives, list):
+        return " | ".join(input_type(value, depth + 1) for value in alternatives)
+    kind = field.get("type")
+    if isinstance(kind, list):
+        return " | ".join(kind)
+    if kind == "array" and field.get("items") is not None:
+        return "array<" + input_type(field["items"], depth + 1) + ">"
+    return kind or "?"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--type")
@@ -305,6 +319,17 @@ def main():
             print("parameters: No parameter list in this snapshot. Check the endpoint documentation before calling it.")
         if required:
             print("Required inputs:", ", ".join(required))
+            for key in required:
+                field = props.get(key) or {}
+                line = f"  {key} · {input_type(field)}"
+                array = field.get("type") == "array"
+                nested = field.get("items") if array else field
+                if isinstance(nested, dict) and nested.get("required"):
+                    line += (" · Each item requires " if array else " · Required keys ") + ", ".join(nested["required"])
+                choices = field.get("anyOf")
+                if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
+                    line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
+                print(line)
         if any(key in schema for key in ("oneOf", "anyOf", "allOf")):
             print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return

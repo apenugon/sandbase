@@ -238,6 +238,14 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("one task at a time", self.invoke("--search", "图片放大 视频放大").stderr)
         self.assertIn("Remove --price-sort", self.invoke("--search", "图片放大", "--price-sort", "input").stderr)
 
+    def test_input_types_preserve_object_constraints_and_union_types(self):
+        import runpy
+        describe = runpy.run_path(str(self.script))["input_type"]
+        self.assertEqual(describe({"type": "array", "items": {"type": "object"}}), "array<object>")
+        self.assertEqual(describe({"anyOf": [{"type": "integer"}, {"type": "null"}]}), "integer | null")
+        self.assertEqual(describe({"type": "object", "anyOf": [{"required": ["url"]}]}), "object")
+        self.assertEqual(describe({"type": ["number", "string"]}), "number | string")
+
     def test_required_inputs_and_missing_schema(self):
         record = self.script.parents[2] / "missing.json"
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {
