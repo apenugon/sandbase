@@ -55,6 +55,12 @@ print(row["name"], record["input_schema"], record["pricing"])
 python3 examples/python/import_catalog.py --remote --free-only --type llm
 ```
 
+把上面列出的完整 `:free` 型号传给 `--show`，也会优先查小索引，然后下载对应的参数记录。索引找不到该型号或记录路径时，脚本会查完整目录。
+
+```sh
+python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
+```
+
 ## 核对实时价格
 
 目录快照无法确认当前价格和可用性。[安装 CLI 并登录](https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#install)后，可以在终端运行以下命令。

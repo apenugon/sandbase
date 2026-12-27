@@ -48,6 +48,12 @@ If you downloaded only the Python script, use `--remote` to read from GitHub. Th
 python3 examples/python/import_catalog.py --remote --free-only --type llm
 ```
 
+Pass an exact `:free` ID from the listing to `--show` to fetch its schema via the small index. The script checks the full catalog if the ID or record path is missing.
+
+```sh
+python3 examples/python/import_catalog.py --remote --show deepseek/deepseek-v4.1-flash:free --json
+```
+
 ## Check the live price from the terminal
 
 After signing in with the [SandBase CLI](https://sandbaseai.github.io/cli/#install), use the same ID to compare the snapshot with the live schema.
