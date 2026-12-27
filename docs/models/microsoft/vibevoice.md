@@ -16,6 +16,8 @@ Formula: `Math.max(1.0, Math.round((usage.duration ?? 60.0) / 15.0)) * 0.01`
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -32,13 +34,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('microsoft/vibevoice', {'speakers': [{'preset': 'Alice [EN]'}, {'preset': 'Carter [EN]'}, {'preset': 'Maya [EN]'}], 'text': "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening."})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("microsoft/vibevoice", {
   "speakers": [
@@ -54,23 +56,48 @@ const result = await new SandBase().run("microsoft/vibevoice", {
   ],
   "text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening."
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "microsoft/vibevoice", sandbase.Params{
-	"speakers": []any{map[string]any{
-		"preset": "Alice [EN]",
-	}, map[string]any{
-		"preset": "Carter [EN]",
-	}, map[string]any{
-		"preset": "Maya [EN]",
-	}},
-	"text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening.",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "microsoft/vibevoice", sandbase.Params{
+		"speakers": []any{map[string]any{
+			"preset": "Alice [EN]",
+		}, map[string]any{
+			"preset": "Carter [EN]",
+		}, map[string]any{
+			"preset": "Maya [EN]",
+		}},
+		"text": "Speaker 0: Okay, the plan is four nights in Algonquin, starting at Canoe Lake.\nSpeaker 1: Four nights means at least three portages. Who's carrying the canoe?\nSpeaker 2: Not me, I'm carrying the food barrel. That's heavier anyway.\nSpeaker 0: Fair. And we hang it high every night, the bears up there are smart.\nSpeaker 1: Then I want the campsite with the rock ledge. Sunset swims every evening.",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

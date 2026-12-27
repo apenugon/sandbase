@@ -14,14 +14,18 @@ Get the nightly price of a hotel on Google Hotels for each date in a range, by p
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+Replace `<property_token>` with the `property_token` from Google Hotels properties before running these examples.
 
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google-hotels/price-calendar", "property_token": "CgsIlOPW65yHnZPwARAB", "start_date": "2026-12-10", "end_date": "2026-12-20"}'
+  -d '{"model": "google-hotels/price-calendar", "property_token": "<property_token>", "start_date": "2026-12-10", "end_date": "2026-12-20"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,32 +33,57 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google-hotels/price-calendar', {'property_token': 'CgsIlOPW65yHnZPwARAB', 'start_date': '2026-12-10', 'end_date': '2026-12-20'})
-print(result["outputs"])
+result = SandBase().run('google-hotels/price-calendar', {'property_token': '<property_token>', 'start_date': '2026-12-10', 'end_date': '2026-12-20'})
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("google-hotels/price-calendar", {
-  "property_token": "CgsIlOPW65yHnZPwARAB",
+  "property_token": "<property_token>",
   "start_date": "2026-12-10",
   "end_date": "2026-12-20"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "google-hotels/price-calendar", sandbase.Params{
-	"property_token": "CgsIlOPW65yHnZPwARAB",
-	"start_date": "2026-12-10",
-	"end_date": "2026-12-20",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "google-hotels/price-calendar", sandbase.Params{
+		"property_token": "<property_token>",
+		"start_date": "2026-12-10",
+		"end_date": "2026-12-20",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 Same call via the path form: `POST /v1/api/google-hotels/price-calendar` with the body above minus `model`.

@@ -15,6 +15,8 @@ Returns detailed video metadata and playback stream specifications for a specifi
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -31,27 +33,52 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('douyin/app-v3/one-video-by-share-url', {'share_url': 'https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("douyin/app-v3/one-video-by-share-url", {
   "share_url": "https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "douyin/app-v3/one-video-by-share-url", sandbase.Params{
-	"share_url": "https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "douyin/app-v3/one-video-by-share-url", sandbase.Params{
+		"share_url": "https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 Same call via the path form: `POST /v1/api/douyin/app-v3/one-video-by-share-url` with the body above minus `model`.

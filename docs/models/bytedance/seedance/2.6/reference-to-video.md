@@ -16,6 +16,8 @@ Formula: see the JSON record.
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -32,13 +34,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('bytedance/seedance/2.6/reference-to-video', {'aspect_ratio': '16:9', 'duration': 5, 'generate_audio': True, 'images': ['https://static.sandbase.ai/examples/e6bc6d54-73e3-4bba-a871-867906f2ca01/input/29682cb8-f553-4d7f-a1c0-0ee9198995ba.jpg', 'https://static.sandbase.ai/examples/e6bc6d54-73e3-4bba-a871-867906f2ca01/input/736e0911-ed43-4b29-a4b7-2b11e893de12.jpg'], 'prompt': 'Use @Image1 as the chef and @Image2 as the market. The chef walks through the market, picks up a bundle of lavender, smells it and smiles, then drops it into a wicker basket. Handheld tracking shot at shoulder height. Sound: market chatter in French, birds, footsteps on stone.', 'resolution': '720p'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("bytedance/seedance/2.6/reference-to-video", {
   "aspect_ratio": "16:9",
@@ -51,21 +53,46 @@ const result = await new SandBase().run("bytedance/seedance/2.6/reference-to-vid
   "prompt": "Use @Image1 as the chef and @Image2 as the market. The chef walks through the market, picks up a bundle of lavender, smells it and smiles, then drops it into a wicker basket. Handheld tracking shot at shoulder height. Sound: market chatter in French, birds, footsteps on stone.",
   "resolution": "720p"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "bytedance/seedance/2.6/reference-to-video", sandbase.Params{
-	"aspect_ratio": "16:9",
-	"duration": 5,
-	"generate_audio": true,
-	"images": []any{"https://static.sandbase.ai/examples/e6bc6d54-73e3-4bba-a871-867906f2ca01/input/29682cb8-f553-4d7f-a1c0-0ee9198995ba.jpg", "https://static.sandbase.ai/examples/e6bc6d54-73e3-4bba-a871-867906f2ca01/input/736e0911-ed43-4b29-a4b7-2b11e893de12.jpg"},
-	"prompt": "Use @Image1 as the chef and @Image2 as the market. The chef walks through the market, picks up a bundle of lavender, smells it and smiles, then drops it into a wicker basket. Handheld tracking shot at shoulder height. Sound: market chatter in French, birds, footsteps on stone.",
-	"resolution": "720p",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "bytedance/seedance/2.6/reference-to-video", sandbase.Params{
+		"aspect_ratio": "16:9",
+		"duration": 5,
+		"generate_audio": true,
+		"images": []any{"https://static.sandbase.ai/examples/e6bc6d54-73e3-4bba-a871-867906f2ca01/input/29682cb8-f553-4d7f-a1c0-0ee9198995ba.jpg", "https://static.sandbase.ai/examples/e6bc6d54-73e3-4bba-a871-867906f2ca01/input/736e0911-ed43-4b29-a4b7-2b11e893de12.jpg"},
+		"prompt": "Use @Image1 as the chef and @Image2 as the market. The chef walks through the market, picks up a bundle of lavender, smells it and smiles, then drops it into a wicker basket. Handheld tracking shot at shoulder height. Sound: market chatter in French, birds, footsteps on stone.",
+		"resolution": "720p",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

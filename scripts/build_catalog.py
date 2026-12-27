@@ -582,26 +582,45 @@ def go_literal(v, indent: int = 1) -> str:
     return json.dumps(v, ensure_ascii=False)
 
 
+def go_example(call: str) -> list[str]:
+    return [
+        "**Go** · [Set up the Go module](../../sdk/go) and save as `main.go`. Run with `go run .`.", "", "```go",
+        "package main", "", "import (", '\t"context"', '\t"encoding/json"', '\t"log"', '\t"os"', '\t"time"', "",
+        '\tsandbase "github.com/sandbaseai/sandbase/sdk/go"', ")", "", "func main() {",
+        '\tc, err := sandbase.NewClient("")', "\tif err != nil {", "\t\tlog.Fatal(err)", "\t}",
+        "\tctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)", "\tdefer cancel()",
+        "\tresult, err := " + call.replace("\n", "\n\t"),
+        "\tif err != nil {", "\t\tlog.Fatal(err)", "\t}",
+        "\tif err := json.NewEncoder(os.Stdout).Encode(result); err != nil {", "\t\tlog.Fatal(err)", "\t}", "}", "```", "",
+    ]
+
+
 def snippets_run(name: str, body: dict) -> list[str]:
+    body = dict(body)
+    notes = []
+    for field, source in (("property_token", "Google Hotels properties"), ("rank_key", "Dianping shop details")):
+        if field in body and isinstance(body[field], str) and body[field]:
+            body[field] = f"<{field}>"
+            notes.extend([f"Replace `<{field}>` with the `{field}` from {source} before running these examples.", ""])
     params = {k: v for k, v in body.items() if k != "model"}
     payload = json.dumps(body, ensure_ascii=False).replace("'", "'\\''")
     py_params = repr(params)
     ts_params = json.dumps(params, ensure_ascii=False, indent=2)
     go_params = go_literal(params, 0).replace("map[string]any{", "sandbase.Params{", 1)
     return [
+        *notes,
         "**curl**", "", "```bash",
         "curl https://api.sandbase.ai/v1/run \\",
         "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
         f"  -d '{payload}'", "```", "",
         "**Python** ([sdk/python](../../sdk/python))", "", "```python",
         "from sandbase import SandBase", "",
-        f"result = SandBase().run({name!r}, {py_params})", "print(result[\"outputs\"])", "```", "",
-        "**TypeScript** ([sdk/typescript](../../sdk/typescript))", "", "```ts",
-        "import { SandBase } from \"@sandbaseai/sdk\";", "",
-        f"const result = await new SandBase().run({json.dumps(name)}, {ts_params});", "console.log(result.outputs);", "```", "",
-        "**Go** ([sdk/go](../../sdk/go))", "", "```go",
-        "c, _ := sandbase.NewClient(\"\")",
-        f"run, err := c.Run(ctx, {json.dumps(name)}, {go_params})", "```", "",
+        f"result = SandBase().run({name!r}, {py_params})", 'print(result["output"] if result.get("output") is not None else result.get("outputs", result))', "```", "",
+        "**TypeScript / JavaScript** · [Build the SDK](../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.",
+        "", "```js", 'import { SandBase } from "./dist/index.js";', "",
+        f"const result = await new SandBase().run({json.dumps(name)}, {ts_params});",
+        "console.log(result.output ?? result.outputs ?? result);", "```", "",
+        *go_example(f"c.Run(ctx, {json.dumps(name)}, {go_params})"),
     ]
 
 
@@ -613,17 +632,15 @@ def snippets_llm(name: str) -> list[str]:
         "**curl**", "", "```bash", "curl https://api.sandbase.ai/v1/chat/completions \\",
         "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
         f"  -d '{json.dumps({'model': name, 'messages': msg})}'", "```", "",
-        "**Python**", "", "```python", "from openai import OpenAI", "",
+        "**Python** · Install with `python3 -m pip install openai`.", "", "```python", "import os", "from openai import OpenAI", "",
         "client = OpenAI(base_url=\"https://api.sandbase.ai/v1\", api_key=os.environ[\"SANDBASE_API_KEY\"])",
         f"resp = client.chat.completions.create(model={name!r}, messages=[{{\"role\": \"user\", \"content\": \"Hello\"}}])",
-        "```", "",
-        "**TypeScript**", "", "```ts", "import OpenAI from \"openai\";", "",
+        "print(resp.choices[0].message.content)", "```", "",
+        "**TypeScript / JavaScript** · Install with `npm install openai` and save as `example.mjs`.", "", "```js", "import OpenAI from \"openai\";", "",
         "const client = new OpenAI({ baseURL: \"https://api.sandbase.ai/v1\", apiKey: process.env.SANDBASE_API_KEY });",
         f"const resp = await client.chat.completions.create({{ model: {json.dumps(name)}, messages: [{{ role: \"user\", content: \"Hello\" }}] }});",
-        "```", "",
-        "**Go** ([sdk/go](../../sdk/go))", "", "```go",
-        f"resp, err := c.Chat(ctx, {json.dumps(name)}, []map[string]any{{{{\"role\": \"user\", \"content\": \"Hello\"}}}}, nil)",
-        "```", "",
+        "console.log(resp.choices[0].message.content);", "```", "",
+        *go_example(f'c.Chat(ctx, {json.dumps(name)}, []map[string]any{{{{"role": "user", "content": "Hello"}}}}, nil)'),
     ]
 
 
@@ -837,7 +854,10 @@ def render_md(rec: dict, platform: str) -> str:
         lines.append("- Price not published.")
     if p.get("free_quota"):
         lines.append(f"- Free quota: {p['free_quota'].get('daily_calls_per_org')} calls/day per organization (shared across free-quota APIs).")
-    lines += ["", "## Call it", ""]
+    lines += ["", "## Call it", "",
+              "[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and "
+              "[check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. "
+              "Choose one example. Live calls may use quota or credits.", ""]
     if rec["type"] == "llm":
         lines += snippets_llm(n)
         if rec.get("capabilities"):

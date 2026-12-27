@@ -20,14 +20,18 @@ Formula: `(output.data?.refund?.status ?? output.body?.refund?.status ?? "") == 
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+Replace `<rank_key>` with the `rank_key` from Dianping shop details before running these examples.
 
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "dianping/hot-rank-list", "rank_key": "5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d"}'
+  -d '{"model": "dianping/hot-rank-list", "rank_key": "<rank_key>"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -35,28 +39,53 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('dianping/hot-rank-list', {'rank_key': '5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d'})
-print(result["outputs"])
+result = SandBase().run('dianping/hot-rank-list', {'rank_key': '<rank_key>'})
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("dianping/hot-rank-list", {
-  "rank_key": "5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d"
+  "rank_key": "<rank_key>"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../sdk/go))
+**Go** · [Set up the Go module](../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "dianping/hot-rank-list", sandbase.Params{
-	"rank_key": "5bbf3e2e3e28991f39078736bbf9647bf3fea9d10f7865e48494b1e037872f0d",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "dianping/hot-rank-list", sandbase.Params{
+		"rank_key": "<rank_key>",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 Same call via the path form: `POST /v1/api/dianping/hot-rank-list` with the body above minus `model`.

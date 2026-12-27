@@ -14,6 +14,8 @@ OpenAI text-embedding-3-large creates embeddings for semantic search, retrieval,
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 ```bash
 curl https://api.sandbase.ai/v1/embeddings \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

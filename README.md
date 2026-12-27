@@ -190,20 +190,45 @@ const sb = new SandBase();
 const result = await sb.run("exa/search", {
   query: "AI agents",
 });
+console.log(result.output ?? result.outputs ?? result);
 ```
 </details>
 
 <details>
 <summary><b>Go</b></summary>
 
-```go
-import sandbase "github.com/sandbaseai/sandbase/sdk/go"
+**Go** · [Set up the Go module](sdk/go) and save as `main.go`. Run with `go run .`.
 
-c, _ := sandbase.NewClient("") // reads SANDBASE_API_KEY
-run, err := c.Run(ctx, "exa/search", sandbase.Params{
-    "query": "AI agents",
-})
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "exa/search", sandbase.Params{"query": "AI agents"})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
+
 </details>
 
 <details>

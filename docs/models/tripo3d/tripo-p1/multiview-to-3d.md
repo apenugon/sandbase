@@ -35,6 +35,8 @@ Formula: `(((params.texture ?? true) || (params.pbr ?? true)) ? (0.50 + ((params
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -51,13 +53,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('tripo3d/tripo-p1/multiview-to-3d', {'images': ['https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg', 'https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg', 'https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg', 'https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg'], 'texture_alignment': 'geometry'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("tripo3d/tripo-p1/multiview-to-3d", {
   "images": [
@@ -68,17 +70,42 @@ const result = await new SandBase().run("tripo3d/tripo-p1/multiview-to-3d", {
   ],
   "texture_alignment": "geometry"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "tripo3d/tripo-p1/multiview-to-3d", sandbase.Params{
-	"images": []any{"https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg"},
-	"texture_alignment": "geometry",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "tripo3d/tripo-p1/multiview-to-3d", sandbase.Params{
+		"images": []any{"https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/2ede6170-a15f-4909-a46d-b3d49a6599a3.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/f90d97a9-f127-4e7f-b4d5-f22bba2e497b.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/9276cf5d-2c34-4f34-a637-a540d7029f2d.jpg", "https://static.sandbase.ai/examples/8c62da7e-61ec-4111-b8ac-b2ecc682e276/input/30a2be58-5cfe-4671-be16-5aeedcc0f0a2.jpg"},
+		"texture_alignment": "geometry",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

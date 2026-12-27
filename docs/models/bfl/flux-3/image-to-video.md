@@ -31,6 +31,8 @@ Formula: `(params.duration ?? 5) * ((params.resolution ?? "720p") == "1080p" ? 0
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -47,29 +49,54 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('bfl/flux-3/image-to-video', {'image': 'https://static.sandbase.ai/examples/e2d99f26-4a12-4fa4-86ea-c78e800253b8/input/2c275b89-158f-4811-8faa-15d35da36326.png', 'prompt': 'a red panda walking along a mossy log'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("bfl/flux-3/image-to-video", {
   "image": "https://static.sandbase.ai/examples/e2d99f26-4a12-4fa4-86ea-c78e800253b8/input/2c275b89-158f-4811-8faa-15d35da36326.png",
   "prompt": "a red panda walking along a mossy log"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "bfl/flux-3/image-to-video", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/e2d99f26-4a12-4fa4-86ea-c78e800253b8/input/2c275b89-158f-4811-8faa-15d35da36326.png",
-	"prompt": "a red panda walking along a mossy log",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "bfl/flux-3/image-to-video", sandbase.Params{
+		"image": "https://static.sandbase.ai/examples/e2d99f26-4a12-4fa4-86ea-c78e800253b8/input/2c275b89-158f-4811-8faa-15d35da36326.png",
+		"prompt": "a red panda walking along a mossy log",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:

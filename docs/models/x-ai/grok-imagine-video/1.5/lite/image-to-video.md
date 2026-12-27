@@ -14,6 +14,8 @@ Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, animates an
 
 ## Call it
 
+[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
 **curl**
@@ -30,13 +32,13 @@ curl https://api.sandbase.ai/v1/run \
 from sandbase import SandBase
 
 result = SandBase().run('x-ai/grok-imagine-video/1.5/lite/image-to-video', {'duration': 6, 'image': 'https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg', 'prompt': 'The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing', 'resolution': '720p'})
-print(result["outputs"])
+print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
-**TypeScript** ([sdk/typescript](../../../../../../sdk/typescript))
+**TypeScript / JavaScript** · [Build the SDK](../../../../../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.
 
-```ts
-import { SandBase } from "@sandbaseai/sdk";
+```js
+import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/lite/image-to-video", {
   "duration": 6,
@@ -44,19 +46,44 @@ const result = await new SandBase().run("x-ai/grok-imagine-video/1.5/lite/image-
   "prompt": "The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing",
   "resolution": "720p"
 });
-console.log(result.outputs);
+console.log(result.output ?? result.outputs ?? result);
 ```
 
-**Go** ([sdk/go](../../../../../../sdk/go))
+**Go** · [Set up the Go module](../../../../../../sdk/go) and save as `main.go`. Run with `go run .`.
 
 ```go
-c, _ := sandbase.NewClient("")
-run, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/lite/image-to-video", sandbase.Params{
-	"duration": 6,
-	"image": "https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg",
-	"prompt": "The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing",
-	"resolution": "720p",
-})
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+	"time"
+
+	sandbase "github.com/sandbaseai/sandbase/sdk/go"
+)
+
+func main() {
+	c, err := sandbase.NewClient("")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+	result, err := c.Run(ctx, "x-ai/grok-imagine-video/1.5/lite/image-to-video", sandbase.Params{
+		"duration": 6,
+		"image": "https://static.sandbase.ai/examples/e08f78ca-0329-4f21-84cf-28d28e5ff197/input/6c5e78e1-5bc7-4eb4-8afa-0ff9b62849c9.jpg",
+		"prompt": "The burner roars and the balloon fills and slowly rises upright off the field, the crew holding the basket, dawn light growing",
+		"resolution": "720p",
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
 
 With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:
