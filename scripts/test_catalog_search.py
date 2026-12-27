@@ -28,7 +28,9 @@ class CatalogSearchTest(unittest.TestCase):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
     def test_inspection_paste(self):
-        for value in ("sandbase inspect exa/search", "sandbase inspect --name exa/search --json",
+        for value in ("npx -y @sandbaseai/cli@latest inspect exa/search --json",
+                      "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
+                      "sandbase inspect exa/search", "sandbase inspect --name exa/search --json",
                       "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect"):
             for option in ("--search", "--show"):
                 self.assertEqual(self.invoke(option, value).stdout, self.invoke(option, "exa/search").stdout)
@@ -342,6 +344,7 @@ class CatalogSearchTest(unittest.TestCase):
         (self.script.parents[2] / "missing.json").write_text(json.dumps(record))
         for name in ("exa/search", " sandbase_exa_search ",
                      "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect",
+                     "https://sandbaseai.github.io/cli/zh/api-quota/?model=exa%2Fsearch",
                      "https://sandbaseai.github.io/cli/zh/?client=hermes&model=exa%2Fsearch#inspect"):
             result = self.invoke("--show", name, "--json")
             self.assertEqual(result.returncode, 0, result.stderr)
