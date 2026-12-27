@@ -179,6 +179,20 @@ class RequiredInputsTest(unittest.TestCase):
                      "number": (int, float), "boolean": (bool,), "string": (str,)}
             if isinstance(kind, str) and kind in types:
                 self.assertIn(type(value), types[kind], path)
+            if "enum" in field:
+                self.assertIn(value, field["enum"], path)
+            if type(value) in (int, float):
+                from decimal import Decimal
+                for key, compare in (("minimum", self.assertGreaterEqual), ("maximum", self.assertLessEqual),
+                                     ("exclusiveMinimum", self.assertGreater), ("exclusiveMaximum", self.assertLess)):
+                    if type(field.get(key)) in (int, float):
+                        compare(value, field[key], path)
+                if field.get("multipleOf"):
+                    self.assertEqual(Decimal(str(value)) % Decimal(str(field["multipleOf"])), 0, path)
+            if isinstance(value, (str, list)):
+                unit = "Length" if isinstance(value, str) else "Items"
+                self.assertGreaterEqual(len(value), field.get("min" + unit, 0), path)
+                self.assertLessEqual(len(value), field.get("max" + unit, len(value)), path)
             if isinstance(value, dict):
                 self.assertFalse(set(field.get("required") or []) - value.keys(), path)
                 for key, child in value.items():

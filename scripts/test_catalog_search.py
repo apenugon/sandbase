@@ -277,6 +277,10 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(list(limits({"minLength": 2, "maxLength": 2})), ["Characters = 2"])
         self.assertEqual(list(limits({"minItems": 1})), ["Items ≥ 1"])
         self.assertEqual(list(limits({"enum": [0, "0", False]})), ['Allowed values 0, "0", false'])
+        self.assertEqual(list(limits({"type": "array", "items": {"minimum": -1, "exclusiveMinimum": 0}})),
+                         ["Each item: Value > 0"])
+        self.assertEqual(list(limits({"exclusiveMaximum": 2, "multipleOf": 0.5})),
+                         ["Value < 2", "Multiple of 0.5"])
         self.assertIn("99 total", next(limits({"enum": list(range(99))})))
 
     def test_input_types_preserve_object_constraints_and_union_types(self):
