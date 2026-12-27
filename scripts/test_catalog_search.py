@@ -93,3 +93,16 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("0 of 2", self.invoke("--free-only", "--type", "api").stdout)
         self.assertIn("0 of 2", self.invoke("--free-only", "--search", "other").stdout)
         self.assertEqual(self.invoke("--free-only", "--show", "demo/chat").returncode, 2)
+
+    def test_tool_lookup_and_machine_readable_record(self):
+        record = {"name": "exa/search", "input_schema": {"required": ["query"]},
+                  "pricing": {"currency": "USD"}, "description": "搜索"}
+        (self.script.parents[2] / "missing.json").write_text(json.dumps(record))
+        for name in ("exa/search", "sandbase_exa_search"):
+            result = self.invoke("--show", name, "--json")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), record)
+        self.assertIn("exa/search", self.invoke("--search", "sandbase_exa_search").stdout)
+        self.assertIn("requires --show", self.invoke("--json").stderr)
+        self.assertIn("model ID", self.invoke("--show", "sandbase_unknown").stderr)
+        self.assertEqual(self.invoke("--show", "sandbase_exa_search", "--free-only").returncode, 2)

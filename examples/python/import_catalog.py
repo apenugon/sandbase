@@ -22,6 +22,9 @@ REPO = Path(__file__).resolve().parents[2]
 RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 
 
+# Only map verified discovery pairs. Underscores alone cannot reconstruct IDs.
+TOOL_IDS = {"sandbase_exa_search": "exa/search"}
+
 TASK_ALIASES = {
     "网页搜索": "web-search", "网络搜索": "web-search",
     "文生图": "text-to-image", "图生图": "image-to-image",
@@ -68,10 +71,13 @@ def main():
     ap.add_argument("--search", help="match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID, e.g. exa/search")
+    ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
+    if a.json and not a.show:
+        ap.error("--json requires --show, e.g. --show exa/search --json")
     if a.limit < 1:
         ap.error("--limit must be positive")
     if a.free_only and a.show and not a.show.endswith(":free"):
@@ -79,12 +85,19 @@ def main():
     index = read_catalog("catalog/index.json", a.remote, ap)
     if a.show:
         model = next((row for row in index["models"] if row["name"] == a.show), None)
+        if model is None and a.show in TOOL_IDS:
+            model = next((row for row in index["models"] if row["name"] == TOOL_IDS[a.show]), None)
         if model is None:
+            if a.show.startswith("sandbase_"):
+                ap.error("Unknown MCP tool name. Use the model ID from sandbase discover with --show.")
             names = [row["name"] for row in index["models"]]
             matches = difflib.get_close_matches(a.show, names, n=3, cutoff=0.65)
             tip = "Did you mean " + ", ".join(matches) + "?" if matches else "Use --search to find an ID."
             ap.error(f"model not found in catalog: {a.show}. {tip}")
         rec = read_catalog(model["record"], a.remote, ap)
+        if a.json:
+            print(json.dumps(rec, indent=2, ensure_ascii=False))
+            return
         print(json.dumps({k: rec[k] for k in ("name", "type", "modes", "endpoints", "pricing") if k in rec}, indent=2))
         props = (rec.get("input_schema") or {}).get("properties", {})
         print("parameters:", ", ".join(f"{k}{'*' if k in (rec['input_schema'].get('required') or []) else ''}" for k in props))
@@ -104,13 +117,13 @@ def main():
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
     if words:
         query = " ".join(words)
-        terms = [TASK_ALIASES.get(word, word) for word in words]
+        terms = [TOOL_IDS.get(word, TASK_ALIASES.get(word, word)) for word in words]
         phrase = " ".join(terms)
 
         def rank(row):
             name = row["name"].casefold()
             title = (row.get("display_name") or "").casefold()
-            if query in (name, title):
+            if query in (name, title) or TOOL_IDS.get(query) == name:
                 return 0
             tags = [tag.casefold() for tag in row["tags"]]
             fields = [name, title, row["vendor"], row["description"], *tags]
