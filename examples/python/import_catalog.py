@@ -471,6 +471,9 @@ def main():
             similar = difflib.get_close_matches(words[0], names, n=3, cutoff=0.8)
             if similar:
                 tip = "Did you mean " + ", ".join(similar) + "?"
+        if free_only and a.type == "api":
+            tip += (" The :free suffix does not indicate data API quota eligibility."
+                    " After signing in, check free_api_quota.remaining with sandbase balance --json.")
         scope = "Free index" if subset else "Catalog"
         print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
     label = "free IDs" if subset else "capabilities"
