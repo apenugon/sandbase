@@ -34,7 +34,15 @@ PLATFORMS = {
     "哔哩哔哩": "bilibili", "b站": "bilibili", "油管": "youtube", "推特": "twitter",
 }
 
+IMAGE_LOOKUPS = {"bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search"}
 TASK_ALIASES = {
+    "以图搜图": "reverse-image-search",
+    "反向搜图": "reverse-image-search",
+    "反向图片搜索": "reverse-image-search",
+    "识图搜索": "reverse-image-search",
+    "reverse image search": "reverse-image-search",
+    "visual search": "reverse-image-search",
+
     "聊天": "chat", "对话": "chat", "聊天模型": "chat", "对话模型": "chat",
     "网页搜索": "web-search", "网络搜索": "web-search",
     "搜网页": "web-search", "搜索网页": "web-search", "联网搜索": "web-search",
@@ -454,6 +462,10 @@ def main():
             if query in (name, title) or TOOL_IDS.get(query) == name:
                 return 0
             tags = [tag.casefold() for tag in row["tags"]]
+            if name in IMAGE_LOOKUPS:
+                tags.append("reverse-image-search")
+            if "reverse-image-search" in terms and "reverse-image-search" not in tags:
+                return None
             fields = [name, title, row["vendor"], row["description"], *tags]
             text = " ".join(fields).casefold()
             if phrase.replace(" ", "-") in tags:

@@ -241,6 +241,17 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("demo/text-to-speech", result.stdout)
         self.assertNotIn("demo/speech-to-text", result.stdout)
 
+    def test_reverse_search_requires_an_image_input(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for row, name in zip(data["models"], ("google/lens", "douyin/search/image-search")):
+            row.update(name=name, type="api", tags=[], description="visual search")
+        path.write_text(json.dumps(data))
+        for query in ("以图搜图", "反向搜图", "reverse image search", "visual search"):
+            result = self.invoke("--search", query)
+            self.assertIn("google/lens", result.stdout)
+            self.assertNotIn("douyin/search/image-search", result.stdout)
+
     def test_upscaling_does_not_mix_media(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
