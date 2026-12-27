@@ -14,6 +14,7 @@ import gzip
 import http.client
 import json
 import sys
+import urllib.parse
 import urllib.request
 import zlib
 from pathlib import Path
@@ -71,12 +72,27 @@ def main():
     ap.add_argument("--type")
     ap.add_argument("--search", help="match ID, display name, vendor, description or tags. Chinese task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", help="inspect an exact catalog ID, e.g. exa/search")
+    ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
+    if a.show is not None:
+        a.show = a.show.strip()
+        if not a.show:
+            ap.error("--show needs a catalog ID or pricing link")
+        if "://" in a.show:
+            # Read only the ID. Never request the pasted URL or print its query.
+            try:
+                url = urllib.parse.urlsplit(a.show)
+                ids = urllib.parse.parse_qs(url.query, keep_blank_values=True).get("model", [])
+            except ValueError:
+                ap.error("Invalid pricing link. Use --show with an exact catalog ID.")
+            if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
+                    or url.path not in ("/cli/", "/cli/zh/") or len(ids) != 1 or not ids[0]):
+                ap.error("Expected a SandBase CLI pricing link with one model ID.")
+            a.show = ids[0]
     if a.json and not a.show:
         ap.error("--json requires --show, e.g. --show exa/search --json")
     if a.limit < 1:
