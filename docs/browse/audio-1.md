@@ -1,6 +1,10 @@
 # SandBase audio · `ace/ace-step` to `stability-ai/stable-audio/3/small/music/audio-outpainting`
 
-[All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)
+Page 1 of 2 · [All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)
+
+Snapshot prices in USD. Token prices show input / output per million tokens. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`stability-ai/stable-audio/3/small/music/audio-inpainting`](../models/stability-ai/stable-audio/3/small/music/audio-inpainting.md) | 0.026 / call | async | Stable Audio 3 Small Music by Stability AI regenerates a chosen time range inside an existing clip from a text prompt… |
 | [`stability-ai/stable-audio/3/small/music/audio-outpainting`](../models/stability-ai/stable-audio/3/small/music/audio-outpainting.md) | 0.0265 / call | async | Stable Audio 3 Small Music by Stability AI extends an existing clip with new audio before or after it, guided by a… |
 
-[All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)
+Page 1 of 2 · [All audio ranges](../INDEX.md#audio) · [Next page](audio-2.md)

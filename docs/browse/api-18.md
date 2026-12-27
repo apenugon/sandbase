@@ -1,6 +1,10 @@
 # SandBase api · `twitter/web/latest-post-comments` to `weibo/app/hot-search-categories`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-17.md) · [Next page](api-19.md)
+Page 18 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-17.md) · [Next page](api-19.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`weibo/app/hot-search-brief`](../models/weibo/app/hot-search-brief.md) | 0.001 / call | sync | Get hot search brief on Weibo. Returns the platform data as structured JSON. |
 | [`weibo/app/hot-search-categories`](../models/weibo/app/hot-search-categories.md) | 0.001 / call | sync | Returns all available hot search categories from Weibo. Enables browsing trending topics segmented by specific Weibo… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-17.md) · [Next page](api-19.md)
+Page 18 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-17.md) · [Next page](api-19.md)

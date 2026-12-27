@@ -1,6 +1,10 @@
 # SandBase api · `douyin/search/search-suggest` to `douyin/xingtu/kol-service-price-v1`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-5.md) · [Next page](api-7.md)
+Page 6 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-5.md) · [Next page](api-7.md)
+
+Snapshot prices in USD. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`douyin/xingtu/kol-rec-videos-v1`](../models/douyin/xingtu/kol-rec-videos-v1.md) | 0.02 / call | sync | Returns recommended videos for a Douyin Xingtu creator based on the provided creator ID. Useful for discovering… |
 | [`douyin/xingtu/kol-service-price-v1`](../models/douyin/xingtu/kol-service-price-v1.md) | 0.021429 / call | sync | Get the XingTu rate card of a Douyin KOL: price per collaboration type (sponsored video, live and more), settlement… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-5.md) · [Next page](api-7.md)
+Page 6 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-5.md) · [Next page](api-7.md)

@@ -1,6 +1,10 @@
 # SandBase api · `channel3/lookup` to `dataforseo/v3/backlinks/bulk_spam_score/live`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)
+Page 3 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`dataforseo/v3/backlinks/bulk_referring_domains/live`](../models/dataforseo/v3/backlinks/bulk_referring_domains/live.md) | ~0.024072 | sync | Referring domain counts for up to 1,000 domains, subdomains or pages in one request. |
 | [`dataforseo/v3/backlinks/bulk_spam_score/live`](../models/dataforseo/v3/backlinks/bulk_spam_score/live.md) | ~0.024072 | sync | Backlink spam scores for up to 1,000 domains, subdomains or pages. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)
+Page 3 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-2.md) · [Next page](api-4.md)

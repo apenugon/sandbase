@@ -125,6 +125,14 @@ class BrowseIndexTest(unittest.TestCase):
             for target in re.findall(r"\]\((browse/[^)]+\.md)\)", summary):
                 page = docs / target
                 text = page.read_text(encoding="utf-8")
+                self.assertIn("Snapshot prices in USD", text)
+                if "per 1M tok" in text:
+                    self.assertIn("input / output per million tokens", text)
+                if "Previous page" in text or "Next page" in text:
+                    self.assertIn(f"Page {int(page.stem.rsplit('-', 1)[1])} of ", text)
+                for link in ("../platforms/README.md", "../guides/offline-catalog.md"):
+                    self.assertIn(f"]({link})", text)
+                    self.assertTrue((ROOT / "docs/browse" / link).is_file())
                 links = re.findall(r"\]\(\.\./models/([^)]+)\.md\)", text)
                 self.assertTrue(0 < len(links) <= 150)
                 found.extend(links)

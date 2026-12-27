@@ -1,6 +1,10 @@
 # SandBase api · `opoint/suggest` to `polymarket/fee-rate`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-12.md) · [Next page](api-14.md)
+Page 13 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-12.md) · [Next page](api-14.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`polymarket/events-tags`](../models/polymarket/events-tags.md) | 0.00044 / call (free quota) | sync | Get event tags from Polymarket. Returns the official Polymarket API response unchanged. |
 | [`polymarket/fee-rate`](../models/polymarket/fee-rate.md) | 0.012 / call | sync | Retrieves the base fee rate for a specific token ID. The fee rate can be provided either as a query parameter or as a… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-12.md) · [Next page](api-14.md)
+Page 13 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-12.md) · [Next page](api-14.md)

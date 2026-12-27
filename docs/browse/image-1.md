@@ -1,6 +1,10 @@
 # SandBase image · `alibaba/qwen-image-2` to `midjourney/midjourney-v8.1/edit`
 
-[All image ranges](../INDEX.md#image) · [Next page](image-2.md)
+Page 1 of 2 · [All image ranges](../INDEX.md#image) · [Next page](image-2.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`midjourney/midjourney-v8.1`](../models/midjourney/midjourney-v8.1.md) | 0.089–0.133 | async | Midjourney V8.1 text-to-image generation. |
 | [`midjourney/midjourney-v8.1/edit`](../models/midjourney/midjourney-v8.1/edit.md) | 0.133 | async | Midjourney V8.1 Canvas Edit places an earlier Midjourney V8.1 image on a canvas and repaints masked or empty areas… |
 
-[All image ranges](../INDEX.md#image) · [Next page](image-2.md)
+Page 1 of 2 · [All image ranges](../INDEX.md#image) · [Next page](image-2.md)

@@ -1,6 +1,10 @@
 # SandBase video · `alibaba/flashvsr` to `kwaivgi/kling-video/o3/standard/reference-to-video`
 
-[All video ranges](../INDEX.md#video) · [Next page](video-2.md)
+Page 1 of 3 · [All video ranges](../INDEX.md#video) · [Next page](video-2.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`kwaivgi/kling-video/o3/standard/image-to-video`](../models/kwaivgi/kling-video/o3/standard/image-to-video.md) | 0.252–0.896 | async | Kling O3 Standard Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-15… |
 | [`kwaivgi/kling-video/o3/standard/reference-to-video`](../models/kwaivgi/kling-video/o3/standard/reference-to-video.md) | 0.252–0.896 | async | Kling O3 Standard Reference to Video by Kuaishou generates a 3-15 second 720p video that keeps characters and objects… |
 
-[All video ranges](../INDEX.md#video) · [Next page](video-2.md)
+Page 1 of 3 · [All video ranges](../INDEX.md#video) · [Next page](video-2.md)

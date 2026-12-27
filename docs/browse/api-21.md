@@ -1,6 +1,10 @@
 # SandBase api · `zhihu/user-info` to `zoopla/search-sold-house-prices`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-20.md)
+Page 21 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-20.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -64,4 +68,4 @@
 | [`zoopla/search-properties-to-rent`](../models/zoopla/search-properties-to-rent.md) | 0.03 / call | sync | Search properties to rent in a specific UK location. Returns paginated results including featured and regular rental… |
 | [`zoopla/search-sold-house-prices`](../models/zoopla/search-sold-house-prices.md) | 0.06 / call | sync | Search sold house prices in a specific area. Returns paginated results with property sale history including last sale… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-20.md)
+Page 21 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-20.md)

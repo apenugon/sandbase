@@ -1,6 +1,10 @@
 # SandBase api · `polymarket/fee-rate-by-token-id` to `scrapecreators/reddit-search-posts`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-13.md) · [Next page](api-15.md)
+Page 14 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-13.md) · [Next page](api-15.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`scrapecreators/reddit-post-comments`](../models/scrapecreators/reddit-post-comments.md) | ~0.002 | sync | Retrieves comments and post details from a Reddit post by URL. |
 | [`scrapecreators/reddit-search-posts`](../models/scrapecreators/reddit-search-posts.md) | ~0.002 | sync | Searches across all of Reddit for posts or comments matching a query. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-13.md) · [Next page](api-15.md)
+Page 14 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-13.md) · [Next page](api-15.md)

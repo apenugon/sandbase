@@ -2,6 +2,10 @@
 
 [All llm ranges](../INDEX.md#llm)
 
+Snapshot prices in USD. Token prices show input / output per million tokens. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
+
 | name | price (USD) | modes | description |
 |---|---|---|---|
 | [`alibaba/qwen3-32b`](../models/alibaba/qwen3-32b.md) | 0.16 / 0.64 per 1M tok | sync | Qwen3 32B is the largest dense model in Alibaba's open-weight Qwen3 family, released in April 2025 with 32.8 billion… |

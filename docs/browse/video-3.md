@@ -1,6 +1,10 @@
 # SandBase video · `vidu/q3/reference-to-video/mix` to `x-ai/grok-imagine-video/video-extend`
 
-[All video ranges](../INDEX.md#video) · [Previous page](video-2.md)
+Page 3 of 3 · [All video ranges](../INDEX.md#video) · [Previous page](video-2.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -23,4 +27,4 @@
 | [`x-ai/grok-imagine-video/video-edit`](../models/x-ai/grok-imagine-video/video-edit.md) | ~0.4 | async | Grok Imagine Video Edit is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
 | [`x-ai/grok-imagine-video/video-extend`](../models/x-ai/grok-imagine-video/video-extend.md) | ~0.5 | async | Grok Imagine Video Extend is xAI's video-to-video AI model. Transform, enhance, and edit video content using text… |
 
-[All video ranges](../INDEX.md#video) · [Previous page](video-2.md)
+Page 3 of 3 · [All video ranges](../INDEX.md#video) · [Previous page](video-2.md)

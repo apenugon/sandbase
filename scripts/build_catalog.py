@@ -975,9 +975,19 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
                 nav.append(f"[Previous page]({slug}-{number - 1}.md)")
             if number < len(pages):
                 nav.append(f"[Next page]({slug}-{number + 1}.md)")
+            if len(pages) > 1:
+                nav.insert(0, f"Page {number} of {len(pages)}")
             links = " · ".join(nav)
+            legend = ["Snapshot prices in USD."]
+            if any("usd_per_million_tokens" in row["price"] for row in page):
+                legend.append("Token prices show input / output per million tokens.")
+            if any("usd_reference" in row["price"] for row in page):
+                legend.append("~ marks a reference price.")
+            legend.append("[Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.")
             content = [
                 f"# SandBase {t} · {span}", "", links, "",
+                " ".join(legend), "",
+                "[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)", "",
                 "| name | price (USD) | modes | description |", "|---|---|---|---|",
                 *(browse_row(row, model_paths) for row in page), "", links, "",
             ]

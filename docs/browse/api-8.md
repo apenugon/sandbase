@@ -1,6 +1,10 @@
 # SandBase api · `fda/approvals-novel-drug-approvals` to `fred/series-search-related-tags`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-7.md) · [Next page](api-9.md)
+Page 8 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-7.md) · [Next page](api-9.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`fred/series-search`](../models/fred/series-search.md) | 1e-05 / call (free quota) | sync | Search Series from FRED. Returns the official FRED API response unchanged. |
 | [`fred/series-search-related-tags`](../models/fred/series-search-related-tags.md) | 1e-05 / call | sync | Search Series Related Tags from FRED. Returns the official FRED API response unchanged. |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-7.md) · [Next page](api-9.md)
+Page 8 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-7.md) · [Next page](api-9.md)

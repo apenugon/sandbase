@@ -1,6 +1,10 @@
 # SandBase api · `weibo/app/search-all` to `xiaohongshu/pgy-v2/data-v3-notes-rate`
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
+Page 19 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
+
+Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
+
+[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)
 
 | name | price (USD) | modes | description |
 |---|---|---|---|
@@ -155,4 +159,4 @@
 | [`xiaohongshu/pgy-v2/data-v3-fans-summary`](../models/xiaohongshu/pgy-v2/data-v3-fans-summary.md) | 0.021429 / call | sync | Get the Xiaohongshu Pugongying follower summary for a known creator. Use it to review the account's aggregate audience… |
 | [`xiaohongshu/pgy-v2/data-v3-notes-rate`](../models/xiaohongshu/pgy-v2/data-v3-notes-rate.md) | 0.021429 / call | sync | Get Xiaohongshu Pugongying aggregate note performance metrics for a creator with business, note-type, date-range, and… |
 
-[All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
+Page 19 of 21 · [All api ranges](../INDEX.md#api) · [Previous page](api-18.md) · [Next page](api-20.md)
