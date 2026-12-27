@@ -18,6 +18,8 @@ Find products across retailers that match an image URL, with offers.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<image_url>` with a public product image URL. Include it on every page, even when using `page_token`.
+
 **curl**
 
 ```bash

@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tradingview/scan-forex"}'
+  -d '{"model": "tradingview/scan-forex", "symbols": "EURUSD,GBPUSD,USDJPY", "exchange": "FX"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tradingview/scan-forex', {})
+result = SandBase().run('tradingview/scan-forex', {'symbols': 'EURUSD,GBPUSD,USDJPY', 'exchange': 'FX'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("tradingview/scan-forex", {});
+const result = await new SandBase().run("tradingview/scan-forex", {
+  "symbols": "EURUSD,GBPUSD,USDJPY",
+  "exchange": "FX"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +69,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "tradingview/scan-forex", sandbase.Params{})
+	result, err := c.Run(ctx, "tradingview/scan-forex", sandbase.Params{
+		"symbols": "EURUSD,GBPUSD,USDJPY",
+		"exchange": "FX",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

@@ -13,7 +13,7 @@ Call 3 Amazon France endpoints through SandBase with one API key: no separate ac
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "amazon-fr/product"}'
+  -d '{"model": "amazon-fr/product", "asin": "B0GFBS22KN"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

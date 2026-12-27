@@ -14,7 +14,7 @@ Call 4 Foreplay endpoints through SandBase with one API key: no separate account
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "foreplay/ad-search"}'
+  -d '{"model": "foreplay/ad-search", "query": "running shoes", "limit": 3}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

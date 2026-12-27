@@ -15,7 +15,7 @@ Call 5 USDA FoodData Central endpoints through SandBase with one API key: no sep
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "usda-fooddata/get-food"}'
+  -d '{"model": "usda-fooddata/get-food", "fdc_id": 2705709}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

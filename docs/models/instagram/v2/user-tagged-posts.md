@@ -24,7 +24,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "instagram/v2/user-tagged-posts"}'
+  -d '{"model": "instagram/v2/user-tagged-posts", "username": "instagram", "user_id": "18527"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -32,7 +32,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('instagram/v2/user-tagged-posts', {})
+result = SandBase().run('instagram/v2/user-tagged-posts', {'username': 'instagram', 'user_id': '18527'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("instagram/v2/user-tagged-posts", {});
+const result = await new SandBase().run("instagram/v2/user-tagged-posts", {
+  "username": "instagram",
+  "user_id": "18527"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -67,7 +70,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "instagram/v2/user-tagged-posts", sandbase.Params{})
+	result, err := c.Run(ctx, "instagram/v2/user-tagged-posts", sandbase.Params{
+		"username": "instagram",
+		"user_id": "18527",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

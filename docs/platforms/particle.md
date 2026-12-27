@@ -111,7 +111,7 @@ Call 101 Particle endpoints through SandBase with one API key: no separate accou
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-co-occurrence"}'
+  -d '{"model": "particle/advertising-co-occurrence", "company_id": "betterhelp.com", "limit": 10}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

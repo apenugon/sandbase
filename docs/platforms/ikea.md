@@ -18,7 +18,7 @@ Call 8 IKEA endpoints through SandBase with one API key: no separate account, on
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ikea/availability"}'
+  -d '{"model": "ikea/availability", "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

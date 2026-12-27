@@ -16,7 +16,7 @@ Call 6 Resident Advisor endpoints through SandBase with one API key: no separate
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "resident-advisor/areas"}'
+  -d '{"model": "resident-advisor/areas", "query": "berlin"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

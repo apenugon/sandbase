@@ -16,7 +16,7 @@ Call 6 Workable endpoints through SandBase with one API key: no separate account
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "workable/board-job"}'
+  -d '{"model": "workable/board-job", "id": "7ebead69-4c03-4994-9946-e8d193dda267"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

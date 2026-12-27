@@ -17,7 +17,7 @@ Call 7 EUR-Lex endpoints through SandBase with one API key: no separate account,
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "eur-lex/law-act"}'
+  -d '{"model": "eur-lex/law-act", "celex": "32016R0679"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

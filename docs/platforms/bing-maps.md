@@ -13,7 +13,7 @@ Call 1 Bing Maps endpoints through SandBase with one API key: no separate accoun
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bing-maps/maps"}'
+  -d '{"model": "bing-maps/maps", "q": "coffee", "cp": "47.6062~-122.3321"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -561,14 +561,52 @@ def sample_value(k: str, p: dict, rec: dict, documented: dict):
     return "<" + k + ">"
 
 
+def usable_example(value, field: dict) -> bool:
+    """Conservative filter for documented inputs when required is empty."""
+    kind = field.get("type")
+    if "enum" in field and value not in field["enum"]:
+        return False
+    if not kind and field.get("anyOf"):
+        return any(usable_example(value, option) for option in field["anyOf"])
+    if kind == "object":
+        if not isinstance(value, dict) or not value or not set(field.get("required") or []) <= value.keys():
+            return False
+        props = field.get("properties")
+        if props:
+            return all(usable_example(v, props.get(k) or {}) for k, v in value.items())
+        return all(type(v) in (str, int, float, bool) and not PLACEHOLDER.match(str(v)) for v in value.values())
+    if kind == "string":
+        return isinstance(value, str) and (bool(value.strip()) or field.get("example") == "") and not PLACEHOLDER.match(value)
+    if kind == "boolean":
+        return isinstance(value, bool)
+    if kind in ("integer", "number"):
+        if type(value) not in ((int,) if kind == "integer" else (int, float)):
+            return False
+        return field.get("minimum", -float("inf")) <= value <= field.get("maximum", float("inf"))
+    if kind == "array":
+        if isinstance(value, list) and value and value == field.get("example"):
+            return True
+        return isinstance(value, list) and bool(value) and all(
+            usable_example(item, field.get("items") or {}) for item in value)
+    return False
+
+
 def sample_body(rec: dict) -> dict:
     """Request body for the code samples: a published example, else the required fields
     filled from the schema (example / examples / default / enum) and the documented curl body."""
-    if rec.get("examples"):
-        return dict(rec["examples"][0]["input"])
     schema = rec.get("input_schema") or {}
+    if rec.get("examples") and (rec["examples"][0]["input"] or rec.get("type") != "api" or schema.get("required")):
+        return dict(rec["examples"][0]["input"])
     props = schema.get("properties") or {}
     documented = documented_body(rec)
+    # The markets docs also show a response-only "active" flag. Use a bounded list request.
+    if rec.get("name") == "polymarket/markets" and documented == {"limit": 1, "active": True} and "active" not in props:
+        documented = {"limit": 1}
+    # Alternative fields may be individually optional but jointly necessary.
+    # Keep the documented combination intact or fall back to the required fields.
+    if rec.get("type") == "api" and not schema.get("required") and documented:
+        if all(usable_example(value, props.get(key) or {}) for key, value in documented.items()):
+            return documented
     return {k: sample_value(k, props.get(k) or {}, rec, documented) for k in schema.get("required") or []}
 
 
@@ -876,6 +914,12 @@ def render_md(rec: dict, platform: str) -> str:
         body = {"model": n, **sample_body(rec)}
         lines += [f"Modes: {', '.join(rec['modes'])} (default `{rec['default_mode']}`). Only pass `mode` values listed here. "
                   "The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.", ""]
+        if n == "alibaba-com/image-search":
+            lines += ["Use either `image_url` (a public JPG or PNG up to 5 MB) or `url` "
+                      "(an Alibaba.com product link). Send exactly one.", ""]
+        elif n == "channel3/image-search":
+            lines += ["Replace `<image_url>` with a public product image URL. Include it on every page, "
+                      "even when using `page_token`.", ""]
         lines += snippets_run(n, body)
         if "async" in rec["modes"]:
             lines += ["With plain HTTP, async runs return `{\"id\", \"status\": \"pending\"}`. Poll until `completed` or `failed`:", "",

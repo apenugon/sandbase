@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "eastmoney/community-posts"}'
+  -d '{"model": "eastmoney/community-posts", "page": 1, "page_size": 5}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('eastmoney/community-posts', {})
+result = SandBase().run('eastmoney/community-posts', {'page': 1, 'page_size': 5})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("eastmoney/community-posts", {});
+const result = await new SandBase().run("eastmoney/community-posts", {
+  "page": 1,
+  "page_size": 5
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +69,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "eastmoney/community-posts", sandbase.Params{})
+	result, err := c.Run(ctx, "eastmoney/community-posts", sandbase.Params{
+		"page": 1,
+		"page_size": 5,
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

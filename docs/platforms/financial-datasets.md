@@ -34,7 +34,7 @@ Call 24 Financial Datasets endpoints through SandBase with one API key: no separ
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "financial-datasets/analyst-estimates"}'
+  -d '{"model": "financial-datasets/analyst-estimates", "limit": "2", "period": "annual", "ticker": "AAPL"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

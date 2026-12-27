@@ -15,7 +15,7 @@ Call 5 Hugging Face endpoints through SandBase with one API key: no separate acc
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "huggingface/card"}'
+  -d '{"model": "huggingface/card", "repo_id": "google-bert/bert-base-uncased"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

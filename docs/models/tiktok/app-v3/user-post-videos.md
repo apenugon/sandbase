@@ -24,7 +24,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tiktok/app-v3/user-post-videos"}'
+  -d '{"model": "tiktok/app-v3/user-post-videos", "sec_user_id": "MS4wLjABAAAAv7iSuuXDJGDvJkmH_vz1qkDZYo1apxgzaxdBSeIuPiM", "region": "US"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -32,7 +32,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tiktok/app-v3/user-post-videos', {})
+result = SandBase().run('tiktok/app-v3/user-post-videos', {'sec_user_id': 'MS4wLjABAAAAv7iSuuXDJGDvJkmH_vz1qkDZYo1apxgzaxdBSeIuPiM', 'region': 'US'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("tiktok/app-v3/user-post-videos", {});
+const result = await new SandBase().run("tiktok/app-v3/user-post-videos", {
+  "sec_user_id": "MS4wLjABAAAAv7iSuuXDJGDvJkmH_vz1qkDZYo1apxgzaxdBSeIuPiM",
+  "region": "US"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -67,7 +70,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "tiktok/app-v3/user-post-videos", sandbase.Params{})
+	result, err := c.Run(ctx, "tiktok/app-v3/user-post-videos", sandbase.Params{
+		"sec_user_id": "MS4wLjABAAAAv7iSuuXDJGDvJkmH_vz1qkDZYo1apxgzaxdBSeIuPiM",
+		"region": "US",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

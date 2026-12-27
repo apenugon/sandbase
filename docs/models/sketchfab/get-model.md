@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sketchfab/get-model"}'
+  -d '{"model": "sketchfab/get-model", "uid": "9aea3b516d3e4e169710049b32282670"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sketchfab/get-model', {})
+result = SandBase().run('sketchfab/get-model', {'uid': '9aea3b516d3e4e169710049b32282670'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("sketchfab/get-model", {});
+const result = await new SandBase().run("sketchfab/get-model", {
+  "uid": "9aea3b516d3e4e169710049b32282670"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +70,9 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "sketchfab/get-model", sandbase.Params{})
+	result, err := c.Run(ctx, "sketchfab/get-model", sandbase.Params{
+		"uid": "9aea3b516d3e4e169710049b32282670",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

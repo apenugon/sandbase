@@ -13,7 +13,7 @@ Call 3 Recherche d'entreprises endpoints through SandBase with one API key: no s
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "recherche-entreprises/get-company"}'
+  -d '{"model": "recherche-entreprises/get-company", "siren": "344366315"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

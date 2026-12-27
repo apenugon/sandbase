@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "npm/get-package-version"}'
+  -d '{"model": "npm/get-package-version", "name": "express", "version": "4.18.2"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('npm/get-package-version', {})
+result = SandBase().run('npm/get-package-version', {'name': 'express', 'version': '4.18.2'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,10 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("npm/get-package-version", {});
+const result = await new SandBase().run("npm/get-package-version", {
+  "name": "express",
+  "version": "4.18.2"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -68,7 +71,10 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "npm/get-package-version", sandbase.Params{})
+	result, err := c.Run(ctx, "npm/get-package-version", sandbase.Params{
+		"name": "express",
+		"version": "4.18.2",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

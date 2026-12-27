@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tiktok/ad-transparency-search"}'
+  -d '{"model": "tiktok/ad-transparency-search", "days": 30, "limit": 20, "query": "nike", "region": "DE"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tiktok/ad-transparency-search', {})
+result = SandBase().run('tiktok/ad-transparency-search', {'days': 30, 'limit': 20, 'query': 'nike', 'region': 'DE'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -40,7 +40,12 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 ```js
 import { SandBase } from "./dist/index.js";
 
-const result = await new SandBase().run("tiktok/ad-transparency-search", {});
+const result = await new SandBase().run("tiktok/ad-transparency-search", {
+  "days": 30,
+  "limit": 20,
+  "query": "nike",
+  "region": "DE"
+});
 console.log(result.output ?? result.outputs ?? result);
 ```
 
@@ -66,7 +71,12 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	result, err := c.Run(ctx, "tiktok/ad-transparency-search", sandbase.Params{})
+	result, err := c.Run(ctx, "tiktok/ad-transparency-search", sandbase.Params{
+		"days": 30,
+		"limit": 20,
+		"query": "nike",
+		"region": "DE",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}

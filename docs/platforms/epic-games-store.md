@@ -22,7 +22,7 @@ Call 12 Epic Games Store endpoints through SandBase with one API key: no separat
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "epic-games/browse-discounted-games"}'
+  -d '{"model": "epic-games/browse-discounted-games", "tag": "", "count": 5, "start": 0, "sort_by": "releaseDate", "category": "games/edition/base", "sort_dir": "ASC"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
