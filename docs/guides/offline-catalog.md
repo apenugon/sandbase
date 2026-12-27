@@ -1,5 +1,7 @@
 # Read a SandBase model schema offline with Python
 
+[简体中文](offline-catalog.zh-CN.md)
+
 From the repository root, inspect a web search API without a key or network access.
 
 ```sh
