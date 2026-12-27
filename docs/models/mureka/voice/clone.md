@@ -19,6 +19,8 @@ Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal 
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<audio>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

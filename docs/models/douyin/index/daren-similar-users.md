@@ -18,6 +18,8 @@ Returns a list of similar Douyin daren accounts based on a specified user profil
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<user_id>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

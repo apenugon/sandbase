@@ -18,6 +18,8 @@ Returns a video performance overview for a TikTok Shop creator account over a ti
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+**Private session data required.** This request sends an account cookie to the API. Keep real cookies out of saved examples, shell history, chats and issues. Skip this call if you only want to inspect the schema.
+
 **curl**
 
 ```bash

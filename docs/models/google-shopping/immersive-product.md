@@ -18,6 +18,8 @@ Get the full Google Shopping product view by page token: specifications, ratings
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<page_token>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

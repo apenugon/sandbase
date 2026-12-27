@@ -18,6 +18,8 @@ Retrieve product image URLs for one or more products by their numeric IDs (up to
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<product_ids>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

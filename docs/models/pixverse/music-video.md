@@ -20,6 +20,8 @@ Formula: `Math.min(360.0, Math.max(10.0, Math.ceil(usage.duration ?? media_durat
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<audio>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

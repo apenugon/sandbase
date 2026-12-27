@@ -18,6 +18,8 @@ Get an Apple Maps place by MUID with name, category, rating, address, phone, web
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<muid>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

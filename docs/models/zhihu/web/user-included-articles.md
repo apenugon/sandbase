@@ -18,6 +18,8 @@ Returns articles included or featured by a specific Zhihu user. Filter results u
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<user_url_token>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

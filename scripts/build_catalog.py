@@ -546,7 +546,10 @@ def sample_value(k: str, p: dict, rec: dict, documented: dict):
     if "example" in p:
         return p["example"]
     if isinstance(p.get("examples"), list) and p["examples"]:
-        return p["examples"][0]
+        examples = p["examples"]
+        if p.get("type") == "array" and not isinstance(examples[0], list):
+            return examples[:p.get("maxItems")]
+        return examples[0]
     if "default" in p:
         return p["default"]
     if p.get("enum"):
@@ -555,15 +558,21 @@ def sample_value(k: str, p: dict, rec: dict, documented: dict):
     if v is not None and not (isinstance(v, str) and PLACEHOLDER.match(v)):
         return v
     if p.get("type") in ("integer", "number"):
-        return p.get("minimum", 1) or 1
+        low = p.get("minimum", 1)
+        return min(max(1, low), p.get("maximum", max(1, low)))
     if p.get("type") == "boolean":
         return False
     if rec.get("name") == "channel3/image-search" and k == "image_url":
         return CONFIG["quickstart_images"]["channel3/image-search"]
     if k == "prompt" and rec.get("type") in SAMPLE_PROMPT:
         return SAMPLE_PROMPT[rec["type"]]
+    if p.get("type") == "object":
+        fields = p.get("properties") or {}
+        if rec.get("name") == "channel3/browse" and k == "filters" and "age" in fields:
+            return {"age": ["adult"]}
+        return {key: sample_value(key, fields.get(key) or {}, rec, {}) for key in p.get("required") or []}
     if p.get("type") == "array":
-        return ["<" + k + ">"]
+        return [sample_value(k, p.get("items") or {}, rec, {})]
     return "<" + k + ">"
 
 
@@ -601,7 +610,7 @@ def sample_body(rec: dict) -> dict:
     """Request body for the code samples: a published example, else the required fields
     filled from the schema (example / examples / default / enum) and the documented curl body."""
     schema = rec.get("input_schema") or {}
-    if rec.get("examples") and (rec["examples"][0]["input"] or rec.get("type") != "api" or schema.get("required")):
+    if rec.get("examples") and (rec["examples"][0]["input"] or rec.get("type") != "api"):
         return dict(rec["examples"][0]["input"])
     props = schema.get("properties") or {}
     documented = documented_body(rec)
@@ -653,6 +662,18 @@ def snippets_run(name: str, body: dict) -> list[str]:
             body[field] = f"<{field}>"
             notes.extend([f"Replace `<{field}>` with the `{field}` from {source} before running these examples.", ""])
     params = {k: v for k, v in body.items() if k != "model"}
+    placeholders = [k for k, v in params.items() if v == f"<{k}>" or v == [f"<{k}>"]]
+    if "cookie" in placeholders:
+        notes.extend(["**Private session data required.** This request sends an account cookie to the API. "
+                      "Keep real cookies out of saved examples, shell history, chats and issues. "
+                      "Skip this call if you only want to inspect the schema.", ""])
+    elif placeholders and not notes:
+        fields = ", ".join(f"`<{k}>`" for k in placeholders)
+        notes.extend([f"Replace {fields} with your own values before running any example. "
+                      "Keep the surrounding JSON structure.", ""])
+    if name in ("akta/news-by-id", "opoint/search-by-ids"):
+        notes.extend(["Replace the example numbers with actual IDs. Keep them as JSON integers without quotes.", ""])
+
     payload = json.dumps(body, ensure_ascii=False).replace("'", "'\\''")
     py_params = repr(params)
     ts_params = json.dumps(params, ensure_ascii=False, indent=2)

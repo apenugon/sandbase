@@ -18,6 +18,8 @@ Find products similar to a given product, in the same category, with offers.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<product_id>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash

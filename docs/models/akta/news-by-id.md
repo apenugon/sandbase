@@ -18,12 +18,14 @@ Fetch complete news article records by their article ids.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace the example numbers with actual IDs. Keep them as JSON integers without quotes.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "akta/news-by-id", "news_ids": ["<news_ids>"]}'
+  -d '{"model": "akta/news-by-id", "news_ids": [1]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('akta/news-by-id', {'news_ids': ['<news_ids>']})
+result = SandBase().run('akta/news-by-id', {'news_ids': [1]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +44,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("akta/news-by-id", {
   "news_ids": [
-    "<news_ids>"
+    1
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -71,7 +73,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "akta/news-by-id", sandbase.Params{
-		"news_ids": []any{"<news_ids>"},
+		"news_ids": []any{1},
 	})
 	if err != nil {
 		log.Fatal(err)

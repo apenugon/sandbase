@@ -18,6 +18,8 @@ Get up to 200 reviews written by one Google Maps contributor.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<contributor_id>` with your own values before running any example. Keep the surrounding JSON structure.
+
 **curl**
 
 ```bash
