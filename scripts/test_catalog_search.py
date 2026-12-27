@@ -68,6 +68,30 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertIn("demo/chat:free", out.getvalue())
                 self.assertNotIn("preview", out.getvalue())
 
+    def test_remote_free_inspection_uses_record_path_and_falls_back_on_misses(self):
+        import io
+        import runpy
+        from unittest.mock import Mock, patch
+
+        main = runpy.run_path(str(self.script))["main"]
+        row = dict(name="demo/chat:free", type="llm", vendor="Demo", description="chat",
+                   tags=["chat"], price={}, record="catalog/models/demo/chat~3Afree.json")
+        full = dict(models=[row], count=1, generated_at="today")
+        record = {"name": row["name"], "input_schema": {}}
+        link = "https://sandbaseai.github.io/cli/zh/?model=demo%2Fchat%3Afree#inspect"
+        for item in [row, dict(row, record=""), dict(row, name="demo/other:free")]:
+            small = dict(full, scope="free", models=[item])
+            fetch = Mock(side_effect=[small, record] if item is row else [small, full, record])
+            with patch.dict(main.__globals__, load=fetch), \
+                    patch("sys.argv", ["catalog", "--remote", "--show", link, "--json"]), \
+                    patch("sys.stdout", new_callable=io.StringIO) as out:
+                main()
+            expected = ["catalog/free.json"]
+            if item is not row:
+                expected.append("catalog/index.json")
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], expected + [row["record"]])
+            self.assertEqual(json.loads(out.getvalue()), record)
+
     def test_remote_gzip_and_plain_json(self):
         import gzip
         import io

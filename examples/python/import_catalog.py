@@ -122,8 +122,15 @@ def main():
     if a.free_only and a.show and not a.show.endswith(":free"):
         ap.error("--free-only requires an exact --show ID ending in :free")
     if a.show:
-        index = read_catalog("catalog/index.json", a.remote, ap)
-        model = next((row for row in index["models"] if row["name"] == a.show), None)
+        subset = remote_free_index() if a.remote and a.show.endswith(":free") else None
+        model = None
+        if subset:
+            model = next((row for row in subset["models"] if row["name"] == a.show
+                          and isinstance(row.get("record"), str) and row["record"].strip()), None)
+        if model is None:
+            # A partial snapshot may lack this ID or its record path.
+            index = read_catalog("catalog/index.json", a.remote, ap)
+            model = next((row for row in index["models"] if row["name"] == a.show), None)
         if model is None and a.show in TOOL_IDS:
             model = next((row for row in index["models"] if row["name"] == TOOL_IDS[a.show]), None)
         if model is None:
