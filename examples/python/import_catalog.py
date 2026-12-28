@@ -55,7 +55,12 @@ LLM_CAPABILITIES = {
     "函数调用": "function_calling", "工具调用": "function_calling",
     "结构化输出": "structured_output", "音频输入": "audio_input",
 }
+EMBEDDING_TASKS = (
+    "向量", "向量模型", "文本向量", "文本向量化", "文本嵌入", "嵌入模型", "语义搜索", "语义检索",
+    "embeddings", "text embedding", "text embeddings", "embedding model", "embedding models", "semantic search",
+)
 TASK_ALIASES = {
+    **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **LLM_CAPABILITIES,
     "必应以图搜图": "bing/reverse-image",
     "必应识图": "bing/reverse-image",
@@ -131,7 +136,8 @@ TASK_ALIASES = {
     "music generation": "text-to-music",
 }
 
-TASK_TYPES = {**dict.fromkeys(LLM_CAPABILITIES, "llm"), "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
+TASK_TYPES = {**dict.fromkeys(EMBEDDING_TASKS, "embedding"),
+              **dict.fromkeys(LLM_CAPABILITIES, "llm"), "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
               "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video"}
 
 
@@ -631,6 +637,13 @@ def main():
                              for row in index["models"]):
             rows = [row for row in rows if (row.get("vendor") or "").casefold() == query]
         terms = [TASK_ALIASES.get(word, word) for word in words]
+        # A compatible API in the description need not be the provider.
+        if not vendor_slug and "embedding" in task_types and len(terms) == 2:
+            provider = next((term for term in terms if term != "embedding"), None)
+            if provider:
+                owned = [row for row in rows if row["name"].casefold().startswith(provider + "/")]
+                if owned:
+                    rows = owned
         phrase = " ".join(terms)
 
         by_tool = TOOL_NAME.fullmatch(query)
@@ -644,6 +657,8 @@ def main():
             if query in (name, title):
                 return 0
             tags = [tag.casefold() for tag in row["tags"]]
+            if row["type"] == "embedding":
+                tags.append("embedding")
             if name in IMAGE_LOOKUPS:
                 tags.append("reverse-image-search")
             if "reverse-image-search" in terms and "reverse-image-search" not in tags:

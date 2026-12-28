@@ -27,6 +27,23 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_embedding_tasks(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(type="embedding", name="demo/vector")
+        data["models"][1].update(type="audio", name="demo/audio-embeddings", tags=["embedding"])
+        path.write_text(json.dumps(data))
+        for query in ("文本向量", "向量模型", "语义搜索", "text embeddings", "semantic search", "demo embedding models"):
+            result = self.invoke("--search", query)
+            self.assertIn("demo/vector", result.stdout)
+            self.assertNotIn("demo/audio-embeddings", result.stdout)
+
+        data["models"][1].update(type="embedding", name="other/vector", description="demo-compatible")
+        path.write_text(json.dumps(data))
+        result = self.invoke("--search", "文本向量 demo")
+        self.assertIn("demo/vector", result.stdout)
+        self.assertNotIn("other/vector", result.stdout)
+
     def test_wechat_channels(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
