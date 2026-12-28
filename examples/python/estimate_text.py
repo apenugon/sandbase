@@ -55,7 +55,11 @@ def parse_link(link):
             raise ValueError
         return dict(pairs)
 
-    query = fields(url.query, {"model", "input", "output"})
+    query = fields(url.query, {"model", "input", "output", "python", "shell", "client"})
+    # Locale links may include setup preferences. They never affect the estimate.
+    if (query.get("python", "py") != "py" or query.get("shell", "cmd") != "cmd"
+            or not re.fullmatch(r"[a-z0-9-]{1,48}", query.get("client", "default"))):
+        raise ValueError
     fragment = fields(url.fragment, {"compare", "filter", "catalog"})
     if not all(re.fullmatch(r"[0-9]{1,9}", query.get(key, "")) for key in ("input", "output")):
         raise ValueError
