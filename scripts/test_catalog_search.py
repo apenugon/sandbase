@@ -346,13 +346,19 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][1]["price"]["free_quota"] = True
         data["models"][0]["price"]["free_quota"] = "false"
         path.write_text(json.dumps(data))
-        for query in ("exa free APIs", "抖音 免费 API", "免费API抖音", "抖音免费API",
+        for query in ("exa free APIs", "抖音 免费 API", "免费API抖音", "抖音免费API", "抖音免费接口", "免费额度抖音",
                       "free APIs", "免费 API", "免费接口", "free api exa", "免费API exa/search",
                       "https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
             self.assertNotIn("demo/tool", result.stdout)
             self.assertIn("sandbase balance", result.stderr)
+        for vendor, term in (("Bing Maps", "必应地图免费接口"), ("App Store", "免费额度苹果商店"),
+                             ("Toutiao", "今日头条免费API")):
+            data["models"][1]["vendor"] = vendor
+            path.write_text(json.dumps(data))
+            self.assertIn("exa/search", self.invoke("--search", term).stdout, term)
+        data["models"][1]["vendor"] = "Douyin"
         data["models"][0].update(price={"free_quota": True}, description="mentions Douyin")
         path.write_text(json.dumps(data))
         self.assertNotIn("demo/tool", self.invoke("--search", "Douyin free API").stdout)

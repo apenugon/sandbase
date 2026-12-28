@@ -29,7 +29,11 @@ RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 # Only map verified discovery pairs. Underscores alone cannot reconstruct IDs.
 TOOL_IDS = {"sandbase_exa_search": "exa/search"}
 
+QUOTA_TERMS = ("免费api", "免费接口", "免费额度")
 PLATFORMS = {
+    "今日头条": "toutiao", "头条": "toutiao", "皮皮虾": "pipixia", "西瓜视频": "xigua",
+    "苹果商店": "app store", "苹果应用商店": "app store", "谷歌应用商店": "google play",
+    "谷歌商店": "google play", "必应地图": "bing maps",
     "抖音": "douyin", "微博": "weibo", "知乎": "zhihu", "快手": "kuaishou",
     "哔哩哔哩": "bilibili", "b站": "bilibili", "油管": "youtube", "推特": "twitter",
 }
@@ -461,13 +465,16 @@ def main():
     # A shared API allowance is independent of :free model IDs.
     quota_api = False
     for i, token in enumerate(words):
-        if token in ("免费api", "免费接口", "免费额度"):
+        if token in QUOTA_TERMS:
             del words[i]
         elif token in ("free", "免费") and i + 1 < len(words) and words[i + 1] in ("api", "apis", "接口"):
             del words[i:i + 2]
         else:
             # Split a compact query only when the vendor is known. Preserve literal catalog IDs.
-            platform = next((key for key in PLATFORMS if token in (key + "免费api", "免费api" + key)), None)
+            if "免费" not in token:
+                continue
+            platform = next((key for key in PLATFORMS
+                             if any(token in (key + term, term + key) for term in QUOTA_TERMS)), None)
             if not platform:
                 continue
             words[i] = platform
