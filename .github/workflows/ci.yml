@@ -23,6 +23,9 @@ jobs:
       - name: Go
         working-directory: sdk/go
         run: go vet ./... && go test ./...
+      - name: Build and test JavaScript without npm
+        working-directory: sdk/typescript
+        run: node build-offline.mjs && node --test test/client.test.mjs
       - name: TypeScript
         working-directory: sdk/typescript
         run: npm ci --ignore-scripts --no-audit --no-fund && npm test

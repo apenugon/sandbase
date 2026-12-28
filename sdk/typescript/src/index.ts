@@ -39,9 +39,18 @@ const httpHints: Partial<Record<number, string>> = {
 };
 
 export class SandBaseError extends Error {
-  constructor(message: string, public status?: number, public body?: unknown,
-              public requestId?: string, public retryAfterSeconds?: number) {
+  status?: number;
+  body?: unknown;
+  requestId?: string;
+  retryAfterSeconds?: number;
+
+  constructor(message: string, status?: number, body?: unknown,
+              requestId?: string, retryAfterSeconds?: number) {
     super(message);
+    this.status = status;
+    this.body = body;
+    this.requestId = requestId;
+    this.retryAfterSeconds = retryAfterSeconds;
     this.name = "SandBaseError";
     // Keep the raw response available for explicit handling, outside normal logs.
     Object.defineProperty(this, "body", { enumerable: false });
