@@ -59,6 +59,12 @@ EMBEDDING_TASKS = (
     "向量", "向量模型", "文本向量", "文本向量化", "文本嵌入", "嵌入模型", "语义搜索", "语义检索",
     "embeddings", "text embedding", "text embeddings", "embedding model", "embedding models", "semantic search",
 )
+SHOPPING_TASKS = {
+    "product-search": ("/search", "/search-products"),
+    "product-details": ("/product", "/product-detail"),
+    "product-reviews": ("/reviews", "/product-reviews"),
+}
+
 TASK_ALIASES = {
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **LLM_CAPABILITIES,
@@ -71,6 +77,8 @@ TASK_ALIASES = {
     "地图评论": "google-maps/reviews", "地图评价": "google-maps/reviews",
     "谷歌地图搜索": "google-maps/search", "谷歌地图": "google-maps/",
     "商品搜索": "product-search", "搜索商品": "product-search",
+    "商品详情": "product-details", "商品评论": "product-reviews", "商品评价": "product-reviews",
+    "亚马逊报价": "amazon/offers", "亚马逊商品报价": "amazon/offers",
     "跨平台商品搜索": "channel3/search", "跨平台搜商品": "channel3/search",
     "谷歌反向搜图": "google/lens",
     "公众号文章搜索": "wechat-mp/article-search",
@@ -579,6 +587,10 @@ def main():
     words = a.search.casefold().split() if a.search is not None else []
     if a.search is not None and not words:
         ap.error("--search needs at least one word")
+    amazon = re.fullmatch(r"(?:亚马逊|amazon)(商品搜索|商品详情|商品评论|商品评价|评论|评价)", "".join(words))
+    if amazon:
+        task = amazon[1]
+        words = [task if task.startswith("商品") else "商品" + task, "vendor:amazon"]
     vendor_slug = re.fullmatch(r"vendor:([a-z0-9][a-z0-9._-]*)", words[-1]) if words else None
     if vendor_slug:
         words.pop()
@@ -645,6 +657,7 @@ def main():
     if vendor_slug:
         rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
     terms = [TASK_ALIASES.get(word, word) for word in words]
+    shopping = SHOPPING_TASKS.keys() & set(terms)
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
     required_types.update(OUTPUT_TYPES[term] for term in terms if term in OUTPUT_TYPES)
     capabilities = {LLM_CAPABILITIES[word] for word in words if word in LLM_CAPABILITIES}
@@ -706,10 +719,13 @@ def main():
                 tags.append("upscaling")
             if "google-maps/reviews" in terms and name != "google-maps/reviews":
                 return None
-            if "product-search" in terms:
-                if name == "channel3/search" or (name.endswith("/search") and "ecommerce" in tags):
-                    tags.append("product-search")
-                if "product-search" not in tags:
+            for task in shopping:
+                if task == "product-reviews" and name == "etsy/reviews":  # Storefront feedback
+                    return None
+                if ((task == "product-search" and name == "channel3/search") or
+                        ("ecommerce" in tags and name.endswith(SHOPPING_TASKS[task]))):
+                    tags.append(task)
+                if task not in tags:
                     return None
             if name in IMAGE_LOOKUPS:
                 tags.append("reverse-image-search")

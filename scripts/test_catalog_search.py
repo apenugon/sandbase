@@ -68,12 +68,17 @@ class CatalogSearchTest(unittest.TestCase):
     def test_place_reviews_and_shopping_queries(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
-        data["models"] = [dict(data["models"][0], name=name, tags=["ecommerce"]) for name in (
-            "google-maps/reviews", "google-maps/reviews-profile", "amazon/search", "amazon/product", "channel3/search")]
+        data["models"] = [dict(data["models"][0], name=name,
+                               tags=["maps"] if name.startswith("google-maps/") else ["ecommerce"]) for name in (
+            "google-maps/reviews", "google-maps/reviews-profile", "amazon/search", "amazon/product", "channel3/search",
+            "amazon/reviews", "etsy/reviews", "amazon-de/reviews", "amazon/search-products")]
         data["count"] = len(data["models"])
         path.write_text(json.dumps(data))
         for term, ids in [("谷歌地图 评论", ["google-maps/reviews"]), ("地图评价", ["google-maps/reviews"]),
-                          ("商品搜索", ["amazon/search", "channel3/search"]), ("跨平台商品搜索", ["channel3/search"])]:
+                          ("商品搜索", ["amazon/search", "channel3/search", "amazon/search-products"]),
+                          ("亚马逊商品搜索", ["amazon/search", "amazon/search-products"]),
+                          ("亚马逊 商品详情", ["amazon/product"]), ("亚马逊评论", ["amazon/reviews"]),
+                          ("商品评论", ["amazon/reviews", "amazon-de/reviews"]), ("跨平台商品搜索", ["channel3/search"])]:
             result = self.invoke("--search", term)
             self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]], ids, term)
 
