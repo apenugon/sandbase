@@ -1393,6 +1393,19 @@ def quota_directory(index: dict, model_paths: dict) -> str:
     return "\n".join(lines)
 
 
+def catalog_tutorial(kind: str, prefix: str = "") -> list[str]:
+    if kind == "embedding":
+        slug, en, zh = "semantic-search", "Rank documents with embeddings", "用文本向量做语义检索"
+    elif kind in {"image", "video"}:
+        slug, en, zh = "media-selection", "Choose an image or video model", "选择图片或视频模型"
+    elif kind == "llm":
+        slug, en, zh = "free-chat", "Test a free DeepSeek chat request", "测试 DeepSeek 免费聊天请求"
+    else:
+        return []
+    path = f"{prefix}guides/{slug}"
+    return [f"[{en}]({path}.md) · [{zh}]({path}.zh-CN.md)", ""]
+
+
 def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
     """Keep GitHub previews small enough to display working links."""
     folder = OUT / "docs" / "browse"
@@ -1432,7 +1445,7 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
     for t, rows in by_type.items():
         slug = safe_model_component(t)
         search = browser_links(t, rows)
-        lines += ["", f"## {t}", "", search, ""]
+        lines += ["", f"## {t}", "", search, "", *catalog_tutorial(t)]
         pages = [rows[i:i + size] for i in range(0, len(rows), size)]
         for number, page in enumerate(pages, 1):
             span = f"`{page[0]['name']}` to `{page[-1]['name']}`"
@@ -1460,6 +1473,7 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
             legend.append("[Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.")
             content = [
                 f"# SandBase {BROWSE_TYPES.get(t, t)} · {span}", "", links, "", search, "",
+                *catalog_tutorial(t, "../"),
                 *(filters if t == "llm" else []),
                 " ".join(legend), "",
                 "[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)", "",

@@ -1,6 +1,6 @@
 # Choose a text-to-image, image-to-video or prompt extraction API
 
-[简体中文](media-selection.zh-CN.md) · [Project home](../../README.md)
+[简体中文](media-selection.zh-CN.md) · [Project home](../../README.md) · [Image models](../INDEX.md#image) · [Video models](../INDEX.md#video)
 
 Start with the asset you have and the output you need. For example, animate a product photo with an image-to-video model. To reuse a description of the lighting or composition, extract a prompt instead.
 

@@ -4,6 +4,8 @@ Page 1 of 3 · [All video ranges](../INDEX.md#video) · [Next page](video-2.md)
 
 [Search all video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) · [Compare USD per call](https://sandbaseai.github.io/cli/catalog/#filters=type=video&sort=call)
 
+[Choose an image or video model](../guides/media-selection.md) · [选择图片或视频模型](../guides/media-selection.zh-CN.md)
+
 Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.
 
 [Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)

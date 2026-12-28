@@ -1,6 +1,6 @@
 # Test a SandBase DeepSeek free chat request
 
-[简体中文](free-chat.zh-CN.md)
+[简体中文](free-chat.zh-CN.md) · [Language models](../INDEX.md#llm)
 
 [Browse free DeepSeek chat models](https://sandbaseai.github.io/cli/catalog/#filters=q=deepseek&type=llm&free=1) without installing anything or signing in. Copy the full model ID including `:free`. Removing the suffix may select a paid model.
 

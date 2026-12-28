@@ -1,6 +1,6 @@
 # 如何选择文生图、图生视频与提示词反推 API
 
-[English](media-selection.md) · [项目首页](../../README.zh-CN.md)
+[English](media-selection.md) · [项目首页](../../README.zh-CN.md) · [图片模型](../INDEX.md#image) · [视频模型](../INDEX.md#video)
 
 先确定手头有什么、最后要拿到什么。比如商品详情页已有一张照片，想做动态展示，就从图生视频开始。若只想复用原图的构图和光线描述，可以先提取提示词。
 

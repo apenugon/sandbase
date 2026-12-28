@@ -4,6 +4,8 @@
 
 [Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
 
+[Test a free DeepSeek chat request](../guides/free-chat.md) · [测试 DeepSeek 免费聊天请求](../guides/free-chat.zh-CN.md)
+
 [Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2026-12-28T00%3A45%3A04Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2026-12-28T00%3A45%3A04Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 
 Filter language models by capability. Counts exclude upcoming listings.
