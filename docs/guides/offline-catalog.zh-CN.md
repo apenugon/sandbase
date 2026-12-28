@@ -71,7 +71,7 @@ python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/c
 python3 examples/python/import_catalog.py --search "https://sandbaseai.github.io/cli/zh/catalog/#filters=q=web-search&type=api"
 ```
 
-保留链接两侧的引号。脚本从链接读取关键词、类型和免费筛选，在本地目录中搜索，不会请求链接。目录日期不同可能导致结果不同。用 `--limit 50` 查看更多记录。
+保留链接两侧的引号。脚本在本地读取关键词、类型、免费筛选和价格排序，不会访问链接。分享链接未指定条数时，与网页首屏一样最多显示 15 条。普通搜索默认显示 20 条。目录日期不同可能导致结果不同。用 `--limit 50` 查看更多记录。
 
 ## 从 MCP 工具名读取完整 JSON
 

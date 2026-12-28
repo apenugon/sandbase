@@ -417,7 +417,7 @@ def main():
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
     output.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
-    ap.add_argument("--limit", type=int, help="maximum rows to display (default 20)")
+    ap.add_argument("--limit", type=int, help="maximum rows to display (default 20, shared links use their limit or 15)")
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
@@ -455,7 +455,8 @@ def main():
             ap.error("Use --search for a catalog filter link or --show for a single model.")
         a.search, kind, free, sort, limit = shared_filters(a.search, ap)
         if a.limit is None:
-            a.limit = limit
+            # Match the first page shown by the web catalog for a shared link.
+            a.limit = limit if limit is not None else 15
         if sort and a.price_sort and sort != a.price_sort:
             ap.error("--price-sort conflicts with the shared filter.")
         a.price_sort = sort or a.price_sort
