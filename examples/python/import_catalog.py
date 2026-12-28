@@ -43,6 +43,8 @@ PLATFORMS = {
     "哔哩哔哩": "bilibili", "b站": "bilibili", "油管": "youtube", "推特": "twitter",
 }
 
+PLATFORM_ALIASES = {**PLATFORMS, "谷歌": "google", "必应": "bing", "亚马逊": "amazon", "谷歌地图": "google maps"}
+
 IMAGE_LOOKUPS = {"bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search"}
 LLM_CAPABILITIES = {
     "reasoning model": "reasoning", "reasoning models": "reasoning",
@@ -713,8 +715,23 @@ def main():
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
+    platform_tip = ""
     if exact_platform:
-        rows = [row for row in rows if row["vendor"] == exact_platform[1]]
+        names = {row["vendor"] for row in rows}
+        name = exact_platform[1]
+        if name not in names:
+            name = " ".join(name.split())
+        if name not in names:
+            key = name.casefold()
+            target = PLATFORM_ALIASES.get(key, key)
+            choices = sorted(label for label in names if label.casefold() == target)
+            if len(choices) == 1:
+                name = choices[0]
+            elif choices:
+                platform_tip = "Use an exact platform name: " + " or ".join(f'platform:"{label}"' for label in choices) + "."
+            elif not free_only:
+                platform_tip = "Platform not found. Check the name or remove the platform filter."
+        rows = [row for row in rows if row["vendor"] == name]
     if vendor_slug:
         rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
     terms = [TASK_ALIASES.get(word, word) for word in words]
@@ -829,7 +846,9 @@ def main():
     if not rows:
         types = ", ".join(sorted({row["type"] for row in index["models"]}))
         tip = "List all :free IDs with --free-only alone." if free_only else "Try fewer words or remove --type."
-        if quota_api and free_only:
+        if platform_tip:
+            tip = platform_tip
+        elif quota_api and free_only:
             tip = "Search for free API without --free-only or :free. These are separate limits."
         elif len(task_types) > 1:
             tip = "These tasks require different types. Search for one task at a time."

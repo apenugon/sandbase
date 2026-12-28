@@ -202,6 +202,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("exa/search", result.stdout)
             self.assertNotIn("demo/tool", result.stdout)
 
+        ambiguous = self.invoke("--search", 'platform:"APP STORE" search')
+        self.assertIn('platform:"App Store"', ambiguous.stderr)
+        self.assertIn('platform:"App store"', ambiguous.stderr)
+        self.assertIn("0 of 2", ambiguous.stdout)
+        data["models"][0]["vendor"] = "Other"
+        path.write_text(json.dumps(data))
+        for query in ('platform:"app   STORE"', 'platform:"苹果商店" search'):
+            result = self.invoke("--search", query)
+            self.assertIn("exa/search", result.stdout)
+            self.assertNotIn("demo/tool", result.stdout)
+
     def test_registry_and_vendor_paste(self):
         command = 'npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search "Exa Search" -t api --vendor exa -l 3'
         for query in (command, "Exa Search vendor:exa", "sandbase discover --vendor exa --json",
