@@ -6,6 +6,12 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Data APIs with a shared allowance](browse/free-quota.md) · [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
 
+Filter language models by capability. Counts exclude upcoming listings.
+
+[Reasoning (113)](https://sandbaseai.github.io/cli/catalog/#filters=q=reasoning%20models) · [Vision (106)](https://sandbaseai.github.io/cli/catalog/#filters=q=vision%20models) · [Tool calling (117)](https://sandbaseai.github.io/cli/catalog/#filters=q=tool%20calling) · [Structured output (116)](https://sandbaseai.github.io/cli/catalog/#filters=q=structured%20output) · [Audio input (19)](https://sandbaseai.github.io/cli/catalog/#filters=q=audio%20input%20models)
+
+[推理 (113)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E6%8E%A8%E7%90%86) · [视觉 (106)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89) · [函数调用 (117)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8) · [结构化输出 (116)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA) · [音频输入 (19)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E9%9F%B3%E9%A2%91%E8%BE%93%E5%85%A5)
+
 - [api](#api) (4384)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)

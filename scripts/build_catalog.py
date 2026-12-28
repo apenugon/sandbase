@@ -1190,6 +1190,34 @@ def update_readme_counts(index: dict):
         path.write_text(body)
 
 
+LLM_FILTERS = (
+    ("reasoning", "Reasoning", "reasoning models", "推理"),
+    ("vision", "Vision", "vision models", "视觉"),
+    ("function_calling", "Tool calling", "tool calling", "函数调用"),
+    ("structured_output", "Structured output", "structured output", "结构化输出"),
+    ("audio_input", "Audio input", "audio input models", "音频输入"),
+)
+
+
+def planned_model(row):
+    return row.get("status") == "coming_soon" or "coming-soon" in row.get("tags", [])
+
+
+def capability_links(rows):
+    filters = [[], []]
+    for tag, label, query, zh in LLM_FILTERS:
+        count = sum(tag in row.get("tags", []) and not planned_model(row) for row in rows)
+        if not count:
+            continue
+        for i, (path, title, term) in enumerate([("", label, query), ("zh/", zh, zh)]):
+            url = f"https://sandbaseai.github.io/cli/{path}catalog/#filters=q={quote(term, safe='')}"
+            filters[i].append(f"[{title} ({count})]({url})")
+    if not filters[0]:
+        return []
+    return ["Filter language models by capability. Counts exclude upcoming listings.", "",
+            " · ".join(filters[0]), "", " · ".join(filters[1]), ""]
+
+
 def browse_row(r: dict, model_paths: dict) -> str:
     pr = r["price"]
     if "usd_per_call" in pr:
@@ -1206,7 +1234,16 @@ def browse_row(r: dict, model_paths: dict) -> str:
         ps += f" (base tier, changes at {pr['text_tiers'][1][0]:,} input tokens)"
     if pr.get("free_quota"):
         ps += " (free quota)"
-    return f"| [`{r['name']}`](../models/{model_paths[r['name']]}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |"
+    detail = ", ".join(r["modes"])
+    if r["type"] == "llm":
+        if planned_model(r):
+            ps, detail = "—", "**Coming soon**"
+        else:
+            labels = [label for tag, label, _, _ in LLM_FILTERS if tag in r["tags"]]
+            detail = ", ".join(labels) or "—"
+            if r["modes"] != ["sync"]:
+                detail += " (" + ", ".join(r["modes"]) + ")"
+    return f"| [`{r['name']}`](../models/{model_paths[r['name']]}.md) | {ps} | {detail} | {md_escape(short(r['description'], 120))} |"
 
 
 BROWSE_TYPES = {
@@ -1291,6 +1328,8 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
         "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
         "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
     ]
+    filters = capability_links(by_type.get("llm", []))
+    lines += filters
     lines += [f"- [{t}](#{t}) ({len(rows)})" for t, rows in by_type.items()]
     size = 150
     for t, rows in by_type.items():
@@ -1311,6 +1350,10 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
                 nav.insert(0, f"Page {number} of {len(pages)}")
             links = " · ".join(nav)
             legend = ["Snapshot prices in USD."]
+            column = "modes"
+            if t == "llm":
+                column = "selected capabilities"
+                legend.append("Calls are synchronous unless marked otherwise. A dash means no listed value.")
             if any("usd_per_million_tokens" in row["price"] for row in page):
                 legend.append("Token prices show input / output per million tokens.")
             if any("usd_reference" in row["price"] for row in page):
@@ -1318,9 +1361,10 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
             legend.append("[Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.")
             content = [
                 f"# SandBase {BROWSE_TYPES.get(t, t)} · {span}", "", links, "", search, "",
+                *(filters if t == "llm" else []),
                 " ".join(legend), "",
                 "[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)", "",
-                "| name | price (USD) | modes | description |", "|---|---|---|---|",
+                f"| name | price (USD) | {column} | description |", "|---|---|---|---|",
                 *(browse_row(row, model_paths) for row in page), "", links, "",
             ]
             (folder / filename).write_text("\n".join(content), encoding="utf-8")
