@@ -16,6 +16,10 @@ Call 9 SECForm4 endpoints through SandBase with one API key: no separate account
 
 ## Quick start
 
+[Preview `secform4/13d-filings` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=secform4%2F13d-filings) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

@@ -8,6 +8,10 @@ Call 1 Advance Auto Parts endpoints through SandBase with one API key: no separa
 
 ## Quick start
 
+[Preview `advance-auto-parts/search` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=advance-auto-parts%2Fsearch) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

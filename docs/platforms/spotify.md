@@ -19,6 +19,10 @@ Call 12 Spotify endpoints through SandBase with one API key: no separate account
 
 ## Quick start
 
+[Preview `spotify/album` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=spotify%2Falbum) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

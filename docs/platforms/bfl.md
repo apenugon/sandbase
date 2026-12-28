@@ -21,6 +21,10 @@ Call 14 BFL models through SandBase with one API key: no separate account, one b
 
 ## Quick start
 
+[Preview `bfl/flux-1/schnell` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=bfl%2Fflux-1%2Fschnell) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

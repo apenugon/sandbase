@@ -17,6 +17,10 @@ Call 10 Temu endpoints through SandBase with one API key: no separate account, o
 
 ## Quick start
 
+[Preview `temu/batch-get-products` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=temu%2Fbatch-get-products) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

@@ -24,6 +24,10 @@ Call 17 SandBase AI models through SandBase with one API key: no separate accoun
 
 ## Quick start
 
+[Preview `sandbase-ai/audio-understanding` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase-ai%2Faudio-understanding) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

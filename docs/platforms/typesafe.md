@@ -10,6 +10,10 @@ Call 3 TypeSafe models through SandBase with one API key: no separate account, o
 
 ## Quick start
 
+[Preview `typesafe/jev-1.13` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=typesafe%2Fjev-1.13) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/chat/completions \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

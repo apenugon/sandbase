@@ -15,6 +15,10 @@ Call 6 Xigua endpoints through SandBase with one API key: no separate account, o
 
 ## Quick start
 
+[Preview `xigua/app-v2/one-video` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=xigua%2Fapp-v2%2Fone-video) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

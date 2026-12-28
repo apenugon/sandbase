@@ -9,6 +9,10 @@ Call 2 Company Data endpoints through SandBase with one API key: no separate acc
 
 ## Quick start
 
+[Preview `company-data/brand-search` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=company-data%2Fbrand-search) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

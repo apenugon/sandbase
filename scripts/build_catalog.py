@@ -916,7 +916,12 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
             lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                          f"{md_escape(price_line(r['pricing']))} |")
         route, payload = platform_request(recs[0])
-        lines += ["", "## Quick start", "", "```bash", f"curl https://api.sandbase.ai/v1/{route} \\",
+        example = recs[0]["name"]
+        preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(example, safe="")
+        lines += ["", "## Quick start", "",
+                  f"[Preview `{example}` and its catalog price]({preview}) without an API key or a model call.", "",
+                  "The curl command below sends a live request and may incur charges.", "",
+                  "```bash", f"curl https://api.sandbase.ai/v1/{route} \\",
                   "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
                   f"  -d {payload}", "```", "",
                   "Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).", ""]

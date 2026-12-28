@@ -318,6 +318,10 @@ class BrowseIndexTest(unittest.TestCase):
             args = shlex.split(content.split("```bash\n", 1)[1].split("\n```", 1)[0])
             body = json.loads(args[args.index("-d") + 1])
             self.assertEqual(body["model"], rows[0][0], page)
+            intro = content.split("```bash", 1)[0]
+            preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(body["model"], safe="")
+            self.assertIn(f"]({preview})", intro, page)
+            self.assertIn("may incur charges", intro, page)
             for name, target in rows:
                 model = ROOT / "docs/models" / target
                 self.assertTrue(model.is_file(), target)

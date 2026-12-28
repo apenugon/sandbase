@@ -30,6 +30,10 @@ Call 23 Vidu models through SandBase with one API key: no separate account, one 
 
 ## Quick start
 
+[Preview `vidu/2.0/image-to-video` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=vidu%2F2.0%2Fimage-to-video) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

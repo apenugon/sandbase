@@ -11,6 +11,10 @@ Call 4 China Government Procurement endpoints through SandBase with one API key:
 
 ## Quick start
 
+[Preview `china-gov-procurement/latest-tenders` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=china-gov-procurement%2Flatest-tenders) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
