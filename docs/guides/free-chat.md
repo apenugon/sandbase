@@ -65,3 +65,11 @@ On failure, `next_step` explains what to check. For example, `"status": 503` mea
 | `network_error` | Check connectivity. A timeout alone cannot tell you whether the service received the request. |
 
 The output includes UTC time, model ID, streaming flag, HTTP status when available and a result label. A request ID is included only when the response supplies a recognized format. Share the minimum needed with support. Keep keys, account identifiers, full headers and raw responses private.
+
+## Extract trace details offline
+
+If you saved the original diagnostic JSON as report.json, run this from the repository root. It extracts only the UTC time and optional request ID offline. Review the output before sharing and keep the file private.
+
+```sh
+python3 examples/python/check_free_chat.py --support-report report.json
+```

@@ -102,6 +102,29 @@ def check(model, stream, key):
     return report
 
 
+def support_report(path):
+    """Extract trace fields from a saved diagnostic without forwarding raw input."""
+    with open(path, "rb") as source:
+        data = source.read(65537)
+    if len(data) > 65536:
+        raise ValueError
+    report = json.loads(data)
+    if not isinstance(report, dict) or report.get("model") not in MODELS:
+        raise ValueError
+    utc = report.get("utc")
+    if not isinstance(utc, str) or not utc.endswith("+00:00"):
+        raise ValueError
+    stamp = datetime.fromisoformat(utc)
+    if stamp.isoformat(timespec="seconds") != utc:
+        raise ValueError
+    trace = {"utc": utc}
+    request_id = report.get("request_id")
+    if (isinstance(request_id, str) and re.fullmatch(r"[a-fA-F0-9-]{16,64}", request_id)
+            and request_id != os.getenv("SANDBASE_API_KEY", "").strip()):
+        trace["request_id"] = request_id
+    return trace
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=MODELS, default=MODELS[0])
@@ -109,7 +132,15 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check-key", action="store_true", help="check local key format without sending a request")
     action.add_argument("--send", action="store_true", help="send one live request with SANDBASE_API_KEY")
+    action.add_argument("--support-report", metavar="FILE", help="extract only UTC and optional request ID from a saved diagnostic offline")
     args = parser.parse_args()
+    if args.support_report is not None:
+        try:
+            trace = support_report(args.support_report)
+        except (OSError, ValueError, RecursionError):
+            parser.error("Use a saved check_free_chat.py JSON report. No request sent.")
+        print(json.dumps(trace))
+        return 0
     if not args.send and not args.check_key:
         print(f"Preview only: {args.model}, stream={args.stream}. Check current pricing before using --send.")
         return 0
