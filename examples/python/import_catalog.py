@@ -441,8 +441,21 @@ def main():
     # Keep pasted values out of argparse errors and require explicit network opt-in.
     try:
         a, unknown = ap.parse_known_args()
-    except argparse.ArgumentError:
-        ap.error("Invalid arguments. Use a whole number for --limit and call, input or output for --price-sort. See --help.")
+    except argparse.ArgumentError as exc:
+        # Select only static advice. The exception text can contain the rejected value.
+        output_hint = "Choose one output flag with --show exa/search. Use --json or --tool-name without a value."
+        hints = {
+            "--show": "Provide a model ID, for example --show exa/search.",
+            "--search": 'Provide keywords, for example --search "web search".',
+            "--type": "Provide a catalog type, for example --type api.",
+            "--limit": "Use a positive whole number, for example --limit 5.",
+            "--price-sort": "Choose --price-sort call, --price-sort input or --price-sort output.",
+            "--json": output_hint,
+            "--tool-name": output_hint,
+            "--free-only": "Use --free-only without a value.",
+            "--remote": "Use --remote without a value to read the catalog from GitHub.",
+        }
+        ap.error(hints.get(exc.argument_name, "Invalid arguments.") + " See --help.")
     if unknown:
         ap.error("Unknown argument. Quote multi-word searches and spell out options. Only --remote reads from GitHub. See --help.")
 
