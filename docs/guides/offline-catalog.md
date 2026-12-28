@@ -36,6 +36,8 @@ To see parameter types, examples and pricing together, use the MCP tool name fro
 python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 ```
 
+Pass an MCP tool name or a complete `sandbase inspect` command to `--search` or `--show`. For example, [look up sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image) to find `bing/reverse-image`. Underscores can represent different punctuation. If several IDs match, list them with `--search` and pass the exact ID to `--show`.
+
 Search for [data APIs with a shared daily allowance](https://sandbaseai.github.io/cli/catalog/#filters=q=free+API) with `python3 examples/python/import_catalog.py --search "free API"`. Put the platform before or after the phrase. For example, [TikTok free API](https://sandbaseai.github.io/cli/catalog/#filters=q=TikTok+free+API) and `free API TikTok` select the same entries. Try `抖音免费API` for Douyin or `B站 免费 API` for Bilibili. The snapshot records eligibility only. Check the current terms and remaining calls before use. The separate `--free-only` filter matches IDs ending in `:free`.
 
 Use `--show` to see JSON types. For example, `array<object>` with `Each item requires url` means each entry must be an object with a `url` field.
@@ -177,4 +179,4 @@ Compare the same fields for `exa/search` in the [CLI inspection result](https://
 
 Use the current rate for budgeting. [Check Exa Search eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch) before counting a request as free.
 
-The discovery result pairs the model ID `exa/search` with the tool name `sandbase_exa_search`. Both work with CLI inspection. The offline example recognizes this pair. For other tools use the exact model ID from discovery. Neither command executes the search API.
+The discovery result pairs the model ID `exa/search` with the tool name `sandbase_exa_search`. Both work with CLI inspection. Neither command executes the search API.
