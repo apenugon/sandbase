@@ -2,6 +2,8 @@
 
 Call 20 Natural Hazards endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Natural Hazards in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Natural%20Hazards%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`natural-hazards/airport-briefing`](../models/natural-hazards/airport-briefing.md) | Look up current weather observations and terminal forecasts for an airport using its IATA or ICAO code. Returns raw and parsed METAR and… | from $0.001249 per run, depending on parameters |

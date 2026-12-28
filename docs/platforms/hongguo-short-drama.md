@@ -2,6 +2,8 @@
 
 Call 27 Hongguo Short Drama endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Hongguo Short Drama in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Hongguo%20Short%20Drama%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`hongguo/categories`](../models/hongguo/categories.md) | List genre categories for Hongguo short dramas, optionally filtered by production type such as live-action, animated, or AI-generated. | from $0.002396 per run, depending on parameters |

@@ -2,6 +2,8 @@
 
 Call 39 LinkedIn endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search LinkedIn in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22LinkedIn%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`linkedin/ad`](../models/linkedin/ad.md) | Look up a single LinkedIn Ad Library ad by URL and get the advertiser, headline, creative text, format, CTA, targeting, run dates, and… | about $0.0012 per call |

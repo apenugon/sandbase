@@ -2,6 +2,8 @@
 
 Call 47 PixVerse models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search PixVerse in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22PixVerse%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`pixverse/c1/image-to-video`](../models/pixverse/c1/image-to-video.md) | PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p, 720p, or 1080p, with… | from $0.03 to $1.8 per run, depending on parameters |

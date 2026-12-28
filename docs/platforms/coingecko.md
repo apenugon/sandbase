@@ -2,6 +2,8 @@
 
 Call 22 CoinGecko endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search CoinGecko in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22CoinGecko%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`coingecko/api-volume-chart`](../models/coingecko/api-volume-chart.md) | Get the historical volume chart data with time in UNIX and trading volume data in BTC based on exchange's ID | $0.008 per call |

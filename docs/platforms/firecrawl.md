@@ -2,6 +2,8 @@
 
 Call 19 Firecrawl endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Firecrawl in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Firecrawl%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`firecrawl/batch/scrape`](../models/firecrawl/batch/scrape.md) | Scrape multiple URLs in a single batch job. Submit a list of URLs and poll for results as each page completes. | from $0.0075 per run, depending on parameters |

@@ -2,6 +2,8 @@
 
 Call 35 NetEase Cloud Music endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search NetEase Cloud Music in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22NetEase%20Cloud%20Music%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`netease-music/album-detail`](../models/netease-music/album-detail.md) | Retrieve metadata, track listings, artist details, and engagement metrics for a NetEase Cloud Music album using its album ID or URL. | from $0.025001 per run, depending on parameters |

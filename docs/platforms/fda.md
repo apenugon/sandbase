@@ -2,6 +2,8 @@
 
 Call 28 FDA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search FDA in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FDA%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`fda/adverse-events-device-events`](../models/fda/adverse-events-device-events.md) | Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a device, which problems are… | about $0.01 per call |

@@ -2,6 +2,8 @@
 
 Call 22 WeChat Channels endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search WeChat Channels in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22WeChat%20Channels%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`wechat-channels/account-videos`](../models/wechat-channels/account-videos.md) | Get a paginated WeChat Channels account feed by v2Name with continuation-buffer support. Use it to browse videos and other feed entries… | $0.071429 per call |

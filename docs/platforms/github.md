@@ -2,6 +2,8 @@
 
 Call 35 GitHub endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search GitHub in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22GitHub%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`github/advisory`](../models/github/advisory.md) | One GitHub Advisory Database record by GHSA id, CVE id or github.com/advisories URL: type (reviewed, unreviewed or malware), severity,… | about $0.01 per call |

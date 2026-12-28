@@ -2,6 +2,8 @@
 
 Call 37 Influencers.club endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Influencers.club in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Influencers.club%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`influencers-club/content-details`](../models/influencers-club/content-details.md) | Post Details. | about $0.04 per call |

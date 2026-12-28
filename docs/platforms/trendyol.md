@@ -2,6 +2,8 @@
 
 Call 17 Trendyol endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Trendyol in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Trendyol%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`trendyol/bought-together`](../models/trendyol/bought-together.md) | List complementary products bought together with a target Trendyol item using its product URL or ID. | from $0.00575 per run, depending on parameters |

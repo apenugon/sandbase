@@ -641,8 +641,10 @@ def main():
             print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return
 
-    words = a.search.casefold().split() if a.search is not None else []
-    if a.search is not None and not words:
+    text = (a.search or "").strip()
+    exact_platform = re.match(r'platform:"([^"]+)"(?:\s+|$)', text, re.IGNORECASE)
+    words = (text[exact_platform.end():] if exact_platform else text).casefold().split()
+    if a.search is not None and not words and not exact_platform:
         ap.error("--search needs at least one word")
     amazon = re.fullmatch(r"(?:亚马逊|amazon)(商品搜索|商品详情|商品评论|商品评价|评论|评价)", "".join(words))
     if amazon:
@@ -711,6 +713,8 @@ def main():
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
+    if exact_platform:
+        rows = [row for row in rows if row["vendor"] == exact_platform[1]]
     if vendor_slug:
         rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
     terms = [TASK_ALIASES.get(word, word) for word in words]
