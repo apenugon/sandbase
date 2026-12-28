@@ -1,9 +1,15 @@
+<h1 align="center">SandBase 模型与 API 目录 · Python、TypeScript 和 Go SDK</h1>
+
 <p align="center">
-  <a href="https://www.sandbase.ai"><img src=".github/social-preview.png" alt="SandBase：一个 Key 用上模型、数据 API、沙箱和 Agent" width="100%"></a>
+  <a href="https://sandbaseai.github.io/cli/zh/catalog/">搜索模型和 API</a> ·
+  <a href="sdk/python/">Python</a> ·
+  <a href="sdk/typescript/">TypeScript</a> ·
+  <a href="sdk/go/">Go</a> ·
+  <a href="https://sandbaseai.github.io/cli/zh/sdk-offline/">离线试用</a>
 </p>
 
 <p align="center">
-  <b>一个 API Key，打造你的个人 Agent。</b>
+  <a href="https://www.sandbase.ai"><img src=".github/social-preview.png" alt="SandBase：一个 Key 用上模型、数据 API、沙箱和 Agent" width="100%"></a>
 </p>
 
 <p align="center">
@@ -24,12 +30,6 @@
 
 [单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md) · [媒体模型选型](docs/guides/media-selection.zh-CN.md) · [语义检索](docs/guides/semantic-search.zh-CN.md)
 
-**免安装试用，无需 API Key。** [搜索模型和 API](https://sandbaseai.github.io/cli/zh/catalog/)，或[比较 Qwen 模型的单次请求费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen)。把输入从 32,000 改为 31,999 个 token，观察跨档后费用排名的变化。计算使用价格快照，不会发送模型请求。
-
-[比较同时支持视觉和函数调用的模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89+%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8&sort=input&limit=5)。按每百万输入 token 的基础单价从低到高排列，先显示 5 个。点击「调用示例」查看代码。长输入可能触发更高的计价档位。
-
-[试试 Exa 网页搜索](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=exa%2Fsearch)。在 `exa/search` 下展开「参数类型与查价命令」，点击「加载参数类型和限制」，即可确认必填字段 `query` 是字符串。已登录 CLI 的用户可复制 `sandbase inspect exa/search` 查看实时价格，不会执行搜索。
-
 | 使用方式 | 入口 |
 |---|---|
 | **在平台上使用** | [Quick Start：网页操作](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
@@ -44,7 +44,13 @@
 
 ### 不用 API Key，先试一次目录搜索
 
-[在浏览器中搜索模型和 API](https://sandbaseai.github.io/cli/zh/catalog/)，按任务、厂商或 ID 筛选并比较价格快照。也可以打开本地 `catalog/index.json`，文件不会上传。
+[在浏览器中搜索模型和 API](https://sandbaseai.github.io/cli/zh/catalog/)，按任务、厂商或 ID 筛选并比较价格快照。也可以打开本地 `catalog/index.json`，文件不会上传。 以下示例不会执行模型或数据 API。
+
+- [比较 Qwen 费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen)。把输入从 32,000 改为 31,999 个 token，查看跨档后的估算费用。
+- [筛选支持视觉和函数调用的模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89+%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8&sort=input&limit=5)。按输入基础单价查看前 5 个结果，点击「调用示例」查看代码。
+- [查看 Exa Search 的必填参数](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=exa%2Fsearch)。展开「参数类型与查价命令」，点击「加载参数类型和限制」，确认 `query` 是必填字符串。
+
+登录后可用 `sandbase inspect exa/search` 查实时价格，不会执行搜索。
 
 试试[免费聊天模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm&free=1)或[网页搜索 API](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=web-search&type=api)。调整条件后，展开「生成筛选链接」即可分享。
 

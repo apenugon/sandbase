@@ -1,8 +1,16 @@
+<h1 align="center">SandBase model and API catalog · Python, TypeScript and Go SDKs</h1>
+
+<p align="center">
+  <a href="https://sandbaseai.github.io/cli/catalog/">Search models and APIs</a> ·
+  <a href="sdk/python/">Python</a> ·
+  <a href="sdk/typescript/">TypeScript</a> ·
+  <a href="sdk/go/">Go</a> ·
+  <a href="https://sandbaseai.github.io/cli/sdk-offline/">Test offline</a>
+</p>
+
 <p align="center">
   <a href="https://www.sandbase.ai"><img src=".github/social-preview.png" alt="SandBase: one API key, build your personal agent" width="100%"></a>
 </p>
-
-<h3 align="center">One API Key. Build Your Personal Agent.</h3>
 
 <p align="center">
   <!-- counts:en --><b>5,200+ models &amp; APIs</b> · 850+ AI models · 4,300+ data APIs from 350+ platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
@@ -29,12 +37,6 @@
 
 [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md) · [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md)
 
-**Try it without installing anything or getting an API key.** [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) or [compare Qwen request costs](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen). Change the input from 32,000 to 31,999 tokens to see how a pricing tier can change the ranking. The calculator uses a price snapshot and makes no model calls.
-
-[Compare models with vision and tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling&sort=input&limit=5). Start with five models sorted by base price per million input tokens. Select **Code examples** for sample requests. Long prompts may cost more at higher tiers.
-
-[Try Exa web search](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Under `exa/search`, expand **Input types and inspection commands** and select **Load input types and limits** to verify that `query` is a required string. If you’re signed in to the CLI, copy `sandbase inspect exa/search` to check live pricing without running a search.
-
 | How you want to use SandBase | Start with |
 |---|---|
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
@@ -49,7 +51,13 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 ### Try the catalog without an API key
 
-[Search models and APIs in your browser](https://sandbaseai.github.io/cli/catalog/) by task, vendor or ID. Compare snapshot prices or open a local `catalog/index.json` without uploading it.
+[Search models and APIs in your browser](https://sandbaseai.github.io/cli/catalog/) by task, vendor or ID. Compare snapshot prices or open a local `catalog/index.json` without uploading it. These examples make no model or data API calls.
+
+- [Compare Qwen costs](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen). Change the input from 32,000 to 31,999 tokens to check the estimate across a pricing tier.
+- [Find models with vision and tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling&sort=input&limit=5). Review five matches by base input price and open **Code examples**.
+- [Inspect Exa Search inputs](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Expand **Input types and inspection commands**, then select **Load input types and limits** to see that `query` is a required string.
+
+After signing in, run `sandbase inspect exa/search` to check live pricing without running a search.
 
 Try [free chat models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) or [web search APIs](https://sandbaseai.github.io/cli/catalog/#filters=q=web-search&type=api). Adjust the filters and open **Create filter link** to share your search.
 
