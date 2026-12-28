@@ -250,14 +250,34 @@ def unit_price(row, unit):
     return None
 
 
+CLI_LAUNCHER = r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)"
+
+
 def inspection_query(text):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = text.strip()
-    command = re.fullmatch(r"(?:sandbase|npx (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
-    link = re.fullmatch(r"https://sandbaseai\.github\.io/cli/(?:zh/)?(?:api-quota/)?\?(?:client=[\w-]+&)?model=([^&#]+)(?:#inspect)?", value)
-    if not command and not link:
+    command = re.fullmatch(CLI_LAUNCHER + r"[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
+    if command:
+        model = command[1]
+    elif value.startswith("https://sandbaseai.github.io/cli/"):
+        url = urllib.parse.urlsplit(value)
+        if url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/"):
+            return text
+        try:
+            fields = urllib.parse.parse_qs(url.query, keep_blank_values=True, max_num_fields=4,
+                                           strict_parsing=True, errors="strict")
+        except ValueError:
+            return text
+        if (url.fragment not in ("", "inspect") or "model" not in fields
+                or any(len(values) != 1 for values in fields.values())
+                or fields.keys() - {"model", "client", "shell", "python"}
+                or ("shell" in fields and fields["shell"] != ["cmd"])
+                or ("python" in fields and fields["python"] != ["py"])
+                or ("client" in fields and not re.fullmatch(r"[\w-]+", fields["client"][0]))):
+            return text
+        model = fields["model"][0]
+    else:
         return text
-    model = command[1] if command else urllib.parse.unquote(link[1])
     if (len(model) <= 160 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]*(?:/[A-Za-z0-9._:-]+)+", model)
             and not set(model.split("/")).intersection({".", ".."})):
         return model
@@ -359,7 +379,7 @@ def main():
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
-    prefix = re.match(r"^(?:sandbase|npx (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
+    prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
         arg = re.compile(r"""(?:(?:-t|--type)[ \t]+(api|llm|embedding)|--vendor[ \t]+([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l|--limit)[ \t]+([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
@@ -409,16 +429,7 @@ def main():
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
         if "://" in a.show:
-            # Read only the ID. Never request the pasted URL or print its query.
-            try:
-                url = urllib.parse.urlsplit(a.show)
-                ids = urllib.parse.parse_qs(url.query, keep_blank_values=True).get("model", [])
-            except ValueError:
-                ap.error("Invalid pricing link. Use --show with an exact catalog ID.")
-            if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
-                    or url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/") or len(ids) != 1 or not ids[0]):
-                ap.error("Expected a SandBase CLI pricing link with one model ID.")
-            a.show = ids[0]
+            ap.error("Expected a SandBase CLI pricing link with one model ID.")
     if a.json and not a.show:
         ap.error("--json requires --show, e.g. --show exa/search --json")
     if a.limit is None:

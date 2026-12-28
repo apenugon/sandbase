@@ -75,6 +75,8 @@ jobs:
           }
           $details = py -3 examples/python/import_catalog.py --show exa/search
           if ($LASTEXITCODE -or $details -cnotcontains 'Required inputs: query') { throw 'Unexpected Exa Search inputs' }
+          $pasted = py -3 examples/python/import_catalog.py --show 'sandbase.cmd inspect exa/search'
+          if ($LASTEXITCODE -or ($pasted -join "`n") -cne ($details -join "`n")) { throw 'Pasted Windows command changed Exa details' }
       - name: Check offline free chat commands with the Windows Python launcher
         shell: pwsh
         env:
