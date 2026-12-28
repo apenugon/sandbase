@@ -454,6 +454,18 @@ def input_limits(field):
         yield "Allowed values " + options
 
 
+def suggest_ids(query, names, cutoff):
+    """Match case-insensitively, but always suggest IDs exactly as published."""
+    by_key = {}
+    for name in names:
+        by_key.setdefault(name.casefold(), []).append(name)
+    key = query.casefold()
+    if key in by_key:
+        return by_key[key][:3]
+    close = difflib.get_close_matches(key, by_key, n=3, cutoff=cutoff)
+    return [name for match in close for name in by_key[match]][:3]
+
+
 def main():
     ap = argparse.ArgumentParser(allow_abbrev=False, exit_on_error=False)
     ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
@@ -557,7 +569,7 @@ def main():
         a.limit = 20
     if a.limit < 1:
         ap.error("--limit must be positive")
-    if a.free_only and a.show and not a.show.endswith(":free") and not TOOL_NAME.fullmatch(a.show):
+    if a.free_only and a.show and not a.show.casefold().endswith(":free") and not TOOL_NAME.fullmatch(a.show):
         ap.error("--free-only requires an exact --show ID ending in :free")
     if a.show:
         subset = remote_free_index() if a.remote and not a.tool_name and a.show.endswith(":free") else None
@@ -584,7 +596,7 @@ def main():
                      if not free_id or row["name"].endswith(":free")]
             prefix = a.show.casefold().split("/", 1)[0] + "/"
             same_vendor = [name for name in names if name.casefold().startswith(prefix)]
-            matches = difflib.get_close_matches(a.show, same_vendor or names, n=3, cutoff=0.65)
+            matches = suggest_ids(a.show, same_vendor or names, cutoff=0.65)
             tip = "Did you mean " + ", ".join(matches) + "?" if matches else "Use --search to find an ID."
             if free_id and not matches:
                 tip = "Use --free-only to find a :free ID."
@@ -870,7 +882,7 @@ def main():
         elif len(words) == 1 and "/" in words[0] and len(words[0]) <= 160:
             prefix = words[0].split("/", 1)[0] + "/"
             names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
-            similar = difflib.get_close_matches(words[0], names, n=3, cutoff=0.8)
+            similar = suggest_ids(words[0], names, cutoff=0.8)
             if similar:
                 tip = "Did you mean " + ", ".join(similar) + "?"
         if free_only and a.type == "api":
