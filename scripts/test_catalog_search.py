@@ -27,6 +27,18 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_search_command_paste(self):
+        for value in ('sandbase search "Exa Search" -t api -l 1', 'npx -y @sandbaseai/cli@latest discover -q "Exa Search" --type api --limit 1 -j'):
+            result = self.invoke("--search", value)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, self.invoke("--search", "Exa Search", "--type", "api", "--limit", "1").stdout)
+            self.assertIn("exa/search", result.stdout)
+            self.assertEqual(self.invoke("--search", value, "--type", "llm").returncode, 2)
+        for value in ('sandbase search "exa" && echo private', 'sandbase search --unknown private'):
+            result = self.invoke("--search", value)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("private", result.stderr)
+
     def test_inspection_paste(self):
         for value in ("npx -y @sandbaseai/cli@latest inspect exa/search --json",
                       "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
