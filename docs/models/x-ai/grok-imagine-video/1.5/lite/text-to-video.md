@@ -14,7 +14,7 @@ Grok Imagine Video 1.5 Lite, the low-cost tier of xAI's video model, turns a tex
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=x-ai%2Fgrok-imagine-video%2F1.5%2Flite%2Ftext-to-video#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=x-ai%2Fgrok-imagine-video%2F1.5%2Flite%2Ftext-to-video#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

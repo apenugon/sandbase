@@ -16,7 +16,7 @@ Formula: `Math.ceil(media_duration(params.audio) ?? 36000.0) / 60.0 * 0.03`
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=elevenlabs%2Fspeech-to-text#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=elevenlabs%2Fspeech-to-text#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

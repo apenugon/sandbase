@@ -20,7 +20,7 @@ DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=deepseek%2Fdeepseek-v4.1-flash%3Afree#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=deepseek%2Fdeepseek-v4.1-flash%3Afree#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

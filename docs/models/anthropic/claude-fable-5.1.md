@@ -18,7 +18,7 @@ Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest g
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=anthropic%2Fclaude-fable-5.1#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=anthropic%2Fclaude-fable-5.1#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

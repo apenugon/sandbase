@@ -14,7 +14,7 @@ Get a user's published public Xiaohongshu (RedNote) notes by user ID or supporte
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=xiaohongshu%2Fuser-note-list#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=xiaohongshu%2Fuser-note-list#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

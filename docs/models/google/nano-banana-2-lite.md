@@ -14,7 +14,7 @@ Nano Banana 2 Lite by Google - generate stunning images from text prompts with s
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=google%2Fnano-banana-2-lite#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=google%2Fnano-banana-2-lite#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

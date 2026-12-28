@@ -15,7 +15,7 @@ Recraft V4.1 Utility by Recraft - generate stunning images from text prompts wit
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=recraft%2Frecraft%2Fv4.1%2Futility#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=recraft%2Frecraft%2Fv4.1%2Futility#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

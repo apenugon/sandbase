@@ -17,7 +17,7 @@ Search volume, CPC, competition and number of results for a keyword in a regiona
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=semrush%2Fkeyword-overview#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=semrush%2Fkeyword-overview#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

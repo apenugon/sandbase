@@ -14,7 +14,7 @@ Returns recent insider purchase transactions from SEC Form 4 filings. Data is de
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=secform4%2Finsider-buys#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=secform4%2Finsider-buys#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

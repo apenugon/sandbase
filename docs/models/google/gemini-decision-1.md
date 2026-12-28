@@ -16,7 +16,7 @@ Gemini Decision 1 is Google's decision model behind the Gemini Decisions API, re
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=google%2Fgemini-decision-1#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=google%2Fgemini-decision-1#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

@@ -14,7 +14,7 @@ Returns a list of comments submitted by a specified Reddit user. Supports multip
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=reddit%2Fapp%2Fuser-comments#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=reddit%2Fapp%2Fuser-comments#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

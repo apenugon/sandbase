@@ -14,7 +14,7 @@ List top free and premium app rankings from the Apple App Store based on country
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=app-store%2Ftop-charts#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=app-store%2Ftop-charts#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

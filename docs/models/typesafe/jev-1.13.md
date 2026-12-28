@@ -16,7 +16,7 @@ Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=typesafe%2Fjev-1.13#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=typesafe%2Fjev-1.13#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

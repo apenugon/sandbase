@@ -15,7 +15,7 @@ MAI Image 2.7 by Microsoft turns a text prompt into a high-quality image, with o
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=microsoft%2Fmai-image-2.7#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=microsoft%2Fmai-image-2.7#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

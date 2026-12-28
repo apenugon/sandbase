@@ -22,7 +22,7 @@ Formula: `((params.resolution ?? "1K") == "4K" ? 0.24 : 0.134) + len(params.imag
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=google%2Fnano-banana-pro%2Fedit#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=google%2Fnano-banana-pro%2Fedit#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

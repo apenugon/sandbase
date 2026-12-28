@@ -14,7 +14,7 @@ Get Amazon search box suggestions for a partial keyword, optionally for a specif
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=amazon%2Fautocomplete#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=amazon%2Fautocomplete#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

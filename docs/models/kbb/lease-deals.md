@@ -14,7 +14,7 @@ Retrieve the current '10 Best Lease Deals Around $200' editorial list from Kelle
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=kbb%2Flease-deals#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=kbb%2Flease-deals#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

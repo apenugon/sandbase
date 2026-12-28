@@ -17,7 +17,7 @@ GLM-4.5-Air is the lightweight member of Z.ai's GLM-4.5 family, a mixture-of-exp
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=z-ai%2Fglm-4.5-air#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=z-ai%2Fglm-4.5-air#sdk) first. Choose one example. Live calls may use quota or credits.
 
 OpenAI-compatible: any OpenAI SDK works with `base_url=https://api.sandbase.ai/v1`. Anthropic (`/v1/messages`) and Gemini (`/v1beta/models/...`) formats are also accepted.
 

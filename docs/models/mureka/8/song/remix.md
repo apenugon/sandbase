@@ -15,7 +15,7 @@ Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new s
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=mureka%2F8%2Fsong%2Fremix#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=mureka%2F8%2Fsong%2Fremix#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

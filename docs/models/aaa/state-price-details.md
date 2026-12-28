@@ -14,7 +14,7 @@ Returns detailed gas price data for a specific state including current prices fo
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=aaa%2Fstate-price-details#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=aaa%2Fstate-price-details#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

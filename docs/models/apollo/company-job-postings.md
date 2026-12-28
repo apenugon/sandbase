@@ -14,7 +14,7 @@ Live job postings for one company, by Apollo organization id. Each posting carri
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=apollo%2Fcompany-job-postings#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=apollo%2Fcompany-job-postings#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -14,7 +14,7 @@ Get volume, difficulty, traffic potential, intent, and CPC for up to 100 keyword
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=ahrefs%2Fkeywords-explorer-overview#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=ahrefs%2Fkeywords-explorer-overview#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

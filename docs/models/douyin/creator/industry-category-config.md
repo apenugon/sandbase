@@ -14,7 +14,7 @@ Returns industry category configuration details for Douyin creators. Use this en
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=douyin%2Fcreator%2Findustry-category-config#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=douyin%2Fcreator%2Findustry-category-config#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

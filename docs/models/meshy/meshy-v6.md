@@ -43,7 +43,7 @@ Formula: `((params.should_texture ?? true) ? 1.2 : 0.8) + (((params.enable_riggi
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=meshy%2Fmeshy-v6#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=meshy%2Fmeshy-v6#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

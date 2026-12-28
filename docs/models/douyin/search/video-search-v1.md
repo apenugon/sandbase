@@ -14,7 +14,7 @@ Search Douyin videos by keyword: descriptions, authors and play, like, comment a
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=douyin%2Fsearch%2Fvideo-search-v1#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=douyin%2Fsearch%2Fvideo-search-v1#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync, async (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

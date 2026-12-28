@@ -14,7 +14,7 @@ Get tags related to a tag slug from Polymarket. Returns the official Polymarket 
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=polymarket%2Ftags-slug-related-tags-tags#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=polymarket%2Ftags-slug-related-tags-tags#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

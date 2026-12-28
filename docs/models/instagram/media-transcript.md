@@ -14,7 +14,7 @@ Get the spoken-audio transcript text for an Instagram post or reel by URL. Video
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=instagram%2Fmedia-transcript#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=instagram%2Fmedia-transcript#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

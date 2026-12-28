@@ -83,11 +83,14 @@ class ModelPathTests(unittest.TestCase):
             if row.get("status") == "coming_soon":
                 self.assertIn("**Coming soon.**", content)
                 self.assertNotIn("## Call it", content)
+                self.assertNotIn("sandbaseai.github.io/cli/api-key/", content)
                 self.assertNotIn("callable with", content)
                 self.assertNotIn("```", content)
             else:
                 example = content.split("## Call it\n", 1)[1].split("## Details", 1)[0]
-                self.assertIn("api-key/#sdk", example)
+                key_guide = "https://sandbaseai.github.io/cli/api-key/?model=" + quote(row["name"], safe="")
+                for section in ("format", "sdk"):
+                    self.assertIn(f"]({key_guide}#{section})", example, expected_doc)
                 if row["type"] != "embedding":
                     python = example.split("```python\n", 1)[1].split("\n```", 1)[0]
                     compile(python, expected_doc, "exec")

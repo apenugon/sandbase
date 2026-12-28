@@ -14,7 +14,7 @@ Fetch paginated product listings for a specific category path. Returns product h
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=hm%2Fproduct-listing#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=hm%2Fproduct-listing#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -14,7 +14,7 @@ Get detailed information about a specific ad including advertiser info, targetin
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=tiktok-ads-library%2Fad-details#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=tiktok-ads-library%2Fad-details#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

@@ -21,7 +21,7 @@ Formula: `(params.quality ?? "standard") == "hd" ? 0.133 : 0.089`
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=midjourney%2Fmidjourney-v8.1#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=midjourney%2Fmidjourney-v8.1#sdk) first. Choose one example. Live calls may use quota or credits.
 
 **Input combinations**
 

@@ -14,7 +14,7 @@ Backlinks pointing to a domain or URL, with source URL, target URL and anchor te
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=semrush%2Fbacklinks#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=semrush%2Fbacklinks#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

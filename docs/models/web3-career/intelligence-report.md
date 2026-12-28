@@ -14,7 +14,7 @@ Fetch the Web3 Career Intelligence Report content and statistics. Returns the re
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=web3-career%2Fintelligence-report#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=web3-career%2Fintelligence-report#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

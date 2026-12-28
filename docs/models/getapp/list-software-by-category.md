@@ -14,7 +14,7 @@ List software products in a specific category with pagination. Returns listings 
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=getapp%2Flist-software-by-category#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=getapp%2Flist-software-by-category#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

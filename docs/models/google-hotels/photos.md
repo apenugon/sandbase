@@ -14,7 +14,7 @@ Get photos of a hotel on Google Hotels by property token, with image URLs, categ
 
 ## Call it
 
-[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
+[Set your API key](https://sandbaseai.github.io/cli/api-key/?model=google-hotels%2Fphotos#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=google-hotels%2Fphotos#sdk) first. Choose one example. Live calls may use quota or credits.
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 

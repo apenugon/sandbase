@@ -1028,14 +1028,14 @@ def render_md(rec: dict, platform: str) -> str:
         lines += ["", f"Formula: `{p['formula']}`" if len(p["formula"]) < 400 else "Formula: see the JSON record."]
     else:
         lines.append("- Price not published.")
+    query = "?model=" + quote(n, safe="")
     if p.get("free_quota"):
         lines.append(f"- Free quota: {p['free_quota'].get('daily_calls_per_org')} calls/day per organization (shared across free-quota APIs).")
-        query = "?model=" + quote(n, safe="")
         lines += ["", f"[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/{query}) · "
                       f"[查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/{query})"]
     lines += ["", "## Call it", "",
-              "[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and "
-              "[check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. "
+              f"[Set your API key](https://sandbaseai.github.io/cli/api-key/{query}#format) and "
+              f"[check authentication](https://sandbaseai.github.io/cli/api-key/{query}#sdk) first. "
               "Choose one example. Live calls may use quota or credits.", ""]
     rules = input_rules(rec.get("input_schema") or {})
     if rules:
