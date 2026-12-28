@@ -4,7 +4,7 @@ No runtime dependencies. Node.js 18+ (use a currently supported LTS release), De
 
 ## Install from source
 
-`@sandbaseai/sdk` is not published to npm yet. Clone and build the client:
+`@sandbaseai/sdk` is not published to npm yet. If npm is unavailable, [build JavaScript offline](#build-javascript-offline). Otherwise clone and build the client with TypeScript.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
@@ -14,6 +14,20 @@ cd sdk/typescript
 npm ci
 npm run build
 ```
+
+## Build JavaScript offline
+
+If `npm ci` times out or you have no registry access, use a recent Node.js 22 or newer with `node:module.stripTypeScriptTypes`. Download and extract the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip) or use an existing checkout. Start in `sandbase-main` or the repository root.
+
+```sh
+cd sdk/typescript
+node build-offline.mjs
+node --test test/client.test.mjs
+```
+
+Expect `dist/index.js` and zero failed tests. No API key or network is needed after download. Some Node versions print an experimental warning. The script removes type annotations without type checking or generating declarations. Use the normal npm build for TypeScript projects.
+
+Save a [catalog example](https://sandbaseai.github.io/cli/catalog/#sdk) as `example.mjs` in this directory. Keep the import from `./dist/index.js`. Run `node --check example.mjs` to check syntax without sending a request. Executing live examples may use credits.
 
 ## API base URL
 
