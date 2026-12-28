@@ -5,6 +5,8 @@ on:
       - 'sdk/python/**'
       - 'examples/python/check_free_chat.py'
       - 'examples/python/import_catalog.py'
+      - 'examples/python/estimate_text.py'
+      - 'docs/guides/offline-catalog*.md'
       - 'docs/guides/free-chat*.md'
       - '.github/workflows/python-windows.yml'
 permissions:
@@ -49,6 +51,7 @@ jobs:
             /examples/python/
             /catalog/index.json
             /catalog/free.json
+            /catalog/text-prices.json
           sparse-checkout-cone-mode: false
       - name: Check offline free chat commands with the Windows Python launcher
         shell: pwsh
@@ -70,3 +73,16 @@ jobs:
           @{ model = $id; utc = $stamp; extra = 'omit' } | ConvertTo-Json | Set-Content report.json -Encoding utf8
           $trace = py -3 examples/python/check_free_chat.py --support-report report.json
           if ($LASTEXITCODE -or $trace -notlike "*$stamp*" -or $trace -match 'omit|model') { throw 'Trace extraction failed' }
+      - name: Verify quoted calculator URLs against direct estimates
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $single = py -3 examples/python/estimate_text.py 'https://sandbaseai.github.io/cli/zh/text-cost/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Afree&input=1000&output=200#catalog=2026-12-28T00%3A45%3A04Z'
+          if ($LASTEXITCODE) { throw 'Could not parse the single-model URL' }
+          $direct = py -3 examples/python/estimate_text.py deepseek/deepseek-v4.1-flash-1214:free --input 1000 --output 200
+          if ($LASTEXITCODE -or (Compare-Object $single $direct -SyncWindow 0)) { throw 'Single-model estimate changed' }
+          $ranking = py -3 examples/python/estimate_text.py 'https://sandbaseai.github.io/cli/text-cost/?input=31000&output=50#compare&filter=deepseek&catalog=2026-12-28T00%3A45%3A04Z'
+          if ($LASTEXITCODE) { throw 'Could not parse the comparison URL' }
+          $direct = py -3 examples/python/estimate_text.py --compare deepseek --input 31000 --output 50
+          if ($LASTEXITCODE -or (Compare-Object $ranking $direct -SyncWindow 0)) { throw 'Filtered comparison changed' }
