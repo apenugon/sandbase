@@ -626,6 +626,18 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn("Did you mean Exa/Search:free?", result.stderr)
 
+    def test_vendor_corrections_only_for_unique_unknown_vendors(self):
+        for typo in ("eax", "exxa", "ea", "exb"):
+            result = self.invoke("--search", typo + "/search")
+            self.assertIn("Did you mean exa/search?", result.stderr)
+        self.assertNotIn("Did you mean", self.invoke("--search", "eax/search", "--type", "llm").stderr)
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for name in ("eax/other", "eaz/search"):
+            data["models"][0]["name"] = name
+            path.write_text(json.dumps(data))
+            self.assertNotIn("Did you mean", self.invoke("--search", "eax/search").stderr)
+
     def test_typo_suggestions_keep_free_and_type_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
