@@ -157,8 +157,13 @@ class RequiredInputsTest(unittest.TestCase):
     def test_bing_image_example_and_readme_stay_in_sync(self):
         from build_catalog import build_record, sample_body
         old = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg"
-        fixed = old.replace("/320px-", "/500px-")
-        for url, expected in [(old, fixed), (fixed, fixed), ("https://example.org/new.jpg", "https://example.org/new.jpg")]:
+        from build_catalog import CONFIG, sample_value
+        fixed = CONFIG["quickstart_images"]["google/lens"]
+        self.assertTrue(fixed.startswith("https://static.sandbase.ai/examples/"))
+        self.assertEqual(sample_value("url", {"example": "https://i.imgur.com/HBrB8p0.png"},
+                                      {"name": "google/lens"}, {}), fixed)
+        thumbnail = old.replace("/320px-", "/500px-")
+        for url, expected in [(old, fixed), (thumbnail, fixed), (fixed, fixed), ("https://example.org/new.jpg", "https://example.org/new.jpg")]:
             schema = {"type": "object", "required": ["image_url"],
                       "properties": {"image_url": {"type": "string", "example": url}}}
             raw = {"type": "api", "name": "bing/reverse-image", "model_card": {"readme": f"See {url}"},
