@@ -1,6 +1,12 @@
-# Mureka models API: 25 endpoints with pricing and code examples
+# Mureka models on SandBase · Pricing and examples
 
-Call 25 Mureka models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Audio models (24)](#audio-models)
+- [Video models (1)](#video-models)
+- [Quick start](#quick-start)
+
+## Audio models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -19,7 +25,6 @@ Call 25 Mureka models through SandBase with one API key: no separate account, on
 | [`mureka/9/soundtrack`](../models/mureka/9/soundtrack.md) | Mureka 9 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio range control. | $0.1 per run |
 | [`mureka/files/upload`](../models/mureka/files/upload.md) | Mureka File Upload stores an audio, image or video file with Mureka and returns a reusable ID for other Mureka models, such as reference,… | $0.01 per run |
 | [`mureka/lyrics`](../models/mureka/lyrics.md) | Mureka Lyrics Generation writes a song title and complete structured lyrics from a topic, theme or title. | $0.009 per run |
-| [`mureka/lyrics-video`](../models/mureka/lyrics-video.md) | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio, title, background and… | $0.1 per run |
 | [`mureka/lyrics/extend`](../models/mureka/lyrics/extend.md) | Mureka Lyrics Extension continues existing song lyrics while keeping their theme, structure and section labels. | $0.002 per run |
 | [`mureka/podcast`](../models/mureka/podcast.md) | Mureka Podcast generates multi-speaker podcast audio from up to 10 ordered conversation turns, each with its own text and built-in voice. | about $0.115 per call |
 | [`mureka/song/describe`](../models/mureka/song/describe.md) | Mureka Song Description analyzes a song and returns a written description with its instruments, genres and descriptive tags. | $0.1 per run |
@@ -29,6 +34,12 @@ Call 25 Mureka models through SandBase with one API key: no separate account, on
 | [`mureka/song/transcribe`](../models/mureka/song/transcribe.md) | Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and… | $0.2 per run |
 | [`mureka/speech`](../models/mureka/speech.md) | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice. | about $0.04085 per call |
 | [`mureka/voice/clone`](../models/mureka/voice/clone.md) | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation. | $3.5 per run |
+
+## Video models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`mureka/lyrics-video`](../models/mureka/lyrics-video.md) | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio, title, background and… | $0.1 per run |
 
 ## Quick start
 

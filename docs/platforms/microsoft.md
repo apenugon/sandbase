@@ -1,6 +1,12 @@
-# Microsoft models API: 12 endpoints with pricing and code examples
+# Microsoft models on SandBase · Pricing and examples
 
-Call 12 Microsoft models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Image models (6)](#image-models)
+- [Audio models (6)](#audio-models)
+- [Quick start](#quick-start)
+
+## Image models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -10,6 +16,11 @@ Call 12 Microsoft models through SandBase with one API key: no separate account,
 | [`microsoft/mai-image-2.7-flash`](../models/microsoft/mai-image-2.7-flash.md) | MAI Image 2.7 Flash by Microsoft turns a text prompt into a high-quality image, with optional transparent background. | $0.025 per run |
 | [`microsoft/mai-image-2.7-flash/edit`](../models/microsoft/mai-image-2.7-flash/edit.md) | MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images. | from $0.0129 per run, depending on parameters |
 | [`microsoft/mai-image-2.7/edit`](../models/microsoft/mai-image-2.7/edit.md) | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. | from $0.0435 per run, depending on parameters |
+
+## Audio models
+
+| Endpoint | What it does | Price |
+|---|---|---|
 | [`microsoft/mai-transcribe-2.5`](../models/microsoft/mai-transcribe-2.5.md) | MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with automatic language… | about $0.001667 per call |
 | [`microsoft/mai-voice-2.1/flash/text-to-speech`](../models/microsoft/mai-voice-2.1/flash/text-to-speech.md) | MAI Voice 2.1 Flash by Microsoft is a low-latency text-to-speech model for voice agents and real-time apps, with 97 prebuilt voices and 33… | from $0.015 per run, depending on parameters |
 | [`microsoft/mai-voice-2.1/text-to-speech`](../models/microsoft/mai-voice-2.1/text-to-speech.md) | MAI Voice 2.1 by Microsoft converts text into expressive, natural speech for long-form content such as narration and audiobooks, with 97… | from $0.022 per run, depending on parameters |

@@ -1,6 +1,13 @@
-# Tencent models API: 33 endpoints with pricing and code examples
+# Tencent models on SandBase · Pricing and examples
 
-Call 33 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Image models (22)](#image-models)
+- [Video models (7)](#video-models)
+- [Language models (4)](#language-models)
+- [Quick start](#quick-start)
+
+## Image models
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -21,22 +28,32 @@ Call 33 Tencent models through SandBase with one API key: no separate account, o
 | [`tencent/hunyuan-3d/v3/text-to-3d`](../models/tencent/hunyuan-3d/v3/text-to-3d.md) | Hunyuan 3D 3.0 by Tencent generates a textured, low-poly, or geometry-only 3D model from a text prompt. | from $0.45 to $0.9 per run, depending on parameters |
 | [`tencent/hunyuan-image/3.0`](../models/tencent/hunyuan-image/3.0.md) | Hunyuan Image 3.0 is Tencent's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural… | $0.1 per call |
 | [`tencent/hunyuan-image/3.0/edit`](../models/tencent/hunyuan-image/3.0/edit.md) | Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.09 per call |
-| [`tencent/hunyuan-video/1.5/text-to-video`](../models/tencent/hunyuan-video/1.5/text-to-video.md) | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in 16:9 or 9:16, with… | about $0.375 per call |
-| [`tencent/hy4`](../models/tencent/hy4.md) | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements, especially in agentic… | $0.834 input / $2.501 output per 1M tokens |
-| [`tencent/hy4-flash`](../models/tencent/hy4-flash.md) | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's parameters for lower… | $0.07 input / $0.281 output per 1M tokens |
-| [`tencent/hy4-preview`](../models/tencent/hy4-preview.md) | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with 770B total and 49B… | $0.834 input / $2.501 output per 1M tokens |
-| [`tencent/hy4.1-flash`](../models/tencent/hy4.1-flash.md) | Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights… | $0.07 input / $0.281 output per 1M tokens |
 | [`tencent/miora-3d/1.2/image-to-3d`](../models/tencent/miora-3d/1.2/image-to-3d.md) | Miora 3D 1.2 by Tencent Design turns a single image into a high-quality textured or untextured 3D asset, with improved detail over the… | from $0.428571 to $0.685714 per run, depending on parameters |
 | [`tencent/miora-3d/1.2/text-to-3d`](../models/tencent/miora-3d/1.2/text-to-3d.md) | Miora 3D 1.2 by Tencent Design turns a text prompt into a high-quality textured or untextured 3D asset. | from $0.514286 to $0.771429 per run, depending on parameters |
 | [`tencent/miora-3d/multi-view-to-3d`](../models/tencent/miora-3d/multi-view-to-3d.md) | Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side, top, bottom and… | from $0.6 to $0.857143 per run, depending on parameters |
 | [`tencent/miora-3d/t1/image-to-3d`](../models/tencent/miora-3d/t1/image-to-3d.md) | Miora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a single image into a textured or untextured 3D asset in about two… | from $0.428571 to $0.6 per run, depending on parameters |
 | [`tencent/miora-3d/t1/text-to-3d`](../models/tencent/miora-3d/t1/text-to-3d.md) | Miora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a text prompt into a textured or untextured 3D asset in about two… | from $0.514286 to $0.685714 per run, depending on parameters |
+
+## Video models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`tencent/hunyuan-video/1.5/text-to-video`](../models/tencent/hunyuan-video/1.5/text-to-video.md) | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in 16:9 or 9:16, with… | about $0.375 per call |
 | [`tencent/vega-video/1.0-lite/image-to-video`](../models/tencent/vega-video/1.0-lite/image-to-video.md) | Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 4K video of 4 to 15 seconds. | from $0.1828 to $1.731 per run, depending on parameters |
 | [`tencent/vega-video/1.0-lite/reference-to-video`](../models/tencent/vega-video/1.0-lite/reference-to-video.md) | Vega Video 1.0 Lite by Tencent Cloud WAND creates a 480p to 4K video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips… | about $0.2885 per call |
 | [`tencent/vega-video/1.0-lite/text-to-video`](../models/tencent/vega-video/1.0-lite/text-to-video.md) | Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 480p to 4K video of 4 to 15 seconds. | from $0.1828 to $1.731 per run, depending on parameters |
 | [`tencent/vega-video/1.0-rtc/image-to-video`](../models/tencent/vega-video/1.0-rtc/image-to-video.md) | Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video of 4 to 15 seconds. | from $0.12 to $1.2 per run, depending on parameters |
 | [`tencent/vega-video/1.0-rtc/reference-to-video`](../models/tencent/vega-video/1.0-rtc/reference-to-video.md) | Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference images, 3 video… | from $0.12 to $1.2 per run, depending on parameters |
 | [`tencent/vega-video/1.0-rtc/text-to-video`](../models/tencent/vega-video/1.0-rtc/text-to-video.md) | Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds. | from $0.12 to $1.2 per run, depending on parameters |
+
+## Language models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`tencent/hy4`](../models/tencent/hy4.md) | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements, especially in agentic… | $0.834 input / $2.501 output per 1M tokens |
+| [`tencent/hy4-flash`](../models/tencent/hy4-flash.md) | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's parameters for lower… | $0.07 input / $0.281 output per 1M tokens |
+| [`tencent/hy4-preview`](../models/tencent/hy4-preview.md) | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with 770B total and 49B… | $0.834 input / $2.501 output per 1M tokens |
+| [`tencent/hy4.1-flash`](../models/tencent/hy4.1-flash.md) | Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights… | $0.07 input / $0.281 output per 1M tokens |
 
 ## Quick start
 

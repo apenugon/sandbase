@@ -1,22 +1,21 @@
-# Bytedance models API: 48 endpoints with pricing and code examples
+# Bytedance models on SandBase · Pricing and examples
 
-Call 48 Bytedance models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Choose a category, then open an ID for pricing, inputs and code examples.
+
+- [Video models (27)](#video-models)
+- [Language models (1)](#language-models)
+- [Audio models (6)](#audio-models)
+- [Image models (14)](#image-models)
+- [Quick start](#quick-start)
+
+## Video models
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`bytedance/dreamactor/2.0`](../models/bytedance/dreamactor/2.0.md) | DreamActor 2.0 by ByteDance transfers motion, facial expressions and lip movement from a driving video to the character in a reference… | about $0.25 per call |
 | [`bytedance/omnihuman/1.5`](../models/bytedance/omnihuman/1.5.md) | ByteDance OmniHuman 1.5 animates the person in a single image into a talking or performing video driven by an audio track, with optional… | about $0.8 per call |
 | [`bytedance/omnihuman/2.0`](../models/bytedance/omnihuman/2.0.md) | OmniHuman 2.0 by ByteDance turns a single image and an audio track into a talking or performing video that follows the audio. | about $0.525 per call |
-| [`bytedance/seed-2.1-pro`](../models/bytedance/seed-2.1-pro.md) | Seed 2.1 Pro is the larger of the two models in ByteDance Seed's Seed2.1 family, offered as Doubao-Seed-2.1-Pro through Doubao and Volcano… | $0.890208 input / $4.451039 output per 1M tokens |
-| [`bytedance/seed-audio/1.0`](../models/bytedance/seed-audio/1.0.md) | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to three reference audio… | about $0.1875 per call |
-| [`bytedance/seed-audio/1.5/stem-separation`](../models/bytedance/seed-audio/1.5/stem-separation.md) | Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound effects, and background… | about $0.05 per call |
-| [`bytedance/seed-audio/1.5/text-to-audio`](../models/bytedance/seed-audio/1.5/text-to-audio.md) | Seed Audio 1.5 Text to Audio by ByteDance generates speech, music, and sound effects together from a text prompt, with up to six reference… | about $0.15 per call |
-| [`bytedance/seed-audio/1.5/video-dubbing`](../models/bytedance/seed-audio/1.5/video-dubbing.md) | Seed Audio 1.5 Video Dubbing by ByteDance re-voices a video: given the full spoken text, it generates a new audio performance aligned to… | about $0.6 per call |
 | [`bytedance/seed-audio/1.5/video-translation`](../models/bytedance/seed-audio/1.5/video-translation.md) | Seed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages and returns the… | about $0.9 per call |
-| [`bytedance/seed-speech/tts/2.0`](../models/bytedance/seed-speech/tts/2.0.md) | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation, multilingual… | from $0.045 per run, depending on parameters |
-| [`bytedance/seed-tts/3.0`](../models/bytedance/seed-tts/3.0.md) | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect accents, and a free-text… | from $0.0011 per run, depending on parameters |
-| [`bytedance/seed3d/3.0/image-to-3d`](../models/bytedance/seed3d/3.0/image-to-3d.md) | Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR textures. Five geometry… | from $0.168 to $2.616 per run, depending on parameters |
-| [`bytedance/seed3d/3.0/texture`](../models/bytedance/seed3d/3.0/texture.md) | Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five optional extra… | from $0.288 to $0.432 per run, depending on parameters |
 | [`bytedance/seedance/2.0/fast/image-to-video`](../models/bytedance/seedance/2.0/fast/image-to-video.md) | ByteDance's most advanced image-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic… | from $0.4 to $1.6 per run, depending on parameters |
 | [`bytedance/seedance/2.0/fast/reference-to-video`](../models/bytedance/seedance/2.0/fast/reference-to-video.md) | ByteDance's most advanced reference-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic… | about $1 per call |
 | [`bytedance/seedance/2.0/fast/text-to-video`](../models/bytedance/seedance/2.0/fast/text-to-video.md) | ByteDance's most advanced text-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic output,… | from $0.4 to $1.6 per run, depending on parameters |
@@ -38,6 +37,32 @@ Call 48 Bytedance models through SandBase with one API key: no separate account,
 | [`bytedance/seedance/2.6/image-to-video`](../models/bytedance/seedance/2.6/image-to-video.md) | ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip of 4 to 30 seconds… | from $1.52 to $12.16 per run, depending on parameters |
 | [`bytedance/seedance/2.6/reference-to-video`](../models/bytedance/seedance/2.6/reference-to-video.md) | ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference images, videos, and… | about $1.9 per call |
 | [`bytedance/seedance/2.6/text-to-video`](../models/bytedance/seedance/2.6/text-to-video.md) | ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with steadier motion,… | from $1.52 to $12.16 per run, depending on parameters |
+| [`bytedance/seedvr/upscale/video`](../models/bytedance/seedvr/upscale/video.md) | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target resolution from 720p… | about $0.31104 per call |
+| [`bytedance/upscaler/video`](../models/bytedance/upscaler/video.md) | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers (fast, standard,… | about $0.036 per call |
+
+## Language models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`bytedance/seed-2.1-pro`](../models/bytedance/seed-2.1-pro.md) | Seed 2.1 Pro is the larger of the two models in ByteDance Seed's Seed2.1 family, offered as Doubao-Seed-2.1-Pro through Doubao and Volcano… | $0.890208 input / $4.451039 output per 1M tokens |
+
+## Audio models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`bytedance/seed-audio/1.0`](../models/bytedance/seed-audio/1.0.md) | Seed Audio 1.0 by ByteDance generates natural speech and audio from text, guided by a preset or cloned voice, up to three reference audio… | about $0.1875 per call |
+| [`bytedance/seed-audio/1.5/stem-separation`](../models/bytedance/seed-audio/1.5/stem-separation.md) | Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound effects, and background… | about $0.05 per call |
+| [`bytedance/seed-audio/1.5/text-to-audio`](../models/bytedance/seed-audio/1.5/text-to-audio.md) | Seed Audio 1.5 Text to Audio by ByteDance generates speech, music, and sound effects together from a text prompt, with up to six reference… | about $0.15 per call |
+| [`bytedance/seed-audio/1.5/video-dubbing`](../models/bytedance/seed-audio/1.5/video-dubbing.md) | Seed Audio 1.5 Video Dubbing by ByteDance re-voices a video: given the full spoken text, it generates a new audio performance aligned to… | about $0.6 per call |
+| [`bytedance/seed-speech/tts/2.0`](../models/bytedance/seed-speech/tts/2.0.md) | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation, multilingual… | from $0.045 per run, depending on parameters |
+| [`bytedance/seed-tts/3.0`](../models/bytedance/seed-tts/3.0.md) | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect accents, and a free-text… | from $0.0011 per run, depending on parameters |
+
+## Image models
+
+| Endpoint | What it does | Price |
+|---|---|---|
+| [`bytedance/seed3d/3.0/image-to-3d`](../models/bytedance/seed3d/3.0/image-to-3d.md) | Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR textures. Five geometry… | from $0.168 to $2.616 per run, depending on parameters |
+| [`bytedance/seed3d/3.0/texture`](../models/bytedance/seed3d/3.0/texture.md) | Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five optional extra… | from $0.288 to $0.432 per run, depending on parameters |
 | [`bytedance/seedream/4.5`](../models/bytedance/seedream/4.5.md) | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image editing into a single… | $0.04 per call |
 | [`bytedance/seedream/4.5/edit`](../models/bytedance/seedream/4.5/edit.md) | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image editing into a single… | $0.04 per call |
 | [`bytedance/seedream/5.0/flash`](../models/bytedance/seedream/5.0/flash.md) | Seedream 5.0 Flash is ByteDance's fast, low-cost Seedream 5.0 tier for high-volume text-to-image generation, with roughly 15–20 second… | $0.018 per call |
@@ -50,8 +75,6 @@ Call 48 Bytedance models through SandBase with one API key: no separate account,
 | [`bytedance/seedream/5.5/edit`](../models/bytedance/seedream/5.5/edit.md) | Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited regions stable across… | from $0.028 to $0.043 per run, depending on parameters |
 | [`bytedance/seedream/5.5/layer-decomposition`](../models/bytedance/seedream/5.5/layer-decomposition.md) | Seedream 5.5 Layer Decomposition by ByteDance splits one image into a base image and up to 99 transparent PNG layers. Each layer comes… | about $1.058 per call |
 | [`bytedance/seedvr/upscale/image`](../models/bytedance/seedvr/upscale/image.md) | Seedvr Upscale Image by Bytedance - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.01 per call |
-| [`bytedance/seedvr/upscale/video`](../models/bytedance/seedvr/upscale/video.md) | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target resolution from 720p… | about $0.31104 per call |
-| [`bytedance/upscaler/video`](../models/bytedance/upscaler/video.md) | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers (fast, standard,… | about $0.036 per call |
 
 ## Quick start
 

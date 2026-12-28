@@ -10,18 +10,18 @@
 | [TikTok](tiktok.md) | 178 | data API |
 | [DataForSEO](dataforseo.md) | 148 | data API |
 | [Instagram](instagram.md) | 115 | data API |
-| [Google](google.md) | 112 | LLM, audio model, data API, image generation model, video generation model |
-| [Alibaba](alibaba.md) | 108 | LLM, audio model, data API, embedding model, image generation model, video generation model |
+| [Google](google.md) | 112 | [Data APIs (42)](google.md#data-apis), [Language models (24)](google.md#language-models), [Audio models (9)](google.md#audio-models), [Video models (26)](google.md#video-models), [Image models (11)](google.md#image-models) |
+| [Alibaba](alibaba.md) | 108 | [Data APIs (5)](alibaba.md#data-apis), [Video models (59)](alibaba.md#video-models), [Audio models (8)](alibaba.md#audio-models), [Image models (18)](alibaba.md#image-models), [Language models (17)](alibaba.md#language-models), [Embedding models (1)](alibaba.md#embedding-models) |
 | [Bilibili](bilibili.md) | 105 | data API |
 | [Particle](particle.md) | 101 | data API |
 | [Weibo](weibo.md) | 79 | data API |
 | [Xiaohongshu](xiaohongshu.md) | 72 | data API |
 | [YouTube](youtube.md) | 60 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
-| [KwaiVGI](kwaivgi.md) | 58 | audio model, image generation model, video generation model |
+| [KwaiVGI](kwaivgi.md) | 58 | [Image models (5)](kwaivgi.md#image-models), [Audio models (3)](kwaivgi.md#audio-models), [Video models (50)](kwaivgi.md#video-models) |
 | [Pinterest](pinterest.md) | 56 | data API |
 | [Zhihu](zhihu.md) | 56 | data API |
-| [Bytedance](bytedance.md) | 48 | LLM, audio model, image generation model, video generation model |
+| [Bytedance](bytedance.md) | 48 | [Video models (27)](bytedance.md#video-models), [Language models (1)](bytedance.md#language-models), [Audio models (6)](bytedance.md#audio-models), [Image models (14)](bytedance.md#image-models) |
 | [PixVerse](pixverse.md) | 47 | video generation model |
 | [1688](1688.md) | 46 | data API |
 | [Meshy](meshy.md) | 45 | image generation model |
@@ -31,13 +31,13 @@
 | [Reddit](reddit.md) | 38 | data API |
 | [Crypto Market](crypto-market.md) | 37 | data API |
 | [Influencers.club](influencers-club.md) | 37 | data API |
-| [OpenAI](openai.md) | 37 | LLM, audio model, data API, embedding model, image generation model |
+| [OpenAI](openai.md) | 37 | [Language models (24)](openai.md#language-models), [Image models (10)](openai.md#image-models), [Data APIs (1)](openai.md#data-apis), [Embedding models (1)](openai.md#embedding-models), [Audio models (1)](openai.md#audio-models) |
 | [ScrapeCreators](scrapecreators.md) | 36 | data API |
 | [FRED](fred.md) | 35 | data API |
 | [GitHub](github.md) | 35 | data API |
-| [MiniMax](minimax-2.md) | 35 | audio model, image generation model, video generation model |
+| [MiniMax](minimax-2.md) | 35 | [Image models (4)](minimax-2.md#image-models), [Video models (15)](minimax-2.md#video-models), [Audio models (16)](minimax-2.md#audio-models) |
 | [NetEase Cloud Music](netease-cloud-music.md) | 35 | data API |
-| [Tencent](tencent.md) | 33 | LLM, image generation model, video generation model |
+| [Tencent](tencent.md) | 33 | [Image models (22)](tencent.md#image-models), [Video models (7)](tencent.md#video-models), [Language models (4)](tencent.md#language-models) |
 | [Threads](threads.md) | 32 | data API |
 | [Fiscal.ai](fiscal-ai.md) | 30 | data API |
 | [Facebook](facebook.md) | 29 | data API |
@@ -50,12 +50,12 @@
 | [SEC EDGAR](sec-edgar.md) | 27 | data API |
 | [Amazon](amazon.md) | 26 | data API |
 | [Stability AI](stability-ai-2.md) | 26 | audio model |
-| [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
+| [xAI](xai.md) | 26 | [Language models (4)](xai.md#language-models), [Image models (7)](xai.md#image-models), [Video models (13)](xai.md#video-models), [Audio models (2)](xai.md#audio-models) |
 | [Midjourney](midjourney.md) | 25 | image generation model |
-| [Mureka](mureka.md) | 25 | audio model, video generation model |
+| [Mureka](mureka.md) | 25 | [Audio models (24)](mureka.md#audio-models), [Video models (1)](mureka.md#video-models) |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
 | [Twitter](twitter.md) | 24 | data API |
-| [Vidu](vidu.md) | 23 | image generation model, video generation model |
+| [Vidu](vidu.md) | 23 | [Video models (20)](vidu.md#video-models), [Image models (3)](vidu.md#image-models) |
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [ESPN](espn.md) | 22 | data API |
 | [Mastodon](mastodon.md) | 22 | data API |
@@ -71,17 +71,17 @@
 | [Vehicle Data](vehicle-data.md) | 19 | data API |
 | [Anthropic](anthropic.md) | 18 | LLM |
 | [Google Play](google-play.md) | 18 | data API |
-| [HeyGen](heygen.md) | 18 | audio model, video generation model |
+| [HeyGen](heygen.md) | 18 | [Video models (14)](heygen.md#video-models), [Audio models (4)](heygen.md#audio-models) |
 | [ATS Job Boards](ats-job-boards.md) | 17 | data API |
 | [Companies House](companies-house.md) | 17 | data API |
-| [ElevenLabs](elevenlabs.md) | 17 | audio model, video generation model |
+| [ElevenLabs](elevenlabs.md) | 17 | [Audio models (16)](elevenlabs.md#audio-models), [Video models (1)](elevenlabs.md#video-models) |
 | [Eventbrite](eventbrite.md) | 17 | data API |
 | [IMDb](imdb.md) | 17 | data API |
-| [Meta](meta.md) | 17 | LLM, audio model, image generation model, video generation model |
+| [Meta](meta.md) | 17 | [Audio models (4)](meta.md#audio-models), [Language models (2)](meta.md#language-models), [Image models (6)](meta.md#image-models), [Video models (5)](meta.md#video-models) |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pinduoduo](pinduoduo.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
-| [SandBase AI](sandbase-ai-2.md) | 17 | audio model, video generation model |
+| [SandBase AI](sandbase-ai-2.md) | 17 | [Audio models (16)](sandbase-ai-2.md#audio-models), [Video models (1)](sandbase-ai-2.md#video-models) |
 | [Tokopedia](tokopedia.md) | 17 | data API |
 | [Trendyol](trendyol.md) | 17 | data API |
 | [Company Registry](company-registry.md) | 16 | data API |
@@ -89,7 +89,7 @@
 | [Maoyan](maoyan.md) | 16 | data API |
 | [JD.com](jd-com.md) | 15 | data API |
 | [Medium](medium.md) | 15 | data API |
-| [BFL](bfl.md) | 14 | image generation model, video generation model |
+| [BFL](bfl.md) | 14 | [Image models (12)](bfl.md#image-models), [Video models (2)](bfl.md#video-models) |
 | [Bluesky](bluesky.md) | 14 | data API |
 | [Lemmy](lemmy.md) | 14 | data API |
 | [Odysee](odysee.md) | 14 | data API |
@@ -106,7 +106,7 @@
 | [Etsy](etsy.md) | 12 | data API |
 | [H&M](h-m.md) | 12 | data API |
 | [Hyperliquid](hyperliquid.md) | 12 | data API |
-| [Microsoft](microsoft.md) | 12 | audio model, image generation model |
+| [Microsoft](microsoft.md) | 12 | [Image models (6)](microsoft.md#image-models), [Audio models (6)](microsoft.md#audio-models) |
 | [Open-Meteo](open-meteo.md) | 12 | data API |
 | [Package Registry](package-registry.md) | 12 | data API |
 | [Spotify](spotify.md) | 12 | data API |
@@ -299,7 +299,7 @@
 | [TradingView](tradingview.md) | 4 | data API |
 | [trellis](trellis.md) | 4 | image generation model |
 | [Vaquill](vaquill.md) | 4 | data API |
-| [VEED](veed.md) | 4 | audio model, video generation model |
+| [VEED](veed.md) | 4 | [Audio models (1)](veed.md#audio-models), [Video models (3)](veed.md#video-models) |
 | [VK](vk.md) | 4 | data API |
 | [Web Reader](web-reader.md) | 4 | data API |
 | [Weidian](weidian.md) | 4 | data API |
@@ -334,7 +334,7 @@
 | [Overture Maps](overture-maps.md) | 3 | data API |
 | [Recherche d'entreprises](recherche-d-entreprises.md) | 3 | data API |
 | [Recraft](recraft.md) | 3 | image generation model |
-| [sandbase-ai](sandbase-ai.md) | 3 | audio model, image generation model |
+| [sandbase-ai](sandbase-ai.md) | 3 | [Image models (1)](sandbase-ai.md#image-models), [Audio models (2)](sandbase-ai.md#audio-models) |
 | [Scholar](scholar.md) | 3 | data API |
 | [Sketchfab](sketchfab.md) | 3 | data API |
 | [skills.sh](skills-sh.md) | 3 | data API |
@@ -343,7 +343,7 @@
 | [Tavily](tavily.md) | 3 | data API |
 | [Tencent Huxuan](tencent-huxuan.md) | 3 | data API |
 | [TikTok Ads Library](tiktok-ads-library.md) | 3 | data API |
-| [Topaz Labs](topaz-labs.md) | 3 | image generation model, video generation model |
+| [Topaz Labs](topaz-labs.md) | 3 | [Video models (2)](topaz-labs.md#video-models), [Image models (1)](topaz-labs.md#image-models) |
 | [Tripadvisor](tripadvisor.md) | 3 | data API |
 | [TypeSafe](typesafe.md) | 3 | LLM |
 | [Upwork](upwork.md) | 3 | data API |
@@ -357,7 +357,7 @@
 | [Bing Shopping](bing-shopping.md) | 2 | data API |
 | [bol.com](bol-com.md) | 2 | data API |
 | [CassetteAI](cassetteai.md) | 2 | audio model |
-| [ClarityAI](clarityai.md) | 2 | image generation model, video generation model |
+| [ClarityAI](clarityai.md) | 2 | [Image models (1)](clarityai.md#image-models), [Video models (1)](clarityai.md#video-models) |
 | [Company Data](company-data.md) | 2 | data API |
 | [Crexi](crexi.md) | 2 | data API |
 | [Crypto News](crypto-news.md) | 2 | data API |
