@@ -2,6 +2,8 @@
 
 Call 22 ESPN endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search ESPN in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ESPN%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`espn/athlete-gamelog`](../models/espn/athlete-gamelog.md) | Get game-by-game stats for an athlete with monthly breakdowns, totals, and averages. Stats labels are sport-specific. Each game includes… | $0.06 per call |

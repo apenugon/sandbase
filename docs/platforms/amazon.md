@@ -2,6 +2,8 @@
 
 Call 26 Amazon endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Amazon in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Amazon%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`amazon/asins`](../models/amazon/asins.md) | Look up to 10 Amazon products in one call by ASIN (title, brand, price, ratings, images, and attributes) as normalized JSON. | about $0.0033 per call |

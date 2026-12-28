@@ -2,6 +2,8 @@
 
 Call 16 Maoyan endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Maoyan in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Maoyan%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`maoyan/box-office-daily`](../models/maoyan/box-office-daily.md) | List the daily mainland China theatrical box office rankings, revenue shares, and market totals for a specified date. Accepts a date… | from $0.159583 per run, depending on parameters |

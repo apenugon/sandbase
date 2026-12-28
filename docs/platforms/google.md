@@ -11,6 +11,8 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 - [Image models (11)](#image-models)
 - [Quick start](#quick-start)
 
+[Search Google in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22) · Add keywords or filter by type and price. No API key required.
+
 ## Data APIs
 
 | Endpoint | What it does | Price |

@@ -190,6 +190,18 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--search", "sandbase search " + args).returncode, 2)
         self.assertEqual(self.invoke("--search", "sandbase search -t embedding", "--type", "api").returncode, 2)
 
+    def test_exact_platform_search(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for row, vendor in zip(data["models"], ["App store", "App Store"]):
+            row["vendor"] = vendor
+        path.write_text(json.dumps(data))
+        for query in ('platform:"App Store"', 'platform:"App Store" search',
+                      "https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22App%20Store%22"):
+            result = self.invoke("--search", query)
+            self.assertIn("exa/search", result.stdout)
+            self.assertNotIn("demo/tool", result.stdout)
+
     def test_registry_and_vendor_paste(self):
         command = 'npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search "Exa Search" -t api --vendor exa -l 3'
         for query in (command, "Exa Search vendor:exa", "sandbase discover --vendor exa --json",

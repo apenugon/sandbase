@@ -2,6 +2,8 @@
 
 Call 38 Ahrefs endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Ahrefs in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`ahrefs/batch-analysis-batch-analysis`](../models/ahrefs/batch-analysis-batch-analysis.md) | Get Domain Rating, backlinks, and traffic metrics for up to 100 targets at once. | about $0.013545 per call |

@@ -2,6 +2,8 @@
 
 Call 36 ScrapeCreators endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search ScrapeCreators in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ScrapeCreators%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`scrapecreators/bluesky-post`](../models/scrapecreators/bluesky-post.md) | Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount, repostCount, likeCount,… | about $0.002 per call |

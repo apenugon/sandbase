@@ -2,6 +2,8 @@
 
 Call 17 ATS Job Boards endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search ATS Job Boards in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ATS%20Job%20Boards%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`ats-jobs/company-jobs`](../models/ats-jobs/company-jobs.md) | List open job postings from an employer's career site using their company name or board URL. Returns job listings with titles, locations,… | from $0.016791 per run, depending on parameters |

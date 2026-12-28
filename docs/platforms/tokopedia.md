@@ -2,6 +2,8 @@
 
 Call 17 Tokopedia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Tokopedia in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tokopedia%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`tokopedia/categories`](../models/tokopedia/categories.md) | List Tokopedia top-level and second-level product categories, optionally filtered by keyword or parent category identifier. | from $0.0045 per run, depending on parameters |

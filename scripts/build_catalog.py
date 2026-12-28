@@ -988,7 +988,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     base.mkdir(parents=True)
     index = ["# Platforms", "", f"{len(groups)} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
              "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
-             "| Platform | Capabilities | Types |", "|---|---|---|"]
+             "| Platform | Search catalog | Types |", "|---|---|---|"]
     for vendor, recs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
         recs.sort(key=lambda r: r["name"])
         types = sorted({TYPE_NOUN.get(r["type"], r["type"]) for r in recs})
@@ -1031,6 +1031,13 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                      f"Call {len(recs)} {vendor} {'endpoints' if is_data else 'models'} through SandBase with one API key: "
                      "no separate account, one balance, the same request format for every endpoint. "
                      "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", ""]
+        # The display name can span multiple ID prefixes or share one with another platform.
+        query = f'platform:"{vendor}"'
+        search = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(query, safe="")
+        searchable = '"' not in vendor and len(query.encode("utf-16-le")) <= 512
+        if searchable and len(recs) > 15:
+            lines += [f"[Search {md_escape(vendor)} in the CLI catalog]({search}) · "
+                      "Add keywords or filter by type and price. No API key required.", ""]
         eligible = sum(r["type"] == "api" and bool(r["pricing"].get("free_quota")) for r in available)
         if eligible:
             lines += [f"[View {eligible} {'endpoint' if eligible == 1 else 'endpoints'} with a shared daily allowance]"
@@ -1061,7 +1068,8 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         else:
             lines += ["", "Back to [all platforms](README.md).", ""]
         (base / f"{stems[vendor]}.md").write_text("\n".join(lines))
-        index.append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {len(recs)} | {', '.join(types)} |")
+        count = f"[Search {len(recs)}]({search})" if searchable else str(len(recs))
+        index.append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {count} | {', '.join(types)} |")
     (base / "README.md").write_text("\n".join(index) + "\n")
     return len(groups)
 

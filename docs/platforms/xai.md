@@ -8,6 +8,8 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 - [Audio models (2)](#audio-models)
 - [Quick start](#quick-start)
 
+[Search xAI in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22xAI%22) · Add keywords or filter by type and price. No API key required.
+
 ## Language models
 
 | Endpoint | What it does | Price |

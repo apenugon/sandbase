@@ -2,6 +2,8 @@
 
 Call 21 Naver endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Naver in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Naver%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`naver/ai-mode`](../models/naver/ai-mode.md) | Get Naver's AI-generated answer for a query with the answer text, cited sources and follow-up token for continuing the conversation. | $0.01 per call |

@@ -2,6 +2,8 @@
 
 Call 27 SEC EDGAR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search SEC EDGAR in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20EDGAR%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`sec-edgar/companies-get`](../models/sec-edgar/companies-get.md) | A single filer's profile or its complete filing history page by page. | about $0.01 per call |

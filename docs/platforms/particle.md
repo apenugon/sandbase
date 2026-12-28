@@ -2,6 +2,8 @@
 
 Call 101 Particle endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Particle in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`particle/advertising-co-occurrence`](../models/particle/advertising-co-occurrence.md) | Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory. | about $0.05 per call |

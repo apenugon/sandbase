@@ -2,6 +2,8 @@
 
 Call 24 Financial Datasets endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Financial Datasets in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Financial%20Datasets%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`financial-datasets/analyst-estimates`](../models/financial-datasets/analyst-estimates.md) | Get Analyst Estimates from Financial Datasets. Returns the official Financial Datasets API response unchanged. | $0.02 per call |

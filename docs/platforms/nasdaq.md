@@ -2,6 +2,8 @@
 
 Call 17 Nasdaq endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Nasdaq in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Nasdaq%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`nasdaq/cryptocurrency-quote`](../models/nasdaq/cryptocurrency-quote.md) | Real-time cryptocurrency price and daily change. Coverage limited to major coins supported by Nasdaq (confirmed: BTC, ETH). | $0.01 per call |

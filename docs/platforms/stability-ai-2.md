@@ -2,6 +2,8 @@
 
 Call 26 Stability AI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Stability AI in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Stability%20AI%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`stability-ai/stable-audio/2.5/audio-to-audio`](../models/stability-ai/stable-audio/2.5/audio-to-audio.md) | Stable Audio 2.5 Audio to Audio by Stability AI transforms an existing clip into new music or sound guided by a text prompt, with a… | $0.2 per call |

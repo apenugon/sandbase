@@ -2,6 +2,8 @@
 
 Call 148 DataForSEO endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search DataForSEO in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live`](../models/dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live.md) | Estimated search volume of keywords inside AI tools such as ChatGPT and AI Overviews. | about $0.0102 per call |

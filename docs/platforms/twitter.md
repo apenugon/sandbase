@@ -2,6 +2,8 @@
 
 Call 24 Twitter endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Twitter in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Twitter%22) · Add keywords or filter by type and price. No API key required.
+
 [View 6 endpoints with a shared daily allowance](../browse/free-quota.md#quota-twitter) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
 | Endpoint | What it does | Price |

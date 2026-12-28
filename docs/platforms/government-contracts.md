@@ -2,6 +2,8 @@
 
 Call 20 Government Contracts endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Government Contracts in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Government%20Contracts%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`gov-contracts/au-contracts`](../models/gov-contracts/au-contracts.md) | List recently released Australian federal government contracts within a chosen date range of up to 31 days. | from $0.024 per run, depending on parameters |

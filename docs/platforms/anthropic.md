@@ -4,6 +4,8 @@
 
 Upcoming listings cannot be called yet. Open a listing to check its status.
 
+[Search Anthropic in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Anthropic%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`anthropic/claude-fable-5`](../models/anthropic/claude-fable-5.md) | Claude Fable 5 is a Mythos-class model from Anthropic, built for autonomous knowledge work and coding. It supports text, image, and file… | $10 input / $50 output per 1M tokens |

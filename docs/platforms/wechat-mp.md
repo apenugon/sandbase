@@ -2,6 +2,8 @@
 
 Call 22 WeChat MP endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search WeChat MP in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22WeChat%20MP%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`wechat-mp/account-basic-info`](../models/wechat-mp/account-basic-info.md) | Get basic profile information for a WeChat Official Account by account name. Use it to identify or enrich a known account before article,… | $0.142857 per call |

@@ -2,6 +2,8 @@
 
 Call 29 X (Twitter) endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search X (Twitter) in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22X%20%28Twitter%29%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`twitter/article`](../models/twitter/article.md) | Get a public X long-form article from its wrapper post URL, including its author, engagement, cover image, and structured content blocks. | about $0.00054 per call |

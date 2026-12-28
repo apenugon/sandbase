@@ -6,6 +6,8 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 - [Video models (1)](#video-models)
 - [Quick start](#quick-start)
 
+[Search Mureka in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Mureka%22) · Add keywords or filter by type and price. No API key required.
+
 ## Audio models
 
 | Endpoint | What it does | Price |

@@ -470,6 +470,15 @@ class BrowseIndexTest(unittest.TestCase):
                     self.assertIn('"model": "demo/c"', page)
                     self.assertIn("#filters=q=demo%2Fc", page)
 
+    def test_platform_search_links_match_vendor_counts(self):
+        from collections import Counter
+        rows = json.loads((ROOT / "catalog/index.json").read_text())["models"]
+        directory = (ROOT / "docs/platforms/README.md").read_text(encoding="utf-8")
+        for vendor, count in Counter(row["vendor"] for row in rows).items():
+            query = quote(f'platform:"{vendor}"', safe="")
+            link = f"[Search {count}](https://sandbaseai.github.io/cli/catalog/#filters=q={query})"
+            self.assertEqual(directory.count(link), 1, vendor)
+
     def test_platform_category_shortcuts_match_snapshot(self):
         from build_catalog import platform_category
         root = ROOT / "docs/platforms"

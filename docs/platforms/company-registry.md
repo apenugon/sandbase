@@ -2,6 +2,8 @@
 
 Call 16 Company Registry endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Company Registry in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Company%20Registry%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`company-registry/bic-lookup`](../models/company-registry/bic-lookup.md) | Look up company profiles and legal entity details associated with a SWIFT or BIC code. Returns organization status, addresses, LEIs, and… | from $0.001188 per run, depending on parameters |

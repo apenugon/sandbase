@@ -2,6 +2,8 @@
 
 Call 19 Alibaba.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search Alibaba.com in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Alibaba.com%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`alibaba-com/buying-request-detail`](../models/alibaba-com/buying-request-detail.md) | Retrieve full details for an Alibaba.com request for quotation (RFQ) using its RFQ page link or token. | from $0.001188 per run, depending on parameters |

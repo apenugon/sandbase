@@ -2,6 +2,8 @@
 
 Call 17 IMDb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+[Search IMDb in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22IMDb%22) · Add keywords or filter by type and price. No API key required.
+
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`imdb/news-by-category-query`](../models/imdb/news-by-category-query.md) | Get IMDb news for a selected top, movie, TV, or celebrity category using language and country preferences. Use it to monitor entertainment… | $0.007143 per call |
