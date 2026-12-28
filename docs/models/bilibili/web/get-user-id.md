@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bilibili/web/get-user-id", "share_link": "https://static.sandbase.ai/examples/1d420101-6aa7-4cbd-a4d5-e04674de7ca9/input/1094426c-12a0-4ab7-aa39-e91b0f14d3c4.bin"}'
+  -d '{"model": "bilibili/web/get-user-id", "share_link": "https://space.bilibili.com/178360345"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bilibili/web/get-user-id', {'share_link': 'https://static.sandbase.ai/examples/1d420101-6aa7-4cbd-a4d5-e04674de7ca9/input/1094426c-12a0-4ab7-aa39-e91b0f14d3c4.bin'})
+result = SandBase().run('bilibili/web/get-user-id', {'share_link': 'https://space.bilibili.com/178360345'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("bilibili/web/get-user-id", {
-  "share_link": "https://static.sandbase.ai/examples/1d420101-6aa7-4cbd-a4d5-e04674de7ca9/input/1094426c-12a0-4ab7-aa39-e91b0f14d3c4.bin"
+  "share_link": "https://space.bilibili.com/178360345"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -69,7 +69,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "bilibili/web/get-user-id", sandbase.Params{
-		"share_link": "https://static.sandbase.ai/examples/1d420101-6aa7-4cbd-a4d5-e04674de7ca9/input/1094426c-12a0-4ab7-aa39-e91b0f14d3c4.bin",
+		"share_link": "https://space.bilibili.com/178360345",
 	})
 	if err != nil {
 		log.Fatal(err)

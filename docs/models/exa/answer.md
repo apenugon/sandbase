@@ -18,6 +18,8 @@ Returns direct answers and cited web sources for a given query. Supports custom 
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Ask a question in `query`. For ranked links use [Exa Search](search.md#call-it). For the text of a known page use [Exa Contents](contents.md#call-it).
+
 **curl**
 
 ```bash

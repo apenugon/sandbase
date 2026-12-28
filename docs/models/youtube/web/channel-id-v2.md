@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "youtube/web/channel-id-v2", "channel_url": "https://static.sandbase.ai/examples/1e292b4d-4702-4fe1-a012-cba3b931bb0e/input/456962a8-0887-4ca6-aee3-9be7a5538cd5.bin"}'
+  -d '{"model": "youtube/web/channel-id-v2", "channel_url": "https://www.youtube.com/@CozyCraftYT"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('youtube/web/channel-id-v2', {'channel_url': 'https://static.sandbase.ai/examples/1e292b4d-4702-4fe1-a012-cba3b931bb0e/input/456962a8-0887-4ca6-aee3-9be7a5538cd5.bin'})
+result = SandBase().run('youtube/web/channel-id-v2', {'channel_url': 'https://www.youtube.com/@CozyCraftYT'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,7 +41,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("youtube/web/channel-id-v2", {
-  "channel_url": "https://static.sandbase.ai/examples/1e292b4d-4702-4fe1-a012-cba3b931bb0e/input/456962a8-0887-4ca6-aee3-9be7a5538cd5.bin"
+  "channel_url": "https://www.youtube.com/@CozyCraftYT"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -69,7 +69,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "youtube/web/channel-id-v2", sandbase.Params{
-		"channel_url": "https://static.sandbase.ai/examples/1e292b4d-4702-4fe1-a012-cba3b931bb0e/input/456962a8-0887-4ca6-aee3-9be7a5538cd5.bin",
+		"channel_url": "https://www.youtube.com/@CozyCraftYT",
 	})
 	if err != nil {
 		log.Fatal(err)

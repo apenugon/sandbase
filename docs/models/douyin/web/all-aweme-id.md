@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/web/all-aweme-id", "body": ["https://static.sandbase.ai/examples/065a6f00-759d-4a47-b76e-ee86608434dd/input/37b54c15-fdda-4fbc-9918-f5aeae5c4218.bin"]}'
+  -d '{"model": "douyin/web/all-aweme-id", "body": ["https://www.douyin.com/video/7512756548356492544"]}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/web/all-aweme-id', {'body': ['https://static.sandbase.ai/examples/065a6f00-759d-4a47-b76e-ee86608434dd/input/37b54c15-fdda-4fbc-9918-f5aeae5c4218.bin']})
+result = SandBase().run('douyin/web/all-aweme-id', {'body': ['https://www.douyin.com/video/7512756548356492544']})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("douyin/web/all-aweme-id", {
   "body": [
-    "https://static.sandbase.ai/examples/065a6f00-759d-4a47-b76e-ee86608434dd/input/37b54c15-fdda-4fbc-9918-f5aeae5c4218.bin"
+    "https://www.douyin.com/video/7512756548356492544"
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -71,7 +71,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "douyin/web/all-aweme-id", sandbase.Params{
-		"body": []any{"https://static.sandbase.ai/examples/065a6f00-759d-4a47-b76e-ee86608434dd/input/37b54c15-fdda-4fbc-9918-f5aeae5c4218.bin"},
+		"body": []any{"https://www.douyin.com/video/7512756548356492544"},
 	})
 	if err != nil {
 		log.Fatal(err)
