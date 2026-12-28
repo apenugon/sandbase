@@ -282,6 +282,9 @@ class FreeIndexTest(unittest.TestCase):
                 body = (ROOT / guide).read_text(encoding="utf-8")
                 block = body.split("### " + section.capitalize() + "\n", 1)[1].split("\n##", 1)[0]
                 self.assertIn(f"python3 examples/python/check_free_chat.py --model {name}\n", block)
+                lang = "zh/" if suffix else ""
+                help_url = f"https://sandbaseai.github.io/cli/{lang}free-models/?model={quote(name, safe='')}#http-402"
+                self.assertLess(block.index(help_url), block.index(" --send"))
             for other in (dict(record, status="coming_soon"), dict(record, name=name[:-5])):
                 generated = build_catalog.render_md(other, "deepseek")
                 self.assertNotIn("Free model eligibility", generated)

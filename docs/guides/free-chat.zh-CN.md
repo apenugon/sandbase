@@ -24,7 +24,9 @@
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free
 ```
 
-确认后发送一次
+已收到 402？[排查 Flash 的免费资格](https://sandbaseai.github.io/cli/zh/free-models/?model=deepseek%2Fdeepseek-v4.1-flash%3Afree#http-402)，无需充值或重试。
+
+仅在首次测试时按需发送一次，可能消耗额度。
 
 ```sh
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free --send
@@ -38,7 +40,9 @@ python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free
 ```
 
-确认后发送一次
+已收到 402？[排查 Flash-1214 的免费资格](https://sandbaseai.github.io/cli/zh/free-models/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Afree#http-402)，无需充值或重试。
+
+仅在首次测试时按需发送一次，可能消耗额度。
 
 ```sh
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free --send
