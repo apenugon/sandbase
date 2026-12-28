@@ -100,6 +100,11 @@ TASK_ALIASES = {
     "文字转语音": "text-to-speech", "语音合成": "text-to-speech",
     "语音转文字": "speech-to-text", "语音识别": "speech-to-text",
     "音乐生成": "text-to-music", "图片编辑": "image-editing",
+    "图像生成": "text-to-image", "文本生成图片": "text-to-image", "文字生成图片": "text-to-image",
+    "文字生成视频": "text-to-video", "文本生成视频": "text-to-video",
+    "图片生成视频": "image-to-video", "照片生成视频": "image-to-video",
+    "图片反推提示词": "image-to-prompt", "视频反推提示词": "video-to-prompt",
+    "背景移除": "remove-background", "去除背景": "remove-background", "抠图": "remove-background",
     "图片生成": "text-to-image",
     "生成图片": "text-to-image",
     "视频生成": "text-to-video",
@@ -135,6 +140,9 @@ TASK_ALIASES = {
     "video editing": "video-edit",
     "music generation": "text-to-music",
 }
+
+OUTPUT_TYPES = {"text-to-image": "image", "image-to-image": "image", "text-to-video": "video",
+                "image-to-video": "video", "remove-background": "image"}
 
 TASK_TYPES = {**dict.fromkeys(EMBEDDING_TASKS, "embedding"),
               **dict.fromkeys(LLM_CAPABILITIES, "llm"), "图片放大": "image", "视频放大": "video", "图片去背景": "image", "识别图片": "llm", "图片识别": "llm",
@@ -613,7 +621,9 @@ def main():
     rows = index["models"]
     if vendor_slug:
         rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
+    terms = [TASK_ALIASES.get(word, word) for word in words]
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
+    required_types.update(OUTPUT_TYPES[term] for term in terms if term in OUTPUT_TYPES)
     capabilities = {LLM_CAPABILITIES[word] for word in words if word in LLM_CAPABILITIES}
     if capabilities:
         rows = [row for row in rows if not is_upcoming(row) and capabilities.issubset(row["tags"])]
@@ -647,7 +657,6 @@ def main():
         if quota_api and any(row["type"] == "api" and (row.get("vendor") or "").casefold() == query
                              for row in index["models"]):
             rows = [row for row in rows if (row.get("vendor") or "").casefold() == query]
-        terms = [TASK_ALIASES.get(word, word) for word in words]
         # A compatible API in the description need not be the provider.
         if not vendor_slug and "embedding" in task_types and len(terms) == 2:
             provider = next((term for term in terms if term != "embedding"), None)

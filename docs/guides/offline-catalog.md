@@ -27,6 +27,8 @@ In Windows PowerShell, keep the single quotes around the pasted command. The off
 py -3 examples/python/import_catalog.py --show 'sandbase.cmd inspect exa/search'
 ```
 
+Search for `text to image` to generate images, or `image to prompt` to describe a picture as a prompt. For video, use `text to video`, `image to video` or `video to prompt`.
+
 Use `speech to text` for transcription and `text to speech` for spoken audio. Chinese task searches also work offline. Try 生成图片 (generate images), 图片转视频 (image to video) or 语音转文本 (transcription). 图片放大 limits upscaling to images and 视频放大 to video. Add a vendor after a space.
 
 ```sh
