@@ -340,7 +340,10 @@ def inspection_query(text, parser=None):
         estimate = url.path in ("/cli/text-cost/", "/cli/zh/text-cost/")
         if estimate:
             allowed.update(("input", "output"))
-        elif url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/") or url.fragment not in ("", "inspect"):
+        elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
+            if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "examples", "chat"):
+                return text
+        elif url.path not in ("/cli/", "/cli/zh/") or url.fragment not in ("", "inspect"):
             return text
         try:
             if estimate:
