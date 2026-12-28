@@ -27,7 +27,7 @@ TERMINAL_STATUSES = frozenset({"completed", "succeeded", "failed", "timeout", "c
 
 _HTTP_HINTS = {
     400: "Check the input schema.",
-    401: "Check your API key and workspace.",
+    401: "Check your API key and workspace. https://sandbaseai.github.io/cli/api-key/#http-401",
     402: "Check the exact model ID, pricing and workspace eligibility.",
     429: "Wait for the rate limit to reset.",
     503: "Service unavailable. Check run history before resubmitting.",
@@ -50,9 +50,9 @@ class SandBase:
     def __init__(self, api_key: str | None = None, base_url: str | None = None, timeout: float = 300):
         self.api_key = (api_key or os.environ.get("SANDBASE_API_KEY") or "").strip()
         if not self.api_key:
-            raise SandBaseError("missing API key: pass api_key or set SANDBASE_API_KEY")
+            raise SandBaseError("missing API key: pass api_key or set SANDBASE_API_KEY. CLI sign-in alone does not set this variable. https://sandbaseai.github.io/cli/api-key/#format")
         if not re.fullmatch(r"[!-~]+", self.api_key):
-            raise SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix.")
+            raise SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix. https://sandbaseai.github.io/cli/api-key/#format")
         self.base_url = (base_url or os.environ.get("SANDBASE_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
         self.timeout = timeout
 

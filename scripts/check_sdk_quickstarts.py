@@ -62,6 +62,15 @@ def check():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             for command in commands:
+                server.requests = []
+                for key in ("", "Bearer " + KEY):
+                    result = subprocess.run(command, cwd=work, env=dict(env, SANDBASE_API_KEY=key),
+                                            text=True, capture_output=True, timeout=15)
+                    output = result.stdout + result.stderr
+                    assert result.returncode and not server.requests and KEY not in output, command[0]
+                    assert "https://sandbaseai.github.io/cli/api-key/#format" in output, command[0]
+                    if not key:
+                        assert "CLI sign-in" in output and "SANDBASE_API_KEY" in output
                 for status in (200, 401):
                     server.status = status
                     server.requests = []
@@ -72,7 +81,8 @@ def check():
                     if status == 200:
                         assert result.returncode == 0 and result.stdout.strip() == "2 available models", output
                     else:
-                        assert result.returncode != 0 and "401" in result.stderr, output
+                        assert result.returncode != 0 and "401" in result.stderr
+                        assert "https://sandbaseai.github.io/cli/api-key/#http-401" in result.stderr, output
                     print(command[0], status, "OK")
         finally:
             server.shutdown()
