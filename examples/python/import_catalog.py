@@ -36,6 +36,11 @@ PLATFORMS = {
 
 IMAGE_LOOKUPS = {"bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search"}
 LLM_CAPABILITIES = {
+    "reasoning model": "reasoning", "reasoning models": "reasoning",
+    "vision model": "vision", "vision models": "vision",
+    "tool calling": "function_calling", "function calling": "function_calling",
+    "structured output": "structured_output", "structured outputs": "structured_output",
+    "audio input model": "audio_input", "audio input models": "audio_input",
     "推理": "reasoning", "推理模型": "reasoning", "深度推理": "reasoning",
     "视觉": "vision", "视觉模型": "vision", "图片理解": "vision",
     "函数调用": "function_calling", "工具调用": "function_calling",
@@ -315,7 +320,7 @@ def main():
     ap.add_argument("--type")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Chinese task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", help="inspect an exact catalog ID (exa/search) or SandBase CLI pricing link")
     ap.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
@@ -496,6 +501,10 @@ def main():
         else:
             keywords.append(word)
     words = task_phrases(keywords)
+    if "free" in words and any(word in LLM_CAPABILITIES for word in words):
+        free_only = True
+        words = [word for word in words if word != "free"]
+        keywords = [word for word in keywords if word != "free"]
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
