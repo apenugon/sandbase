@@ -352,13 +352,15 @@ def inspection_query(text):
         model = fields["model"][0]
     else:
         return text
-    if (len(model) <= 160 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]*(?:/[A-Za-z0-9._:-]+)+", model)
-            and not set(model.split("/")).intersection({".", ".."})):
-        return model
-    return text
+    return model if valid_model_id(model) else text
 
 
-def shared_filters(link, parser):
+def valid_model_id(model):
+    return (len(model) <= 160 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]*(?:/[A-Za-z0-9._:-]+)+", model)
+            and not set(model.split("/")).intersection({".", ".."}))
+
+
+def shared_filters(link, parser, *, single=False):
     """Read the fragment produced by the public catalog without fetching the URL."""
     error = "Invalid or incomplete catalog link. Copy the full SandBase filter link or use --search with keywords."
     try:
@@ -377,6 +379,8 @@ def shared_filters(link, parser):
     if any(key not in {"q", "type", "free", "sort", "limit"} or len(values) != 1 for key, values in fields.items()):
         parser.error(error)
     query = fields.get("q", [""])[0]
+    if single and (fields.keys() != {"q"} or not (valid_model_id(query) or TOOL_NAME.fullmatch(query))):
+        parser.error("Use --search for a catalog filter link. --show needs one model ID or MCP tool name.")
     kind = fields.get("type", [""])[0]
     sort = fields.get("sort", [None])[0]
     free = fields.get("free", [None])[0]
@@ -447,7 +451,7 @@ def main():
                     help="lowest USD per call or per million input/output tokens first, matching units only")
     ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, GitHub model documentation, single-model estimate, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-model estimate or CLI pricing link")
+    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
     output.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
@@ -526,7 +530,11 @@ def main():
     if a.show is not None:
         if a.price_sort:
             ap.error("--price-sort is for listings and searches, not --show.")
-        a.show = inspection_query(a.show.strip())
+        a.show = a.show.strip()
+        if re.match(r"https://sandbaseai\.github\.io/cli/(?:zh/)?catalog/", a.show):
+            a.show = shared_filters(a.show, ap, single=True)[0]
+        else:
+            a.show = inspection_query(a.show)
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
         if "://" in a.show:

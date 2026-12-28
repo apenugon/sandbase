@@ -79,6 +79,15 @@ jobs:
           if ($LASTEXITCODE -or $details -cnotcontains 'Required inputs: query') { throw 'Unexpected Exa Search inputs' }
           $pasted = py -3 examples/python/import_catalog.py --show 'sandbase.cmd inspect exa/search'
           if ($LASTEXITCODE -or ($pasted -join "`n") -cne ($details -join "`n")) { throw 'Pasted Windows command changed Exa details' }
+      - name: Compare the offline lookup with the catalog link from the CLI site
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $direct = py -3 examples/python/import_catalog.py --show exa/search --json
+          if ($LASTEXITCODE -or ($direct | ConvertFrom-Json).name -cne 'exa/search') { throw 'Offline lookup failed' }
+          $linked = py -3 examples/python/import_catalog.py --show 'https://sandbaseai.github.io/cli/zh/catalog/?client=cursor&shell=cmd&python=py#filters=q=exa%2Fsearch' --json
+          if ($LASTEXITCODE -or (Compare-Object $direct $linked -SyncWindow 0)) { throw 'Catalog link changed the record' }
       - name: Check offline free chat commands with the Windows Python launcher
         shell: pwsh
         env:
