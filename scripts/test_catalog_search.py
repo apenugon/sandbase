@@ -56,6 +56,7 @@ class CatalogSearchTest(unittest.TestCase):
                 ("q=exa+search&type=api", ["--search", "exa search", "--type", "api"]),
                 ("q=%E7%BD%91%E9%A1%B5%E6%90%9C%E7%B4%A2", ["--search", "网页搜索"]),
                 ("type=api", ["--type", "api"]),
+                ("type=api&limit=1", ["--type", "api", "--limit", "1"]),
                 ("free=1", ["--free-only"]),
                 ("q=demo%2Ftool&free=1&type=api", ["--search", "demo/tool", "--free-only", "--type", "api"]),
             ]:
@@ -64,9 +65,15 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertEqual(actual.returncode, 0, actual.stderr)
                 self.assertEqual((actual.stdout, actual.stderr), (expected.stdout, expected.stderr))
 
+    def test_explicit_limit_overrides_shared_limit(self):
+        link = "https://sandbaseai.github.io/cli/catalog/#filters=type=api&limit=1"
+        self.assertEqual(self.invoke("--search", link, "--limit", "2").stdout,
+                         self.invoke("--type", "api", "--limit", "2").stdout)
+
     def test_invalid_shared_links_fail_without_echoing_private_fields(self):
         base = "https://sandbaseai.github.io/cli/catalog/#filters="
-        for fragment in ("", "q=", "free=0", "type=unknown", "q=x&q=y", "extra=private", "q=" + "😀" * 129):
+        for fragment in ("q=a&limit=0", "limit=3", "q=a&limit=101", "q=a&limit=1&limit=2",
+                         "q=a&limit=1.2", "", "q=", "free=0", "type=unknown", "q=x&q=y", "extra=private", "q=" + "😀" * 129):
             result = self.invoke("--search", base + fragment)
             self.assertEqual(result.returncode, 2)
             self.assertNotIn("private", result.stderr)

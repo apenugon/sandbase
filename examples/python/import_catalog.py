@@ -230,21 +230,23 @@ def shared_filters(link, parser):
                 or url.path not in ("/cli/catalog/", "/cli/zh/catalog/")
                 or not url.fragment.startswith("filters=")):
             parser.error(error)
-        fields = urllib.parse.parse_qs(url.fragment[8:], keep_blank_values=True, max_num_fields=4)
+        fields = urllib.parse.parse_qs(url.fragment[8:], keep_blank_values=True, max_num_fields=5)
     except ValueError:
         parser.error(error)
-    if any(key not in {"q", "type", "free", "sort"} or len(values) != 1 for key, values in fields.items()):
+    if any(key not in {"q", "type", "free", "sort", "limit"} or len(values) != 1 for key, values in fields.items()):
         parser.error(error)
     query = fields.get("q", [""])[0]
     kind = fields.get("type", [""])[0]
     sort = fields.get("sort", [None])[0]
     free = fields.get("free", [None])[0]
+    limit = fields.get("limit", [None])[0]
     if (len(query.encode("utf-16-le")) > 512 or not (query.strip() or kind or free or sort)
+            or (limit is not None and not re.fullmatch(r"[1-9][0-9]?|100", limit))
             or (sort is not None and sort not in PRICE_UNITS)
             or kind not in {"", "llm", "api", "image", "audio", "video", "embedding"}
             or free not in (None, "1")):
         parser.error(error)
-    return query.strip() or None, kind or None, free == "1", sort
+    return query.strip() or None, kind or None, free == "1", sort, int(limit) if limit else None
 
 
 def input_type(field, depth=0):
@@ -329,7 +331,9 @@ def main():
     if a.search and "://" in a.search:
         if a.show is not None:
             ap.error("Use --search for a catalog filter link or --show for a single model.")
-        a.search, kind, free, sort = shared_filters(a.search, ap)
+        a.search, kind, free, sort, limit = shared_filters(a.search, ap)
+        if a.limit is None:
+            a.limit = limit
         if sort and a.price_sort and sort != a.price_sort:
             ap.error("--price-sort conflicts with the shared filter.")
         a.price_sort = sort or a.price_sort

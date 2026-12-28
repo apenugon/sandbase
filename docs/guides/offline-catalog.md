@@ -54,7 +54,7 @@ Paste `sandbase search "web search" -t api -l 3` into the [browser catalog](http
 python3 examples/python/import_catalog.py --search 'sandbase search "web search" -t api -l 3'
 ```
 
-The catalog reads the text without executing it. Use `search` or `discover`, quote multiword queries and optionally append `-t` (api, llm or embedding) followed by `-l` (1–100). The browser uses the limit for the first page. Snapshot rankings can differ from live search.
+The catalog reads the text without executing it. Use `search` or `discover`, quote multiword queries and optionally append `-t` (api, llm or embedding) followed by `-l` (1–100). The browser uses the limit for the first page. Shared links retain this limit even after you click Show more. Pass `--limit` in Python to override it. Snapshot rankings can differ from live search.
 
 ## Repeat a shared search offline
 
