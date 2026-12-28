@@ -610,6 +610,22 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("No parameter list", output)
         self.assertNotIn("parameters: \n", output)
 
+    def test_suggestions_restore_published_case_without_selecting_a_model(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0]["name"] = "Exa/Search:free"
+        data["models"][1]["name"] = "Exa/Search"
+        path.write_text(json.dumps(data))
+        for mode, query in [("--show", "EXA/SEARCH"), ("--show", "EXA/SERACH"),
+                            ("--search", "EXA/SERACH")]:
+            result = self.invoke(mode, query)
+            self.assertIn("Did you mean Exa/Search", result.stderr)
+            self.assertNotIn("Exa/Search", result.stdout)
+        result = self.invoke("--show", "EXA/SEARCH:FREE", "--free-only", "--json")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Did you mean Exa/Search:free?", result.stderr)
+
     def test_typo_suggestions_keep_free_and_type_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
