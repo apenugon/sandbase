@@ -54,6 +54,8 @@ class SandBase:
         if not re.fullmatch(r"[!-~]+", self.api_key):
             raise SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix. https://sandbaseai.github.io/cli/api-key/#format")
         self.base_url = (base_url or os.environ.get("SANDBASE_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+        if self.base_url == DEFAULT_BASE_URL + "/v1":
+            self.base_url = DEFAULT_BASE_URL
         self.timeout = timeout
 
     # ------------------------------------------------------------------ HTTP

@@ -71,7 +71,8 @@ export class SandBase {
     if (!/^[!-~]+$/.test(key))
       throw new SandBaseError("Invalid API key. Provide only the key on one line without spaces or a Bearer prefix. https://sandbaseai.github.io/cli/api-key/#format");
     this.apiKey = key;
-    this.baseUrl = (opts.baseUrl ?? env("SANDBASE_BASE_URL") ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
+    const base = (opts.baseUrl ?? env("SANDBASE_BASE_URL") ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
+    this.baseUrl = base === DEFAULT_BASE_URL + "/v1" ? DEFAULT_BASE_URL : base;
     this.fetchImpl = opts.fetch ?? fetch;
     this.requestTimeoutMs = opts.requestTimeoutMs ?? 300_000;
     if (!Number.isFinite(this.requestTimeoutMs) || this.requestTimeoutMs <= 0 || this.requestTimeoutMs > 2_147_483_647)

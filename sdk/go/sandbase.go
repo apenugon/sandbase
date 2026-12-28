@@ -103,7 +103,11 @@ func NewClient(apiKey string) (*Client, error) {
 	if base == "" {
 		base = DefaultBaseURL
 	}
-	return &Client{APIKey: apiKey, BaseURL: strings.TrimRight(base, "/"), HTTPClient: &http.Client{Timeout: 5 * time.Minute}}, nil
+	base = strings.TrimRight(base, "/")
+	if base == DefaultBaseURL+"/v1" {
+		base = DefaultBaseURL
+	}
+	return &Client{APIKey: apiKey, BaseURL: base, HTTPClient: &http.Client{Timeout: 5 * time.Minute}}, nil
 }
 
 // Do calls any endpoint and decodes the JSON response into out (which may be nil).

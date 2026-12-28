@@ -11,6 +11,23 @@ import (
 	"time"
 )
 
+func TestOfficialVersionPrefix(t *testing.T) {
+	for input, want := range map[string]string{
+		DefaultBaseURL + "/v1/":     DefaultBaseURL,
+		DefaultBaseURL + "/v1":      DefaultBaseURL,
+		"https://proxy.example/v1/": "https://proxy.example/v1",
+	} {
+		t.Setenv("SANDBASE_BASE_URL", input)
+		c, err := NewClient("demo")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c.BaseURL != want {
+			t.Errorf("got %s, want %s", c.BaseURL, want)
+		}
+	}
+}
+
 func TestRunWaitsForAsyncCapability(t *testing.T) {
 	var polls int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
