@@ -103,6 +103,10 @@ TASK_TYPES = {**dict.fromkeys(LLM_CAPABILITIES, "llm"), "图片放大": "image",
               "background removal": "image", "remove background": "image", "image upscaling": "image", "upscale image": "image", "video upscaling": "video", "upscale video": "video"}
 
 
+def is_upcoming(row):
+    return row.get("status") == "coming_soon" or "coming-soon" in (row.get("tags") or [])
+
+
 def task_phrases(tokens):
     """Join only known tasks. Keep vendor terms and literal IDs separate."""
     result = []
@@ -413,7 +417,7 @@ def main():
             print(json.dumps(rec, indent=2, ensure_ascii=False))
             return
         print(json.dumps({k: rec[k] for k in ("name", "type", "status", "modes", "endpoints", "pricing") if k in rec}, indent=2))
-        if rec.get("status") == "coming_soon":
+        if is_upcoming(rec) or is_upcoming(model):
             print("Coming soon. Not callable in this snapshot.")
             return
         if model.get("price", {}).get("text_tiers"):
@@ -514,7 +518,7 @@ def main():
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
     capabilities = {LLM_CAPABILITIES[word] for word in words if word in LLM_CAPABILITIES}
     if capabilities:
-        rows = [row for row in rows if capabilities.issubset(row["tags"])]
+        rows = [row for row in rows if not is_upcoming(row) and capabilities.issubset(row["tags"])]
     if free_llm:
         required_types.add("llm")
     if quota_api:
@@ -609,7 +613,7 @@ def main():
     label = "free IDs" if subset else "capabilities"
     print(f"{len(rows)} of {index['count']} {label} (catalog {index['generated_at']})")
     for r in rows[: a.limit]:
-        detail = "Coming soon (not callable)" if r.get("status") == "coming_soon" else json.dumps(comparable_price(r))
+        detail = "Coming soon (not callable)" if is_upcoming(r) else json.dumps(comparable_price(r))
         print(f"  {r['name']:<60} {r['type']:<6} {detail}")
 
 
