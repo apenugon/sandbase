@@ -97,6 +97,8 @@ jobs:
           @{ model = $id; utc = $stamp; extra = 'omit' } | ConvertTo-Json | Set-Content report.json -Encoding utf8
           $trace = py -3 examples/python/check_free_chat.py --support-report report.json
           if ($LASTEXITCODE -or $trace -notlike "*$stamp*" -or $trace -match 'omit|model') { throw 'Trace extraction failed' }
+          $pasted = Get-Content -Raw report.json | py -3 examples/python/check_free_chat.py --support-report -
+          if ($LASTEXITCODE -or $pasted -cne $trace) { throw 'Piped trace differs from saved report' }
       - name: Verify quoted calculator URLs against direct estimates
         shell: pwsh
         env:

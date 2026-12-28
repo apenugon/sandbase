@@ -108,8 +108,16 @@ def check(model, stream, key):
 
 def support_report(path):
     """Extract trace fields from a saved diagnostic without forwarding raw input."""
-    with open(path, "rb") as source:
-        data = source.read(65537)
+    if path == "-":
+        if sys.stdin.isatty():
+            print("Paste one line of check_free_chat.py diagnostic JSON, then press Enter. "
+                  "Do not paste keys or headers.", file=sys.stderr, flush=True)
+            data = sys.stdin.buffer.readline(65537)
+        else:
+            data = sys.stdin.buffer.read(65537)
+    else:
+        with open(path, "rb") as source:
+            data = source.read(65537)
     if len(data) > 65536:
         raise ValueError
     report = json.loads(data)
@@ -136,13 +144,13 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check-key", action="store_true", help="check local key format without sending a request")
     action.add_argument("--send", action="store_true", help="send one live request with SANDBASE_API_KEY")
-    action.add_argument("--support-report", metavar="FILE", help="extract only UTC and optional request ID from a saved diagnostic offline")
+    action.add_argument("--support-report", metavar="FILE", help="extract UTC and optional request ID offline from a file or - for standard input")
     args = parser.parse_args()
     if args.support_report is not None:
         try:
             trace = support_report(args.support_report)
         except (OSError, ValueError, RecursionError):
-            parser.error("Use a saved check_free_chat.py JSON report. No request sent.")
+            parser.error("Use the original check_free_chat.py JSON report. To paste it, use --support-report -. No request sent.")
         print(json.dumps(trace))
         return 0
     if not args.send and not args.check_key:

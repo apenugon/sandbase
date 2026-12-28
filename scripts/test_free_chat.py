@@ -46,6 +46,24 @@ class FreeChatTests(unittest.TestCase):
                 self.assertNotIn("secret", result.stdout + result.stderr)
             self.assertEqual(subprocess.run(command + ["--send"], capture_output=True).returncode, 2)
 
+    def test_pasted_support_report(self):
+        command = [sys.executable, chat.__file__, "--support-report", "-"]
+        stamp = "2026-12-26T07:15:00+00:00"
+        trace = dict(utc=stamp, request_id="a123456789abcdef")
+        for model in chat.MODELS:
+            report = json.dumps(dict(trace, model=model, status=402, extra="private"))
+            result = subprocess.run(command, input=report + "\r\n", capture_output=True, text=True, check=True,
+                                    env={**os.environ, "SANDBASE_API_KEY": ""})
+            self.assertEqual(json.loads(result.stdout), trace)
+            self.assertEqual(result.stderr, "")
+        for data in ("", "private", report + "\n" + report, report + " " * 65536):
+            result = subprocess.run(command, input=data, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("private", result.stderr)
+        result = subprocess.run(command + ["--send"], input=report, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 2)
+
     def test_preview_and_unlisted_model(self):
         command = [sys.executable, str(ROOT / "examples/python/check_free_chat.py")]
         for model in chat.MODELS:

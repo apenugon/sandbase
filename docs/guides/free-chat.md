@@ -76,6 +76,12 @@ The output includes UTC time, model ID, streaming flag, HTTP status when availab
 
 ## Extract trace details offline
 
+If the diagnostic is still in your terminal, run this command from the repository root first. At the prompt, paste only the single JSON line from the original diagnostic and press Enter. No file, API key or second request is needed. Review the output before sharing only `utc` and, if present, `request_id`.
+
+```sh
+python3 examples/python/check_free_chat.py --support-report -
+```
+
 If you saved the original diagnostic JSON as report.json, run this from the repository root. It extracts only the UTC time and optional request ID offline. Review the output before sharing and keep the file private.
 
 ```sh

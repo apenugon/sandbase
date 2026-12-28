@@ -61,6 +61,12 @@ python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-
 
 ## 离线提取反馈信息
 
+如果终端里还保留着原诊断结果，先在仓库根目录运行下面的命令。看到提示后，只粘贴诊断脚本输出的单行 JSON，按回车。无需保存文件、提供密钥或重新请求。核对后只分享 `utc` 和可用的 `request_id`。
+
+```sh
+python3 examples/python/check_free_chat.py --support-report -
+```
+
 如果已将原诊断脚本的 JSON 输出保存为 report.json，请在仓库根目录运行以下命令。它只在本地提取 UTC 时间和可用的请求 ID。发送前请核对输出，保留原文件，不要上传。
 
 ```sh
