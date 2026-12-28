@@ -28,7 +28,9 @@ The offline preview shows the JSON request body, including the prompt and output
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free
 ```
 
-Send once after checking
+Already received HTTP 402? [Check Flash eligibility](https://sandbaseai.github.io/cli/free-models/?model=deepseek%2Fdeepseek-v4.1-flash%3Afree#http-402) without topping up or retrying.
+
+Optional first live test. Send once only. This may consume quota.
 
 ```sh
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:free --send
@@ -42,7 +44,9 @@ python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash:
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free
 ```
 
-Send once after checking
+Already received HTTP 402? [Check Flash-1214 eligibility](https://sandbaseai.github.io/cli/free-models/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Afree#http-402) without topping up or retrying.
+
+Optional first live test. Send once only. This may consume quota.
 
 ```sh
 python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-1214:free --send
