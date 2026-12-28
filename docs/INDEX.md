@@ -6,6 +6,8 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Data APIs with a shared allowance](browse/free-quota.md) · [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
 
+[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2026-12-28T00%3A45%3A04Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2026-12-28T00%3A45%3A04Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
+
 Filter language models by capability. Counts exclude upcoming listings.
 
 [Reasoning (113)](https://sandbaseai.github.io/cli/catalog/#filters=q=reasoning%20models) · [Vision (106)](https://sandbaseai.github.io/cli/catalog/#filters=q=vision%20models) · [Tool calling (117)](https://sandbaseai.github.io/cli/catalog/#filters=q=tool%20calling) · [Structured output (116)](https://sandbaseai.github.io/cli/catalog/#filters=q=structured%20output) · [Audio input (19)](https://sandbaseai.github.io/cli/catalog/#filters=q=audio%20input%20models)

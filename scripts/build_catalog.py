@@ -1237,7 +1237,7 @@ def capability_links(rows):
             " · ".join(filters[0]), "", " · ".join(filters[1]), ""]
 
 
-def browse_row(r: dict, model_paths: dict) -> str:
+def browse_row(r: dict, model_paths: dict, estimate_url=None) -> str:
     pr = r["price"]
     if "usd_per_call" in pr:
         ps = f"{pr['usd_per_call']} / call"
@@ -1253,6 +1253,8 @@ def browse_row(r: dict, model_paths: dict) -> str:
         ps += f" (base tier, changes at {pr['text_tiers'][1][0]:,} input tokens)"
     if pr.get("free_quota"):
         ps += " (free quota)"
+    if estimate_url:
+        ps += f" · [Estimate]({estimate_url})"
     detail = ", ".join(r["modes"])
     if r["type"] == "llm":
         if planned_model(r):
@@ -1331,7 +1333,7 @@ def quota_directory(index: dict, model_paths: dict) -> str:
     return "\n".join(lines)
 
 
-def write_browse_index(index: dict, model_paths: dict) -> None:
+def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
     """Keep GitHub previews small enough to display working links."""
     folder = OUT / "docs" / "browse"
     folder.mkdir(parents=True, exist_ok=True)
@@ -1349,6 +1351,21 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
         "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
     ]
     filters = capability_links(by_type.get("llm", []))
+    estimates = {}
+    if priced_models:
+        base = "https://sandbaseai.github.io/cli/"
+        counts = "input=1000&output=200"
+        stamp = quote(index["generated_at"], safe="")
+        compare = f"text-cost/?{counts}#compare&catalog={stamp}"
+        filters = [
+            f"[Compare text costs]({base}{compare}) · [比较文本费用]({base}zh/{compare}) "
+            "· 1,000 input + 200 output tokens per request. Edit both counts in the calculator.", "",
+            *filters,
+        ]
+        estimates = {
+            name: f"{base}text-cost/?model={quote(name, safe='')}&{counts}#catalog={stamp}"
+            for name in priced_models
+        }
     lines += filters
     lines += [f"- [{t}](#{t}) ({len(rows)})" for t, rows in by_type.items()]
     size = 150
@@ -1385,7 +1402,7 @@ def write_browse_index(index: dict, model_paths: dict) -> None:
                 " ".join(legend), "",
                 "[Browse by platform](../platforms/README.md) · [Search offline](../guides/offline-catalog.md)", "",
                 f"| name | price (USD) | {column} | description |", "|---|---|---|---|",
-                *(browse_row(row, model_paths) for row in page), "", links, "",
+                *(browse_row(row, model_paths, estimates.get(row["name"])) for row in page), "", links, "",
             ]
             (folder / filename).write_text("\n".join(content), encoding="utf-8")
     (OUT / "docs" / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -1452,6 +1469,7 @@ def write_text_prices(records, generated_at):
                             "doc": f"docs/models/{model_file_stem(name)}.md"}
     data = {"generated_at": generated_at, "models": models}
     (OUT / "catalog/text-prices.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    return models.keys()
 
 
 def write_free_index(index: dict) -> None:
@@ -1745,9 +1763,9 @@ def main() -> int:
         index["platform"] = {**platform_counts, "files": ["catalog/skills.json", "catalog/sandbox.json"]}
     (OUT / "catalog" / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
     write_free_index(index)
-    write_text_prices(records, generated_at)
+    priced_models = write_text_prices(records, generated_at)
 
-    write_browse_index(index, model_paths)
+    write_browse_index(index, model_paths, priced_models)
     write_platform_pages(records, generated_at)
     write_exports(records, generated_at)
     oa = build_openapi(records, generated_at)

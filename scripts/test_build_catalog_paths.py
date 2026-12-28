@@ -418,7 +418,10 @@ class BrowseIndexTest(unittest.TestCase):
         index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         stems = model_file_stems(row["name"] for row in index["models"])
         with tempfile.TemporaryDirectory() as directory, patch.object(build_catalog, "OUT", Path(directory)):
-            build_catalog.write_browse_index(index, stems)
+            from urllib.parse import parse_qs, urlsplit
+            prices = json.loads((ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))
+            build_catalog.write_browse_index(index, stems, prices["models"])
+            estimates = []
             docs = Path(directory) / "docs"
             summary = (docs / "INDEX.md").read_text(encoding="utf-8")
             found = []
@@ -450,6 +453,18 @@ class BrowseIndexTest(unittest.TestCase):
                 found.extend(links)
                 for sibling in re.findall(r"\]\(([^/)]+\.md)\)", text):
                     self.assertTrue((page.parent / sibling).is_file(), sibling)
+                for line in text.splitlines():
+                    match = re.search(r"\[Estimate\]\(([^)]+)\)", line)
+                    if match:
+                        link = urlsplit(match[1])
+                        self.assertEqual(link.path, "/cli/text-cost/")
+                        name = line.split("`")[1]
+                        self.assertEqual(parse_qs(link.query), {"model": [name], "input": ["1000"], "output": ["200"]})
+                        self.assertEqual(parse_qs(link.fragment), {"catalog": [prices["generated_at"]]})
+                        estimates.append(name)
+            self.assertCountEqual(estimates, prices["models"].keys())
+            for prefix in ("", "zh/"):
+                self.assertIn(f"/cli/{prefix}text-cost/?input=1000&output=200#compare&catalog=", summary)
             self.assertCountEqual(found, stems.values())
 
 
