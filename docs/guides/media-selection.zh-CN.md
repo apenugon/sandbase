@@ -1,0 +1,33 @@
+# 如何选择文生图、图生视频与提示词反推 API
+
+[English](media-selection.md) · [项目首页](../../README.zh-CN.md)
+
+先确定手头有什么、最后要拿到什么。比如商品详情页已有一张照片，想做动态展示，就从图生视频开始。若只想复用原图的构图和光线描述，可以先提取提示词。
+
+| 已有素材 | 目标 | 查询入口 |
+|---|---|---|
+| 文字描述 | 生成一张图 | [文生图](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=文生图) |
+| 商品照片 | 生成短片 | [图生视频](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=图生视频) |
+| 低分辨率图片 | 放大图片 | [图片放大](../models/bytedance/seedvr/upscale/image.md) |
+| 图片或视频 | 提取文字提示词 | [图片反推](../models/sandbase/image-to-prompt.md) · [视频反推](../models/sandbase/video-to-prompt.md) |
+
+## 在本地检查输入
+
+从本仓库根目录运行，Windows 可将 `python3` 换成 `py -3`。下面只读本地快照，不上传素材。
+
+```sh
+python3 examples/python/import_catalog.py --search "图片生成视频" --type video --limit 3
+python3 examples/python/import_catalog.py --show sandbase/image-to-prompt --json
+python3 examples/python/import_catalog.py --show sandbase/video-to-prompt --json
+```
+
+在 JSON 中查看 `input_schema.properties`。有些字段可以互相替代，即使没有统一的必填字段，也不能直接发送空请求。
+
+- 图片反推可提供 `image_url`（公开 HTTPS 图片），或 `image`（JPEG、PNG、WebP 的 Base64 或数据 URL，最大 1.5 MB）。
+- 视频反推可提供 `video_url`（公开 HTTPS 的 MP4、MOV 或 WebM，最大 20 MB，只读取前 60 秒）。还可以按记录说明使用 `video` 或 `frames`。
+
+## 调用前检查
+
+只使用有权处理的素材。不要把私有链接或带签名的下载地址贴到公开页面。核对 `pricing` 和 `modes`，再打开所选模型的调用示例。实际执行可能收费。异步请求返回任务 ID 时，保存该 ID 查询状态，避免重复提交。
+
+网页先显示名称和标签匹配，加载描述后结果可能增加。要复现同事的筛选，使用[离线目录指南](offline-catalog.zh-CN.md)并核对快照时间。
