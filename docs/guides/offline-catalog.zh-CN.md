@@ -127,6 +127,8 @@ python3 examples/python/estimate_text.py alibaba/qwen3.7-flash --input 32000 --o
 python3 examples/python/estimate_text.py --compare qwen --input 32000 --output 1000
 ```
 
+请核对结果中的输入和输出 token 数。`:free` 模型的零元估价只反映目录价格。调用前请确认账号的免费资格和使用限额。
+
 也可以直接粘贴估算器复制的单个模型链接或比价链接。请用单引号包住完整链接。单个模型链接即使带有匹配的筛选词，也只计算该模型的费用。脚本只读取本地快照，若链接记录的快照时间不同，会提示你。
 
 ```sh
