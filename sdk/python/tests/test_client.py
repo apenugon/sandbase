@@ -17,6 +17,14 @@ class Response(io.BytesIO):
 
 
 class ClientTests(unittest.TestCase):
+    def test_official_version_prefix(self):
+        with patch.dict("os.environ", {"SANDBASE_BASE_URL": "https://api.sandbase.ai/v1/"}):
+            with patch("urllib.request.urlopen", return_value=Response({})) as http:
+                SandBase("demo").submit("demo/test")
+                self.assertEqual(http.call_args.args[0].full_url, "https://api.sandbase.ai/v1/run")
+        self.assertEqual(SandBase("demo", base_url="https://proxy.example/v1/").base_url,
+                         "https://proxy.example/v1")
+
     @patch.dict("os.environ", {"SANDBASE_API_KEY": " demo-key\r\n"})
     def test_pasted_key(self):
         self.assertEqual(SandBase().api_key, "demo-key")

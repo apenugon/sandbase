@@ -12,6 +12,14 @@ function fakeFetch(routes) {
   };
 }
 
+test("accepts the official OpenAI base without changing proxy prefixes", async () => {
+  const client = new SandBase({ apiKey: "demo", baseUrl: "https://api.sandbase.ai/v1/",
+    fetch: fakeFetch({ "POST /v1/run": () => ({ body: { status: "completed" } }) }) });
+  assert.equal(client.baseUrl, "https://api.sandbase.ai");
+  await client.submit("demo/test");
+  assert.equal(new SandBase({ apiKey: "demo", baseUrl: "https://proxy.example/v1/" }).baseUrl, "https://proxy.example/v1");
+});
+
 test("run waits for async capability", async () => {
   let polls = 0;
   const sb = new SandBase({

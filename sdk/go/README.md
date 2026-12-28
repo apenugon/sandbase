@@ -5,10 +5,14 @@ No dependencies beyond the standard library. Go 1.21+.
 In a new project, run `go mod init example.com/my-sandbase-app` first.
 
 ```bash
-go get github.com/sandbaseai/sandbase/sdk/go@v0.2.1
+go get github.com/sandbaseai/sandbase/sdk/go@v0.2.2
 ```
 
 Upgrading from v0.1.0? Use keyed `sandbase.Error` literals. HTTP error messages and JSON now omit the raw body. See [error handling](#diagnose-an-http-failure) for the new fields. A run with status `timeout` now returns an error.
+
+## API base URL
+
+The default API origin is `https://api.sandbase.ai`. Leave `SANDBASE_BASE_URL` unset to use it. The SDK adds `/v1` to requests and also accepts the OpenAI-compatible address `https://api.sandbase.ai/v1`. For a custom proxy, supply the path before the SDK’s `/v1`. If you see `/v1/v1` in a 404 response, check the configured base path.
 
 ## Check your installation
 
@@ -124,7 +128,7 @@ Example: `AGENT_ID=agt_... go run ./examples/agent "your task"` (omit `AGENT_ID`
 
 Sandboxes: there is no official E2B Go SDK. Use the E2B Python or JavaScript SDK, or call the control API at `https://sandbox.sandbase.ai` with header `X-API-Key`.
 
-For website, API and AI-tool setup, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart). Calls may use your balance; inspect current inputs and prices before executing examples. `SANDBASE_BASE_URL` is the origin `https://api.sandbase.ai`, without `/v1`; the SDK adds the version prefix.
+For website, API and AI-tool setup, see [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart). Calls may use your balance; inspect current inputs and prices before executing examples.
 
 ## Diagnose an HTTP failure
 

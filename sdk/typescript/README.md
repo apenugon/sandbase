@@ -15,6 +15,10 @@ npm ci
 npm run build
 ```
 
+## API base URL
+
+The default API origin is `https://api.sandbase.ai`. Leave `SANDBASE_BASE_URL` unset to use it. The SDK adds `/v1` to requests and also accepts the OpenAI-compatible address `https://api.sandbase.ai/v1`. For a custom proxy, supply the path before the SDK’s `/v1`. If you see `/v1/v1` in a 404 response, check the configured base path.
+
 ## Check your installation
 
 From `sdk/typescript`, check the built JavaScript export. Expect `SandBase`. If Node reports `ERR_MODULE_NOT_FOUND`, check the working directory and rerun the build. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` and `npm.cmd run build`.
@@ -85,7 +89,7 @@ console.log(video.outputs?.[0]?.url, await sb.cost(job.id));
 
 HTTP failures and request timeouts throw `SandBaseError`. A timeout does not cancel server-side work: check your run history, then resume with `get(id)` or `wait(id)` instead of blindly submitting again. The client does not automatically retry billable submissions.
 
-For LLM streaming, use an OpenAI-compatible client with base URL `https://api.sandbase.ai/v1`. This SDK's `baseUrl` uses the API origin `https://api.sandbase.ai` because its methods already add `/v1`.
+For LLM streaming, use an OpenAI-compatible client with base URL `https://api.sandbase.ai/v1`.
 
 ## Agents
 

@@ -21,6 +21,10 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install ./sdk/python
 ```
 
+## API base URL
+
+The default API origin is `https://api.sandbase.ai`. Leave `SANDBASE_BASE_URL` unset to use it. The SDK adds `/v1` to requests and also accepts the OpenAI-compatible address `https://api.sandbase.ai/v1`. For a custom proxy, supply the path before the SDK’s `/v1`. If you see `/v1/v1` in a 404 response, check the configured base path.
+
 ## Check your installation
 
 From the repository root, check that Python can import the client. Expect `SandBase`. If the module is missing, repeat the install with the same virtual environment.
@@ -113,7 +117,7 @@ Use the official E2B SDK (`pip install e2b`) with `E2B_API_URL=https://sandbox.s
 
 See [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart) for website, API and AI-tool setup. Calls may use your balance; inspect current schemas and prices before running examples. Keep your key on the server.
 
-`SANDBASE_BASE_URL` (or `base_url`) is the origin `https://api.sandbase.ai`, without `/v1`; SDK methods add that prefix. The constructor `timeout` is the timeout for each HTTP request in seconds. `wait(..., timeout=900)` separately bounds polling between requests, not an in-flight request. A timeout does not cancel server-side work: check run history and resume the existing run rather than submitting it again.
+The constructor `timeout` is the timeout for each HTTP request in seconds. `wait(..., timeout=900)` separately bounds polling between requests, not an in-flight request. A timeout does not cancel server-side work: check run history and resume the existing run rather than submitting it again.
 
 Run the offline regression suite from the repository root:
 
