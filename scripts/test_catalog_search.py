@@ -27,6 +27,16 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_wechat_channels(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0]["name"] = "wechat-channels/v2/video-detail"
+        path.write_text(json.dumps(data))
+        for term in ("微信视频号", "视频号详情"):
+            result = self.invoke("--search", term)
+            self.assertIn("wechat-channels/v2/video-detail", result.stdout)
+            self.assertNotIn("exa/search", result.stdout)
+
     def test_exa_is_not_exact(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
