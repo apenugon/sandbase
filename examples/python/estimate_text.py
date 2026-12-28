@@ -137,7 +137,13 @@ def main():
         except ValueError as exc:
             parser.error(str(exc))
         if not rows:
-            parser.error("All matches exceed their context limits." if excluded else "No matching text prices.")
+            if not excluded:
+                parser.error("No matching text prices. Use --list to find IDs or retry --compare without a filter.")
+            query = args.compare.strip().casefold()
+            limit = max(model["context"] for name, model in table["models"].items() if query in name.casefold())
+            excess = args.input + args.output - limit
+            parser.error(f"All matches exceed their context limits. Largest matching context: {limit} tokens. "
+                         f"Reduce combined input and output by at least {excess} tokens.")
         print(f"Uncached text · {table['generated_at']} · {len(rows)} estimates · {excluded} over context")
         print(usage)
         print("USD per request | model | input tier from (tokens)")

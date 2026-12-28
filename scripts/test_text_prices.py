@@ -1,6 +1,6 @@
 import io
 import json
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 import runpy
 import subprocess
@@ -26,6 +26,21 @@ class TextPrices(unittest.TestCase):
         self.assertEqual(compare(models, 102, 0)[1], 2)
         with self.assertRaises(ValueError):
             compare(models, 0, 0)
+
+    def test_empty_comparison_recovery(self):
+        main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
+        models = {"a/b": {"context": 100}, "a/c": {"context": 110}, "other/d": {"context": None}}
+        data = json.dumps({"generated_at": "test", "models": models})
+        for query, hints in [("A/", ["110 tokens", "at least 3 tokens"]), ("private-value", ["--list", "without a filter"])]:
+            error = io.StringIO()
+            with patch("pathlib.Path.read_text", return_value=data), redirect_stderr(error), patch.object(
+                sys, "argv", ["estimate_text.py", "--compare", query, "--input", "99", "--output", "14"]
+            ), self.assertRaises(SystemExit) as caught:
+                main()
+            self.assertEqual(caught.exception.code, 2)
+            for hint in hints:
+                self.assertIn(hint, error.getvalue())
+            self.assertNotIn("private-value", error.getvalue())
 
     def test_offline_estimate_context(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
