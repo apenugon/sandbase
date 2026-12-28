@@ -26,7 +26,7 @@
 
 [比较同时支持视觉和函数调用的模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89+%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8&sort=input&limit=5)。按每百万输入 token 的基础单价从低到高排列，先显示 5 个。点击「调用示例」查看代码。长输入可能触发更高的计价档位。
 
-[试试 Exa 网页搜索](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=exa%2Fsearch)。在 `exa/search` 下展开「参数类型与查价命令」，点击「加载必填参数类型和限制」，即可确认必填字段 `query` 是字符串。已登录 CLI 的用户可复制 `sandbase inspect exa/search` 查看实时价格，不会执行搜索。
+[试试 Exa 网页搜索](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=exa%2Fsearch)。在 `exa/search` 下展开「参数类型与查价命令」，点击「加载参数类型和限制」，即可确认必填字段 `query` 是字符串。已登录 CLI 的用户可复制 `sandbase inspect exa/search` 查看实时价格，不会执行搜索。
 
 | 使用方式 | 入口 |
 |---|---|
@@ -130,7 +130,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 | **打造个人 Agent** | 上面的示例 |
 | **在应用里直接调用模型或 API** | 下面的「快速开始」，以及 [Python SDK](sdk/python/README.md) · [TypeScript SDK](sdk/typescript/README.md) · [Go SDK](sdk/go/) 客户端 |
 | **运营中转平台或网关**（new-api、one-api、LiteLLM） | [中转接入指南](docs/guides/relay-platforms.md)（英文）和可直接导入的[价格文件](exports/) |
-| **使用 AI 编程工具**（Claude Code、Codex、Cursor） | [SandBase CLI / MCP](https://github.com/sandbaseai/cli) |
+| **使用 AI 编程工具**（Claude Code、Codex、Cursor） | 使用 Node.js 20 或更高版本[安装 CLI](https://sandbaseai.github.io/cli/zh/#install)，再选择要连接的客户端 · [Claude Code](https://sandbaseai.github.io/cli/zh/guides/claude-code/) · [Codex](https://sandbaseai.github.io/cli/zh/guides/codex/) · [Cursor](https://sandbaseai.github.io/cli/zh/guides/cursor/) |
 | **API 提供方** | 通过 PR [接入你的 API](integrations/README.md) |
 
 ## 快速开始
