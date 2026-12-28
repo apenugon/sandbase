@@ -1559,6 +1559,13 @@ def write_llms_txt(index: dict) -> None:
         "Embeddings: `POST /v1/embeddings` with `model` and `input`. Image, video, audio and data APIs: `POST /v1/run` with `{\"model\": \"<name>\", ...fields}`; async runs return an id to poll "
         "with `GET /v1/run/{id}`. LLMs: OpenAI-compatible `/v1/chat/completions` and `/v1/responses`, Anthropic `/v1/messages`.",
         "",
+        "## Practical guides",
+        "",
+        "- [Connect one client and verify access](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/first-client.md) · [连接单个客户端并验证授权](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/first-client.zh-CN.md)",
+        "- [Estimate costs from prices and remaining quota](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/price-check.md) · [根据单价和剩余额度估算费用](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/price-check.zh-CN.md)",
+        "- [Choose a media model by input and output](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/media-selection.md) · [按输入和输出选择多媒体模型](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/media-selection.zh-CN.md)",
+        "- [Rank search results offline with Python](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/semantic-search.md) · [用 Python 离线练习语义搜索排序](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/semantic-search.zh-CN.md)",
+        "",
         "## Catalog",
         "- [Search by task, vendor, MCP tool name or ID](https://sandbaseai.github.io/cli/catalog/) · [中文目录](https://sandbaseai.github.io/cli/zh/catalog/)",
         "- [Look up an MCP tool name](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image). "

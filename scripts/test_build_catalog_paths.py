@@ -296,6 +296,13 @@ class AssistantIndexTest(unittest.TestCase):
             guide = (Path(directory) / "llms.txt").read_text()
             self.assertIn("`record`", guide)
             self.assertIn("POST /v1/embeddings", guide)
+            for repo, folder, names in (
+                ("cli", "handbook", ("first-client", "price-check")),
+                ("sandbase", "docs/guides", ("media-selection", "semantic-search")),
+            ):
+                for name in names:
+                    for suffix in (".md", ".zh-CN.md"):
+                        self.assertIn(f"https://raw.githubusercontent.com/sandbaseai/{repo}/main/{folder}/{name}{suffix}", guide)
             self.assertIn("--show bing/reverse-image --tool-name", guide)
             self.assertNotIn("Every non-LLM", guide)
             for target in ("/cli/catalog/", "/cli/zh/catalog/", "free-chat.md", "free-chat.zh-CN.md"):
