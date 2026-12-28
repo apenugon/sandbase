@@ -1,4 +1,4 @@
-"""Exercise the first README snippets against loopback after building the JS SDK."""
+"""Exercise SDK and catalog snippets against loopback after building the JS SDK."""
 import json
 import os
 import shlex
@@ -28,7 +28,10 @@ class Models(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
-        self.wfile.write(b'{"data":[{"embedding":[0.125,0.75]}]}')
+        if self.path == "/v1/run":
+            self.wfile.write(b'{"id":"local","status":"completed","output":"local-search-result"}')
+        else:
+            self.wfile.write(b'{"data":[{"embedding":[0.125,0.75]}]}')
 
     def log_message(self, *args):
         pass
@@ -54,27 +57,36 @@ def check_installation():
         print(sdk, "installation OK")
 
 
-def check_embeddings(server, work, env):
-    for model in ("alibaba/text-embedding-v4", "openai/text-embedding-3-large"):
+def check_catalog_examples(server, work, env):
+    for model in ("exa/search", "alibaba/text-embedding-v4", "openai/text-embedding-3-large"):
         text = (SDK.parent / "docs/models" / (model + ".md")).read_text(encoding="utf-8")
 
         def snippet(lang):
             return text.split(f"```{lang}\n", 1)[1].split("\n```", 1)[0]
 
-        (work / "embed.go").write_text(snippet("go"))
-        (work / "embed.mjs").write_text(snippet("js"))
-        subprocess.run(["go", "build", "-o", str(work / "embed"), str(work / "embed.go")],
+        (work / "example.go").write_text(snippet("go"))
+        (work / "example.mjs").write_text(snippet("js"))
+        subprocess.run(["go", "build", "-o", str(work / "example"), str(work / "example.go")],
                        cwd=SDK / "go", env=env, check=True)
-        for command in ([sys.executable, "-c", snippet("python")], ["node", "embed.mjs"], ["./embed"]):
+        for command in ([sys.executable, "-c", snippet("python")], ["node", "example.mjs"], ["./example"]):
             server.requests = []
             result = subprocess.run(command, cwd=work, env=env, text=True, capture_output=True,
                                     check=True, timeout=15)
-            assert server.requests == [("POST", "/v1/embeddings", "Bearer " + KEY,
-                                        {"model": model, "input": "hello"})], command[0]
-            output = json.loads(result.stdout)
-            if isinstance(output, dict):
-                output = output["data"][0]["embedding"]
-            assert output == [0.125, 0.75], command[0]
+            if model == "exa/search":
+                # Compare all SDKs with the request shown in the same page's curl example.
+                curl = shlex.split(snippet("bash"))
+                payload = json.loads(curl[curl.index("-d") + 1])
+                assert payload["model"] == model and payload["query"]
+                assert server.requests == [("POST", "/v1/run", "Bearer " + KEY, payload)], command[0]
+                output = json.loads(result.stdout)["output"] if command[0] == "./example" else result.stdout.strip()
+                assert output == "local-search-result", command[0]
+            else:
+                assert server.requests == [("POST", "/v1/embeddings", "Bearer " + KEY,
+                                            {"model": model, "input": "hello"})], command[0]
+                output = json.loads(result.stdout)
+                if isinstance(output, dict):
+                    output = output["data"][0]["embedding"]
+                assert output == [0.125, 0.75], command[0]
             print(command[0], model, "OK")
 
 
@@ -115,7 +127,7 @@ def check():
                         assert result.returncode != 0 and "401" in result.stderr
                         assert "https://sandbaseai.github.io/cli/api-key/#http-401" in result.stderr, output
                     print(command[0], status, "OK")
-            check_embeddings(server, work, env)
+            check_catalog_examples(server, work, env)
         finally:
             server.shutdown()
 
