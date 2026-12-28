@@ -202,7 +202,8 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(self.invoke("--search", command.replace("exa -l", "exa;echo -l")).returncode, 2)
 
     def test_inspection_paste(self):
-        for value in ("npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
+        for value in ("https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing",
+                      "npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
                       "npx -y @sandbaseai/cli@latest inspect exa/search --json",
                       "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
                       "sandbase.cmd inspect --name exa/search -j",
@@ -217,6 +218,12 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertEqual(self.invoke(option, value).stdout, self.invoke(option, "exa/search").stdout)
         self.assertNotIn("exa/search", self.invoke("--search", "sandbase inspect exa/search && echo test").stdout)
         self.assertEqual(self.invoke("--search", "https://other.example/cli/?model=exa/search").returncode, 2)
+
+    def test_reject_non_model_links(self):
+        base = "https://github.com/sandbaseai/sandbase/blob/main/docs/models/"
+        for suffix in ("../exa/search.md", "exa/%2e%2e/search.md", "exa/search.md?other=id", "exa/search~20extra.md"):
+            for option in ("--show", "--search"):
+                self.assertEqual(self.invoke(option, base + suffix).returncode, 2)
 
     def test_shared_catalog_links_reproduce_local_filters(self):
         for lang in ("", "zh/"):

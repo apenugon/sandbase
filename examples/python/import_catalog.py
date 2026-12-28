@@ -318,6 +318,12 @@ def inspection_query(text):
         model = command[2]
         if TOOL_NAME.fullmatch(model):
             return model
+    elif value.startswith("https://github.com/"):
+        doc = re.fullmatch(r"https://github\.com/sandbaseai/sandbase/blob/main/docs/models/([^\s?#\\]+)\.md(?:#[^\s]*)?", value)
+        if not doc:
+            return text
+        # Undo safe_model_component's Windows escaping without fetching the URL.
+        model = re.sub(r"~([\dA-F]{2})", lambda m: chr(int(m[1], 16)), urllib.parse.unquote(doc[1]))
     elif value.startswith("https://sandbaseai.github.io/cli/"):
         url = urllib.parse.urlsplit(value)
         if url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/"):
@@ -430,9 +436,9 @@ def main():
     ap.add_argument("--type", help="catalog type or multimodal for image, video and audio models")
     ap.add_argument("--price-sort", choices=PRICE_UNITS,
                     help="lowest USD per call or per million input/output tokens first, matching units only")
-    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
+    ap.add_argument("--search", help="paste a sandbase search, discover or inspect command, GitHub model documentation, pricing or filter link, or match ID, display name, vendor, description or tags. Use free API for shared quota eligibility. Task keywords: " + ", ".join(TASK_ALIASES))
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name or SandBase CLI pricing link")
+    ap.add_argument("--show", help="inspect a catalog ID, MCP tool name, GitHub model documentation link or SandBase CLI pricing link")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
     output.add_argument("--json", action="store_true", help="print the full catalog record with --show, including input_schema")
@@ -510,7 +516,7 @@ def main():
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
         if "://" in a.show:
-            ap.error("Expected a SandBase CLI pricing link with one model ID.")
+            ap.error("Expected a SandBase CLI pricing link or GitHub model documentation link with one model ID.")
     if a.tool_name and not a.show:
         ap.error("--tool-name requires --show, e.g. --show bing/reverse-image --tool-name")
     if a.json and not a.show:
