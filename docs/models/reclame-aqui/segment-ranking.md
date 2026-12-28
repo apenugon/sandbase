@@ -186,10 +186,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Valid segment and sub-segment shortnames must be lowercase alphanumeric strings matching `^[a-z0-9-]{1,120}$`; discover available slugs using [reclame-aqui/segments](/apis/reclame-aqui/segments).
+- Valid segment and sub-segment shortnames must be lowercase alphanumeric strings matching `^[a-z0-9-]{1,120}$`; discover available slugs using [reclame-aqui/segments](segments.md).
 - The ranking order is controlled by the `type` parameter (such as `best`), and pagination uses 1-based `page` and `page_size` parameters.
 - Unknown or invalid segment shortnames result in a `not_found` error response.
-- To inspect individual complaint histories for a ranked company, use the [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints) API with the company's `shortname`.
+- To inspect individual complaint histories for a ranked company, use the [reclame-aqui/company-complaints](company-complaints.md) API with the company's `shortname`.
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

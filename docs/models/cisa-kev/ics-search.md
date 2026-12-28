@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the 'cursor' parameter with the value returned in 'next_cursor' to paginate through results while maintaining identical filter parameters.
 - Date filters ('published_from' and 'published_to') require strings formatted as 'YYYY-MM-DD'.
 - Sector and CVE filters inspect up to 190 candidate records per request; clients must repeatedly follow 'next_cursor' until all matches are retrieved.
-- To retrieve full vulnerability details, affected firmware versions, CVSS scores, and mitigation steps for a specific advisory ID, use [cisa-kev/ics-advisory](/apis/cisa-kev/ics-advisory).
+- To retrieve full vulnerability details, affected firmware versions, CVSS scores, and mitigation steps for a specific advisory ID, use [cisa-kev/ics-advisory](ics-advisory.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

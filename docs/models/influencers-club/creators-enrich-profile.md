@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require both handle and platform parameters in the JSON request body, with email_required accepting configuration strings like must_have.
 - Unpopulated attributes, including email, splash, banner, and badge colors, return null when no data is set on the platform.
-- For wider metadata and cross-channel profile data, see [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full) or [influencers-club/creators-enrich-analytics](/apis/influencers-club/creators-enrich-analytics).
+- For wider metadata and cross-channel profile data, see [influencers-club/creators-enrich-full](creators-enrich-full.md) or [influencers-club/creators-enrich-analytics](creators-enrich-analytics.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

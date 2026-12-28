@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - You can specify an article using a path (`/en/articles/7996845`), a numeric ID (`7996845`), or a full URL (`https://support.claude.com/...`).
 - Target specific article sections by setting `section` to a heading string or anchor ID, or by including the anchor (`#h_...`) directly in the `path` or `url` parameter.
 - Use `max_chars` to truncate the returned Markdown body; when content is truncated, `truncated` is set to `true`.
-- To discover article identifiers or search for specific topics, use [claude-help/search-articles](/apis/claude-help/search-articles) or [claude-help/list-articles](/apis/claude-help/list-articles).
+- To discover article identifiers or search for specific topics, use [claude-help/search-articles](search-articles.md) or [claude-help/list-articles](list-articles.md).
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

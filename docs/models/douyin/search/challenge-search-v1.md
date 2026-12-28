@@ -234,7 +234,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `cursor` as `0` on the first request. For the next page, send the `cursor` value from the response and keep `has_more` in mind to know when to stop.
 - The parameters `backtrace` and `search_id` are meant for pagination. In this response `extra.search_request_id` is an empty string.
-- To see details for a challenge you found, call [Douyin Hashtag Details](/apis/douyin/app-v3/hashtag-detail). To list its videos, call [Douyin Hashtag Video List](/apis/douyin/app-v3/hashtag-video-list).
+- To see details for a challenge you found, call [Douyin Hashtag Details](../app-v3/hashtag-detail.md). To list its videos, call [Douyin Hashtag Video List](../app-v3/hashtag-video-list.md).
 
 ### Pricing
 
@@ -242,9 +242,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
-- [Douyin Discussion Search](/apis/douyin/search/discuss-search): Returns discussion and question-and-answer search results from Douyin.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Discussion Search](discuss-search.md): Returns discussion and question-and-answer search results from Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/challenge-search-v1.json`](../../../../catalog/models/douyin/search/challenge-search-v1.json) · Store page: https://www.sandbase.ai/model/douyin/search/challenge-search-v1

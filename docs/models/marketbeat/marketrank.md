@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Scores and percentiles are strings, not numbers. Parse the value before the `/` to sort or filter.
 - The `detail` strings join the label and the value with no separator, such as `Dividend StrengthStrong`. Split on the known label to get the value.
 - Category keys contain spaces, and one contains an apostrophe. Read them with bracket notation.
-- For the data behind each category, call [MarketBeat Analyst Ratings](/apis/marketbeat/analyst-ratings), [MarketBeat Short Interest](/apis/marketbeat/short-interest) or [MarketBeat Insider Trades](/apis/marketbeat/insider-trades).
+- For the data behind each category, call [MarketBeat Analyst Ratings](analyst-ratings.md), [MarketBeat Short Interest](short-interest.md) or [MarketBeat Insider Trades](insider-trades.md).
 
 ### Pricing
 

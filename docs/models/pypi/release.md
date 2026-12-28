@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `project` parameter applies PEP 503 normalization, treating case differences and the characters `.`, `-`, and `_` as interchangeable.
 - The `version` parameter requires an exact PEP 440 string match; fuzzy matching or range queries are not supported.
-- To inspect overall project-level information or list all available versions rather than a single release, use [pypi/project](/apis/pypi/project), or inspect distribution files directly across releases via [pypi/files](/apis/pypi/files).
+- To inspect overall project-level information or list all available versions rather than a single release, use [pypi/project](project.md), or inspect distribution files directly across releases via [pypi/files](files.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

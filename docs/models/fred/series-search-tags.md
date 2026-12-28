@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `series_search_text` is the only required parameter.
 - Page through results with `limit` (1 to 1000) and `offset`. Compare `offset` plus the number of returned tags with `count` to see if more remain.
 - The default sort is `series_count` in ascending order. Set `sort_order` to `desc` to see the most used tags first.
-- To search series themselves, use [FRED Search Series](/apis/fred/series-search). For tags related to a search plus chosen tags, use [FRED Search Series Related Tags](/apis/fred/series-search-related-tags).
+- To search series themselves, use [FRED Search Series](series-search.md). For tags related to a search plus chosen tags, use [FRED Search Series Related Tags](series-search-related-tags.md).
 
 ### Pricing
 

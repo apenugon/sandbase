@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - You can supply either the raw `username` or a full profile link in `url` (e.g., 'https://sketchfab.com/Smithsonian').
-- To list and inspect individual 3D assets published by this creator, pass the username to [sketchfab/search-models](/apis/sketchfab/search-models).
+- To list and inspect individual 3D assets published by this creator, pass the username to [sketchfab/search-models](search-models.md).
 - Location values like `city` and `country` are user-provided free-text strings and may be blank or contain abbreviations.
 - Data comes from Sketchfab and is returned as the source publishes it.
 

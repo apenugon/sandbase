@@ -187,10 +187,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `user_id` is the numeric ID of the creator, for example `203680252`. If you only have a profile link, use [Bilibili User ID Extraction](/apis/bilibili/web/get-user-id) to get it.
+- `user_id` is the numeric ID of the creator, for example `203680252`. If you only have a profile link, use [Bilibili User ID Extraction](../web/get-user-id.md) to get it.
 - Page through the list with `page` and `ps`. Compare `data.count` with the number of items you have collected to know when to stop.
 - `post_filter` accepts `archive`, `season` or `contribute`. The default is `archive`.
-- For details on a single video, call [Bilibili App Single Video Details](/apis/bilibili/app/one-video) with the `bvid`.
+- For details on a single video, call [Bilibili App Single Video Details](one-video.md) with the `bvid`.
 
 ### Pricing
 
@@ -198,9 +198,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/user-videos.json`](../../../../catalog/models/bilibili/app/user-videos.json) · Store page: https://www.sandbase.ai/model/bilibili/app/user-videos

@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The company_number parameter requires an exact eight-character string with leading zeros and prefixes preserved.
-- Transaction IDs can be retrieved by looking up a company's submission history using [companies-house/filings](/apis/companies-house/filings).
+- Transaction IDs can be retrieved by looking up a company's submission history using [companies-house/filings](filings.md).
 - Setting download to true fetches the file as base64 but is strictly capped at a 5 MiB size limit.
 - Signed URLs are not generated; the API returns the permanent public document viewer link in source_url.
 - Data comes from Companies House and is returned as the source publishes it.

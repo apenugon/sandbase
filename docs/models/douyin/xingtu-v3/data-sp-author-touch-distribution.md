@@ -172,10 +172,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square) or from [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md) or from [Douyin Xingtu Creator Profile](author-author-base-info.md).
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` and `SHORT_DRAMA`. The default is `SHORT_VIDEO`, and the sample response uses the `video_touch` key.
 - Category names are returned in Chinese. The `cnt` values are plain numbers, and the response does not state their unit.
-- For the creator's audience profile, call [Douyin Xingtu Audience Distribution](/apis/douyin/xingtu-v3/data-sp-author-audience-distribution).
+- For the creator's audience profile, call [Douyin Xingtu Audience Distribution](data-sp-author-audience-distribution.md).
 
 ### Pricing
 

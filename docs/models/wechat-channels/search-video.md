@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, send `offset` as `0` and `currentPage` as `1`. For the next page, send the `offset` value from the previous response and increase `currentPage`.
 - The `cookies` string in the response carries continuation state, including `box_offset`.
 - Use the `searchID` and `query` fields to match a response to the search that produced it.
-- To get details for a result, pass its `exportId` to [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail) or [WeChat Channels Video Metrics](/apis/wechat-channels/video-metrics).
+- To get details for a result, pass its `exportId` to [WeChat Channels Video Detail](v2/video-detail.md) or [WeChat Channels Video Metrics](video-metrics.md).
 
 ### Pricing
 

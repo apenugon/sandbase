@@ -88,7 +88,7 @@ Same call via the path form: `POST /v1/api/coingecko/api-volume-chart` with the 
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Exchange ID or derivative exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list) or [`/derivatives/exchanges/list`](/reference/derivatives-exchanges-list). default `"binance"` |
+| `id` | string | yes | Exchange ID or derivative exchange ID. *refers to [`/exchanges/list`](exchanges-list.md) or `/derivatives/exchanges/list`. default `"binance"` |
 | `days` | string | yes | Data up to number of days ago. one of: `1`, `7`, `14`, `30`, `90`, `180`, `365`; default `"1"` |
 
 ## Details
@@ -118,7 +118,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `days` | string | Yes | Data up to number of days ago. |
-| `id` | string | Yes | Exchange ID or derivative exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list) or [`/derivatives/exchanges/list`](/reference/derivatives-exchanges-list). |
+| `id` | string | Yes | Exchange ID or derivative exchange ID. *refers to [`/exchanges/list`](exchanges-list.md) or `/derivatives/exchanges/list`. |
 
 ### Example response
 
@@ -142,9 +142,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a plain array of `[timestamp, volume]` pairs, not an object. Points are in time order.
-- Get a valid `id` from [CoinGecko Exchanges List (ID Map)](/apis/coingecko/exchanges-list). Derivative exchange IDs also work.
+- Get a valid `id` from [CoinGecko Exchanges List (ID Map)](exchanges-list.md). Derivative exchange IDs also work.
 - `days` must be one of `1`, `7`, `14`, `30`, `90`, `180` or `365`. Send it as a string.
-- For exchange details such as name and country, call [CoinGecko Exchange Data by ID](/apis/coingecko/exchanges-by-id).
+- For exchange details such as name and country, call [CoinGecko Exchange Data by ID](exchanges-by-id.md).
 
 ### Pricing
 

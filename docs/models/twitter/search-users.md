@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - For the next page, send the `nextCursor` value from the response as `cursor` with the same `query`.
 - `requireFields` accepts `canDm`, `listedCount`, and `location`. It applies to the first page only and can change which source serves the call and its price.
-- To search posts instead of accounts, use [Twitter Search Timeline](/apis/twitter/search).
-- To get more detail on one account found here, call [Twitter User Profile](/apis/twitter/user-detail).
+- To search posts instead of accounts, use [Twitter Search Timeline](search.md).
+- To get more detail on one account found here, call [Twitter User Profile](user-detail.md).
 
 ### Pricing
 

@@ -92,7 +92,7 @@ Same call via the path form: `POST /v1/api/taobao/item/detail-v2` with the body 
 
 Returns the details of one Taobao or Tmall product: title, main images, video, prices, attributes, SKU options with stock, shop info and shipping origin. It needs one input, the product `itemId`.
 
-Use this API when [Taobao Product Details](/apis/taobao/item/detail) returns an error for an item. Some Tmall items are not supported by that API but are returned here. The two APIs return different response formats.
+Use this API when [Taobao Product Details](detail.md) returns an error for an item. Some Tmall items are not supported by that API but are returned here. The two APIs return different response formats.
 
 ### Use cases
 
@@ -197,7 +197,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the number in the product page URL (`item.htm?id=...`) as `itemId`.
 - `props_ids` is a list of `pid:vid` pairs joined by `;`. Match them to `sku_props[].pid` and `sku_props[].values[].vid` to find the option names, or read `props_names` directly.
 - Some fields can be `null` or empty for a given item, such as `comment_count`, `root_category_id`, `price_info.origin_price` and `delivery_info.postage`.
-- This API does not return description images. Use [Taobao Product Description Images](/apis/taobao/item/description-images) for those.
+- This API does not return description images. Use [Taobao Product Description Images](description-images.md) for those.
 
 ### Pricing
 

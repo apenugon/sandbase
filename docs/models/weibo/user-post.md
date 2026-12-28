@@ -186,10 +186,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `uid` from a Weibo profile, or from [Weibo User Profile](/apis/weibo/user-detail).
+- Get the `uid` from a Weibo profile, or from [Weibo User Profile](user-detail.md).
 - The first call needs only `uid`. `page` starts at 1.
 - For `page` above 1, send the `sinceId` cursor with the request. The README says it is required for those pages.
-- For one post in full, call [Weibo Post Detail](/apis/weibo/web-v2/post-detail).
+- For one post in full, call [Weibo Post Detail](web-v2/post-detail.md).
 
 ### Pricing
 

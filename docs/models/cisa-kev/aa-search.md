@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is cursor-based; provide the `next_cursor` string from a response into the `cursor` parameter to fetch subsequent pages.
 - Dates passed to `published_from` and `published_to` must strictly follow the `YYYY-MM-DD` format.
-- This endpoint focuses on cybersecurity advisories (`AA-`); for Industrial Control Systems advisories (`ICSA-` and `ICSMA-`), use [cisa-kev/ics-search](/apis/cisa-kev/ics-search), or retrieve full alert details with [cisa-kev/aa-advisory](/apis/cisa-kev/aa-advisory).
+- This endpoint focuses on cybersecurity advisories (`AA-`); for Industrial Control Systems advisories (`ICSA-` and `ICSMA-`), use [cisa-kev/ics-search](ics-search.md), or retrieve full alert details with [cisa-kev/aa-advisory](aa-advisory.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

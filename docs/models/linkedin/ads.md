@@ -158,8 +158,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a LinkedIn company URL such as `https://www.linkedin.com/company/stripe`, or an Ad Library search URL such as `https://www.linkedin.com/ad-library/search?companyIds=1035`.
 - The response shows no pagination parameter. Use `limit` (maximum 20) to control how many ads come back.
-- Use the `id` value of an ad with [LinkedIn Ad Details](/apis/linkedin/ad) to get more on a single ad.
-- To search ads by keyword or other filters, try [LinkedIn Ad Search](/apis/linkedin/ads-search).
+- Use the `id` value of an ad with [LinkedIn Ad Details](ad.md) to get more on a single ad.
+- To search ads by keyword or other filters, try [LinkedIn Ad Search](ads-search.md).
 
 ### Pricing
 

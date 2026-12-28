@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is offset-based; provide `offset: 0` for the first request and use the returned `next_offset` value for subsequent pages.
 - The `career_site` parameter accepts base domain URLs, search page URLs with existing query strings, or direct job posting links.
-- Pass a listing's `url` or `job_id` to [successfactors/get-job](/apis/successfactors/get-job) to retrieve the complete job description text and unparsed posting data.
+- Pass a listing's `url` or `job_id` to [successfactors/get-job](get-job.md) to retrieve the complete job description text and unparsed posting data.
 - Career sites backed by client-side widgets fall back to sitemap search, which leaves `title` null and does not support the `filters` parameter.
 - Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 

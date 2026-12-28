@@ -187,10 +187,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get a `release_id` from [FRED Get Releases](/apis/fred/releases). The sample request uses `release_id` `53`.
+- Get a `release_id` from [FRED Get Releases](releases.md). The sample request uses `release_id` `53`.
 - Page through results with `limit` (1 to 1000) and `offset`. This sample has `count` 12715 and returned 1000 per page at most.
 - Use `order_by` and `sort_order` to control ordering. The default is `series_id` ascending.
-- Pass a series `id` to [FRED Get Series Observations](/apis/fred/series-observations) to get the data values.
+- Pass a series `id` to [FRED Get Series Observations](series-observations.md) to get the data values.
 
 ### Pricing
 

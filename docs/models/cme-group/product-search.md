@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using the `page` and `page_size` request parameters; navigate subsequent results using `next_page`.
 - Search strings submitted via `query` match against both full product names and ticker symbols such as 'ZQ' or 'fed funds'.
-- Obtain `product_id` values from this endpoint to query [cme-group/futures-quotes](/apis/cme-group/futures-quotes) or [cme-group/contract-specs](/apis/cme-group/contract-specs).
+- Obtain `product_id` values from this endpoint to query [cme-group/futures-quotes](futures-quotes.md) or [cme-group/contract-specs](contract-specs.md).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

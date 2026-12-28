@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the Google Play package name as the app ID, for example `com.openai.chatgpt`. It is the `id` value in the Google Play store URL.
 - The four position buckets (`pos_1`, `pos_2_3`, `pos_4_10`, `pos_11_100`) add up to `count` in this response.
-- To find app IDs by name or category first, call [DataForSEO Google Play App Listings Search](/apis/dataforseo/v3/app_data/google/app_listings/search/live).
+- To find app IDs by name or category first, call [DataForSEO Google Play App Listings Search](../../../app_data/google/app_listings/search/live.md).
 
 ### Pricing
 

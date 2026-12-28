@@ -180,8 +180,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each entry in `data.item.modules[]` fills only one module key, so loop over the list and skip `null` values.
 - `dynamic_id` is a long numeric string. Send it as a string.
-- For a newer response layout, try [Bilibili Dynamic Details (V2)](/apis/bilibili/web/dynamic-detail-v2).
-- To find dynamic IDs for a user, call [Bilibili User Dynamics](/apis/bilibili/web/user-dynamic).
+- For a newer response layout, try [Bilibili Dynamic Details (V2)](dynamic-detail-v2.md).
+- To find dynamic IDs for a user, call [Bilibili User Dynamics](user-dynamic.md).
 
 ### Pricing
 
@@ -189,9 +189,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/dynamic-detail.json`](../../../../catalog/models/bilibili/web/dynamic-detail.json) · Store page: https://www.sandbase.ai/model/bilibili/web/dynamic-detail

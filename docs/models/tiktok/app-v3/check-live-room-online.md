@@ -143,7 +143,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- A creator gets a new `room_id` for each broadcast. Get the current one from a live link with [TikTok Live Room ID](/apis/tiktok/web/live-room-id).
+- A creator gets a new `room_id` for each broadcast. Get the current one from a live link with [TikTok Live Room ID](../web/live-room-id.md).
 
 ### Pricing
 
@@ -151,9 +151,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
-- [TikTok Creator Search Insights Detail](/apis/tiktok/app-v3/creator-search-insights-detail): Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by age, gender and country.
-- [TikTok Search](/apis/tiktok/app-v3/general-search-result): Search TikTok by keyword across videos and users (Top tab).
+- [TikTok Creator Search Insights](creator-search-insights.md): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
+- [TikTok Creator Search Insights Detail](creator-search-insights-detail.md): Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by age, gender and country.
+- [TikTok Search](general-search-result.md): Search TikTok by keyword across videos and users (Top tab).
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/check-live-room-online.json`](../../../../catalog/models/tiktok/app-v3/check-live-room-online.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/check-live-room-online

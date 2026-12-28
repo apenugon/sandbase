@@ -159,9 +159,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Copy the URL from the community page. It has the form `https://x.com/i/communities/<id>`.
-- To see what members post, call [X (Twitter) Twitter Community Tweets](/apis/twitter/community-tweets).
-- To list the people who run the community, call [X (Twitter) Community Moderators](/apis/twitter/community-moderators).
-- To find communities by keyword instead of by URL, use [X / Twitter Community Search](/apis/twitter/search-communities).
+- To see what members post, call [X (Twitter) Twitter Community Tweets](community-tweets.md).
+- To list the people who run the community, call [X (Twitter) Community Moderators](community-moderators.md).
+- To find communities by keyword instead of by URL, use [X / Twitter Community Search](search-communities.md).
 
 ### Pricing
 

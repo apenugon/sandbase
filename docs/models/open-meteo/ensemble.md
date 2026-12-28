@@ -237,7 +237,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each requested variable returns one main series plus one series per member, named like `temperature_2m_member01`. Member counts vary by model.
 - Use `forecast_days` (0-35) or `start_date` and `end_date` to set the time range. `past_days` adds earlier days.
 - Daily variables require `timezone`. Set it to an IANA name or `auto`.
-- To find coordinates from a place name, call [Open-Meteo Geocoding](/apis/open-meteo/geocoding). For a single deterministic forecast, use [Open-Meteo Weather Forecast](/apis/open-meteo/forecast).
+- To find coordinates from a place name, call [Open-Meteo Geocoding](geocoding.md). For a single deterministic forecast, use [Open-Meteo Weather Forecast](forecast.md).
 
 ### Pricing
 

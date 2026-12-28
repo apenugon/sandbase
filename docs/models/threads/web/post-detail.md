@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `post_id` must be numeric only. Get it from other Threads APIs, such as [Threads User Posts](/apis/threads/web/user-posts) or [Threads Recent Content Search](/apis/threads/web/search-recent).
-- To look up a post by URL instead of ID, use [Threads Post Detail (V2)](/apis/threads/web/post-detail-v2).
+- `post_id` must be numeric only. Get it from other Threads APIs, such as [Threads User Posts](user-posts.md) or [Threads Recent Content Search](search-recent.md).
+- To look up a post by URL instead of ID, use [Threads Post Detail (V2)](post-detail-v2.md).
 - `cursor` came back as an empty string in this response.
 
 ### Pricing
@@ -178,9 +178,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Threads Post Detail (V2)](/apis/threads/web/post-detail-v2): Returns detailed information for a specific Threads post.
-- [Threads Profile Search](/apis/threads/web/search-profiles): Searches Threads user profiles based on a specified text query string.
-- [Threads Recent Content Search](/apis/threads/web/search-recent): Searches recent Threads content matching a specified keyword query.
+- [Threads Post Detail (V2)](post-detail-v2.md): Returns detailed information for a specific Threads post.
+- [Threads Profile Search](search-profiles.md): Searches Threads user profiles based on a specified text query string.
+- [Threads Recent Content Search](search-recent.md): Searches recent Threads content matching a specified keyword query.
 
 ---
 Machine-readable: [`catalog/models/threads/web/post-detail.json`](../../../../catalog/models/threads/web/post-detail.json) · Store page: https://www.sandbase.ai/model/threads/web/post-detail

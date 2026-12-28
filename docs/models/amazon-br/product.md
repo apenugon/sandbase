@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require either a valid 10-character 'asin' or a full Amazon.com.br 'url' matching '/dp/ASIN' or '/gp/product/ASIN'.
 - Product values such as 'price', 'list_price', and 'seller_id' can be null if the item is unpriced or currently out of stock.
-- To search for products by keyword before retrieving full item details, use [amazon-br/search](/apis/amazon-br/search).
+- To search for products by keyword before retrieving full item details, use [amazon-br/search](search.md).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

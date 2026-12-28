@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `data.nextCursor` as `cursor` to get the next page. Omit `cursor` for the first page. Prefer `cursor` over the legacy `after` field.
 - `timeframe` only applies when `sort` is `top`. Without it, `top` covers the current day.
 - Set `requireFields` to `isArchived`, `isLocked` or `selftext` if you need those fields. This may route the call to a dearer source.
-- To read the discussion on a post, call [Reddit Post Comments](/apis/reddit/post-comments). For full post data, call [Reddit Post](/apis/reddit/post).
+- To read the discussion on a post, call [Reddit Post Comments](post-comments.md). For full post data, call [Reddit Post](post.md).
 
 ### Pricing
 

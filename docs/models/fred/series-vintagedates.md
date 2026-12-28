@@ -160,9 +160,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `series_id` from [FRED Search Series](/apis/fred/series-search) or [FRED Get Series](/apis/fred/series).
+- Get the `series_id` from [FRED Search Series](series-search.md) or [FRED Get Series](series.md).
 - To page through results, raise `offset` by `limit` until you have read `count` dates.
-- Pass a vintage date as `realtime_start` and `realtime_end` to [FRED Get Series Observations](/apis/fred/series-observations) to see the values as of that date.
+- Pass a vintage date as `realtime_start` and `realtime_end` to [FRED Get Series Observations](series-observations.md) to see the values as of that date.
 
 ### Pricing
 

@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `username` or `user_id`. The example request sends both.
 - To get the next page, send the returned `pagination_token` with the same account value.
 - Captions are returned as a nested object, so read the text and timestamps from `caption`.
-- To open one post in full, call [Instagram Post Details (V2)](/apis/instagram/v2/post-info). For the comments on a post, use [Instagram Post Comments (V2)](/apis/instagram/v2/post-comments).
+- To open one post in full, call [Instagram Post Details (V2)](post-info.md). For the comments on a post, use [Instagram Post Comments (V2)](post-comments.md).
 
 ### Pricing
 
@@ -192,9 +192,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram General Search (V2)](/apis/instagram/v2/general-search): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
-- [Instagram Hashtag Posts (V2)](/apis/instagram/v2/hashtag-posts): Returns posts associated with a specific hashtag.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram General Search (V2)](general-search.md): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
+- [Instagram Hashtag Posts (V2)](hashtag-posts.md): Returns posts associated with a specific hashtag.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/user-tagged-posts.json`](../../../../catalog/models/instagram/v2/user-tagged-posts.json) · Store page: https://www.sandbase.ai/model/instagram/v2/user-tagged-posts

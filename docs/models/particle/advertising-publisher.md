@@ -174,8 +174,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Accepts either an internal publisher ID or a URL-friendly publisher slug in the `id` field.
-- To see individual shows ranked by advertising volume rather than network totals, use [particle/advertising-publisher-shows](/apis/particle/advertising-publisher-shows).
-- To view the full list of sponsors across the publisher instead of just the top ranking ones, query [particle/advertising-publisher-sponsors](/apis/particle/advertising-publisher-sponsors).
+- To see individual shows ranked by advertising volume rather than network totals, use [particle/advertising-publisher-shows](advertising-publisher-shows.md).
+- To view the full list of sponsors across the publisher instead of just the top ranking ones, query [particle/advertising-publisher-sponsors](advertising-publisher-sponsors.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

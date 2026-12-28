@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Results are unpaginated; for multi-label dimensions like persuasion techniques, shares reflect occurrence rates and may not sum to 1.0.
-- Valid values for dimension filters and taxonomy categories can be retrieved using [upspring/taxonomy-vertical](/apis/upspring/taxonomy-vertical) or [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- Valid values for dimension filters and taxonomy categories can be retrieved using [upspring/taxonomy-vertical](taxonomy-vertical.md) or [upspring/taxonomy-verticals](taxonomy-verticals.md).
 - Country codes must be supplied as comma-separated ISO strings (e.g., 'US,GB'), and language codes must match supported tags ('de', 'en', 'es', 'fr', 'it', 'nl', 'pt').
 - The min_impressions filter accepts values from 1 to 5 to isolate delivery-strength tiers, automatically excluding ads that lack an impression indicator.
 - Data comes from Upspring and is returned as the source publishes it.

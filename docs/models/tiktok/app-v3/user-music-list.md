@@ -212,8 +212,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `cursor` as `0` for the first page. For the next page, send the `cursor` value from the previous response.
 - Keep paging while `has_more` is `1`.
-- Get a `sec_uid` from a username with [TikTok User ID by Username](/apis/tiktok/app-v3/user-id-and-sec-user-id-by-username).
-- Use [TikTok Music Details](/apis/tiktok/app-v3/music-detail) to look up a single track, or [TikTok Music Video List](/apis/tiktok/app-v3/music-video-list) to see videos that use it.
+- Get a `sec_uid` from a username with [TikTok User ID by Username](user-id-and-sec-user-id-by-username.md).
+- Use [TikTok Music Details](music-detail.md) to look up a single track, or [TikTok Music Video List](music-video-list.md) to see videos that use it.
 
 ### Pricing
 
@@ -221,9 +221,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/user-music-list.json`](../../../../catalog/models/tiktok/app-v3/user-music-list.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/user-music-list

@@ -202,9 +202,9 @@ $0.01 per successful call. Failed calls, including lookups whose target does not
 
 ### Related APIs
 
-- [Get creator hot inspiration feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Get creator center hot inspiration feed, using cursor pagination.
-- [Get creator inspiration feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Get creator center recommended inspiration feed, using cursor pagination.
-- [Get image note detail](/apis/xiaohongshu/app-v2/image-note-detail): App V2 Image Note Detail provides a focused capability for applications, automation, and data workflows.
+- [Get creator hot inspiration feed](creator-hot-inspiration-feed.md): Get creator center hot inspiration feed, using cursor pagination.
+- [Get creator inspiration feed](creator-inspiration-feed.md): Get creator center recommended inspiration feed, using cursor pagination.
+- [Get image note detail](image-note-detail.md): App V2 Image Note Detail provides a focused capability for applications, automation, and data workflows.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/search-notes.json`](../../../../catalog/models/xiaohongshu/app-v2/search-notes.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/search-notes

@@ -97,7 +97,7 @@ Returns profile metadata and available career filter options for an employer on 
 
 ### Use cases
 
-- Discover valid department, location, and workplace values to filter listings in [workable/employer-jobs](/apis/workable/employer-jobs).
+- Discover valid department, location, and workplace values to filter listings in [workable/employer-jobs](employer-jobs.md).
 - Resolve a Workable careers page URL into a canonical account slug and company name.
 - Track an employer's total volume of active job postings over time.
 - Extract a company's HTML description and career site URL for employment directories.
@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Supply either the 'account' slug (up to 64 lowercase alphanumeric characters and hyphens) or a full careers 'url' in the request.
-- The returned department IDs, location values, workplaces, and worktypes correspond to valid filter arguments for [workable/employer-jobs](/apis/workable/employer-jobs).
+- The returned department IDs, location values, workplaces, and worktypes correspond to valid filter arguments for [workable/employer-jobs](employer-jobs.md).
 - Timestamps in 'observed_at_ms' are expressed in epoch milliseconds.
 - Data comes from Workable and is returned as the source publishes it.
 

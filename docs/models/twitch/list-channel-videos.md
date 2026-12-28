@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Channels can be identified either by handle via `login` (case-insensitive, 1–25 characters) or by passing a full Twitch URL in `url`.
 - Results return a single page of up to 100 items; deeper pagination is restricted by Twitch integrity checks, but `has_more` and `total_count` indicate archive size.
-- Returned `videos[].id` values can be passed directly to [twitch/get-video](/apis/twitch/get-video) or [twitch/get-video-chat](/apis/twitch/get-video-chat) for detailed stream data and recorded chat messages.
+- Returned `videos[].id` values can be passed directly to [twitch/get-video](get-video.md) or [twitch/get-video-chat](get-video-chat.md) for detailed stream data and recorded chat messages.
 - Data comes from Twitch and is returned as the source publishes it.
 
 ### Pricing

@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `count` and `offset`. The sample response returns `cursor` as `20` and `has_more` as `1`, so use the `cursor` value as the next `offset`.
 - Several `user_list[]` fields, such as `items`, `musics` and `challenges`, are `null` for user search results.
 - The filter parameters `user_search_follower_count`, `user_search_profile_type` and `user_search_other_pref` are strings and default to an empty string.
-- To get more details on a matched account, call [TikTok User Profile Details](/apis/tiktok/app-v3/user-profile).
+- To get more details on a matched account, call [TikTok User Profile Details](user-profile.md).
 
 ### Pricing
 
@@ -208,9 +208,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/user-search-result.json`](../../../../catalog/models/tiktok/app-v3/user-search-result.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/user-search-result

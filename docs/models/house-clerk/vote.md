@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must provide either the 'url' parameter (accepting URLs in clerk.house.gov/Votes/{year}{roll} or clerk.house.gov/evs/{year}/roll{roll}.xml format) or all three of 'congress', 'session_param', and 'roll'.
 - Filtering by 'position' requires exact string matches matching the vote type: use 'Yea'/'Nay' for yea-and-nay votes and 'Aye'/'No' for recorded votes.
-- To look up the voting record of an individual representative rather than the entire chamber, use [house-clerk/member-vote](/apis/house-clerk/member-vote).
+- To look up the voting record of an individual representative rather than the entire chamber, use [house-clerk/member-vote](member-vote.md).
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

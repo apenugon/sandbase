@@ -135,9 +135,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `token_id` is the long numeric asset ID of one outcome. Get it from [Polymarket Get market by slug](/apis/polymarket/markets-slug) or [Polymarket List markets](/apis/polymarket/markets).
+- The `token_id` is the long numeric asset ID of one outcome. Get it from [Polymarket Get market by slug](markets-slug.md) or [Polymarket List markets](markets.md).
 - The `spread` value is a string. Convert it to a number before you compare or calculate with it.
-- For the full list of bids and asks behind the spread, call [Polymarket Get order book](/apis/polymarket/book).
+- For the full list of bids and asks behind the spread, call [Polymarket Get order book](book.md).
 
 ### Pricing
 

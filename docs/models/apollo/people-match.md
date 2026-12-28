@@ -196,9 +196,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send parameters in the JSON body of a POST request, not in the query string.
-- To get the `id` for a person, call [Apollo People API Search](/apis/apollo/people-search) and use the person ID from its results.
+- To get the `id` for a person, call [Apollo People API Search](people-search.md) and use the person ID from its results.
 - `person.id` and `person.organization_id` are Apollo IDs. Dates in `employment_history[]` use the `YYYY-MM-DD` format.
-- To get more detail on the employer, call [Apollo Organization Enrichment](/apis/apollo/company-enrich) with the company domain.
+- To get more detail on the employer, call [Apollo Organization Enrichment](company-enrich.md) with the company domain.
 
 ### Pricing
 

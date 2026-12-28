@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `data.nextCursor` from a response as `cursor` in the next request, with the same `query`, to get more results.
 - `startTimestamp` is in seconds, so multiply by 1000 for JavaScript dates.
 - Results can include past events. Check `isPast` to filter them out.
-- For more detail on one event, use [Facebook Event Details](/apis/facebook/event-details) with the event `id` or `url`.
+- For more detail on one event, use [Facebook Event Details](event-details.md) with the event `id` or `url`.
 
 ### Pricing
 

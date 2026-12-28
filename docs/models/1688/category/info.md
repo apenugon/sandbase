@@ -151,7 +151,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Leave `catId` out to get the root categories. The top-level `id`, `name` and `name_en` are then empty and `level` is `null`.
 - `id` values are strings, for example `"130823000"` and `"54"`. Pass them back unchanged as `catId`.
-- To list products in a category, call [1688 Category Products](/apis/1688/category/items) with a category ID from this response.
+- To list products in a category, call [1688 Category Products](items.md) with a category ID from this response.
 
 ### Pricing
 

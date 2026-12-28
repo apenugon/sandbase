@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The input `location` must be formatted as `longitude,latitude` using China's GCJ-02 coordinate system rather than standard WGS-84 coordinates.
-- Administrative codes such as `city_adcode` returned in the response can be directly passed into [amap/weather](/apis/amap/weather) or [amap/route-transit](/apis/amap/route-transit).
+- Administrative codes such as `city_adcode` returned in the response can be directly passed into [amap/weather](weather.md) or [amap/route-transit](route-transit.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

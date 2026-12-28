@@ -229,7 +229,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `userUrlToken` from the profile URL `zhihu.com/people/{userUrlToken}`. For example, `excited-vczh`.
 - Each page in the sample holds 20 items. The `paging.next` URL shows `limit=20&offset=20` for the next page, so send `offset` as 20, 40 and so on until `paging.is_end` is `true`.
 - `sortType` accepts `created` (default) or `voteups`.
-- To look up the author first, call [Zhihu User Info](/apis/zhihu/user-info).
+- To look up the author first, call [Zhihu User Info](user-info.md).
 
 ### Pricing
 

@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass exactly one identifier: `user_id`, `group_id`, `username`, or `url`.
 - Experiences are paginated; pass the string returned in `next_cursor` into the `cursor` parameter for the next page.
 - Page sizes can be configured via `limit` to 10, 25, or 50 items per request, defaulting to 10.
-- To look up detailed information on a single game found in the list, query [roblox/experience](/apis/roblox/experience).
+- To look up detailed information on a single game found in the list, query [roblox/experience](experience.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

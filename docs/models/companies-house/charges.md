@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `company_number` must be exactly eight alphanumeric characters; include standard letter prefixes and leading zeros (e.g., '00445790').
 - Pagination is controlled using the `page` parameter, with `pagination.end_reason` indicating when the list has reached the end.
-- To inspect full details or documentation for an individual charge ID, use [companies-house/charge](/apis/companies-house/charge), or look up broader corporate context via [companies-house/company](/apis/companies-house/company).
+- To inspect full details or documentation for an individual charge ID, use [companies-house/charge](charge.md), or look up broader corporate context via [companies-house/company](company.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

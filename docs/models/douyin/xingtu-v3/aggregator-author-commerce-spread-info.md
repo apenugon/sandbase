@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the creator's Xingtu author ID as `oAuthorId`. It is a numeric string such as `6870161898013196295`.
 - All numbers come back as strings. Convert them to integers before you compare or sort.
-- For more creator detail, call [Douyin Xingtu Spread Metrics](/apis/douyin/xingtu-v3/data-sp-author-spread-info) or [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- For more creator detail, call [Douyin Xingtu Spread Metrics](data-sp-author-spread-info.md) or [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

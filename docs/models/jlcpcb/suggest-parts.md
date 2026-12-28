@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - All suggestions[].query values are returned in lowercase regardless of the casing supplied in the keyword input.
 - The categories and manufacturers arrays return empty lists when the provided keyword matches part numbers rather than broader catalog taxonomies.
-- Use the resulting query values with [jlcpcb/search-parts](/apis/jlcpcb/search-parts) to retrieve full component inventory and parameter details.
+- Use the resulting query values with [jlcpcb/search-parts](search-parts.md) to retrieve full component inventory and parameter details.
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing

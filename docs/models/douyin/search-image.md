@@ -241,7 +241,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `searchId` out on the first call. For later pages, send the value from `business_config.next_page.search_id` along with the same `keyword`.
 - Keep requesting pages while `business_config.has_more` is `1`.
 - Fields such as `aweme_info.author` hold many more profile values than the ones listed here. Many of them are `null` or empty in image post results.
-- To get details for a single post, use the post ID from `data_id` with [Douyin Single Video Details](/apis/douyin/app-v3/one-video) or [Douyin Video Detail](/apis/douyin/app-v3/one-video-v3).
+- To get details for a single post, use the post ID from `data_id` with [Douyin Single Video Details](app-v3/one-video.md) or [Douyin Video Detail](app-v3/one-video-v3.md).
 
 ### Pricing
 

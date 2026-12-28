@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass a person slug, entity slug, or encoded person ID in the 'id' parameter; the response data will be empty if the person has no past guest appearances.
 - Use 'cursor' from previous responses alongside identical query parameters to paginate through result sets up to the specified 'limit'.
 - Setting 'include' to 'via' adds the specific previous show appearances that triggered each recommendation.
-- To review the historical appearances that power these recommendations, use [particle/people-guest-appearances](/apis/particle/people-guest-appearances) or check [particle/people-guest-shows](/apis/particle/people-guest-shows).
+- To review the historical appearances that power these recommendations, use [particle/people-guest-appearances](people-guest-appearances.md) or check [particle/people-guest-shows](people-guest-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

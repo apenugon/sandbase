@@ -158,7 +158,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the retrieved business_id to [georgia-sos/get-business](/apis/georgia-sos/get-business) or [georgia-sos/get-filing-history](/apis/georgia-sos/get-filing-history) for complete profile and document records.
+- Pass the retrieved business_id to [georgia-sos/get-business](get-business.md) or [georgia-sos/get-filing-history](get-filing-history.md) for complete profile and document records.
 - Results return up to 25 rows per page; total_records and total_pages are calculated on page 1 only and return null on page 2 and higher.
 - When no entities match the criteria, the endpoint returns an empty results array with total_records set to 0 instead of an error.
 - The startswith match mode performs a normalized word-level match rather than a strict character-level prefix check.

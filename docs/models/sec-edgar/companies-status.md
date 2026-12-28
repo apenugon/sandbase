@@ -151,7 +151,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - This endpoint takes an empty JSON object `{}` as its request body and returns a single status object.
-- The `publication_id` matches `content_hash` and can be passed to [sec-edgar/companies-list](/apis/sec-edgar/companies-list) to ensure data consistency during bulk pagination.
+- The `publication_id` matches `content_hash` and can be passed to [sec-edgar/companies-list](companies-list.md) to ensure data consistency during bulk pagination.
 - The `bulk_submissions` object provides header inspection only; it does not trigger a download of the target ZIP file.
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 

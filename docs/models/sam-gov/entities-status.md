@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Public SAM.gov entity extracts are generated on a monthly cadence; no daily public extract files exist.
 - Because the monthly archive (~149 MB) exceeds the runner's direct response cap, `hand_off` is set to true and callers must fetch the payload using `file_url`.
 - If no `file_name` parameter is provided, the endpoint automatically checks and returns the most recent monthly V2 archive.
-- For querying individual entity registrations via an API instead of bulk files, use [sam-gov/entities-get](/apis/sam-gov/entities-get) or [sam-gov/entities-search](/apis/sam-gov/entities-search).
+- For querying individual entity registrations via an API instead of bulk files, use [sam-gov/entities-get](entities-get.md) or [sam-gov/entities-search](entities-search.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

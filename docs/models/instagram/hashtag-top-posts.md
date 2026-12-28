@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `data.nextCursor` as `cursor` in the next request to get more posts.
 - Use the `hashtag` value without the #, for example `skincare`.
-- To see the newest posts instead of the top ones, call [Instagram Hashtag Recent Posts](/apis/instagram/hashtag-recent-posts).
-- For stats about the tag itself, call [Instagram Hashtag Analytics](/apis/instagram/hashtag-analytics).
+- To see the newest posts instead of the top ones, call [Instagram Hashtag Recent Posts](hashtag-recent-posts.md).
+- For stats about the tag itself, call [Instagram Hashtag Analytics](hashtag-analytics.md).
 
 ### Pricing
 

@@ -117,7 +117,7 @@ These points come from Google's launch post, model card and developer guide.
 - The "workhorse" model of an agent pipeline: execution steps, tool calls and intermediate reasoning, as Google's developer guide puts it.
 - Coding loops with many fast iterations, and multi-step workflows under supervision.
 - Requests that mix long documents, images, audio or video with text.
-- For new projects, start with [Gemini 3.6 Flash](/models/google/gemini-3.6-flash) or [Gemini 3.8 Flash](/models/google/gemini-3.8-flash), which Google now recommends.
+- For new projects, start with [Gemini 3.6 Flash](gemini-3.6-flash.md) or [Gemini 3.8 Flash](gemini-3.8-flash.md), which Google now recommends.
 
 ### Call it
 
@@ -196,9 +196,9 @@ Reasoning tokens are part of `completion_tokens` and are billed at the output pr
 
 ### Related models
 
-- [Gemini 3.6 Flash](/models/google/gemini-3.6-flash): the model Google now routes 3.5 Flash calls to.
-- [Gemini 3.8 Flash](/models/google/gemini-3.8-flash): Google's current Flash model.
-- [Gemini 3.5 Flash-Lite](/models/google/gemini-3.5-flash-lite): the lower-cost model of the same generation.
+- [Gemini 3.6 Flash](gemini-3.6-flash.md): the model Google now routes 3.5 Flash calls to.
+- [Gemini 3.8 Flash](gemini-3.8-flash.md): Google's current Flash model.
+- [Gemini 3.5 Flash-Lite](gemini-3.5-flash-lite.md): the lower-cost model of the same generation.
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3.5-flash.json`](../../../catalog/models/google/gemini-3.5-flash.json) · Store page: https://www.sandbase.ai/model/google/gemini-3.5-flash

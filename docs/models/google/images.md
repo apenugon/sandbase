@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` to set how many images come back. It accepts 1 to 100 and defaults to 20.
 - Use `timeframe` with `1h`, `1d`, `7d`, `1y`, or `all` to limit results to recent images.
 - Set `autocorrect` to `false` to search the exact query without spelling correction.
-- To search by an image instead of text, try [Google Lens](/apis/google/lens). For video results, use [Google Videos](/apis/google/videos).
+- To search by an image instead of text, try [Google Lens](lens.md). For video results, use [Google Videos](videos.md).
 
 ### Pricing
 

@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `asin` parameter must be a valid 10-character alphanumeric string matching pattern `^[A-Za-z0-9]{10}$`.
 - All prices and shipping promises are fixed to Berlin postcode 10115 and reflect regional delivery availability.
 - When no secondary merchants service the delivery area, `other_offers` returns an empty array and `other_offer_count` returns 0.
-- To retrieve core product details such as descriptions, ratings, and specifications, use [amazon-de/product](/apis/amazon-de/product).
+- To retrieve core product details such as descriptions, ratings, and specifications, use [amazon-de/product](product.md).
 - Data comes from Amazon Germany and is returned as the source publishes it.
 
 ### Pricing

@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `origin` parameter requires a two-letter ISO 3166-1 alpha-2 country code format.
 - Use the `scope` parameter to toggle between domestic and international destinations.
-- Returned `city_id` values can be used to query hotel listings directly via [agoda/search](/apis/agoda/search) without using [agoda/suggest](/apis/agoda/suggest).
+- Returned `city_id` values can be used to query hotel listings directly via [agoda/search](search.md) without using [agoda/suggest](suggest.md).
 - Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing

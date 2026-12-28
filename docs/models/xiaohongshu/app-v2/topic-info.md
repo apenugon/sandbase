@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `page_id` is a 24-character hex string, such as `5c1cc866febed9000184b7c1`. The deeplink in `data.inside_deeplink` also contains it.
 - Pass `note_id` only when you reach the topic from a note. It is optional.
-- To list the notes under a topic, call [Xiaohongshu (RED) Topic Feed](/apis/xiaohongshu/app-v2/topic-feed).
+- To list the notes under a topic, call [Xiaohongshu (RED) Topic Feed](topic-feed.md).
 - Counts such as `viewNum` are plain numbers. The `_text` fields are shortened display strings.
 
 ### Pricing
@@ -200,9 +200,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/topic-info.json`](../../../../catalog/models/xiaohongshu/app-v2/topic-info.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/topic-info

@@ -207,8 +207,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass one of `q`, `chart` or `apps_category`. `chart` cannot be combined with `q` or with any pagination token.
 - To get more apps from one result group, send its `section_page_token` with the same parameters. To open a full collection, send its `see_more_token` with the same parameters.
-- Use `product_id` from the results to call [Google Play Product Details](/apis/google-play/product), or [Google Play Reviews](/apis/google-play/reviews) for user reviews.
-- For games, use [Google Play Games Search](/apis/google-play/games).
+- Use `product_id` from the results to call [Google Play Product Details](product.md), or [Google Play Reviews](reviews.md) for user reviews.
+- For games, use [Google Play Games Search](games.md).
 
 ### Pricing
 

@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): the previous flagship at the same 2.4T scale, with more active parameters and a higher cost per task
-- [Qwen3.7 Plus](/models/alibaba/qwen3.7-plus): Model Studio's default for general and coding work when cost matters more than peak quality
-- [Qwen3.8 Omni Flash](/models/alibaba/qwen3.8-omni-flash): adds audio input for audio and video analysis
+- [Qwen3.8 Max](qwen3.8-max.md): the previous flagship at the same 2.4T scale, with more active parameters and a higher cost per task
+- [Qwen3.7 Plus](qwen3.7-plus.md): Model Studio's default for general and coding work when cost matters more than peak quality
+- [Qwen3.8 Omni Flash](qwen3.8-omni-flash.md): adds audio input for audio and video analysis
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen4-max.json`](../../../catalog/models/alibaba/qwen4-max.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen4-max

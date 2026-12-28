@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input `url` must be a canonical YouTube profile or channel URL (e.g., `https://www.youtube.com/@mkbhd`); short URLs are not supported.
 - Optional attributes like `gender` can be null depending on platform availability and detection.
-- For broader profile metadata or deeper audience metrics on the main channel, refer to [influencers-club/youtube-creator-enrich](/apis/influencers-club/youtube-creator-enrich).
+- For broader profile metadata or deeper audience metrics on the main channel, refer to [influencers-club/youtube-creator-enrich](youtube-creator-enrich.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

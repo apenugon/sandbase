@@ -148,8 +148,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the exact account name in `name`. The sample request uses `人民日报`.
 - Keep `biz` and `wxid` from the response to identify the account in later calls.
-- To read the account's posts next, try [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles) or [WeChat MP Account Historical Articles](/apis/wechat-mp/account-history-articles).
-- For a fuller account record, see [WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile).
+- To read the account's posts next, try [WeChat MP Account Articles](v2/account-articles.md) or [WeChat MP Account Historical Articles](account-history-articles.md).
+- For a fuller account record, see [WeChat MP Account Profile](v2/account-profile.md).
 
 ### Pricing
 

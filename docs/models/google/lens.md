@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `url` must point to a public image. Pages that need a login will not work.
 - The request takes only `url`. It has no pagination parameters.
-- To search by keyword instead of by image, use [Google Images](/apis/google/images).
+- To search by keyword instead of by image, use [Google Images](images.md).
 
 ### Pricing
 

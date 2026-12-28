@@ -134,7 +134,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The shortcode is the media ID in base 64; convert it with [Shortcode to Media ID](/apis/instagram/v1/shortcode-to-media-id).
+- The shortcode is the media ID in base 64; convert it with [Shortcode to Media ID](../v1/shortcode-to-media-id.md).
 - This only parses the link; it does not check that the post exists.
 
 ### Pricing
@@ -143,9 +143,9 @@ $0.002 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/extract-shortcode.json`](../../../../catalog/models/instagram/v3/extract-shortcode.json) · Store page: https://www.sandbase.ai/model/instagram/v3/extract-shortcode

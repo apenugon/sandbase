@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input `url` must be a canonical Twitch profile URL (e.g., `https://www.twitch.tv/ninja`); short links and redirects are unsupported.
 - Optional profile attributes like `gender` may return `null` if unpopulated or unavailable.
-- To analyze the channel's native Twitch streaming metrics directly, use [twitch-creator-enrich](/apis/influencers-club/twitch-creator-enrich), or query other networks via [creators-connected-socials](/apis/influencers-club/creators-connected-socials).
+- To analyze the channel's native Twitch streaming metrics directly, use [twitch-creator-enrich](twitch-creator-enrich.md), or query other networks via [creators-connected-socials](creators-connected-socials.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

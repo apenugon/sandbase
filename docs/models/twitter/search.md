@@ -219,8 +219,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - For the next page, pass the response `next_cursor` as `cursor` in the next request. The response also returns `prev_cursor`.
 - Keep `keyword` the same when you send a `cursor`.
-- To read one post in full, call [Twitter Post Detail](/apis/twitter/post-detail). To read replies, call [Twitter Post Comments](/apis/twitter/post-comments).
-- To search accounts only, see [X / Twitter User Search](/apis/twitter/search-users).
+- To read one post in full, call [Twitter Post Detail](post-detail.md). To read replies, call [Twitter Post Comments](post-comments.md).
+- To search accounts only, see [X / Twitter User Search](search-users.md).
 
 ### Pricing
 

@@ -121,7 +121,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - No parameters are required.
-- Sign the requests you make with [TikTok Generate X-Bogus](/apis/tiktok/web/generate-xbogus) using the same user agent.
+- Sign the requests you make with [TikTok Generate X-Bogus](generate-xbogus.md) using the same user agent.
 
 ### Pricing
 
@@ -129,9 +129,9 @@ $0.002 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/device-register.json`](../../../../catalog/models/tiktok/web/device-register.json) · Store page: https://www.sandbase.ai/model/tiktok/web/device-register

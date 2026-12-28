@@ -304,10 +304,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `room_id` and `anchor_id` from [TikTok Broadcast Room Information](/apis/tiktok/app-v3/live-room-info). They change the `owner_rank` data.
+- Get `room_id` and `anchor_id` from [TikTok Broadcast Room Information](live-room-info.md). They change the `owner_rank` data.
 - Use `gap_interval` -1 to get the ranking record instead of the current day.
 - `data.rank_view.countdown`, `midday_peak_time_stamp` and `next_period_time_stamp` are timing values for the board period. The timestamps look like Unix seconds.
-- To check whether a ranked creator is live now, call [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online).
+- To check whether a ranked creator is live now, call [TikTok LIVE Status](check-live-room-online.md).
 
 ### Pricing
 
@@ -315,9 +315,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
-- [TikTok Creator Search Insights Detail](/apis/tiktok/app-v3/creator-search-insights-detail): Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by age, gender and country.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Creator Search Insights](creator-search-insights.md): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
+- [TikTok Creator Search Insights Detail](creator-search-insights-detail.md): Get detailed statistics for a TikTok Creator Search Insights query: popularity over time and audience breakdown by age, gender and country.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/live-daily-rank.json`](../../../../catalog/models/tiktok/app-v3/live-daily-rank.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/live-daily-rank

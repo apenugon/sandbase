@@ -256,7 +256,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `tweet_id` is the numeric ID at the end of a tweet URL, such as `2107237881668313108`. Every reply's `conversation_id` equals this ID.
 - To page through replies, copy `cursor` from the response into the next request. Leave `cursor` out on the first call.
-- Use [Twitter Tweet Detail](/apis/twitter/web/tweet-detail) for the parent tweet alone, or [Twitter (X) Latest Tweet Comments](/apis/twitter/web/latest-post-comments) for a recent-replies view of the same tweet.
+- Use [Twitter Tweet Detail](tweet-detail.md) for the parent tweet alone, or [Twitter (X) Latest Tweet Comments](latest-post-comments.md) for a recent-replies view of the same tweet.
 
 ### Pricing
 
@@ -264,9 +264,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Latest Tweet Comments](/apis/twitter/web/latest-post-comments): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
-- [Twitter (X) Retweet User List](/apis/twitter/web/retweet-user-list): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
-- [Twitter (X) Search](/apis/twitter/web/search-timeline): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
+- [Twitter (X) Latest Tweet Comments](latest-post-comments.md): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
+- [Twitter (X) Retweet User List](retweet-user-list.md): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
+- [Twitter (X) Search](search-timeline.md): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
 
 ---
 Machine-readable: [`catalog/models/twitter/web/post-comments.json`](../../../../catalog/models/twitter/web/post-comments.json) · Store page: https://www.sandbase.ai/model/twitter/web/post-comments

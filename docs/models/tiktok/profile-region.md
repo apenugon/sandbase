@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `handle` without the leading @, for example `stoolpresidente`.
 - Check `found` before you read `data.region`.
-- For creator details beyond region, try [TikTok Creator Info and Milestones](/apis/tiktok/analytics/creator-info-and-milestones).
+- For creator details beyond region, try [TikTok Creator Info and Milestones](analytics/creator-info-and-milestones.md).
 
 ### Pricing
 

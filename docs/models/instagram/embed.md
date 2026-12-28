@@ -139,8 +139,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `handle` without the leading @, for example `nasa`.
-- The response is raw HTML, not structured JSON. For structured profile fields such as counts and bio, call [Instagram Profile](/apis/instagram/profile) or [Instagram Basic Profile](/apis/instagram/basic-profile).
-- To list an account's posts, use [Instagram User Posts (V1)](/apis/instagram/v1/user-posts).
+- The response is raw HTML, not structured JSON. For structured profile fields such as counts and bio, call [Instagram Profile](profile.md) or [Instagram Basic Profile](basic-profile.md).
+- To list an account's posts, use [Instagram User Posts (V1)](v1/user-posts.md).
 
 ### Pricing
 

@@ -195,9 +195,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): the standard tier of the same model, for lower latency
-- [DeepSeek V4.1 Flash (free)](/models/deepseek/deepseek-v4.1-flash:free): a free tier of V4.1 Flash, for trying the model
-- [DeepSeek V4 Pro 0813](/models/deepseek/deepseek-v4-pro-0813): DeepSeek's larger V4 model, text only, which DeepSeek still serves
+- [DeepSeek V4.1 Flash](deepseek-v4.1-flash.md): the standard tier of the same model, for lower latency
+- [DeepSeek V4.1 Flash (free)](deepseek-v4.1-flash~3Afree.md): a free tier of V4.1 Flash, for trying the model
+- [DeepSeek V4 Pro 0813](deepseek-v4-pro-0813.md): DeepSeek's larger V4 model, text only, which DeepSeek still serves
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v4.1-flash-economy.json`](../../../catalog/models/deepseek/deepseek-v4.1-flash-economy.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4.1-flash-economy

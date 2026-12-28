@@ -156,9 +156,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `series_id` is required. Use [FRED Search Series](/apis/fred/series-search) to find an ID if you do not have one.
+- `series_id` is required. Use [FRED Search Series](series-search.md) to find an ID if you do not have one.
 - Pass `realtime_start` and `realtime_end` as YYYY-MM-DD strings to set the real-time period.
-- Pass the returned `releases[].id` to [FRED Get Release](/apis/fred/release) for details, or to [FRED Get Release Series](/apis/fred/release-series) to list the other series in the release.
+- Pass the returned `releases[].id` to [FRED Get Release](release.md) for details, or to [FRED Get Release Series](release-series.md) to list the other series in the release.
 
 ### Pricing
 

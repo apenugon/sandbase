@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'id' parameter must be an episode slug or ID, not a show or podcast slug.
 - Requesting 'text' or 'srt' via the 'format' parameter returns a plain body rather than the JSON dialogue lines object structure.
-- For extracting a single segment or a brief snippet instead of the full episode transcript, use [particle/podcasts-segment-transcript](/apis/particle/podcasts-segment-transcript) or [particle/podcasts-transcript-preview](/apis/particle/podcasts-transcript-preview).
+- For extracting a single segment or a brief snippet instead of the full episode transcript, use particle/podcasts-segment-transcript or [particle/podcasts-transcript-preview](podcasts-transcript-preview.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

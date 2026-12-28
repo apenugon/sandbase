@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the full share link, such as `https://v.kuaishou.com/cNYP0Z`, in `share_text`.
 - The response has `result` set to `1` in the example call.
 - Video and cover URLs include a `pkey` or `tag` query value, so use the full URL as returned.
-- To read the comments of the post, call [Kuaishou Video Comments (App)](/apis/kuaishou/app/video-comment).
+- To read the comments of the post, call [Kuaishou Video Comments (App)](video-comment.md).
 
 ### Pricing
 
@@ -228,9 +228,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/one-video-by-url.json`](../../../../catalog/models/kuaishou/app/one-video-by-url.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/one-video-by-url

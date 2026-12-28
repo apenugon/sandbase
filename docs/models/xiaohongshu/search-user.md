@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `page` to get the next set of results. It starts at 1 and the sample request used the default.
 - Follower counts come as text such as `粉丝 4.2万`, so parse them if you need numbers.
-- User IDs in `users[].id` are 24-character hex strings. Use them with [Xiaohongshu (RED) User Information](/apis/xiaohongshu/app-v2/user-info) or [Xiaohongshu (RED) User Posted Notes](/apis/xiaohongshu/app-v2/user-posted-notes) for more detail.
+- User IDs in `users[].id` are 24-character hex strings. Use them with [Xiaohongshu (RED) User Information](app-v2/user-info.md) or [Xiaohongshu (RED) User Posted Notes](app-v2/user-posted-notes.md) for more detail.
 - The `filters` list describes filter options only. This API has no filter parameters.
 
 ### Pricing

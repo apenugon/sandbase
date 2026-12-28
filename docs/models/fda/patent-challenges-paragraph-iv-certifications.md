@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is managed using the `limit` and `skip` parameters, with `next_skip` indicating the offset for subsequent pages.
 - All date filter parameters (`submitted_from`, `submitted_to`, `patent_expires_from`, `patent_expires_to`) require the `YYYY-MM-DD` format.
-- To review comprehensive patent listings or approved generic market entries, consult the [fda/records-orange-book](/apis/fda/records-orange-book) and [fda/approvals-first-generics](/apis/fda/approvals-first-generics) endpoints.
+- To review comprehensive patent listings or approved generic market entries, consult the [fda/records-orange-book](records-orange-book.md) and [fda/approvals-first-generics](approvals-first-generics.md) endpoints.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

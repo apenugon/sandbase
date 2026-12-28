@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` and `offset` to page through results. Both are sent as strings, and `limit` defaults to `25` and `offset` to `0`.
 - Check `paging.is_end` to know when to stop paging.
 - Strip the `<em>` tags from `highlight.title` if you need the plain topic name.
-- To search content instead of topics, try [Zhihu Article Search](/apis/zhihu/web/article-search-v3) or [Zhihu Search Suggestions](/apis/zhihu/web/search-suggest).
+- To search content instead of topics, try [Zhihu Article Search](article-search-v3.md) or [Zhihu Search Suggestions](search-suggest.md).
 
 ### Pricing
 
@@ -209,9 +209,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/topic-search-v3.json`](../../../../catalog/models/zhihu/web/topic-search-v3.json) · Store page: https://www.sandbase.ai/model/zhihu/web/topic-search-v3

@@ -282,7 +282,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide either `handle` or `user_id`; supplying `user_id` yields faster response times.
 - Paginate through results by taking the `max_id` from a response and passing it as the `max_id` query parameter in the subsequent request.
 - Set `trim` to `true` to omit extended nested metadata and reduce the overall response payload size.
-- To fetch standard timeline images and carousel posts instead of short-form reels, use [scrapecreators/instagram-user-posts](/apis/scrapecreators/instagram-user-posts).
+- To fetch standard timeline images and carousel posts instead of short-form reels, use [scrapecreators/instagram-user-posts](instagram-user-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

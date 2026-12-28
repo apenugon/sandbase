@@ -239,9 +239,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `article_id` is the numeric string in the article ID field of the response, such as `669214677`.
-- `column.url_token` and `column.id` give the column's identifier. Use [Zhihu Column Articles](/apis/zhihu/web/column-articles) to list other articles in a column.
+- `column.url_token` and `column.id` give the column's identifier. Use [Zhihu Column Articles](column-articles.md) to list other articles in a column.
 - `created` and `column.created` are Unix timestamps in seconds.
-- `author.url_token` can be used to look up the writer with [Zhihu Web User Profile](/apis/zhihu/web/user-info).
+- `author.url_token` can be used to look up the writer with [Zhihu Web User Profile](user-info.md).
 
 ### Pricing
 
@@ -249,9 +249,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/column-article-detail.json`](../../../../catalog/models/zhihu/web/column-article-detail.json) · Store page: https://www.sandbase.ai/model/zhihu/web/column-article-detail

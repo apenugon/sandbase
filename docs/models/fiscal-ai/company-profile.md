@@ -264,7 +264,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the returned `companyFiscalIdentifier` to ensure stable cross-referencing in endpoints like [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) and [fiscal-ai/company-shares-outstanding](/apis/fiscal-ai/company-shares-outstanding).
+- Use the returned `companyFiscalIdentifier` to ensure stable cross-referencing in endpoints like [fiscal-ai/financials-income-statement](financials-income-statement.md) and [fiscal-ai/company-shares-outstanding](company-shares-outstanding.md).
 - When querying by `ticker`, provide the `exchange` parameter alongside it to disambiguate identical tickers across different exchanges.
 - Non-US and non-Canadian listings use ISO Market Identifier Codes (MIC) within `companyKey` and `exchange` instead of exchange acronyms.
 - Data comes from Fiscal.ai and is returned as the source publishes it.

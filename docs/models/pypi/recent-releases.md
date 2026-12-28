@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Project names are normalized according to PEP 503 rules before querying, treating periods, hyphens, underscores, and letter case interchangeably.
 - Results reflect a fixed-window feed containing at most 100 items for site-wide updates or 40 items for single-project and new-package feeds, with no pagination or historical lookback.
-- For full metadata on a discovered release or project, look up details via [pypi/release](/apis/pypi/release) or [pypi/project](/apis/pypi/project).
+- For full metadata on a discovered release or project, look up details via [pypi/release](release.md) or [pypi/project](project.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

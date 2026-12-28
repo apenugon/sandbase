@@ -398,7 +398,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Speech transcripts and spoken subtitles are not included in the response payload.
 - If a post is unavailable, pass the creator's two-letter country code via the region parameter (defaults to US).
 - Set the trim parameter to true to reduce the size of the returned response object.
-- To retrieve user-level uploads or comments associated with a video, see [scrapecreators/tiktok-user-videos](/apis/scrapecreators/tiktok-user-videos) and [scrapecreators/tiktok-video-comments](/apis/scrapecreators/tiktok-video-comments).
+- To retrieve user-level uploads or comments associated with a video, see [scrapecreators/tiktok-user-videos](tiktok-user-videos.md) and [scrapecreators/tiktok-video-comments](tiktok-video-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

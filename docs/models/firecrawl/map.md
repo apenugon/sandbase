@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` between `1` and `100000`. The request needs both `url` and `limit`.
 - Use `url` with the `https://` prefix, for example `https://docs.firecrawl.dev`.
-- To read the content of a discovered page, pass its `links[].url` to [Firecrawl Page Scraper](/apis/firecrawl/scrape). For many pages at once, use [Firecrawl Batch Scrape](/apis/firecrawl/batch/scrape).
+- To read the content of a discovered page, pass its `links[].url` to [Firecrawl Page Scraper](scrape.md). For many pages at once, use [Firecrawl Batch Scrape](batch/scrape.md).
 - Check for `links[].description` before using it, since it does not appear on every link.
 
 ### Pricing

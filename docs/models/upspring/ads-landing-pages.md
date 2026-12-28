@@ -199,8 +199,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination uses cursor-based navigation; pass `meta.next_cursor` as the `cursor` parameter while maintaining all original filter parameters to prevent request rejection.
-- Filter by specific category hierarchies using identifiers obtained from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
-- Fetch deep details for an individual landing page using its `page_id` via [upspring/ads-landing-page](/apis/upspring/ads-landing-page).
+- Filter by specific category hierarchies using identifiers obtained from [upspring/taxonomy-verticals](taxonomy-verticals.md).
+- Fetch deep details for an individual landing page using its `page_id` via [upspring/ads-landing-page](ads-landing-page.md).
 - Page sizes can range from 1 to 50 results per request, defaulting to 25.
 - Data comes from Upspring and is returned as the source publishes it.
 

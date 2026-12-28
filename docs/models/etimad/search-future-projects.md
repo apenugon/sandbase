@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is 1-based, and the server enforces an upper limit of 24 items per page via `page_size`.
 - The `agency_code` filter requires an exact 12-digit numeric string.
 - Pre-planned projects do not have standalone detail pages; the search result rows contain all available project metadata.
-- To track procurements after they have been formally published, refer to [etimad/search-tenders](/apis/etimad/search-tenders).
+- To track procurements after they have been formally published, refer to [etimad/search-tenders](search-tenders.md).
 - Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing

@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `userUrlToken` from the profile address `zhihu.com/people/{userUrlToken}`.
 - For the next page, send the `offset` parameter, starting at 0. The `paging.next` URL shows a page size of 20, so the next offset is 20.
 - Stop paging when `paging.is_end` is `true`.
-- For the author's profile, call [Zhihu User Info](/apis/zhihu/user-info).
+- For the author's profile, call [Zhihu User Info](user-info.md).
 
 ### Pricing
 

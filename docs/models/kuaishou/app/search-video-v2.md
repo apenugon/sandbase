@@ -281,8 +281,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Leave `pcursor` empty for the first page. Pass the `pcursor` value from the previous response to get the next page.
 - The response also contains interface data such as colors, feedback options and `kwai://` links. You can ignore these for most uses.
-- The response has no video ID field in the trimmed sample. To get full details for a video, use [Kuaishou Video Details by URL](/apis/kuaishou/app/one-video-by-url) with a video link.
-- To search other content types, use [Kuaishou User Search (V2)](/apis/kuaishou/app/search-user-v2) or [Kuaishou Livestream Search](/apis/kuaishou/app/search-live).
+- The response has no video ID field in the trimmed sample. To get full details for a video, use [Kuaishou Video Details by URL](one-video-by-url.md) with a video link.
+- To search other content types, use [Kuaishou User Search (V2)](search-user-v2.md) or [Kuaishou Livestream Search](search-live.md).
 
 ### Pricing
 
@@ -290,9 +290,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/search-video-v2.json`](../../../../catalog/models/kuaishou/app/search-video-v2.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/search-video-v2

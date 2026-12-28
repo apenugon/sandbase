@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses an opaque `cursor` string; pass the cursor token from the previous response alongside the original filter parameters to retrieve the next page.
 - The `sort` parameter defaults to `podcast_count` for catalog size ranking, but can be set to `name` for alphabetical ordering.
 - The `q` parameter accepts case-insensitive partial strings, with exact publisher name matches automatically sorted first.
-- Use the returned `slug` to retrieve detailed catalog data via [particle/podcasts-publisher-shows](/apis/particle/podcasts-publisher-shows) or profile details via [particle/podcasts-publisher](/apis/particle/podcasts-publisher).
+- Use the returned `slug` to retrieve detailed catalog data via [particle/podcasts-publisher-shows](podcasts-publisher-shows.md) or profile details via [particle/podcasts-publisher](podcasts-publisher.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

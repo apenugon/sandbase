@@ -237,7 +237,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `av_id` or `bv_id`. The BV ID looks like `BV18SCrBGE9E` and the AV ID is a number like `115568241811221`. The comments' `oid_str` matches the AV ID.
 - Set `sort_mode` to `3` for hot comments or `2` for time order. The response lists these values in `data.cursor.support_mode`.
 - For more pages, check `data.cursor.is_end`. The response gives `data.cursor.next` (`2` on the first page) and `data.cursor.pagination_reply.next_offset` (a string cursor). Use these to set `next_offset` for the next call.
-- To get details of the video itself, call [Bilibili App Single Video Details](/apis/bilibili/app/one-video). For a commenter's profile, call [Bilibili App User Info](/apis/bilibili/app/user-info).
+- To get details of the video itself, call [Bilibili App Single Video Details](one-video.md). For a commenter's profile, call [Bilibili App User Info](user-info.md).
 
 ### Pricing
 
@@ -245,9 +245,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns curated movies, TV shows and entertainment recommendations from the Bilibili app cinema tab.
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns curated movies, TV shows and entertainment recommendations from the Bilibili app cinema tab.
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/video-comments.json`](../../../../catalog/models/bilibili/app/video-comments.json) · Store page: https://www.sandbase.ai/model/bilibili/app/video-comments

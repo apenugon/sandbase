@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `page` to move through results. `page` starts at 1.
 - `pageSize` sets the requested items per page. The number of returned items may differ.
 - Set `sort` to `default` or `repurchase_rate`. The response echoes the value in `sort`.
-- Use `items[].factory_url` to open the factory card. Call [1688 Shop Info](/apis/1688/shop/info) for more shop details.
+- Use `items[].factory_url` to open the factory card. Call [1688 Shop Info](../shop/info.md) for more shop details.
 
 ### Pricing
 

@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the handle without the `@` sign, for example `nasa`.
-- To get only the numeric ID for a username, call [Instagram User ID Lookup](/apis/instagram/v3/user-id-by-username).
-- To list the account's content, call [Instagram User Posts (V3)](/apis/instagram/v3/user-posts) or [Instagram User Reels (V3)](/apis/instagram/v3/user-reels).
+- To get only the numeric ID for a username, call [Instagram User ID Lookup](user-id-by-username.md).
+- To list the account's content, call [Instagram User Posts (V3)](user-posts.md) or [Instagram User Reels (V3)](user-reels.md).
 
 ### Pricing
 
@@ -170,9 +170,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-profile.json`](../../../../catalog/models/instagram/v3/user-profile.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-profile

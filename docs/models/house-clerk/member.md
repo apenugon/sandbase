@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'bioguide_id' parameter accepts either an alphanumeric Bioguide ID (such as 'O000172') or a full Clerk profile URL.
 - This endpoint only returns records for current House members; former members are not available.
-- Use [house-clerk/members](/apis/house-clerk/members) to retrieve the complete roster or to look up unknown Bioguide IDs.
-- To review how this member voted on specific roll calls, query [house-clerk/member-votes](/apis/house-clerk/member-votes).
+- Use [house-clerk/members](members.md) to retrieve the complete roster or to look up unknown Bioguide IDs.
+- To review how this member voted on specific roll calls, query house-clerk/member-votes.
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

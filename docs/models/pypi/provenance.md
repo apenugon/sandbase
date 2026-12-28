@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Input project names are automatically normalized according to PEP 503 rules (case-insensitive, treating hyphens, periods, and underscores as identical).
-- Exact file names and release versions required for this endpoint can be queried using [pypi/files](/apis/pypi/files) or [pypi/release](/apis/pypi/release).
+- Exact file names and release versions required for this endpoint can be queried using [pypi/files](files.md) or [pypi/release](release.md).
 - If a distribution was uploaded without Trusted Publishing or signed attestations, the endpoint returns `has_provenance: false`.
 - Data comes from PyPI and is returned as the source publishes it.
 

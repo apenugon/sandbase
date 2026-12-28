@@ -158,7 +158,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Sending an empty or omitted text parameter returns current popular search terms for the specified country and language.
-- The search_text value from selected suggestions can be passed directly to [nike/search](/apis/nike/search) to query matching items.
+- The search_text value from selected suggestions can be passed directly to [nike/search](search.md) to query matching items.
 - Result quantity is controlled by the count parameter, which accepts integer values and defaults to 8.
 - Data comes from Nike and is returned as the source publishes it.
 

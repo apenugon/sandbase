@@ -89,7 +89,7 @@ This API returns the full list of languages associated with at least one Wikimed
 - Populate language selector menus in multi-language Wikipedia client applications.
 - Apply correct text direction rules (left-to-right or right-to-left) to user interface containers based on selected language.
 - Validate language code strings before dispatching queries to language-specific Wikipedia endpoints.
-- Map Wikimedia language identifiers to project names alongside [wikipedia/reference-projects](/apis/wikipedia/reference-projects).
+- Map Wikimedia language identifiers to project names alongside [wikipedia/reference-projects](reference-projects.md).
 
 ### Request
 
@@ -131,7 +131,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The endpoint accepts an empty request with no parameters or payload.
 - Results are not paginated; all supported languages are returned in a single array.
-- Language codes returned by this endpoint can be used with [wikipedia/reference-projects](/apis/wikipedia/reference-projects) to construct project domains and targets.
+- Language codes returned by this endpoint can be used with [wikipedia/reference-projects](reference-projects.md) to construct project domains and targets.
 - Data comes from Wikipedia and is returned as the source publishes it.
 
 ### Pricing

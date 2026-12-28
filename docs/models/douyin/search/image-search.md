@@ -273,7 +273,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, leave `cursor` at `0` and leave `search_id` and `backtrace` empty.
 - For the next page, copy `business_config.next_page.cursor` into `cursor` and `business_config.next_page.search_id` into `search_id`.
 - The `content_type` description says to fix it to `2` for images.
-- For image-text results from a different endpoint, try [Douyin Image-Text Search](/apis/douyin/search/image-search-v3).
+- For image-text results from a different endpoint, try [Douyin Image-Text Search](image-search-v3.md).
 
 ### Pricing
 
@@ -281,9 +281,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/image-search.json`](../../../../catalog/models/douyin/search/image-search.json) · Store page: https://www.sandbase.ai/model/douyin/search/image-search

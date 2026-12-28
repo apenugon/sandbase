@@ -101,7 +101,7 @@ This endpoint returns a list of published YouTube videos and posts for a given c
 - Tracking a YouTube creator's recent video uploads, descriptions, and titles.
 - Auditing video engagement performance across view, like, and comment counts.
 - Collecting thumbnail image assets across multiple resolutions for display in a content dashboard.
-- Ingesting historical YouTube video identifiers for deep-dive analysis using the [influencers-club/youtube-video-details](/apis/influencers-club/youtube-video-details) endpoint.
+- Ingesting historical YouTube video identifiers for deep-dive analysis using the [influencers-club/youtube-video-details](youtube-video-details.md) endpoint.
 
 ### Request
 
@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `url` field requires a canonical YouTube channel URL (such as `https://www.youtube.com/@mkbhd`); short URLs are not supported.
 - Pagination is handled manually by taking the string from `result.next_token` and passing it into the `pagination_token` parameter on subsequent calls when `result.more_available` is true.
 - Certain profile metadata fields such as `user.full_name` and `user.profile_pic_url` may return as null in the response.
-- For creator-level audience metrics and demographics, consult [influencers-club/youtube-creator-enrich](/apis/influencers-club/youtube-creator-enrich).
+- For creator-level audience metrics and demographics, consult [influencers-club/youtube-creator-enrich](youtube-creator-enrich.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

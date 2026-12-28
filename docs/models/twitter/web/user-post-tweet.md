@@ -252,7 +252,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `screen_name` or `rest_id`. If you send both, `rest_id` is used and `screen_name` is ignored.
 - To page, pass `next_cursor` from the last response as `cursor` in the next request.
 - Take `screen_name` from the profile link, for example `elonmusk` in `https://twitter.com/elonmusk`.
-- Call [Twitter Tweet Detail](/apis/twitter/web/tweet-detail) with a `tweet_id` for one post, or [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments) for its replies.
+- Call [Twitter Tweet Detail](tweet-detail.md) with a `tweet_id` for one post, or [Twitter (X) Tweet Comments](post-comments.md) for its replies.
 
 ### Pricing
 
@@ -260,9 +260,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Latest Tweet Comments](/apis/twitter/web/latest-post-comments): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
-- [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments): Returns comment threads and replies under a specified tweet.
-- [Twitter (X) Retweet User List](/apis/twitter/web/retweet-user-list): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
+- [Twitter (X) Latest Tweet Comments](latest-post-comments.md): Returns recent replies and comment timelines for a specific post using its tweet ID, with cursor support for multi-page results.
+- [Twitter (X) Tweet Comments](post-comments.md): Returns comment threads and replies under a specified tweet.
+- [Twitter (X) Retweet User List](retweet-user-list.md): Returns a list of users who reposted a specific post using its tweet ID, including follower counts, media counts, and user identifiers.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/user-post-tweet.json`](../../../../catalog/models/twitter/web/user-post-tweet.json) · Store page: https://www.sandbase.ai/model/twitter/web/user-post-tweet

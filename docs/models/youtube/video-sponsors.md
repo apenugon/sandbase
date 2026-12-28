@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the full video or Short link in `url`. The optional `language` parameter takes a 2-letter code such as `en` and sets the transcript language used for the lookup.
-- Channel IDs such as `UC3vQEjRhwgH2HAOBKwLjxNA` start with `UC`. Use `data.authorId` or the handle to look up the channel with [YouTube Channel](/apis/youtube/channel).
-- To read the video itself, call [YouTube Video Details](/apis/youtube/video-detail) or [YouTube Video Transcript](/apis/youtube/video-transcript).
+- Channel IDs such as `UC3vQEjRhwgH2HAOBKwLjxNA` start with `UC`. Use `data.authorId` or the handle to look up the channel with [YouTube Channel](channel.md).
+- To read the video itself, call [YouTube Video Details](video-detail.md) or [YouTube Video Transcript](video-transcript.md).
 
 ### Pricing
 

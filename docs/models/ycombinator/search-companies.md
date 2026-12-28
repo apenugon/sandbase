@@ -249,7 +249,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `page` (0-indexed) and `limit` to move through results. Compare `data.page` with `data.nbPages` to know when to stop.
 - `launched_at` is a Unix timestamp in seconds. `id` and `objectID` identify the company inside the directory.
 - Ignore the `_highlightResult` and `tags_highlighted` fields unless you need match highlighting for a `query`.
-- For full details on one company, call [Y Combinator Company](/apis/ycombinator/company) with its `slug`. For open roles, use [Y Combinator Search Jobs](/apis/ycombinator/search-jobs).
+- For full details on one company, call [Y Combinator Company](company.md) with its `slug`. For open roles, use [Y Combinator Search Jobs](search-jobs.md).
 
 ### Pricing
 

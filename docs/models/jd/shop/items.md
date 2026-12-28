@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `page` as a string to read later pages. Use `TotalPage` to know where to stop.
-- Item IDs are numeric strings such as `100431386728`. Pass them to [JD.com Product Details](/apis/jd/item/detail) for full product data.
-- Call [JD.com Product Comments](/apis/jd/item/comments) with an item ID to read reviews for a product.
+- Item IDs are numeric strings such as `100431386728`. Pass them to [JD.com Product Details](../item/detail.md) for full product data.
+- Call [JD.com Product Comments](../item/comments.md) with an item ID to read reviews for a product.
 
 ### Pricing
 

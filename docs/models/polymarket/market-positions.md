@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Get the condition ID from the `condition_id` field of a market. Without `user`, `condition` accepts exactly one ID.
 - Paginate by passing `pagination.next_cursor` back as `cursor` while `pagination.has_more` is `true`. Re-send `condition` and `title` on every page.
 - `status` defaults to `OPEN`. Use `sort_by` and `sort_direction` to change the order.
-- To see all markets for one wallet, call [Polymarket Wallet Positions](/apis/polymarket/positions). For a list of holders per outcome token, use [Polymarket Market Holders](/apis/polymarket/holders).
+- To see all markets for one wallet, call [Polymarket Wallet Positions](positions.md). For a list of holders per outcome token, use [Polymarket Market Holders](holders.md).
 
 ### Pricing
 

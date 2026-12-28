@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Years can be filtered using the single `year` parameter or bound by `since` and `until` using four-digit strings (YYYY); omitting all three returns the full historical series.
 - Geographic filters take an array of Eurostat codes like DE, FR, or US; omit the `geo` parameter to receive all available countries and regional aggregates.
-- This dataset tracks national-level indices only; for subnational municipal comparisons, see the [eurostat/city-price-parities](/apis/eurostat/city-price-parities) API.
+- This dataset tracks national-level indices only; for subnational municipal comparisons, see the [eurostat/city-price-parities](city-price-parities.md) API.
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

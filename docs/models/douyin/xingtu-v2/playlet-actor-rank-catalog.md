@@ -125,7 +125,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `catalog` value is a string, not an object. Run it through a JSON parser to walk the tree.
 - The tree nests several levels deep, and the keys at each level are the identifiers of the ranking options.
-- Call [Douyin Xingtu Playlet Actor Ranking List](/apis/douyin/xingtu-v2/playlet-actor-rank-list) next to fetch a leaderboard.
+- Call [Douyin Xingtu Playlet Actor Ranking List](playlet-actor-rank-list.md) next to fetch a leaderboard.
 
 ### Pricing
 
@@ -133,9 +133,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
-- [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
-- [Douyin Xingtu Author Business Card Info](/apis/douyin/xingtu-v2/author-business-card-info): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
+- [Douyin Xingtu Author Audience Distribution](author-audience-distribution.md): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
+- [Douyin Xingtu Author Base Info](author-base-info.md): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
+- [Douyin Xingtu Author Business Card Info](author-business-card-info.md): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/playlet-actor-rank-catalog.json`](../../../../catalog/models/douyin/xingtu-v2/playlet-actor-rank-catalog.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/playlet-actor-rank-catalog

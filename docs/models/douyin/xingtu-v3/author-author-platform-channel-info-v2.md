@@ -141,9 +141,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `oAuthorId` is the creator's Xingtu author ID, a numeric string such as `6870161898013196295`. Find it with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- `oAuthorId` is the creator's Xingtu author ID, a numeric string such as `6870161898013196295`. Find it with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT`, or `SHORT_DRAMA`. It defaults to `SHORT_VIDEO`.
-- For the creator's profile details, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- For the creator's profile details, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

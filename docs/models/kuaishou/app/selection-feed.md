@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is an empty object `{}`. The feed has no pagination parameters, so call the endpoint again to get new items.
 - Some fields, such as `bottomEntryInfo`, `danmakuInfo.danmakuCount` and `disclaimerMsgV2`, appear only on some items.
-- To get full details for a video from the feed, use [Kuaishou Video Details (V1)](/apis/kuaishou/app/one-video) or [Kuaishou Video Comments (App)](/apis/kuaishou/app/video-comment).
+- To get full details for a video from the feed, use [Kuaishou Video Details (V1)](one-video.md) or [Kuaishou Video Comments (App)](video-comment.md).
 
 ### Pricing
 
@@ -204,9 +204,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/selection-feed.json`](../../../../catalog/models/kuaishou/app/selection-feed.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/selection-feed

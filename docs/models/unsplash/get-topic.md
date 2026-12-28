@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `topic` parameter accepts either a short slug (such as `wallpapers`) or a full URL (`https://unsplash.com/t/wallpapers`).
 - This endpoint returns only the topic metadata and its single cover photo; it does not return the list or grid of photos within the topic.
-- To discover available topic slugs across Unsplash, use [unsplash/list-topics](/apis/unsplash/list-topics).
+- To discover available topic slugs across Unsplash, use [unsplash/list-topics](list-topics.md).
 - Data comes from Unsplash and is returned as the source publishes it.
 
 ### Pricing

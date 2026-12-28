@@ -183,10 +183,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the Facebook profile ID as `profileId`. For example, `4` is the profile at `https://www.facebook.com/zuck`. If you only have a profile URL, try [Facebook Profile ID](/apis/facebook/profile-id).
+- Use the Facebook profile ID as `profileId`. For example, `4` is the profile at `https://www.facebook.com/zuck`. If you only have a profile URL, try [Facebook Profile ID](profile-id.md).
 - For the next page, pass the returned `cursor` value as `cursor` with the same `profileId`.
 - Fields such as `video`, `image`, and `album_preview` are `null` when the post has no matching media. `images_count` is `null` when the post has no images.
-- To get all comments on a post, call [Facebook Post Comments](/apis/facebook/post-comments).
+- To get all comments on a post, call [Facebook Post Comments](post-comments.md).
 
 ### Pricing
 

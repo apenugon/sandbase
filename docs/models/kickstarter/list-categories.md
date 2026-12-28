@@ -181,8 +181,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The endpoint takes no parameters and returns the full category tree in a single response without pagination.
-- Category IDs and subcategory IDs obtained here can be passed directly to [kickstarter/search-projects](/apis/kickstarter/search-projects) to filter results.
-- Tag slugs under open_calls, spotlights, and on_our_radar can be used with the tag filter in [kickstarter/search-projects](/apis/kickstarter/search-projects).
+- Category IDs and subcategory IDs obtained here can be passed directly to [kickstarter/search-projects](search-projects.md) to filter results.
+- Tag slugs under open_calls, spotlights, and on_our_radar can be used with the tag filter in [kickstarter/search-projects](search-projects.md).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Paginate through results by passing the returned `next_offset` value as the `offset` parameter in subsequent requests.
-- Use the `uid` from the results to retrieve full profile data with [makerworld/get-maker](/apis/makerworld/get-maker).
+- Use the `uid` from the results to retrieve full profile data with [makerworld/get-maker](get-maker.md).
 - Results return an empty `results` array when no creators match the provided `keyword`.
 - Data comes from MakerWorld and is returned as the source publishes it.
 

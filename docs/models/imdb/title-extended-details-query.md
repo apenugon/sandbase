@@ -216,8 +216,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The same person can appear more than once in `title.credits.edges[]` when they hold several roles. In the sample, Frank Darabont is listed as both director and writer.
 - `title.episodes` and `title.series` are `null` for a movie.
-- For a lighter lookup, call [IMDb Base Info](/apis/imdb/title-base-query). For the full cast and crew, call [IMDb Top Cast and Crew](/apis/imdb/title-top-cast-and-crew).
-- For the story text, call [IMDb Plot Summary](/apis/imdb/title-plot-query).
+- For a lighter lookup, call [IMDb Base Info](title-base-query.md). For the full cast and crew, call [IMDb Top Cast and Crew](title-top-cast-and-crew.md).
+- For the story text, call [IMDb Plot Summary](title-plot-query.md).
 
 ### Pricing
 

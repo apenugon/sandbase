@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The reportDate marks the end of the calendar quarter, while filingDate reflects the regulatory submission up to 45 days later.
 - Queries default to the latest reported quarter; specify both year and quarter to view a historical period.
 - Pagination is 1-indexed via pageNumber, with pageSize supporting up to 250 rows per request.
-- To view all companies held by a single institution rather than all holders of a stock, use [fiscal-ai/ownership-holder-holdings](/apis/fiscal-ai/ownership-holder-holdings).
+- To view all companies held by a single institution rather than all holders of a stock, use fiscal-ai/ownership-holder-holdings.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -98,7 +98,7 @@ This API retrieves reference code tables from UN Comtrade, covering entities suc
 
 ### Use cases
 
-- Look up standard UN country codes (such as mapping China to 156) before querying [Trade Data](/apis/un-comtrade/trade-data).
+- Look up standard UN country codes (such as mapping China to 156) before querying [Trade Data](trade-data.md).
 - Search for specific commodity keywords to find corresponding 6-digit Harmonized System (HS) classification codes.
 - Retrieve the full list of valid trade flow and regime codes used in trade reporting.
 - Validate custom or mode-of-transport reference codes against official UN standards.
@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Table names are case-sensitive and must match standard table identifiers such as `Reporters`, `partnerAreas`, or `HS`.
 - The optional `query` parameter performs a case-insensitive substring search across the `id` and `text` fields.
-- Use the identifiers obtained from these tables to supply valid parameters to [Trade Data](/apis/un-comtrade/trade-data) and [Tariffline Data](/apis/un-comtrade/tariffline-data).
+- Use the identifiers obtained from these tables to supply valid parameters to [Trade Data](trade-data.md) and [Tariffline Data](tariffline-data.md).
 - Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing

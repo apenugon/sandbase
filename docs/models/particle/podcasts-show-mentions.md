@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Show `id` accepts a Particle slug, Particle ID, or Apple collection ID, but slugs must be retrieved from API responses rather than manually constructed to avoid 404 errors.
 - Results support cursor-based pagination; supply `cursor` on subsequent calls alongside the original query parameters.
 - Publishing dates can be restricted using ISO 8601 formatted strings in `published_after` and `published_before`.
-- To extract exact dialogue lines and transcript quotes across multiple shows, use [particle/podcasts-mentions](/apis/particle/podcasts-mentions) instead.
+- To extract exact dialogue lines and transcript quotes across multiple shows, use [particle/podcasts-mentions](podcasts-mentions.md) instead.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

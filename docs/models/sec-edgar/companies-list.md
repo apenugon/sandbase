@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To look up a single company profile without paginating the entire list, use [sec-edgar/companies-get](/apis/sec-edgar/companies-get).
+- To look up a single company profile without paginating the entire list, use [sec-edgar/companies-get](companies-get.md).
 - Pagination is controlled using `continuation`; passing a cursor after the underlying dataset updates returns an `invalid_input` error with issue code `publication_changed`.
 - The `cik_from` parameter allows starting at or after a specific CIK value, but it is ignored when a `continuation` cursor is provided.
 - Data comes from SEC EDGAR and is returned as the source publishes it.

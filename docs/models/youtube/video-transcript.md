@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `url` or `id`. A Short uses the same ID as any other video, and `youtube.com/shorts/...`, `youtu.be`, live, and embed URLs all work for `url`.
 - The `id` is the value after `v=` in a standard watch URL, for example `dQw4w9WgXcQ`.
 - Use `data.transcript` for the whole text and `data.segments` when you need timing.
-- To get video metadata such as title and stats, call [YouTube Video Details](/apis/youtube/video-detail).
+- To get video metadata such as title and stats, call [YouTube Video Details](video-detail.md).
 
 ### Pricing
 

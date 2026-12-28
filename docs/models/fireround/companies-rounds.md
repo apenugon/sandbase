@@ -221,7 +221,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identify companies using either an exact domain (e.g., `supabase.com`) or the company's common name; when no name matches, `did_you_mean` returns up to three suggested candidates.
 - Coverage focuses on rounds announced from 2026 onward, with earlier rounds tracked only for select companies; full historical archives are not provided.
 - Pagination is handled via cursor tokens; set `limit` between 1 and 50 (default is 20) and pass `next_cursor` into subsequent requests.
-- For high-level summaries including aggregate raised capital rather than per-round evidence, use [fireround/companies-profile](/apis/fireround/companies-profile).
+- For high-level summaries including aggregate raised capital rather than per-round evidence, use [fireround/companies-profile](companies-profile.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

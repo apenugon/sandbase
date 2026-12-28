@@ -163,9 +163,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `organization_id` from [Apollo Organization Search](/apis/apollo/company-search). Use the `organization_id` value of the company you want.
+- Get `organization_id` from [Apollo Organization Search](company-search.md). Use the `organization_id` value of the company you want.
 - Use `page` and `per_page` to move through results. Check `pagination.total_pages` to know when to stop.
-- Use [Apollo Organization Enrichment](/apis/apollo/company-enrich) to get company details to go with the postings.
+- Use [Apollo Organization Enrichment](company-enrich.md) to get company details to go with the postings.
 
 ### Pricing
 

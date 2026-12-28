@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the keyword in `search_word`. Chinese keywords such as `面膜` are used in the example.
 - Read the result from `outputs[0].data`. A successful call has `code` set to `0` and `success` set to `true`.
-- For related terms, call [Xiaohongshu PGY related keywords](/apis/xiaohongshu/pgy/keyword-related). For a day-by-day trend, call [Xiaohongshu PGY keyword daily trend](/apis/xiaohongshu/pgy/keyword-daily).
+- For related terms, call [Xiaohongshu PGY related keywords](keyword-related.md). For a day-by-day trend, call [Xiaohongshu PGY keyword daily trend](keyword-daily.md).
 
 ### Pricing
 

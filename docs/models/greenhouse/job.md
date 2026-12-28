@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require either a direct job posting `url` or both `board_token` and `job_id`; providing both sets of parameters is not necessary.
 - Salary limits in `pay_ranges` are represented as integer cents rather than base currency units (for example, 27200000 equals 272,000 USD).
-- To find valid job IDs across an entire company board, use [greenhouse/jobs](/apis/greenhouse/jobs) or [greenhouse/search](/apis/greenhouse/search).
+- To find valid job IDs across an entire company board, use [greenhouse/jobs](jobs.md) or [greenhouse/search](search.md).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

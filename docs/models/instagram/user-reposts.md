@@ -165,10 +165,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `userId` from [Instagram Profile](/apis/instagram/profile). The `userId` is a numeric string such as `787132`.
+- Get `userId` from [Instagram Profile](profile.md). The `userId` is a numeric string such as `787132`.
 - To get the next page, pass `data.nextCursor` as `cursor` in the next request with the same `userId`.
 - Some fields appear only on some posts. For example, `carouselCount` appears on carousels, and `audioId` and `soundTitle` appear on videos with audio.
-- An older variant is also listed as [Instagram User Reposts](/apis/instagram/v1/user-reposts).
+- An older variant is also listed as [Instagram User Reposts](v1/user-reposts.md).
 
 ### Pricing
 

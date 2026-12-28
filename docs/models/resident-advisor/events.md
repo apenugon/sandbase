@@ -248,10 +248,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Obtain required area IDs using [resident-advisor/areas](/apis/resident-advisor/areas) before querying events.
+- Obtain required area IDs using [resident-advisor/areas](areas.md) before querying events.
 - Dates must be formatted as YYYY-MM-DD; `date_to` defaults to 7 days after `date_from` and cannot exceed a span of 366 days.
 - Pagination is 1-based using `page` and `page_size`, with the subsequent page index indicated by `next_page`.
-- For complete ticket breakdowns and tier pricing, pass `events[].id` to [resident-advisor/event](/apis/resident-advisor/event).
+- For complete ticket breakdowns and tier pricing, pass `events[].id` to [resident-advisor/event](event.md).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

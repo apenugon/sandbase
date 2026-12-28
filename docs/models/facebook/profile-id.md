@@ -136,7 +136,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send only the path part of the profile URL in `url`, such as `zuck`. Do not include the scheme or host.
-- To get profile details next, call [Facebook Profile](/apis/facebook/profile). To list posts, call [Facebook Get Profile Posts](/apis/facebook/profile-posts).
+- To get profile details next, call [Facebook Profile](profile.md). To list posts, call [Facebook Get Profile Posts](profile-posts.md).
 
 ### Pricing
 

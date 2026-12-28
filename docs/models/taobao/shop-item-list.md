@@ -263,7 +263,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `page` with the value of `nextNo` to get the next page. Compare `totalCount` with `pageSize` to see how many pages exist.
 - `sort` accepts `sales-des` (default), `new-des`, `credit-des`, `price-asc` and `price-des`.
-- Each item in `itemList` in this sample does not include a product ID or title. Use [Taobao Product Search](/apis/taobao/search/items) to find a product, then [Taobao Product Details](/apis/taobao/item/detail) for more on it.
+- Each item in `itemList` in this sample does not include a product ID or title. Use [Taobao Product Search](search/items.md) to find a product, then [Taobao Product Details](item/detail.md) for more on it.
 - The `httpData` blocks other than `itemListModuleResponse` and `shopListModuleResponse` hold page metadata, such as breadcrumbs, banners and A/B test flags.
 
 ### Pricing

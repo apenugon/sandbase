@@ -169,8 +169,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - When providing a name, match the full official Korean title; spaces are ignored, but partial keyword matching is not supported.
 - Set the type parameter to administrative_rule or local_ordinance if querying non-national laws by name; defaults to national_law.
-- To find matching laws by keyword before requesting version history, call [korea-law/search](/apis/korea-law/search).
-- To retrieve the actual article text for any version listed in the response, pass its version identifier to [korea-law/law](/apis/korea-law/law).
+- To find matching laws by keyword before requesting version history, call [korea-law/search](search.md).
+- To retrieve the actual article text for any version listed in the response, pass its version identifier to [korea-law/law](law.md).
 - Data comes from Korean Law and is returned as the source publishes it.
 
 ### Pricing

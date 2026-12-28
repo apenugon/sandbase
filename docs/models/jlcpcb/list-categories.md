@@ -92,7 +92,7 @@ Returns the JLCPCB parts library taxonomy, providing category names, IDs, part c
 
 ### Use cases
 
-- Retrieve valid category names and IDs to populate search filters in [jlcpcb/search-parts](/apis/jlcpcb/search-parts).
+- Retrieve valid category names and IDs to populate search filters in [jlcpcb/search-parts](search-parts.md).
 - Display a navigation tree or dropdown menu for electronic component types.
 - Monitor component inventory counts across top-level component families.
 - Generate direct URLs to JLCPCB parts catalog browse pages.
@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - To expand a specific branch, pass the numeric ID in the `category_id` parameter; omitting it returns only top-level categories.
-- The returned category names and IDs can be used to set the category filter parameters in [jlcpcb/search-parts](/apis/jlcpcb/search-parts).
+- The returned category names and IDs can be used to set the category filter parameters in [jlcpcb/search-parts](search-parts.md).
 - This endpoint does not use pagination; all matching categories for the request level are returned in a single array.
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 

@@ -183,8 +183,8 @@ Example response published by the data provider, trimmed: lists keep their first
 
 ### Notes
 
-- The request body requires a single numeric parameter, `artist_id`, which can be located using [discogs/search](/apis/discogs/search).
-- To retrieve the discography or catalog tracks for an artist, use [discogs/artist-releases](/apis/discogs/artist-releases).
+- The request body requires a single numeric parameter, `artist_id`, which can be located using [discogs/search](search.md).
+- To retrieve the discography or catalog tracks for an artist, use [discogs/artist-releases](artist-releases.md).
 - If the upstream data provider blocks or restricts access, the API returns an error block with a corresponding status code and charges zero credits.
 - Data comes from Discogs and is returned as the source publishes it.
 

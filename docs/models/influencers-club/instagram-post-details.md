@@ -381,7 +381,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `url` parameter requires a full canonical Instagram post or Reel link (such as `https://www.instagram.com/p/DgqSvVqn29N/`); shortened URLs are not supported.
 - Set `content_type` to `data` (default), `comments`, `transcript`, or `audio` to change the returned data structure.
 - Pagination is explicit using `pagination_token`; results return empty when no data is found or tokens expire.
-- To discover post URLs from a specific profile before requesting details, query [influencers-club/instagram-creator-posts](/apis/influencers-club/instagram-creator-posts).
+- To discover post URLs from a specific profile before requesting details, query [influencers-club/instagram-creator-posts](instagram-creator-posts.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

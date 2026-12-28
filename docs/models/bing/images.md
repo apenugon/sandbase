@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The only input is `q`, the keyword to search for. Pass it as plain text.
 - The result list is in `images_results`. The response shown has no pagination field.
-- To search video results for the same keyword, call [Bing Videos Search](/apis/bing/videos).
-- To get a written answer for a question instead of images, call [Bing Copilot Answer](/apis/bing/copilot).
+- To search video results for the same keyword, call [Bing Videos Search](videos.md).
+- To get a written answer for a question instead of images, call [Bing Copilot Answer](copilot.md).
 
 ### Pricing
 

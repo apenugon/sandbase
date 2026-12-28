@@ -96,7 +96,7 @@ The ZipRecruiter Job API retrieves complete details for a single job posting usi
 
 ### Use cases
 
-- Retrieve complete job descriptions and application links for postings discovered via [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
+- Retrieve complete job descriptions and application links for postings discovered via [ziprecruiter/search-jobs](search-jobs.md).
 - Extract structured employer metadata and compensation ranges from individual job listings.
 - Monitor listing status to verify if a specific job remains active or has expired.
 - Standardize job classifications across listings using provided O*NET occupational taxonomy codes.
@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input url must match the standard ZipRecruiter job path structure containing a valid 16-character hexadecimal jid query parameter.
 - This endpoint processes a single listing per request and does not use pagination.
-- URLs can be sourced directly from discovery endpoints like [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/company-jobs](/apis/ziprecruiter/company-jobs).
+- URLs can be sourced directly from discovery endpoints like [ziprecruiter/search-jobs](search-jobs.md) or [ziprecruiter/company-jobs](company-jobs.md).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

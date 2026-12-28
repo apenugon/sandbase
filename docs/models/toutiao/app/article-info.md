@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `group_id` from the Toutiao post link. It is the long number after `/group/` or `/article/`, for example `7450114952884503059`.
 - `data.itemCell` and `data.h5_extra.itemCell` contain the same article data, and `data.user_info` and `data.media_info` contain the same account data.
-- To read comments on the article, call [Toutiao Post Comments](/apis/toutiao/app/comments). For the publisher's profile, use [Toutiao User Profile](/apis/toutiao/app/user-info).
+- To read comments on the article, call [Toutiao Post Comments](comments.md). For the publisher's profile, use [Toutiao User Profile](user-info.md).
 
 ### Pricing
 
@@ -168,9 +168,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Toutiao Post Comments](/apis/toutiao/app/comments): Returns user comments and interaction metrics for a specific Toutiao post.
-- [Toutiao Profile User ID](/apis/toutiao/app/user-id): Resolves a Toutiao user profile URL into numeric and secure user identifiers.
-- [Toutiao User Profile](/apis/toutiao/app/user-info): Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and content tabs.
+- [Toutiao Post Comments](comments.md): Returns user comments and interaction metrics for a specific Toutiao post.
+- [Toutiao Profile User ID](user-id.md): Resolves a Toutiao user profile URL into numeric and secure user identifiers.
+- [Toutiao User Profile](user-info.md): Get a Toutiao (Jinri Toutiao) user profile by user ID: name, bio, avatar, follower, following and like counts, and content tabs.
 
 ---
 Machine-readable: [`catalog/models/toutiao/app/article-info.json`](../../../../catalog/models/toutiao/app/article-info.json) · Store page: https://www.sandbase.ai/model/toutiao/app/article-info

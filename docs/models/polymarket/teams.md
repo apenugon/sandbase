@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` and `offset` to page through results. `limit` is the page size and `offset` is the number of teams to skip.
 - Use `order` with a comma-separated list of field names, and set `ascending` to control the sort direction.
 - `abbreviation`, `league` and `name` each take an array of strings, so you can filter on several values in one call.
-- To see which leagues exist, call [Polymarket Get sports metadata information](/apis/polymarket/sports).
+- To see which leagues exist, call [Polymarket Get sports metadata information](sports.md).
 
 ### Pricing
 

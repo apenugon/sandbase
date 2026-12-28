@@ -208,8 +208,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the location IDs in `ids` as an array. The IDs look like `loc4DFZ5OEXSZVDUAEEDV6PMTFK6YDFANIHQIRRVKLA=` and are valid only for 8 hours.
-- Get location IDs from [Brave Place Search](/apis/brave/local-place-search) or [Brave Web Search](/apis/brave/web), then pass them here.
-- For a text description of the same places, call [Brave POI Descriptions](/apis/brave/local-descriptions) with the same IDs.
+- Get location IDs from [Brave Place Search](local-place-search.md) or [Brave Web Search](web.md), then pass them here.
+- For a text description of the same places, call [Brave POI Descriptions](local-descriptions.md) with the same IDs.
 - `search_lang`, `ui_lang` and `units` are optional. `units` accepts `metric` or `imperial`.
 
 ### Pricing

@@ -165,9 +165,9 @@ $0.002 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Instagram Reels Search](/apis/instagram/v2/search-reels): Search Instagram Reels by keyword: reel IDs, captions, creators, play, like and comment counts, with pagination.
-- [Get comment replies](/apis/instagram/v2/comment-replies): Get list of replies to a comment Need to get comment ID from fetch_post_comments first Support pagination.
-- [General search](/apis/instagram/v2/general-search): Perform general search on Instagram by keyword Support pagination.
+- [Instagram Reels Search](search-reels.md): Search Instagram Reels by keyword: reel IDs, captions, creators, play, like and comment counts, with pagination.
+- [Get comment replies](comment-replies.md): Get list of replies to a comment Need to get comment ID from fetch_post_comments first Support pagination.
+- [General search](general-search.md): Perform general search on Instagram by keyword Support pagination.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/user-info.json`](../../../../catalog/models/instagram/v2/user-info.json) · Store page: https://www.sandbase.ai/model/instagram/v2/user-info

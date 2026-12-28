@@ -158,7 +158,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `next_cursor` from the response as `cursor` in the next request to get the next page.
 - The `screen_name` is the handle without the `@` sign, for example `NASA`.
-- Use [Twitter (X) User Profile](/apis/twitter/web/user-profile) to get full details for an affiliated account.
+- Use [Twitter (X) User Profile](user-profile.md) to get full details for an affiliated account.
 
 ### Pricing
 

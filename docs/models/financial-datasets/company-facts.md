@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass either `ticker` or `cik`. Both are optional in the schema, so send at least one.
 - The `cik` value is returned as a 10-digit string with leading zeros, such as `0000320193`.
-- Call [Financial Datasets Get Company SEC Filings](/apis/financial-datasets/filings) to list the company's filings, or [Financial Datasets Get Financial Statements](/apis/financial-datasets/financials) for its financials.
+- Call [Financial Datasets Get Company SEC Filings](filings.md) to list the company's filings, or [Financial Datasets Get Financial Statements](financials.md) for its financials.
 
 ### Pricing
 

@@ -320,9 +320,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `userId` from a profile lookup such as [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id).
+- Get `userId` from a profile lookup such as [Kuaishou User ID Lookup](web/get-user-id.md).
 - For the next page, send the cursor value from the response as `pcursor` with the same `userId`.
-- Pass `photo_id` to [Kuaishou Video Details (V1)](/apis/kuaishou/app/one-video) for full details of one post.
+- Pass `photo_id` to [Kuaishou Video Details (V1)](app/one-video.md) for full details of one post.
 - Image posts in the list carry `ext_params.single` data with image paths instead of a video file.
 
 ### Pricing

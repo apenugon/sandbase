@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results can be sorted by relevance, downloads, newest, oldest, recently_added, or title, defaulting to downloads.
 - Pass a `continuation` token from a previous response to paginate through large result sets.
-- You can pass the returned `identifier` into the collection filter of [internet-archive/search-audio](/apis/internet-archive/search-audio) to search for specific recordings inside that collection.
+- You can pass the returned `identifier` into the collection filter of [internet-archive/search-audio](search-audio.md) to search for specific recordings inside that collection.
 - Data comes from Internet Archive and is returned as the source publishes it.
 
 ### Pricing

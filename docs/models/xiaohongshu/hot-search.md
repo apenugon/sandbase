@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `pageNum` to move through pages. The sample shows `pageSize` of `10` and `total` of `100`.
 - `pageInfoDto.totalPage` returned `0` in the sample, so work out the page count from `total` and `pageSize`.
 - Pass `noteContentCategory` as one `#`-joined path, such as `内容类目#美妆#整体妆容`. Only one path is accepted.
-- Take `noteId` to [Xiaohongshu Note Details](/apis/xiaohongshu/note-detail) or [Xiaohongshu Note Comments](/apis/xiaohongshu/note-comment) for more data on a note.
+- Take `noteId` to [Xiaohongshu Note Details](note-detail.md) or [Xiaohongshu Note Comments](note-comment.md) for more data on a note.
 
 ### Pricing
 

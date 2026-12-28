@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Omit the limit parameter to return all supported countries in a single request.
 - Pagination uses an opaque cursor string; repeat the original query filters when passing a cursor to fetch the next page.
-- The country code values obtained here can be passed into [particle/rankings-charts](/apis/particle/rankings-charts) to query country-specific chart rankings.
+- The country code values obtained here can be passed into [particle/rankings-charts](rankings-charts.md) to query country-specific chart rankings.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

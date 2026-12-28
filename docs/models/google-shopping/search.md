@@ -260,7 +260,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `q` is the only required parameter. Use `min_price`, `max_price`, `on_sale`, `free_shipping` and `sort_by` (`1` low to high, `2` high to low) to narrow the results.
 - Pagination does not work. The `start` parameter is ignored and each request returns the first page of results.
-- Take `page_token` from a result and call [Google Shopping Product Details](/apis/google-shopping/product) to get more information about one product.
+- Take `page_token` from a result and call [Google Shopping Product Details](product.md) to get more information about one product.
 - Some items have no `rating`, `reviews` or `product_id`, mostly those in `categorized_shopping_results`, so check for missing keys.
 
 ### Pricing

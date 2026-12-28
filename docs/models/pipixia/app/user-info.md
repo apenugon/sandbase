@@ -194,10 +194,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Send `user_id` as a string. Take it from the user's Pipixia share link. If you only have a short link, try [Pipixia Short URL Conversion](/apis/pipixia/app/short-url) first.
+- Send `user_id` as a string. Take it from the user's Pipixia share link. If you only have a short link, try [Pipixia Short URL Conversion](short-url.md) first.
 - Many fields can be `null` or empty, such as `authentication`, `birthday` and `background`. Handle these cases in your code.
 - Avatar URLs carry an `x-expires` query value and a signature. Save the image soon after you fetch it.
-- To see what the user posted, call [Pipixia User Post List](/apis/pipixia/app/user-post-list). For their audience, call [Pipixia User Follower List](/apis/pipixia/app/user-follower-list).
+- To see what the user posted, call [Pipixia User Post List](user-post-list.md). For their audience, call [Pipixia User Follower List](user-follower-list.md).
 
 ### Pricing
 
@@ -205,9 +205,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/user-info.json`](../../../../catalog/models/pipixia/app/user-info.json) · Store page: https://www.sandbase.ai/model/pipixia/app/user-info

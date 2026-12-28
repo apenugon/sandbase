@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `trg_lang` defaults to `zh-Hans`. Pass a different language code to change the target language.
 - Both parameters are optional. If you send nothing, the API translates its default sample text to `zh-Hans`.
 - Read the translation from `translated_content_list[0].translated_content`.
-- To get text to translate, fetch captions or comments first, for example with [TikTok Video Details](/apis/tiktok/app-v3/one-video) or [TikTok Video Comments (App V3)](/apis/tiktok/app-v3/video-comments).
+- To get text to translate, fetch captions or comments first, for example with [TikTok Video Details](one-video.md) or [TikTok Video Comments (App V3)](video-comments.md).
 
 ### Pricing
 
@@ -164,9 +164,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Creator Search Insights](/apis/tiktok/app-v3/creator-search-insights): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Creator Search Insights](creator-search-insights.md): Get TikTok Creator Search Insights: trending search queries with popularity scores, trend history and video counts, including content-gap topics, by category a…
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/content-translate.json`](../../../../catalog/models/tiktok/app-v3/content-translate.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/content-translate

@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pages start at 1 and hold 20 items. Increase `page` while `pagination.has_more` is `true`.
 - `videoType` accepts `ALL`, `PERSONAL` or `XINGTU`. Set `onlyAssign` to `true` to return only assigned videos.
-- If you only have a Douyin user ID, get the Xingtu ID first with [Douyin XingTu KOL ID by User ID](/apis/douyin/xingtu/xingtu-kolid-by-uid).
-- For the author's profile, call [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1).
+- If you only have a Douyin user ID, get the Xingtu ID first with [Douyin XingTu KOL ID by User ID](xingtu-kolid-by-uid.md).
+- For the author's profile, call [Douyin XingTu KOL Profile](kol-base-info-v1.md).
 
 ### Pricing
 

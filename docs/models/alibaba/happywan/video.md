@@ -157,7 +157,7 @@ SandBase implements the Alibaba Cloud Model Studio (DashScope) [video generation
 | Retrieve a task | `GET /tasks/{task_id}` | `GET /tasks/{task_id}` |
 | `model` | — | `happywan` |
 
-`happywan-prime` runs [HappyWan Prime Video](/models/alibaba/happywan/prime/video), the faster tier.
+`happywan-prime` runs [HappyWan Prime Video](prime/video.md), the faster tier.
 
 ```bash
 curl https://api.sandbase.ai/dashscope/api/v1/services/aigc/video-generation/video-synthesis \

@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send only one input. If you send `rest_id`, the API ignores `screen_name`.
 - Take `screen_name` from the profile URL. For https://twitter.com/elonmusk, use `elonmusk`.
-- Pass an ID from `pinned_tweet_ids_str[]` to [Twitter Tweet Detail](/apis/twitter/web/tweet-detail) to read the pinned post.
-- Use [Twitter (X) User Posts](/apis/twitter/web/user-post-tweet) to list the account's posts with the `rest_id` you get here.
+- Pass an ID from `pinned_tweet_ids_str[]` to [Twitter Tweet Detail](tweet-detail.md) to read the pinned post.
+- Use [Twitter (X) User Posts](user-post-tweet.md) to list the account's posts with the `rest_id` you get here.
 
 ### Pricing
 
@@ -172,9 +172,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Search](/apis/twitter/web/search-timeline): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
-- [Twitter (X) Trending Topics](/apis/twitter/web/trending): Get trending topics on Twitter / X by country: trend names with their category context, for the United States, Japan, India, the UK and other markets.
-- [Twitter Tweet Detail](/apis/twitter/web/tweet-detail): Get a single tweet (X post) by ID: full text, author, media, and like, retweet, reply, quote, bookmark and view counts.
+- [Twitter (X) Search](search-timeline.md): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
+- [Twitter (X) Trending Topics](trending.md): Get trending topics on Twitter / X by country: trend names with their category context, for the United States, Japan, India, the UK and other markets.
+- [Twitter Tweet Detail](tweet-detail.md): Get a single tweet (X post) by ID: full text, author, media, and like, retweet, reply, quote, bookmark and view counts.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/user-profile.json`](../../../../catalog/models/twitter/web/user-profile.json) · Store page: https://www.sandbase.ai/model/twitter/web/user-profile

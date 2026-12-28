@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `userUrlToken` from the profile URL: in `zhihu.com/people/{userUrlToken}` it is the last part.
 - Pass `offset` starting at `0` to page through results. Keep going until `paging.is_end` is `true`.
 - `paging.next` holds the link to the next page of the platform's own API. Use `offset` to page here.
-- To see who the user follows instead, call [Zhihu User Followees](/apis/zhihu/user-followees). For one follower's full profile, call [Zhihu User Info](/apis/zhihu/user-info).
+- To see who the user follows instead, call [Zhihu User Followees](user-followees.md). For one follower's full profile, call [Zhihu User Info](user-info.md).
 
 ### Pricing
 

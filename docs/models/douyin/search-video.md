@@ -318,8 +318,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - For page 2 and later, set `page` and pass `business_config.next_page.search_id` from the previous response as `searchId`. Stop when `business_config.has_more` is `0`.
 - The response is the platform's original data structure, so the video list sits in `business_data`, not in a `data` wrapper.
-- To get full details for a video found here, call [Douyin Single Video Details](/apis/douyin/app-v3/one-video) with its video ID.
-- For trending queries to use as keywords, see [Douyin Hot Search List](/apis/douyin/app-v3/hot-search-list).
+- To get full details for a video found here, call [Douyin Single Video Details](app-v3/one-video.md) with its video ID.
+- For trending queries to use as keywords, see [Douyin Hot Search List](app-v3/hot-search-list.md).
 
 ### Pricing
 

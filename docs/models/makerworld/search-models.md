@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using the `offset` parameter, setting it to the returned `next_offset` value to fetch successive batches.
 - Filter results to specific Bambu Lab printer hardware profiles by setting `printer` to device codes such as `N2S` (A1), `N1` (A1 mini), `C12` (P1S), or `BL-P001` (X1 Carbon).
-- Pass a model's `results[].id` into [makerworld/get-model](/apis/makerworld/get-model) to view print profiles, slicing configurations, and printing time estimates.
+- Pass a model's `results[].id` into [makerworld/get-model](get-model.md) to view print profiles, slicing configurations, and printing time estimates.
 - Data comes from MakerWorld and is returned as the source publishes it.
 
 ### Pricing

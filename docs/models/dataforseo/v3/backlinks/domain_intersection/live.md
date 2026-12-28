@@ -222,7 +222,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Key each target as `"1"`, `"2"`, and so on. The same keys label the per-target stats in `domain_intersection`.
 - Use `limit` to set how many referring domains come back. Compare it with `total_count` to see how many matches exist.
 - Use `exclude_targets` to drop referring domains that already link to your own site.
-- To see the individual links from one referring domain, call [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live).
+- To see the individual links from one referring domain, call [DataForSEO Backlinks List](../backlinks/live.md).
 
 ### Pricing
 

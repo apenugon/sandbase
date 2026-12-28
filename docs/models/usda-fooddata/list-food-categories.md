@@ -97,7 +97,7 @@ This API returns the food categories and classification codes associated with a 
 ### Use cases
 
 - Resolving a 4-digit category code to its official food group title for Foundation and SR Legacy foods.
-- Populating category filter dropdowns prior to querying foods via [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods).
+- Populating category filter dropdowns prior to querying foods via [usda-fooddata/search-foods](search-foods.md).
 - Verifying the category structure and descriptions used across USDA survey datasets.
 - Cross-referencing category descriptions returned in the `food_category` field of individual food records.
 
@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Category descriptions in this list match the `food_category` field in [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods) and `food_category.description` in [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Category descriptions in this list match the `food_category` field in [usda-fooddata/search-foods](search-foods.md) and `food_category.description` in [usda-fooddata/get-food](get-food.md).
 - The `code` field is only populated with 4-digit strings for Foundation and SR Legacy datasets; Survey (WWEIA) records return null for this field.
 - Data comes from USDA FoodData and is returned as the source publishes it.
 

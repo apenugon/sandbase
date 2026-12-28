@@ -168,10 +168,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Event IDs can be retrieved by querying [forexfactory/list-events](/apis/forexfactory/list-events).
+- Event IDs can be retrieved by querying [forexfactory/list-events](list-events.md).
 - Results in `points` are ordered chronologically from oldest to newest up to the specified `limit`.
 - When `is_more` is true, older historical releases exist beyond the retrieved limit.
-- To retrieve historical releases formatted as paginated table rows with links rather than chart series points, use [forexfactory/event-history](/apis/forexfactory/event-history).
+- To retrieve historical releases formatted as paginated table rows with links rather than chart series points, use [forexfactory/event-history](event-history.md).
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

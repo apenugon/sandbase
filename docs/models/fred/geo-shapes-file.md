@@ -171,8 +171,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Property names inside `features[].properties` depend on the `shape` value. The names `bea_regi_1` and `bea_region` appear for `bea`.
 - Allowed `shape` values are `bea`, `msa`, `frb`, `necta`, `state`, `country`, `county`, `censusregion` and `censusdivision`.
-- To get data values for these regions, call [FRED GeoFRED Regional Data](/apis/fred/geo-regional-data) and match them to the shapes by region name or code.
-- To find series that exist by region, see [FRED GeoFRED Series Group](/apis/fred/geo-series-group).
+- To get data values for these regions, call [FRED GeoFRED Regional Data](geo-regional-data.md) and match them to the shapes by region name or code.
+- To find series that exist by region, see [FRED GeoFRED Series Group](geo-series-group.md).
 
 ### Pricing
 

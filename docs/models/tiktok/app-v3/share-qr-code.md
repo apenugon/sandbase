@@ -156,10 +156,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `object_id` from the `uid` field in a profile response, for example from [TikTok User Profile Details](/apis/tiktok/app-v3/user-profile).
-- If you only have a username, call [TikTok User ID by Username](/apis/tiktok/app-v3/user-id-and-sec-user-id-by-username) first.
+- Get `object_id` from the `uid` field in a profile response, for example from [TikTok User Profile Details](user-profile.md).
+- If you only have a username, call [TikTok User ID by Username](user-id-and-sec-user-id-by-username.md) first.
 - The image URLs are signed and include an `x-expires` value, so download or store the image soon after the call.
-- For a link instead of an image, see [TikTok User Profile Share Link](/apis/tiktok/app-v3/open-app-to-user-profile).
+- For a link instead of an image, see [TikTok User Profile Share Link](open-app-to-user-profile.md).
 
 ### Pricing
 
@@ -167,9 +167,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/share-qr-code.json`](../../../../catalog/models/tiktok/app-v3/share-qr-code.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/share-qr-code

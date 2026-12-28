@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `url` parameter requires a canonical Facebook profile URL (for example, `https://www.facebook.com/natgeo`); short links are not supported.
 - Optional profile attributes like `page_phone`, `page_rating`, and `page_business_hours` return `null` when not populated on the public Facebook profile.
-- To look up cross-platform social profiles for a creator, reference [influencers-club/creators-connected-socials](/apis/influencers-club/creators-connected-socials).
+- To look up cross-platform social profiles for a creator, reference [influencers-club/creators-connected-socials](creators-connected-socials.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

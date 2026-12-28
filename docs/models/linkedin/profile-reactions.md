@@ -187,8 +187,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the full profile URL in the form `https://www.linkedin.com/in/<handle>` for `url`.
 - `limit` accepts 1 to 100 and defaults to 100.
-- To read the full post that a reaction points to, call [LinkedIn Post](/apis/linkedin/post). To see who else reacted, call [LinkedIn Post Reactions](/apis/linkedin/post-reactions).
-- To see the member's own comments instead of reactions, use [LinkedIn Profile Comments](/apis/linkedin/profile-comments).
+- To read the full post that a reaction points to, call [LinkedIn Post](post.md). To see who else reacted, call [LinkedIn Post Reactions](post-reactions.md).
+- To see the member's own comments instead of reactions, use [LinkedIn Profile Comments](profile-comments.md).
 
 ### Pricing
 

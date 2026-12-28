@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the handle without the `@` sign as `username`, for example `instagram`.
 - Post lists are the first page only. The `end_cursor` values appear in each `page_info`, but this API takes only `username` as input.
-- To look up an account by numeric ID, use [Instagram User Profile by ID](/apis/instagram/v1/user-info-by-id).
-- For a lighter profile call, try [Instagram Basic Profile](/apis/instagram/basic-profile).
+- To look up an account by numeric ID, use [Instagram User Profile by ID](v1/user-info-by-id.md).
+- For a lighter profile call, try [Instagram Basic Profile](basic-profile.md).
 
 ### Pricing
 

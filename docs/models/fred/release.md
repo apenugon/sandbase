@@ -157,9 +157,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Set `release_id` as an integer. To find IDs, call [FRED Get Releases](/apis/fred/releases), or call [FRED Series Release](/apis/fred/series-release) to get the release for a series.
-- Use [FRED Get Release Dates](/apis/fred/release-dates) to see the dates on which this release is published.
-- Use [FRED Get Release Series](/apis/fred/release-series) to list the series that belong to this release.
+- Set `release_id` as an integer. To find IDs, call [FRED Get Releases](releases.md), or call [FRED Series Release](series-release.md) to get the release for a series.
+- Use [FRED Get Release Dates](release-dates.md) to see the dates on which this release is published.
+- Use [FRED Get Release Series](release-series.md) to list the series that belong to this release.
 - Dates use the `YYYY-MM-DD` format. `file_type` accepts only `json`.
 
 ### Pricing

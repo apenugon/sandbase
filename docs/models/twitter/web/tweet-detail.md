@@ -244,8 +244,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `tweet_id` from the tweet link. In `https://x.com/elonmusk/status/1808168603721650364` the ID is `1808168603721650364`.
 - Reply fields such as `in_reply_to_status_id_str` and `reply_to` are `null` when the tweet is not a reply.
-- To read the replies to a tweet, use [Twitter (X) Tweet Comments](/apis/twitter/web/post-comments).
-- To list the accounts that retweeted it, use [Twitter (X) Retweet User List](/apis/twitter/web/retweet-user-list).
+- To read the replies to a tweet, use [Twitter (X) Tweet Comments](post-comments.md).
+- To list the accounts that retweeted it, use [Twitter (X) Retweet User List](retweet-user-list.md).
 
 ### Pricing
 
@@ -253,9 +253,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Twitter (X) Search](/apis/twitter/web/search-timeline): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
-- [Twitter (X) Trending Topics](/apis/twitter/web/trending): Get trending topics on Twitter / X by country: trend names with their category context, for the United States, Japan, India, the UK and other markets.
-- [Twitter (X) User Profile](/apis/twitter/web/user-profile): Get a Twitter / X user profile by screen name or user ID: name, bio, follower and following counts, post and media counts, verification and creation date.
+- [Twitter (X) Search](search-timeline.md): Search Twitter / X posts by keyword and get tweets with text, author, time and engagement counts (likes, retweets, replies, views).
+- [Twitter (X) Trending Topics](trending.md): Get trending topics on Twitter / X by country: trend names with their category context, for the United States, Japan, India, the UK and other markets.
+- [Twitter (X) User Profile](user-profile.md): Get a Twitter / X user profile by screen name or user ID: name, bio, follower and following counts, post and media counts, verification and creation date.
 
 ---
 Machine-readable: [`catalog/models/twitter/web/tweet-detail.json`](../../../../catalog/models/twitter/web/tweet-detail.json) · Store page: https://www.sandbase.ai/model/twitter/web/tweet-detail

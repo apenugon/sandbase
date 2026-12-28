@@ -157,10 +157,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `uid` for an account with [Weibo User Profile](/apis/weibo/user-detail) or [Weibo User Profile Information](/apis/weibo/app/user-info).
+- Get the `uid` for an account with [Weibo User Profile](user-detail.md) or [Weibo User Profile Information](app/user-info.md).
 - Send `page` starting at `1`. The sample response also returns `next_cursor` for the next position.
 - `created_at` uses the format `Fri Nov 07 14:54:19 +0800 2014`.
-- To list the accounts a user follows instead, call [Weibo User following](/apis/weibo/app/user-following).
+- To list the accounts a user follows instead, call [Weibo User following](app/user-following.md).
 
 ### Pricing
 

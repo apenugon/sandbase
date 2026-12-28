@@ -149,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request works with an empty body `{}`. The defaults are `app_name` set to `aweme` and `type` set to `0`.
 - `app_name` accepts `aweme` (Douyin) or `toutiao`. Toutiao currently returns an empty result.
 - `type` accepts `0` or `1`. Only `0` (search words) is described in the parameter documentation.
-- To analyze a word you found here, pass it to [Douyin Hot Search Keywords](/apis/douyin/index/hot-words) or [Douyin Relation Word Analysis](/apis/douyin/index/relation-word).
+- To analyze a word you found here, pass it to [Douyin Hot Search Keywords](hot-words.md) or [Douyin Relation Word Analysis](relation-word.md).
 
 ### Pricing
 
@@ -157,9 +157,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/hot-trend-word.json`](../../../../catalog/models/douyin/index/hot-trend-word.json) · Store page: https://www.sandbase.ai/model/douyin/index/hot-trend-word

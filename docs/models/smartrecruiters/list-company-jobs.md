@@ -186,9 +186,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Provide exactly one of `company` (e.g., `BoschGroup`, resolvable via [smartrecruiters/find-companies](/apis/smartrecruiters/find-companies)) or a supported `url` string.
+- Provide exactly one of `company` (e.g., `BoschGroup`, resolvable via [smartrecruiters/find-companies](find-companies.md)) or a supported `url` string.
 - When `next_cursor` contains a value, pass it into the `cursor` parameter of the next request to continue iterating through company groups until it returns `null`.
-- To retrieve full job descriptions, qualification lists, and compensation details for individual results, use [smartrecruiters/get-job](/apis/smartrecruiters/get-job) with `items[].id`.
+- To retrieve full job descriptions, qualification lists, and compensation details for individual results, use [smartrecruiters/get-job](get-job.md) with `items[].id`.
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing

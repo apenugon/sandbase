@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response payload structure is platform-dependent; querying Discord outputs a nested `discord` object, whereas other platforms will output their respective schemas.
 - Optional and unconfigured upstream attributes frequently return as null or empty objects (such as `inviter` or `banner_hash`).
-- This endpoint executes a single upstream pull without performing automated follow-ups or normalized schema mapping; for structured normalized profiles, use [influencers-club/creators-enrich-profile](/apis/influencers-club/creators-enrich-profile) or [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full).
+- This endpoint executes a single upstream pull without performing automated follow-ups or normalized schema mapping; for structured normalized profiles, use [influencers-club/creators-enrich-profile](creators-enrich-profile.md) or [influencers-club/creators-enrich-full](creators-enrich-full.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

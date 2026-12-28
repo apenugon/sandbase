@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Collections can be specified using a numeric ID like `4078531`, a path slug like `9387370-team-and-enterprise-plans`, or a full URL.
 - Pagination is controlled using `limit` (defaults to 100) and `offset` (defaults to 0); use `next_offset` to step through multi-page results.
-- Retrieve the full body and metadata of any discovered article using [claude-help/get-article](/apis/claude-help/get-article).
+- Retrieve the full body and metadata of any discovered article using [claude-help/get-article](get-article.md).
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

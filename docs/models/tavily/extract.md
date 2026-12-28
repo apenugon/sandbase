@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass several addresses in the `urls` array to extract them in one call. Check both `results` and `failed_results` for each one.
 - Set `extract_depth` to `basic` or `advanced`. Set `include_images` to `true` to fill `results[].images`.
-- To find URLs to extract, call [Tavily Search](/apis/tavily/search) or [Tavily Site Map](/apis/tavily/map).
+- To find URLs to extract, call [Tavily Search](search.md) or [Tavily Site Map](map.md).
 
 ### Pricing
 

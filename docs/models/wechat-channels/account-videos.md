@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send the `last_buffer` value from the response as the `last_buffer` parameter to get the next page. Leave it empty for the first page.
 - The `last_buffer` parameter goes in an `application/x-www-form-urlencoded` form body for this POST endpoint.
 - `v2Name` usually ends with `@finder`. It is also returned as `contact.username`.
-- Call [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail) or [WeChat Channels Video Comments](/apis/wechat-channels/v2/video-comments) to go deeper on a single video.
+- Call [WeChat Channels Video Detail](v2/video-detail.md) or [WeChat Channels Video Comments](v2/video-comments.md) to go deeper on a single video.
 
 ### Pricing
 

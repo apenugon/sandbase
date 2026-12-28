@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses cursor-based navigation; pass `next_cursor` into the `cursor` request field to fetch subsequent records up to `page.max_pages`.
 - When an award contains no subawards, the API returns an empty `records` array accompanied by an entry in the `warnings` list.
-- To find valid prime award IDs or inspect the overarching contract details, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or [usaspending/awards-award](/apis/usaspending/awards-award).
+- To find valid prime award IDs or inspect the overarching contract details, query [usaspending/awards-award-search](awards-award-search.md) or [usaspending/awards-award](awards-award.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

@@ -164,8 +164,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` between 1 and 20. The default is 20. This response shows no pagination parameter.
 - Write `location` out in full, for example `United Kingdom` or `San Francisco`.
-- Pass a result's `handle` or `url` to [LinkedIn Company](/apis/linkedin/company) for a full company record.
-- Use [LinkedIn Company Posts](/apis/linkedin/company-posts) to read what a company has posted.
+- Pass a result's `handle` or `url` to [LinkedIn Company](company.md) for a full company record.
+- Use [LinkedIn Company Posts](company-posts.md) to read what a company has posted.
 
 ### Pricing
 

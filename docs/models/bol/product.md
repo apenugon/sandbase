@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests accept either a numeric 'product_id' (10 to 20 digits) or a canonical 'url' matching the bol.com product URL schema.
 - When products are not sold directly by bol.com, 'seller' and 'seller_id' identify the active merchant winning the buy-box.
-- To discover product IDs from text queries or keywords, use the [bol/search](/apis/bol/search) API.
+- To discover product IDs from text queries or keywords, use the [bol/search](search.md) API.
 - Data comes from bol.com and is returned as the source publishes it.
 
 ### Pricing

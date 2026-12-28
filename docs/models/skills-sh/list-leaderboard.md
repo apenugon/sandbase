@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The board parameter only accepts "all-time"; passing "trending" or "hot" results in an invalid_input error.
 - Results are paginated into 200-skill pages; use the continuation token to step through records up to the maximum limit of 50 per call.
 - Requests do not span across 200-skill boundaries, so calls near the end of a page may return fewer items than requested.
-- To inspect full metadata for a returned skill, pass its identifier to [skills-sh/get-skill](/apis/skills-sh/get-skill).
+- To inspect full metadata for a returned skill, pass its identifier to [skills-sh/get-skill](get-skill.md).
 - Data comes from skills.sh and is returned as the source publishes it.
 
 ### Pricing

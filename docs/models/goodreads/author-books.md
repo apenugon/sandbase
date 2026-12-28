@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts a Goodreads numeric author ID or a profile URL containing `/author/show/` or `/author/list/`.
 - The default `popularity` sort returns 20 books per page up to a maximum of 40 pages (800 books).
 - Pagination uses 1-based indexing; pass the returned `next_page` value to retrieve the subsequent batch.
-- Use [goodreads/book](/apis/goodreads/book) to retrieve detailed metadata for any returned `book_id`.
+- Use [goodreads/book](book.md) to retrieve detailed metadata for any returned `book_id`.
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

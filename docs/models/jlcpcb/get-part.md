@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Target parts can be looked up by `component_code` (e.g., C1525), exact `mpn`, or a JLCPCB detail `url`.
-- If an MPN matches multiple parts, the API selects the first exact match and emits a warning; use [jlcpcb/search-parts](/apis/jlcpcb/search-parts) to review all candidate parts first.
+- If an MPN matches multiple parts, the API selects the first exact match and emits a warning; use [jlcpcb/search-parts](search-parts.md) to review all candidate parts first.
 - Passing an invalid or nonexistent C-number results in a `not_found` error response.
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 

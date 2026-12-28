@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a single identifier; `fscl` is recommended because it persists across ticker changes and corporate renamings.
 - When querying via `ticker`, always pair it with the corresponding `exchange` or use `companyKey` formatted as `EXCHANGE_TICKER`.
-- To pair share counts with broader company metadata or market cap, cross-reference data using [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile) or check filed documents directly via [fiscal-ai/filings-list](/apis/fiscal-ai/filings-list).
+- To pair share counts with broader company metadata or market cap, cross-reference data using [fiscal-ai/company-profile](company-profile.md) or check filed documents directly via [fiscal-ai/filings-list](filings-list.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

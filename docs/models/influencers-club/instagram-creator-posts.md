@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter requires a canonical profile URL (e.g., https://www.instagram.com/username); short links are unsupported.
 - Pagination is explicit: pass the result.next_token value into pagination_token on your next request when result.more_available is true.
-- To retrieve individual post data directly from a post URL rather than a profile feed, refer to [influencers-club/instagram-post-details](/apis/influencers-club/instagram-post-details).
+- To retrieve individual post data directly from a post URL rather than a profile feed, refer to [influencers-club/instagram-post-details](instagram-post-details.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

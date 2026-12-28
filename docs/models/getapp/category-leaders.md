@@ -359,10 +359,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the same `category_slug` format as [GetApp List Software By Category](/apis/getapp/list-software-by-category): the URL path without leading or trailing slashes.
-- Call [GetApp List Categories](/apis/getapp/list-categories) to find slugs for other categories.
+- Use the same `category_slug` format as [GetApp List Software By Category](list-software-by-category.md): the URL path without leading or trailing slashes.
+- Call [GetApp List Categories](list-categories.md) to find slugs for other categories.
 - Facet `count` values are `null` in this response, so do not rely on them for totals.
-- Call [GetApp List Software By Category](/apis/getapp/list-software-by-category) to get the products listed in the category.
+- Call [GetApp List Software By Category](list-software-by-category.md) to get the products listed in the category.
 
 ### Pricing
 

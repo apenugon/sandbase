@@ -200,9 +200,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 3.1 Pro Preview](/models/google/gemini-3.1-pro-preview): the standard endpoint, better when no custom tools are involved
-- [Gemini 4 Neon](/models/google/gemini-4-neon): a newer Gemini 4 model built for tool-heavy agent sessions
-- [Gemini 3.6 Flash](/models/google/gemini-3.6-flash): a cheaper Flash model with built-in computer use
+- [Gemini 3.1 Pro Preview](gemini-3.1-pro-preview.md): the standard endpoint, better when no custom tools are involved
+- [Gemini 4 Neon](gemini-4-neon.md): a newer Gemini 4 model built for tool-heavy agent sessions
+- [Gemini 3.6 Flash](gemini-3.6-flash.md): a cheaper Flash model with built-in computer use
 
 ---
 Machine-readable: [`catalog/models/google/gemini-3.1-pro-preview-customtools.json`](../../../catalog/models/google/gemini-3.1-pro-preview-customtools.json) · Store page: https://www.sandbase.ai/model/google/gemini-3.1-pro-preview-customtools

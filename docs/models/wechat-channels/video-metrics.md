@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only `objectId` is required. `objectNonceId` is optional.
 - `last_buffer` is for continuation. Leave it empty on the first call. For this POST endpoint, send it in an `application/x-www-form-urlencoded` form body.
 - The sample response did not include a continuation buffer, so you may not need `last_buffer` for a single video.
-- To find `objectId` values for an account, call [WeChat Channels Account Videos](/apis/wechat-channels/account-videos) or [WeChat Channels Video Search](/apis/wechat-channels/search-video).
+- To find `objectId` values for an account, call [WeChat Channels Account Videos](account-videos.md) or [WeChat Channels Video Search](search-video.md).
 
 ### Pricing
 

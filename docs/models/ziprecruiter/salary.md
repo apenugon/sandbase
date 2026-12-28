@@ -158,8 +158,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Format the location parameter as "City, ST" (e.g., "Austin, TX"); omit the field entirely to return national estimates.
-- This endpoint provides aggregated role benchmarks; to retrieve salary details for a specific active posting, use [ziprecruiter/job](/apis/ziprecruiter/job).
-- Standardize role and market search inputs using [ziprecruiter/suggest-titles](/apis/ziprecruiter/suggest-titles) and [ziprecruiter/suggest-locations](/apis/ziprecruiter/suggest-locations).
+- This endpoint provides aggregated role benchmarks; to retrieve salary details for a specific active posting, use [ziprecruiter/job](job.md).
+- Standardize role and market search inputs using [ziprecruiter/suggest-titles](suggest-titles.md) and [ziprecruiter/suggest-locations](suggest-locations.md).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

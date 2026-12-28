@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Dates passed to 'from' and 'to' must use the YYYY-MM-DD format, and 'state' expects a two-character EDGAR jurisdiction code.
 - By default, 'include_amendments' is false and excludes Form D/A filings; because excluded amendments are discarded from the 100-item batch, 'count' can be smaller than 'page_size'.
 - Pagination is 1-based and restricted by the underlying SEC EDGAR search index to a maximum of 100 pages.
-- To retrieve granular offering figures, investors, and executive details for a specific notice, pass its accession number to [sec-edgar/form-d](/apis/sec-edgar/form-d).
+- To retrieve granular offering figures, investors, and executive details for a specific notice, pass its accession number to [sec-edgar/form-d](form-d.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

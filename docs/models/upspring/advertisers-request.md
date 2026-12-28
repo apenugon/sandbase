@@ -141,9 +141,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requires an `id` string matching an advertiser's Facebook page ID, which can be retrieved from [upspring/advertisers-search](/apis/upspring/advertisers-search) or [upspring/advertisers-by-domain](/apis/upspring/advertisers-by-domain).
+- Requires an `id` string matching an advertiser's Facebook page ID, which can be retrieved from [upspring/advertisers-search](advertisers-search.md) or [upspring/advertisers-by-domain](advertisers-by-domain.md).
 - Calls are idempotent, but requesting an advertiser that has not been indexed previously consumes one unit of your daily sourcing limit.
-- If the response status is 'pending', poll [upspring/advertisers-brief](/apis/upspring/advertisers-brief) until data collection completes.
+- If the response status is 'pending', poll [upspring/advertisers-brief](advertisers-brief.md) until data collection completes.
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

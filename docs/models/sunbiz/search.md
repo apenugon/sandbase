@@ -100,7 +100,7 @@ The Florida Sunbiz Search API retrieves a slice of the official Florida Division
 - Locating Florida business document numbers when only an approximate legal name is known.
 - Checking the alphabetical proximity and name availability for proposed Florida business registrations.
 - Identifying inactive historical corporate registrations and trademarks sharing similar naming conventions.
-- Paginating through alphabetical registry listings to harvest related entity IDs for detailed retrieval via [sunbiz/entity](/apis/sunbiz/entity).
+- Paginating through alphabetical registry listings to harvest related entity IDs for detailed retrieval via [sunbiz/entity](entity.md).
 
 ### Request
 
@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the value from `next_cursor` into the `cursor` request parameter along with the original `query` to paginate through subsequent alphabetical entries.
 - Results return items ordered alphabetically from the query point onward; queries do not restrict results to exact matches and may return nearby inactive names or trademarks.
-- To look up comprehensive filing information for a specific record found in the results, pass the `records[].document_number` to [sunbiz/entity](/apis/sunbiz/entity).
+- To look up comprehensive filing information for a specific record found in the results, pass the `records[].document_number` to [sunbiz/entity](entity.md).
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

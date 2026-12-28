@@ -167,10 +167,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find the `cik` for a company with [SECForm4 Search](/apis/secform4/search). Apple Inc is `320193` and Microsoft is `789019`.
+- Find the `cik` for a company with [SECForm4 Search](search.md). Apple Inc is `320193` and Microsoft is `789019`.
 - All values in each item are strings, including prices, amounts and share counts. Remove the `$` and commas before doing math.
 - The trimmed response shows no pagination parameter. The request takes only `cik`.
-- For market-wide lists, see [SECForm4 Insider Buys](/apis/secform4/insider-buys) and [SECForm4 Insider Sales](/apis/secform4/insider-sales).
+- For market-wide lists, see [SECForm4 Insider Buys](insider-buys.md) and [SECForm4 Insider Sales](insider-sales.md).
 
 ### Pricing
 

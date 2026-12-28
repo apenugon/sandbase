@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the post URL from the Truth Social site. It has the form `https://truthsocial.com/@<username>/posts/<id>`.
 - Use the result from `outputs[0].data`. Check `found` first, since a missing post returns `found: false` instead of an error.
-- To see more from the same author, call [Truth Social User Posts](/apis/truth-social/user-posts). For account details, call [Truth Social Profile](/apis/truth-social/profile).
+- To see more from the same author, call [Truth Social User Posts](user-posts.md). For account details, call [Truth Social Profile](profile.md).
 
 ### Pricing
 

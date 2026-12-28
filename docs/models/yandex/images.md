@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `text` is the only parameter and it is required. Pass the search phrase as a plain string, for example `coffee`.
 - Results are not in English only. Titles and snippets keep the language of the source page.
-- To search video results for the same keyword, use [Yandex Videos Search](/apis/yandex/videos).
+- To search video results for the same keyword, use [Yandex Videos Search](videos.md).
 
 ### Pricing
 

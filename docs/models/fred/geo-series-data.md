@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `series_id` is required. Not every FRED series has geographic data.
 - Use `date` to request one date, or `start_date` to pull a range. Both use YYYY-MM-DD format.
-- Each region row has its own `series_id`. Pass it to [FRED Get Series Observations](/apis/fred/series-observations) to get that region's history.
-- To find other series that share a group, try [FRED GeoFRED Series Group](/apis/fred/geo-series-group).
+- Each region row has its own `series_id`. Pass it to [FRED Get Series Observations](series-observations.md) to get that region's history.
+- To find other series that share a group, try [FRED GeoFRED Series Group](geo-series-group.md).
 
 ### Pricing
 

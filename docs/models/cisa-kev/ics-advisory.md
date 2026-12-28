@@ -265,7 +265,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests require either `advisory_id` (case-insensitive, matching the pattern `^\s*[Ii][Cc][Ss]([Aa]|[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\s*$`) or `url` pointing to a cisa.gov advisory page or raw CSAF JSON file.
 - CVSS v2, v3, and v4 objects are populated conditionally depending on what scoring data CISA provided in the advisory source.
-- To search across advisory records rather than fetching by a known identifier, use [cisa-kev/ics-search](/apis/cisa-kev/ics-search), or list the most recently published items with [cisa-kev/ics-latest](/apis/cisa-kev/ics-latest).
+- To search across advisory records rather than fetching by a known identifier, use [cisa-kev/ics-search](ics-search.md), or list the most recently published items with [cisa-kev/ics-latest](ics-latest.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

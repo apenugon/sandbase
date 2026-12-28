@@ -190,10 +190,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Values for `sport` and `league` can be discovered via [espn/leagues](/apis/espn/leagues).
+- Values for `sport` and `league` can be discovered via [espn/leagues](leagues.md).
 - If `season` is omitted, the API defaults to ESPN's current season for the specified league.
 - Filtering by `team_id` or `athlete_id` restricts results to markets that include that participant, returning `not_found` if no markets contain them.
-- Cross-reference player details using `athlete_id` with [espn/player](/apis/espn/player) or team information via [espn/team](/apis/espn/team).
+- Cross-reference player details using `athlete_id` with [espn/player](player.md) or team information via [espn/team](team.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

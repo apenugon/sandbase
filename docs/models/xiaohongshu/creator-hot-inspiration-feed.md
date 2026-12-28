@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Leave `cursor` empty on the first request. For the next page, send the `data.cursor` value from the previous response.
 - Check `data.end_flag` to see whether the feed has ended.
-- For a related feed, see [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed) or [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed).
-- To see what people search for, call [Xiaohongshu Hot Search](/apis/xiaohongshu/hot-search).
+- For a related feed, see [Xiaohongshu (RED) Creator Hot Inspiration Feed](app-v2/creator-hot-inspiration-feed.md) or [Xiaohongshu (RED) Inspiration Feed](app-v2/creator-inspiration-feed.md).
+- To see what people search for, call [Xiaohongshu Hot Search](hot-search.md).
 
 ### Pricing
 

@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the `userId` from a profile URL path after `/user/profile/`, or send the full profile URL.
 - For the first page, omit `lastCursor`. For the next page, send the `cursor` of the last note in `notes[]`, and keep going while `has_more` is `true`.
 - Pinned notes (`sticky` is `true`) appear first in the sample, ahead of the other notes.
-- To read a single note in full, call [Xiaohongshu Note Details](/apis/xiaohongshu/note-detail). To read its comments, call [Xiaohongshu Note Comments](/apis/xiaohongshu/note-comment).
+- To read a single note in full, call [Xiaohongshu Note Details](note-detail.md). To read its comments, call [Xiaohongshu Note Comments](note-comment.md).
 
 ### Pricing
 

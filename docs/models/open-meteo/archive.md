@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `daily` list needs `timezone`. Use `auto` to resolve it from the coordinates.
 - Each key in `daily` or `hourly` is a list with one value per time step. Read it together with the `time` list at the same index.
 - Only the variables you request in `daily` or `hourly` appear in the response, along with a matching `daily_units` or `hourly_units` object.
-- To find coordinates for a place name, call [Open-Meteo Geocoding](/apis/open-meteo/geocoding). For recent or upcoming days, use [Open-Meteo Weather Forecast](/apis/open-meteo/forecast).
+- To find coordinates for a place name, call [Open-Meteo Geocoding](geocoding.md). For recent or upcoming days, use [Open-Meteo Weather Forecast](forecast.md).
 
 ### Pricing
 

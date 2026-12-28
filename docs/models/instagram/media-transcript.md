@@ -151,11 +151,11 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Only videos up to 120 seconds can be transcribed. A longer video fails with an error that says so, and the call is not charged. For longer reels and video posts, use [Instagram Reel Transcript](/apis/instagram/reel-transcript), which also returns speaker labels and word timestamps. It is billed by audio length ($0.0015 per call plus $0.006 per audio minute), so it costs more than this API.
+- Only videos up to 120 seconds can be transcribed. A longer video fails with an error that says so, and the call is not charged. For longer reels and video posts, use [Instagram Reel Transcript](reel-transcript.md), which also returns speaker labels and word timestamps. It is billed by audio length ($0.0015 per call plus $0.006 per audio minute), so it costs more than this API.
 - Copy the `url` from the Instagram post or reel page, for example `https://www.instagram.com/reel/DHsD6HGqJhp/`.
 - `durationSeconds` can be `null` with the default routing. Pass `requireFields: ["durationSeconds"]` to be served only by a source that returns it. This can raise the price.
-- To convert between `id` and `shortcode`, use [Instagram Shortcode to Media ID](/apis/instagram/v1/shortcode-to-media-id) or [Instagram Media ID to Shortcode (V1)](/apis/instagram/v1/media-id-to-shortcode).
-- For captions, counts and other post data, call [Instagram Post Details](/apis/instagram/post-detail).
+- To convert between `id` and `shortcode`, use [Instagram Shortcode to Media ID](v1/shortcode-to-media-id.md) or [Instagram Media ID to Shortcode (V1)](v1/media-id-to-shortcode.md).
+- For captions, counts and other post data, call [Instagram Post Details](post-detail.md).
 
 ### Pricing
 

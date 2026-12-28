@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is handled using an opaque `cursor` string and a boolean `has_more` field; all original request parameters must be maintained across paginated calls.
 - Comparison periods are defined by `window_days`, ranking sponsors by the difference between the trailing window of that length and the identical duration preceding it.
 - Use `min_podcast_reach` to exclude advertisers whose ad surges are concentrated in only one or two shows.
-- For broader historical placement statistics or total ad volume rankings, refer to [particle/advertising-leaderboard](/apis/particle/advertising-leaderboard) and [particle/advertising-timeseries](/apis/particle/advertising-timeseries).
+- For broader historical placement statistics or total ad volume rankings, refer to [particle/advertising-leaderboard](advertising-leaderboard.md) and [particle/advertising-timeseries](advertising-timeseries.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

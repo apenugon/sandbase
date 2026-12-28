@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is managed via the opaque `cursor` field returned in the response, which must be submitted alongside the same initial filters to fetch the next page.
 - You can sort by raw ad volume or monetization density using the `metric` parameter (such as `ad_count` or `ads_per_active_podcast`).
-- To inspect individual shows or sponsors for a specific network on the leaderboard, query [particle/advertising-publisher-shows](/apis/particle/advertising-publisher-shows) or [particle/advertising-publisher-sponsors](/apis/particle/advertising-publisher-sponsors).
+- To inspect individual shows or sponsors for a specific network on the leaderboard, query [particle/advertising-publisher-shows](advertising-publisher-shows.md) or [particle/advertising-publisher-sponsors](advertising-publisher-sponsors.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

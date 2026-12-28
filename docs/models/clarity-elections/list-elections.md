@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - County names must match the URL path segment exactly, replacing spaces with underscores (e.g., Black_Hawk).
 - Providing a full Clarity URL via the `url` parameter overrides any values passed into `state` and `county`.
-- To retrieve race outcomes and vote counts using an ID found here, call [clarity-elections/get-results](/apis/clarity-elections/get-results).
+- To retrieve race outcomes and vote counts using an ID found here, call [clarity-elections/get-results](get-results.md).
 - Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing

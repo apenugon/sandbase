@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Counts such as `total_reviews`, `review_count` and the values in `rating_result` are strings, not numbers.
 - Request the next page by raising `page_start`. Keep going while `has_more` is `true`.
 - Use `region` to pick the market, for example `US`, `SG`, `MY`, `PH`, `TH`, `VN`, `ID`, `JP` or `MX`. Use `filter_value` for the star filter.
-- If you only have a share link, call [TikTok Shop Product ID by Share Link](/apis/tiktok/shop-web/product-id-by-share-link) to get the `product_id`.
+- If you only have a share link, call [TikTok Shop Product ID by Share Link](product-id-by-share-link.md) to get the `product_id`.
 
 ### Pricing
 
@@ -196,9 +196,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get product detail V1(Full data)](/apis/tiktok/shop-web/product-detail): if so, try using `fetch_product_detail_v3`.
-- [Get product detail V2 (Less Data)](/apis/tiktok/shop-web/product-detail-v2): for more complete data, use `fetch_product_detail` or `fetch_product_detail_v3`.
-- [Get product detail V3 (Full Data)](/apis/tiktok/shop-web/product-detail-v3): Get TikTok Shop product details Provides the most complete product information including recommendations, videos, shop info, etc..
+- [Get product detail V1(Full data)](product-detail.md): if so, try using `fetch_product_detail_v3`.
+- [Get product detail V2 (Less Data)](product-detail-v2.md): for more complete data, use `fetch_product_detail` or `fetch_product_detail_v3`.
+- [Get product detail V3 (Full Data)](product-detail-v3.md): Get TikTok Shop product details Provides the most complete product information including recommendations, videos, shop info, etc..
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/product-reviews-v2.json`](../../../../catalog/models/tiktok/shop-web/product-reviews-v2.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/product-reviews-v2

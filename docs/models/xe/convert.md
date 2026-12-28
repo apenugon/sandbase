@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Currency parameters accept standard ISO 4217 three-letter codes as well as XE cryptocurrency and precious metal tickers (such as BTC or XAU).
 - The `amount` parameter defaults to 1 if omitted in the request.
 - The `stats` property is null whenever XE does not publish rolling 7/30/90-day metrics for the requested currency pair.
-- To retrieve multiple currency quotes against a single base currency simultaneously, use [xe/live-rates](/apis/xe/live-rates); for rates on a specific past date, use [xe/historical-table](/apis/xe/historical-table).
+- To retrieve multiple currency quotes against a single base currency simultaneously, use [xe/live-rates](live-rates.md); for rates on a specific past date, use [xe/historical-table](historical-table.md).
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

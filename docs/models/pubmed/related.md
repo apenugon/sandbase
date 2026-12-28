@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The pmid parameter must be a string containing 1 to 9 digits matching ^[0-9]{1,9}$.
 - Setting include_summaries to false skips document metadata generation and returns only the ids array.
 - An unrecognized PMID returns not_found, while a valid PMID with zero related records returns an empty list.
-- To retrieve metadata for arbitrary article IDs without calculating relationship links, use [pubmed/summaries](/apis/pubmed/summaries).
+- To retrieve metadata for arbitrary article IDs without calculating relationship links, use [pubmed/summaries](summaries.md).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

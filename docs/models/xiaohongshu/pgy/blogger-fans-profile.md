@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - All `percent` values and gender values are fractions, so `0.36` means 36%.
 - Lists such as `ages`, `cities` and `devices` come back as arrays of items with a `percent` value.
-- Find a blogger's `user_id` with [Xiaohongshu (RED) PGY Blogger Search](/apis/xiaohongshu/pgy/blogger-list).
-- For follower counts over time, call [Xiaohongshu (RED) PGY Blogger Fan History](/apis/xiaohongshu/pgy/blogger-fans-history).
+- Find a blogger's `user_id` with [Xiaohongshu (RED) PGY Blogger Search](blogger-list.md).
+- For follower counts over time, call [Xiaohongshu (RED) PGY Blogger Fan History](blogger-fans-history.md).
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Blogger Core Data](/apis/xiaohongshu/pgy/blogger-core-data): Returns Pugongying core performance metrics and daily trend data for a specified Xiaohongshu blogger, filterable by date range, note type, and traffic source.
-- [Xiaohongshu (RED) PGY Blogger Data Summary](/apis/xiaohongshu/pgy/blogger-data-summary): Returns an account-level data summary for a Xiaohongshu blogger on the Pugongying (PGY) platform based on the specified blogger user ID.
-- [Xiaohongshu (RED) PGY Blogger Details](/apis/xiaohongshu/pgy/blogger-detail): Retrieves detailed profile information for a specific Xiaohongshu blogger on the PGY platform using their user ID.
+- [Xiaohongshu (RED) Blogger Core Data](blogger-core-data.md): Returns Pugongying core performance metrics and daily trend data for a specified Xiaohongshu blogger, filterable by date range, note type, and traffic source.
+- [Xiaohongshu (RED) PGY Blogger Data Summary](blogger-data-summary.md): Returns an account-level data summary for a Xiaohongshu blogger on the Pugongying (PGY) platform based on the specified blogger user ID.
+- [Xiaohongshu (RED) PGY Blogger Details](blogger-detail.md): Retrieves detailed profile information for a specific Xiaohongshu blogger on the PGY platform using their user ID.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/pgy/blogger-fans-profile.json`](../../../../catalog/models/xiaohongshu/pgy/blogger-fans-profile.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/pgy/blogger-fans-profile

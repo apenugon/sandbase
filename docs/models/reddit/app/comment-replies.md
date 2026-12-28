@@ -222,7 +222,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take `cursor` from the `more.cursor` field of a comment tree item. It looks like `commenttree:ex:(xxx)`. Get the top-level comments first with [Reddit App Post Comments](/apis/reddit/app/post-comments).
+- Take `cursor` from the `more.cursor` field of a comment tree item. It looks like `commenttree:ex:(xxx)`. Get the top-level comments first with [Reddit App Post Comments](post-comments.md).
 - `post_id` must include the `t3_` prefix, for example `t3_1qmup73`.
 - `sort_type` accepts `CONFIDENCE`, `NEW`, `TOP`, `HOT`, `CONTROVERSIAL`, `OLD` or `RANDOM`.
 - If `hasNextPage` is `true`, or a node has a non-null `more`, use its cursor in a new call to get the rest.
@@ -233,9 +233,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
-- [Reddit Search](/apis/reddit/app/dynamic-search): Search Reddit posts, communities, comments, media and users with the Reddit app search.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Search](dynamic-search.md): Search Reddit posts, communities, comments, media and users with the Reddit app search.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/comment-replies.json`](../../../../catalog/models/reddit/app/comment-replies.json) · Store page: https://www.sandbase.ai/model/reddit/app/comment-replies

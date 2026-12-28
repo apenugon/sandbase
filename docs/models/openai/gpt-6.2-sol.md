@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6.2 Astra](/models/openai/gpt-6.2-astra): the frontier model of the same series, priced at $8 vs $2 per 1M input tokens, for the hardest projects
-- [GPT-6.1 Sol](/models/openai/gpt-6.1-sol): the previous Sol model at the same price, with an April 30, 2026 knowledge cutoff
-- [GPT-6.2 Sol Pro](/models/openai/gpt-6.2-sol-pro): the same Sol model in pro mode, for difficult single requests
+- [GPT-6.2 Astra](gpt-6.2-astra.md): the frontier model of the same series, priced at $8 vs $2 per 1M input tokens, for the hardest projects
+- [GPT-6.1 Sol](gpt-6.1-sol.md): the previous Sol model at the same price, with an April 30, 2026 knowledge cutoff
+- [GPT-6.2 Sol Pro](gpt-6.2-sol-pro.md): the same Sol model in pro mode, for difficult single requests
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-6.2-sol.json`](../../../catalog/models/openai/gpt-6.2-sol.json) · Store page: https://www.sandbase.ai/model/openai/gpt-6.2-sol

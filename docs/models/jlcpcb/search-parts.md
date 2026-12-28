@@ -219,10 +219,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- At least one of `query`, `category`, or `subcategory` must be provided in the request body; category names must match values returned by [jlcpcb/list-categories](/apis/jlcpcb/list-categories).
+- At least one of `query`, `category`, or `subcategory` must be provided in the request body; category names must match values returned by [jlcpcb/list-categories](list-categories.md).
 - Because search matching is fuzzy, inspect `parts[].exact_match` to distinguish the precise MPN or C-number match from related substitutions.
 - Pagination is controlled using `page` and `page_size`, with the next page number provided in `next_page` until `total_pages` is reached.
-- Pass a retrieved `parts[].component_code` to [jlcpcb/get-part](/apis/jlcpcb/get-part) to fetch comprehensive technical details and images for a single part.
+- Pass a retrieved `parts[].component_code` to [jlcpcb/get-part](get-part.md) to fetch comprehensive technical details and images for a single part.
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing

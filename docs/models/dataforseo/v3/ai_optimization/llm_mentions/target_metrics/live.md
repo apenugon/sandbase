@@ -252,7 +252,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send up to 10 entries in `target`. Each entry holds one `domain` or one `keyword`.
 - Omit `platform` to get both Google and ChatGPT. Set it to `google` or `chat_gpt` to get one.
 - Each breakdown row has `key`, `mentions` and `ai_search_volume`. The `key` for `location` is a number, and for the other breakdowns it is a string.
-- For a single target with fewer fields, try [DataForSEO LLM Mentions Target Metrics Lite](/apis/dataforseo/v3/ai_optimization/llm_mentions/target_metrics_lite/live). To compare several targets, try [DataForSEO LLM Mentions Multi-Target Metrics](/apis/dataforseo/v3/ai_optimization/llm_mentions/multi_target_metrics/live).
+- For a single target with fewer fields, try [DataForSEO LLM Mentions Target Metrics Lite](../target_metrics_lite/live.md). To compare several targets, try [DataForSEO LLM Mentions Multi-Target Metrics](../multi_target_metrics/live.md).
 
 ### Pricing
 

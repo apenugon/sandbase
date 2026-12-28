@@ -180,8 +180,8 @@ Prompt caching works through `cache_control` blocks on `/v1/messages`; a repeat 
 
 ### Related models
 
-- [Claude Haiku 5.5](/models/anthropic/claude-haiku-5.5): the current Haiku tier.
-- [Claude Sonnet 4.5](/models/anthropic/claude-sonnet-4.5): the Sonnet model of the same generation, for harder tasks.
+- [Claude Haiku 5.5](claude-haiku-5.5.md): the current Haiku tier.
+- [Claude Sonnet 4.5](claude-sonnet-4.5.md): the Sonnet model of the same generation, for harder tasks.
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-haiku-4.5.json`](../../../catalog/models/anthropic/claude-haiku-4.5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-haiku-4.5

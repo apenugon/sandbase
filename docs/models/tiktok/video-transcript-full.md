@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` from the TikTok share link or browser address bar. It has the form `https://www.tiktok.com/@user/video/<id>`.
 - Set `wordTimestamps` to `true` to get per-word timings inside each segment. Words carry timings only, with no per-word confidence.
-- For video metadata such as stats and the play URL, call [TikTok Video Details](/apis/tiktok/app-v3/one-video).
+- For video metadata such as stats and the play URL, call [TikTok Video Details](app-v3/one-video.md).
 
 ### Pricing
 

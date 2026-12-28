@@ -204,8 +204,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination supports standard offset paging up to 10,000 results, or cursor paging via `*` and `next_cursor` for deep navigation; these two methods cannot be combined.
 - The `rows` parameter accepts values from 1 to 50, defaulting to 10 results per request.
-- Full reference lists are excluded from these search results; retrieve full references using a returned DOI via [crossref/works-get](/apis/crossref/works-get).
-- Funder filters require Crossref Funder Registry IDs or DOIs, which can be looked up using [crossref/funders-search](/apis/crossref/funders-search).
+- Full reference lists are excluded from these search results; retrieve full references using a returned DOI via [crossref/works-get](works-get.md).
+- Funder filters require Crossref Funder Registry IDs or DOIs, which can be looked up using [crossref/funders-search](funders-search.md).
 - Data comes from Crossref and is returned as the source publishes it.
 
 ### Pricing

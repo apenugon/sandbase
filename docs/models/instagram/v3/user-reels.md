@@ -229,7 +229,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To get the next page, send `page_info.end_cursor` as `after`. The top-level `next_max_id` holds the same value.
 - Use `first` to set the page size, from 1 to 50. The default is 12.
 - The `data.page_info.start_cursor` mentioned for `before` was not in this response. Backward paging with `before` and `last` needs a `start_cursor` value.
-- To look up the account behind a Reel, use [Instagram User Profile (V3)](/apis/instagram/v3/user-profile). For regular posts instead of Reels, use [Instagram User Posts (V3)](/apis/instagram/v3/user-posts).
+- To look up the account behind a Reel, use [Instagram User Profile (V3)](user-profile.md). For regular posts instead of Reels, use [Instagram User Posts (V3)](user-posts.md).
 
 ### Pricing
 
@@ -237,9 +237,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-reels.json`](../../../../catalog/models/instagram/v3/user-reels.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-reels

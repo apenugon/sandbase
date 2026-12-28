@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Subtract `lost_mentions` from `new_mentions` in each row to get the net change for that period.
 - `date_from` can be no earlier than `2025-08-01`. `group_range` accepts `day`, `week`, `month` or `year`.
 - Omit `platform` to cover both Google AI Overviews and ChatGPT, or set it to `google` or `chat_gpt` to limit the data to one.
-- For a view of mention changes with other metrics, see [DataForSEO LLM Mentions Change Over Time](/apis/dataforseo/v3/ai_optimization/llm_mentions/timeseries_delta/live) or [DataForSEO LLM Mentions History](/apis/dataforseo/v3/ai_optimization/llm_mentions/historical/live).
+- For a view of mention changes with other metrics, see [DataForSEO LLM Mentions Change Over Time](../timeseries_delta/live.md) or [DataForSEO LLM Mentions History](../historical/live.md).
 
 ### Pricing
 

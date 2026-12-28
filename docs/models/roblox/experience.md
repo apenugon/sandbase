@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must provide exactly one of place_id, universe_id, or url in the request body.
 - Timestamps in fields such as created and updated use ISO 8601 UTC format strings.
-- To find experiences by keyword or browse ranked lists, use [roblox/search](/apis/roblox/search) or [roblox/charts](/apis/roblox/charts).
+- To find experiences by keyword or browse ranked lists, use [roblox/search](search.md) or [roblox/charts](charts.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

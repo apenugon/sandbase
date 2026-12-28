@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts a company identifier as an alphanumeric ID, slug (e.g., 'nvidia'), or domain name (e.g., 'nvidia.com').
 - Returns an empty `data` array if the specified company has no recorded podcast advertising activity.
 - Pagination is handled using the opaque `cursor` field; all initial filters must be repeated on subsequent requests.
-- To view podcasts where the brand currently advertises instead of recommendations, query [particle/advertising-company-shows](/apis/particle/advertising-company-shows).
+- To view podcasts where the brand currently advertises instead of recommendations, query [particle/advertising-company-shows](advertising-company-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

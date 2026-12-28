@@ -137,7 +137,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON body `{}`. The API has no parameters, so it has no pagination or filters.
 - Slugs are lowercase and use hyphens between words, such as `backend-engineer`.
-- To see jobs and companies on Wellfound, try [Wellfound Trending Jobs](/apis/wellfound/trending-jobs) or [Wellfound Company Jobs](/apis/wellfound/company-jobs).
+- To see jobs and companies on Wellfound, try [Wellfound Trending Jobs](trending-jobs.md) or [Wellfound Company Jobs](company-jobs.md).
 
 ### Pricing
 

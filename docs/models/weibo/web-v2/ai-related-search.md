@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the topic format `#TopicName#` for `keyword`, for example `#OpenAI#`, as the parameter description recommends.
 - The response has no separate JSON fields for questions, bloggers, or posts. Parse `data.html` to get them.
-- To read full posts found this way, call [Weibo Post Detail](/apis/weibo/web-v2/post-detail). For more keyword ideas, try [Weibo Similar Search Recommendations](/apis/weibo/web-v2/similar-search).
+- To read full posts found this way, call [Weibo Post Detail](post-detail.md). For more keyword ideas, try [Weibo Similar Search Recommendations](similar-search.md).
 
 ### Pricing
 
@@ -150,9 +150,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
-- [Weibo All Groups Information](/apis/weibo/web-v2/all-groups): Retrieves complete group information on the Weibo platform.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo All Groups Information](all-groups.md): Retrieves complete group information on the Weibo platform.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/ai-related-search.json`](../../../../catalog/models/weibo/web-v2/ai-related-search.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/ai-related-search

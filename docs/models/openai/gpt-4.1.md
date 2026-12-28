@@ -195,9 +195,9 @@ Real response to "Reply in exactly three bullet points, each under ten words: wh
 
 ### Related models
 
-- [GPT-4.1 Mini](/models/openai/gpt-4.1-mini): the mid-size GPT-4.1 tier with lower latency and price.
-- [GPT-4.1 Nano](/models/openai/gpt-4.1-nano): the smallest GPT-4.1 tier for classification and autocompletion.
-- [GPT-4o](/models/openai/gpt-4o): the previous generation, with a 128,000-token context window.
+- [GPT-4.1 Mini](gpt-4.1-mini.md): the mid-size GPT-4.1 tier with lower latency and price.
+- GPT-4.1 Nano: the smallest GPT-4.1 tier for classification and autocompletion.
+- [GPT-4o](gpt-4o.md): the previous generation, with a 128,000-token context window.
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-4.1.json`](../../../catalog/models/openai/gpt-4.1.json) · Store page: https://www.sandbase.ai/model/openai/gpt-4.1

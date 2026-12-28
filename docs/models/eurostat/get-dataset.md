@@ -98,8 +98,8 @@ Returns the metadata card, structure definitions, and allowed dimension values f
 
 ### Use cases
 
-- Inspect allowed dimension codes before building filtering parameters for [eurostat/query-data](/apis/eurostat/query-data).
-- Display dataset descriptive information, such as titles and update dates, discovered via [eurostat/search-datasets](/apis/eurostat/search-datasets).
+- Inspect allowed dimension codes before building filtering parameters for [eurostat/query-data](query-data.md).
+- Display dataset descriptive information, such as titles and update dates, discovered via [eurostat/search-datasets](search-datasets.md).
 - Check the available historical date range using the oldest and latest observed reporting periods.
 - Retrieve the direct link to the official European Statistical System Metadata Structure (ESMS) report for methodology verification.
 
@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The dataset 'code' is case-insensitive and must match the pattern ^[A-Za-z0-9_]{1,64}$.
 - Use 'max_codes' to limit the returned codes per dimension; check 'dimensions[].codes_truncated' to see if any codes were excluded by that limit.
-- Use this API after discovering datasets via [eurostat/search-datasets](/apis/eurostat/search-datasets) to gather parameters for [eurostat/query-data](/apis/eurostat/query-data).
+- Use this API after discovering datasets via [eurostat/search-datasets](search-datasets.md) to gather parameters for [eurostat/query-data](query-data.md).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

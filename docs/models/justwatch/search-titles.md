@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `query` parameter accepts only plain text search strings; it does not resolve direct IMDb or TMDB identifiers.
 - Country codes must be provided as uppercase ISO 3166-1 alpha-2 strings (e.g., 'US', 'DE'), and language codes must be lowercase ISO 639-1 strings (e.g., 'en').
 - Pagination is cursor-based; supply the returned `next_cursor` value to the `cursor` parameter to retrieve subsequent pages.
-- For the complete title catalog record, use [justwatch/title-detail](/apis/justwatch/title-detail), or use [justwatch/title-offers](/apis/justwatch/title-offers) to retrieve viewing offers across multiple countries simultaneously.
+- For the complete title catalog record, use [justwatch/title-detail](title-detail.md), or use [justwatch/title-offers](title-offers.md) to retrieve viewing offers across multiple countries simultaneously.
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

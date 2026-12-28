@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `page` and `limit` (max 100). The `pagination` object returns `hasMore`, `pageCount` and `totalCount`.
 - Use `contentLabelID` values from `contentTags` as `content_label_ids`, comma separated, to filter by label.
 - IDs such as `itemID` and `authorID` and counts such as `followers` come back as strings.
-- To get more on a single post, call [TikTok Top contents item detail](/apis/tiktok/ads/top-contents-item-detail).
+- To get more on a single post, call [TikTok Top contents item detail](top-contents-item-detail.md).
 
 ### Pricing
 

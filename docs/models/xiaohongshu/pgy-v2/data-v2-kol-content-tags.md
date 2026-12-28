@@ -148,8 +148,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a plain list of tag objects. Use the `name` value as the tag. The other keys can be `null`.
 - The `userId` is a 24-character hex string, for example `5c668b3e0000000012021605`.
-- To find a creator's `userId`, use [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
-- For profile details of the same creator, call [Xiaohongshu Pugongying Creator Profile](/apis/xiaohongshu/pgy-v2/blogger-user-id).
+- To find a creator's `userId`, use [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
+- For profile details of the same creator, call [Xiaohongshu Pugongying Creator Profile](blogger-user-id.md).
 
 ### Pricing
 

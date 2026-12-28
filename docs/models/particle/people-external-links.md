@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Identify target people using their recommended person slug, knowledge-graph entity slug, or encoded ID.
 - Pagination is managed via `limit` and an opaque `cursor` string; omit `limit` to retrieve all external links in one call.
-- To resolve a specific social handle back to a person entity, query [particle/entities-lookup](/apis/particle/entities-lookup).
+- To resolve a specific social handle back to a person entity, query [particle/entities-lookup](entities-lookup.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Keywords in the query parameter are split by whitespace and evaluated case-insensitively; all terms must appear in either the title or the code.
 - Pagination is handled by passing cursor strings from previous responses into the continuation parameter alongside limit.
-- Obtained dataset codes can be passed directly to [eurostat/get-dataset](/apis/eurostat/get-dataset) or [eurostat/query-data](/apis/eurostat/query-data) to access table data and structures.
+- Obtained dataset codes can be passed directly to [eurostat/get-dataset](get-dataset.md) or [eurostat/query-data](query-data.md) to access table data and structures.
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

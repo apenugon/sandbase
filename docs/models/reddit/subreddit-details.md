@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the name exactly as it appears on Reddit. `AskReddit` works and `askreddit` does not.
 - `weeklyActiveUsers` and `advertiserCategory` can come back as `null`. Add them to `requireFields` to route the call to a source that can return them. This can raise the price.
-- For more detail on a community, try [Reddit App Subreddit Info](/apis/reddit/app/subreddit-info). For its posts, use [Reddit Subreddit Posts](/apis/reddit/subreddit-posts).
+- For more detail on a community, try [Reddit App Subreddit Info](app/subreddit-info.md). For its posts, use [Reddit Subreddit Posts](subreddit-posts.md).
 
 ### Pricing
 

@@ -99,7 +99,7 @@ Same call via the path form: `POST /v1/api/courtlistener/dockets-docket-entries`
 
 ## Details
 
-This endpoint returns docket entries for a specific federal PACER court docket identified by its CourtListener docket ID. Each entry includes filing dates, document numbers, descriptions, and direct URLs to RECAP documents or CourtListener entry pages. It requires a valid `docket_id`, which can be retrieved using [courtlistener/dockets-search-dockets](/apis/courtlistener/dockets-search-dockets).
+This endpoint returns docket entries for a specific federal PACER court docket identified by its CourtListener docket ID. Each entry includes filing dates, document numbers, descriptions, and direct URLs to RECAP documents or CourtListener entry pages. It requires a valid `docket_id`, which can be retrieved using [courtlistener/dockets-search-dockets](dockets-search-dockets.md).
 
 ### Use cases
 
@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Date parameters `filed_after` and `filed_before` must strictly follow the `YYYY-MM-DD` format.
 - Pagination via the `cursor` parameter is not supported for keyless requests; providing a cursor will result in an upstream error.
-- You can discover case identifiers using [courtlistener/dockets-search-dockets](/apis/courtlistener/dockets-search-dockets) before querying docket entries.
+- You can discover case identifiers using [courtlistener/dockets-search-dockets](dockets-search-dockets.md) before querying docket entries.
 - Set `available_only` to `true` to restrict returned entries solely to those with accessible RECAP PDFs.
 - Data comes from CourtListener and is returned as the source publishes it.
 

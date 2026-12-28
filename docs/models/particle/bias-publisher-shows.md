@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is handled using the opaque `cursor` string and `has_more` flag; subsequent requests must supply the cursor along with identical query parameters.
 - Multiple bias classifications can be filtered simultaneously by passing comma-separated values (for example, `LEFT,LEANS_LEFT`) to the `bias` parameter.
 - Sorting can be configured via `sort` using `lean_score` (-3 to +3 scale), `evaluated_at`, or `name`, combined with the `order` parameter set to `asc` or `desc`.
-- For publisher-level aggregated lean scores instead of show breakdowns, see [particle/bias-publisher](/apis/particle/bias-publisher).
+- For publisher-level aggregated lean scores instead of show breakdowns, see [particle/bias-publisher](bias-publisher.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

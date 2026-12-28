@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `location_code` picks the marketplace (2840 = amazon.com); `language_code` uses Amazon's form such as `en_US`.
-- For one product's full page use [Amazon ASIN](/apis/dataforseo/v3/merchant/amazon/asin/live/advanced).
+- For one product's full page use [Amazon ASIN](../../asin/live/advanced.md).
 
 ### Pricing
 
@@ -190,9 +190,9 @@ Billed at the actual cost of each call, about $0.0033 for the request above. Fai
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/merchant/amazon/products/live/advanced.json`](../../../../../../../../catalog/models/dataforseo/v3/merchant/amazon/products/live/advanced.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/merchant/amazon/products/live/advanced

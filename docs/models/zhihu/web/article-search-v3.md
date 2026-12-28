@@ -247,7 +247,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `offset` and `limit`. The `next` URL in `paging` shows `limit=20` and `offset=20` for the second page.
 - Copy `search_action_info.search_hash_id` into `search_hash_id` when you request later pages.
 - Result blocks differ by `type`, so check `data[].type` before you read fields. `hot_timing` blocks have no `highlight` text and no `author`.
-- To read a full question, call [Zhihu Question Detail](/apis/zhihu/web/question-detail). For one answer, call [Zhihu Answer Details](/apis/zhihu/web/answer-detail).
+- To read a full question, call [Zhihu Question Detail](question-detail.md). For one answer, call [Zhihu Answer Details](answer-detail.md).
 
 ### Pricing
 
@@ -255,9 +255,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu Hot List](/apis/zhihu/web/hot-list): Get the Zhihu hot list: trending questions with title, excerpt, heat, answer and follower counts, and links.
-- [Get Zhihu AI Search (v2)](/apis/zhihu/web/ai-search-stream): Get Zhihu AI Search results (new endpoint).
-- [Get Zhihu Answer Detail](/apis/zhihu/web/answer-detail): Get a single Zhihu answer's detail (content / stats / author / question, etc.).
+- [Zhihu Hot List](hot-list.md): Get the Zhihu hot list: trending questions with title, excerpt, heat, answer and follower counts, and links.
+- [Get Zhihu AI Search (v2)](ai-search-stream.md): Get Zhihu AI Search results (new endpoint).
+- [Get Zhihu Answer Detail](answer-detail.md): Get a single Zhihu answer's detail (content / stats / author / question, etc.).
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/article-search-v3.json`](../../../../catalog/models/zhihu/web/article-search-v3.json) · Store page: https://www.sandbase.ai/model/zhihu/web/article-search-v3

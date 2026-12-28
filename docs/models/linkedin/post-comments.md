@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the post URL from the LinkedIn post page and pass it as `url`.
 - Use `limit` to cap the number of comments (1 to 100, default 100). Use `postedLimit` to keep only recent comments, for example `24h` or `week`.
 - Each comment `id` is a long numeric string. Keep it as a string.
-- To see replies or likes for a comment, call [LinkedIn Comment Replies](/apis/linkedin/comment-replies) or [LinkedIn Comment Reactions](/apis/linkedin/comment-reactions).
+- To see replies or likes for a comment, call [LinkedIn Comment Replies](comment-replies.md) or [LinkedIn Comment Reactions](comment-reactions.md).
 
 ### Pricing
 

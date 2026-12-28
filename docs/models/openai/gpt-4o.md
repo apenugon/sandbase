@@ -194,9 +194,9 @@ Real response to "In two sentences, explain why the sky looks red at sunset." th
 
 ### Related models
 
-- [GPT-4o (2024-11-20)](/models/openai/gpt-4o-2024-11-20): the latest dated GPT-4o snapshot, for pinned behavior.
-- [GPT-4o-mini](/models/openai/gpt-4o-mini): the small, cheaper GPT-4o model for high-volume tasks.
-- [GPT-4.1](/models/openai/gpt-4.1): the next non-reasoning generation with a 1M-token context.
+- GPT-4o (2024-11-20): the latest dated GPT-4o snapshot, for pinned behavior.
+- [GPT-4o-mini](gpt-4o-mini.md): the small, cheaper GPT-4o model for high-volume tasks.
+- [GPT-4.1](gpt-4.1.md): the next non-reasoning generation with a 1M-token context.
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-4o.json`](../../../catalog/models/openai/gpt-4o.json) · Store page: https://www.sandbase.ai/model/openai/gpt-4o

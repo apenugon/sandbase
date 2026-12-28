@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a person slug, knowledge-graph slug, or encoded ID via the `id` field.
 - Paginate through results by passing the opaque `cursor` string from previous responses along with the identical request filters.
-- To view individual episode records rather than show-level aggregations, use [particle/people-guest-appearances](/apis/particle/people-guest-appearances).
+- To view individual episode records rather than show-level aggregations, use [particle/people-guest-appearances](people-guest-appearances.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

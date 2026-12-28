@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To begin polling from the present moment, make an initial call without since_serial to capture head_serial, then pass that value as since_serial on the next request.
 - When new events are returned, use next_serial to advance the cursor sequentially across subsequent calls.
-- To fetch comprehensive metadata for projects or versions identified in the changelog events, use [pypi/project](/apis/pypi/project) or [pypi/release](/apis/pypi/release).
+- To fetch comprehensive metadata for projects or versions identified in the changelog events, use [pypi/project](project.md) or [pypi/release](release.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

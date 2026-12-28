@@ -139,7 +139,7 @@ Failed runs are not charged.
 
 ### All modes in one model
 
-This page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-image-2.0`), which uses xAI's own request and response format.
+This page uses the SandBase API: `POST https://api.sandbase.ai/v1/run` with the fields above, and a SandBase response (`id`, then `outputs[].url` from `GET /v1/generations/{id}`). [Grok Imagine Image 2.0](../../grok-imagine-image-2.0.md) takes every input mode in one model, and also serves the xAI API at `https://api.sandbase.ai/grok/v1` (`model: grok-imagine-image-2.0`), which uses xAI's own request and response format.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-image/2.0/edit.json`](../../../../../catalog/models/x-ai/grok-imagine-image/2.0/edit.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-image/2.0/edit

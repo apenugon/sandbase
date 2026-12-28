@@ -135,8 +135,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Day and week values use the `YYYYMMDD` format, for example `20261102`. The month value uses `YYYYMM`, for example `202610`.
 - The week values are dates, not week numbers. In the sample, `brand_latest_week` is `20261024` while `keyword_latest_week` is `20261102`, so the data types differ.
-- For keyword-specific dates, call [Douyin Index Keyword Valid Dates](/apis/douyin/index/keyword-valid-date). For brand-specific dates, call [Douyin Brand Valid Information](/apis/douyin/index/brand-valid-info).
-- For content guide dates, call [Douyin Content Guide Valid Dates](/apis/douyin/index/content-valid-date).
+- For keyword-specific dates, call [Douyin Index Keyword Valid Dates](keyword-valid-date.md). For brand-specific dates, call [Douyin Brand Valid Information](brand-valid-info.md).
+- For content guide dates, call [Douyin Content Guide Valid Dates](content-valid-date.md).
 
 ### Pricing
 
@@ -144,9 +144,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
-- [Douyin Brand Hot Videos Time Scope](/apis/douyin/index/brand-hot-videos-time-scope): Returns the queryable time scope for Douyin brand hot videos.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Brand Hot Videos Time Scope](brand-hot-videos-time-scope.md): Returns the queryable time scope for Douyin brand hot videos.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/all-valid-date.json`](../../../../catalog/models/douyin/index/all-valid-date.json) · Store page: https://www.sandbase.ai/model/douyin/index/all-valid-date

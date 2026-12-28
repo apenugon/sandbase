@@ -275,9 +275,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Publication identifiers can be discovered via [ofac/publications](/apis/ofac/publications) or [ofac/source-status](/apis/ofac/source-status).
+- Publication identifiers can be discovered via [ofac/publications](publications.md) or [ofac/source-status](source-status.md).
 - The `publication_id` parameter accepts either a bare numeric ID (such as `"1045"`) or a direct URL path (such as `"/changes/1045"`).
-- For records with an action of `change`, the payload includes only modified attributes; retrieve the complete profile using [ofac/record](/apis/ofac/record).
+- For records with an action of `change`, the payload includes only modified attributes; retrieve the complete profile using [ofac/record](record.md).
 - The endpoint returns a 404 error if the service has no delta available for the provided publication ID.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 

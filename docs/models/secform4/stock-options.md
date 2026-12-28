@@ -153,8 +153,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is empty. The response gives no pagination parameters.
 - Numeric values such as `shares_traded` and `conversion_price` come back as strings with commas or a `$` sign, so parse them before doing math.
-- For all insider trades at one company, call [SECForm4 Company Insider Trading](/apis/secform4/company-insider-trading).
-- For open market purchases and sales instead of option activity, see [SECForm4 Insider Buys](/apis/secform4/insider-buys) and [SECForm4 Insider Sales](/apis/secform4/insider-sales).
+- For all insider trades at one company, call [SECForm4 Company Insider Trading](company-insider-trading.md).
+- For open market purchases and sales instead of option activity, see [SECForm4 Insider Buys](insider-buys.md) and [SECForm4 Insider Sales](insider-sales.md).
 
 ### Pricing
 

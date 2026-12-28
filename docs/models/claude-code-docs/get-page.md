@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Supply the section parameter or append an anchor to the URL (e.g., #pretooluse) to isolate a single heading and its subsections.
 - Set max_chars to inspect the page outline and description without returning the full Markdown body.
 - Unknown page paths or nonexistent section anchors return a not_found error.
-- To find valid page paths across the documentation, search or list pages with [claude-code-docs/list-pages](/apis/claude-code-docs/list-pages) or [claude-code-docs/search-docs](/apis/claude-code-docs/search-docs).
+- To find valid page paths across the documentation, search or list pages with [claude-code-docs/list-pages](list-pages.md) or [claude-code-docs/search-docs](search-docs.md).
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

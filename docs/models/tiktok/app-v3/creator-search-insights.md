@@ -270,7 +270,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `limit` and `offset`. Use the returned `cursor` as the next `offset` while `has_more` is `true`.
 - Set `tab` to one of `all`, `content_gap`, `follower_searched`, `life_style`, `topics`, `challenges`, `sounds` or `hashtags`.
 - Narrow results with `category_filters` (for example `Gaming` or `Food`) and `language_filters` (for example `en` or `es`).
-- For one topic's history or related videos, call [TikTok Creator Search Insights Trend](/apis/tiktok/app-v3/creator-search-insights-trend), [TikTok Creator Search Insights Detail](/apis/tiktok/app-v3/creator-search-insights-detail) or [TikTok Creator Search Insights Videos](/apis/tiktok/app-v3/creator-search-insights-videos).
+- For one topic's history or related videos, call [TikTok Creator Search Insights Trend](creator-search-insights-trend.md), [TikTok Creator Search Insights Detail](creator-search-insights-detail.md) or [TikTok Creator Search Insights Videos](creator-search-insights-videos.md).
 
 ### Pricing
 
@@ -278,9 +278,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check if live room is online The Room ID of the live room can be obtained from the `/api/v1/tiktok/web/get_live_room_id` interface through the live room link.
-- [Batch check if live rooms are online](/apis/tiktok/app-v3/check-live-room-online-batch): Batch check TikTok live rooms' online status, supports up to 50 room IDs Room IDs can be retrieved from `/api/v1/tiktok/web/get_live_room_id`.
-- [Get content translation data](/apis/tiktok/app-v3/content-translate): Get content translation data.
+- [TikTok LIVE Status](check-live-room-online.md): Check if live room is online The Room ID of the live room can be obtained from the `/api/v1/tiktok/web/get_live_room_id` interface through the live room link.
+- [Batch check if live rooms are online](check-live-room-online-batch.md): Batch check TikTok live rooms' online status, supports up to 50 room IDs Room IDs can be retrieved from `/api/v1/tiktok/web/get_live_room_id`.
+- [Get content translation data](content-translate.md): Get content translation data.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/creator-search-insights.json`](../../../../catalog/models/tiktok/app-v3/creator-search-insights.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/creator-search-insights

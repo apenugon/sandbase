@@ -251,7 +251,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date range filters (published_from/published_to and modified_from/modified_to) require YYYY-MM-DD format, must include both start and end days, and cannot span more than 120 days.
 - cpe_match and cpe_name are mutually exclusive parameters; results truncate the embedded CPE list to a maximum of 25 records per vulnerability.
 - Pass next_cursor from the response to cursor in the next request to paginate results sequentially.
-- To look up the complete CPE list and reference links for a specific identifier, use [nvd/cve](/apis/nvd/cve).
+- To look up the complete CPE list and reference links for a specific identifier, use [nvd/cve](cve.md).
 - Data comes from NVD and is returned as the source publishes it.
 
 ### Pricing

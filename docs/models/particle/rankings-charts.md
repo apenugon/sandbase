@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To find valid slugs for the category_slug and country parameters, consult [particle/rankings-categories](/apis/particle/rankings-categories) and [particle/rankings-countries](/apis/particle/rankings-countries).
+- To find valid slugs for the category_slug and country parameters, consult [particle/rankings-categories](rankings-categories.md) and [particle/rankings-countries](rankings-countries.md).
 - Pagination is handled using opaque cursor strings; supply the returned cursor alongside original filter values to fetch subsequent pages.
 - When filtering by podcast_id, the response only returns the active ranking slots where that specific show appears rather than the entire chart.
 - Rank limits can be bounded using min_rank and max_rank to fetch specific position bands within the 200 total chart slots.

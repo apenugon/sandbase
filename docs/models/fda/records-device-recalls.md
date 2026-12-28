@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query and record_id parameters are mutually exclusive; omit both to browse default records sorted by the source.
 - Query expressions use openFDA syntax without URL encoding, requiring literal spaces around operators like AND, OR, and TO (e.g., report_date:[20250101 TO 20251231]).
 - Pagination is managed through skip and limit, with next_skip indicating the offset for the following page.
-- This endpoint covers enforcement recalls; for pre-market classifications and safety alerts, refer to [fda/devices-device-classifications](/apis/fda/devices-device-classifications) or [fda/adverse-events-device-events](/apis/fda/adverse-events-device-events).
+- This endpoint covers enforcement recalls; for pre-market classifications and safety alerts, refer to [fda/devices-device-classifications](devices-device-classifications.md) or [fda/adverse-events-device-events](adverse-events-device-events.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `photo_id` is a string of digits, for example `5193494945927590140`. The same value comes back in `photo.photoId`.
 - `photo.share_info` holds the author and post IDs in the short form used in share links.
-- To start from a share link instead of an ID, use [Kuaishou Single Video by URL](/apis/kuaishou/web/one-video-by-url).
-- To read the comments on this video, call [Kuaishou Video Comments (Web)](/apis/kuaishou/web/one-video-comment).
+- To start from a share link instead of an ID, use [Kuaishou Single Video by URL](one-video-by-url.md).
+- To read the comments on this video, call [Kuaishou Video Comments (Web)](one-video-comment.md).
 
 ### Pricing
 
@@ -193,9 +193,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Web Share Short URL](/apis/kuaishou/web/generate-share-short-url): Returns a shareable short URL for a specified Kuaishou video or photo post.
-- [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id): Resolves a Kuaishou user ID from a provided user share link.
-- [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1): Returns the current trending hot list from Kuaishou Web.
+- [Kuaishou Web Share Short URL](generate-share-short-url.md): Returns a shareable short URL for a specified Kuaishou video or photo post.
+- [Kuaishou User ID Lookup](get-user-id.md): Resolves a Kuaishou user ID from a provided user share link.
+- [Kuaishou Web Hot List](hot-list-v1.md): Returns the current trending hot list from Kuaishou Web.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/web/one-video-v2.json`](../../../../catalog/models/kuaishou/web/one-video-v2.json) · Store page: https://www.sandbase.ai/model/kuaishou/web/one-video-v2

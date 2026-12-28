@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `handle` (with the leading `@`) or `channelId`. The example request uses `handle`.
 - To page through results, pass the `data.nextCursor` value as `cursor` in the next request. Stop when it is `null`.
-- To list the videos in a playlist, pass its `id` to [YouTube Playlist](/apis/youtube/playlist).
-- To get the channel's own uploads, use [YouTube Channel Videos](/apis/youtube/channel-videos).
+- To list the videos in a playlist, pass its `id` to [YouTube Playlist](playlist.md).
+- To get the channel's own uploads, use [YouTube Channel Videos](channel-videos.md).
 
 ### Pricing
 

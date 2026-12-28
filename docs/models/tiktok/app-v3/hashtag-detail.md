@@ -187,9 +187,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `ch_id` is a numeric ID sent as a string, for example `7551`. Find IDs with [TikTok Hashtag Search Results](/apis/tiktok/app-v3/hashtag-search-result).
+- `ch_id` is a numeric ID sent as a string, for example `7551`. Find IDs with [TikTok Hashtag Search Results](hashtag-search-result.md).
 - `region` supports `US`, `GB`, `FR`, `JP`, `VN`, `SG`. The default is `US`.
-- To list videos that use the hashtag, call [TikTok Hashtag Video List](/apis/tiktok/app-v3/hashtag-video-list) next.
+- To list videos that use the hashtag, call [TikTok Hashtag Video List](hashtag-video-list.md) next.
 - Many fields, such as those under `ch_info.author`, return `null` for this hashtag.
 
 ### Pricing
@@ -198,9 +198,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/hashtag-detail.json`](../../../../catalog/models/tiktok/app-v3/hashtag-detail.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/hashtag-detail

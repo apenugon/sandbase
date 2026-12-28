@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Search terms yield the most accurate results when provided in Dutch.
 - Results are capped by `max_page` (up to 20 pages maximum), and subsequent pages can be requested using the parameters provided in `next_input`.
-- To look up full item details using `results[].id`, use the [bol/product](/apis/bol/product) API.
+- To look up full item details using `results[].id`, use the [bol/product](product.md) API.
 - Data comes from bol.com and is returned as the source publishes it.
 
 ### Pricing

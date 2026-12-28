@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page size is fixed at 10. Increase `page` to read more results, and check `pagination.has_more` to see if another page exists.
 - `pagination.total_count` shows the total number of matching results, and `pagination.limit` shows the page size.
 - Count fields and IDs come back as strings, so convert them to numbers before sorting or comparing.
-- To get full detail for a video from `content_list[].id`, try [Douyin Video Detail](/apis/douyin/app-v3/one-video-v3) or [Douyin Video Statistics](/apis/douyin/app-v3/video-statistics).
+- To get full detail for a video from `content_list[].id`, try [Douyin Video Detail](app-v3/one-video-v3.md) or [Douyin Video Statistics](app-v3/video-statistics.md).
 
 ### Pricing
 

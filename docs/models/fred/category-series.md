@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The list key is spelled `seriess` in the response.
 - `limit` defaults to 1000 and `offset` defaults to 0. Raise `offset` to read further pages when `count` is larger than `limit`.
 - `last_updated` uses the format `YYYY-MM-DD HH:MM:SS` followed by a UTC offset. The `notes` field appears only on some series.
-- To get values for a series, call [FRED Get Series Observations](/apis/fred/series-observations) with its `id`. To browse subcategories, use [FRED Get Category Children](/apis/fred/category-children).
+- To get values for a series, call [FRED Get Series Observations](series-observations.md) with its `id`. To browse subcategories, use [FRED Get Category Children](category-children.md).
 
 ### Pricing
 

@@ -164,8 +164,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the `next_cursor` value from the response as `cursor` in the next request. Keep the same `list_id`.
 - Stop paging when `more_users` is `false`.
-- `user_id` is a numeric string. Use it with [Twitter (X) User Profile](/apis/twitter/web/user-profile) to look up a follower in more detail.
-- To get the people who belong to the list instead of its followers, use [Twitter List members](/apis/twitter/web/list-members).
+- `user_id` is a numeric string. Use it with [Twitter (X) User Profile](user-profile.md) to look up a follower in more detail.
+- To get the people who belong to the list instead of its followers, use [Twitter List members](list-members.md).
 
 ### Pricing
 

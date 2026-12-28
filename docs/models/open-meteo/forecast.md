@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only the variables you list in `current`, `hourly`, `daily` or `minutely_15` come back. A request with no variable list returns just the location and time zone fields.
 - `daily` needs `timezone`. Set it to an IANA name like `Europe/Berlin`, or to `auto` to resolve it from the coordinates.
 - Use `forecast_days` (0-16) for the range, or `start_date` and `end_date` in `yyyy-mm-dd` format. Use `past_days` to include earlier days.
-- To look up coordinates from a place name, call [Open-Meteo Geocoding](/apis/open-meteo/geocoding). For older dates, use [Open-Meteo Historical Weather](/apis/open-meteo/archive).
+- To look up coordinates from a place name, call [Open-Meteo Geocoding](geocoding.md). For older dates, use [Open-Meteo Historical Weather](archive.md).
 
 ### Pricing
 

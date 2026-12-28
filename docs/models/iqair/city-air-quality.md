@@ -285,7 +285,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `city`, `state` and `country` slugs from the `url` of a result in [IQAir Live City Ranking](/apis/iqair/live-city-ranking) or [IQAir World Air Quality](/apis/iqair/world-air-quality).
+- Get the `city`, `state` and `country` slugs from the `url` of a result in [IQAir Live City Ranking](live-city-ranking.md) or [IQAir World Air Quality](world-air-quality.md).
 - Timestamps in `ts` use ISO 8601 UTC format, for example `2026-11-03T08:00:00.000Z`.
 - `data.details.recommendations` is repeated in `data.recommendations`, so you can read either one.
 - Station `url` values and breadcrumb `url` values are relative paths, such as `/usa/new-york/new-york`.

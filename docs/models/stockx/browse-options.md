@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the returned `sorts[].id` values into [stockx/search-products](/apis/stockx/search-products) or [stockx/browse-products](/apis/stockx/browse-products) to control result ordering.
+- Pass the returned `sorts[].id` values into [stockx/search-products](search-products.md) or [stockx/browse-products](browse-products.md) to control result ordering.
 - The country parameter accepts ISO 3166-1 alpha-2 codes, with US and GB being verified upstream markets.
 - This endpoint returns a fixed set of options and does not take pagination parameters.
 - Data comes from StockX and is returned as the source publishes it.

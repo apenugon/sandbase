@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Court filters must use exact CourtListener IDs (such as scotus or ca9) rather than state abbreviations or full names; use [courtlistener/courts-courts](/apis/courtlistener/courts-courts) to look up valid identifiers.
+- Court filters must use exact CourtListener IDs (such as scotus or ca9) rather than state abbreviations or full names; use [courtlistener/courts-courts](courts-courts.md) to look up valid identifiers.
 - Filing date filters (filed_after and filed_before) require the YYYY-MM-DD format.
 - Keyless searches return up to 20 results sorted by newest matches first; cursor pagination and alternative sort orders are not supported without an authenticated token.
 - Data comes from CourtListener and is returned as the source publishes it.

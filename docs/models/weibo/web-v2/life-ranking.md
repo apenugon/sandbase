@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request has no parameters. Send `{}` as the body.
 - `rank` starts at 0 and `realpos` starts at 1. Both give the order of the list.
 - Badge fields such as `icon`, `icon_desc` and `icon_width` are missing on items without a badge.
-- For other ranking lists, try [Weibo Social Ranking](/apis/weibo/web-v2/social-ranking) or [Weibo Entertainment Ranking](/apis/weibo/web-v2/entertainment-ranking).
+- For other ranking lists, try [Weibo Social Ranking](social-ranking.md) or [Weibo Entertainment Ranking](entertainment-ranking.md).
 
 ### Pricing
 
@@ -152,9 +152,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/life-ranking.json`](../../../../catalog/models/weibo/web-v2/life-ranking.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/life-ranking

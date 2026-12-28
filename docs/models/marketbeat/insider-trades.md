@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - All values in each row are display strings, including dates, share counts and prices. Dates look like `10/27/2026`, prices like `$343.36`, and share counts like `2,399`. Remove `$` and `,` and parse them before you do math.
 - `Buy/Sell` shows the direction of the trade. The sample rows show `Sell`, and `Total Transaction` holds the full dollar value, for example `$823,720.64`.
 - The sample rows are listed with the newest `Transaction Date` first.
-- To find a ticker first, use [MarketBeat Search Stocks](/apis/marketbeat/search-stocks). For a broader view of the company, call [MarketBeat Stock Overview](/apis/marketbeat/stock-overview).
+- To find a ticker first, use [MarketBeat Search Stocks](search-stocks.md). For a broader view of the company, call [MarketBeat Stock Overview](stock-overview.md).
 
 ### Pricing
 

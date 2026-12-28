@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Separate keywords with commas in `keyword_list`, for example `人工智能,华为`.
 - Write `start_date` and `end_date` as `YYYYMMDD`, for example `20251015`.
 - Set `app_name` to `aweme` for Douyin (default) or `toutiao` for Toutiao. Leave `region` empty for all regions.
-- Call [Douyin Index Keyword Valid Dates](/apis/douyin/index/keyword-valid-date) to check which dates are valid, and [Douyin Index Area List](/apis/douyin/index/all-area) for `region` values.
+- Call [Douyin Index Keyword Valid Dates](keyword-valid-date.md) to check which dates are valid, and [Douyin Index Area List](all-area.md) for `region` values.
 
 ### Pricing
 
@@ -200,9 +200,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/multi-keyword-interpretation.json`](../../../../catalog/models/douyin/index/multi-keyword-interpretation.json) · Store page: https://www.sandbase.ai/model/douyin/index/multi-keyword-interpretation

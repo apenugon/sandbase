@@ -144,8 +144,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the username exactly as it appears on Hacker News, for example `pg`.
 - Check `found` before you read `data`, because a missing user returns `found: false`.
-- To find stories and comments on Hacker News, use [Hacker News Search](/apis/hacker-news/search).
-- To read a specific story and its discussion, call [Hacker News Story](/apis/hacker-news/story) or [Hacker News Story Comments](/apis/hacker-news/story-comments).
+- To find stories and comments on Hacker News, use [Hacker News Search](search.md).
+- To read a specific story and its discussion, call [Hacker News Story](story.md) or [Hacker News Story Comments](story-comments.md).
 
 ### Pricing
 

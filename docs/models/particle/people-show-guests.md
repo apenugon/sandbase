@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The id parameter accepts a Particle ID, a numeric Apple collection ID, or a show slug; slugs must be sourced directly from API responses, as manually constructed slugs result in 404 errors.
 - Pagination uses opaque cursor tokens; keep the same request parameters when passing a cursor to retrieve subsequent pages.
-- To retrieve suggested future booking candidates rather than past guest history, use [particle/people-show-recommended-guests](/apis/particle/people-show-recommended-guests).
+- To retrieve suggested future booking candidates rather than past guest history, use [particle/people-show-recommended-guests](people-show-recommended-guests.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

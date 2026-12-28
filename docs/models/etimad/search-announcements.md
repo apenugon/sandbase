@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination is 1-based, and the server limits results to a maximum of 24 records per page via `page_size`.
-- Lookup values for filters such as `area_id` and `tender_type_id` can be retrieved using [etimad/list-lookups](/apis/etimad/list-lookups).
-- This endpoint covers direct-buy and limited-tender listings; standard competitive bids must be queried using [etimad/search-tenders](/apis/etimad/search-tenders).
+- Lookup values for filters such as `area_id` and `tender_type_id` can be retrieved using [etimad/list-lookups](list-lookups.md).
+- This endpoint covers direct-buy and limited-tender listings; standard competitive bids must be queried using [etimad/search-tenders](search-tenders.md).
 - Detailed announcement pages require supplier portal authentication and are not accessible via this listing endpoint.
 - Data comes from Etimad Tenders and is returned as the source publishes it.
 

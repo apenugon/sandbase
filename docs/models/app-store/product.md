@@ -199,8 +199,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Get `product_id` from the number after `id` in an App Store URL, such as `570060128` in `.../id570060128`.
-- Use [App Store Search](/apis/app-store/search) to find an app ID from a keyword.
-- Use [App Store Reviews](/apis/app-store/reviews) to read more reviews than the few in `review_examples`.
+- Use [App Store Search](search.md) to find an app ID from a keyword.
+- Use [App Store Reviews](reviews.md) to read more reviews than the few in `review_examples`.
 - IDs in `you_may_also_like.apps[].id` and `more_by_this_developer.apps[].id` can be used as `product_id` in a new call.
 
 ### Pricing

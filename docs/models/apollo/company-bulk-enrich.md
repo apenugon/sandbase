@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass bare domains in `domains[]`, without `www.` or the `@` symbol.
 - Check `total_requested_domains`, `unique_enriched_records` and `missing_records` to see how many domains were matched.
 - Match each result to your input by `primary_domain`. The returned `name` may differ from what you expect for a domain, so verify the pair.
-- For a single company, use [Apollo Organization Enrichment](/apis/apollo/company-enrich). For full details on one company by ID, use [Apollo Get Complete Organization Info](/apis/apollo/company-record).
+- For a single company, use [Apollo Organization Enrichment](company-enrich.md). For full details on one company by ID, use [Apollo Get Complete Organization Info](company-record.md).
 
 ### Pricing
 

@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Multiple rows belong to the same earnings event if they share the same `fiscalYear` and `fiscalQuarter`; do not group resources solely by `eventDate`.
 - Use `fscl` when tracking companies across ticker renames or listing changes, or supply `companyKey` formatted as `EXCHANGE_TICKER`.
-- To retrieve written call transcripts rather than raw files, see [fiscal-ai/events-transcript](/apis/fiscal-ai/events-transcript), or track forward-looking reporting dates with [fiscal-ai/events-calendar](/apis/fiscal-ai/events-calendar).
+- To retrieve written call transcripts rather than raw files, see [fiscal-ai/events-transcript](events-transcript.md), or track forward-looking reporting dates with [fiscal-ai/events-calendar](events-calendar.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

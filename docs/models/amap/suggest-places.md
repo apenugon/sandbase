@@ -99,8 +99,8 @@ The AMap Suggest Places API returns up to approximately 10 point-of-interest (PO
 
 - Populate autocomplete search fields with place names and addresses as users type.
 - Resolve place names or street addresses into GCJ-02 latitude and longitude coordinates for map placement.
-- Retrieve unique POI IDs (`poiid`) to fetch comprehensive metadata using [amap/place-basic](/apis/amap/place-basic).
-- Find coordinates for category keywords like parking lots or restaurants to pass into routing APIs such as [amap/route-driving](/apis/amap/route-driving).
+- Retrieve unique POI IDs (`poiid`) to fetch comprehensive metadata using [amap/place-basic](place-basic.md).
+- Find coordinates for category keywords like parking lots or restaurants to pass into routing APIs such as [amap/route-driving](route-driving.md).
 
 ### Request
 
@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `city` parameter requires a valid 6-digit administrative code (adcode); you can identify codes using [amap/cities](/apis/amap/cities) or [amap/district](/apis/amap/district).
+- The `city` parameter requires a valid 6-digit administrative code (adcode); you can identify codes using [amap/cities](cities.md) or [amap/district](district.md).
 - The `query` parameter is typically submitted in Simplified Chinese and accepts specific business names, street addresses, or general category terms such as 停车场 (parking) or 餐厅 (restaurant).
 - Results return up to about 10 entries in the `suggestions` array, and the endpoint does not support offset-based pagination.
 - Data comes from AMap and is returned as the source publishes it.

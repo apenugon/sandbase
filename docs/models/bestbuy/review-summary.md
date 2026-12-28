@@ -150,8 +150,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `sku` parameter must be a string consisting of 6 to 8 digits.
-- This endpoint returns only top-level summary counts; use [bestbuy/reviews](/apis/bestbuy/reviews) to retrieve full review bodies and individual user comments.
-- Combine this data with [bestbuy/product](/apis/bestbuy/product) to display ratings alongside full product specifications.
+- This endpoint returns only top-level summary counts; use [bestbuy/reviews](reviews.md) to retrieve full review bodies and individual user comments.
+- Combine this data with [bestbuy/product](product.md) to display ratings alongside full product specifications.
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `keyword` is free text. Look up location codes and language codes in the DataForSEO docs; `2840` is the United States.
 - Some `links` and `references` values are `null` when an answer element has no cited sources.
-- To compare with other AI answers for the same keyword, call [DataForSEO ChatGPT Search Answer](/apis/dataforseo/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced) or [DataForSEO Gemini Search Answer](/apis/dataforseo/v3/ai_optimization/gemini/llm_scraper/live/advanced).
+- To compare with other AI answers for the same keyword, call [DataForSEO ChatGPT Search Answer](../../../../ai_optimization/chat_gpt/llm_scraper/live/advanced.md) or [DataForSEO Gemini Search Answer](../../../../ai_optimization/gemini/llm_scraper/live/advanced.md).
 
 ### Pricing
 

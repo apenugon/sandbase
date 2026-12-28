@@ -87,7 +87,7 @@ This API retrieves current featured photo and illustration topics from Unsplash'
 ### Use cases
 
 - Populate category navigation menus or filters in a media application.
-- Discover valid topic slugs to use with the [unsplash/get-topic](/apis/unsplash/get-topic) API.
+- Discover valid topic slugs to use with the [unsplash/get-topic](get-topic.md) API.
 - Identify seasonal or time-limited photo topics based on expiration dates.
 - Filter and display available media channels by supported media types such as photos.
 
@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requests require an empty JSON object (`{}`) with no parameters.
-- Use the values in `results[].slug` to fetch detailed data for a specific topic using [unsplash/get-topic](/apis/unsplash/get-topic).
+- Use the values in `results[].slug` to fetch detailed data for a specific topic using [unsplash/get-topic](get-topic.md).
 - Some topics have an expiration date in `ends_at`, while ongoing topics return `null`.
 - Data comes from Unsplash and is returned as the source publishes it.
 

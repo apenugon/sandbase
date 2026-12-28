@@ -257,7 +257,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `questionId` from a Zhihu question URL. In `https://www.zhihu.com/question/19550225` the ID is `19550225`.
 - To get the next page, pass the `cursor` value from `paging.next` and the `session.id` value as `sessionId`. Stop when `paging.is_end` is `true`.
 - `order` accepts `_default` or `_updated`. The default is `_updated`.
-- For full details of one answer, call [Zhihu Answer Details](/apis/zhihu/web/answer-detail). For the question itself, call [Zhihu Question Detail](/apis/zhihu/web/question-detail).
+- For full details of one answer, call [Zhihu Answer Details](web/answer-detail.md). For the question itself, call [Zhihu Question Detail](web/question-detail.md).
 
 ### Pricing
 

@@ -127,8 +127,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request has no parameters. Send `{}` as the body.
 - Dates come back as `YYYYMMDD` strings with no separators.
-- Use the returned dates as the upper bound when you call [Douyin Relation Word Analysis](/apis/douyin/index/relation-word).
-- For valid dates of other data types, call [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date).
+- Use the returned dates as the upper bound when you call [Douyin Relation Word Analysis](relation-word.md).
+- For valid dates of other data types, call [Douyin Index Valid Dates](all-valid-date.md).
 
 ### Pricing
 
@@ -136,9 +136,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/valid-date-for-relation.json`](../../../../catalog/models/douyin/index/valid-date-for-relation.json) · Store page: https://www.sandbase.ai/model/douyin/index/valid-date-for-relation

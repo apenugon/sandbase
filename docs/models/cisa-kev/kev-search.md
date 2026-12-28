@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Date parameters (`added_from`, `added_to`, `due_from`, `due_to`) require the `YYYY-MM-DD` format.
 - Pagination is controlled using `page_size` and passing the returned `next_cursor` into subsequent requests.
 - Pasting a full `cisa.gov` search or catalog URL into the `url` parameter automatically extracts and applies its embedded search criteria.
-- To quickly inspect a single vulnerability by CVE identifier, use [cisa-kev/kev-lookup](/apis/cisa-kev/kev-lookup).
+- To quickly inspect a single vulnerability by CVE identifier, use [cisa-kev/kev-lookup](kev-lookup.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `note_id` or `share_text`. The example request sends both, and either one identifies the note.
 - The note ID in the example is a 24-character hex string, such as `697c0eee000000000a03c308`.
 - The response data is a list. The note details sit in `data[].note_list[]`, and the author sits in `data[].user`.
-- To read the comments of a note, call [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments). The `comment_list` field in this response was empty.
+- To read the comments of a note, call [Xiaohongshu (RED) Note Comments](note-comments.md). The `comment_list` field in this response was empty.
 
 ### Pricing
 
@@ -197,9 +197,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments): Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor pagination.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Note Comments](note-comments.md): Get the comments on a Xiaohongshu note: comment text, time, likes, reply counts and location, with sorting and cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/image-note-detail.json`](../../../../catalog/models/xiaohongshu/app-v2/image-note-detail.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/image-note-detail

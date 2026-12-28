@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only `o_author_id` is required. Add `range` (`2` for 30 days, `3` for 90 days) to change the time window.
 - Numeric values such as `play_mid` and `like_avg` come back as strings, while `overtake` and `value` inside rate objects are numbers.
 - `play_stability` and `item_rate.interact_rate` can come back as empty objects.
-- For the individual videos behind these stats, call [Douyin Author Spread Videos](/apis/douyin/xingtu-v2/author-spread-videos).
+- For the individual videos behind these stats, call [Douyin Author Spread Videos](author-spread-videos.md).
 
 ### Pricing
 
@@ -207,9 +207,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
-- [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
-- [Douyin Xingtu Author Business Card Info](/apis/douyin/xingtu-v2/author-business-card-info): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
+- [Douyin Xingtu Author Audience Distribution](author-audience-distribution.md): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
+- [Douyin Xingtu Author Base Info](author-base-info.md): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
+- [Douyin Xingtu Author Business Card Info](author-business-card-info.md): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/author-spread-info.json`](../../../../catalog/models/douyin/xingtu-v2/author-spread-info.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/author-spread-info

@@ -191,9 +191,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `uid` from a Weibo profile. Use [Weibo User Search](/apis/weibo/web-v2/user-search) to find it from a name.
+- Get the `uid` from a Weibo profile. Use [Weibo User Search](user-search.md) to find it from a name.
 - Send `page` starting at 1 to get later pages. You can also pass the `since_id` value from the previous response.
-- Call [Weibo Post Comments](/apis/weibo/web-v2/post-comments) or [Weibo Post Detail](/apis/weibo/web-v2/post-detail) to go deeper on one post.
+- Call [Weibo Post Comments](post-comments.md) or [Weibo Post Detail](post-detail.md) to go deeper on one post.
 
 ### Pricing
 
@@ -201,9 +201,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo Real-Time Hot Search](/apis/weibo/web-v2/hot-search): Get the Weibo real-time hot search ranking: trending keywords with rank, heat value and labels such as new or hot.
-- [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo Real-Time Hot Search](hot-search.md): Get the Weibo real-time hot search ranking: trending keywords with rank, heat value and labels such as new or hot.
+- [Weibo Hot Search List](hot-search-summary.md): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/user-posts.json`](../../../../catalog/models/weibo/web-v2/user-posts.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/user-posts

@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `id` parameter requires an episode ID or slug; podcast-level slugs are not valid.
 - Use `context_lines` to define how many dialogue lines to return before and after a mention, with adjacent windows merging automatically.
 - Pagination is handled via the `cursor` parameter; pass the same request filters along with the cursor to advance through results.
-- To search for mentions across multiple episodes instead of within a single episode, use [particle/podcasts-mentions](/apis/particle/podcasts-mentions).
+- To search for mentions across multiple episodes instead of within a single episode, use [particle/podcasts-mentions](podcasts-mentions.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

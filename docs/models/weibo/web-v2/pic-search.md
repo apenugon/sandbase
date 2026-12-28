@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `pic_list[].mid` is the post ID. Pass it to [Weibo Post Detail](/apis/weibo/web-v2/post-detail) to get the full post.
+- `pic_list[].mid` is the post ID. Pass it to [Weibo Post Detail](post-detail.md) to get the full post.
 - Image and profile links start with `//`. Add `https:` before you open them.
 - Set `page` to get later result pages. It defaults to 1.
 - `total_number` returned `0` even though `pic_list` had items, so count the items in `pic_list` instead.
@@ -188,9 +188,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/pic-search.json`](../../../../catalog/models/weibo/web-v2/pic-search.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/pic-search

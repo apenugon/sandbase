@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5.4](/models/openai/gpt-5.4): the direct successor, with native computer use and a 1.05M context window
-- [GPT-5.1](/models/openai/gpt-5.1): the previous flagship, without the `xhigh` effort level
-- [GPT-6.2 Astra](/models/openai/gpt-6.2-astra): the current flagship that OpenAI's GPT-5.2 docs recommend
+- [GPT-5.4](gpt-5.4.md): the direct successor, with native computer use and a 1.05M context window
+- [GPT-5.1](gpt-5.1.md): the previous flagship, without the `xhigh` effort level
+- [GPT-6.2 Astra](gpt-6.2-astra.md): the current flagship that OpenAI's GPT-5.2 docs recommend
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.2.json`](../../../catalog/models/openai/gpt-5.2.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.2

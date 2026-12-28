@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `season_number` to `0` to look up show specials.
 - All episodes for the requested season are returned in a single list without pagination.
-- If you do not have the series ID, find it using [tmdb/search](/apis/tmdb/search) or inspect overall show metadata with [tmdb/get-title](/apis/tmdb/get-title).
+- If you do not have the series ID, find it using [tmdb/search](search.md) or inspect overall show metadata with [tmdb/get-title](get-title.md).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

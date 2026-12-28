@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results default to 100 items per request and can be paginated by passing the next_offset value into the offset parameter.
 - The q parameter performs a case-insensitive substring search across the page title, slug path, and description.
-- Use the page slugs or URLs discovered here with [claude-code-docs/get-page](/apis/claude-code-docs/get-page) to retrieve the complete page content.
+- Use the page slugs or URLs discovered here with [claude-code-docs/get-page](get-page.md) to retrieve the complete page content.
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

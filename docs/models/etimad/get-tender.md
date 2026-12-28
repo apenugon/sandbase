@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Tender identifiers can be supplied either as the raw `tender_id_string` from [etimad/search-tenders](/apis/etimad/search-tenders) or as a full URL containing the `STenderId` query parameter.
+- Tender identifiers can be supplied either as the raw `tender_id_string` from [etimad/search-tenders](search-tenders.md) or as a full URL containing the `STenderId` query parameter.
 - Supplying an unknown ID or an outdated system identifier results in a `not_found` response due to portal redirect behavior.
 - The `sections` parameter can be used to limit responses to specific lazy-loaded tabs like `dates` or relations.
 - Data comes from Etimad Tenders and is returned as the source publishes it.

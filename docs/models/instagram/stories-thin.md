@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the handle from the account's Instagram URL as `username`, with no @.
 - Pass `requireFields: ["durationSeconds"]` to force a source that returns the duration. This can raise the price of the call.
-- For media type, dimensions and expiry time, call [Instagram Stories (full)](/apis/instagram/stories-full).
+- For media type, dimensions and expiry time, call [Instagram Stories (full)](stories-full.md).
 - The `mediaUrl` and `avatarUrl` values are long CDN links with query strings. Store the full string.
 
 ### Pricing

@@ -163,9 +163,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Douyin DOU+ Promotable Items](/apis/douyin/douplus/promotable-item-list): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
-- [Douyin DOU+ User Search](/apis/douyin/douplus/search-user): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
-- [Douyin DOU+ Talent Categories](/apis/douyin/douplus/talent-categories): Returns the Douyin DOU+ talent category directory.
+- [Douyin DOU+ Promotable Items](promotable-item-list.md): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
+- [Douyin DOU+ User Search](search-user.md): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
+- [Douyin DOU+ Talent Categories](talent-categories.md): Returns the Douyin DOU+ talent category directory.
 
 ---
 Machine-readable: [`catalog/models/douyin/douplus/video-detail.json`](../../../../catalog/models/douyin/douplus/video-detail.json) · Store page: https://www.sandbase.ai/model/douyin/douplus/video-detail

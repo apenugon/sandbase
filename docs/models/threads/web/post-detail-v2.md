@@ -211,8 +211,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send `post_id` or `url`. The short code is the last part of a post link, for example `DPVUglOjOUu` in `https://www.threads.com/@taylorswift/post/DPVUglOjOUu`.
-- The long numeric `post.post_id` differs from the short `post.code`. To look up a post by its numeric ID, use [Threads Post Detail](/apis/threads/web/post-detail).
-- To list more posts from the author, call [Threads User Posts](/apis/threads/web/user-posts). For their replies, call [Threads User Replies](/apis/threads/web/user-replies).
+- The long numeric `post.post_id` differs from the short `post.code`. To look up a post by its numeric ID, use [Threads Post Detail](post-detail.md).
+- To list more posts from the author, call [Threads User Posts](user-posts.md). For their replies, call [Threads User Replies](user-replies.md).
 
 ### Pricing
 
@@ -220,9 +220,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Threads Post Detail](/apis/threads/web/post-detail): Returns detailed information for a specific Threads post using its numeric ID.
-- [Threads Profile Search](/apis/threads/web/search-profiles): Searches Threads user profiles based on a specified text query string.
-- [Threads Recent Content Search](/apis/threads/web/search-recent): Searches recent Threads content matching a specified keyword query.
+- [Threads Post Detail](post-detail.md): Returns detailed information for a specific Threads post using its numeric ID.
+- [Threads Profile Search](search-profiles.md): Searches Threads user profiles based on a specified text query string.
+- [Threads Recent Content Search](search-recent.md): Searches recent Threads content matching a specified keyword query.
 
 ---
 Machine-readable: [`catalog/models/threads/web/post-detail-v2.json`](../../../../catalog/models/threads/web/post-detail-v2.json) · Store page: https://www.sandbase.ai/model/threads/web/post-detail-v2

@@ -143,7 +143,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON object `{}` as the request body. There are no parameters.
 - Fuel values are plain numbers, such as `3.73` or `5.8537`.
-- For the US-wide average, call [AAA National Average](/apis/aaa/national-average).
+- For the US-wide average, call [AAA National Average](national-average.md).
 
 ### Pricing
 

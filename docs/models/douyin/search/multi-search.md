@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, send `cursor` as `0` and leave `search_id` and `backtrace` empty.
 - For the next page, copy `business_config.next_page.cursor`, `business_config.next_page.search_id` and `business_config.backtrace` into `cursor`, `search_id` and `backtrace`.
 - The response is a JSON array. The search data is in the second element, under `business_config`.
-- To search one content type only, try [Douyin Video Search](/apis/douyin/search/video-search-v2), [Douyin User Search (V2)](/apis/douyin/search/user-search-v2) or [Douyin Music Search](/apis/douyin/search/music-search).
+- To search one content type only, try [Douyin Video Search](video-search-v2.md), [Douyin User Search (V2)](user-search-v2.md) or [Douyin Music Search](music-search.md).
 
 ### Pricing
 
@@ -182,9 +182,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/multi-search.json`](../../../../catalog/models/douyin/search/multi-search.json) · Store page: https://www.sandbase.ai/model/douyin/search/multi-search

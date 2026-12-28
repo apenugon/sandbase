@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the `url` from a TikTok Shop product page. The product ID is the number at the end of the path, for example `1729587769570529799`.
 - Use `region` with a two-letter code such as `GB` or `FR` to access region-specific products. It defaults to `US`.
 - Use `requireFields` to demand fields such as `sellerLocation` or `specifications`. This can change which source serves the call, and so the price.
-- To read customer reviews for the same product, call [TikTok Shop Product Reviews](/apis/tiktok-shop/product-reviews). To list more items from the same seller, call [TikTok Shop Store Products](/apis/tiktok-shop/shop-products).
+- To read customer reviews for the same product, call [TikTok Shop Product Reviews](product-reviews.md). To list more items from the same seller, call [TikTok Shop Store Products](shop-products.md).
 
 ### Pricing
 

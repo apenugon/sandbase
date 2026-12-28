@@ -99,7 +99,7 @@ The PubMed Article API retrieves full metadata for a single PubMed or NCBI Books
 
 ### Use cases
 
-- Fetch structured abstracts and full author affiliation lists after identifying articles with [pubmed/search](/apis/pubmed/search).
+- Fetch structured abstracts and full author affiliation lists after identifying articles with [pubmed/search](search.md).
 - Extract MeSH descriptors and major-topic flags to build biomedical classification models.
 - Parse grant identifiers and funding agency details to audit research support.
 - Extract citation lists and linked PMIDs to map citation networks between articles.
@@ -243,7 +243,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide exactly one identifier using `pmid` (or its alias `id`, which also accepts integers) or a PubMed `url`.
 - Set `include_references` to `false` to omit the full `references` array and return only `reference_count`.
 - NCBI Bookshelf records return null for journal fields and instead include a `book` object with accession and publisher details.
-- If you have DOIs or PMCIDs rather than a PMID, resolve them first using [pubmed/resolve-ids](/apis/pubmed/resolve-ids).
+- If you have DOIs or PMCIDs rather than a PMID, resolve them first using [pubmed/resolve-ids](resolve-ids.md).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

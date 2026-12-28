@@ -197,7 +197,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input `id` accepts either a publisher slug string (such as `iheartpodcasts`) or a publisher ID identifier.
 - Data coverage varies by publisher; check `coverage.analyzed_coverage` and `coverage.quality` to ensure the sample size is representative.
-- To view suitability metrics for individual shows belonging to a network, use [particle/suitability-publisher-shows](/apis/particle/suitability-publisher-shows) or [particle/suitability-show](/apis/particle/suitability-show).
+- To view suitability metrics for individual shows belonging to a network, use [particle/suitability-publisher-shows](suitability-publisher-shows.md) or [particle/suitability-show](suitability-show.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

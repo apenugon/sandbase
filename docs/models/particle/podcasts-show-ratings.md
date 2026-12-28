@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Podcast slugs must be acquired directly from API responses, as manually constructed slugs will return a 404.
 - Date filters `since` and `until` must be formatted as ISO 8601 strings.
 - Pagination is handled via the opaque `cursor` field; all original query filters must be included when making subsequent requests.
-- For aggregate metrics, star distributions, and historical averages instead of raw reviews, use [particle/podcasts-show-ratings-summary](/apis/particle/podcasts-show-ratings-summary).
+- For aggregate metrics, star distributions, and historical averages instead of raw reviews, use [particle/podcasts-show-ratings-summary](podcasts-show-ratings-summary.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

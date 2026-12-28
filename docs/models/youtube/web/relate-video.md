@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `video_id` from the watch URL. In `https://www.youtube.com/watch?v=LuIL5JATZsc`, the ID is `LuIL5JATZsc`.
 - For the next page, send the same `video_id` with the `continuation_token` from the previous response.
-- In the sample, `category`, `is_live_content`, `description` and `keywords` are `null` or empty. Call [YouTube Video Details](/apis/youtube/video-detail) for a related video to get fuller data.
-- For channel profile data, pass a `channel_id` from this response to [YouTube Channel Information](/apis/youtube/web/channel-info).
+- In the sample, `category`, `is_live_content`, `description` and `keywords` are `null` or empty. Call [YouTube Video Details](../video-detail.md) for a related video to get fuller data.
+- For channel profile data, pass a `channel_id` from this response to [YouTube Channel Information](channel-info.md).
 
 ### Pricing
 
@@ -179,9 +179,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel ID Lookup](/apis/youtube/web/channel-id): Retrieves the unique YouTube channel ID associated with a specific channel name.
-- [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
-- [YouTube Channel Information](/apis/youtube/web/channel-info): Returns profile details and external links for a specified YouTube channel.
+- [YouTube Channel ID Lookup](channel-id.md): Retrieves the unique YouTube channel ID associated with a specific channel name.
+- [YouTube Channel ID from URL (V2)](channel-id-v2.md): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
+- [YouTube Channel Information](channel-info.md): Returns profile details and external links for a specified YouTube channel.
 
 ---
 Machine-readable: [`catalog/models/youtube/web/relate-video.json`](../../../../catalog/models/youtube/web/relate-video.json) · Store page: https://www.sandbase.ai/model/youtube/web/relate-video

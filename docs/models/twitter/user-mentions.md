@@ -235,7 +235,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `userName` as the plain screen name, for example `NASA`.
 - For the first page, leave `cursor` empty. For the next page, send the `next_cursor` value as `cursor` while `has_next_page` is `true`.
 - Use `sinceTime` (on or after) and `untilTime` (before) as unix timestamps in seconds to limit the time range.
-- To read a full conversation for a tweet, pass its `id` to [Twitter Post Comments](/apis/twitter/post-comments) or [X / Twitter Tweet Thread](/apis/twitter/thread).
+- To read a full conversation for a tweet, pass its `id` to [Twitter Post Comments](post-comments.md) or [X / Twitter Tweet Thread](thread.md).
 
 ### Pricing
 

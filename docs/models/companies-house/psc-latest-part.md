@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using the `cursor` parameter; if a new daily publication is issued during pagination, an existing cursor will fail with an `invalid_input` error and code `publication_changed`.
 - Results default to 250 records per page and can be adjusted using the `limit` query parameter.
-- For earlier snapshot parts, consult [companies-house/psc-status](/apis/companies-house/psc-status), or look up specific company entities directly using [companies-house/persons-with-significant-control](/apis/companies-house/persons-with-significant-control).
+- For earlier snapshot parts, consult [companies-house/psc-status](psc-status.md), or look up specific company entities directly using [companies-house/persons-with-significant-control](persons-with-significant-control.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

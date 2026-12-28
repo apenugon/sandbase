@@ -204,10 +204,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `qualifier` value from [Douyin Xingtu Ranking List Catalog](/apis/douyin/xingtu-v2/ranking-list-catalog) and use the same catalog to find the `code` for a ranking type.
+- Get the `qualifier` value from [Douyin Xingtu Ranking List Catalog](ranking-list-catalog.md) and use the same catalog to find the `code` for a ranking type.
 - Set `period` to `7` for weekly or `30` for monthly. Send `date` as `YYYYMMDD`.
 - Use `flow_split` in `version` for video rankings and `base` for live rankings.
-- Pass an author's `star_id` to [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info) for the full creator profile.
+- Pass an author's `star_id` to [Douyin Xingtu Author Base Info](author-base-info.md) for the full creator profile.
 
 ### Pricing
 
@@ -215,9 +215,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
-- [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
-- [Douyin Xingtu Author Business Card Info](/apis/douyin/xingtu-v2/author-business-card-info): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
+- [Douyin Xingtu Author Audience Distribution](author-audience-distribution.md): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
+- [Douyin Xingtu Author Base Info](author-base-info.md): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
+- [Douyin Xingtu Author Business Card Info](author-business-card-info.md): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/ranking-list-data.json`](../../../../catalog/models/douyin/xingtu-v2/ranking-list-data.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/ranking-list-data

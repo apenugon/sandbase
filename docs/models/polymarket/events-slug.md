@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the `slug` from the end of a Polymarket event URL, or find it with [Polymarket List events](/apis/polymarket/events) or [Polymarket Search markets, events, and profiles](/apis/polymarket/public-search).
-- To look up an event by its numeric `id` instead, use [Polymarket Get event by id](/apis/polymarket/events-by-id).
+- Take the `slug` from the end of a Polymarket event URL, or find it with [Polymarket List events](events.md) or [Polymarket Search markets, events, and profiles](public-search.md).
+- To look up an event by its numeric `id` instead, use [Polymarket Get event by id](events-by-id.md).
 - `markets[].clobTokenIds` is a JSON string, so parse it before you use the token IDs.
 
 ### Pricing

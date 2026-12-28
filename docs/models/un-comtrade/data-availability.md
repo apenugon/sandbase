@@ -182,9 +182,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - An empty `datasets` list is a valid response indicating that no trade data has been published for the specified reporter and criteria.
-- Reporter codes use UN M49 numeric identifiers, which can be found using the [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes) API.
-- Set `tariffline` to `true` to search the tariffline catalog instead of standard aggregated datasets before querying [un-comtrade/tariffline-data](/apis/un-comtrade/tariffline-data).
-- Dataset identifiers returned in `datasets[].dataset_code` can be passed to [un-comtrade/dataset-metadata](/apis/un-comtrade/dataset-metadata) for deeper file-level attributes.
+- Reporter codes use UN M49 numeric identifiers, which can be found using the [un-comtrade/reference-codes](reference-codes.md) API.
+- Set `tariffline` to `true` to search the tariffline catalog instead of standard aggregated datasets before querying [un-comtrade/tariffline-data](tariffline-data.md).
+- Dataset identifiers returned in `datasets[].dataset_code` can be passed to [un-comtrade/dataset-metadata](dataset-metadata.md) for deeper file-level attributes.
 - Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing

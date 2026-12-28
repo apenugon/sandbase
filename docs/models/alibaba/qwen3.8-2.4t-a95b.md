@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.8 Max](/models/alibaba/qwen3.8-max): the hosted version, adding vision input, a non-thinking mode and built-in tools
-- [Qwen3.8 27B](/models/alibaba/qwen3.8-27b): a 27B dense Qwen3.8 open model with vision, far cheaper to deploy
-- [Qwen4 Max](/models/alibaba/qwen4-max): the newer hosted flagship at the same 2.4T scale
+- [Qwen3.8 Max](qwen3.8-max.md): the hosted version, adding vision input, a non-thinking mode and built-in tools
+- [Qwen3.8 27B](qwen3.8-27b.md): a 27B dense Qwen3.8 open model with vision, far cheaper to deploy
+- [Qwen4 Max](qwen4-max.md): the newer hosted flagship at the same 2.4T scale
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.8-2.4t-a95b.json`](../../../catalog/models/alibaba/qwen3.8-2.4t-a95b.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.8-2.4t-a95b

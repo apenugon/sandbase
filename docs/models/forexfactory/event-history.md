@@ -99,7 +99,7 @@ This API retrieves the historical release records for a macroeconomic indicator,
 
 - Auditing past forecasts against actual released values over multiple historical cycles.
 - Tracking historical revisions to previous indicator releases to evaluate initial reporting accuracy.
-- Fetching release history beyond the default five entries provided by [forexfactory/event-detail](/apis/forexfactory/event-detail).
+- Fetching release history beyond the default five entries provided by [forexfactory/event-detail](event-detail.md).
 - Analyzing qualitative outcome assessments (better or worse) across past economic data releases.
 
 ### Request
@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses cumulative depth: each successive `depth` level returns an expanded prefix containing both existing and older records rather than an isolated page.
 - Set `depth` to the returned `next_depth` value in subsequent requests as long as `has_more` is true.
-- Values such as `actual` and `forecast` are returned as formatted display strings; for numeric series suitable for plotting, use [forexfactory/event-graph](/apis/forexfactory/event-graph).
+- Values such as `actual` and `forecast` are returned as formatted display strings; for numeric series suitable for plotting, use [forexfactory/event-graph](event-graph.md).
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

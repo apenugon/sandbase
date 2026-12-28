@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each milestone value sits inside an object with a `value` and a `message` block. The `message` block holds `data_source`, `status` and `timestamp`.
 - `milestone_month_day.value` uses a month/day format without leading zeros, such as `10/4`.
 - Milestones come back newest first in the sample response.
-- To find videos from this account's era or check view quality, try [TikTok Video Metrics](/apis/tiktok/analytics/video-metrics) or [Detect fake views in video](/apis/tiktok/analytics/detect-fake-views).
+- To find videos from this account's era or check view quality, try [TikTok Video Metrics](video-metrics.md) or [Detect fake views in video](detect-fake-views.md).
 
 ### Pricing
 
@@ -203,9 +203,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video Comment Keywords](/apis/tiktok/analytics/comment-keywords): Returns extracted keywords and topics from user comments on a TikTok video.
-- [Detect fake views in video](/apis/tiktok/analytics/detect-fake-views): Check whether a TikTok video has fake views.
-- [TikTok Video Metrics](/apis/tiktok/analytics/video-metrics): Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily performance trends using a video identifier.
+- [TikTok Video Comment Keywords](comment-keywords.md): Returns extracted keywords and topics from user comments on a TikTok video.
+- [Detect fake views in video](detect-fake-views.md): Check whether a TikTok video has fake views.
+- [TikTok Video Metrics](video-metrics.md): Retrieve detailed analytics for TikTok videos, including total views, likes, comments, favorites, and 14-day daily performance trends using a video identifier.
 
 ---
 Machine-readable: [`catalog/models/tiktok/analytics/creator-info-and-milestones.json`](../../../../catalog/models/tiktok/analytics/creator-info-and-milestones.json) · Store page: https://www.sandbase.ai/model/tiktok/analytics/creator-info-and-milestones

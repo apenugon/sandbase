@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `source` field is not in this response. Pass `requireFields: ["source"]` if you need it. This can change the price.
 - The site and channel name appear inside `snippet`, after the description text.
 - Use `gl`, `hl`, and `location` to localize results. Use `location` for city-level targeting.
-- For image results on the same query, call [Google Images](/apis/google/images).
+- For image results on the same query, call [Google Images](images.md).
 
 ### Pricing
 

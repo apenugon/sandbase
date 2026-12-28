@@ -111,7 +111,7 @@ This API executes standard search queries against PubMed or PubMed Central and r
 - Find PubMed IDs (PMIDs) or PMCIDs for literature matching a specific set of keywords or MeSH terms.
 - Retrieve publication metadata for recent studies published within a specific date window.
 - Gather a list of candidate articles written by a specific author or published in a target journal.
-- Obtain an initial set of article IDs before calling [pubmed/article](/apis/pubmed/article) for full abstracts or [pubmed/full-text](/apis/pubmed/full-text) for open-access content.
+- Obtain an initial set of article IDs before calling [pubmed/article](article.md) for full abstracts or [pubmed/full-text](full-text.md) for open-access content.
 
 ### Request
 
@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is offset-based via `offset` and `limit`, with `limit` capped at 50 results per request and `offset` + `limit` capped at 10,000.
 - Setting `include_summaries` to false omits the `results` array and returns only matching IDs in `ids`.
 - Both `min_date` and `max_date` must be provided together when filtering by publication date (`YYYY`, `YYYY/MM`, or `YYYY/MM/DD`).
-- Pass returned PMIDs to [pubmed/article](/apis/pubmed/article) to retrieve abstracts or [pubmed/related](/apis/pubmed/related) to find citing and similar publications.
+- Pass returned PMIDs to [pubmed/article](article.md) to retrieve abstracts or [pubmed/related](related.md) to find citing and similar publications.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

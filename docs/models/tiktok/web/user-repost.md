@@ -236,8 +236,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `cursor` from the previous response to get the next page. The response also returns `hasMore`, which is `true` when more results exist.
 - `count` is fixed at 20 per page and cannot be changed.
-- The `secUid` value starts with `MS4w`. Get it from [TikTok Profile Sec User ID](/apis/tiktok/web/sec-user-id) or [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id).
-- To see the videos the user posted themselves, call [TikTok User Posts](/apis/tiktok/web/user-post).
+- The `secUid` value starts with `MS4w`. Get it from [TikTok Profile Sec User ID](sec-user-id.md) or [TikTok User Sec User ID Extractor](all-sec-user-id.md).
+- To see the videos the user posted themselves, call [TikTok User Posts](user-post.md).
 
 ### Pricing
 
@@ -245,9 +245,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/user-repost.json`](../../../../catalog/models/tiktok/web/user-repost.json) · Store page: https://www.sandbase.ai/model/tiktok/web/user-repost

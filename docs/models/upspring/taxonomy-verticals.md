@@ -87,7 +87,7 @@ This endpoint returns the full taxonomy of industry verticals and their nested s
 ### Use cases
 
 - Populate vertical and category filter menus in an ad analysis user interface.
-- Look up category slugs before querying [upspring/advertisers-request](/apis/upspring/advertisers-request).
+- Look up category slugs before querying [upspring/advertisers-request](advertisers-request.md).
 - Map internal product classifications to the standardized Upspring taxonomy.
 - Validate client-submitted vertical identifiers prior to executing ad searches.
 
@@ -138,7 +138,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The endpoint requires no request parameters or body.
 - The complete taxonomy is returned in a single response without pagination.
-- The slug values found in `data[].id` and `data[].categories[].id` should be passed to the filter parameters of [upspring/advertisers-request](/apis/upspring/advertisers-request).
+- The slug values found in `data[].id` and `data[].categories[].id` should be passed to the filter parameters of [upspring/advertisers-request](advertisers-request.md).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

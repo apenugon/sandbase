@@ -260,7 +260,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses cursor tokens passed via the `next_cursor` parameter; keep all query filters and sort settings identical across paginated calls.
 - Results default to the current two-year transaction period unless explicitly specified using the even election year in `two_year_transaction_period`.
 - Disbursement amounts accept float values, and page sizes can range from 1 to 100 records using `per_page`.
-- For summarized committee financial metrics rather than itemized transactions, use [fec/committee-totals](/apis/fec/committee-totals).
+- For summarized committee financial metrics rather than itemized transactions, use [fec/committee-totals](committee-totals.md).
 - Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing

@@ -161,9 +161,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the market `ticker` exactly as Kalshi lists it. To find tickers, call [Kalshi Get Kalshi Markets](/apis/kalshi/markets).
+- Pass the market `ticker` exactly as Kalshi lists it. To find tickers, call [Kalshi Get Kalshi Markets](markets.md).
 - Timestamps use ISO 8601 UTC format, for example `2026-11-02T01:32:48Z`.
-- For current bids and asks by price level, call [Kalshi Get Kalshi Market OrderBook](/apis/kalshi/markets-orderbook). For executed trades, call [Kalshi Get Kalshi Trades](/apis/kalshi/trades).
+- For current bids and asks by price level, call [Kalshi Get Kalshi Market OrderBook](markets-orderbook.md). For executed trades, call [Kalshi Get Kalshi Trades](trades.md).
 
 ### Pricing
 

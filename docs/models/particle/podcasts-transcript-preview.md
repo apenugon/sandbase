@@ -94,7 +94,7 @@ Same call via the path form: `POST /v1/api/particle/podcasts-transcript-preview`
 
 ## Details
 
-The Particle Podcasts Transcript Preview API returns a single dialogue segment from a podcast episode transcript at a designated timestamp or from the episode opening. It requires an episode identifier and accepts an optional timestamp in seconds and an output format parameter. For complete episode transcripts, query [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
+The Particle Podcasts Transcript Preview API returns a single dialogue segment from a podcast episode transcript at a designated timestamp or from the episode opening. It requires an episode identifier and accepts an optional timestamp in seconds and an output format parameter. For complete episode transcripts, query [particle/podcasts-transcript](podcasts-transcript.md).
 
 ### Use cases
 

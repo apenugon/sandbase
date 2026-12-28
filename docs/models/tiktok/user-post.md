@@ -255,7 +255,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `cursor` as `0` for the first page. For the next page, pass the `max_cursor` value from the previous response.
 - The `secUid` is the opaque ID returned for a TikTok user, for example by a user profile API.
 - Post IDs in `aweme_id` are long numeric strings. Keep them as strings to avoid rounding.
-- To get full details for a single post, call [TikTok Video Details](/apis/tiktok/app-v3/one-video).
+- To get full details for a single post, call [TikTok Video Details](app-v3/one-video.md).
 
 ### Pricing
 

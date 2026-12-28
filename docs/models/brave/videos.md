@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Some keys, such as `video.views`, `video.tags` and `video.requires_subscription`, appear only on some results. Check that they exist before you read them.
 - To page through results, send `count` (up to 50) with `offset` (0 to 9). `offset` counts pages of `count` results.
 - The `query.original` field echoes your query. With `spellcheck` on, the search may use a changed query.
-- For other result types, see [Brave Web Search](/apis/brave/web), [Brave News Search](/apis/brave/news) or [Brave Image Search](/apis/brave/images).
+- For other result types, see [Brave Web Search](web.md), [Brave News Search](news.md) or [Brave Image Search](images.md).
 
 ### Pricing
 

@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` and `SHORT_DRAMA`. The default is `SHORT_VIDEO`.
 - Some objects, such as `expect_cpm` and `expect_cpe`, can be empty for a creator or channel. Try another `platform` value if you need them.
-- Find a creator's `oAuthorId` with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For more creator metrics, call [Douyin Xingtu Creator Channel Metrics](/apis/douyin/xingtu-v3/author-author-platform-channel-info-v2) or [Douyin Xingtu Spread Metrics](/apis/douyin/xingtu-v3/data-sp-author-spread-info).
+- Find a creator's `oAuthorId` with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For more creator metrics, call [Douyin Xingtu Creator Channel Metrics](author-author-platform-channel-info-v2.md) or [Douyin Xingtu Spread Metrics](data-sp-author-spread-info.md).
 
 ### Pricing
 

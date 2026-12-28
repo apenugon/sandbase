@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Businesses can be identified by passing either a profile url or both bbb_id and business_id, which can be discovered using [bbb/search](/apis/bbb/search).
+- Businesses can be identified by passing either a profile url or both bbb_id and business_id, which can be discovered using [bbb/search](search.md).
 - Results return up to 10 complaints per page sorted newest first, with pagination supported up to page 100.
 - Queries can be filtered by complaint_type and status using slugs provided in the filters object.
 - When a business has no complaint history, complaints is empty and summary values evaluate to 0.

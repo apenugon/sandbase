@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `term` request parameter must contain at least one non-whitespace character.
 - Returns an empty list in `suggestions` when no keyword or entity matches the prefix.
-- Suggested keywords can be used directly as search queries in [glassdoor/search-jobs](/apis/glassdoor/search-jobs).
-- For location autocompletion rather than job roles or employers, use [glassdoor/suggest-locations](/apis/glassdoor/suggest-locations).
+- Suggested keywords can be used directly as search queries in [glassdoor/search-jobs](search-jobs.md).
+- For location autocompletion rather than job roles or employers, use [glassdoor/suggest-locations](suggest-locations.md).
 - Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing

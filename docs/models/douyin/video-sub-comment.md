@@ -173,10 +173,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `commentId` from the `cid` field of a top-level comment. The [Douyin Video Comments](/apis/douyin/app-v3/video-comments) API lists those comments for a video.
+- Get `commentId` from the `cid` field of a top-level comment. The [Douyin Video Comments](app-v3/video-comments.md) API lists those comments for a video.
 - Set `page` to 1, 2, 3 and so on. Keep requesting the next page while `has_more` is `1`.
 - Some `avatar_*` objects come back with an empty `url_list`, so do not rely on them for images.
-- An alternative reply endpoint is [Douyin Video Comment Replies (App V3)](/apis/douyin/app-v3/video-comment-replies).
+- An alternative reply endpoint is [Douyin Video Comment Replies (App V3)](app-v3/video-comment-replies.md).
 
 ### Pricing
 

@@ -266,7 +266,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `cursor` as `0` for the first page. For the next page, send the `cursor` and `search_id` from `business_config.next_page`.
 - No `backtrace` value appears in this response. Leave it empty unless a response returns one.
-- Use the `cid` of a result to look up a hashtag with [Douyin Hashtag Details](/apis/douyin/app-v3/hashtag-detail) or list its videos with [Douyin Hashtag Video List](/apis/douyin/app-v3/hashtag-video-list).
+- Use the `cid` of a result to look up a hashtag with [Douyin Hashtag Details](../app-v3/hashtag-detail.md) or list its videos with [Douyin Hashtag Video List](../app-v3/hashtag-video-list.md).
 - `business_data[].data.items` was `null` in this sample, so the cards carry no videos.
 
 ### Pricing
@@ -275,9 +275,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
-- [Douyin Discussion Search](/apis/douyin/search/discuss-search): Returns discussion and question-and-answer search results from Douyin.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Discussion Search](discuss-search.md): Returns discussion and question-and-answer search results from Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/challenge-search-v2.json`](../../../../catalog/models/douyin/search/challenge-search-v2.json) · Store page: https://www.sandbase.ai/model/douyin/search/challenge-search-v2

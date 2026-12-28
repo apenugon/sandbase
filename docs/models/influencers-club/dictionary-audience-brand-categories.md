@@ -140,7 +140,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is controlled manually using the numeric `offset` parameter to skip a designated number of records.
 - Search filtering is supported via the `search` string parameter to match category names.
 - If no categories match the search criteria or the offset exceeds available results, the API returns an empty array.
-- For individual brand lookups rather than broad categories, refer to [influencers-club/dictionary-audience-brand-names](/apis/influencers-club/dictionary-audience-brand-names).
+- For individual brand lookups rather than broad categories, refer to [influencers-club/dictionary-audience-brand-names](dictionary-audience-brand-names.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

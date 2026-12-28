@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `uid` is a string of digits, for example `8431518763`. Pass it as text.
 - `page` starts at 1 and defaults to 1. Increase it to read further pages.
 - Items of different `category` values are mixed in one `items` list, so check `category` before you read `data`.
-- To get profile data for the same `uid`, call [Weibo User Profile Information](/apis/weibo/app/user-info).
+- To get profile data for the same `uid`, call [Weibo User Profile Information](user-info.md).
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/user-super-topics.json`](../../../../catalog/models/weibo/app/user-super-topics.json) · Store page: https://www.sandbase.ai/model/weibo/app/user-super-topics

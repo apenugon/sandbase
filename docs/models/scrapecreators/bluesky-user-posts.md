@@ -238,7 +238,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Users can be queried using either their `handle` (for example, `bsky.app`) or their `user_id` (a `did:plc:...` string).
 - Although a `cursor` value is returned in the response, this endpoint does not accept a cursor parameter in requests, restricting queries to the initial page of posts.
-- To retrieve details for a single specific post instead of a user feed, use [scrapecreators/bluesky-post](/apis/scrapecreators/bluesky-post).
+- To retrieve details for a single specific post instead of a user feed, use [scrapecreators/bluesky-post](bluesky-post.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

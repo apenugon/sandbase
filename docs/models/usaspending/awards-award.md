@@ -252,8 +252,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts either a standard USAspending generated prefix ID (such as `CONT_AWD_...`, `CONT_IDV_...`, `ASST_NON_...`, or `ASST_AGG_...`) or an internal numeric ID in `award_id`.
 - Financial fields like `total_obligation` and `base_and_all_options` represent cumulative nominal US dollars represented as strings.
-- To retrieve the individual subcontracts or grants associated with the award, use the [usaspending/awards-subawards](/apis/usaspending/awards-subawards) API.
-- For parent Indefinite Delivery Vehicles (IDVs), child task orders can be retrieved through [usaspending/awards-idv-children](/apis/usaspending/awards-idv-children).
+- To retrieve the individual subcontracts or grants associated with the award, use the [usaspending/awards-subawards](awards-subawards.md) API.
+- For parent Indefinite Delivery Vehicles (IDVs), child task orders can be retrieved through [usaspending/awards-idv-children](awards-idv-children.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

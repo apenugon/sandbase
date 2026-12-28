@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses an opaque cursor string via the `cursor` parameter; retain all initial filter parameters when requesting subsequent pages.
 - Podcast slugs must be taken directly from API responses, as manually constructed slugs will result in a 404 response.
 - Date filters `since` and `until` require full ISO 8601 formatted timestamp strings.
-- To view aggregated performance metrics instead of raw historical records, use [particle/rankings-show-summary](/apis/particle/rankings-show-summary).
+- To view aggregated performance metrics instead of raw historical records, use [particle/rankings-show-summary](rankings-show-summary.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

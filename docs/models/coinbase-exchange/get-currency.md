@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The currency_id parameter accepts case-insensitive alphanumeric strings between 1 and 20 characters; to find valid IDs, consult [coinbase-exchange/list-currencies](/apis/coinbase-exchange/list-currencies).
+- The currency_id parameter accepts case-insensitive alphanumeric strings between 1 and 20 characters; to find valid IDs, consult [coinbase-exchange/list-currencies](list-currencies.md).
 - Unknown currency IDs return a not_found error message instead of an asset definition.
 - Explorer URL patterns in crypto_address_link and crypto_transaction_link require substituting the {{address}} or {{txId}} template strings with actual values.
 - Data comes from Coinbase Exchange and is returned as the source publishes it.

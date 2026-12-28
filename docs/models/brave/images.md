@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Image search has no pagination and no offset. Raise `count` (up to 200) to get more results. The response may contain fewer results than requested.
 - Set `safesearch` to `off` to remove adult content filtering. The default is `strict`.
 - Use `country` and `search_lang` to change the market and language of the results.
-- For web pages instead of images, call [Brave Web Search](/apis/brave/web). For video results, call [Brave Video Search](/apis/brave/videos).
+- For web pages instead of images, call [Brave Web Search](web.md). For video results, call [Brave Video Search](videos.md).
 
 ### Pricing
 

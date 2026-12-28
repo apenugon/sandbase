@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `year` parameter is required and must be 2020 or later; omitting it will cause the request to fail.
 - The `quarter` parameter accepts integers 1 through 4; omit it to retrieve all letters for the calendar year.
 - Results return up to 250 records per page by default; inspect `pagination.hasNextPage` to determine if additional pages are available.
-- To access the parsed body and investment thesis breakdowns for a specific document, pass `letterId` to [fiscal-ai/fund-letters-detail](/apis/fiscal-ai/fund-letters-detail).
+- To access the parsed body and investment thesis breakdowns for a specific document, pass `letterId` to fiscal-ai/fund-letters-detail.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

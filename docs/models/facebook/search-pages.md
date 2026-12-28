@@ -169,8 +169,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` between 1 and 10. The default is 10, and you pay per result returned.
 - Use `location` with a city, province or country, such as `Berlin`, to narrow the results.
-- Pass `adLibraryPageId` to [Facebook Company Ads](/apis/facebook/company-ads) to see a Page's ads, or call [Facebook Page Contact Info](/apis/facebook/page-contact) for more contact details.
-- Use [Facebook Profile Posts](/apis/facebook/profile-posts) with the Page `url` to read its posts.
+- Pass `adLibraryPageId` to [Facebook Company Ads](company-ads.md) to see a Page's ads, or call [Facebook Page Contact Info](page-contact.md) for more contact details.
+- Use [Facebook Profile Posts](profile-posts.md) with the Page `url` to read its posts.
 
 ### Pricing
 

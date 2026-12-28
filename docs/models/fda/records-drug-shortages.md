@@ -221,7 +221,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The 'query' and 'record_id' parameters are mutually exclusive; omitting both returns records in default order.
 - When using 'query', use standard openFDA syntax with spaces around operators like 'AND', 'OR', and 'TO' without URL encoding.
 - Pagination is controlled using 'skip' and 'limit', with the next page offset indicated by 'next_skip'.
-- To look up comprehensive product labeling and NDC directory details for listed medications, refer to [fda/records-drug-ndc](/apis/fda/records-drug-ndc) and [fda/records-drug-labels](/apis/fda/records-drug-labels).
+- To look up comprehensive product labeling and NDC directory details for listed medications, refer to [fda/records-drug-ndc](records-drug-ndc.md) and [fda/records-drug-labels](records-drug-labels.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

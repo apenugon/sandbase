@@ -95,7 +95,7 @@ Same call via the path form: `POST /v1/api/sam-gov/detail` with the body above m
 
 ## Details
 
-This API retrieves full details for a single federal contract opportunity or solicitation from SAM.gov using its 32-character notice ID. It returns solicitation metadata, descriptions, agency hierarchies, response deadlines, points of contact, and optional attachment lists or amendment histories. You can find opportunities to query using [sam-gov/search](/apis/sam-gov/search).
+This API retrieves full details for a single federal contract opportunity or solicitation from SAM.gov using its 32-character notice ID. It returns solicitation metadata, descriptions, agency hierarchies, response deadlines, points of contact, and optional attachment lists or amendment histories. You can find opportunities to query using [sam-gov/search](search.md).
 
 ### Use cases
 

@@ -138,8 +138,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a bare JSON array of strings. It has no wrapper object and no named keys.
 - Send the profile links as an array of strings in `body`, for example `["https://www.tiktok.com/@tiktok"]`.
-- To get the `sec_user_id` for each profile link in one call, use [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id).
-- To resolve a single profile link to a user ID, use [TikTok User ID from Profile Link](/apis/tiktok/web/user-id).
+- To get the `sec_user_id` for each profile link in one call, use [TikTok User Sec User ID Extractor](all-sec-user-id.md).
+- To resolve a single profile link to a user ID, use [TikTok User ID from Profile Link](user-id.md).
 
 ### Pricing
 
@@ -147,9 +147,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Video ID from URL](/apis/tiktok/web/aweme-id): Extracts and returns the unique single video ID from a provided TikTok video link.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Video ID from URL](aweme-id.md): Extracts and returns the unique single video ID from a provided TikTok video link.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/all-unique-id.json`](../../../../catalog/models/tiktok/web/all-unique-id.json) · Store page: https://www.sandbase.ai/model/tiktok/web/all-unique-id

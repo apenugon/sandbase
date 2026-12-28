@@ -147,8 +147,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response gives IDs only. It has no title names, ratings or images.
-- Title IDs start with `tt` followed by digits. Pass them to other IMDb APIs such as [IMDb Base Info](/apis/imdb/title-base-query) or [IMDb Details](/apis/imdb/title-details-query) to get title data.
-- Use [IMDb Plot Summary](/apis/imdb/title-plot-query) to read a short plot for any returned ID.
+- Title IDs start with `tt` followed by digits. Pass them to other IMDb APIs such as [IMDb Base Info](title-base-query.md) or [IMDb Details](title-details-query.md) to get title data.
+- Use [IMDb Plot Summary](title-plot-query.md) to read a short plot for any returned ID.
 - Allowed `languageCountry` values are `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` and `es_MX`.
 
 ### Pricing

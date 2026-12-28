@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass either `url` or `id`. The `id` is the numeric run at the end of a video URL, such as `7654638524729216287`.
 - Share parameters in the URL query string, such as `_r` and `share_item_id`, are accepted. The response `url` is the clean form without them.
 - To get `authorFollowers` or `authorVerified` filled in, list them in `requireFields`. This can route the call to a dearer source.
-- For more detail on a video, try [TikTok Video Details](/apis/tiktok/app-v3/one-video) or [TikTok Video Metrics](/apis/tiktok/analytics/video-metrics).
+- For more detail on a video, try [TikTok Video Details](app-v3/one-video.md) or [TikTok Video Metrics](analytics/video-metrics.md).
 
 ### Pricing
 

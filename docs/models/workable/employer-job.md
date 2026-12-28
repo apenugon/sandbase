@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Look up jobs by providing either the `account` and 10-character `shortcode`, or a full Workable `url` string.
 - This endpoint is strictly read-only and does not process or submit candidate job applications.
-- You can discover valid shortcodes across an organization using the [workable/employer-jobs](/apis/workable/employer-jobs) endpoint.
+- You can discover valid shortcodes across an organization using the [workable/employer-jobs](employer-jobs.md) endpoint.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

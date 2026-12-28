@@ -288,7 +288,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `page` to `2` or higher to get later pages. The first page is `1`.
 - The response is deeply nested. Result cards sit in the `nodes` tree under `data.nodes`.
-- The `showid` appears in `object_url` and in `item_log` as `show_id`. Use it to look up a title with [Youku Video Details](/apis/youku/video-detail).
+- The `showid` appears in `object_url` and in `item_log` as `show_id`. Use it to look up a title with [Youku Video Details](video-detail.md).
 
 ### Pricing
 

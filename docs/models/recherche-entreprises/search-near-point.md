@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Coordinates must be provided as WGS84 decimal degrees using `lat` and `long`, with an optional `radius_km` capped at 50 km.
 - Activity filters (`naf_codes` and `naf_sections`) apply to the overall legal unit's primary activity, not necessarily the individual establishment inside the radius.
 - Pagination supports up to 25 items per page (`per_page`), and the product of `page` and `per_page` cannot exceed 10,000.
-- To look up an individual entity by its SIREN identifier instead of geographic proximity, use [recherche-entreprises/get-company](/apis/recherche-entreprises/get-company).
+- To look up an individual entity by its SIREN identifier instead of geographic proximity, use [recherche-entreprises/get-company](get-company.md).
 - Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing

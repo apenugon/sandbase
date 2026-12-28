@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Prices are provided as raw strings rather than floating-point numbers to maintain exact exchange quotation formatting.
 - Use the optional `limit` parameter to restrict the response to the nearest N expiration dates instead of retrieving all listed months.
-- Numeric product IDs can be discovered using the [product-search](/apis/cme-group/product-search) endpoint, and end-of-day prices can be verified via [futures-settlements](/apis/cme-group/futures-settlements).
+- Numeric product IDs can be discovered using the [product-search](product-search.md) endpoint, and end-of-day prices can be verified via [futures-settlements](futures-settlements.md).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

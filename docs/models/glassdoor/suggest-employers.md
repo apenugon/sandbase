@@ -97,7 +97,7 @@ This API provides employer autocomplete suggestions matching a search term from 
 ### Use cases
 
 - Resolve user-entered company text into a verified Glassdoor employer ID.
-- Obtain employer IDs to filter job listings in the [glassdoor/search-jobs](/apis/glassdoor/search-jobs) API.
+- Obtain employer IDs to filter job listings in the [glassdoor/search-jobs](search-jobs.md) API.
 - Implement a company name autocomplete dropdown in search interfaces.
 - Fetch official company website domains and logo image URLs for company profile displays.
 
@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'term' parameter requires at least one non-whitespace character.
 - If no matching companies are found for the search term, the 'employers' array returns empty.
-- Resolved employer IDs can be used to scope job queries in [glassdoor/search-jobs](/apis/glassdoor/search-jobs).
+- Resolved employer IDs can be used to scope job queries in [glassdoor/search-jobs](search-jobs.md).
 - Data comes from Glassdoor and is returned as the source publishes it.
 
 ### Pricing

@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send the seed term in `keyword`. Chinese terms such as `美食` work as shown in the example.
-- Use the `text` values from `items[]` as the `keyword` for a note search, for example with [Xiaohongshu (RED) Note Search](/apis/xiaohongshu/app-v2/search-notes).
-- To see what is trending instead of what matches a seed term, call [Xiaohongshu Hot Search](/apis/xiaohongshu/hot-search).
+- Use the `text` values from `items[]` as the `keyword` for a note search, for example with [Xiaohongshu (RED) Note Search](app-v2/search-notes.md).
+- To see what is trending instead of what matches a seed term, call [Xiaohongshu Hot Search](hot-search.md).
 
 ### Pricing
 

@@ -145,7 +145,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each entry in `data` is a JSON string. Decode it to read inner keys such as `title`, `link`, `cover_url` and `industries`.
 - Not every item has every inner key. Check that a key exists before you read it.
 - `industries` holds comma-separated numeric codes, for example `1930,1903,1933`. `create_time` and `id` arrive as strings.
-- For related activity data, see [Douyin Xingtu IP Activity List](/apis/douyin/xingtu-v2/ip-activity-list).
+- For related activity data, see [Douyin Xingtu IP Activity List](ip-activity-list.md).
 
 ### Pricing
 
@@ -153,9 +153,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
-- [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
-- [Douyin Xingtu Author Business Card Info](/apis/douyin/xingtu-v2/author-business-card-info): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
+- [Douyin Xingtu Author Audience Distribution](author-audience-distribution.md): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
+- [Douyin Xingtu Author Base Info](author-base-info.md): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
+- [Douyin Xingtu Author Business Card Info](author-business-card-info.md): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/resource-list.json`](../../../../catalog/models/douyin/xingtu-v2/resource-list.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/resource-list

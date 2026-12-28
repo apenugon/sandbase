@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `username` from the `username` field of video objects returned by [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail) or [WeChat Channels User Videos](/apis/wechat-channels/v2/user-videos).
-- If you only have a `sph…` short ID, convert it with [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username) first.
+- Get `username` from the `username` field of video objects returned by [WeChat Channels Video Detail](video-detail.md) or [WeChat Channels User Videos](user-videos.md).
+- If you only have a `sph…` short ID, convert it with [WeChat Channels ID to Username](channel-id-to-username.md) first.
 - `username` must match the format `v2_<hex>@finder`.
 - Set `raw` to `false` for the simplified structure shown here. The default is `true`.
 
@@ -174,9 +174,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
-- [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
-- [WeChat Channels In-Channel Video Search](/apis/wechat-channels/v2/search-channel-videos): Search one WeChat Channels creator's videos by keyword, within that channel only.
+- [WeChat Channels ID to Username](channel-id-to-username.md): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
+- [WeChat Channels Account Info](channel-info.md): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
+- [WeChat Channels In-Channel Video Search](search-channel-videos.md): Search one WeChat Channels creator's videos by keyword, within that channel only.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/user-profile.json`](../../../../catalog/models/wechat-channels/v2/user-profile.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/user-profile

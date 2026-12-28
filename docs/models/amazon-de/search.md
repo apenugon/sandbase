@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Delivery estimates and displayed prices are fixed to postal code 10115 (Berlin, DE).
 - Pagination is controlled using the 1-based `page` integer parameter alongside the `next_page` and `has_more` response fields.
 - Storefront copy defaults to German (`de_DE`), but alternative language codes can be passed via the `language` parameter.
-- Use the extracted ASINs with [amazon-de/product](/apis/amazon-de/product) or [amazon-de/offers](/apis/amazon-de/offers) to fetch complete item specifications and seller listings.
+- Use the extracted ASINs with [amazon-de/product](product.md) or [amazon-de/offers](offers.md) to fetch complete item specifications and seller listings.
 - Data comes from Amazon Germany and is returned as the source publishes it.
 
 ### Pricing

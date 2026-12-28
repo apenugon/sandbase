@@ -90,11 +90,11 @@ Same call via the path form: `POST /v1/api/coingecko/coins-ohlc` with the body a
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). default `"bitcoin"` |
+| `id` | string | yes | Coin ID. *refers to [`/coins/list`](coins-list.md). default `"bitcoin"` |
 | `days` | string | yes | Data up to number of days ago. one of: `1`, `7`, `14`, `30`, `90`, `180`, `365`, `max`; default `"1"` |
 | `interval` | string |  | Data interval, leave empty for auto granularity. one of: `daily`, `hourly` |
 | `precision` | string |  | Decimal place for currency price value. one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currency` | string | yes | Target currency of price data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). default `"usd"` |
+| `vs_currency` | string | yes | Target currency of price data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). default `"usd"` |
 
 ## Details
 
@@ -123,8 +123,8 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `days` | string | Yes | Data up to number of days ago. |
-| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). |
-| `vs_currency` | string | Yes | Target currency of price data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). |
+| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](coins-list.md). |
+| `vs_currency` | string | Yes | Target currency of price data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). |
 | `interval` | string | No | Data interval, leave empty for auto granularity. |
 | `precision` | string | No | Decimal place for currency price value. |
 
@@ -150,10 +150,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `id` value (for example `bitcoin`) from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
-- Get valid `vs_currency` values (for example `usd`) from [CoinGecko Supported Currencies List](/apis/coingecko/simple-supported-vs-currencies).
+- Get the `id` value (for example `bitcoin`) from [CoinGecko Coins List (ID Map)](coins-list.md).
+- Get valid `vs_currency` values (for example `usd`) from [CoinGecko Supported Currencies List](simple-supported-vs-currencies.md).
 - `days` accepts `1`, `7`, `14`, `30`, `90`, `180`, `365` or `max`. In the sample call with `days` set to `1`, the candles are 30 minutes apart (1,800,000 ms).
-- For historical chart data instead of candles, call [CoinGecko Coin Historical Chart Data by ID](/apis/coingecko/coins-market-chart).
+- For historical chart data instead of candles, call [CoinGecko Coin Historical Chart Data by ID](coins-market-chart.md).
 
 ### Pricing
 

@@ -142,10 +142,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required `business_id` is an internal numeric string of 1 to 12 digits obtained from [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- The required `business_id` is an internal numeric string of 1 to 12 digits obtained from [georgia-sos/search-businesses](search-businesses.md).
 - Most entities have never changed their name, making an empty `name_changes` list a normal valid response rather than an error.
 - An invalid or non-existent `business_id` returns a not-found status rather than an empty list, after verifying against the core entity record.
-- For complete document filing records beyond name changes, query [georgia-sos/get-filing-history](/apis/georgia-sos/get-filing-history).
+- For complete document filing records beyond name changes, query [georgia-sos/get-filing-history](get-filing-history.md).
 - Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing

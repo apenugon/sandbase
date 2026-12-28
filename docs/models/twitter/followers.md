@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `username` without the @ prefix, for example `nasa`.
 - `limit` does not change the page size. Each call returns one full native page, so pass `data.nextCursor` as `cursor` to continue where the last page ended.
 - Omit `cursor` for the first page. Treat cursor values as opaque strings.
-- To list only verified followers, use [X (Twitter) Verified Followers](/apis/twitter/verified-followers). To list the accounts a user follows, use [X / Twitter Following](/apis/twitter/following).
+- To list only verified followers, use [X (Twitter) Verified Followers](verified-followers.md). To list the accounts a user follows, use [X / Twitter Following](following.md).
 
 ### Pricing
 

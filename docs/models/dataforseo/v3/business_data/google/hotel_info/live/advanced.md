@@ -251,7 +251,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `hotel_identifier` from hotel search results, for example from [DataForSEO Google Hotel Search Advanced](/apis/dataforseo/v3/business_data/google/hotel_searches/live/advanced).
+- Get `hotel_identifier` from hotel search results, for example from [DataForSEO Google Hotel Search Advanced](../../hotel_searches/live/advanced.md).
 - `datetime` uses the format `2026-11-03 08:28:58 +00:00`.
 - `location.score_by_categories` values and `location.overall_score` can be `0` or `null` when no score is present, so check them before use.
 - The `hint` field on amenities is `null` when there is no extra detail.

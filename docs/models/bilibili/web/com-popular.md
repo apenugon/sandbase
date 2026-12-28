@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `pn` to request later pages. Start at `1` and increase by one while `data.no_more` is `false`.
-- Video IDs come as `bvid` (a string starting with `BV`) and `aid` (a number). Use [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid) to convert a BV ID to an AID.
-- Pass a `bvid` from this list to [Bilibili Video Details](/apis/bilibili/web/one-video) to get details for one video.
+- Video IDs come as `bvid` (a string starting with `BV`) and `aid` (a number). Use [Bilibili BV to AID Converter](bv-to-aid.md) to convert a BV ID to an AID.
+- Pass a `bvid` from this list to [Bilibili Video Details](one-video.md) to get details for one video.
 
 ### Pricing
 
@@ -175,9 +175,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/com-popular.json`](../../../../catalog/models/bilibili/web/com-popular.json) · Store page: https://www.sandbase.ai/model/bilibili/web/com-popular

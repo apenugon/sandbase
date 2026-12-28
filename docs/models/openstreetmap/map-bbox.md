@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The bounding box query must span at most 0.25 square degrees and contain no more than 50,000 nodes, or the request fails with an `invalid_input` error.
 - Set `include_untagged` to `false` to omit intermediate geometry nodes without tags from the `elements` array.
-- To inspect full edit histories or individual components rather than bounding boxes, use [openstreetmap/element-history](/apis/openstreetmap/element-history) or [openstreetmap/get-element](/apis/openstreetmap/get-element).
+- To inspect full edit histories or individual components rather than bounding boxes, use [openstreetmap/element-history](element-history.md) or [openstreetmap/get-element](get-element.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

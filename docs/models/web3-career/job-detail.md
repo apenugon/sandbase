@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get listing URLs from [Web3.career Job Listings](/apis/web3-career/job-listings) or [Web3.career Search Jobs](/apis/web3-career/search-jobs).
+- Get listing URLs from [Web3.career Job Listings](job-listings.md) or [Web3.career Search Jobs](search-jobs.md).
 - A listing URL ends with a numeric ID, for example `155554`.
 - The call runs asynchronously. Poll the run endpoint until `status` is `completed`, then read `outputs[0].data`.
 

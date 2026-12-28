@@ -98,7 +98,7 @@ Look up the numeric user ID (`pk`) of an Instagram account from its username. Th
 ### Use cases
 
 - Store a stable key for each account you track, so your records survive a rename.
-- Get the ID that [Similar users](/apis/instagram/v3/similar-users) and [User brief](/apis/instagram/v3/user-brief) require.
+- Get the ID that [Similar users](similar-users.md) and [User brief](user-brief.md) require.
 - Match accounts across datasets that store IDs, such as exports or third-party tools.
 
 ### Username or user ID: which to use
@@ -108,9 +108,9 @@ Look up the numeric user ID (`pk`) of an Instagram account from its username. Th
 | Example | `nasa` | `528817151` |
 | Changes when the account renames | Yes | No |
 | Where you find it | Profile URL, bio, mentions | Not shown on the profile; returned by APIs |
-| Accepted by | [User profile](/apis/instagram/v3/user-profile), [User posts](/apis/instagram/v3/user-posts), [User reels](/apis/instagram/v3/user-reels), followers and following | [Similar users](/apis/instagram/v3/similar-users), [User brief](/apis/instagram/v3/user-brief) |
+| Accepted by | [User profile](user-profile.md), [User posts](user-posts.md), [User reels](user-reels.md), followers and following | [Similar users](similar-users.md), [User brief](user-brief.md) |
 
-Use the username for one-off requests, since most Instagram APIs here accept it directly. Save the user ID next to it when you track accounts over time. If a request by username starts failing, look the stored ID up with [Instagram ID to Username](/apis/instagram/v3/user-id-to-username) to find the new name. The [Instagram ID lookup guide](/guides/instagram-id-lookup) covers both directions.
+Use the username for one-off requests, since most Instagram APIs here accept it directly. Save the user ID next to it when you track accounts over time. If a request by username starts failing, look the stored ID up with [Instagram ID to Username](user-id-to-username.md) to find the new name. The Instagram ID lookup guide covers both directions.
 
 ### Request
 
@@ -148,7 +148,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the username without `@`. Usernames that do not exist fail and are not charged.
-- To go the other way, use [Instagram ID to Username](/apis/instagram/v3/user-id-to-username).
+- To go the other way, use [Instagram ID to Username](user-id-to-username.md).
 
 ### Pricing
 
@@ -156,9 +156,9 @@ $0.008 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [Instagram ID to Username](/apis/instagram/v3/user-id-to-username): find the current username of a stored user ID.
-- [User profile](/apis/instagram/v3/user-profile): profile details, follower counts and bio by username.
-- [Similar users](/apis/instagram/v3/similar-users): accounts similar to a given user ID.
+- [Instagram ID to Username](user-id-to-username.md): find the current username of a stored user ID.
+- [User profile](user-profile.md): profile details, follower counts and bio by username.
+- [Similar users](similar-users.md): accounts similar to a given user ID.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/user-id-by-username.json`](../../../../catalog/models/instagram/v3/user-id-by-username.json) · Store page: https://www.sandbase.ai/model/instagram/v3/user-id-by-username

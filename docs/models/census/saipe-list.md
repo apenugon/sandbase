@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The state parameter accepts either a two-digit FIPS code (like '30') or a two-letter postal code (like 'MT').
 - Pagination uses cursor-based tokens from next_cursor; if the underlying dataset updates between requests, passing a stale continuation cursor results in an invalid_input error.
-- To look up targeted individual records rather than paging through full files, query [census/saipe-get](/apis/census/saipe-get).
+- To look up targeted individual records rather than paging through full files, query [census/saipe-get](saipe-get.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

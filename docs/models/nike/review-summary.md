@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `style_code` must match the pattern `^[A-Z0-9]{6,12}$`, while `style_color` requires a hyphenated suffix matching `^[A-Z0-9]{6,12}-[0-9]{3}$`.
-- This endpoint provides aggregated metrics in a single payload without pagination; to read individual reviewer comments, query [nike/reviews](/apis/nike/reviews).
-- Product metadata such as titles can be cross-referenced with catalog details via [nike/product](/apis/nike/product).
+- This endpoint provides aggregated metrics in a single payload without pagination; to read individual reviewer comments, query [nike/reviews](reviews.md).
+- Product metadata such as titles can be cross-referenced with catalog details via [nike/product](product.md).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

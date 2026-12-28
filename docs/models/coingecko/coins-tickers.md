@@ -86,11 +86,11 @@ Same call via the path form: `POST /v1/api/coingecko/coins-tickers` with the bod
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list) default `"bitcoin"` |
+| `id` | string | yes | Coin ID. *refers to [`/coins/list`](coins-list.md) default `"bitcoin"` |
 | `page` | integer |  | Page through results  |
 | `depth` | boolean |  | Include 2% orderbook depth, i.e. `cost_to_move_up_usd` and `cost_to_move_down_usd`. Default: false  |
 | `order` | string |  | Sort the order of responses. Default: trust_score_desc one of: `trust_score_desc`, `trust_score_asc`, `volume_desc`, `volume_asc` |
-| `exchange_ids` | string |  | Exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list)  |
+| `exchange_ids` | string |  | Exchange ID. *refers to [`/exchanges/list`](exchanges-list.md)  |
 | `dex_pair_format` | string |  | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` one of: `contract_address`, `symbol` |
 | `include_exchange_logo` | boolean |  | Include exchange logo. Default: false  |
 
@@ -120,10 +120,10 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list) |
+| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](coins-list.md) |
 | `depth` | boolean | No | Include 2% orderbook depth, i.e. `cost_to_move_up_usd` and `cost_to_move_down_usd`. Default: false |
 | `dex_pair_format` | string | No | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` |
-| `exchange_ids` | string | No | Exchange ID. *refers to [`/exchanges/list`](/reference/exchanges-list) |
+| `exchange_ids` | string | No | Exchange ID. *refers to [`/exchanges/list`](exchanges-list.md) |
 | `include_exchange_logo` | boolean | No | Include exchange logo. Default: false |
 | `order` | string | No | Sort the order of responses. Default: trust_score_desc |
 | `page` | integer | No | Page through results |
@@ -183,10 +183,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the coin `id` from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list). Get `exchange_ids` values from [CoinGecko Exchanges List (ID Map)](/apis/coingecko/exchanges-list).
+- Get the coin `id` from [CoinGecko Coins List (ID Map)](coins-list.md). Get `exchange_ids` values from [CoinGecko Exchanges List (ID Map)](exchanges-list.md).
 - Use `page` to get more tickers. Use `order` with `trust_score_desc`, `trust_score_asc`, `volume_desc` or `volume_asc` to change the sort.
 - Set `depth` to `true` to add `cost_to_move_up_usd` and `cost_to_move_down_usd`. Set `include_exchange_logo` to `true` to add exchange logos.
-- To list all tickers on one exchange instead, call [CoinGecko Exchange Tickers by ID](/apis/coingecko/exchanges-tickers).
+- To list all tickers on one exchange instead, call [CoinGecko Exchange Tickers by ID](exchanges-tickers.md).
 
 ### Pricing
 

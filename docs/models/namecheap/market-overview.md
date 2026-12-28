@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The keywords parameter accepts comma-separated values (combining them as OR) matching the regex pattern ^[A-Za-z0-9,. -]+$.
-- Each collection returns a maximum preview of 15 listings; use [namecheap/search-auctions](/apis/namecheap/search-auctions) to retrieve paginated results for a specific search.
+- Each collection returns a maximum preview of 15 listings; use [namecheap/search-auctions](search-auctions.md) to retrieve paginated results for a specific search.
 - Sending an empty request body returns default market collections without keyword filtering.
 - Data comes from Namecheap and is returned as the source publishes it.
 

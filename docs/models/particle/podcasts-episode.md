@@ -206,8 +206,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The id parameter requires an episode identifier or slug; podcast show slugs are not accepted.
 - Neither audio_url nor external media URLs are guaranteed to be present for every episode.
-- To retrieve the actual spoken text and timestamps for an episode, call [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
-- Episode IDs can be obtained from search results using [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
+- To retrieve the actual spoken text and timestamps for an episode, call [particle/podcasts-transcript](podcasts-transcript.md).
+- Episode IDs can be obtained from search results using [particle/podcasts-episodes-search](podcasts-episodes-search.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

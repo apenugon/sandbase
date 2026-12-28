@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must supply exactly one identifier: either `board_token` or a supported Greenhouse `url` (including standard and `.eu.greenhouse.io` domains).
 - Set `include_jobs` to true to expand each department entry with its associated job records, or leave it false to keep response payloads small.
-- To retrieve full job listings across the entire board without department grouping, use [greenhouse/jobs](/apis/greenhouse/jobs), or fetch company office locations with [greenhouse/offices](/apis/greenhouse/offices).
+- To retrieve full job listings across the entire board without department grouping, use [greenhouse/jobs](jobs.md), or fetch company office locations with [greenhouse/offices](offices.md).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

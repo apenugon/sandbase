@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the profile URL in the same form as the example, such as `https://www.linkedin.com/in/williamhgates/`.
 - To get the next page, send `data.nextCursor` as `cursor` in the next request.
 - `createdUtc` is in seconds, so multiply by 1000 before you pass it to a JavaScript `Date`.
-- For a lighter response, use [LinkedIn Profile Posts (basic)](/apis/linkedin/profile-posts-thin). To read the comments on a post, use [LinkedIn Post Comments](/apis/linkedin/post-comments).
+- For a lighter response, use [LinkedIn Profile Posts (basic)](profile-posts-thin.md). To read the comments on a post, use [LinkedIn Post Comments](post-comments.md).
 
 ### Pricing
 

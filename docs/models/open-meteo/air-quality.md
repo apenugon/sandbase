@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each variable you list in `hourly` adds a matching list under `hourly` and an entry under `hourly_units`.
 - Use `forecast_days` (0-7) for the forecast length and `past_days` (0-92) to include earlier days. Or set `start_date` and `end_date` as `yyyy-mm-dd`.
 - Set `timezone` to an IANA name or `auto` to get local times. Without it, times are in GMT.
-- For weather variables at the same coordinates, call [Open-Meteo Weather Forecast](/apis/open-meteo/forecast). To turn a place name into coordinates, use [Open-Meteo Geocoding](/apis/open-meteo/geocoding).
+- For weather variables at the same coordinates, call [Open-Meteo Weather Forecast](forecast.md). To turn a place name into coordinates, use [Open-Meteo Geocoding](geocoding.md).
 
 ### Pricing
 

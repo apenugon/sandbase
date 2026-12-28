@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the username only, for example `nasa`, with no leading @.
 - `requireFields` accepts `contactMethod`, `highlightsCount`, `isBusiness` and `posts`. Naming a field can change which source serves the call and its price.
-- Use [Instagram User Highlights](/apis/instagram/user-highlights) to list the highlights of the account, or [Instagram Similar Profiles](/apis/instagram/similar-profiles) to find related accounts.
+- Use [Instagram User Highlights](user-highlights.md) to list the highlights of the account, or [Instagram Similar Profiles](similar-profiles.md) to find related accounts.
 
 ### Pricing
 

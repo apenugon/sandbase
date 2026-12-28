@@ -87,9 +87,9 @@ This endpoint returns the full list of currencies tracked in XE's index, coverin
 ### Use cases
 
 - Populate currency selection dropdowns and pickers in user interfaces.
-- Look up valid currency slugs required to query [xe/currency-profile](/apis/xe/currency-profile).
+- Look up valid currency slugs required to query [xe/currency-profile](currency-profile.md).
 - Sort currencies by global popularity rank to show commonly traded currencies first.
-- Validate currency codes before querying conversion endpoints like [xe/convert](/apis/xe/convert).
+- Validate currency codes before querying conversion endpoints like [xe/convert](convert.md).
 
 ### Request
 
@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The endpoint requires an empty request body and returns all available currencies in a single response without pagination.
 - Items in the `currencies` array are pre-sorted alphabetically by `code`.
-- Use the `slug` field as the identifier parameter when requesting detailed profile information from [xe/currency-profile](/apis/xe/currency-profile).
+- Use the `slug` field as the identifier parameter when requesting detailed profile information from [xe/currency-profile](currency-profile.md).
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

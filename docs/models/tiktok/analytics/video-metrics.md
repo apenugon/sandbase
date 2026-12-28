@@ -149,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `item_id` is the video's aweme_id; get it from a link with [TikTok Aweme ID](/apis/tiktok/web/aweme-id).
+- `item_id` is the video's aweme_id; get it from a link with [TikTok Aweme ID](../web/aweme-id.md).
 
 ### Pricing
 
@@ -157,9 +157,9 @@ $0.001 per successful call. Failed calls, including lookups whose target does no
 
 ### Related APIs
 
-- [TikTok Video Comment Keywords](/apis/tiktok/analytics/comment-keywords): Returns extracted keywords and topics from user comments on a TikTok video.
-- [TikTok Creator Info and Milestones](/apis/tiktok/analytics/creator-info-and-milestones): Returns creator details and milestone history for a specified TikTok account.
-- [Detect fake views in video](/apis/tiktok/analytics/detect-fake-views): Check whether a TikTok video has fake views.
+- [TikTok Video Comment Keywords](comment-keywords.md): Returns extracted keywords and topics from user comments on a TikTok video.
+- [TikTok Creator Info and Milestones](creator-info-and-milestones.md): Returns creator details and milestone history for a specified TikTok account.
+- [Detect fake views in video](detect-fake-views.md): Check whether a TikTok video has fake views.
 
 ---
 Machine-readable: [`catalog/models/tiktok/analytics/video-metrics.json`](../../../../catalog/models/tiktok/analytics/video-metrics.json) · Store page: https://www.sandbase.ai/model/tiktok/analytics/video-metrics

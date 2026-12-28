@@ -394,7 +394,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get listing IDs from [Xianyu Item Search](/apis/xianyu/search/items), then pass one as `itemId`.
+- Get listing IDs from [Xianyu Item Search](../search/items.md), then pass one as `itemId`.
 - `itemId` is a string of digits. Send it as a string.
 - Most values in the response are strings, including numbers and booleans such as `"false"`.
 - Use `subItemId` from the similar listings list as the `itemId` of a new call.

@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use either `q`, `chart`, or `games_category`. The parameter descriptions say `chart` and `games_category` exclude `q`.
 - To get the next page, send the returned `next_page_token` with the same parameters. `section_page_token` and `see_more_token` work the same way for a result group or collection.
-- Pass a `product_id` to [Google Play Product Details](/apis/google-play/product) for full details, or to [Google Play Reviews](/apis/google-play/reviews) for user reviews.
-- Use [Google Play App Search](/apis/google-play/apps) to search non-game apps.
+- Pass a `product_id` to [Google Play Product Details](product.md) for full details, or to [Google Play Reviews](reviews.md) for user reviews.
+- Use [Google Play App Search](apps.md) to search non-game apps.
 
 ### Pricing
 

@@ -150,9 +150,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `uid` from [Douyin User Profile (App V3)](/apis/douyin/app-v3/user-profile) or from the other Douyin profile APIs listed in the `uid` parameter description.
+- Get `uid` from [Douyin User Profile (App V3)](../app-v3/user-profile.md) or from the other Douyin profile APIs listed in the `uid` parameter description.
 - The `id` in the response is a long numeric string. Keep it as a string to avoid precision loss.
-- Use the returned `id` as the creator ID in [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1) or [Douyin XingTu KOL Price](/apis/douyin/xingtu/kol-service-price-v1).
+- Use the returned `id` as the creator ID in [Douyin XingTu KOL Profile](kol-base-info-v1.md) or [Douyin XingTu KOL Price](kol-service-price-v1.md).
 
 ### Pricing
 
@@ -160,9 +160,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Hot Comment Keywords](/apis/douyin/xingtu/author-content-hot-comment-keywords-v1): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
-- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](/apis/douyin/xingtu/author-hot-comment-tokens-v1): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
-- [Douyin Xingtu KOL Audience Portrait (V1)](/apis/douyin/xingtu/kol-audience-portrait-v1): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Keywords](author-content-hot-comment-keywords-v1.md): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](author-hot-comment-tokens-v1.md): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
+- [Douyin Xingtu KOL Audience Portrait (V1)](kol-audience-portrait-v1.md): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/xingtu-kolid-by-uid.json`](../../../../catalog/models/douyin/xingtu/xingtu-kolid-by-uid.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/xingtu-kolid-by-uid

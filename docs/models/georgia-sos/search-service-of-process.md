@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is 1-based and returns up to 25 records per page.
 - Search types support querying by defendant name, plaintiff name, civil action number, or SOP registration number.
 - Queries with no matching records return an empty `results` array with `total_records` set to 0.
-- To look up the registered entity directly rather than its court process history, use [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- To look up the registered entity directly rather than its court process history, use [georgia-sos/search-businesses](search-businesses.md).
 - Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing

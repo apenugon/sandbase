@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the domain or page in `target`, for example `nike.com`. Leave out the protocol and use the bare domain for a domain-level summary.
 - The response holds one task in `tasks[]`. Its `id` is a task ID string, and `status_code` of `20000` means the call succeeded.
-- For the individual links behind these totals, call [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live). For growth over time, use [DataForSEO Backlinks Totals Over Time](/apis/dataforseo/v3/backlinks/timeseries_summary/live).
+- For the individual links behind these totals, call [DataForSEO Backlinks List](../backlinks/live.md). For growth over time, use [DataForSEO Backlinks Totals Over Time](../timeseries_summary/live.md).
 
 ### Pricing
 
@@ -199,9 +199,9 @@ Billed at the actual cost of each call, about $0.024036 for the request above. F
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/backlinks/summary/live.json`](../../../../../../catalog/models/dataforseo/v3/backlinks/summary/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/backlinks/summary/live

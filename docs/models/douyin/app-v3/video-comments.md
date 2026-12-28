@@ -209,10 +209,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `aweme_id` from a video list or detail API, for example [Douyin Video Detail](/apis/douyin/app-v3/one-video-v3).
+- Get `aweme_id` from a video list or detail API, for example [Douyin Video Detail](one-video-v3.md).
 - Send `cursor` as `0` for the first page. For the next page, pass the `cursor` value from the previous response.
 - Keep `count` at the default `20`. The parameter notes say other values can cause bugs.
-- To read replies under a comment, call [Douyin Video Comment Replies (App V3)](/apis/douyin/app-v3/video-comment-replies).
+- To read replies under a comment, call [Douyin Video Comment Replies (App V3)](video-comment-replies.md).
 
 ### Pricing
 
@@ -220,9 +220,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Hot Search List](/apis/douyin/app-v3/hot-search-list): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
-- [Douyin Video Statistics (Batch)](/apis/douyin/app-v3/multi-video-statistics): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
-- [Douyin Video Detail](/apis/douyin/app-v3/one-video-v3): Get the full data of a single Douyin post by ID (video, photo or article): description, author, hashtags, music, statistics and play URLs.
+- [Douyin Hot Search List](hot-search-list.md): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
+- [Douyin Video Statistics (Batch)](multi-video-statistics.md): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
+- [Douyin Video Detail](one-video-v3.md): Get the full data of a single Douyin post by ID (video, photo or article): description, author, hashtags, music, statistics and play URLs.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/video-comments.json`](../../../../catalog/models/douyin/app-v3/video-comments.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/video-comments

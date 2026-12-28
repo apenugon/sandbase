@@ -98,8 +98,8 @@ This API resolves raw text queries into standardized CarGurus vehicle make, mode
 ### Use cases
 
 - Power an autocomplete dropdown that displays vehicle matches as a user types into a search box.
-- Resolve user-typed vehicle strings into valid entity IDs and path identifiers required by [cargurus/search-listings](/apis/cargurus/search-listings).
-- Map informal or partial model names to precise trim identifiers for querying [cargurus/model-owner-reviews](/apis/cargurus/model-owner-reviews).
+- Resolve user-typed vehicle strings into valid entity IDs and path identifiers required by [cargurus/search-listings](search-listings.md).
+- Map informal or partial model names to precise trim identifiers for querying [cargurus/model-owner-reviews](model-owner-reviews.md).
 
 ### Request
 
@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `query` parameter requires a string of at least 2 characters.
 - The `new_or_used` parameter defaults to 'USED' if omitted from the request.
-- Entity IDs and path strings returned in `suggestions[].make_model_trim_paths` can be passed directly to [cargurus/search-listings](/apis/cargurus/search-listings) to filter inventory.
+- Entity IDs and path strings returned in `suggestions[].make_model_trim_paths` can be passed directly to [cargurus/search-listings](search-listings.md) to filter inventory.
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

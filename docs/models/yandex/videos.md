@@ -149,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the search keyword in the `text` parameter. It is the only parameter and it is required.
 - The response in this example has no title, duration or source site fields, even though the API description mentions them. Rely on `description`, `position` and `thumbnail`.
-- For image results on the same keyword, call [Yandex Images Search](/apis/yandex/images).
+- For image results on the same keyword, call [Yandex Images Search](images.md).
 
 ### Pricing
 

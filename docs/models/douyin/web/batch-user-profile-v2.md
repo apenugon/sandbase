@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a JSON array, not an object. Each item is one account.
 - Send up to 50 comma-separated values in `sec_user_ids`. A `sec_user_id` starts with `MS4wLjAB`.
-- To get a `sec_user_id` from a homepage link, call [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id). To convert a numeric `uid`, call [Douyin UID to Sec User ID](/apis/douyin/web/encrypt-uid-to-sec-user-id).
+- To get a `sec_user_id` from a homepage link, call [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md). To convert a numeric `uid`, call [Douyin UID to Sec User ID](encrypt-uid-to-sec-user-id.md).
 - Some fields appear only on some accounts. For example, `bless_end_time`, `im_bubble_id` and `im_bubble_exp` are present for one account and missing for the other.
 
 ### Pricing
@@ -177,9 +177,9 @@ $0.15 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/batch-user-profile-v2.json`](../../../../catalog/models/douyin/web/batch-user-profile-v2.json) · Store page: https://www.sandbase.ai/model/douyin/web/batch-user-profile-v2

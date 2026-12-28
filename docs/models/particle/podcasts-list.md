@@ -220,7 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination is handled via the opaque `cursor` string; repeat the original query parameters alongside the cursor when fetching subsequent pages.
-- To look up a show directly by name instead of browsing by attributes, use [particle/podcasts-search](/apis/particle/podcasts-search).
+- To look up a show directly by name instead of browsing by attributes, use [particle/podcasts-search](podcasts-search.md).
 - Filtering by `suitability_tier` excludes any podcasts that have not undergone brand-suitability assessment.
 - Multiple values can be provided as comma-separated lists for parameters such as `guest_frequency` and `format_signal`.
 - Data comes from Particle and is returned as the source publishes it.

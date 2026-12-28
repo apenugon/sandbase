@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts an array of up to 200 NCT IDs per request, and duplicate IDs are automatically deduplicated.
 - If some requested IDs are invalid or unknown, they appear in not_found_ids while valid ones are returned; the request only fails if none of the provided IDs exist.
-- To retrieve comprehensive trial details beyond dates and status, query [clinicaltrials/study](/apis/clinicaltrials/study) with the specific NCT ID.
+- To retrieve comprehensive trial details beyond dates and status, query [clinicaltrials/study](study.md) with the specific NCT ID.
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

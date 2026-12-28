@@ -169,9 +169,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use [Polymarket List markets](/apis/polymarket/markets) to find market ids, or [Polymarket Get market by slug](/apis/polymarket/markets-slug) if you only have a slug.
+- Use [Polymarket List markets](markets.md) to find market ids, or [Polymarket Get market by slug](markets-slug.md) if you only have a slug.
 - Timestamps such as `createdAt` use ISO 8601 UTC format. `endDateIso` is a date only.
-- Pass the values from `clobTokenIds` to [Polymarket Get order book](/apis/polymarket/book) to see the live order book.
+- Pass the values from `clobTokenIds` to [Polymarket Get order book](book.md) to see the live order book.
 
 ### Pricing
 

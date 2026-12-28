@@ -152,8 +152,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - All three parameters are required: `bvid`, `aid`, and `cid`. They must describe the same video part.
-- Use [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid) to get the `aid` from a `bvid`.
-- Use [Bilibili Video Parts](/apis/bilibili/web/video-parts) to find the `cid` of each part of a video.
+- Use [Bilibili BV to AID Converter](web/bv-to-aid.md) to get the `aid` from a `bvid`.
+- Use [Bilibili Video Parts](web/video-parts.md) to find the `cid` of each part of a video.
 - The `subtitle_url` values include an `auth_key`, so fetch the subtitle file soon after you receive the response.
 
 ### Pricing

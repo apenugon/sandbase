@@ -158,9 +158,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass a public URL such as `https://www.linkedin.com/pulse/your-article-slug` in `url`.
-- To read the article behind a post, take the `attachmentUrl` from the post results of [LinkedIn Post Search (full)](/apis/linkedin/search-posts-full) and send it as `url`.
+- To read the article behind a post, take the `attachmentUrl` from the post results of [LinkedIn Post Search (full)](search-posts-full.md) and send it as `url`.
 - The response echoes the article link in `data.url`.
-- To look at the post that shared an article, try [LinkedIn Post](/apis/linkedin/post).
+- To look at the post that shared an article, try [LinkedIn Post](post.md).
 
 ### Pricing
 

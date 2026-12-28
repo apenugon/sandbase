@@ -204,9 +204,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6.2 Sol](/models/openai/gpt-6.2-sol): the faster model of the same series at one-quarter of Astra's token price
-- [GPT-6 Astra](/models/openai/gpt-6-astra): the previous Astra model, with 25% higher input and output prices than 6.2 Astra
-- [GPT-6.2 Astra Pro](/models/openai/gpt-6.2-astra-pro): the same Astra model in pro mode, for the hardest single requests
+- [GPT-6.2 Sol](gpt-6.2-sol.md): the faster model of the same series at one-quarter of Astra's token price
+- [GPT-6 Astra](gpt-6-astra.md): the previous Astra model, with 25% higher input and output prices than 6.2 Astra
+- [GPT-6.2 Astra Pro](gpt-6.2-astra-pro.md): the same Astra model in pro mode, for the hardest single requests
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-6.2-astra.json`](../../../catalog/models/openai/gpt-6.2-astra.json) · Store page: https://www.sandbase.ai/model/openai/gpt-6.2-astra

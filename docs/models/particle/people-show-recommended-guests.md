@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Slugs passed to `id` must be exact values retrieved from other API responses; manually constructed slugs will return a 404 error.
 - Pagination is managed via `cursor` and `limit`, and the original filter parameters must be preserved across paginated requests.
 - Pass `include=via` to append details about which specific related shows booked each recommended guest.
-- To look up people who have already appeared on a show, use [particle/people-show-guests](/apis/particle/people-show-guests).
+- To look up people who have already appeared on a show, use [particle/people-show-guests](people-show-guests.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

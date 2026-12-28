@@ -153,8 +153,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each response is a JSON array of exchange objects, not an object with a wrapper key.
 - Use `page` (default 1) and `per_page` (default 100, valid values 1 to 250) to move through the list.
-- The `id` value works as the exchange ID input for [CoinGecko Exchange Data by ID](/apis/coingecko/exchanges-by-id) and [CoinGecko Exchange Tickers by ID](/apis/coingecko/exchanges-tickers).
-- For a lighter list that holds only IDs and names, use [CoinGecko Exchanges List (ID Map)](/apis/coingecko/exchanges-list).
+- The `id` value works as the exchange ID input for [CoinGecko Exchange Data by ID](exchanges-by-id.md) and [CoinGecko Exchange Tickers by ID](exchanges-tickers.md).
+- For a lighter list that holds only IDs and names, use [CoinGecko Exchanges List (ID Map)](exchanges-list.md).
 
 ### Pricing
 

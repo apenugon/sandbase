@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `userUrlToken` from a profile URL, `zhihu.com/people/{userUrlToken}`.
 - Set `offset` to 0 for the first page. Keep `offset` growing and stop when `paging.is_end` is `true`.
 - `paging.next` and `paging.previous` are full URLs from the platform. Use `offset` in this API instead.
-- To look up the account first, call [Zhihu User Info](/apis/zhihu/user-info). To read articles inside a column, call [Zhihu Column Articles](/apis/zhihu/web/column-articles).
+- To look up the account first, call [Zhihu User Info](user-info.md). To read articles inside a column, call [Zhihu Column Articles](web/column-articles.md).
 
 ### Pricing
 

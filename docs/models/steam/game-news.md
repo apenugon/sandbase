@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set official_only to true to restrict results to developer announcements and exclude external syndicated feeds.
 - Paginate backward through older news by passing the returned next_before timestamp into the before request parameter.
 - Control content length with max_length; setting it to 0 returns the full text without truncation.
-- To look up game IDs before fetching news, browse titles with [steam/browse-games](/apis/steam/browse-games).
+- To look up game IDs before fetching news, browse titles with [steam/browse-games](browse-games.md).
 - Data comes from Steam and is returned as the source publishes it.
 
 ### Pricing

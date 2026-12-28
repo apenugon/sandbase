@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query and record_id parameters are mutually exclusive; using both in a single request is not supported.
 - Query expressions must use spaces around boolean operators like AND, OR, and TO without URL-encoding the expression.
 - Pagination is managed via limit and skip, with the next offset value indicated by the next_skip field.
-- To look up related medical product regulatory actions, see [fda/records-device-recalls](/apis/fda/records-device-recalls) or [fda/records-food-recalls](/apis/fda/records-food-recalls).
+- To look up related medical product regulatory actions, see [fda/records-device-recalls](records-device-recalls.md) or [fda/records-food-recalls](records-food-recalls.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

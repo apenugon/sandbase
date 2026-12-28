@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the `slug` from the list page URL path on StockAnalysis, for example `biggest-companies`.
 - Each entry has `isPrimaryListing` and `subtype`, which you can use to filter results.
-- To look up a ticker from this list, call [StockAnalysis Stock Overview](/apis/stockanalysis/stock-overview) or [StockAnalysis Stock Statistics](/apis/stockanalysis/stock-statistics).
-- To find a stock by name, use [StockAnalysis Search Stocks](/apis/stockanalysis/search-stocks).
+- To look up a ticker from this list, call [StockAnalysis Stock Overview](stock-overview.md) or [StockAnalysis Stock Statistics](stock-statistics.md).
+- To find a stock by name, use [StockAnalysis Search Stocks](search-stocks.md).
 
 ### Pricing
 

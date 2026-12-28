@@ -167,8 +167,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `question_id` is the number at the end of a Zhihu question URL, for example `37811449` in `https://www.zhihu.com/question/37811449`.
 - `detail` and `excerpt` can come back as empty strings, as they do in the example.
-- To read the answers themselves, call [Zhihu Question Answers](/apis/zhihu/web/question-answers) with the same question ID.
-- To read a single answer in full, use [Zhihu Answer Details](/apis/zhihu/web/answer-detail).
+- To read the answers themselves, call [Zhihu Question Answers](question-answers.md) with the same question ID.
+- To read a single answer in full, use [Zhihu Answer Details](answer-detail.md).
 
 ### Pricing
 
@@ -176,9 +176,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/question-detail.json`](../../../../catalog/models/zhihu/web/question-detail.json) · Store page: https://www.sandbase.ai/model/zhihu/web/question-detail

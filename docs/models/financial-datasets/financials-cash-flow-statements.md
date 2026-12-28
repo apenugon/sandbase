@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Some fields, such as `business_acquisitions_and_disposals` and `effect_of_exchange_rate_changes`, can be `null` when no value is reported.
 - `limit` is the total number of records across all pages. Each page holds up to 10 records. Pass the cursor from `next_page_url` as `cursor` to get the next page; other filters are then ignored.
 - Use `filing_date_lte` for point-in-time queries and the `report_period` filters to select fiscal periods.
-- For the other statements, call [Financial Datasets Get Balance Sheets](/apis/financial-datasets/financials-balance-sheets) or [Financial Datasets Get Income Statements](/apis/financial-datasets/financials-income-statements).
+- For the other statements, call [Financial Datasets Get Balance Sheets](financials-balance-sheets.md) or [Financial Datasets Get Income Statements](financials-income-statements.md).
 
 ### Pricing
 

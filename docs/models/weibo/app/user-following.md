@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the numeric Weibo user ID as `uid`. You can find it in the response of [Weibo User Profile Information](/apis/weibo/app/user-info).
+- Pass the numeric Weibo user ID as `uid`. You can find it in the response of [Weibo User Profile Information](user-info.md).
 - For the next page, send the `data.since_id` value from the last response as `since_id`.
 - `sort_type` defaults to `2`. The docs do not describe other values.
 - Read `data.total_cnt` to see how many accounts the user follows in total.

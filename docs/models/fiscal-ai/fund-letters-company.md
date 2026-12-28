@@ -229,7 +229,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To look up an investor's full archive across all holdings rather than a single company, use [fiscal-ai/fund-letters-investor](/apis/fiscal-ai/fund-letters-investor).
+- To look up an investor's full archive across all holdings rather than a single company, use fiscal-ai/fund-letters-investor.
 - Identify companies using either `fscl` for stable lookups across corporate actions, `companyKey` formatted as `{EXCHANGE}_{TICKER}`, or standalone identifiers like `ticker` paired with `exchange`.
 - Thesis fields like `valuationSummary`, `catalystSummary`, and `timeHorizon` return `null` when the source letter does not explicitly address those topics.
 - Data comes from Fiscal.ai and is returned as the source publishes it.

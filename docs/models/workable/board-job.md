@@ -97,7 +97,7 @@ This endpoint returns the full details of a single posting from the public Worka
 
 ### Use cases
 
-- Displaying the full job description and requirements for a role discovered via [workable/search](/apis/workable/search).
+- Displaying the full job description and requirements for a role discovered via [workable/search](search.md).
 - Extracting structured qualification criteria and benefit lists to analyze industry compensation trends.
 - Checking whether a job directs applicants to an external ATS link via the linkout_url field.
 - Verifying workplace arrangements such as on-site, hybrid, or remote policies for specific postings.
@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Provide either `id` (an 8- to 64-character string matching `^[A-Za-z0-9-]{8,64}$`) or a valid `jobs.workable.com/view/` URL.
-- For job postings published on an organization's standalone company careers page rather than the shared public board, use [workable/employer-job](/apis/workable/employer-job).
+- For job postings published on an organization's standalone company careers page rather than the shared public board, use [workable/employer-job](employer-job.md).
 - `observed_at_ms` reports the Unix timestamp in milliseconds indicating when the record was observed.
 - Data comes from Workable and is returned as the source publishes it.
 

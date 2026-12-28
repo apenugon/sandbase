@@ -295,7 +295,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination is cursor-based; include the returned `pagination.cursor` value in subsequent requests while keeping original query parameters identical.
-- Results represent estimated matches rather than an exhaustive store inventory; for individual product retrieval, use [shopify/catalog-lookup-catalog](/apis/shopify/catalog-lookup-catalog).
+- Results represent estimated matches rather than an exhaustive store inventory; for individual product retrieval, use [shopify/catalog-lookup-catalog](catalog-lookup-catalog.md).
 - Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing

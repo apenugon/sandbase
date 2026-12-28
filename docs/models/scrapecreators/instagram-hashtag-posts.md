@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The hashtag input parameter accepts values with or without the leading '#' symbol.
 - Pagination uses the returned cursor value as the page number, with an upper limit of 11; submitting a cursor of 12 or greater results in an HTTP 400 error.
-- Use media_type set to 'reels' to restrict results to video clips, or inspect [Instagram Search Reels](/apis/scrapecreators/instagram-search-reels) for broader reel discovery.
+- Use media_type set to 'reels' to restrict results to video clips, or inspect [Instagram Search Reels](instagram-search-reels.md) for broader reel discovery.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

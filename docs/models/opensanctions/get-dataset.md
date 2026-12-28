@@ -196,9 +196,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The dataset parameter must match the pattern ^[a-z0-9_]{2,80}$, using dataset identifiers discoverable via [opensanctions/list-datasets](/apis/opensanctions/list-datasets).
+- The dataset parameter must match the pattern ^[a-z0-9_]{2,80}$, using dataset identifiers discoverable via [opensanctions/list-datasets](list-datasets.md).
 - Downloadable artifacts in resources[] vary by dataset and include FollowTheMoney JSON, plain text target names, and Senzing format files.
-- Entity references retrieved from search results in [opensanctions/search-entities](/apis/opensanctions/search-entities) can be traced back to their originating dataset using this endpoint.
+- Entity references retrieved from search results in [opensanctions/search-entities](search-entities.md) can be traced back to their originating dataset using this endpoint.
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

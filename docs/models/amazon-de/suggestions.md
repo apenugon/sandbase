@@ -101,7 +101,7 @@ This API returns search autocomplete suggestions from amazon.de based on a parti
 - Populating live search autocomplete dropdowns with suggestions identical to amazon.de.
 - Identifying high-intent long-tail search phrases for the German e-commerce market.
 - Researching consumer keyword trends to optimize product listing copy and tags.
-- Generating candidate queries to run against [amazon-de/search](/apis/amazon-de/search).
+- Generating candidate queries to run against [amazon-de/search](search.md).
 
 ### Request
 
@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `language` parameter defaults to German (`de_DE`) if omitted.
 - The `count` parameter defines the upper bound of returned suggestions in the `suggestions[]` list.
-- Selected keyword suggestions can be passed directly to [amazon-de/search](/apis/amazon-de/search) to inspect product search results.
+- Selected keyword suggestions can be passed directly to [amazon-de/search](search.md) to inspect product search results.
 - Data comes from Amazon Germany and is returned as the source publishes it.
 
 ### Pricing

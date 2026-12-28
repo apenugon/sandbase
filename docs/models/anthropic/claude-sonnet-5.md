@@ -199,9 +199,9 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Sonnet 5.5](/models/anthropic/claude-sonnet-5.5): the successor Sonnet at the same base price, with cheaper cache reads
-- [Claude Sonnet 4.6](/models/anthropic/claude-sonnet-4.6): the previous Sonnet at $3 / $15
-- [Claude Opus 4.8](/models/anthropic/claude-opus-4.8): the Opus model Anthropic compares it to, at $5 / $25
+- [Claude Sonnet 5.5](claude-sonnet-5.5.md): the successor Sonnet at the same base price, with cheaper cache reads
+- [Claude Sonnet 4.6](claude-sonnet-4.6.md): the previous Sonnet at $3 / $15
+- [Claude Opus 4.8](claude-opus-4.8.md): the Opus model Anthropic compares it to, at $5 / $25
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-sonnet-5.json`](../../../catalog/models/anthropic/claude-sonnet-5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-sonnet-5

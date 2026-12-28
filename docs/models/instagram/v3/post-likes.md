@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `code` from the post URL: for `instagram.com/p/Dd9RyBWBVih/`, the value is `Dd9RyBWBVih`.
 - The request has no pagination parameter. The sample response returns only a few users even though `user_count` is 915443.
-- User IDs are strings of digits. Pass them to [Instagram User Profile (V3)](/apis/instagram/v3/user-profile) or [Instagram User Brief Info](/apis/instagram/v3/user-brief) for more detail on a liker, if those APIs accept that ID.
-- To get post details such as caption or media, call [Instagram Post Details (V3)](/apis/instagram/v3/post-info).
+- User IDs are strings of digits. Pass them to [Instagram User Profile (V3)](user-profile.md) or [Instagram User Brief Info](user-brief.md) for more detail on a liker, if those APIs accept that ID.
+- To get post details such as caption or media, call [Instagram Post Details (V3)](post-info.md).
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/post-likes.json`](../../../../catalog/models/instagram/v3/post-likes.json) · Store page: https://www.sandbase.ai/model/instagram/v3/post-likes

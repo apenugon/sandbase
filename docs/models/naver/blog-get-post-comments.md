@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You can verify if comments exist on a post by inspecting the `comment_count` field from [naver/blog-get-post](/apis/naver/blog-get-post) before requesting comment threads.
+- You can verify if comments exist on a post by inspecting the `comment_count` field from [naver/blog-get-post](blog-get-post.md) before requesting comment threads.
 - Paginate through results by providing integer values for `page` and `page_size`; pagination progress is tracked via `next_page` and `total_pages`.
 - Deleted or secret comments remain in the `comments[]` array to preserve thread structure, but their `contents` value will be null and their respective `is_deleted` or `is_secret` flag will be true.
 - Data comes from Naver Blog and is returned as the source publishes it.

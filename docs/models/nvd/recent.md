@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `next_cursor` alongside the exact same query parameters from the initial request to iterate through subsequent pages.
 - Up to 50 records are returned per page, and individual records include at most the first 25 matching CPE entries.
 - Results are ordered by publication date with oldest first within the requested window.
-- For complex queries combining fixed historical date ranges, vendor names, or specific CWEs, use [nvd/search](/apis/nvd/search), or retrieve single records by identifier using [nvd/cve](/apis/nvd/cve).
+- For complex queries combining fixed historical date ranges, vendor names, or specific CWEs, use [nvd/search](search.md), or retrieve single records by identifier using [nvd/cve](cve.md).
 - Data comes from NVD and is returned as the source publishes it.
 
 ### Pricing

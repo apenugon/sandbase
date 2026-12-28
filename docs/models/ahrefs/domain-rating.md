@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `target` as a bare domain such as `ahrefs.com`.
 - Send `date` as `YYYY-MM-DD`. Both `target` and `date` are required.
-- To get more site metrics for the same domain, call [Ahrefs Ahrefs Site Metrics](/apis/ahrefs/metrics).
+- To get more site metrics for the same domain, call [Ahrefs Ahrefs Site Metrics](metrics.md).
 
 ### Pricing
 

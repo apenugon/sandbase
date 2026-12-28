@@ -191,8 +191,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - To get the next page, repeat the request with `cursor` set to `data.nextCursor`. Stop when `data.hasNextPage` is `false`.
-- Use the same `lat` and `lng` as a Marketplace location. [Facebook Marketplace Location Search](/apis/facebook/marketplace-location-search) can help you find coordinates for a place name.
-- Call [Facebook Marketplace Item](/apis/facebook/marketplace-item) with a listing `id` to get more detail on a single listing.
+- Use the same `lat` and `lng` as a Marketplace location. [Facebook Marketplace Location Search](marketplace-location-search.md) can help you find coordinates for a place name.
+- Call [Facebook Marketplace Item](marketplace-item.md) with a listing `id` to get more detail on a single listing.
 - `priceMin` and `priceMax` use whole currency units. A few suggested listings outside the range can still appear.
 
 ### Pricing

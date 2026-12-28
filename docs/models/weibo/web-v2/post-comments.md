@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `max_id` empty on the first call. For later pages, pass the top-level `max_id` from the previous response.
 - `count` sets how many comments to return per page and defaults to 10.
 - The `filter_group` list shows two sort modes, `flow=0` (by heat, the default) and `flow=1` (by time).
-- To read all replies under a comment, call [Weibo Post Sub-Comments](/apis/weibo/web-v2/post-sub-comments). For the post itself, use [Weibo Post Detail](/apis/weibo/web-v2/post-detail).
+- To read all replies under a comment, call [Weibo Post Sub-Comments](post-sub-comments.md). For the post itself, use [Weibo Post Detail](post-detail.md).
 
 ### Pricing
 
@@ -220,9 +220,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo Real-Time Hot Search](/apis/weibo/web-v2/hot-search): Get the Weibo real-time hot search ranking: trending keywords with rank, heat value and labels such as new or hot.
-- [Weibo Hot Search List](/apis/weibo/web-v2/hot-search-summary): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo Real-Time Hot Search](hot-search.md): Get the Weibo real-time hot search ranking: trending keywords with rank, heat value and labels such as new or hot.
+- [Weibo Hot Search List](hot-search-summary.md): Get the complete real-time Weibo hot search ranking (top 50): keyword, rank, heat tag and search link for each trending topic.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/post-comments.json`](../../../../catalog/models/weibo/web-v2/post-comments.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/post-comments

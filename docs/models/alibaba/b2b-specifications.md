@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The url parameter must match the exact pattern ^https://www\.alibaba\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\.html$ with no query strings or fragment identifiers.
 - Attribute labels are not deduplicated; listings with repeated specification keys will yield multiple objects in the records array.
-- For core listing data including product titles, categories, and main images, query [alibaba/b2b-product](/apis/alibaba/b2b-product).
+- For core listing data including product titles, categories, and main images, query [alibaba/b2b-product](b2b-product.md).
 - Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing

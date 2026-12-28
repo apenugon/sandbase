@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `num` sets the maximum number of results, from 1 to 200. The default is 10.
 - The `country` and `lang` parameters pick the storefront and the language of the text. The response echoes the values used in `search_parameters`.
 - Some results omit fields such as `description`, `release_note` and `seller_link`, so check that a key exists before you read it.
-- To get more detail on one app, pass its `id` to [App Store Product](/apis/app-store/product). For user reviews, use [App Store Reviews](/apis/app-store/reviews).
+- To get more detail on one app, pass its `id` to [App Store Product](product.md). For user reviews, use [App Store Reviews](reviews.md).
 
 ### Pricing
 

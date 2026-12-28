@@ -102,7 +102,7 @@ This API returns the identified speakers for a specific podcast episode, includi
 - Identify all hosts, guests, and panelists present on a specific podcast episode.
 - Track talk time and speaking duration distribution among participants in an interview.
 - Filter for advertiser roles to verify who read promotional segments or host-read ads.
-- Extract speaker names to query detailed background info using [particle/people-profile](/apis/particle/people-profile).
+- Extract speaker names to query detailed background info using [particle/people-profile](people-profile.md).
 
 ### Request
 
@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The id field requires an episode ID or slug, such as an ID from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search); show slugs cannot be used.
+- The id field requires an episode ID or slug, such as an ID from [particle/podcasts-episodes-search](podcasts-episodes-search.md); show slugs cannot be used.
 - The role parameter defaults to host,guest,panelist,correspondent; roles like advertiser, soundbite_speaker, narrator, and announcer must be explicitly requested.
 - Pagination uses an opaque cursor parameter, and you must pass the exact same filter arguments across paginated requests.
 - Data comes from Particle and is returned as the source publishes it.

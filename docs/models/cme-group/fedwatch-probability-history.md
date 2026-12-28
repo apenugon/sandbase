@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Valid `meeting_date` values can be discovered using [cme-group/fedwatch-meetings](/apis/cme-group/fedwatch-meetings).
+- Valid `meeting_date` values can be discovered using [cme-group/fedwatch-meetings](fedwatch-meetings.md).
 - The optional `from` and `to` parameters filter the historical observation dates inclusively using the `YYYY-MM-DD` format.
 - Queries for dates that are not tracked as FOMC meetings by CME FedWatch result in a `not_found` status.
 - Data comes from CME Group and is returned as the source publishes it.

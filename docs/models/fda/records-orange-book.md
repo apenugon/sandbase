@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Accepts searches by application_number (pattern `^(NDA|ANDA|N|A)?[0-9]{6}$`), ingredient, or trade_name.
-- Abbreviated New Drug Applications (ANDAs) do not carry patent listings, and biologics are not recorded here; consult [fda/biologics-purple-book](/apis/fda/biologics-purple-book) for biological products.
+- Abbreviated New Drug Applications (ANDAs) do not carry patent listings, and biologics are not recorded here; consult [fda/biologics-purple-book](biologics-purple-book.md) for biological products.
 - Use limit and skip to paginate through matching products, monitoring next_skip to determine if more pages exist.
 - Listed patents represent applicant submissions to the FDA and are not administrative findings on patent validity or infringement.
 - Data comes from FDA and is returned as the source publishes it.

@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is empty (`{}`). The response is not paginated in this example.
 - The `slug` of a variant can equal its `releaseSlug` (for example `gemini-4-carbon`), so use `slug` to tell variants apart.
-- To find a model by name, try [Artificial Analysis Search Models](/apis/artificial-analysis/search-models).
-- For cost data, see [Artificial Analysis Cost Per Task](/apis/artificial-analysis/cost-per-task).
+- To find a model by name, try [Artificial Analysis Search Models](search-models.md).
+- For cost data, see [Artificial Analysis Cost Per Task](cost-per-task.md).
 
 ### Pricing
 

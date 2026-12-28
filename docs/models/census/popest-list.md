@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses the continuation parameter; if the underlying data file updates between calls, requests fail with a publication_changed error rather than serving mixed versions.
 - The file parameter accepts 'counties' (which includes states and counties with component rates) or 'subcounty' (which supplies population counts for cities, towns, and places).
 - The optional state filter accepts a 2-digit FIPS string (pattern ^[0-9]{2}$) to restrict records to a specific state or load a dedicated per-state subcounty file.
-- To look up metadata or monitor the availability of vintage publications, use [census/popest-status](/apis/census/popest-status).
+- To look up metadata or monitor the availability of vintage publications, use [census/popest-status](popest-status.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

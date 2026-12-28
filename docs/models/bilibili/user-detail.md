@@ -480,7 +480,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `uid` as a string, for example `"546195"`. It is the same number used in the profile page path `/space/546195`.
 - Most other top-level keys, such as `video`, `search`, `playlist` and `topic`, hold empty page-state defaults. Read the profile from `space.info`.
 - Some fields come back empty or zero for this profile, such as `birthday`, `coins` and `jointime`. Do not rely on them.
-- To get this user's videos next, call [Bilibili User Published Videos](/apis/bilibili/user-video-list) or [Bilibili User Post Videos](/apis/bilibili/web/user-post-videos) with the same UID.
+- To get this user's videos next, call [Bilibili User Published Videos](user-video-list.md) or [Bilibili User Post Videos](web/user-post-videos.md) with the same UID.
 
 ### Pricing
 

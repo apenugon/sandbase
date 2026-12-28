@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required `templateType` for a specific company can be determined by querying [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile).
-- To retrieve the global catalog of standardized metric IDs without calculation formulas or definitions, use [fiscal-ai/metrics-standardized](/apis/fiscal-ai/metrics-standardized).
+- The required `templateType` for a specific company can be determined by querying [fiscal-ai/company-profile](company-profile.md).
+- To retrieve the global catalog of standardized metric IDs without calculation formulas or definitions, use [fiscal-ai/metrics-standardized](metrics-standardized.md).
 - The `subComponents` array is empty for foundational metrics and is only populated when `isTotal` is true.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 

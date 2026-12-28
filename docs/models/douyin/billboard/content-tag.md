@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send an empty JSON body `{}`. The API has no request parameters.
 - Child `value` IDs in the sample begin with the parent `value`. For example, `62804` sits under `628`.
 - The `label` fields are in Chinese. Keep the `value` IDs as your stable keys.
-- For ranked content, call [Douyin Billboard Hot Category List](/apis/douyin/billboard/hot-category-list) or [Douyin Total Hot Billboard](/apis/douyin/billboard/hot-total-list) next.
+- For ranked content, call [Douyin Billboard Hot Category List](hot-category-list.md) or [Douyin Total Hot Billboard](hot-total-list.md) next.
 
 ### Pricing
 
@@ -154,9 +154,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
-- [Douyin Account Fan Interest Search Terms](/apis/douyin/billboard/hot-account-fans-interest-search-list): Returns the top ten search terms reflecting fan interest over the last three days for a specified Douyin creator account using their user sec_id.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Account Fan Interest Search Terms](hot-account-fans-interest-search-list.md): Returns the top ten search terms reflecting fan interest over the last three days for a specified Douyin creator account using their user sec_id.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/content-tag.json`](../../../../catalog/models/douyin/billboard/content-tag.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/content-tag

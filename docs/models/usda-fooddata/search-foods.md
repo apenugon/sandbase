@@ -102,7 +102,7 @@ Searches USDA FoodData Central foods by text query, brand owner, ingredient, or 
 - Look up a packaged product's FDC ID by searching its UPC or GTIN barcode.
 - Find raw ingredients and reference foods by keyword within the Foundation or SR Legacy datasets.
 - Filter foods by brand owner or ingredient text to collect matching catalog items.
-- Enumerate all items in a specific dataset to fetch detailed records using [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Enumerate all items in a specific dataset to fetch detailed records using [usda-fooddata/get-food](get-food.md).
 
 ### Request
 
@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 | `total_hits` | Total number of foods matching the search query across all data types. |
 | `total_pages` | Total number of pages available at 50 results per page. |
 | `counts_by_data_type` | Map containing match counts broken down by data type regardless of applied filters. |
-| `foods[].fdc_id` | Unique FoodData Central identifier used to retrieve full details via [usda-fooddata/get-food](/apis/usda-fooddata/get-food). |
+| `foods[].fdc_id` | Unique FoodData Central identifier used to retrieve full details via [usda-fooddata/get-food](get-food.md). |
 | `foods[].data_type` | Data collection type the food belongs to, such as Experimental, Foundation, or Branded. |
 | `foods[].description` | Full text description or commercial name of the food item. |
 | `foods[].published_date` | Date the food record was published in the database, formatted as YYYY-MM-DD. |
@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is 1-based with a fixed size of 50 items per page; requesting a page beyond total_pages returns a not_found error.
 - Setting include_nutrients to true returns full per-100 g nutrient vectors; pass specific nutrient numbers or IDs in nutrients to limit payload size.
-- Portion sizes and gram weights are omitted from search results and require calling [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Portion sizes and gram weights are omitted from search results and require calling [usda-fooddata/get-food](get-food.md).
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

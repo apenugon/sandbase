@@ -306,7 +306,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, send only `keyword`. For the next page, send the top-level `cursor` and `backtrace` from the previous response, plus `search_id`.
 - `sort_type`, `content_type`, `publish_time` and `filter_duration` are strings. The default `"0"` applies no filter.
 - Results mix videos and image posts. Check `card_id` or `doc_type` to tell them apart.
-- Pass a result ID to [Douyin Video Detail](/apis/douyin/app-v3/one-video-v3) to load one item. For another search layout, try [Douyin General Search (V2)](/apis/douyin/search/general-search-v2).
+- Pass a result ID to [Douyin Video Detail](../app-v3/one-video-v3.md) to load one item. For another search layout, try [Douyin General Search (V2)](general-search-v2.md).
 
 ### Pricing
 
@@ -314,9 +314,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Video Search](/apis/douyin/search/video-search-v2): Search Douyin videos by keyword and get descriptions, authors and play, like, comment and share counts.
-- [Fetch hashtag search V1](/apis/douyin/search/challenge-search-v1): Fetch hashtag/challenge search results from Douyin App.
-- [Fetch hashtag search V2](/apis/douyin/search/challenge-search-v2): Fetch hashtag/challenge search results from Douyin App using V2 API.
+- [Douyin Video Search](video-search-v2.md): Search Douyin videos by keyword and get descriptions, authors and play, like, comment and share counts.
+- [Fetch hashtag search V1](challenge-search-v1.md): Fetch hashtag/challenge search results from Douyin App.
+- [Fetch hashtag search V2](challenge-search-v2.md): Fetch hashtag/challenge search results from Douyin App using V2 API.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/general-search-v1.json`](../../../../catalog/models/douyin/search/general-search-v1.json) · Store page: https://www.sandbase.ai/model/douyin/search/general-search-v1

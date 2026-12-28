@@ -235,7 +235,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - To page through the whole listing, send `next_page_token` with the same `gl` and `hl` values.
 - To page within one section, send its `section_page_token`. To open a full collection, send its `see_more_token`.
 - Each section also returns ready-made `litescrape_next_link` and `litescrape_see_more_link` objects with the endpoint and query parameters for the follow-up call.
-- Pass a `product_id` to [Google Play Product Details](/apis/google-play/product) to get more on a single title.
+- Pass a `product_id` to [Google Play Product Details](product.md) to get more on a single title.
 
 ### Pricing
 

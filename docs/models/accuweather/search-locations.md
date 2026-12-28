@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the place name in `query`. The response can hold several places with the same name, so check `Country` and `AdministrativeArea` to pick the right one.
 - Location keys are strings, for example `328328`. Keep them as strings.
-- Call [AccuWeather Weather](/apis/accuweather/weather) next to get weather for a location. Use [AccuWeather List Cities](/apis/accuweather/list-cities) to browse cities instead of searching by name.
+- Call [AccuWeather Weather](weather.md) next to get weather for a location. Use [AccuWeather List Cities](list-cities.md) to browse cities instead of searching by name.
 
 ### Pricing
 

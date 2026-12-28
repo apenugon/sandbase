@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use a link on `mp.weixin.qq.com/s`, in long or short form. The link must start with `http://` or `https://`.
 - `raw` defaults to `true`. Set it to `false` for a simplified projection.
 - The example article has related articles disabled, so `list` is empty and `article_size` is `0`.
-- To get the article body for a link, call [WeChat MP Article Detail](/apis/wechat-mp/v2/article-detail).
+- To get the article body for a link, call [WeChat MP Article Detail](article-detail.md).
 
 ### Pricing
 
@@ -163,9 +163,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
-- [WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile): Retrieves the profile details of an official WeChat account, including name, avatar, signature, and verification entity type using its official account ID.
-- [WeChat MP Article Ads](/apis/wechat-mp/v2/article-ad): Returns embedded ad slot information for a specified WeChat MP article URL.
+- [WeChat MP Account Articles](account-articles.md): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
+- [WeChat MP Account Profile](account-profile.md): Retrieves the profile details of an official WeChat account, including name, avatar, signature, and verification entity type using its official account ID.
+- [WeChat MP Article Ads](article-ad.md): Returns embedded ad slot information for a specified WeChat MP article URL.
 
 ---
 Machine-readable: [`catalog/models/wechat-mp/v2/related-articles.json`](../../../../catalog/models/wechat-mp/v2/related-articles.json) · Store page: https://www.sandbase.ai/model/wechat-mp/v2/related-articles

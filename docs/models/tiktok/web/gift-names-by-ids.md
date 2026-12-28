@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send each ID as a string, for example `"10001"`. The `gift_ids` list accepts 1 to 1000 items.
 - If you send more than 50 IDs, only the first 50 are processed.
 - Compare `found`, `not_found` and `truncated` with your request to see whether any IDs were unresolved or skipped.
-- To look up one ID, use [TikTok Gift Name by ID](/apis/tiktok/web/gift-name-by-id).
+- To look up one ID, use [TikTok Gift Name by ID](gift-name-by-id.md).
 
 ### Pricing
 
@@ -167,9 +167,9 @@ $0.025 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/gift-names-by-ids.json`](../../../../catalog/models/tiktok/web/gift-names-by-ids.json) · Store page: https://www.sandbase.ai/model/tiktok/web/gift-names-by-ids

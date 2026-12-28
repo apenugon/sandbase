@@ -151,7 +151,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To retrieve actual vote counts and contest breakdowns for an item, pass its `url` to [clarity-elections/get-results](/apis/clarity-elections/get-results).
+- To retrieve actual vote counts and contest breakdowns for an item, pass its `url` to [clarity-elections/get-results](get-results.md).
 - Filter by specific jurisdictions using two-letter state codes or `STATE/County` paths (such as `CO/Adams` or `MI/Grand_Traverse`), where county names are case-sensitive and use underscores for spaces.
 - The `since` and `publishedSince` parameters filter for items updated on or after the specified RFC 3339 timestamp; queries with no new updates return an empty `items` array rather than an error.
 - Page size can be controlled with `limit`, which accepts an integer between 1 and 100.

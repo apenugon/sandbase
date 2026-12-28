@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass an optional two-digit FIPS code using the `state` parameter (such as `"06"` or `"36"`) to fetch HTTP metadata for that specific state's sub-county file.
-- The `content_hash` field in `files[]` is null because the Census server does not provide publication hashes; use [census/popest-list](/apis/census/popest-list) to obtain calculated SHA-256 hashes.
+- The `content_hash` field in `files[]` is null because the Census server does not provide publication hashes; use [census/popest-list](popest-list.md) to obtain calculated SHA-256 hashes.
 - This endpoint issues metadata checks against upstream directory listings and HTTP HEAD requests, returning file details without transferring the complete CSV payloads.
 - Data comes from US Census and is returned as the source publishes it.
 

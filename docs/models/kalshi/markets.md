@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results by sending the returned `cursor` value as `cursor`. Set `limit` up to 1000 (default 100).
 - The `*_ts` filters take Unix timestamps in seconds. Response times are ISO 8601 strings.
 - `min_updated_ts` and `max_updated_ts` cannot be combined with most other filters. See the parameter descriptions for the allowed combinations.
-- To see live bids and asks for one market, call [Kalshi Get Kalshi Market OrderBook](/apis/kalshi/markets-orderbook). To see executed trades, call [Kalshi Get Kalshi Trades](/apis/kalshi/trades).
+- To see live bids and asks for one market, call [Kalshi Get Kalshi Market OrderBook](markets-orderbook.md). To see executed trades, call [Kalshi Get Kalshi Trades](trades.md).
 
 ### Pricing
 

@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To target a product, provide `style_code` (e.g., 'IV6045') or the combined `style_color` format with a 3-digit colorway suffix (e.g., '553558-039').
 - Pagination is handled via `offset` and `count`, with the response returning the next cursor index in `next_offset`.
-- For aggregate metrics and rating breakdowns rather than individual review comments, query [nike/review-summary](/apis/nike/review-summary).
+- For aggregate metrics and rating breakdowns rather than individual review comments, query [nike/review-summary](review-summary.md).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

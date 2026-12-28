@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take the note ID from the `/explore/` part of a note URL, or pass the full explore URL as `noteId`.
 - To get the next page, send the `cursor` value from the response as `lastCursor`. Keep going while `has_more` is `true`.
 - Use the same `sort` value on every page of one note.
-- To get note details, call [Xiaohongshu Note Details](/apis/xiaohongshu/note-detail).
+- To get note details, call [Xiaohongshu Note Details](note-detail.md).
 
 ### Pricing
 

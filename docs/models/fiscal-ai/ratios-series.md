@@ -238,10 +238,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To look up valid identifier strings for filtering via the `ratioId` parameter, use the [fiscal-ai/metrics-ratios-list](/apis/fiscal-ai/metrics-ratios-list) endpoint.
+- To look up valid identifier strings for filtering via the `ratioId` parameter, use the [fiscal-ai/metrics-ratios-list](metrics-ratios-list.md) endpoint.
 - When identifying companies by ticker symbol, the `exchange` parameter must be provided to resolve ambiguous listings; otherwise, use `companyKey` (e.g., `NASDAQ_AAPL`) or the stable `fscl` identifier.
 - The `periodType` parameter accepts a comma-separated list including `annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, and `latest`, defaulting to `annual` if omitted.
-- For point-in-time valuation multiples updated between quarterly filings, query [fiscal-ai/ratios-daily](/apis/fiscal-ai/ratios-daily).
+- For point-in-time valuation multiples updated between quarterly filings, query fiscal-ai/ratios-daily.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

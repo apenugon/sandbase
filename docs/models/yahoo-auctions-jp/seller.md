@@ -160,8 +160,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The user_id must be a string matching the pattern ^[A-Za-z0-9_-]{1,40}$.
-- To retrieve seller IDs from active listings, query [yahoo-auctions-jp/item](/apis/yahoo-auctions-jp/item).
-- This endpoint returns profile details only; to retrieve the seller's actual item listings, supply the seller_id to [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search).
+- To retrieve seller IDs from active listings, query [yahoo-auctions-jp/item](item.md).
+- This endpoint returns profile details only; to retrieve the seller's actual item listings, supply the seller_id to [yahoo-auctions-jp/search](search.md).
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

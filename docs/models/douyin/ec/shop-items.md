@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the page number in `page`. The first request without `page` returns page 1. Stop when `page` reaches `total_pages`.
 - `product_id` is a long numeric string. Keep it as a string to avoid rounding.
-- Call [Douyin Shop Item Details](/apis/douyin/ec/item-detail) with a `product_id` for full item data, or [Douyin Shop Item SKUs](/apis/douyin/ec/item-skus) for its variants.
-- To find items without a shop ID, use [Douyin Shop Product Search](/apis/douyin/ec/search-items).
+- Call [Douyin Shop Item Details](item-detail.md) with a `product_id` for full item data, or [Douyin Shop Item SKUs](item-skus.md) for its variants.
+- To find items without a shop ID, use [Douyin Shop Product Search](search-items.md).
 
 ### Pricing
 

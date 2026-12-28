@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `limit` between 1 and 20. The default is 20.
 - Set `followType` to `follower` (default) or `following` to choose the direction.
-- To get more detail on an account in the list, pass its `url` to [Facebook Profile](/apis/facebook/profile).
-- If you only have a page name and need its ID, use [Facebook Profile ID](/apis/facebook/profile-id).
+- To get more detail on an account in the list, pass its `url` to [Facebook Profile](profile.md).
+- If you only have a page name and need its ID, use [Facebook Profile ID](profile-id.md).
 
 ### Pricing
 

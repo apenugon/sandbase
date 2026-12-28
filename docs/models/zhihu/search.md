@@ -253,7 +253,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `offset` to page through results. It starts at 0.
 - Set `vertical` to `answer`, `article` or `zvideo` to limit the result type. Set `sort` to `upvoted_count` or `created_time` to change the order.
 - Results can differ in shape, so check `type` and the keys inside `object` before you read fields. The sample response shows a major card with grouped discussions.
-- To read a full answer, call [Zhihu Answer Details](/apis/zhihu/web/answer-detail). To search only articles, use [Zhihu Article Search](/apis/zhihu/web/article-search-v3).
+- To read a full answer, call [Zhihu Answer Details](web/answer-detail.md). To search only articles, use [Zhihu Article Search](web/article-search-v3.md).
 
 ### Pricing
 

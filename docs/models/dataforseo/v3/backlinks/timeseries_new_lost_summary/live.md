@@ -201,8 +201,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `group_range` to `day`, `week`, `month` or `year`. Send dates as `yyyy-mm-dd`.
 - Each `items[]` row has a bucket end date. In the sample, the monthly rows are dated `2026-07-31`, `2026-08-31` and `2026-09-30`.
-- For total backlink counts over time rather than new and lost, call [DataForSEO Backlinks Totals Over Time](/apis/dataforseo/v3/backlinks/timeseries_summary/live).
-- For a single snapshot of a domain's link profile, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- For total backlink counts over time rather than new and lost, call [DataForSEO Backlinks Totals Over Time](../timeseries_summary/live.md).
+- For a single snapshot of a domain's link profile, call [DataForSEO Backlinks Summary](../summary/live.md).
 
 ### Pricing
 

@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Prices are returned as strings with four decimal places. Convert them to numbers before you do math.
 - Pass a two-letter code such as `TX` or `CA` in `state_code` to get records for one state.
-- To compare a record with current prices, call [AAA National Average](/apis/aaa/national-average) or [AAA State Gas Prices](/apis/aaa/state-gas-prices).
+- To compare a record with current prices, call [AAA National Average](national-average.md) or [AAA State Gas Prices](state-gas-prices.md).
 - The call runs asynchronously. Read the result from `outputs[0].data` after the task completes.
 
 ### Pricing

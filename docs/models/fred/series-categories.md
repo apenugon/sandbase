@@ -149,8 +149,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `series_id` from the FRED series page URL, or from [FRED Search Series](/apis/fred/series-search).
-- Use the returned `id` with [FRED Get Category Children](/apis/fred/category-children) to see subcategories, or with [FRED Get Category Series](/apis/fred/category-series) to list series in the category.
+- Get the `series_id` from the FRED series page URL, or from [FRED Search Series](series-search.md).
+- Use the returned `id` with [FRED Get Category Children](category-children.md) to see subcategories, or with [FRED Get Category Series](category-series.md) to list series in the category.
 - `realtime_start` and `realtime_end` are optional and use `YYYY-MM-DD` format.
 
 ### Pricing

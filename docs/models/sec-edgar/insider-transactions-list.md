@@ -225,7 +225,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `quarter` parameter must match the format `^[0-9]{4}[qQ][1-4]$` (such as `2026q3`); available quarters can be checked using [sec-edgar/insider-transactions-status](/apis/sec-edgar/insider-transactions-status).
+- The `quarter` parameter must match the format `^[0-9]{4}[qQ][1-4]$` (such as `2026q3`); available quarters can be checked using [sec-edgar/insider-transactions-status](insider-transactions-status.md).
 - Pagination uses an opaque `continuation` cursor from the previous response; if the source archive file is republished during paging, calls fail with a `publication_changed` error code.
 - The default `table` parameter returns `transactions` (pre-joined `NONDERIV_TRANS`), but any raw table such as `DERIV_TRANS`, `NONDERIV_HOLDING`, or `FOOTNOTES` can be requested.
 - Data comes from SEC EDGAR and is returned as the source publishes it.

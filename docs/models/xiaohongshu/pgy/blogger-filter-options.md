@@ -366,7 +366,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON object `{}`. The API has no parameters.
 - Leaf nodes have `children` set to `null`. Items with `disabled` set to `true` are not selectable.
-- Use the returned `value` or `code` as the filter value when you search bloggers with [Xiaohongshu (RED) PGY Blogger Search](/apis/xiaohongshu/pgy/blogger-list).
+- Use the returned `value` or `code` as the filter value when you search bloggers with [Xiaohongshu (RED) PGY Blogger Search](blogger-list.md).
 - Activity items carry a `show` flag and a `priority` number.
 
 ### Pricing

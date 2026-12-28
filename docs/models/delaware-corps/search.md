@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide exactly one lookup parameter: `name` (case-insensitive substring; wrap in double quotes for exact match) or `file_number` (1 to 10 digits).
 - Results are capped at 50 records without pagination; queries returning 50 records set `truncated` to true.
-- Search results omit legal status; pass the returned `file_number` to [delaware-corps/entity](/apis/delaware-corps/entity) to retrieve entity details.
+- Search results omit legal status; pass the returned `file_number` to [delaware-corps/entity](entity.md) to retrieve entity details.
 - Data comes from Delaware Corporations and is returned as the source publishes it.
 
 ### Pricing

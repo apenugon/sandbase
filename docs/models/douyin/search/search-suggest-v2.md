@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `words` array is the quickest way to get just the phrases. Use `items` when you need rank, match positions or IDs.
 - `search_params` is a JSON-encoded string, so parse it before reading its keys.
-- For another suggestion endpoint, see [Douyin Search Suggestions](/apis/douyin/search/search-suggest). For hashtag suggestions, use [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest).
-- To search videos for a chosen suggestion, pass it to [Douyin Video Search](/apis/douyin/search/video-search-v2).
+- For another suggestion endpoint, see [Douyin Search Suggestions](search-suggest.md). For hashtag suggestions, use [Douyin Hashtag Suggestions](challenge-suggest.md).
+- To search videos for a chosen suggestion, pass it to [Douyin Video Search](video-search-v2.md).
 
 ### Pricing
 

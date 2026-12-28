@@ -153,8 +153,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` value from the company page address in your browser, for example `https://www.linkedin.com/company/stripe`.
 - Pass `page` (starting at 1) to move through more posts.
-- This API returns no engagement counts, author details or media. For those fields use [LinkedIn Company Posts](/apis/linkedin/company-posts).
-- To read one post in more detail, pass its link to [LinkedIn Post](/apis/linkedin/post).
+- This API returns no engagement counts, author details or media. For those fields use [LinkedIn Company Posts](company-posts.md).
+- To read one post in more detail, pass its link to [LinkedIn Post](post.md).
 
 ### Pricing
 

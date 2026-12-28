@@ -187,10 +187,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `subreddit_id` from [Reddit App Subreddit Info](/apis/reddit/app/subreddit-info). It starts with `t5_`.
+- Get `subreddit_id` from [Reddit App Subreddit Info](subreddit-info.md). It starts with `t5_`.
 - Set `need_format` to `true` to clean and format the response data. It defaults to `false`.
-- Post IDs start with `t3_`. To read a full post, call [Reddit Post Details](/apis/reddit/app/post-details).
-- To list regular posts from the same subreddit, call [Reddit Subreddit Feed](/apis/reddit/app/subreddit-feed).
+- Post IDs start with `t3_`. To read a full post, call [Reddit Post Details](post-details.md).
+- To list regular posts from the same subreddit, call [Reddit Subreddit Feed](subreddit-feed.md).
 
 ### Pricing
 
@@ -198,9 +198,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Search](/apis/reddit/app/dynamic-search): Search Reddit posts, communities, comments, media and users with the Reddit app search.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Search](dynamic-search.md): Search Reddit posts, communities, comments, media and users with the Reddit app search.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/community-highlights.json`](../../../../catalog/models/reddit/app/community-highlights.json) · Store page: https://www.sandbase.ai/model/reddit/app/community-highlights

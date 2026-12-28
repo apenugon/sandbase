@@ -102,7 +102,7 @@ Returns statistical league leaders for football (soccer) competitions, detailing
 - Track the Golden Boot or top scorer race across major European domestic leagues.
 - Display current-season assist leaderboards inside team or competition hub pages.
 - Collect historical top scorer records by querying past competition season years.
-- Extract player identifiers to fetch detailed metrics from [espn/player-season-stats](/apis/espn/player-season-stats).
+- Extract player identifiers to fetch detailed metrics from [espn/player-season-stats](player-season-stats.md).
 
 ### Request
 
@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `limit` parameter controls the number of leaders returned per category, defaulting to 20 with a maximum of 50.
-- Valid league slugs can be discovered via [espn/leagues](/apis/espn/leagues) filtered by the soccer sport.
+- Valid league slugs can be discovered via [espn/leagues](leagues.md) filtered by the soccer sport.
 - When `season` is omitted, data defaults to the current season; requesting invalid leagues or unsupported seasons results in a `not_found` error.
 - Data comes from ESPN and is returned as the source publishes it.
 

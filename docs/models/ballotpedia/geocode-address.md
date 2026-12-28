@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint only supports US addresses.
 - If an address yields no candidate matches, the API returns a not_found response.
-- Pass the resulting `lat` and `long` coordinates into [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate) or [ballotpedia/officeholders-for-coordinate](/apis/ballotpedia/officeholders-for-coordinate) to retrieve political representation data.
+- Pass the resulting `lat` and `long` coordinates into [ballotpedia/districts-for-coordinate](districts-for-coordinate.md) or [ballotpedia/officeholders-for-coordinate](officeholders-for-coordinate.md) to retrieve political representation data.
 - Data comes from Ballotpedia and is returned as the source publishes it.
 
 ### Pricing

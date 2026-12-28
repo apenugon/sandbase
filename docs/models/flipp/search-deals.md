@@ -104,7 +104,7 @@ This API searches weekly circulars, online promotions, and digital coupons near 
 - Compare weekly circular prices for grocery staples across local supermarkets.
 - Find digital manufacturer coupons and redemption terms for a target brand.
 - Filter discounted products to a specific retailer to build an in-store shopping list.
-- Retrieve flyer identifiers for on-sale items to inspect full circulars via [flipp/get-flyer](/apis/flipp/get-flyer).
+- Retrieve flyer identifiers for on-sale items to inspect full circulars via [flipp/get-flyer](get-flyer.md).
 
 ### Request
 
@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 | `flyer_items[].name` | Product title as printed in the weekly flyer. |
 | `flyer_items[].price` | Advertised sale price in local currency. |
 | `flyer_items[].valid_to` | Expiration date and time for the circular offer in ISO 8601 format. |
-| `flyer_items[].flyer_id` | Identifier for the source flyer, which can be passed to [flipp/get-flyer](/apis/flipp/get-flyer). |
+| `flyer_items[].flyer_id` | Identifier for the source flyer, which can be passed to [flipp/get-flyer](get-flyer.md). |
 | `online_items[].original_price` | Regular non-sale price of the online item, or null if no markdown is listed. |
 | `coupons[].title` | Discount offer or savings amount headline. |
 | `coupons[].disclaimer` | Terms and usage restrictions for the digital coupon. |
@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Postal codes accept standard 5-digit US ZIPs, ZIP+4 formats, and Canadian postal codes (such as M5V 2T6), which determine whether the US or Canadian store catalogue is searched.
 - The API returns up to 150 items per section (flyer items, online items, and coupons); use the `limit` parameter to restrict the length of each list.
 - The `merchant` filter matches retailer names as a case-insensitive and punctuation-insensitive substring.
-- Use the `flyer_id` from `flyer_items[]` with [flipp/get-flyer](/apis/flipp/get-flyer) to load the complete weekly ad.
+- Use the `flyer_id` from `flyer_items[]` with [flipp/get-flyer](get-flyer.md) to load the complete weekly ad.
 - Data comes from Flipp and is returned as the source publishes it.
 
 ### Pricing

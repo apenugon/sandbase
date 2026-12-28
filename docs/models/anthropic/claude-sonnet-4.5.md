@@ -196,8 +196,8 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Sonnet 5.5](/models/anthropic/claude-sonnet-5.5): Anthropic's named replacement
-- [Claude Sonnet 4.6](/models/anthropic/claude-sonnet-4.6): the next Sonnet, with a 1M window and adaptive thinking
+- [Claude Sonnet 5.5](claude-sonnet-5.5.md): Anthropic's named replacement
+- [Claude Sonnet 4.6](claude-sonnet-4.6.md): the next Sonnet, with a 1M window and adaptive thinking
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-sonnet-4.5.json`](../../../catalog/models/anthropic/claude-sonnet-4.5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-sonnet-4.5

@@ -148,7 +148,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Tickers must be supplied as a single instrument in SYMBOL.EXCHANGE format (such as AAPL.US); comma-separated ticker lists are not supported.
 - Date filtering parameters 'from' and 'to' expect inclusive YYYY-MM-DD strings; omitting 'from' returns the complete historical record.
 - If an instrument has no recorded split events within the selected timeframe, the API returns an empty array.
-- For cash dividend distributions, use [eodhd/corporate-actions-dividends](/apis/eodhd/corporate-actions-dividends), or use [eodhd/prices-eod](/apis/eodhd/prices-eod) for historical daily pricing data.
+- For cash dividend distributions, use [eodhd/corporate-actions-dividends](corporate-actions-dividends.md), or use [eodhd/prices-eod](prices-eod.md) for historical daily pricing data.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

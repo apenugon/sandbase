@@ -179,10 +179,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Prices are already split-adjusted; use [fiscal-ai/prices-splits](/apis/fiscal-ai/prices-splits) if you require the raw historical split events and adjustment factors.
+- Prices are already split-adjusted; use [fiscal-ai/prices-splits](prices-splits.md) if you require the raw historical split events and adjustment factors.
 - Setting `latest` to true ignores `startDate` and `endDate` and returns only the single most recent daily price bar.
 - Pass `exchange` alongside `ticker` to resolve ambiguous ticker symbols, or use `fscl` to track companies across ticker changes and relistings.
-- For minute-by-minute or same-day price movement, use [fiscal-ai/prices-intraday](/apis/fiscal-ai/prices-intraday).
+- For minute-by-minute or same-day price movement, use [fiscal-ai/prices-intraday](prices-intraday.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -173,10 +173,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The product_id parameter is case-insensitive and requires standard BASE-QUOTE format; available pairs can be checked via [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
+- The product_id parameter is case-insensitive and requires standard BASE-QUOTE format; available pairs can be checked via [coinbase-exchange/list-products](list-products.md).
 - Setting level to 1 returns only the best bid and ask, whereas level 2 returns aggregated tiers up to the specified depth value per side.
 - All price and size quantities are returned as decimal strings rather than floating-point numbers to preserve numerical precision.
-- To view executed transactions rather than open resting liquidity, query [coinbase-exchange/list-trades](/apis/coinbase-exchange/list-trades).
+- To view executed transactions rather than open resting liquidity, query [coinbase-exchange/list-trades](list-trades.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

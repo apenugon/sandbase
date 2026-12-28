@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Matches can be personal profiles as well as Pages, so check `name` and `url` before you use a result.
 - Set `limit` between 1 and 7. The default is 7, and there is no pagination.
-- This API does not return category, followers, phone or website. Use [Facebook Page Search](/apis/facebook/search-pages) for full Page details.
-- To get the id from a known URL, use [Facebook Profile ID](/apis/facebook/profile-id).
+- This API does not return category, followers, phone or website. Use [Facebook Page Search](search-pages.md) for full Page details.
+- To get the id from a known URL, use [Facebook Profile ID](profile-id.md).
 
 ### Pricing
 

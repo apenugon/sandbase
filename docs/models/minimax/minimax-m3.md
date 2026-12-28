@@ -204,9 +204,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiniMax M3.1 Flash](/models/minimax/minimax-m3.1-flash): its successor: always-on thinking with effort levels, faster and cheaper
-- [MiniMax M4](/models/minimax/minimax-m4): MiniMax's newer 2.74T flagship with MSA2 attention
-- [MiniMax M2.7](/models/minimax/minimax-m2.7): the older text-only M2 model that M3 replaced, now retired
+- [MiniMax M3.1 Flash](minimax-m3.1-flash.md): its successor: always-on thinking with effort levels, faster and cheaper
+- [MiniMax M4](minimax-m4.md): MiniMax's newer 2.74T flagship with MSA2 attention
+- [MiniMax M2.7](minimax-m2.7.md): the older text-only M2 model that M3 replaced, now retired
 
 ---
 Machine-readable: [`catalog/models/minimax/minimax-m3.json`](../../../catalog/models/minimax/minimax-m3.json) · Store page: https://www.sandbase.ai/model/minimax/minimax-m3

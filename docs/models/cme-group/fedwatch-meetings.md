@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Takes no request parameters and always defaults to returning full probability breakdowns for the nearest upcoming meeting (index 0).
-- Use the values in `meetings[].meeting_date` to fetch historical distribution data from [cme-group/fedwatch-probability-history](/apis/cme-group/fedwatch-probability-history).
+- Use the values in `meetings[].meeting_date` to fetch historical distribution data from [cme-group/fedwatch-probability-history](fedwatch-probability-history.md).
 - Meeting entries beyond standard scheduled releases represent projected dates, as indicated by the top-level note field.
 - Data comes from CME Group and is returned as the source publishes it.
 

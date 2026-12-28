@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Paginate through rankings by setting `start` to the `next_start` value returned in the previous response.
 - `country` must be an ISO 3166-1 alpha-2 code, which determines the returned store currency and regional pricing.
 - Free-to-play items return `null` for the `price` object despite appearing in top-grossing ranks.
-- To look up concurrent user volume for titles on this chart, query [steam/most-played](/apis/steam/most-played) or [steam/current-players](/apis/steam/current-players).
+- To look up concurrent user volume for titles on this chart, query [steam/most-played](most-played.md) or [steam/current-players](current-players.md).
 - Data comes from Steam and is returned as the source publishes it.
 
 ### Pricing

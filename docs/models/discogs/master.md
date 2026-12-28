@@ -203,8 +203,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The required input is `master_id` passed as a string representing the numeric ID (for example, "2507").
-- To browse specific physical pressings and vinyl variants under this master release, use the [discogs/master-versions](/apis/discogs/master-versions) endpoint.
-- Detailed packaging and track information for a specific pressing can be retrieved using [discogs/release](/apis/discogs/release) with the `main_release_id`.
+- To browse specific physical pressings and vinyl variants under this master release, use the discogs/master-versions endpoint.
+- Detailed packaging and track information for a specific pressing can be retrieved using [discogs/release](release.md) with the `main_release_id`.
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - No request parameters are accepted; the endpoint always returns the single most recent release day.
 - All release links point directly to official bilingual Statistics Canada HTML articles.
-- To look up newly updated numerical data tables rather than narrative releases, use [statcan/changed-tables](/apis/statcan/changed-tables).
+- To look up newly updated numerical data tables rather than narrative releases, use [statcan/changed-tables](changed-tables.md).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

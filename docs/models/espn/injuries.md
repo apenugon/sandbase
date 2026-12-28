@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Supported combinations include basketball/nba, basketball/wnba, football/nfl, baseball/mlb, hockey/nhl, and football/college-football; unsupported leagues or off-season periods return an empty list or not_found.
 - Teams with no injuries are excluded by default, but querying specific teams via the team parameter guarantees they appear in the output with an empty injury list and a count of 0.
-- You can use the returned athlete_id to look up detailed player profiles and career stats via [espn/player](/apis/espn/player) or check full club details with [espn/team](/apis/espn/team).
+- You can use the returned athlete_id to look up detailed player profiles and career stats via [espn/player](player.md) or check full club details with [espn/team](team.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

@@ -119,7 +119,7 @@ These points and scores come from Meta's model card.
 - Translation and localization of short product or support text.
 - Generating synthetic training data, or distilling it into a smaller model.
 - Low-cost text tasks that do not need images, reasoning or knowledge after December 2023.
-- Meta says the model should run as part of a larger system with safeguards, such as [Llama Guard](/models/meta/llama-guard-4-12b).
+- Meta says the model should run as part of a larger system with safeguards, such as [Llama Guard](llama-guard-4-12b.md).
 
 ### Call it
 
@@ -195,9 +195,9 @@ Real response to 'Translate "Your order has shipped and will arrive on Friday." 
 
 ### Related models
 
-- [Llama Guard 4 12B](/models/meta/llama-guard-4-12b): Meta's safety classifier, to screen prompts and replies.
-- [gpt-oss-120b](/models/openai/gpt-oss-120b): an open-weight model with reasoning, for harder text tasks.
-- [Qwen3 32B](/models/alibaba/qwen3-32b): an open-weight multilingual text model with reasoning.
+- [Llama Guard 4 12B](llama-guard-4-12b.md): Meta's safety classifier, to screen prompts and replies.
+- [gpt-oss-120b](../openai/gpt-oss-120b.md): an open-weight model with reasoning, for harder text tasks.
+- [Qwen3 32B](../alibaba/qwen3-32b.md): an open-weight multilingual text model with reasoning.
 
 ---
 Machine-readable: [`catalog/models/meta/llama-3.3-70b-instruct.json`](../../../catalog/models/meta/llama-3.3-70b-instruct.json) · Store page: https://www.sandbase.ai/model/meta/llama-3.3-70b-instruct

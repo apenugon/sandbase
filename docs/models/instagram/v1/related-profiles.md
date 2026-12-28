@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The response does not include a `username` field. Use the returned `id` with [Instagram User Profile by ID](/apis/instagram/v1/user-info-by-id) to get more details about a related account.
-- To start from a handle instead of an ID, call [Instagram User Info by Username](/apis/instagram/v1/user-info-by-username) first and read the user ID from it.
+- The response does not include a `username` field. Use the returned `id` with [Instagram User Profile by ID](user-info-by-id.md) to get more details about a related account.
+- To start from a handle instead of an ID, call [Instagram User Info by Username](user-info-by-username.md) first and read the user ID from it.
 - The request takes only `user_id`. There are no pagination parameters.
 
 ### Pricing
@@ -182,9 +182,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/related-profiles.json`](../../../../catalog/models/instagram/v1/related-profiles.json) · Store page: https://www.sandbase.ai/model/instagram/v1/related-profiles

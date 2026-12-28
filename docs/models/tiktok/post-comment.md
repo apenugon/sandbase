@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `awemeId` from a video details response, for example from [TikTok Video Details](/apis/tiktok/app-v3/one-video).
+- Get `awemeId` from a video details response, for example from [TikTok Video Details](app-v3/one-video.md).
 - Send `cursor` as `0` for the first page. For the next page, pass the `cursor` value from the previous response.
 - Stop paging when `has_more` is `0`.
 - Each comment has `reply_comment_total`, but `reply_comment[]` holds only a preview, so it may not list every reply.

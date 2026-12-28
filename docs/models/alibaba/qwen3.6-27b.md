@@ -196,9 +196,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Qwen3.8 27B](/models/alibaba/qwen3.8-27b): the newer 27B dense model with higher coding and office scores
-- [Qwen3.6 Plus](/models/alibaba/qwen3.6-plus): the hosted Plus model of the same generation with a 1M context
-- [Qwen3.5-35B-A3B](/models/alibaba/qwen3.5-35b-a3b): a Qwen3.5 MoE open model with 3B active parameters
+- [Qwen3.8 27B](qwen3.8-27b.md): the newer 27B dense model with higher coding and office scores
+- [Qwen3.6 Plus](qwen3.6-plus.md): the hosted Plus model of the same generation with a 1M context
+- [Qwen3.5-35B-A3B](qwen3.5-35b-a3b.md): a Qwen3.5 MoE open model with 3B active parameters
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3.6-27b.json`](../../../catalog/models/alibaba/qwen3.6-27b.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3.6-27b

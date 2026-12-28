@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Several results can share the same name but sit in different cities, so check `city`, `latitude` and `longitude` before you pick an `id`.
 - `address` and `city` are often empty strings. Use `name` and the coordinates when they are.
-- Pass the chosen `id` to [Instagram Location Posts](/apis/instagram/location-posts) to get posts tagged at that place.
-- Use [Instagram Location Details (V1)](/apis/instagram/v1/location-info) to get more detail about a single location.
+- Pass the chosen `id` to [Instagram Location Posts](location-posts.md) to get posts tagged at that place.
+- Use [Instagram Location Details (V1)](v1/location-info.md) to get more detail about a single location.
 
 ### Pricing
 

@@ -161,10 +161,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `platform` accepts `SHORT_VIDEO` (default), `LIVE_STREAMING`, `PICTURE_TEXT` and `SHORT_DRAMA`.
-- For performance data, call [Douyin Xingtu Marketing Metrics](/apis/douyin/xingtu-v3/author-author-marketing-info) next.
-- For audience details, call [Douyin Xingtu Audience Distribution](/apis/douyin/xingtu-v3/data-sp-author-audience-distribution).
+- For performance data, call [Douyin Xingtu Marketing Metrics](author-author-marketing-info.md) next.
+- For audience details, call [Douyin Xingtu Audience Distribution](data-sp-author-audience-distribution.md).
 
 ### Pricing
 

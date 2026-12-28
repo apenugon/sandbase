@@ -164,9 +164,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `data.nextCursor` as `cursor` to fetch the next page. Keep the same `username` and `sort`.
-- Comments have no permalink here. Call [Reddit Post Comments](/apis/reddit/post-comments) with the `postId` to get full comment bodies and comment URLs.
+- Comments have no permalink here. Call [Reddit Post Comments](post-comments.md) with the `postId` to get full comment bodies and comment URLs.
 - `subreddit` can be empty on some items, so do not rely on it being set.
-- To see the user's posts instead of comments, use [Reddit User Posts](/apis/reddit/user-posts).
+- To see the user's posts instead of comments, use [Reddit User Posts](user-posts.md).
 
 ### Pricing
 

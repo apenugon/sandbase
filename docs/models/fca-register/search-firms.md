@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Queries with no matches return an HTTP 200 response with a total of 0 and an empty results array.
 - Unauthorised firms, clone entities, and scam alerts are hidden by default unless include_unauthorised is set to true.
 - Pagination uses 1-based indexing controlled by the page and page_size parameters (defaulting to 20 rows per page).
-- Use the returned results[].firm_id value to fetch full regulatory profiles and permission histories via [fca-register/get-firm](/apis/fca-register/get-firm).
+- Use the returned results[].firm_id value to fetch full regulatory profiles and permission histories via [fca-register/get-firm](get-firm.md).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

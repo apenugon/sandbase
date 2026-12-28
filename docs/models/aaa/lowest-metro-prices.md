@@ -193,8 +193,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send a two-letter code such as `WA` in `state_code`. The API accepts all 50 states and DC.
 - A price of `0` means no value was given for that grade in that period, not a free price.
-- For the full list of metros in a state without the lowest-first ranking, use [AAA Metro Prices By State](/apis/aaa/metro-prices-by-state).
-- For statewide prices, call [AAA State Gas Prices](/apis/aaa/state-gas-prices).
+- For the full list of metros in a state without the lowest-first ranking, use [AAA Metro Prices By State](metro-prices-by-state.md).
+- For statewide prices, call [AAA State Gas Prices](state-gas-prices.md).
 
 ### Pricing
 

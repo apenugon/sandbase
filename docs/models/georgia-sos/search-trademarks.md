@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint searches Georgia state registrations only; it does not query federal USPTO marks.
 - Results return up to 25 records per page, and queries yielding no matches return an empty `results` array with 0 `total_records`.
-- To look up entity details for business registrants, refer to [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
+- To look up entity details for business registrants, refer to [georgia-sos/search-businesses](search-businesses.md).
 - Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing

@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 | `next_continuation` | The continuation token to supply in the subsequent request to retrieve the next page. |
 | `facets.countries[].id` | The lowercase country code identifying a matched jurisdiction facet. |
 | `facets.countries[].count` | The aggregate number of matching records associated with the specified country code. |
-| `results[].entity_id` | The unique identifier for the entity, usable with [opensanctions/get-entity](/apis/opensanctions/get-entity). |
+| `results[].entity_id` | The unique identifier for the entity, usable with [opensanctions/get-entity](get-entity.md). |
 | `results[].name` | The primary recorded display name of the entity. |
 | `results[].schema_label` | The FollowTheMoney schema classification of the entity, such as Person or Company. |
 | `results[].topic_labels` | Array of human-readable topic labels assigned to the entity, such as Sanctioned or PEP. |
@@ -210,7 +210,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query parameter `q` is optional if at least one filter (such as `topics`, `countries`, or `program_id`) is specified.
 - Array filter parameters (`countries`, `datasets`, and `topics`) are joined using AND logic; entities must match every specified element rather than any single one.
 - Paginate through results by passing the string value from `next_continuation` into the `continuation` parameter of the next request.
-- Use the returned `results[].entity_id` values to retrieve full profiles and property graphs via [opensanctions/get-entity](/apis/opensanctions/get-entity).
+- Use the returned `results[].entity_id` values to retrieve full profiles and property graphs via [opensanctions/get-entity](get-entity.md).
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

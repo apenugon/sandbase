@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take the shortcode from the post URL. In `https://www.instagram.com/p/DUajw4YkorV/` the shortcode is `DUajw4YkorV`.
 - To get the next page, send the returned `pagination_token` with the same `code_or_url` and `sort_by` values.
 - `sort_by` accepts `recent` or `popular`. The default is `recent`.
-- To read replies to a comment, call [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies) with the comment `id`.
+- To read replies to a comment, call [Instagram Comment Replies (V2)](comment-replies.md) with the comment `id`.
 
 ### Pricing
 
@@ -206,9 +206,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram General Search (V2)](/apis/instagram/v2/general-search): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
-- [Instagram Hashtag Posts (V2)](/apis/instagram/v2/hashtag-posts): Returns posts associated with a specific hashtag.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram General Search (V2)](general-search.md): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
+- [Instagram Hashtag Posts (V2)](hashtag-posts.md): Returns posts associated with a specific hashtag.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/post-comments.json`](../../../../catalog/models/instagram/v2/post-comments.json) · Store page: https://www.sandbase.ai/model/instagram/v2/post-comments

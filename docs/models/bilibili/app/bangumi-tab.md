@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The endpoint has no request parameters. Send `{}` as the body.
 - Some modules, such as the `tip` module, can return an empty `items` list.
 - Banner `link` values point to a play page in the form `https://www.bilibili.com/bangumi/play/ep<episode_id>`.
-- To look at other app tabs, call [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab) or [Bilibili App Home Feed](/apis/bilibili/app/home-feed).
+- To look at other app tabs, call [Bilibili App Cinema Tab](cinema-tab.md) or [Bilibili App Home Feed](home-feed.md).
 
 ### Pricing
 
@@ -203,9 +203,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Cinema Tab](/apis/bilibili/app/cinema-tab): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
-- [Bilibili App Single Video Details](/apis/bilibili/app/one-video): Returns detailed video metadata for a specific Bilibili video.
+- [Bilibili App Cinema Tab](cinema-tab.md): Returns cinema tab content from the Bilibili app, featuring curated movies, TV shows, and entertainment recommendations without requiring additional query para…
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Single Video Details](one-video.md): Returns detailed video metadata for a specific Bilibili video.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/bangumi-tab.json`](../../../../catalog/models/bilibili/app/bangumi-tab.json) · Store page: https://www.sandbase.ai/model/bilibili/app/bangumi-tab

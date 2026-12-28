@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `filing_type`, `ticker` and `year` are required. Use `quarter` for `10-Q` filings and `accession_number` for `8-K` filings.
 - Set `item` to a value such as `Item-1A` to request a single section. Set `include_exhibits` to `true` for `8-K` filings to add exhibit text.
-- To find filings and their accession numbers first, call [Financial Datasets Get Company SEC Filings](/apis/financial-datasets/filings).
+- To find filings and their accession numbers first, call [Financial Datasets Get Company SEC Filings](filings.md).
 
 ### Pricing
 

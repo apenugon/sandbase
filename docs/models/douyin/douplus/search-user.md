@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `cursor` as `0` for the first page. For the next page, pass the `cursor` value from the previous response (the sample returned `20`).
 - Keep requesting pages while `has_more` is `true`.
 - Use `count` to set the page size. The documented default is 20.
-- To see which videos an account can promote, call [Douyin DOU+ Promotable Items](/apis/douyin/douplus/promotable-item-list) next.
+- To see which videos an account can promote, call [Douyin DOU+ Promotable Items](promotable-item-list.md) next.
 
 ### Pricing
 
@@ -182,9 +182,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin DOU+ Promotable Items](/apis/douyin/douplus/promotable-item-list): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
-- [Douyin DOU+ Talent Categories](/apis/douyin/douplus/talent-categories): Returns the Douyin DOU+ talent category directory.
-- [Douyin DOU+ Talents by Category](/apis/douyin/douplus/talents-by-category): Returns a list of DOU+ talents filtered by category name or keyword.
+- [Douyin DOU+ Promotable Items](promotable-item-list.md): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
+- [Douyin DOU+ Talent Categories](talent-categories.md): Returns the Douyin DOU+ talent category directory.
+- [Douyin DOU+ Talents by Category](talents-by-category.md): Returns a list of DOU+ talents filtered by category name or keyword.
 
 ---
 Machine-readable: [`catalog/models/douyin/douplus/search-user.json`](../../../../catalog/models/douyin/douplus/search-user.json) · Store page: https://www.sandbase.ai/model/douyin/douplus/search-user

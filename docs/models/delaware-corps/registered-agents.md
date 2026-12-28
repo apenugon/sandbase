@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide an empty request body `{}` to retrieve the complete directory of approximately 110 registered agents.
 - The `query` parameter performs a case-insensitive substring match against `agents[].name`.
 - Fields such as `county`, `email`, `fax`, and `website` return `null` if omitted by the Division of Corporations.
-- To find an entity's assigned agent name before looking up contact details here, use [delaware-corps/entity](/apis/delaware-corps/entity) or search by company name using [delaware-corps/search](/apis/delaware-corps/search).
+- To find an entity's assigned agent name before looking up contact details here, use [delaware-corps/entity](entity.md) or search by company name using [delaware-corps/search](search.md).
 - Data comes from Delaware Corporations and is returned as the source publishes it.
 
 ### Pricing

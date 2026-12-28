@@ -371,7 +371,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The input `id` must be the brand's Facebook page ID, which can be retrieved via [upspring/advertisers-search](/apis/upspring/advertisers-search) or [upspring/advertisers-by-domain](/apis/upspring/advertisers-by-domain).
+- The input `id` must be the brand's Facebook page ID, which can be retrieved via [upspring/advertisers-search](advertisers-search.md) or [upspring/advertisers-by-domain](advertisers-by-domain.md).
 - If `status` is 'pending', the brief is partial and the endpoint should be polled again after the duration indicated in `refetch_after`.
 - A brief marked as 'ready' may continue to populate optional fields over time, while 'unavailable' responses return minimal advertiser metadata.
 - Data comes from Upspring and is returned as the source publishes it.

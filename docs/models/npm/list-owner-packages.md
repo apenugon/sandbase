@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must supply exactly one of "org" or "user"; providing both or neither will fail.
 - Pagination is 0-based using the "page" parameter and returns up to 25 packages per page.
-- To retrieve full dependency details or historical version manifests for a discovered package, use [npm/get-package](/apis/npm/get-package).
+- To retrieve full dependency details or historical version manifests for a discovered package, use [npm/get-package](get-package.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

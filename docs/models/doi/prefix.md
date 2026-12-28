@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Inputs can be passed as a bare prefix (e.g., `10.1038`), an internal handle format (`0.NA/10.1038`), a complete DOI, or a full doi.org URL; all are normalized to the prefix.
-- If you only need to determine the governing agency without handle service templates, use [doi/registration-agency](/apis/doi/registration-agency).
-- To resolve metadata for a complete DOI rather than inspecting prefix routing, use [doi/metadata](/apis/doi/metadata).
+- If you only need to determine the governing agency without handle service templates, use [doi/registration-agency](registration-agency.md).
+- To resolve metadata for a complete DOI rather than inspecting prefix routing, use [doi/metadata](metadata.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

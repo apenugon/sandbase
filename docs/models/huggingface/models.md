@@ -214,7 +214,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses the opaque `next_cursor` string passed into the `cursor` parameter; page size can be set up to 100 via `limit`.
 - Sort order is always descending based on the chosen `sort` key, such as downloads, likes, trending, or creation date.
-- To retrieve full details or README metadata for an individual model found here, use [huggingface/model](/apis/huggingface/model) or [huggingface/card](/apis/huggingface/card).
+- To retrieve full details or README metadata for an individual model found here, use [huggingface/model](model.md) or [huggingface/card](card.md).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

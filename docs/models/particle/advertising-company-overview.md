@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `id` parameter accepts a company slug (such as `nvidia`), a domain name (`nvidia.com`), or an internal company ID.
 - Date parameters `since` and `until` require ISO 8601 timestamps or bare dates; a bare date is evaluated across the entire UTC day.
-- To retrieve a full breakdown of specific shows airing a company's ads rather than an overview, use [particle/advertising-company-shows](/apis/particle/advertising-company-shows).
+- To retrieve a full breakdown of specific shows airing a company's ads rather than an overview, use [particle/advertising-company-shows](advertising-company-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

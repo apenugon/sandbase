@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `page` and `page_size` to paginate. The response echoes them in `data.page.page` and `data.page.page_size`.
 - `date_window` takes `1` for hourly or `2` for daily, per the parameter description.
-- To get values for `tags`, call [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag).
+- To get values for `tags`, call [Douyin Billboard Vertical Content Tags](content-tag.md).
 - `item_cover_url` and `item_url` are signed links that carry an expiry in the URL, so save the media soon after you fetch it.
 
 ### Pricing
@@ -186,9 +186,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-total-high-like-list.json`](../../../../catalog/models/douyin/billboard/hot-total-high-like-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-total-high-like-list

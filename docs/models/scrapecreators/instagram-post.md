@@ -252,7 +252,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide a full post or reel URL in the `url` parameter; you can also set `region` using a 2-letter country code.
 - Disable `include_play_count` to avoid an additional fetch when video view statistics are not required.
-- To retrieve the complete list of comments beyond the previews, use [scrapecreators/instagram-post-comments](/apis/scrapecreators/instagram-post-comments).
+- To retrieve the complete list of comments beyond the previews, use [scrapecreators/instagram-post-comments](instagram-post-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

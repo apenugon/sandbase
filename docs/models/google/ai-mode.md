@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send the question in `prompt`. The request takes no other parameters and has no pagination.
 - Repeat calls on one prompt can return different wording and different citations.
 - The result is returned in `outputs[0].data`.
-- For the short summary Google shows above regular search results, use [Google AI Overview](/apis/google/ai-overview).
+- For the short summary Google shows above regular search results, use [Google AI Overview](ai-overview.md).
 
 ### Pricing
 

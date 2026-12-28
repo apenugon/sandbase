@@ -160,8 +160,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The limit parameter controls the number of returned items, defaulting to 20 with a maximum of 50.
 - The search query performs keyword matching against skill identifiers, names, and source namespaces.
-- Use the returned items[].id value with [skills-sh/get-skill](/apis/skills-sh/get-skill) to inspect detailed metadata and code for a specific skill.
-- To retrieve top-ranked skills without filtering by keyword, use [skills-sh/list-leaderboard](/apis/skills-sh/list-leaderboard).
+- Use the returned items[].id value with [skills-sh/get-skill](get-skill.md) to inspect detailed metadata and code for a specific skill.
+- To retrieve top-ranked skills without filtering by keyword, use [skills-sh/list-leaderboard](list-leaderboard.md).
 - Data comes from skills.sh and is returned as the source publishes it.
 
 ### Pricing

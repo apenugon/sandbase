@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take the `continuation_token` from a first-level comment. Get those comments from [YouTube Video Comments](/apis/youtube/web-v2/video-comments).
+- Take the `continuation_token` from a first-level comment. Get those comments from [YouTube Video Comments](video-comments.md).
 - To get the next page, send the returned top-level `continuation_token` as the new `continuation_token` request value. A `null` value means the last page.
 - `reply_count` is `0` on every reply here, so read the number of nested replies from `reply_count_a11y`, which is a localized text string.
 - `country_code` and `language_code` are optional. Set `language_code` to choose the language of the text YouTube returns, such as `published_time` and the `_a11y` fields.
@@ -182,9 +182,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/video-comment-replies.json`](../../../../catalog/models/youtube/web-v2/video-comment-replies.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/video-comment-replies

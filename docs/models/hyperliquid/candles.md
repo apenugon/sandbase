@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Timestamps for start_time, end_time, open_time, and close_time are expressed in unix milliseconds.
 - Each page returns up to 5,000 candles; paginate forward by setting cursor to the previous response's next_cursor value.
-- To look up valid market identifiers for the coin parameter, use [hyperliquid/markets](/apis/hyperliquid/markets).
+- To look up valid market identifiers for the coin parameter, use [hyperliquid/markets](markets.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

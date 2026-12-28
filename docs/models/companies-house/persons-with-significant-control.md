@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `company_number` parameter must be exactly eight alphanumeric characters matching the pattern `^[A-Z0-9]{8}$`, preserving any leading zeros.
 - When a company is exempt from PSC reporting (such as listed public companies), `state` is set to "exempt" and the `records` list will be empty.
 - Pagination details are provided in the `pagination` object, with `pagination.end_reason` indicating when no further pages exist.
-- To quickly check PSC status without retrieving full exemption or owner lists, query [companies-house/psc-status](/apis/companies-house/psc-status).
+- To quickly check PSC status without retrieving full exemption or owner lists, query [companies-house/psc-status](psc-status.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

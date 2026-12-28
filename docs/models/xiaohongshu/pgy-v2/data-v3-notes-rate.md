@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Only `userId` is required. The defaults are `business` `DAILY_NOTE`, `noteType` `PHOTO_TEXT_AND_VIDEO`, `dateType` `DAY_30` and `advertiseSwitch` `ALL`.
 - Use `dateType` `DAY_90` for a longer window, and `advertiseSwitch` `ORGANIC_ONLY` to leave out advertised notes.
 - Fields like `mEngagementNum` and `mengagementNum` appear twice with the same value, as do `mFollowCnt` and `mfollowCnt`.
-- Use [Xiaohongshu Pugongying Creator Note List](/apis/xiaohongshu/pgy-v2/data-v2-notes-detail) for the full note list, and [Xiaohongshu Pugongying Note Details](/apis/xiaohongshu/pgy-v2/note-id-detail) to look up a single `noteId`.
+- Use [Xiaohongshu Pugongying Creator Note List](data-v2-notes-detail.md) for the full note list, and [Xiaohongshu Pugongying Note Details](note-id-detail.md) to look up a single `noteId`.
 
 ### Pricing
 

@@ -90,9 +90,9 @@ Same call via the path form: `POST /v1/api/coingecko/simple-token-price` with th
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Asset platform's ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list) default `"ethereum"` |
+| `id` | string | yes | Asset platform's ID. *refers to `/asset_platforms` default `"ethereum"` |
 | `precision` | string |  | Decimal places for currency price value one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currencies` | string | yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies) default `"usd"` |
+| `vs_currencies` | string | yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md) default `"usd"` |
 | `include_24hr_vol` | boolean |  | Include 24-hour trading volume. Default: false  |
 | `contract_addresses` | string | yes | Token contract addresses, comma-separated if querying more than 1 token default `"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"` |
 | `include_market_cap` | boolean |  | Include market capitalization. Default: false  |
@@ -118,14 +118,14 @@ curl -X POST "https://api.sandbase.ai/v1/api/coingecko/simple-token-price" \
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `id` | string | Yes | Asset platform's ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list) |
+| `id` | string | Yes | Asset platform's ID. *refers to `/asset_platforms` |
 | `contract_addresses` | string | Yes | Token contract addresses, comma-separated if querying more than 1 token |
 | `include_24hr_change` | boolean | No | Include 24-hour change percentage. Default: false |
 | `include_24hr_vol` | boolean | No | Include 24-hour trading volume. Default: false |
 | `include_last_updated_at` | boolean | No | Include last updated price time as a UNIX timestamp. Default: false |
 | `include_market_cap` | boolean | No | Include market capitalization. Default: false |
 | `precision` | string | No | Decimal places for currency price value |
-| `vs_currencies` | string | Yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencie |
+| `vs_currencies` | string | Yes | Target currency of coins, comma-separated if querying more than 1 currency. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md) |
 
 ### Pricing
 

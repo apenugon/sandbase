@@ -146,8 +146,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The endpoint takes no parameters. Send `{}` as the body.
-- Use `authorId` with [YouTube Channel](/apis/youtube/channel) or [YouTube Channel Shorts](/apis/youtube/channel-shorts) to look at the channel behind a Short.
-- Pass `id` to [YouTube Video Details](/apis/youtube/video-detail) to get more data about a single Short.
+- Use `authorId` with [YouTube Channel](channel.md) or [YouTube Channel Shorts](channel-shorts.md) to look at the channel behind a Short.
+- Pass `id` to [YouTube Video Details](video-detail.md) to get more data about a single Short.
 - `duration` can be longer than one minute, so check `durationMs` if you need to filter by length.
 
 ### Pricing

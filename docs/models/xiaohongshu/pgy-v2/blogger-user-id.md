@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Many fields are `null` or `0` when the platform has no data for that creator, so check for empty values before comparing creators.
-- To find a `userId`, search for creators with [Xiaohongshu Pugongying Creator Search](/apis/xiaohongshu/pgy-v2/blogger-v2).
-- For deeper analysis of the same creator, call [Xiaohongshu Pugongying Creator Core Metrics](/apis/xiaohongshu/pgy-v2/data-core-data) or [Xiaohongshu Pugongying Follower Distribution](/apis/xiaohongshu/pgy-v2/user-id-fans-profile).
+- To find a `userId`, search for creators with [Xiaohongshu Pugongying Creator Search](blogger-v2.md).
+- For deeper analysis of the same creator, call [Xiaohongshu Pugongying Creator Core Metrics](data-core-data.md) or [Xiaohongshu Pugongying Follower Distribution](user-id-fans-profile.md).
 
 ### Pricing
 

@@ -234,7 +234,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the `tt` ID from an IMDb title URL as `id`, for example `tt0111161`.
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US` and `es_MX`. The default is `en_US`.
-- For cast and crew, call [IMDb Top Cast and Crew](/apis/imdb/title-top-cast-and-crew). For a longer plot, call [IMDb Plot Summary](/apis/imdb/title-plot-query).
+- For cast and crew, call [IMDb Top Cast and Crew](title-top-cast-and-crew.md). For a longer plot, call [IMDb Plot Summary](title-plot-query.md).
 - `episodes` and `series` are `null` for a movie.
 
 ### Pricing

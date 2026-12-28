@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `next_cursor` from `data.next_cursor` as `cursor`, with the same `uid`, to get the next page.
 - `uid` is the numeric Weibo user ID. The example uses `2803301701`. `page_info.author_id` in each item shows the owner's UID.
-- For full details of a single video, call [Weibo Video Detail](/apis/weibo/app/video-detail). For the account's profile, call [Weibo User Profile Information](/apis/weibo/app/user-info).
+- For full details of a single video, call [Weibo Video Detail](app/video-detail.md). For the account's profile, call [Weibo User Profile Information](app/user-info.md).
 
 ### Pricing
 

@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts between 1 and 128 package names, supporting both unscoped and scoped (`@scope/name`) formats.
 - The `period` parameter accepts preset strings (`last-day`, `last-week`, `last-month`, `last-year`), a single `YYYY-MM-DD` date, or a `YYYY-MM-DD:YYYY-MM-DD` range capped at 18 months.
 - Download numbers lag behind the current day by 1 to 3 days, and unrecognized packages return null download counts or a `not_found` status.
-- For day-by-day download breakdowns rather than aggregated totals, use [npm/get-download-range](/apis/npm/get-download-range).
+- For day-by-day download breakdowns rather than aggregated totals, use [npm/get-download-range](get-download-range.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

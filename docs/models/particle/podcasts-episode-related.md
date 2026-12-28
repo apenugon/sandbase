@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `id` parameter accepts an episode ID or episode slug, which can be retrieved using [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) or [particle/podcasts-episode](/apis/particle/podcasts-episode).
+- The `id` parameter accepts an episode ID or episode slug, which can be retrieved using [particle/podcasts-episodes-search](podcasts-episodes-search.md) or [particle/podcasts-episode](podcasts-episode.md).
 - Episodes from the same show are excluded by default; set `same_podcast` to true to include them alongside external matches.
 - Use `published_within_days` with values between 7 and 30 to restrict results to immediate topical coverage around the release date.
 - Paginate using the opaque `cursor` string while keeping all other query filters identical between page requests.

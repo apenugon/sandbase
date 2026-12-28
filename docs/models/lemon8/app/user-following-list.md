@@ -168,10 +168,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `user_id` from [Lemon8 User ID from Share Link](/apis/lemon8/app/user-id) if you only have a profile share link.
+- Get `user_id` from [Lemon8 User ID from Share Link](user-id.md) if you only have a profile share link.
 - Leave `cursor` empty on the first call. For the next page, pass the value of `data.cursor` as `cursor`, and stop when `data.has_more` is `false`.
 - `user_id` in each list item is a number, while the request parameter `user_id` is a string.
-- To see who follows a user instead, call [Lemon8 User Followers List](/apis/lemon8/app/user-follower-list).
+- To see who follows a user instead, call [Lemon8 User Followers List](user-follower-list.md).
 
 ### Pricing
 
@@ -179,9 +179,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
-- [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab): Returns the main content featured on the Lemon8 discover tab.
-- [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
+- [Lemon8 Discover Page Banners](discover-banners.md): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
+- [Lemon8 Discover Page Content](discover-tab.md): Returns the main content featured on the Lemon8 discover tab.
+- [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/user-following-list.json`](../../../../catalog/models/lemon8/app/user-following-list.json) · Store page: https://www.sandbase.ai/model/lemon8/app/user-following-list

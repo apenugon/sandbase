@@ -199,9 +199,9 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Fable 5.1](/models/anthropic/claude-fable-5.1): the previous Fable release, at $10 / $50 per million tokens instead of $8 / $40
-- [Claude Opus 5.5](/models/anthropic/claude-opus-5.5): Anthropic's recommended default, about half the price, for most coding and knowledge work
-- [Claude Sonnet 5.5](/models/anthropic/claude-sonnet-5.5): a faster, cheaper option for well-scoped everyday tasks
+- [Claude Fable 5.1](claude-fable-5.1.md): the previous Fable release, at $10 / $50 per million tokens instead of $8 / $40
+- [Claude Opus 5.5](claude-opus-5.5.md): Anthropic's recommended default, about half the price, for most coding and knowledge work
+- [Claude Sonnet 5.5](claude-sonnet-5.5.md): a faster, cheaper option for well-scoped everyday tasks
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-fable-5.2.json`](../../../catalog/models/anthropic/claude-fable-5.2.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-fable-5.2

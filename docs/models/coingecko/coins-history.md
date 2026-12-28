@@ -88,7 +88,7 @@ Same call via the path form: `POST /v1/api/coingecko/coins-history` with the bod
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). default `"bitcoin"` |
+| `id` | string | yes | Coin ID. *refers to [`/coins/list`](coins-list.md). default `"bitcoin"` |
 | `date` | string | yes | The date of data snapshot. Format: `YYYY-MM-DD` default `"2025-12-30"` |
 | `localization` | boolean |  | Include all the localized languages in response. Default: true  |
 
@@ -119,7 +119,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `date` | string | Yes | The date of data snapshot. Format: `YYYY-MM-DD` |
-| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). |
+| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](coins-list.md). |
 | `localization` | boolean | No | Include all the localized languages in response. Default: true |
 
 ### Example response
@@ -214,10 +214,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the coin `id` from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
+- Get the coin `id` from [CoinGecko Coins List (ID Map)](coins-list.md).
 - The schema describes `date` as `YYYY-MM-DD`, but the request example uses `30-12-2024`. Check which format your call accepts.
 - Set `localization` to `false` to leave out the language names.
-- For a range of dates in one call, use [CoinGecko Coin Historical Chart Data within Time Range by ID](/apis/coingecko/coins-market-chart-range).
+- For a range of dates in one call, use [CoinGecko Coin Historical Chart Data within Time Range by ID](coins-market-chart-range.md).
 
 ### Pricing
 

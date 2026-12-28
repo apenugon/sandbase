@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Paginate through results by passing the returned `continuation_token` alongside the original filter parameters in subsequent requests.
 - Filter formats using the `media_type` parameter with values `text`, `image`, or `video`; omit it to receive all media types.
 - An empty result returns a `total_ad_count` of 0 or an HTTP 204 status code.
-- To inspect ad campaigns across other platforms, see [adyntel/meta-ads-library-advertiser](/apis/adyntel/meta-ads-library-advertiser) or [adyntel/linkedin-company-ads](/apis/adyntel/linkedin-company-ads).
+- To inspect ad campaigns across other platforms, see [adyntel/meta-ads-library-advertiser](meta-ads-library-advertiser.md) or [adyntel/linkedin-company-ads](linkedin-company-ads.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

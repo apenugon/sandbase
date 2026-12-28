@@ -210,10 +210,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `category`, `category_parameter`, and `hashtag_name` from [Lemon8 Topic Information](/apis/lemon8/app/topic-info).
+- Get `category`, `category_parameter`, and `hashtag_name` from [Lemon8 Topic Information](topic-info.md).
 - Leave `max_behot_time` empty on the first call. For the next page, pass the `max_behot_time` value from the previous response, and stop when `data.has_more` is `false`.
 - Pass `0` for `sort_type` or leave it out. Other values are not supported.
-- Use [Lemon8 Post Details](/apis/lemon8/app/post-detail) or [Lemon8 Post Comments List](/apis/lemon8/app/post-comment-list) with an `item_id` to get more on one post.
+- Use [Lemon8 Post Details](post-detail.md) or [Lemon8 Post Comments List](post-comment-list.md) with an `item_id` to get more on one post.
 
 ### Pricing
 
@@ -221,9 +221,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
-- [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab): Returns the main content featured on the Lemon8 discover tab.
-- [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
+- [Lemon8 Discover Page Banners](discover-banners.md): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
+- [Lemon8 Discover Page Content](discover-tab.md): Returns the main content featured on the Lemon8 discover tab.
+- [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/topic-post-list.json`](../../../../catalog/models/lemon8/app/topic-post-list.json) · Store page: https://www.sandbase.ai/model/lemon8/app/topic-post-list

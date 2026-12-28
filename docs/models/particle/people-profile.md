@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The required `id` parameter accepts a person slug, an internal encoded ID, or a knowledge-graph entity slug.
 - Specific domain blocks like `sports` are populated only when relevant to the individual's career history.
-- This endpoint returns profile details only; to view podcast appearance history and guest records, use [particle/people-guest](/apis/particle/people-guest).
+- This endpoint returns profile details only; to view podcast appearance history and guest records, use [particle/people-guest](people-guest.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

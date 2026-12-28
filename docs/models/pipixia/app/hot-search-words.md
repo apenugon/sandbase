@@ -147,8 +147,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request schema has no parameters, so always send `{}`.
 - Keyword text is in Chinese in the sample response.
-- To search posts for a keyword, pass it to [Pipixia Search](/apis/pipixia/app/search).
-- For ranked hot topic boards, see [Pipixia Hot Search](/apis/pipixia/app/hot-search-board-list).
+- To search posts for a keyword, pass it to [Pipixia Search](search.md).
+- For ranked hot topic boards, see [Pipixia Hot Search](hot-search-board-list.md).
 
 ### Pricing
 
@@ -156,9 +156,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/hot-search-words.json`](../../../../catalog/models/pipixia/app/hot-search-words.json) · Store page: https://www.sandbase.ai/model/pipixia/app/hot-search-words

@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the `id` from the `item?id=` part of a Hacker News story link, for example `47340079` in `https://news.ycombinator.com/item?id=47340079`.
 - The result is in `outputs[0].data`. A missing story returns `found: false` instead of an error.
-- To read the discussion, call [Hacker News Story Comments](/apis/hacker-news/story-comments) next.
-- To look up a submitter, pass `data.author` to [Hacker News Profile](/apis/hacker-news/profile).
+- To read the discussion, call [Hacker News Story Comments](story-comments.md) next.
+- To look up a submitter, pass `data.author` to [Hacker News Profile](profile.md).
 
 ### Pricing
 

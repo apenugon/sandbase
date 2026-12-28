@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - A filter such as `podcast_id`, `episode_id`, or `type` is required; requests cannot return an unfiltered global feed.
 - Date filters `since` and `until` accept ISO 8601 date-time strings or bare dates (UTC days).
 - Pagination uses opaque cursor tokens; pass the returned `cursor` alongside the original filter parameters on subsequent requests.
-- To retrieve the entire structural breakdown of a single episode rather than querying across episodes, use [particle/podcasts-episode-segments](/apis/particle/podcasts-episode-segments).
+- To retrieve the entire structural breakdown of a single episode rather than querying across episodes, use [particle/podcasts-episode-segments](podcasts-episode-segments.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

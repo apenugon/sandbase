@@ -150,8 +150,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send `page` to move through the list. The request without `page` returned page `1`.
-- To see open roles for a company, call [Web3.career Company Jobs](/apis/web3-career/company-jobs).
-- To browse all open roles instead of companies, use [Web3.career Job Listings](/apis/web3-career/job-listings).
+- To see open roles for a company, call [Web3.career Company Jobs](company-jobs.md).
+- To browse all open roles instead of companies, use [Web3.career Job Listings](job-listings.md).
 
 ### Pricing
 

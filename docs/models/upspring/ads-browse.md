@@ -238,7 +238,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is cursor-based: pass `meta.next_cursor` back as the `cursor` query parameter on subsequent calls until it returns null.
 - When filtering by exactly one `advertiser_id`, `meta` includes a `status` field (`ready`, `pending`, or `unavailable`); if `pending`, wait for the duration specified in `meta.retry_after_seconds` before retrying.
-- Valid values for dimension filters such as `vertical`, `funnel`, and `archetype` can be fetched from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals) and [upspring/taxonomy-vertical](/apis/upspring/taxonomy-vertical).
+- Valid values for dimension filters such as `vertical`, `funnel`, and `archetype` can be fetched from [upspring/taxonomy-verticals](taxonomy-verticals.md) and [upspring/taxonomy-vertical](taxonomy-vertical.md).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

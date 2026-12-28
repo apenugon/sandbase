@@ -200,9 +200,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 4 Argon](/models/google/gemini-4-argon): the model Carbon is based on; Google now routes Argon calls to Carbon
-- [Gemini 4 Neon](/models/google/gemini-4-neon): the mid-tier Gemini 4 model, faster and about 25% cheaper per token than Carbon
-- [Gemini 4 Hydrogen](/models/google/gemini-4-hydrogen): the fast Gemini 4 model Google pairs with Carbon as a worker agent
+- [Gemini 4 Argon](gemini-4-argon.md): the model Carbon is based on; Google now routes Argon calls to Carbon
+- [Gemini 4 Neon](gemini-4-neon.md): the mid-tier Gemini 4 model, faster and about 25% cheaper per token than Carbon
+- [Gemini 4 Hydrogen](gemini-4-hydrogen.md): the fast Gemini 4 model Google pairs with Carbon as a worker agent
 
 ---
 Machine-readable: [`catalog/models/google/gemini-4-carbon.json`](../../../catalog/models/google/gemini-4-carbon.json) · Store page: https://www.sandbase.ai/model/google/gemini-4-carbon

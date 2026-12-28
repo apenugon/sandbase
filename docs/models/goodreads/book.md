@@ -228,7 +228,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts a Goodreads numeric ID (e.g., `5907`), a slugged ID (`5907.The_Hobbit`), a full Goodreads URL, or an ISBN string.
 - Identifiers like `isbn` and `isbn13` return `null` if the edition uses an `asin` instead.
-- To fetch full user review texts, query [goodreads/book-reviews](/apis/goodreads/book-reviews); to retrieve the complete list of books in a sequence, use [goodreads/series](/apis/goodreads/series).
+- To fetch full user review texts, query [goodreads/book-reviews](book-reviews.md); to retrieve the complete list of books in a sequence, use [goodreads/series](series.md).
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

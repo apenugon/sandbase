@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Get `section_id` from the explore sections API. Each entry in `subsections` also gives a usable ID.
 - For the next page, send the returned `max_id` as the `max_id` parameter. In this response `max_id` is `null` and `more_available` is `false`, so there was no next page.
 - `count` accepts 1 to 50 and defaults to 20.
-- Use [Instagram Post Details by ID](/apis/instagram/v1/post-by-id) or [Instagram Post Details by URL](/apis/instagram/v1/post-by-url) to look at a single post from the list.
+- Use [Instagram Post Details by ID](post-by-id.md) or [Instagram Post Details by URL](post-by-url.md) to look at a single post from the list.
 
 ### Pricing
 
@@ -206,9 +206,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/section-posts.json`](../../../../catalog/models/instagram/v1/section-posts.json) · Store page: https://www.sandbase.ai/model/instagram/v1/section-posts

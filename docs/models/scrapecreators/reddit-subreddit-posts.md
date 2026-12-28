@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `subreddit` parameter accepts plain community names (such as `coffee`), names with the `r/` prefix, or full Reddit URLs.
 - To retrieve the next batch of posts, pass the `after` token from the response into the `after` request parameter.
 - Set `trim` to `true` to receive a reduced payload with fewer metadata fields per post.
-- To fetch replies for a specific submission, use the post ID with [scrapecreators/reddit-post-comments](/apis/scrapecreators/reddit-post-comments).
+- To fetch replies for a specific submission, use the post ID with [scrapecreators/reddit-post-comments](reddit-post-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

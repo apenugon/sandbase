@@ -238,8 +238,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The API takes no parameters. Send an empty JSON object `{}`.
 - Image URLs are signed and carry an `x-expires` value, so download them soon after the call.
-- Each board has `has_more_schema` and `has_more_text` for the full list. For board items beyond this preview, try [Pipixia Hot Search Board Detail](/apis/pipixia/app/hot-search-board-detail).
-- For trending search terms instead of posts, use [Pipixia Hot Search Words](/apis/pipixia/app/hot-search-words).
+- Each board has `has_more_schema` and `has_more_text` for the full list. For board items beyond this preview, try [Pipixia Hot Search Board Detail](hot-search-board-detail.md).
+- For trending search terms instead of posts, use [Pipixia Hot Search Words](hot-search-words.md).
 
 ### Pricing
 
@@ -247,9 +247,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Search](/apis/pipixia/app/search): Search Pipixia (ByteDance humor community) by keyword across posts, videos, images, users and hashtags.
-- [Get hashtag detail](/apis/pipixia/app/hashtag-detail): Get hashtag detail data.
-- [Get hashtag post list](/apis/pipixia/app/hashtag-post-list): Get hashtag post list data.
+- [Pipixia Search](search.md): Search Pipixia (ByteDance humor community) by keyword across posts, videos, images, users and hashtags.
+- [Get hashtag detail](hashtag-detail.md): Get hashtag detail data.
+- [Get hashtag post list](hashtag-post-list.md): Get hashtag post list data.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/hot-search-board-list.json`](../../../../catalog/models/pipixia/app/hot-search-board-list.json) · Store page: https://www.sandbase.ai/model/pipixia/app/hot-search-board-list

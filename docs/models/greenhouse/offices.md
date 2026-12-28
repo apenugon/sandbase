@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must provide exactly one of `board_token` or `url`, supporting both standard and EU-hosted (`.eu.greenhouse.io`) Greenhouse URLs.
 - Office relationships form a nested tree represented by `parent_id` and `child_ids` arrays.
-- To view organizational divisions rather than physical locations, query [greenhouse/departments](/apis/greenhouse/departments), or fetch individual listings using [greenhouse/jobs](/apis/greenhouse/jobs).
+- To view organizational divisions rather than physical locations, query [greenhouse/departments](departments.md), or fetch individual listings using [greenhouse/jobs](jobs.md).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

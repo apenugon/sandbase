@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Lookups by `recipient_id` require the exact format `^[0-9a-fA-F-]{36}-[CPRcpr]$`, while lookups by `uei` require a 12-character alphanumeric string and take longer to resolve upstream.
 - When `fiscal_year` is omitted, `period` defaults to 'latest' representing the trailing 12 months; passing entries in `fiscal_years` populates `obligations_by_fiscal_year`.
-- To find specific contracts or transactions awarded to a recipient, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or inspect transaction records with [usaspending/awards-transactions](/apis/usaspending/awards-transactions).
+- To find specific contracts or transactions awarded to a recipient, query [usaspending/awards-award-search](awards-award-search.md) or inspect transaction records with [usaspending/awards-transactions](awards-transactions.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

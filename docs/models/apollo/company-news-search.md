@@ -175,10 +175,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the organization ID from [Apollo Organization Search](/apis/apollo/company-search) and pass it in `organization_ids[]`.
+- Get the organization ID from [Apollo Organization Search](company-search.md) and pass it in `organization_ids[]`.
 - Use `page` and `per_page` to move through results. Check `pagination.total_pages` for the last page.
 - Format `published_at[min]` and `published_at[max]` as `YYYY-MM-DD`.
-- For firmographic details on the same company, call [Apollo Organization Enrichment](/apis/apollo/company-enrich).
+- For firmographic details on the same company, call [Apollo Organization Enrichment](company-enrich.md).
 
 ### Pricing
 

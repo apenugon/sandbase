@@ -102,7 +102,7 @@ This API searches Roblox's avatar marketplace for catalog items such as clothing
 - Find avatar accessories or clothing items matching specific keyword searches.
 - Track primary purchase prices and resale prices in Robux for catalog items.
 - Identify trending or popular catalog items by sorting search queries by favorites.
-- Retrieve catalog asset IDs and bundle IDs to fetch full item records via [roblox/marketplace-item](/apis/roblox/marketplace-item).
+- Retrieve catalog asset IDs and bundle IDs to fetch full item records via [roblox/marketplace-item](marketplace-item.md).
 
 ### Request
 
@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is cursor-based; pass the next_cursor string from the response into the cursor parameter of the following request.
 - Page sizes can be configured between 10 and 120 items using the limit parameter, which defaults to 30.
-- To retrieve comprehensive details for an individual item returned in records, look up its ID using [roblox/marketplace-item](/apis/roblox/marketplace-item).
+- To retrieve comprehensive details for an individual item returned in records, look up its ID using [roblox/marketplace-item](marketplace-item.md).
 - Data comes from Roblox and is returned as the source publishes it.
 
 ### Pricing

@@ -308,7 +308,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `award_type_codes` is required and restricts each request to a single award family, such as contracts (`["A", "B", "C", "D"]`), IDVs, or grants.
 - If `time_period` is omitted, the API defaults to the current federal fiscal year (October 1 to September 30), with earliest data available starting 2007-10-01.
 - Page size defaults to 20, caps at 25 normally, and is capped at 10 if the queried time range exceeds 5 years; deep pagination stops at 500 pages.
-- To retrieve the comprehensive detailed profile using `generated_unique_award_id`, query [usaspending/awards-award](/apis/usaspending/awards-award).
+- To retrieve the comprehensive detailed profile using `generated_unique_award_id`, query [usaspending/awards-award](awards-award.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

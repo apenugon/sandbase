@@ -156,9 +156,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass a post URL in the form `https://www.youtube.com/post/<id>`. The `id` in the response matches the last part of this URL.
-- Use `channelId` with [YouTube Channel](/apis/youtube/channel) to get details about the posting channel.
-- To list more posts from the same channel, call [YouTube Channel Community Posts](/apis/youtube/channel-community-posts).
-- To read the replies to a post, call [YouTube Community Post Comments](/apis/youtube/web-v2/post-comments).
+- Use `channelId` with [YouTube Channel](channel.md) to get details about the posting channel.
+- To list more posts from the same channel, call [YouTube Channel Community Posts](channel-community-posts.md).
+- To read the replies to a post, call [YouTube Community Post Comments](web-v2/post-comments.md).
 
 ### Pricing
 

@@ -225,7 +225,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using `limit` (default 100, maximum 200) and zero-based `offset` parameters.
 - If the provided `team_id` is invalid or unrecognized, the endpoint returns a `not_found` error.
-- Valid `sport` and `league` values can be discovered using [espn/leagues](/apis/espn/leagues), and individual player IDs from `players[].athlete_id` can be queried in [espn/player](/apis/espn/player).
+- Valid `sport` and `league` values can be discovered using [espn/leagues](leagues.md), and individual player IDs from `players[].athlete_id` can be queried in [espn/player](player.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

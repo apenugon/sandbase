@@ -203,8 +203,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the exact text you want to look up in `keyword`. Chinese keywords work, as in the example `人工智能`.
 - Each `timestamp` is in Unix seconds, and each `index` is a string.
-- To find related keywords to test, call [WeChat MP Search Suggestions](/apis/wechat-mp/search-suggestions).
-- To research articles on the same topic, call [WeChat MP Related Articles](/apis/wechat-mp/v2/related-articles).
+- To find related keywords to test, call [WeChat MP Search Suggestions](search-suggestions.md).
+- To research articles on the same topic, call [WeChat MP Related Articles](v2/related-articles.md).
 
 ### Pricing
 

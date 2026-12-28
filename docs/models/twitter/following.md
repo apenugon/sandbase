@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the handle without the @ prefix, for example `nasa`.
 - `limit` does not change the page size. Each call returns one full page of about 50 accounts, so follow `nextCursor` to continue.
 - For the first page, omit `cursor`. For later pages, pass the `nextCursor` value from the previous response unchanged.
-- To list the accounts that follow this account instead, call [X / Twitter Followers](/apis/twitter/followers).
+- To list the accounts that follow this account instead, call [X / Twitter Followers](followers.md).
 
 ### Pricing
 

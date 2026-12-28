@@ -99,7 +99,7 @@ The Particle Companies Competitors API returns an ordered list of competitors fo
 ### Use cases
 
 - Assemble a company's competitive landscape alongside the business context behind each matchup.
-- Map out peer groups for cross-company advertising comparisons using [particle/advertising-company-overview](/apis/particle/advertising-company-overview).
+- Map out peer groups for cross-company advertising comparisons using [particle/advertising-company-overview](advertising-company-overview.md).
 - Identify competing brands to benchmark podcast media presence and executive guest appearances.
 - Enrich company research tools with normalized corporate identifiers like CIK, ticker, and Wikidata QID.
 
@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The required `id` parameter accepts a Particle company ID, a slug (such as `nvidia`), or a company domain (such as `nvidia.com`).
 - Pagination is handled using the opaque `cursor` string and the `has_more` boolean; repeat all initial request parameters when fetching the next page.
-- Use [particle/companies-search](/apis/particle/companies-search) if you need to resolve ambiguous company names to valid IDs or slugs before querying.
+- Use [particle/companies-search](companies-search.md) if you need to resolve ambiguous company names to valid IDs or slugs before querying.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

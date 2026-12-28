@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `date_window` to `1` for hourly data or `2` for daily data.
 - Page through results with `page_num` and `page_size`. Compare `data.total_count` with the number of items you have fetched.
 - Dates in `query_day` and `trends[].date` use the `YYYYMMDD` format.
-- For details on a single word, try [Douyin Billboard Hot Word Details](/apis/douyin/billboard/hot-total-hot-word-detail-list).
+- For details on a single word, try [Douyin Billboard Hot Word Details](hot-total-hot-word-detail-list.md).
 
 ### Pricing
 
@@ -201,9 +201,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-total-hot-word-list.json`](../../../../catalog/models/douyin/billboard/hot-total-hot-word-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-total-hot-word-list

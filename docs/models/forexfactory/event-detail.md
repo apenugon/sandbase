@@ -177,8 +177,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Accepts a single `event_id` integer obtainable from [forexfactory/list-events](/apis/forexfactory/list-events).
-- The embedded `history.events` array contains only the first page of historical releases; use [forexfactory/event-history](/apis/forexfactory/event-history) to paginate the complete record when `has_more` is true.
+- Accepts a single `event_id` integer obtainable from [forexfactory/list-events](list-events.md).
+- The embedded `history.events` array contains only the first page of historical releases; use [forexfactory/event-history](event-history.md) to paginate the complete record when `has_more` is true.
 - Numerical indicators like `actual`, `forecast`, and `previous` are returned as strings to retain exact formatting and precision, or as null when missing.
 - Data comes from Forex Factory and is returned as the source publishes it.
 

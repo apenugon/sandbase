@@ -210,7 +210,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The stage parameter accepts comma-separated values like 'series_a,series_b' or full names such as 'Series A'.
 - Sector matching is hierarchical; requesting broad sectors like 'ai', 'fintech', or 'climate' automatically returns narrower child sectors like 'ai infrastructure' or 'energy'.
 - Results support cursor-based pagination with page sizes from 1 to 50 records (default is 20).
-- To look up historical rounds beyond the three-day trending window, query [fireround/rounds-search](/apis/fireround/rounds-search).
+- To look up historical rounds beyond the three-day trending window, query [fireround/rounds-search](rounds-search.md).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

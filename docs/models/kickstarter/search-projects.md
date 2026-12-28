@@ -253,7 +253,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Category IDs can be resolved using [kickstarter/list-categories](/apis/kickstarter/list-categories), and location identifiers require a WOE ID from [kickstarter/search-locations](/apis/kickstarter/search-locations).
+- Category IDs can be resolved using [kickstarter/list-categories](list-categories.md), and location identifiers require a WOE ID from [kickstarter/search-locations](search-locations.md).
 - Each page returns up to 12 projects; requests past roughly page 200 return a 404 response.
 - When sorting by 'magic', use the returned `seed` or `next_cursor` on subsequent requests to keep project ordering consistent.
 - Unknown search terms or queries with no matches return `total_hits: 0` and an empty `projects` array.

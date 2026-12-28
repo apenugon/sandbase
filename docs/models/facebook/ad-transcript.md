@@ -147,7 +147,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `id` or `url`. The `id` is the number in the `id` query parameter of an Ad Library URL, for example `2045879599391945`.
 - A response can have `found: true` and still return an empty `transcript` with `transcriptAvailable: false`. Treat this as an ad with no transcript.
-- To find ad IDs, use [Facebook Ad Search](/apis/facebook/ads-search) or [Facebook Company Ads](/apis/facebook/company-ads). For ad creative data, call [Facebook Ad Creative Details](/apis/facebook/ad-details-full).
+- To find ad IDs, use [Facebook Ad Search](ads-search.md) or [Facebook Company Ads](company-ads.md). For ad creative data, call [Facebook Ad Creative Details](ad-details-full.md).
 
 ### Pricing
 

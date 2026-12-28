@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `handle` is the username in the profile URL, for example `nasa` for instagram.com/nasa.
 - The request takes only `handle`. There are no pagination parameters.
-- To get full details for a recommended account, pass its `username` to [Instagram Profile](/apis/instagram/profile) or [Instagram User Profile](/apis/instagram/user-detail).
-- To use the numeric `userId` instead, call [Instagram User Profile by ID](/apis/instagram/v1/user-info-by-id).
+- To get full details for a recommended account, pass its `username` to [Instagram Profile](profile.md) or [Instagram User Profile](user-detail.md).
+- To use the numeric `userId` instead, call [Instagram User Profile by ID](v1/user-info-by-id.md).
 
 ### Pricing
 

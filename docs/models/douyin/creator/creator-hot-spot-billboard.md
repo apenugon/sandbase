@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `city_code` is required when `hot_search_type` is `2`.
 - Pass several tags in `billboard_tag` separated by commas. The default is `0`.
 - Cover image URLs are signed links and include an `x-expires` value.
-- To browse related Douyin trends, call [Douyin Creator Hot Topic Billboard](/apis/douyin/creator/creator-hot-topic-billboard) or [Douyin Hot Search List](/apis/douyin/app-v3/hot-search-list).
+- To browse related Douyin trends, call [Douyin Creator Hot Topic Billboard](creator-hot-topic-billboard.md) or [Douyin Hot Search List](../app-v3/hot-search-list.md).
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-hot-spot-billboard.json`](../../../../catalog/models/douyin/creator/creator-hot-spot-billboard.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-hot-spot-billboard

@@ -279,8 +279,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `hashtag_id` from the hashtag share link. The `schema` field in the response also contains it as `hashtag_id=129559`.
 - Image URLs are signed links and carry an `x-expires` value, so save the files if you need them long term.
-- To read the posts under a hashtag, call [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list).
-- To get full profiles for the host users, call [Pipixia User Information](/apis/pipixia/app/user-info).
+- To read the posts under a hashtag, call [Pipixia Hashtag Post List](hashtag-post-list.md).
+- To get full profiles for the host users, call [Pipixia User Information](user-info.md).
 
 ### Pricing
 
@@ -288,9 +288,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
-- [Pipixia Home Short Drama Feed](/apis/pipixia/app/home-short-drama-feed): Returns short drama and novel recommendations from the Pipixia home feed.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Home Short Drama Feed](home-short-drama-feed.md): Returns short drama and novel recommendations from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/hashtag-detail.json`](../../../../catalog/models/pipixia/app/hashtag-detail.json) · Store page: https://www.sandbase.ai/model/pipixia/app/hashtag-detail

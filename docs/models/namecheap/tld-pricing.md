@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - When querying specific extensions via 'tlds', supply names without leading dots (such as 'com' instead of '.com').
 - Omit the 'tlds' array to paginate through the full catalog using 'limit' and 'offset', and track progress using 'next_offset' and 'total_count'.
 - Domain action fields like 'register' or 'transfer' can return null if that action is not supported or currently offered for the extension.
-- To verify domain availability alongside extension pricing, consult the [namecheap/check-domains](/apis/namecheap/check-domains) API.
+- To verify domain availability alongside extension pricing, consult the [namecheap/check-domains](check-domains.md) API.
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

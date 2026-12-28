@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `aweme_ids` as one string with IDs separated by commas, for example `7565738211130035491,7565738211130035492`. A single ID needs no comma.
 - Do not send more than 50 IDs per request.
 - Match each result to your input by `aweme_id`, not by position.
-- To get descriptions, authors or play URLs, call [Douyin Batch Video Information (App V3)](/apis/douyin/app-v3/multi-video). To list a user's videos and their IDs first, use [Douyin User Videos](/apis/douyin/app-v3/user-post-videos).
+- To get descriptions, authors or play URLs, call [Douyin Batch Video Information (App V3)](multi-video.md). To list a user's videos and their IDs first, use [Douyin User Videos](user-post-videos.md).
 
 ### Pricing
 
@@ -158,9 +158,9 @@ $0.025 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Hot Search List](/apis/douyin/app-v3/hot-search-list): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
-- [Douyin User Videos](/apis/douyin/app-v3/user-post-videos): Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts.
-- [Get Douyin brand hot search list data](/apis/douyin/app-v3/brand-hot-search-list): Get Douyin brand hot search category data.
+- [Douyin Hot Search List](hot-search-list.md): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
+- [Douyin User Videos](user-post-videos.md): Get the videos on a Douyin user's profile with descriptions, publish time and play, like, comment and share counts.
+- [Get Douyin brand hot search list data](brand-hot-search-list.md): Get Douyin brand hot search category data.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/multi-video-statistics.json`](../../../../catalog/models/douyin/app-v3/multi-video-statistics.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/multi-video-statistics

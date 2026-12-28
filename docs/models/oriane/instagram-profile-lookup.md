@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The url parameter requires a canonical Instagram profile URL; short links and post URLs are not supported.
 - Lookups match against indexed accounts and return at most one result in the results array.
 - Accounts not found in the index return an empty results list.
-- To search for accounts by criteria rather than an exact URL, use [oriane/instagram-profiles-search](/apis/oriane/instagram-profiles-search).
+- To search for accounts by criteria rather than an exact URL, use [oriane/instagram-profiles-search](instagram-profiles-search.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

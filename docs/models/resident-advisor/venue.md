@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must supply exactly one lookup parameter: either `venue_id` (a 1 to 12 digit string) or `url` (formatted as `https://ra.co/clubs/{id}`).
 - The `events_limit` parameter sets the maximum number of items returned in `upcoming_events`, with a default of 20.
-- Venue IDs can be looked up using [resident-advisor/search](/apis/resident-advisor/search) or extracted from individual listings via [resident-advisor/event](/apis/resident-advisor/event).
+- Venue IDs can be looked up using [resident-advisor/search](search.md) or extracted from individual listings via [resident-advisor/event](event.md).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

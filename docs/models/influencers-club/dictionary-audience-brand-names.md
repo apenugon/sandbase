@@ -139,7 +139,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The search parameter accepts a string query to filter brands by keyword, and offset accepts a number for explicit pagination.
 - The endpoint returns an empty array when no brand names match the search query or when the offset exceeds total available records.
-- For related brand taxonomies, see [influencers-club/dictionary-audience-brand-categories](/apis/influencers-club/dictionary-audience-brand-categories) or general creator brand references via [influencers-club/dictionary-brands](/apis/influencers-club/dictionary-brands).
+- For related brand taxonomies, see [influencers-club/dictionary-audience-brand-categories](dictionary-audience-brand-categories.md) or general creator brand references via [influencers-club/dictionary-brands](dictionary-brands.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

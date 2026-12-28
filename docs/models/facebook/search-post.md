@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `startDate` and `endDate` in `yyyy-MM-dd` format. Both dates are inclusive.
 - For the next page, pass the top-level `cursor` value from the response as the `cursor` parameter.
-- To read the full comment thread of a result, call [Facebook Post Comments](/apis/facebook/post-comments) with the post.
-- To read more posts from one group, use [Facebook Group Posts](/apis/facebook/group-posts).
+- To read the full comment thread of a result, call [Facebook Post Comments](post-comments.md) with the post.
+- To read more posts from one group, use [Facebook Group Posts](group-posts.md).
 
 ### Pricing
 

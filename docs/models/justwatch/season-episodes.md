@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Obtain the required `season_id` (`tss...`) from the `seasons` array returned by [justwatch/title-detail](/apis/justwatch/title-detail).
+- Obtain the required `season_id` (`tss...`) from the `seasons` array returned by [justwatch/title-detail](title-detail.md).
 - Use `limit` and `offset` for pagination when a season has more episodes than the response limit; `next_offset` indicates if further pages exist.
 - `country` must be an uppercase ISO 3166-1 alpha-2 code, and `language` must be a two-letter lowercase ISO 639-1 code.
 - Data comes from JustWatch and is returned as the source publishes it.

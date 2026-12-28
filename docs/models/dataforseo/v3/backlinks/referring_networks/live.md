@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `network_address_type` to `ip` (default) or `subnet` to choose the grouping.
 - Use `limit` to set how many networks come back. Compare `items_count` with `total_count` to see how many remain.
-- For the domains behind the links, call [DataForSEO Backlinks Referring Domains](/apis/dataforseo/v3/backlinks/referring_domains/live). For a target-level overview, use [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- For the domains behind the links, call [DataForSEO Backlinks Referring Domains](../referring_domains/live.md). For a target-level overview, use [DataForSEO Backlinks Summary](../summary/live.md).
 
 ### Pricing
 

@@ -240,7 +240,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `post_ids` takes up to 5 IDs in the `t3_XXXXXX` format, separated by commas.
 - Use `comment_id` in the `t1_XXXXXX` format together with `include_comment_id` set to true to add context for one comment.
 - Deleted posts still take a slot in the list, so match results to your request by position and by `id`.
-- For comment threads, call [Reddit App Post Comments](/apis/reddit/app/post-comments). For more than five posts, use [Reddit Post Details Large Batch](/apis/reddit/app/post-details-batch-large).
+- For comment threads, call [Reddit App Post Comments](post-comments.md). For more than five posts, use [Reddit Post Details Large Batch](post-details-batch-large.md).
 
 ### Pricing
 
@@ -248,9 +248,9 @@ $0.005 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/post-details-batch.json`](../../../../catalog/models/reddit/app/post-details-batch.json) · Store page: https://www.sandbase.ai/model/reddit/app/post-details-batch

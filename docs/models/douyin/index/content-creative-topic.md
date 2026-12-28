@@ -174,8 +174,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Numeric values such as `digg_cnt`, `index` and `vv` come back as strings.
 - `end_date` uses the format `YYYYMMDD`. It must be a Sunday when `period` is `7`. Any day works for `1` or `3`.
-- `tag_id` is the same value as `category_id` in the video search APIs. [Douyin Index Video Search](/apis/douyin/index/item-query) is a related call.
-- Call [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date) or [Douyin Content Guide Valid Dates](/apis/douyin/index/content-valid-date) to check which dates have data.
+- `tag_id` is the same value as `category_id` in the video search APIs. [Douyin Index Video Search](item-query.md) is a related call.
+- Call [Douyin Index Valid Dates](all-valid-date.md) or [Douyin Content Guide Valid Dates](content-valid-date.md) to check which dates have data.
 
 ### Pricing
 
@@ -183,9 +183,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/content-creative-topic.json`](../../../../catalog/models/douyin/index/content-creative-topic.json) · Store page: https://www.sandbase.ai/model/douyin/index/content-creative-topic

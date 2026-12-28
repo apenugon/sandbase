@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Date parameters require `YYYY-MM-DD` formatting, and the `date` parameter cannot be combined with `start_date` or `end_date`.
 - Rates are only published around 16:00 CET on TARGET business days; weekends and TARGET bank holidays return no observation data.
-- For direct access to arbitrary ECB datasets outside foreign exchange, see [ecb/series](/apis/ecb/series) and [ecb/search-dataflows](/apis/ecb/search-dataflows).
+- For direct access to arbitrary ECB datasets outside foreign exchange, see [ecb/series](series.md) and [ecb/search-dataflows](search-dataflows.md).
 - Data comes from ECB and is returned as the source publishes it.
 
 ### Pricing

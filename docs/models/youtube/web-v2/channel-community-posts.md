@@ -186,9 +186,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `channel_id` from a channel URL with [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id). Channel IDs start with `UC`.
+- Get the `channel_id` from a channel URL with [YouTube Channel ID from URL](channel-id.md). Channel IDs start with `UC`.
 - To page, send the returned `continuation_token` as `continuation_token` along with the same `channel_id`. Stop when `has_more` is `false`.
-- To read the comments on a single post, call [YouTube Community Post Comments](/apis/youtube/web-v2/post-comments) with its `post_id`.
+- To read the comments on a single post, call [YouTube Community Post Comments](post-comments.md) with its `post_id`.
 - `published_time` and `total_votes` follow `language_code`, which defaults to `zh-CN`. Set another value if you want labels in a different language.
 
 ### Pricing
@@ -197,9 +197,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
-- [YouTube Channel Shorts](/apis/youtube/web-v2/channel-shorts): Returns a list of YouTube Shorts from a specified channel.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Shorts](channel-shorts.md): Returns a list of YouTube Shorts from a specified channel.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/channel-community-posts.json`](../../../../catalog/models/youtube/web-v2/channel-community-posts.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/channel-community-posts

@@ -146,7 +146,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - You can submit up to 100 comma-separated identifiers or links in a single request.
 - The platform parameter is required for bare IDs, but optional when every item in the request is a full Spotify or Apple Podcasts URL.
 - Unresolved identifiers still return inside results, but contain only the identifier property without an episode object.
-- Use the resolved episode ID with [particle/podcasts-transcript](/apis/particle/podcasts-transcript) to retrieve the transcript text or [particle/podcasts-episode](/apis/particle/podcasts-episode) to fetch full episode metadata.
+- Use the resolved episode ID with [particle/podcasts-transcript](podcasts-transcript.md) to retrieve the transcript text or [particle/podcasts-episode](podcasts-episode.md) to fetch full episode metadata.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

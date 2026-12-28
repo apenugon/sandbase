@@ -171,8 +171,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each item has its own `createdUtc` Unix timestamp in seconds, which is the time that story was posted.
 - `data.items[].productType` is `story` for the items in this highlight.
-- To find highlight ids for an account, call [Instagram User Highlights](/apis/instagram/user-highlights).
-- To list an account's current stories instead, use [Instagram Stories (full)](/apis/instagram/stories-full).
+- To find highlight ids for an account, call [Instagram User Highlights](user-highlights.md).
+- To list an account's current stories instead, use [Instagram Stories (full)](stories-full.md).
 
 ### Pricing
 

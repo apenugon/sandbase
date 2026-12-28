@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either a 10-character `asin` matching `^[A-Za-z0-9]{10}$` or a supported amazon.de product `url`.
 - The `language` parameter defaults to German (`de_DE`) and controls the language of localized strings such as `dimensions[].label`.
-- Variation responses do not include pricing or stock; pass a sibling ASIN to [amazon-de/product](/apis/amazon-de/product) or [amazon-de/offers](/apis/amazon-de/offers) to fetch detailed offer data.
+- Variation responses do not include pricing or stock; pass a sibling ASIN to [amazon-de/product](product.md) or [amazon-de/offers](offers.md) to fetch detailed offer data.
 - Data comes from Amazon Germany and is returned as the source publishes it.
 
 ### Pricing

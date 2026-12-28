@@ -287,8 +287,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Identity parameters (name, domain, fb_page) evaluate with OR logic, whereas scope criteria like vertical and countries evaluate with AND logic.
 - Pagination is controlled via limit (1 to 50, default 25) and the cursor string passed to subsequent calls.
-- Vertical and category codes should align with values sourced from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
-- To retrieve an advertiser's complete profile and strategy directly from a single website address, use [upspring/advertisers-by-domain](/apis/upspring/advertisers-by-domain).
+- Vertical and category codes should align with values sourced from [upspring/taxonomy-verticals](taxonomy-verticals.md).
+- To retrieve an advertiser's complete profile and strategy directly from a single website address, use [upspring/advertisers-by-domain](advertisers-by-domain.md).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

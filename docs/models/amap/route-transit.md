@@ -216,9 +216,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Coordinates must be supplied as GCJ-02 `longitude,latitude` strings rather than standard WGS-84 coordinates.
-- If `origin_adcode` or `destination_adcode` are omitted, six-digit city codes are automatically resolved from coordinates via [amap/reverse-geocode](/apis/amap/reverse-geocode).
+- If `origin_adcode` or `destination_adcode` are omitted, six-digit city codes are automatically resolved from coordinates via [amap/reverse-geocode](reverse-geocode.md).
 - The `strategy` parameter accepts integer codes from 0 to 5 to prioritize criteria like least transfers, lowest fare, or avoiding subways.
-- Alternative door-to-door ground options can be compared using [amap/route-driving](/apis/amap/route-driving) or [amap/route-walking](/apis/amap/route-walking).
+- Alternative door-to-door ground options can be compared using [amap/route-driving](route-driving.md) or [amap/route-walking](route-walking.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

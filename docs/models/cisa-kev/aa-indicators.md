@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The stix object is null when an advisory only provides legacy STIX 1 XML files or contains no indicator bundle.
-- Advisory codes must match the AA alert pattern (for example, AA26-293A); for Industrial Control Systems alerts with ICSA or ICSMA prefixes, use [cisa-kev/ics-advisory](/apis/cisa-kev/ics-advisory).
-- To retrieve general advisory text and summaries rather than parsed STIX indicators, use [cisa-kev/aa-advisory](/apis/cisa-kev/aa-advisory).
+- Advisory codes must match the AA alert pattern (for example, AA26-293A); for Industrial Control Systems alerts with ICSA or ICSMA prefixes, use [cisa-kev/ics-advisory](ics-advisory.md).
+- To retrieve general advisory text and summaries rather than parsed STIX indicators, use [cisa-kev/aa-advisory](aa-advisory.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

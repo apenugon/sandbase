@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'source' defaults to 'aies' for reference years 2023 and later, but must switch to 'economic_census' for 2017 and 2022 or whenever requesting county-level breakdowns.
 - Withheld data points or metrics not collected by a specific source (such as capital expenditures or establishment counts) return as null, with explanations provided in the 'flags' object.
-- For monthly shipments, orders, and inventory data, use [census/m3](/apis/census/m3), or use [census/cbp](/apis/census/cbp) for local establishment and job counts.
+- For monthly shipments, orders, and inventory data, use [census/m3](m3.md), or use [census/cbp](cbp.md) for local establishment and job counts.
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

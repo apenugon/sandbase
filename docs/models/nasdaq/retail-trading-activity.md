@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is empty (`{}`). There is nothing to filter or page through.
 - The `date` field is a display string, not an ISO timestamp. `table.asOf` was `null` in this response.
-- Pass a symbol from `ticker[0]` to [Nasdaq Stock Quote](/apis/nasdaq/stock-quote) to get quote data for that stock.
+- Pass a symbol from `ticker[0]` to [Nasdaq Stock Quote](stock-quote.md) to get quote data for that stock.
 
 ### Pricing
 

@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `item_id` is the Douyin video ID, for example `7372484719365098803`.
 - Numeric values such as `like_count` and `comment_count` come back as strings, so convert them before sorting.
-- For other report views of the same video, call [Douyin Item Report Detail](/apis/douyin/xingtu-v2/item-report-detail) or [Douyin Item Report Interaction Analysis](/apis/douyin/xingtu-v2/item-report-th-analysis).
+- For other report views of the same video, call [Douyin Item Report Detail](item-report-detail.md) or [Douyin Item Report Interaction Analysis](item-report-th-analysis.md).
 
 ### Pricing
 

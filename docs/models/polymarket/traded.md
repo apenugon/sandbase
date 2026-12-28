@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `data.all_time_pnl.trade_count` and `data.trades` are different numbers in the sample response, so do not treat them as the same count.
 - `data.all_time_pnl.timestamp` is a Unix timestamp in seconds, and `source_block` is a block number.
 - Fields such as `cashflow_net`, `deposits` and `withdrawals` can be `null`.
-- For the wallet's current holdings, call [Polymarket Wallet Positions](/apis/polymarket/positions). For its recent trades, call [Polymarket Wallet Activity](/apis/polymarket/activity).
+- For the wallet's current holdings, call [Polymarket Wallet Positions](positions.md). For its recent trades, call [Polymarket Wallet Activity](activity.md).
 
 ### Pricing
 

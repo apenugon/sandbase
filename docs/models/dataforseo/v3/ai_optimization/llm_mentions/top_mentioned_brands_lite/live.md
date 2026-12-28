@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each `target` entry takes one `keyword` or one `domain`. You can send up to 10 entries.
 - Set `platform` to `google` or `chat_gpt` to limit results to one platform. Leave it out to get both.
 - Use `limit` to cap the rows returned. Compare `items_count` with `total_count` to see how many more rows exist.
-- For more detail per brand, try [DataForSEO LLM Mentions Top Brands](/apis/dataforseo/v3/ai_optimization/llm_mentions/top_mentioned_brands/live).
+- For more detail per brand, try [DataForSEO LLM Mentions Top Brands](../top_mentioned_brands/live.md).
 
 ### Pricing
 

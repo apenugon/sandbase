@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Coordinates and name come from the location record. In the sample, the name is `NewYork. America` while the coordinates are at `-25.751409`, `28.203527`, so check that they fit your use.
-- To get posts tagged at this place, call [Instagram Location Posts (V1)](/apis/instagram/v1/location-posts) with the same location ID.
-- To find location IDs by city, use [Instagram City Locations](/apis/instagram/v1/locations). To find them by name, use [Instagram Location Search](/apis/instagram/search-locations).
+- To get posts tagged at this place, call [Instagram Location Posts (V1)](location-posts.md) with the same location ID.
+- To find location IDs by city, use [Instagram City Locations](locations.md). To find them by name, use [Instagram Location Search](../search-locations.md).
 
 ### Pricing
 
@@ -171,9 +171,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Posts (V1)](/apis/instagram/v1/location-posts): Returns posts tagged at a designated location.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Posts (V1)](location-posts.md): Returns posts tagged at a designated location.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/location-info.json`](../../../../catalog/models/instagram/v1/location-info.json) · Store page: https://www.sandbase.ai/model/instagram/v1/location-info

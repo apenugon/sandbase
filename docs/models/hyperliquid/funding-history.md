@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results are paginated up to 500 rows per request, ordered from oldest to newest; pass `next_cursor` as the `cursor` parameter to fetch subsequent pages.
 - Time filters `start_time` and `end_time` expect inclusive unix timestamps in milliseconds.
-- To view real-time estimates for the upcoming funding period rather than history, use [hyperliquid/predicted-fundings](/apis/hyperliquid/predicted-fundings), or use [hyperliquid/account-funding](/apis/hyperliquid/account-funding) for realized account-level payments.
+- To view real-time estimates for the upcoming funding period rather than history, use [hyperliquid/predicted-fundings](predicted-fundings.md), or use [hyperliquid/account-funding](account-funding.md) for realized account-level payments.
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

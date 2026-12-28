@@ -230,7 +230,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `pcursor` empty for the first page. For the next page, send the cursor value from the previous response.
 - A cursor of `no_more` in `pcursor` or `recoPcursor` means there are no more results.
 - Results are in `recoMixFeeds`. The `mixFeeds` list was empty in this response.
-- To get details about a streamer, try [Kuaishou User Broadcast Details](/apis/kuaishou/app/user-live-info).
+- To get details about a streamer, try [Kuaishou User Broadcast Details](user-live-info.md).
 
 ### Pricing
 
@@ -238,9 +238,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/search-live.json`](../../../../catalog/models/kuaishou/app/search-live.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/search-live

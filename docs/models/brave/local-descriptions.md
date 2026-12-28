@@ -147,7 +147,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the location IDs from [Brave Place Search](/apis/brave/local-place-search) or [Brave Local POIs](/apis/brave/local-pois).
+- Get the location IDs from [Brave Place Search](local-place-search.md) or [Brave Local POIs](local-pois.md).
 - The IDs are valid for only 8 hours, so request fresh IDs if a call fails with an old one.
 - Location IDs look like `loc4DFZ5OEXSZVDUAEEDV6PMTFK6YDFANIHQIRRVKLA=`.
 - Send several IDs in one `ids` array to get several descriptions in one call.

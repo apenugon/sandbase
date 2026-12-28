@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a `code` parameter matching the regex `^[A-Za-z0-9]{1,4}$` to look up a single item instead of retrieving the full list.
 - Field values like `iso2_code` are null for categories such as topics that do not map to ISO country standards.
-- Use the returned reference IDs as filter parameters in [world-bank/countries](/apis/world-bank/countries) and [world-bank/indicators](/apis/world-bank/indicators).
+- Use the returned reference IDs as filter parameters in [world-bank/countries](countries.md) and [world-bank/indicators](indicators.md).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

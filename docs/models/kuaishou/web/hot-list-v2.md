@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `board_type` is a string. Leave it out to use the default `"1"`.
 - Both `hots` and `topHots` use the same entry shape, so one parser can handle both.
 - `iconInfo` appears only on some entries, so check that it exists before reading it.
-- For the older version of this board, call [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1).
+- For the older version of this board, call [Kuaishou Web Hot List](hot-list-v1.md).
 
 ### Pricing
 
@@ -174,9 +174,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Web Share Short URL](/apis/kuaishou/web/generate-share-short-url): Returns a shareable short URL for a specified Kuaishou video or photo post.
-- [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id): Resolves a Kuaishou user ID from a provided user share link.
-- [Kuaishou Web Hot List](/apis/kuaishou/web/hot-list-v1): Returns the current trending hot list from Kuaishou Web.
+- [Kuaishou Web Share Short URL](generate-share-short-url.md): Returns a shareable short URL for a specified Kuaishou video or photo post.
+- [Kuaishou User ID Lookup](get-user-id.md): Resolves a Kuaishou user ID from a provided user share link.
+- [Kuaishou Web Hot List](hot-list-v1.md): Returns the current trending hot list from Kuaishou Web.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/web/hot-list-v2.json`](../../../../catalog/models/kuaishou/web/hot-list-v2.json) · Store page: https://www.sandbase.ai/model/kuaishou/web/hot-list-v2

@@ -219,7 +219,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts either a 14-digit numeric DI or a full human-readable GS1 UDI string containing application identifiers such as (01), (17), or (10).
 - Pagination is handled using the `limit` and `skip` parameters, with `next_skip` providing the offset for the following page.
 - GMDN nomenclature terms are omitted due to licensing restrictions.
-- Use [fda/devices-device-classifications](/apis/fda/devices-device-classifications) to inspect product code regulations, or [fda/adverse-events-device-events](/apis/fda/adverse-events-device-events) to research MDR reports citing a specific UDI-DI.
+- Use [fda/devices-device-classifications](devices-device-classifications.md) to inspect product code regulations, or [fda/adverse-events-device-events](adverse-events-device-events.md) to research MDR reports citing a specific UDI-DI.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

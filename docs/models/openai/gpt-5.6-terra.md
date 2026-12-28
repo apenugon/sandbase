@@ -204,9 +204,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6.1 Terra](/models/openai/gpt-6.1-terra): the newer Terra model from the GPT-6.1 family
-- [GPT-5.6 Sol](/models/openai/gpt-5.6-sol): the GPT-5.6 flagship for the most demanding work
-- [GPT-5.6 Terra Pro](/models/openai/gpt-5.6-terra-pro): the same Terra model in pro reasoning mode
+- [GPT-6.1 Terra](gpt-6.1-terra.md): the newer Terra model from the GPT-6.1 family
+- [GPT-5.6 Sol](gpt-5.6-sol.md): the GPT-5.6 flagship for the most demanding work
+- GPT-5.6 Terra Pro: the same Terra model in pro reasoning mode
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.6-terra.json`](../../../catalog/models/openai/gpt-5.6-terra.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.6-terra

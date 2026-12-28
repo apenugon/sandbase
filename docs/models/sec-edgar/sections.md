@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Filers can be targeted using `cik`, `ticker`, `name`, or directly by a filing's `accession_number`.
 - Section text length can be constrained using the `max_chars` parameter, which flags `sections[].truncated` as true when the limit is exceeded.
-- To find accession numbers or browse other filing types, use [sec-edgar/filings](/apis/sec-edgar/filings).
+- To find accession numbers or browse other filing types, use [sec-edgar/filings](filings.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

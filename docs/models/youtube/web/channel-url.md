@@ -139,9 +139,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the channel ID exactly as shown in the example, a 24-character string starting with `UC`.
-- If you only have a channel name, call [YouTube Channel ID Lookup](/apis/youtube/web/channel-id) first to get the ID.
-- If you have a channel URL and need the ID, use [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2).
-- To get profile details for the same channel, call [YouTube Channel Information](/apis/youtube/web/channel-info).
+- If you only have a channel name, call [YouTube Channel ID Lookup](channel-id.md) first to get the ID.
+- If you have a channel URL and need the ID, use [YouTube Channel ID from URL (V2)](channel-id-v2.md).
+- To get profile details for the same channel, call [YouTube Channel Information](channel-info.md).
 
 ### Pricing
 
@@ -149,9 +149,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel ID Lookup](/apis/youtube/web/channel-id): Retrieves the unique YouTube channel ID associated with a specific channel name.
-- [YouTube Channel ID from URL (V2)](/apis/youtube/web/channel-id-v2): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
-- [YouTube Channel Information](/apis/youtube/web/channel-info): Returns profile details and external links for a specified YouTube channel.
+- [YouTube Channel ID Lookup](channel-id.md): Retrieves the unique YouTube channel ID associated with a specific channel name.
+- [YouTube Channel ID from URL (V2)](channel-id-v2.md): Resolves a YouTube channel URL into its unique channel ID and standardized channel URL.
+- [YouTube Channel Information](channel-info.md): Returns profile details and external links for a specified YouTube channel.
 
 ---
 Machine-readable: [`catalog/models/youtube/web/channel-url.json`](../../../../catalog/models/youtube/web/channel-url.json) · Store page: https://www.sandbase.ai/model/youtube/web/channel-url

@@ -271,9 +271,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `limit` between 1 and 25 to control how many profiles come back. The default is 10.
-- Use `companyUniversalName` and `companyId` from `currentPosition[]` and `experience[]` to identify companies in other LinkedIn APIs, such as [LinkedIn Company](/apis/linkedin/company).
-- For a lighter search that returns only name, headline, and URL, use [LinkedIn Profile Search (basic)](/apis/linkedin/search-profiles-thin).
-- To read the posts of a person you found, pass the profile URL to [LinkedIn Profile Posts (full)](/apis/linkedin/profile-posts-full).
+- Use `companyUniversalName` and `companyId` from `currentPosition[]` and `experience[]` to identify companies in other LinkedIn APIs, such as [LinkedIn Company](company.md).
+- For a lighter search that returns only name, headline, and URL, use [LinkedIn Profile Search (basic)](search-profiles-thin.md).
+- To read the posts of a person you found, pass the profile URL to [LinkedIn Profile Posts (full)](profile-posts-full.md).
 
 ### Pricing
 

@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are in `data.items`. A search with no match still succeeds and returns `found: false`.
 - Use `limit` (1 to 20) to cap the number of results. There is no page parameter.
 - `postsCount` came back as `null` in this sample. Pass `requireFields: ["postsCount"]` to route to a source that returns it. This can raise the price of the call.
-- For full profile details, take the `handle` or `id` and call [Instagram Profile](/apis/instagram/profile) or [Instagram User Profile by ID](/apis/instagram/v1/user-info-by-id).
+- For full profile details, take the `handle` or `id` and call [Instagram Profile](profile.md) or [Instagram User Profile by ID](v1/user-info-by-id.md).
 
 ### Pricing
 

@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `region` with a two-letter EU or EEA code such as `DE`, `FR`, `GB` or `IT`. Each region holds a different set of ads, and `DE` is the default.
 - To page through results, send the `nextCursor` value from the last response as `cursor`. Stop when `hasMore` is `false`.
-- Use [TikTok Ad Library Ad](/apis/tiktok/ad-library-ad) to look up a single ad from its `adId`.
+- Use [TikTok Ad Library Ad](ad-library-ad.md) to look up a single ad from its `adId`.
 
 ### Pricing
 

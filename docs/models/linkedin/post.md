@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` from the post's share link or the browser address bar. It must be the full LinkedIn post or article URL.
 - `authorImage` and `image` can come back `null`. Pass them in `requireFields` to be served only by a source that returns them. The price can rise when this applies.
-- To read the discussion on a post, call [LinkedIn Post Comments](/apis/linkedin/post-comments). For who reacted, call [LinkedIn Post Reactions](/apis/linkedin/post-reactions).
+- To read the discussion on a post, call [LinkedIn Post Comments](post-comments.md). For who reacted, call [LinkedIn Post Reactions](post-reactions.md).
 
 ### Pricing
 

@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'url' parameter must be a full canonical TikTok profile URL (e.g., 'https://www.tiktok.com/@mrbeast'); short links are not supported.
 - Optional fields such as 'gender' may return as null if not determined or publicly disclosed on the connected platform.
-- This endpoint makes a single call without automatic enrichment; for detailed metrics on the primary profile, consider [influencers-club/tiktok-creator-enrich](/apis/influencers-club/tiktok-creator-enrich) or [influencers-club/creators-connected-socials](/apis/influencers-club/creators-connected-socials) for broader multi-platform lookups.
+- This endpoint makes a single call without automatic enrichment; for detailed metrics on the primary profile, consider [influencers-club/tiktok-creator-enrich](tiktok-creator-enrich.md) or [influencers-club/creators-connected-socials](creators-connected-socials.md) for broader multi-platform lookups.
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

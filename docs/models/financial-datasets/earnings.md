@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `limit` counts report periods, not entries. One period can return two entries, such as an `8-K` and a `10-Q`, so the list may be longer than `limit`. Values above 40 are clamped to 40.
 - Entries are sorted by `report_period` descending, then `filing_date` ascending.
 - For the next page, pass the cursor from the response's `next_page_url` as `cursor`. The cursor replaces all other parameters.
-- For consensus forecasts, call [Financial Datasets Get Analyst Estimates](/apis/financial-datasets/analyst-estimates). For full statements, call [Financial Datasets Get Income Statements](/apis/financial-datasets/financials-income-statements).
+- For consensus forecasts, call [Financial Datasets Get Analyst Estimates](analyst-estimates.md). For full statements, call [Financial Datasets Get Income Statements](financials-income-statements.md).
 
 ### Pricing
 

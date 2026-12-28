@@ -248,7 +248,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The accession_number parameter must match the hyphenated pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$; accession numbers can be located using [sec-edgar/form-d-search](/apis/sec-edgar/form-d-search).
+- The accession_number parameter must match the hyphenated pattern ^[0-9]{10}-[0-9]{2}-[0-9]{6}$; accession numbers can be located using [sec-edgar/form-d-search](form-d-search.md).
 - Providing the issuer CIK is optional, but it helps locate filings submitted through third-party filing agents when the accession prefix does not match the issuer CIK.
 - Boolean flags such as total_offering_amount_indefinite and total_remaining_indefinite indicate when offering amounts are uncapped rather than fixed numerical figures.
 - Data comes from SEC EDGAR and is returned as the source publishes it.

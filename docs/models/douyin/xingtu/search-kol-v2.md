@@ -225,7 +225,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `followerRange` in units of 10,000 followers. For example, `10-100` means 100,000 to 1,000,000 followers.
 - Pass `contentTag` as a tag ID such as `tag-1` or `tag_level_two-7`.
 - The response reports `pagination.has_more`, `page` and `limit` (20 per page here). The request schema lists no paging parameter.
-- Pass a `star_id` to [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1) or [Douyin XingTu KOL Price](/apis/douyin/xingtu/kol-service-price-v1) for more detail on one creator.
+- Pass a `star_id` to [Douyin XingTu KOL Profile](kol-base-info-v1.md) or [Douyin XingTu KOL Price](kol-service-price-v1.md) for more detail on one creator.
 
 ### Pricing
 
@@ -233,9 +233,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin Xingtu Author Hot Comment Keywords](/apis/douyin/xingtu/author-content-hot-comment-keywords-v1): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
-- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](/apis/douyin/xingtu/author-hot-comment-tokens-v1): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
-- [Douyin Xingtu KOL Audience Portrait (V1)](/apis/douyin/xingtu/kol-audience-portrait-v1): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Keywords](author-content-hot-comment-keywords-v1.md): Returns hot comment keywords from content produced by a Douyin Xingtu creator.
+- [Douyin Xingtu Author Hot Comment Tokens (Xingtu)](author-hot-comment-tokens-v1.md): Returns hot comment tokens for a Douyin Xingtu creator based on the specified creator ID.
+- [Douyin Xingtu KOL Audience Portrait (V1)](kol-audience-portrait-v1.md): Returns audience demographic and portrait insights for a Douyin Xingtu creator.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/search-kol-v2.json`](../../../../catalog/models/douyin/xingtu/search-kol-v2.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/search-kol-v2

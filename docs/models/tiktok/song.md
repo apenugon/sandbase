@@ -156,8 +156,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `clipId` from the number at the end of a TikTok music URL, such as `7439295283975702544`.
 - Check `found` before reading `data`.
-- To list videos that use this sound, call [TikTok Music Video List](/apis/tiktok/app-v3/music-video-list).
-- For a second view of a song, call [TikTok Music Details](/apis/tiktok/app-v3/music-detail).
+- To list videos that use this sound, call [TikTok Music Video List](app-v3/music-video-list.md).
+- For a second view of a song, call [TikTok Music Details](app-v3/music-detail.md).
 
 ### Pricing
 

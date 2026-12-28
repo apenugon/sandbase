@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `next_cursor` as `cursor` to get the next page. When you send `cursor`, `limit` is ignored, and the window is kept inside the cursor.
 - `time_period` defaults to `day` when you leave it out.
-- For volume figures per builder over time, see [Polymarket Builders Volume](/apis/polymarket/builders-volume). For ranking individual traders instead of apps, see [Polymarket Trader Leaderboard](/apis/polymarket/leaderboard).
+- For volume figures per builder over time, see [Polymarket Builders Volume](builders-volume.md). For ranking individual traders instead of apps, see [Polymarket Trader Leaderboard](leaderboard.md).
 
 ### Pricing
 

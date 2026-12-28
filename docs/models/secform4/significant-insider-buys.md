@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request has no parameters, so send an empty JSON object `{}`.
 - Numbers and dates come back as formatted strings, such as `$982,574` and `321,544`. Strip the `$` sign and commas before you do math.
 - The `symbol_url` value is the same generic link in every item, so use `company_url` to reach a company page.
-- To see purchases of all sizes, call [SECForm4 Insider Buys](/apis/secform4/insider-buys). For the sell side, use [SECForm4 Insider Sales](/apis/secform4/insider-sales).
+- To see purchases of all sizes, call [SECForm4 Insider Buys](insider-buys.md). For the sell side, use [SECForm4 Insider Sales](insider-sales.md).
 
 ### Pricing
 

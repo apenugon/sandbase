@@ -179,8 +179,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results are fixed at 25 items per page; custom page sizes are ignored.
 - The sort_direction parameter must be uppercase ('ASC' or 'DESC'); sending lowercase values returns an HTTP 400 error.
-- Retrieve valid input values for location_id and category_id using [bidnet/list-locations](/apis/bidnet/list-locations) and [bidnet/list-categories](/apis/bidnet/list-categories).
-- Pass a result's id and kind (or detail_url) to [bidnet/get-solicitation](/apis/bidnet/get-solicitation) to retrieve complete solicitation details.
+- Retrieve valid input values for location_id and category_id using [bidnet/list-locations](list-locations.md) and [bidnet/list-categories](list-categories.md).
+- Pass a result's id and kind (or detail_url) to [bidnet/get-solicitation](get-solicitation.md) to retrieve complete solicitation details.
 - Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing

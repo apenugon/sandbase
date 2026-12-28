@@ -196,9 +196,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [DeepSeek V3](/models/deepseek/deepseek-chat): the DeepSeek API alias that served V3.2 in non-thinking mode
-- [DeepSeek V4 Flash](/models/deepseek/deepseek-v4-flash): the V4 successor with a 1M context and lower long-context cost
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): the larger V4 model for harder agentic coding
+- [DeepSeek V3](deepseek-chat.md): the DeepSeek API alias that served V3.2 in non-thinking mode
+- [DeepSeek V4 Flash](deepseek-v4-flash.md): the V4 successor with a 1M context and lower long-context cost
+- [DeepSeek V4 Pro](deepseek-v4-pro.md): the larger V4 model for harder agentic coding
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v3.2.json`](../../../catalog/models/deepseek/deepseek-v3.2.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v3.2

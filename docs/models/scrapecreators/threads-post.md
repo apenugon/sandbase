@@ -363,7 +363,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `url` parameter must be a full Threads post URL, such as `https://www.threads.net/@nasa/post/DgptMiuCZ1h`.
 - Set `cache_max_age` (e.g., `1d`) to return stored responses when fresh scraping is not required, or `trim` to true to reduce response size.
-- To extract posts from an entire profile rather than a single URL, use [Threads User Posts](/apis/scrapecreators/threads-user-posts).
+- To extract posts from an entire profile rather than a single URL, use [Threads User Posts](threads-user-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

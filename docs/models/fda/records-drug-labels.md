@@ -253,7 +253,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The 'query' and 'record_id' parameters are mutually exclusive; omit both to browse the dataset in default source order.
 - Query filters use openFDA syntax (such as 'openfda.brand_name:aspirin') with unencoded spaces around operators like AND, OR, and TO.
 - Results support offset pagination using the 'skip' and 'limit' parameters, with 'next_skip' indicating the next offset.
-- For packaged product details and directory listings by NDC, query [fda/records-drug-ndc](/apis/fda/records-drug-ndc) or check regulatory approval status with [fda/records-drug-applications](/apis/fda/records-drug-applications).
+- For packaged product details and directory listings by NDC, query [fda/records-drug-ndc](records-drug-ndc.md) or check regulatory approval status with [fda/records-drug-applications](records-drug-applications.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

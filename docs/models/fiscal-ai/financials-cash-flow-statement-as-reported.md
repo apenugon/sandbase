@@ -368,10 +368,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Because reported labels and groupings vary by company, values are not cross-comparable; use [fiscal-ai/financials-cash-flow-statement](/apis/fiscal-ai/financials-cash-flow-statement) when comparing across companies.
+- Because reported labels and groupings vary by company, values are not cross-comparable; use [fiscal-ai/financials-cash-flow-statement](financials-cash-flow-statement.md) when comparing across companies.
 - Data reflects the latest reported figures on file rather than point-in-time snapshots, with restatements denoted by the `isRestated` boolean and `lastSourceFilingDate`.
 - The `periodType` parameter accepts a comma-separated list including annual, quarterly, semi-annual, ltm, ytd, or latest, defaulting to annual.
-- To look up the matching balance sheet or income statement disclosures as filed, use [fiscal-ai/financials-balance-sheet-as-reported](/apis/fiscal-ai/financials-balance-sheet-as-reported) and [fiscal-ai/financials-income-statement-as-reported](/apis/fiscal-ai/financials-income-statement-as-reported).
+- To look up the matching balance sheet or income statement disclosures as filed, use [fiscal-ai/financials-balance-sheet-as-reported](financials-balance-sheet-as-reported.md) and [fiscal-ai/financials-income-statement-as-reported](financials-income-statement-as-reported.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

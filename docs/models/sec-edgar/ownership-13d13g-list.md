@@ -224,7 +224,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `date` parameter requires a `YYYY-MM-DD` business day string; non-business days or dates without index publications will not yield filings.
 - To paginate, pass the opaque `continuation` cursor from the previous page's response until `has_more` is `false`; cursors pin the index version and will return a `publication_changed` error if the source updates between requests.
 - Modern filings starting December 18, 2024 (`SCHEDULE 13D/13G`) contain parsed entity and power data (`structured: true`), whereas legacy `SC 13D/13G` filings return only index metadata.
-- To retrieve an individual parsed filing directly, use [sec-edgar/ownership-13d13g-get](/apis/sec-edgar/ownership-13d13g-get), or track daily index revisions using [sec-edgar/ownership-13d13g-changes](/apis/sec-edgar/ownership-13d13g-changes).
+- To retrieve an individual parsed filing directly, use [sec-edgar/ownership-13d13g-get](ownership-13d13g-get.md), or track daily index revisions using [sec-edgar/ownership-13d13g-changes](ownership-13d13g-changes.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

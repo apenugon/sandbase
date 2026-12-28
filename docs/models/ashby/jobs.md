@@ -257,7 +257,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Supply exactly one of `board` (the board slug) or `url` (the full Ashby board URL).
 - Results are paginated using `page` and `per_page` (supporting up to 1000 items per page), with subsequent requests using the returned `next_page` index.
 - Valid values for `employment_type` include FullTime, PartTime, Intern, Contract, and Temporary, while `workplace_type` accepts Remote, Hybrid, or OnSite.
-- This endpoint omits full role descriptions and candidate deadlines; query [ashby/job](/apis/ashby/job) with a posting ID to fetch detailed job profiles.
+- This endpoint omits full role descriptions and candidate deadlines; query [ashby/job](job.md) with a posting ID to fetch detailed job profiles.
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing

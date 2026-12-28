@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The input `cik` parameter accepts Central Index Key strings either with or without leading zeros.
 - Because the source data does not supply HTTP ETag or Last-Modified headers, `publication_id` and `content_hash` are generated from the SHA-256 hash of the response body.
-- To retrieve individual fact records after checking document status, query [sec-edgar/facts-list](/apis/sec-edgar/facts-list).
+- To retrieve individual fact records after checking document status, query [sec-edgar/facts-list](facts-list.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

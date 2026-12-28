@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide the full Instagram URL of a post or reel in the `url` field.
 - Pass the returned `cursor` string into subsequent requests under the `cursor` property to iterate through pages of comments.
-- To retrieve post-level metadata rather than comments, use the [scrapecreators/instagram-post](/apis/scrapecreators/instagram-post) endpoint.
+- To retrieve post-level metadata rather than comments, use the [scrapecreators/instagram-post](instagram-post.md) endpoint.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

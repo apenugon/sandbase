@@ -175,8 +175,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `channel_id` when you have it. The API ignores `channel_url` if `channel_id` is present.
 - To get the next page, send the `continuation_token` from the response in your next request, along with the same channel. Stop when `has_more` is `false`.
-- If you only have a channel URL, use [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id) to get the `channel_id`.
-- For regular uploads instead of Shorts, call [YouTube Channel Videos](/apis/youtube/web-v2/channel-videos).
+- If you only have a channel URL, use [YouTube Channel ID from URL](channel-id.md) to get the `channel_id`.
+- For regular uploads instead of Shorts, call [YouTube Channel Videos](channel-videos.md).
 
 ### Pricing
 
@@ -184,9 +184,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/channel-shorts.json`](../../../../catalog/models/youtube/web-v2/channel-shorts.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/channel-shorts

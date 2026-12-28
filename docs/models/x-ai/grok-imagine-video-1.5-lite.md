@@ -104,7 +104,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Grok Imagine Video 1.5 Lite is the low-cost version of [Grok Imagine Video 1.5](/models/x-ai/grok-imagine-video-1.5), from $0.02 per second. It makes a 1 to 15 second clip with native audio from a prompt or a first frame, up to 1080p.
+Grok Imagine Video 1.5 Lite is the low-cost version of [Grok Imagine Video 1.5](grok-imagine-video-1.5.md), from $0.02 per second. It makes a 1 to 15 second clip with native audio from a prompt or a first frame, up to 1080p.
 
 ### Two ways to call it
 
@@ -190,8 +190,8 @@ The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase A
 
 These SandBase API models take one mode each:
 
-- [Grok Imagine Video 1.5 Lite Text to Video](/models/x-ai/grok-imagine-video/1.5/lite/text-to-video)
-- [Grok Imagine Video 1.5 Lite Image to Video](/models/x-ai/grok-imagine-video/1.5/lite/image-to-video)
+- [Grok Imagine Video 1.5 Lite Text to Video](grok-imagine-video/1.5/lite/text-to-video.md)
+- [Grok Imagine Video 1.5 Lite Image to Video](grok-imagine-video/1.5/lite/image-to-video.md)
 
 ### Learn more
 

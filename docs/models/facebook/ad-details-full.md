@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the `id` from the `id=` value in an Ad Library URL. The response `sourceUrl` shows the same URL.
 - `data.images` and `data.videos` are empty lists for this ad. Card images sit in `data.creatives[]` instead.
-- To list the ads of a page first, use [Facebook Company Ads](/apis/facebook/company-ads). To find ads by keyword, use [Facebook Ad Search](/apis/facebook/ads-search).
+- To list the ads of a page first, use [Facebook Company Ads](company-ads.md). To find ads by keyword, use [Facebook Ad Search](ads-search.md).
 
 ### Pricing
 

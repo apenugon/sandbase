@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - To paginate through results when using limit, pass the cursor from the previous response along with the exact same filter parameters.
-- Category slugs retrieved from data[].slug can be passed directly to [particle/rankings-charts](/apis/particle/rankings-charts) to filter chart queries.
+- Category slugs retrieved from data[].slug can be passed directly to [particle/rankings-charts](rankings-charts.md) to filter chart queries.
 - If limit is omitted from the request, the API returns the entire catalog of categories with active charts in a single response.
 - Data comes from Particle and is returned as the source publishes it.
 

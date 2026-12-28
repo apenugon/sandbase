@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the hashtag name as plain text in `tag_name`, for example `openai`.
 - Use `challengeInfo.statsV2` for counts, since the values in `challengeInfo.stats` can be `0` or rounded.
-- To list videos under a hashtag, call [TikTok Tag Posts](/apis/tiktok/web/tag-post).
+- To list videos under a hashtag, call [TikTok Tag Posts](tag-post.md).
 
 ### Pricing
 
@@ -198,9 +198,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Video IDs from URLs (Batch)](/apis/tiktok/web/all-aweme-id): Resolves and extracts TikTok video IDs from a list of video URLs.
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video IDs from URLs (Batch)](all-aweme-id.md): Resolves and extracts TikTok video IDs from a list of video URLs.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/tag-detail.json`](../../../../catalog/models/tiktok/web/tag-detail.json) · Store page: https://www.sandbase.ai/model/tiktok/web/tag-detail

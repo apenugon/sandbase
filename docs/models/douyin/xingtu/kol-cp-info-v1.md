@@ -157,10 +157,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `kolId` from [Douyin XingTu kolId Lookup](/apis/douyin/xingtu/xingtu-kolid-by-sec-user-id), [Douyin XingTu KOL ID by User ID](/apis/douyin/xingtu/xingtu-kolid-by-uid) or [Douyin XingTu KOL ID by Unique ID](/apis/douyin/xingtu/xingtu-kolid-by-unique-id).
+- Get `kolId` from [Douyin XingTu kolId Lookup](xingtu-kolid-by-sec-user-id.md), [Douyin XingTu KOL ID by User ID](xingtu-kolid-by-uid.md) or [Douyin XingTu KOL ID by Unique ID](xingtu-kolid-by-unique-id.md).
 - `kolId` is a numeric ID sent as a string, for example `7038603512770461703`.
 - CPM and CPE values come back as strings, so convert them to numbers before you compare them.
-- For the rate card of the same creator, call [Douyin XingTu KOL Price](/apis/douyin/xingtu/kol-service-price-v1).
+- For the rate card of the same creator, call [Douyin XingTu KOL Price](kol-service-price-v1.md).
 
 ### Pricing
 
@@ -168,9 +168,9 @@ $0.02 per successful call. Failed calls are not charged.
 
 ### Related APIs
 
-- [Douyin XingTu KOL Profile](/apis/douyin/xingtu/kol-base-info-v1): Get the XingTu (Douyin creator marketplace) profile of a KOL: followers, location, category tags, online status and available collaboration types.
-- [Douyin XingTu KOL Audience](/apis/douyin/xingtu/kol-fans-portrait-v1): Get the audience portrait of a Douyin KOL from XingTu: fan age, gender, region, device and interest distributions.
-- [Douyin XingTu KOL Price](/apis/douyin/xingtu/kol-service-price-v1): Get the XingTu rate card of a Douyin KOL: price per collaboration type (sponsored video, live and more), settlement type and industry tags.
+- [Douyin XingTu KOL Profile](kol-base-info-v1.md): Get the XingTu (Douyin creator marketplace) profile of a KOL: followers, location, category tags, online status and available collaboration types.
+- [Douyin XingTu KOL Audience](kol-fans-portrait-v1.md): Get the audience portrait of a Douyin KOL from XingTu: fan age, gender, region, device and interest distributions.
+- [Douyin XingTu KOL Price](kol-service-price-v1.md): Get the XingTu rate card of a Douyin KOL: price per collaboration type (sponsored video, live and more), settlement type and industry tags.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu/kol-cp-info-v1.json`](../../../../catalog/models/douyin/xingtu/kol-cp-info-v1.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu/kol-cp-info-v1

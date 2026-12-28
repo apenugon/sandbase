@@ -153,7 +153,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `url` parameter accepts both LinkedIn company profiles (`/company/`) and school profiles (`/school/`).
 - Pagination is controlled using the numeric `page` parameter to navigate beyond the initial batch of posts.
-- To extract details from individual post links returned by this endpoint, use the [scrapecreators/linkedin-post](/apis/scrapecreators/linkedin-post) API.
+- To extract details from individual post links returned by this endpoint, use the scrapecreators/linkedin-post API.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

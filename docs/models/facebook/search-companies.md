@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass any brand or advertiser keyword in `query`. The request has no pagination parameter.
-- Take `pageId` from a result and pass it to [Facebook Company Ads](/apis/facebook/company-ads) to see that advertiser's ads.
-- To search regular Facebook pages instead of advertisers, use [Facebook Page Search](/apis/facebook/search-pages).
+- Take `pageId` from a result and pass it to [Facebook Company Ads](company-ads.md) to see that advertiser's ads.
+- To search regular Facebook pages instead of advertisers, use [Facebook Page Search](search-pages.md).
 - Some fields can be empty. In the sample, `country` is an empty string for every result.
 
 ### Pricing

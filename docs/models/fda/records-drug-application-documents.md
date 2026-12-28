@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The application_number must match the regex pattern ^(NDA|ANDA|BLA)[0-9]{6}$; invalid formats or missing records result in a not_found error.
 - The presence of documents does not verify that the drug is currently active, approved, or marketed in the United States.
-- Application numbers can be sourced using [fda/records-orange-book](/apis/fda/records-orange-book) or [fda/records-drug-applications](/apis/fda/records-drug-applications).
+- Application numbers can be sourced using [fda/records-orange-book](records-orange-book.md) or [fda/records-drug-applications](records-drug-applications.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

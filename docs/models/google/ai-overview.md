@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `scrapedAt` in `requireFields` if your request must get that field. This can route the call to a dearer source and raise the price.
 - Google regenerates the overview on each search, so repeat calls with the same `prompt` can return different text and different `citations`.
-- For a conversational Google answer to the same kind of question, try [Google AI Mode](/apis/google/ai-mode).
+- For a conversational Google answer to the same kind of question, try [Google AI Mode](ai-mode.md).
 
 ### Pricing
 

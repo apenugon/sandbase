@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests support 1-indexed pagination via `pageNumber`, with response metadata detailing `totalCount`, `totalPages`, `hasNextPage`, and `hasPreviousPage`.
 - Setting `compact` to `true` strips descriptive profile attributes to reduce payload size when only identifier resolution is required.
-- After resolving a company identifier or key, retrieve detailed descriptive attributes using [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile).
+- After resolving a company identifier or key, retrieve detailed descriptive attributes using [fiscal-ai/company-profile](company-profile.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

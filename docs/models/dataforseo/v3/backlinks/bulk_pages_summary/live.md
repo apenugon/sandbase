@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass full URLs such as `https://www.nike.com/` to get page-level metrics. The description also allows domains and subdomains.
 - Each item in the sample response has no target field, so match items to your `targets` by their position in the list.
-- For a deeper look at a single target, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live) or [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live).
+- For a deeper look at a single target, call [DataForSEO Backlinks Summary](../summary/live.md) or [DataForSEO Backlinks List](../backlinks/live.md).
 
 ### Pricing
 

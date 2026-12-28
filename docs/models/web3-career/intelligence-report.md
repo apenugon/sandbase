@@ -138,8 +138,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request takes no parameters. Send an empty JSON object `{}`.
 - The `highlighted_stats[]` items are plain sentences, not numbers. Parse the figures from the text if you need them as values.
-- To check the report's remote work claims against current postings, call [Web3.career Remote Jobs](/apis/web3-career/remote-jobs).
-- For pay data on specific roles, call [Web3.career Web3 Salaries](/apis/web3-career/web3-salaries).
+- To check the report's remote work claims against current postings, call [Web3.career Remote Jobs](remote-jobs.md).
+- For pay data on specific roles, call [Web3.career Web3 Salaries](web3-salaries.md).
 
 ### Pricing
 

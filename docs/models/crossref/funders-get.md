@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `funder_id` parameter accepts a bare numeric string (such as 100000002), a DOI path (10.13039/100000002), or a full resolver URL.
-- To find an organization's numeric identifier before calling this endpoint, use [crossref/funders-search](/apis/crossref/funders-search).
+- To find an organization's numeric identifier before calling this endpoint, use [crossref/funders-search](funders-search.md).
 - The `replaces` and `replaced_by` arrays track institutional reorganizations or mergers and remain empty for organizations without historical changes.
 - Data comes from Crossref and is returned as the source publishes it.
 

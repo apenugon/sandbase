@@ -139,8 +139,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the creator's ID as the string `oAuthorId`, for example `6870161898013196295`. If you do not have it, find creators with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- The example response has only `self_intro` and `base_resp`. For more profile data, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- Pass the creator's ID as the string `oAuthorId`, for example `6870161898013196295`. If you do not have it, find creators with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- The example response has only `self_intro` and `base_resp`. For more profile data, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 - Check `base_resp.status_code` before you read `self_intro`.
 
 ### Pricing

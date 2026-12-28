@@ -283,8 +283,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Mismatched league and sport parameters or invalid event IDs result in a not-found status rather than corrected mappings.
 - For competitions with missing statistical tracking, `team_statistics[].statistics` will be null, and `team_statistics_note` will explain data unavailability.
-- Player-level statistical lines and period-by-period linescores are excluded from this endpoint; use [espn/boxscore](/apis/espn/boxscore) to retrieve them.
-- Event IDs can be retrieved for a specific team by calling [espn/team-schedule](/apis/espn/team-schedule).
+- Player-level statistical lines and period-by-period linescores are excluded from this endpoint; use [espn/boxscore](boxscore.md) to retrieve them.
+- Event IDs can be retrieved for a specific team by calling [espn/team-schedule](team-schedule.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

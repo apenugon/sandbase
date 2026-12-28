@@ -240,10 +240,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `release_id` from [FRED Get Releases](/apis/fred/releases). Example: `53`.
+- Get the `release_id` from [FRED Get Releases](releases.md). Example: `53`.
 - Element ids are the keys of `elements`. Use one as `element_id` to look at that part of the table.
 - Observation values and dates appear only for series type elements, and only when `include_observation_values` is `true`.
-- Use `observation_date` in `YYYY-MM-DD` format to pick the date for the returned observations. Use [FRED Get Series Observations](/apis/fred/series-observations) for the full history of a series.
+- Use `observation_date` in `YYYY-MM-DD` format to pick the date for the returned observations. Use [FRED Get Series Observations](series-observations.md) for the full history of a series.
 
 ### Pricing
 

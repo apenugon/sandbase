@@ -140,7 +140,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body requires a valid Bluesky post URL passed in the url parameter.
 - The endpoint returns data for a single post and does not use pagination.
-- To retrieve an account's recent post feed instead of a single post, use [scrapecreators/bluesky-user-posts](/apis/scrapecreators/bluesky-user-posts).
+- To retrieve an account's recent post feed instead of a single post, use [scrapecreators/bluesky-user-posts](bluesky-user-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

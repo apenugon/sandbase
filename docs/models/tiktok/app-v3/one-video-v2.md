@@ -280,8 +280,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the video ID from the end of a TikTok video URL, or from `aweme_id` in other TikTok video list APIs.
 - Several fields hold image objects with a `url_list`. Each list has more than one URL for the same image.
-- To read the comments themselves, call [TikTok Video Comments (App V3)](/apis/tiktok/app-v3/video-comments).
-- For other versions of this lookup, see [TikTok Video Details (V3)](/apis/tiktok/app-v3/one-video-v3) or [TikTok Video Details](/apis/tiktok/app-v3/one-video).
+- To read the comments themselves, call [TikTok Video Comments (App V3)](video-comments.md).
+- For other versions of this lookup, see [TikTok Video Details (V3)](one-video-v3.md) or [TikTok Video Details](one-video.md).
 
 ### Pricing
 
@@ -289,9 +289,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/one-video-v2.json`](../../../../catalog/models/tiktok/app-v3/one-video-v2.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/one-video-v2

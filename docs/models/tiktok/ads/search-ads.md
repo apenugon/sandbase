@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `page` and `limit`. The response `data.pagination` shows the current `page` and `size`.
 - Set `order_by` to `likes` to sort by like count, or `for_you` for recommended order.
 - Pass several industry IDs in `industry` separated by commas.
-- Use `id` from `data.materials[]` with [TikTok Ad Percentile Rankings](/apis/tiktok/ads/ad-percentile) or [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis) for deeper analysis of one ad.
+- Use `id` from `data.materials[]` with [TikTok Ad Percentile Rankings](ad-percentile.md) or [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md) for deeper analysis of one ad.
 
 ### Pricing
 
@@ -213,9 +213,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Ad Interactive Analysis](/apis/tiktok/ads/ad-interactive-analysis): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
-- [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
-- [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile): Returns ad performance percentile rankings within the industry for a specific ad material.
+- [TikTok Ad Interactive Analysis](ad-interactive-analysis.md): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
+- [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
+- [TikTok Ad Material Percentile Rankings](ad-percentile.md): Returns ad performance percentile rankings within the industry for a specific ad material.
 
 ---
 Machine-readable: [`catalog/models/tiktok/ads/search-ads.json`](../../../../catalog/models/tiktok/ads/search-ads.json) · Store page: https://www.sandbase.ai/model/tiktok/ads/search-ads

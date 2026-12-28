@@ -130,8 +130,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response has a flat list of names. It has no IDs and no nested sub-categories.
-- Pass a `name` value to [Douyin DOU+ Talents by Category](/apis/douyin/douplus/talents-by-category) to list talents in that category.
-- Use [Douyin DOU+ User Search](/apis/douyin/douplus/search-user) when you want to find a specific user instead of browsing by category.
+- Pass a `name` value to [Douyin DOU+ Talents by Category](talents-by-category.md) to list talents in that category.
+- Use [Douyin DOU+ User Search](search-user.md) when you want to find a specific user instead of browsing by category.
 
 ### Pricing
 
@@ -139,9 +139,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin DOU+ Promotable Items](/apis/douyin/douplus/promotable-item-list): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
-- [Douyin DOU+ User Search](/apis/douyin/douplus/search-user): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
-- [Douyin DOU+ Talents by Category](/apis/douyin/douplus/talents-by-category): Returns a list of DOU+ talents filtered by category name or keyword.
+- [Douyin DOU+ Promotable Items](promotable-item-list.md): Returns the promotable video item list for a Douyin account on the DOU+ promotion page.
+- [Douyin DOU+ User Search](search-user.md): Searches for Douyin users in the DOU+ delivery context using a Douyin ID or nickname.
+- [Douyin DOU+ Talents by Category](talents-by-category.md): Returns a list of DOU+ talents filtered by category name or keyword.
 
 ---
 Machine-readable: [`catalog/models/douyin/douplus/talent-categories.json`](../../../../catalog/models/douyin/douplus/talent-categories.json) · Store page: https://www.sandbase.ai/model/douyin/douplus/talent-categories

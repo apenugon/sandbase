@@ -171,8 +171,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the full company page URL, including `https://`, such as `https://www.linkedin.com/company/microsoft/`.
-- The `employees` and `updates` lists are short samples. Use [LinkedIn Company Posts](/apis/linkedin/web-v2/company-posts) to get posts from the page.
-- `updates[].post_id` and `updates[].post_url` identify each post, and the `time` field gives a relative age such as `3d`. Use [LinkedIn Post Comments](/apis/linkedin/web-v2/post-comments) to read comments on a post.
+- The `employees` and `updates` lists are short samples. Use [LinkedIn Company Posts](company-posts.md) to get posts from the page.
+- `updates[].post_id` and `updates[].post_url` identify each post, and the `time` field gives a relative age such as `3d`. Use [LinkedIn Post Comments](post-comments.md) to read comments on a post.
 
 ### Pricing
 
@@ -180,9 +180,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [LinkedIn Company Posts](/apis/linkedin/web-v2/company-posts): Returns posts from a LinkedIn organization page using the company URL.
-- [LinkedIn Job Details](/apis/linkedin/web-v2/job-detail): Returns detailed information for a specific LinkedIn job posting via its URL.
-- [LinkedIn Post Comments](/apis/linkedin/web-v2/post-comments): Returns comments for a specific LinkedIn post using its activity URN.
+- [LinkedIn Company Posts](company-posts.md): Returns posts from a LinkedIn organization page using the company URL.
+- [LinkedIn Job Details](job-detail.md): Returns detailed information for a specific LinkedIn job posting via its URL.
+- [LinkedIn Post Comments](post-comments.md): Returns comments for a specific LinkedIn post using its activity URN.
 
 ---
 Machine-readable: [`catalog/models/linkedin/web-v2/company-profile.json`](../../../../catalog/models/linkedin/web-v2/company-profile.json) · Store page: https://www.sandbase.ai/model/linkedin/web-v2/company-profile

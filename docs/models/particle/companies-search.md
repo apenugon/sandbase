@@ -104,7 +104,7 @@ Returns company profiles and associated identifiers matching query filters or id
 - Resolve a stock ticker or company domain to a standardized company slug.
 - Map SEC CIK identifiers or Wikidata QIDs to Particle company records.
 - Perform bulk lookups of company records by comma-separated domain names or IDs.
-- Retrieve company metadata before fetching advertising details in [particle/advertising-company](/apis/particle/advertising-company).
+- Retrieve company metadata before fetching advertising details in [particle/advertising-company](advertising-company.md).
 
 ### Request
 
@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Setting the `ids` parameter supports up to 100 comma-separated slugs, domains, or IDs and causes all other filters and pagination parameters to be ignored.
 - Pagination uses the opaque `cursor` string and `limit` parameter; pass the same filter values along with the cursor to advance through pages.
-- Company slugs returned by this endpoint can be used directly with [particle/advertising-company](/apis/particle/advertising-company) and [particle/companies-competitors](/apis/particle/companies-competitors).
+- Company slugs returned by this endpoint can be used directly with [particle/advertising-company](advertising-company.md) and [particle/companies-competitors](companies-competitors.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

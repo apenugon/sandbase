@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Time identifiers must use the upstream format like `YR2022` or the literal string `all`.
-- When querying International Debt Statistics (`source_id` 6), supply `counterpart_area` using `WLD` for aggregate totals or codes obtained via [world-bank/concept-values](/apis/world-bank/concept-values).
+- When querying International Debt Statistics (`source_id` 6), supply `counterpart_area` using `WLD` for aggregate totals or codes obtained via [world-bank/concept-values](concept-values.md).
 - Pagination is 1-based and controlled via `page` and `per_page`; when additional results remain, `next_page` contains the integer for the next request.
 - Data comes from World Bank and is returned as the source publishes it.
 

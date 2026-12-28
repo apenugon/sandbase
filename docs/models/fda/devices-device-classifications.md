@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Product codes must be exactly three letters (e.g., 'QBJ'), and regulation numbers must match the standard 21 CFR decimal format (e.g., '862.1355').
 - Pagination is controlled using the 'limit' and 'skip' parameters, with 'next_skip' indicating the offset for subsequent pages.
-- The returned 'product_code' can be used as a join key across [fda/records-device-clearances](/apis/fda/records-device-clearances) and [fda/devices-pma-approvals](/apis/fda/devices-pma-approvals).
+- The returned 'product_code' can be used as a join key across [fda/records-device-clearances](records-device-clearances.md) and [fda/devices-pma-approvals](devices-pma-approvals.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

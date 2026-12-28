@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `after` and `before` query parameters are mutually exclusive trade ID cursors: use `after` to page backward into older trades and `before` to page forward into newer trades.
-- The `product_id` must follow the format `BASE-QUOTE` (such as `BTC-USD`), which can be verified using [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
-- To retrieve aggregated price bars instead of individual execution ticks, refer to [coinbase-exchange/get-candles](/apis/coinbase-exchange/get-candles).
+- The `product_id` must follow the format `BASE-QUOTE` (such as `BTC-USD`), which can be verified using [coinbase-exchange/list-products](list-products.md).
+- To retrieve aggregated price bars instead of individual execution ticks, refer to [coinbase-exchange/get-candles](get-candles.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

@@ -234,7 +234,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Queries support standard Lucene syntax, including quoted phrases, boolean operators (AND/OR/NOT), and field targets such as meta_title and meta_year.
 - Pagination uses the continuation parameter as an offset cursor up to a depth of 10,000 results.
 - Backend response latency typically ranges from 2 to 30 seconds per request.
-- To retrieve raw page paragraphs or complete OCR content for a matched item, pass results[].identifier to [internet-archive/get-text](/apis/internet-archive/get-text).
+- To retrieve raw page paragraphs or complete OCR content for a matched item, pass results[].identifier to [internet-archive/get-text](get-text.md).
 - Data comes from Internet Archive and is returned as the source publishes it.
 
 ### Pricing

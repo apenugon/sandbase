@@ -160,9 +160,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the creator ID from a search call such as [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v2/search-creator).
-- If you only have a Douyin ID, convert it with [Douyin XingTu kolId by Douyin ID](/apis/douyin/xingtu-v2/xingtu-kolid-by-unique-id).
-- For more profile data on the same creator, call [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info).
+- Get the creator ID from a search call such as [Douyin Xingtu Creator Search](search-creator.md).
+- If you only have a Douyin ID, convert it with [Douyin XingTu kolId by Douyin ID](xingtu-kolid-by-unique-id.md).
+- For more profile data on the same creator, call [Douyin Xingtu Author Base Info](author-base-info.md).
 - Empty strings in fields like `email`, `self_intro` and `cooperation_brand` mean the card has no value for them.
 
 ### Pricing
@@ -171,9 +171,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Xingtu Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
-- [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
-- [Douyin Xingtu Author Content Hot Keywords](/apis/douyin/xingtu-v2/author-content-hot-keywords): Returns trending content keywords for a Douyin creator.
+- [Douyin Xingtu Author Audience Distribution](author-audience-distribution.md): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
+- [Douyin Xingtu Author Base Info](author-base-info.md): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
+- [Douyin Xingtu Author Content Hot Keywords](author-content-hot-keywords.md): Returns trending content keywords for a Douyin creator.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/author-business-card-info.json`](../../../../catalog/models/douyin/xingtu-v2/author-business-card-info.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/author-business-card-info

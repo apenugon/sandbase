@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results can be ordered by relevance using the sort parameter set to 'sim'.
 - Pagination is controlled using the 'page' parameter and tracked via 'next_page' and 'total_pages'.
-- Use the extracted 'blogs[].blog_id' value to query detailed blog metadata with [naver/blog-get-blog](/apis/naver/blog-get-blog) or retrieve article feeds via [naver/blog-list-blog-posts](/apis/naver/blog-list-blog-posts).
+- Use the extracted 'blogs[].blog_id' value to query detailed blog metadata with [naver/blog-get-blog](blog-get-blog.md) or retrieve article feeds via [naver/blog-list-blog-posts](blog-list-blog-posts.md).
 - Data comes from Naver Blog and is returned as the source publishes it.
 
 ### Pricing

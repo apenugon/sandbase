@@ -156,9 +156,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `o_author_id` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v2/search-creator) or from [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info).
+- Get `o_author_id` from [Douyin Xingtu Creator Search](search-creator.md) or from [Douyin Xingtu Author Base Info](author-base-info.md).
 - All metric values arrive as strings. Convert them to numbers before you sort or compare.
-- For general spread metrics of the same creator, call [Douyin Xingtu Author Spread Info](/apis/douyin/xingtu-v2/author-spread-info).
+- For general spread metrics of the same creator, call [Douyin Xingtu Author Spread Info](author-spread-info.md).
 
 ### Pricing
 

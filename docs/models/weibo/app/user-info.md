@@ -469,8 +469,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `uid` as a string of digits, for example `7648703289`.
 - The `profile_check_value` strings in `params` hold a `timestamp` and a `token`. Treat them as short-lived values tied to this response.
-- For full profile details, call [Weibo User Profile Details (App)](/apis/weibo/app/user-info-detail).
-- To read the user's posts, call [Weibo User Timeline](/apis/weibo/app/user-timeline) or [Weibo User Videos](/apis/weibo/app/user-videos).
+- For full profile details, call [Weibo User Profile Details (App)](user-info-detail.md).
+- To read the user's posts, call [Weibo User Timeline](user-timeline.md) or [Weibo User Videos](user-videos.md).
 
 ### Pricing
 
@@ -478,9 +478,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/user-info.json`](../../../../catalog/models/weibo/app/user-info.json) · Store page: https://www.sandbase.ai/model/weibo/app/user-info

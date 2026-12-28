@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send an empty body `{}` to get the first page. Pass the returned `next_cursor` value in the next request to get the following page.
-- Use `data[].tokens[].token_id` as input for [Polymarket Get order book](/apis/polymarket/book) or [Polymarket Get market price](/apis/polymarket/price).
-- For full market details, use [Polymarket Get CLOB market info](/apis/polymarket/clob-markets) with a `condition_id`.
+- Use `data[].tokens[].token_id` as input for [Polymarket Get order book](book.md) or [Polymarket Get market price](price.md).
+- For full market details, use [Polymarket Get CLOB market info](clob-markets.md) with a `condition_id`.
 
 ### Pricing
 

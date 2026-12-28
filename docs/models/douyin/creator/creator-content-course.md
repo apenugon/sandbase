@@ -222,10 +222,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `category_id` values from [Douyin Content Categories](/apis/douyin/creator/creator-content-category).
+- Get `category_id` values from [Douyin Content Categories](creator-content-category.md).
 - For the next page, send the `offset` value returned in the response. The sample returned `24`. Keep going while `has_more` is `1`.
 - `order` accepts `1` (recommended), `2` (most popular) or `3` (latest upload). `limit` accepts `1` to `100`.
-- Cover image URLs carry an `x-expires` value in the query string, so fetch them soon after you call the API. For trending courses, see [Douyin Creator Hot Courses](/apis/douyin/creator/creator-hot-course).
+- Cover image URLs carry an `x-expires` value in the query string, so fetch them soon after you call the API. For trending courses, see [Douyin Creator Hot Courses](creator-hot-course.md).
 
 ### Pricing
 
@@ -233,9 +233,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Activity List](/apis/douyin/creator/creator-activity-list): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Activity List](creator-activity-list.md): Returns activity and campaign records for Douyin accounts within a specified timestamp window between start_time and end_time.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-content-course.json`](../../../../catalog/models/douyin/creator/creator-content-course.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-content-course

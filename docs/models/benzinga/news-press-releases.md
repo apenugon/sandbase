@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set displayOutput to 'full' or 'abstract' to populate the body or teaser fields; default requests return headlines and metadata with empty text fields.
 - Supports pagination with page (up to 100000) and pageSize (up to 100 items per request).
 - Filter dates using single days (date in yyyy-mm-dd), ranges (dateFrom and dateTo), or UTC Unix timestamps (publishedSince and updatedSince).
-- For editorial journalism and wider news coverage, use [benzinga/news-search](/apis/benzinga/news-search); for concise explanations of price movements, use [benzinga/news-wiims](/apis/benzinga/news-wiims).
+- For editorial journalism and wider news coverage, use [benzinga/news-search](news-search.md); for concise explanations of price movements, use [benzinga/news-wiims](news-wiims.md).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

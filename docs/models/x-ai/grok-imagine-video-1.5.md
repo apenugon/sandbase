@@ -195,14 +195,14 @@ The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase A
 
 These SandBase API models take one mode each:
 
-- [Grok Imagine Video 1.5 Text to Video](/models/x-ai/grok-imagine-video/1.5/text-to-video)
-- [Grok Imagine Video 1.5 Image to Video](/models/x-ai/grok-imagine-video/1.5/image-to-video)
-- [Grok Imagine Video 1.5 Reference to Video](/models/x-ai/grok-imagine-video/1.5/reference-to-video)
+- [Grok Imagine Video 1.5 Text to Video](grok-imagine-video/1.5/text-to-video.md)
+- [Grok Imagine Video 1.5 Image to Video](grok-imagine-video/1.5/image-to-video.md)
+- [Grok Imagine Video 1.5 Reference to Video](grok-imagine-video/1.5/reference-to-video.md)
 
 ### Learn more
 
 - [xAI video generation guide](https://docs.x.ai/docs/guides/video-generations): the official request and response reference for the xAI API.
-- [Grok Imagine Video 1.5 Lite](/models/x-ai/grok-imagine-video-1.5-lite): from $0.02 per second.
+- [Grok Imagine Video 1.5 Lite](grok-imagine-video-1.5-lite.md): from $0.02 per second.
 
 ---
 Machine-readable: [`catalog/models/x-ai/grok-imagine-video-1.5.json`](../../../catalog/models/x-ai/grok-imagine-video-1.5.json) · Store page: https://www.sandbase.ai/model/x-ai/grok-imagine-video-1.5

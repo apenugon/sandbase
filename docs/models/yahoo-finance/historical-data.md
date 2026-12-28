@@ -165,10 +165,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `symbol` is the stock ticker. If you do not know it, use [Yahoo Finance Search Tickers](/apis/yahoo-finance/search-tickers) to find it.
+- `symbol` is the stock ticker. If you do not know it, use [Yahoo Finance Search Tickers](search-tickers.md) to find it.
 - `timestamp` values are Unix seconds. Convert them to dates before charting.
 - Price values are floats with many decimal places. Round them for display.
-- For the latest price instead of a series, call [Yahoo Finance Quote](/apis/yahoo-finance/quote).
+- For the latest price instead of a series, call [Yahoo Finance Quote](quote.md).
 
 ### Pricing
 

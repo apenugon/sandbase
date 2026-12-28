@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is cursor-based; include the returned cursor value along with the original query parameters to fetch subsequent pages.
 - The since and until filters accept RFC 3339 timestamp strings to restrict analyses by evaluation date.
-- Detailed bias breakdowns for individual publishers can be retrieved using [particle/bias-publisher](/apis/particle/bias-publisher) and [particle/bias-publisher-shows](/apis/particle/bias-publisher-shows).
+- Detailed bias breakdowns for individual publishers can be retrieved using [particle/bias-publisher](bias-publisher.md) and [particle/bias-publisher-shows](bias-publisher-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

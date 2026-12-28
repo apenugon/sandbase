@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `room_id` as a string, for example `"1815229528"`.
 - The stream URLs contain an `expires` value in the query string, so fetch a fresh response before you play a stream.
-- To get room details such as title or host info, call [Bilibili Live Room Details](/apis/bilibili/web/live-room-detail).
-- To browse live categories, call [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas).
+- To get room details such as title or host info, call [Bilibili Live Room Details](live-room-detail.md).
+- To browse live categories, call [Bilibili Streaming Areas](all-live-areas.md).
 
 ### Pricing
 
@@ -177,9 +177,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/live-videos.json`](../../../../catalog/models/bilibili/web/live-videos.json) · Store page: https://www.sandbase.ai/model/bilibili/web/live-videos

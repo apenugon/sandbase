@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `country` as a code such as `US`, `DE`, or `JP`. If you omit it, the request uses `US`.
-- Use [Amazon Product Search](/apis/amazon/search-products) to find other listings, then pass each `asin` to this API.
+- Use [Amazon Product Search](search-products.md) to find other listings, then pass each `asin` to this API.
 - Some fields can be `null` or an empty list when the listing has no such data, for example `best_sellers_rank`, `buy_boxes`, and `aplus_text`.
 
 ### Pricing

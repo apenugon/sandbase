@@ -251,7 +251,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The handle parameter expects a plain Threads username without an leading @ symbol.
 - Setting trim to true returns a reduced set of fields to reduce payload overhead.
-- To look up a single post by its identifier rather than a user feed, use [Threads Post](/apis/scrapecreators/threads-post).
+- To look up a single post by its identifier rather than a user feed, use [Threads Post](threads-post.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

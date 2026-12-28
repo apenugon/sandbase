@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `keyword` parameter is required and accepts Chinese text, for example `人工智能`.
 - The request has no pagination parameter, so each call takes only `keyword`.
 - Field names in the response are in Chinese and appear exactly as shown in the table above.
-- To get more detail on a result, use [Toutiao Article Details (Web)](/apis/toutiao/web/article-info) with the article link.
+- To get more detail on a result, use [Toutiao Article Details (Web)](web/article-info.md) with the article link.
 
 ### Pricing
 

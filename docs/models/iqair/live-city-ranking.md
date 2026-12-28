@@ -150,8 +150,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request body is an empty object `{}`. There is no pagination parameter.
-- The `url` value gives the country, state and city slugs. Use them with [IQAir City Air Quality](/apis/iqair/city-air-quality) for a single city.
-- For a map-based view of stations, see [IQAir Map Data](/apis/iqair/map-data).
+- The `url` value gives the country, state and city slugs. Use them with [IQAir City Air Quality](city-air-quality.md) for a single city.
+- For a map-based view of stations, see [IQAir Map Data](map-data.md).
 
 ### Pricing
 

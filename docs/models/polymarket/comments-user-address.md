@@ -163,9 +163,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `limit` and `offset` to page through results. Use `order` and `ascending` to sort them.
-- `user_address` is a 0x wallet address. Get one from [Polymarket Get public profile by wallet address](/apis/polymarket/public-profile) or from search results.
-- To read a single comment by its ID, call [Polymarket Get comments by comment id](/apis/polymarket/comments-by-id).
-- When `parentEntityType` is `Event`, pass `parentEntityID` to [Polymarket Get event by id](/apis/polymarket/events-by-id) to see the event.
+- `user_address` is a 0x wallet address. Get one from [Polymarket Get public profile by wallet address](public-profile.md) or from search results.
+- To read a single comment by its ID, call [Polymarket Get comments by comment id](comments-by-id.md).
+- When `parentEntityType` is `Event`, pass `parentEntityID` to [Polymarket Get event by id](events-by-id.md) to see the event.
 
 ### Pricing
 

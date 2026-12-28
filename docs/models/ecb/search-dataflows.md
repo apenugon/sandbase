@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Provide the `flow` parameter to switch from browsing the dataflow catalog to inspecting dimension keys and valid codes for that specific dataflow.
-- When inspecting a flow, use `key` (such as `D..EUR.SP00.A`) to narrow down available codes to a specific series structure, which can then be fetched via [ecb/series](/apis/ecb/series).
+- When inspecting a flow, use `key` (such as `D..EUR.SP00.A`) to narrow down available codes to a specific series structure, which can then be fetched via [ecb/series](series.md).
 - Keywords provided in `query` are case-insensitive and require all space-separated terms to match within a dataflow's ID, name, or description.
 - Data comes from ECB and is returned as the source publishes it.
 

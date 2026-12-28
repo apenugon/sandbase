@@ -235,7 +235,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Paginate through results by extracting the `continuationToken` from the response and providing it in the `continuationToken` query parameter of the next request.
 - The `sortBy` parameter only supports `relevance` and `popular`; passing `view_count`, `upload_date`, or `rating` results in an HTTP 400 error.
 - The `type` filter requires plural strings: `videos`, `shorts`, `channels`, or `playlists`.
-- To fetch complete engagement statistics, descriptions, or comment data for a video, pass the video ID to [youtube-video](/apis/scrapecreators/youtube-video).
+- To fetch complete engagement statistics, descriptions, or comment data for a video, pass the video ID to [youtube-video](youtube-video.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

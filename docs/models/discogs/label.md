@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Requires a `label_id` as a string, which can be acquired via the [discogs/search](/apis/discogs/search) endpoint or extracted from a release.
-- To retrieve the catalog of music releases issued by this entity, query [discogs/label-releases](/apis/discogs/label-releases) using the returned `id`.
+- Requires a `label_id` as a string, which can be acquired via the [discogs/search](search.md) endpoint or extracted from a release.
+- To retrieve the catalog of music releases issued by this entity, query [discogs/label-releases](label-releases.md) using the returned `id`.
 - Fields such as `parent_label`, `releases_url`, and `resource_url` return `null` when not populated in the underlying Discogs record.
 - Data comes from Discogs and is returned as the source publishes it.
 

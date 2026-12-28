@@ -99,7 +99,7 @@ The PubMed Summaries API returns bibliographic metadata for up to 50 PMIDs or PM
 
 ### Use cases
 
-- Populating citation details and journal metadata for article IDs returned by [pubmed/search](/apis/pubmed/search).
+- Populating citation details and journal metadata for article IDs returned by [pubmed/search](search.md).
 - Fetching standardized bibliographic references for a list of PMIDs extracted from a bibliography.
 - Checking publication identifiers such as DOI and PMCID mappings for a known PubMed record.
 - Retrieving indexing status and publication types in bulk across multiple biomedical papers.
@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts between 1 and 50 identifiers per request via the `ids` parameter.
 - Identifiers that do not exist appear in the `missing` array rather than generating an error.
-- Use [pubmed/article](/apis/pubmed/article) if you require abstract text or MeSH headings, which are not returned by this endpoint.
+- Use [pubmed/article](article.md) if you require abstract text or MeSH headings, which are not returned by this endpoint.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

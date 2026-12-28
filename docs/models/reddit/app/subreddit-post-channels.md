@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The sample request sent an empty body, so the defaults applied: `subreddit_name` is `pics`, `sort` is `HOT`, `range` is `DAY` and `need_format` is `false`.
 - `sort` accepts `HOT`, `NEW`, `TOP`, `CONTROVERSIAL` and `RISING`. `range` accepts `HOUR`, `DAY`, `WEEK`, `MONTH`, `YEAR` and `ALL`.
-- To read the posts in a subreddit, call [Reddit Subreddit Feed](/apis/reddit/app/subreddit-feed). For general community details, use [Reddit App Subreddit Info](/apis/reddit/app/subreddit-info).
+- To read the posts in a subreddit, call [Reddit Subreddit Feed](subreddit-feed.md). For general community details, use [Reddit App Subreddit Info](subreddit-info.md).
 
 ### Pricing
 
@@ -172,9 +172,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/subreddit-post-channels.json`](../../../../catalog/models/reddit/app/subreddit-post-channels.json) · Store page: https://www.sandbase.ai/model/reddit/app/subreddit-post-channels

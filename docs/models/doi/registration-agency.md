@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts a minimum of 1 and a maximum of 50 DOIs per request.
 - Individual unregistered DOIs are reported in the results array; the request returns a not_found error only when none of the submitted DOIs are registered.
-- After discovering the managing agency, fetch full publication records using the [doi/metadata](/apis/doi/metadata) API or navigate to the target resource with [doi/resolve](/apis/doi/resolve).
+- After discovering the managing agency, fetch full publication records using the [doi/metadata](metadata.md) API or navigate to the target resource with [doi/resolve](resolve.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

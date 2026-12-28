@@ -105,7 +105,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Grok Imagine Video is xAI's previous video model. It makes a 1 to 15 second clip with native audio at 480p or 720p from a prompt, a first frame, or up to 7 reference images, and it can also edit or extend an existing video. For 1080p and last frames, use [Grok Imagine Video 1.5](/models/x-ai/grok-imagine-video-1.5).
+Grok Imagine Video is xAI's previous video model. It makes a 1 to 15 second clip with native audio at 480p or 720p from a prompt, a first frame, or up to 7 reference images, and it can also edit or extend an existing video. For 1080p and last frames, use [Grok Imagine Video 1.5](grok-imagine-video-1.5.md).
 
 ### Two ways to call it
 
@@ -134,7 +134,7 @@ Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`). The 
 | `resolution` | `480p` / `720p` | `480p` | Sets the per-second rate. |
 | `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:2` | 16:9, or the first frame's shape | Output shape. |
 
-To edit or extend a video through the SandBase API, use [Grok Imagine Video Edit](/models/x-ai/grok-imagine-video/video-edit) and [Grok Imagine Video Extend](/models/x-ai/grok-imagine-video/video-extend).
+To edit or extend a video through the SandBase API, use [Grok Imagine Video Edit](grok-imagine-video/video-edit.md) and [Grok Imagine Video Extend](grok-imagine-video/video-extend.md).
 
 #### Example
 
@@ -196,11 +196,11 @@ The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase A
 
 These SandBase API models take one mode each:
 
-- [Grok Imagine Video Text to Video](/models/x-ai/grok-imagine-video/text-to-video)
-- [Grok Imagine Video Image to Video](/models/x-ai/grok-imagine-video/image-to-video)
-- [Grok Imagine Video Reference to Video](/models/x-ai/grok-imagine-video/reference-to-video)
-- [Grok Imagine Video Edit](/models/x-ai/grok-imagine-video/video-edit)
-- [Grok Imagine Video Extend](/models/x-ai/grok-imagine-video/video-extend)
+- [Grok Imagine Video Text to Video](grok-imagine-video/text-to-video.md)
+- [Grok Imagine Video Image to Video](grok-imagine-video/image-to-video.md)
+- [Grok Imagine Video Reference to Video](grok-imagine-video/reference-to-video.md)
+- [Grok Imagine Video Edit](grok-imagine-video/video-edit.md)
+- [Grok Imagine Video Extend](grok-imagine-video/video-extend.md)
 
 ### Learn more
 

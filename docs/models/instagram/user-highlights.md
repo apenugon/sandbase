@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `userId` along with `handle` for a faster lookup. The `userId` appears in each highlight, so you can reuse it on later calls.
 - `createdUtc` and `mediaCount` can be `null`. Add them to `requireFields` to get a source that returns them. This can raise the price of the call.
-- Pass a highlight `id` to [Instagram Highlight Detail](/apis/instagram/highlight-detail) to get the contents of one reel.
+- Pass a highlight `id` to [Instagram Highlight Detail](highlight-detail.md) to get the contents of one reel.
 
 ### Pricing
 

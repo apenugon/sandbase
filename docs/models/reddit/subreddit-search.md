@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the subreddit name without the r/ prefix, for example `Fitness`.
 - For more than the first page, add `nextCursor` to `requireFields` on the first request. Then send the returned `data.nextCursor` as `cursor` on the next call.
 - Add `selftext`, `isArchived` or `isLocked` to `requireFields` if you need those fields on every post.
-- To read the comments of a post, call [Reddit Post Comments](/apis/reddit/post-comments) with the post.
+- To read the comments of a post, call [Reddit Post Comments](post-comments.md) with the post.
 
 ### Pricing
 

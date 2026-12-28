@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `start_time` and `end_time` are both required. They are integer Unix timestamps in seconds, for example `1756656000` and `1759247999`.
-- Pass `list[].activity_id` to [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail) to get more information on one activity.
+- Pass `list[].activity_id` to [Douyin Creator Activity Details](creator-activity-detail.md) to get more information on one activity.
 - The request has no pagination parameters. The whole result comes back in `list`.
 - Some fields, such as `tag_start_time` and `tag_end_time`, can be `0` when the activity has no tag period.
 
@@ -176,9 +176,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Creator Activity Details](/apis/douyin/creator/creator-activity-detail): Returns detailed information for a specific Douyin creator activity.
-- [Douyin Content Categories](/apis/douyin/creator/creator-content-category): Returns the list of content categories available on Douyin.
-- [Douyin Creator Content Courses](/apis/douyin/creator/creator-content-course): Returns content development courses from the Douyin creator platform for a specified category.
+- [Douyin Creator Activity Details](creator-activity-detail.md): Returns detailed information for a specific Douyin creator activity.
+- [Douyin Content Categories](creator-content-category.md): Returns the list of content categories available on Douyin.
+- [Douyin Creator Content Courses](creator-content-course.md): Returns content development courses from the Douyin creator platform for a specified category.
 
 ---
 Machine-readable: [`catalog/models/douyin/creator/creator-activity-list.json`](../../../../catalog/models/douyin/creator/creator-activity-list.json) · Store page: https://www.sandbase.ai/model/douyin/creator/creator-activity-list

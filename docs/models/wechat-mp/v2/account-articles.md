@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `offset` empty for the first page. For the next page, pass the `next_offset` value from the previous response as `offset`.
 - Stop paging when `is_end` is truthy. In this response `is_end` is `0`, so more pages exist.
 - `page_size` accepts 10 to 20. `item_show_type` picks the tab: empty or `0` for articles, `5` for videos, `7` for audios, `8` for image-text posts.
-- To read the full text of a post, send its `url` to [WeChat MP Article Detail](/apis/wechat-mp/v2/article-detail). To look up the account itself, use [WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile).
+- To read the full text of a post, send its `url` to [WeChat MP Article Detail](article-detail.md). To look up the account itself, use [WeChat MP Account Profile](account-profile.md).
 
 ### Pricing
 
@@ -191,9 +191,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat MP Article Detail](/apis/wechat-mp/v2/article-detail): Get a WeChat official account (MP) article from its URL: title, author, account, publish time, cover, full text and HTML content, and album info.
-- [Get WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile): Pass a `gh_username` to get the official account profile: name / avatar / description / verification entity type, etc..
-- [Get WeChat MP Article Ads](/apis/wechat-mp/v2/article-ad): Pass an article URL to get the embedded ad slot info of the article..
+- [WeChat MP Article Detail](article-detail.md): Get a WeChat official account (MP) article from its URL: title, author, account, publish time, cover, full text and HTML content, and album info.
+- [Get WeChat MP Account Profile](account-profile.md): Pass a `gh_username` to get the official account profile: name / avatar / description / verification entity type, etc..
+- [Get WeChat MP Article Ads](article-ad.md): Pass an article URL to get the embedded ad slot info of the article..
 
 ---
 Machine-readable: [`catalog/models/wechat-mp/v2/account-articles.json`](../../../../catalog/models/wechat-mp/v2/account-articles.json) · Store page: https://www.sandbase.ai/model/wechat-mp/v2/account-articles

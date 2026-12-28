@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use any word or phrase as `keyword`. The example uses `人工智能`.
 - For the first page, send `currentPage` as `1` and `offset` as `0`. For the next page, raise `currentPage` and send the `offset` value from the previous response.
 - The first entry in `data[].subBoxes[]` can be a box with no `items`. Skip boxes that have no `items` when you read results.
-- To search other WeChat content, use [WeChat Account Search](/apis/wechat-search/search-account) or [WeChat Article Search](/apis/wechat-search/search-article).
+- To search other WeChat content, use [WeChat Account Search](search-account.md) or [WeChat Article Search](search-article.md).
 
 ### Pricing
 

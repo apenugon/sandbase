@@ -152,8 +152,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `aweme_id` when you have it. Use `share_url` only when the ID is not available.
 - The `aweme_id` is the numeric ID at the end of a video link, for example `7512756548356492544` in `https://www.douyin.com/video/7512756548356492544`.
-- To get an ID from a link, call [Douyin Video ID Extractor](/apis/douyin/web/aweme-id).
-- To look up several videos in one call, use [Douyin High-Quality Video Play URLs](/apis/douyin/web/multi-video-high-quality-play-url).
+- To get an ID from a link, call [Douyin Video ID Extractor](aweme-id.md).
+- To look up several videos in one call, use [Douyin High-Quality Video Play URLs](multi-video-high-quality-play-url.md).
 
 ### Pricing
 
@@ -161,9 +161,9 @@ $0.005 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/video-high-quality-play-url.json`](../../../../catalog/models/douyin/web/video-high-quality-play-url.json) · Store page: https://www.sandbase.ai/model/douyin/web/video-high-quality-play-url

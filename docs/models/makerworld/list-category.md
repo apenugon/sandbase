@@ -191,8 +191,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `nav_key` to `Trending`, `LaserCut`, or a category identifier such as `category_100` (Art) through `category_2000` (Generative 3D Model).
 - Paginate by setting `seed` to 0 on the initial call and passing the returned `next_seed` value into subsequent requests until `has_more` is false.
-- To retrieve full specifications, descriptions, and file details for a listed design, pass `results[].id` to [makerworld/get-model](/apis/makerworld/get-model).
-- If keyword-based filtering is needed rather than curated feed browsing, use [makerworld/search-models](/apis/makerworld/search-models).
+- To retrieve full specifications, descriptions, and file details for a listed design, pass `results[].id` to [makerworld/get-model](get-model.md).
+- If keyword-based filtering is needed rather than curated feed browsing, use [makerworld/search-models](search-models.md).
 - Data comes from MakerWorld and is returned as the source publishes it.
 
 ### Pricing

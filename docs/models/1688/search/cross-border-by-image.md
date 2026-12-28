@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Only `imgUrl` is required. Use `page` and `pageSize` to move through results.
 - `imgUrl` accepts an image URL or an image reference returned by Image Conversion. Convert external images before searching.
-- For a text-based search, use [1688 Cross-border Product Search](/apis/1688/search/cross-border). To search all 1688 products by image, use [1688 Image Search](/apis/1688/search/by-image).
+- For a text-based search, use [1688 Cross-border Product Search](cross-border.md). To search all 1688 products by image, use [1688 Image Search](by-image.md).
 
 ### Pricing
 

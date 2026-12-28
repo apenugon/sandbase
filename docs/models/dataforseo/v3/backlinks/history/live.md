@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass a bare domain such as `nike.com` as `target`.
 - Use `date_from` and `date_to` in `yyyy-mm-dd` format to limit the range. `date_to` is `null` in the result when you do not send it.
 - Each row in `items` is dated with the last day of a month.
-- For current totals, call [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live). For individual links, call [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live).
+- For current totals, call [DataForSEO Backlinks Summary](../summary/live.md). For individual links, call [DataForSEO Backlinks List](../backlinks/live.md).
 
 ### Pricing
 

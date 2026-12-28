@@ -160,9 +160,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square) or from [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md) or from [Douyin Xingtu Creator Profile](author-author-base-info.md).
 - Keywords are object keys, not list items. Read them by iterating over the keys of `keyword_map`.
-- To see what the audience says instead of what the creator posts, call [Douyin Xingtu Comment Keyword Analysis](/apis/douyin/xingtu-v3/data-author-hot-comment-tokens).
+- To see what the audience says instead of what the creator posts, call [Douyin Xingtu Comment Keyword Analysis](data-author-hot-comment-tokens.md).
 
 ### Pricing
 

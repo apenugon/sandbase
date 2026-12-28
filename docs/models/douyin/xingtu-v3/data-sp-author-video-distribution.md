@@ -154,8 +154,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `oAuthorId` is the creator's unique Xingtu ID, a numeric string such as `6870161898013196295`.
 - `platform` accepts `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` or `SHORT_DRAMA`. The default is `SHORT_VIDEO`.
-- To find a creator's ID first, call [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For the creator's audience instead of content mix, call [Douyin Xingtu Audience Distribution](/apis/douyin/xingtu-v3/data-sp-author-audience-distribution).
+- To find a creator's ID first, call [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For the creator's audience instead of content mix, call [Douyin Xingtu Audience Distribution](data-sp-author-audience-distribution.md).
 
 ### Pricing
 

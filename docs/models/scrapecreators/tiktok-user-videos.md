@@ -376,7 +376,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `user_id` instead of `handle` to achieve faster response times when querying a profile.
 - Paginate through subsequent pages by passing the `max_cursor` value returned from the previous response.
 - If an account appears to have posts but returns an empty list, pass a different two-letter country code in `region` (defaults to US).
-- To retrieve individual video engagement metrics or thread discussions, use [scrapecreators/tiktok-video](/apis/scrapecreators/tiktok-video) and [scrapecreators/tiktok-video-comments](/apis/scrapecreators/tiktok-video-comments).
+- To retrieve individual video engagement metrics or thread discussions, use [scrapecreators/tiktok-video](tiktok-video.md) and [scrapecreators/tiktok-video-comments](tiktok-video-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

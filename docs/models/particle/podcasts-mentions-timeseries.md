@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Returned buckets are zero-filled, UTC-aligned, and capped at a maximum of 1,000 buckets per request.
 - Weekly intervals start on Monday and date filter parameters (`published_after`, `published_before`) accept standard date strings.
-- To inspect the individual mention contexts, timestamps, and episode IDs aggregate into these counts, query [particle/podcasts-mentions](/apis/particle/podcasts-mentions).
+- To inspect the individual mention contexts, timestamps, and episode IDs aggregate into these counts, query [particle/podcasts-mentions](podcasts-mentions.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

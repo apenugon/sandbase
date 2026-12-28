@@ -266,9 +266,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `videoId` is a base64-style string that ends in `==`, for example `XNjU1ODM3MjI4NA==`. To find IDs, use [Youku Video Search](/apis/youku/search-video).
+- The `videoId` is a base64-style string that ends in `==`, for example `XNjU1ODM3MjI4NA==`. To find IDs, use [Youku Video Search](search-video.md).
 - The `componentList` holds page components. Each has a `componentId`, such as `h5-detail-info`, and some entries can be empty objects. Look up the component by `componentId` instead of by position.
-- To look up the uploader, use [Youku User Profile](/apis/youku/user-detail) with the uploader ID from `ownerUid`.
+- To look up the uploader, use [Youku User Profile](user-detail.md) with the uploader ID from `ownerUid`.
 
 ### Pricing
 

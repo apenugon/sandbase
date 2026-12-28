@@ -161,8 +161,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The result is returned in `outputs[0].data`. If the ad is not found, the call still succeeds and returns `found: false`.
 - `adId` accepts a numeric Top Ads ID such as `7648493525660270600`, or a Top Ads detail URL.
-- To find ad IDs first, use [TikTok Ad Library Search](/apis/tiktok/ad-library-search) or [TikTok Creative Center Ad Search](/apis/tiktok/ads/search-ads).
-- For another view of the same ad, try [TikTok Ad Detail](/apis/tiktok/ads/ads-detail).
+- To find ad IDs first, use [TikTok Ad Library Search](ad-library-search.md) or [TikTok Creative Center Ad Search](ads/search-ads.md).
+- For another view of the same ad, try [TikTok Ad Detail](ads/ads-detail.md).
 
 ### Pricing
 

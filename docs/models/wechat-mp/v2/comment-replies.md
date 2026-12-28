@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `content_id` from the `comments[].content_id` field of [WeChat MP Article Comments](/apis/wechat-mp/v2/article-comments). If you omit it, the API uses the first comment that has replies.
-- Get `comment_id` from the article detail response at `data.content.comment_id`, for example from [WeChat MP Article Detail (H5, Recommended)](/apis/wechat-mp/v2/article-detail-h5). Passing it skips the article page lookup and speeds up the call.
+- Get `content_id` from the `comments[].content_id` field of [WeChat MP Article Comments](article-comments.md). If you omit it, the API uses the first comment that has replies.
+- Get `comment_id` from the article detail response at `data.content.comment_id`, for example from [WeChat MP Article Detail (H5, Recommended)](article-detail-h5.md). Passing it skips the article page lookup and speeds up the call.
 - To page through replies, start with `offset` at `0`. While `has_more` is `true`, send `next_offset` as the next `offset`.
 - Set `raw` to `false` to get simplified reply objects instead of the full raw ones shown here.
 
@@ -187,9 +187,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
-- [WeChat MP Account Profile](/apis/wechat-mp/v2/account-profile): Retrieves the profile details of an official WeChat account, including name, avatar, signature, and verification entity type using its official account ID.
-- [WeChat MP Article Ads](/apis/wechat-mp/v2/article-ad): Returns embedded ad slot information for a specified WeChat MP article URL.
+- [WeChat MP Account Articles](account-articles.md): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
+- [WeChat MP Account Profile](account-profile.md): Retrieves the profile details of an official WeChat account, including name, avatar, signature, and verification entity type using its official account ID.
+- [WeChat MP Article Ads](article-ad.md): Returns embedded ad slot information for a specified WeChat MP article URL.
 
 ---
 Machine-readable: [`catalog/models/wechat-mp/v2/comment-replies.json`](../../../../catalog/models/wechat-mp/v2/comment-replies.json) · Store page: https://www.sandbase.ai/model/wechat-mp/v2/comment-replies

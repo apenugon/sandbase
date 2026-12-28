@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - All numeric values, such as `shares_traded`, `average_price` and `total_amount`, are strings with commas and `$` signs. Strip them before doing math.
 - The `transaction_date` field combines the date and the transaction type in one string, for example `2026-09-08 Sale`.
 - The `filing_url` path contains the company CIK, for example `1318605`, followed by the filing accession number.
-- For a narrower view of one company, try [SECForm4 Company Insider Trading](/apis/secform4/company-insider-trading). For sales only, use [SECForm4 Insider Sales](/apis/secform4/insider-sales).
+- For a narrower view of one company, try [SECForm4 Company Insider Trading](company-insider-trading.md). For sales only, use [SECForm4 Insider Sales](insider-sales.md).
 
 ### Pricing
 

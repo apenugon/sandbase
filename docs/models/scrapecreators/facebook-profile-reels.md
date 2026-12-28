@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Requests require a valid Facebook profile or page link in the `url` parameter, such as `https://www.facebook.com/zuck`.
 - Pagination is handled by passing the returned `cursor` or `next_page_id` values into subsequent requests.
 - Each request returns a maximum of 10 items in the `reels` list.
-- To fetch standard timeline feed updates instead of short-form video reels, use [scrapecreators/facebook-profile-posts](/apis/scrapecreators/facebook-profile-posts).
+- To fetch standard timeline feed updates instead of short-form video reels, use [scrapecreators/facebook-profile-posts](facebook-profile-posts.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

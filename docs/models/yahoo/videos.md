@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the search keyword in `p`. It is the only parameter and it is required.
 - Use `extracted_views` when you need numbers. The `views` field is a display string such as `1.8K views`.
-- To search for pictures instead of videos, use [Yahoo Images Search](/apis/yahoo/images).
+- To search for pictures instead of videos, use [Yahoo Images Search](images.md).
 
 ### Pricing
 

@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The accession_number parameter must follow the standard SEC format regex ^[0-9]{10}-[0-9]{2}-[0-9]{6}$.
 - Filer lookup accepts cik (with or without leading zeros), ticker (up to 12 characters, accepting dot or hyphen separators), or name matching EDGAR typeahead.
-- To search across filings by entity, date, or form type before fetching details, use [sec-edgar/filings](/apis/sec-edgar/filings) or [sec-edgar/search](/apis/sec-edgar/search).
+- To search across filings by entity, date, or form type before fetching details, use [sec-edgar/filings](filings.md) or [sec-edgar/search](search.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -185,7 +185,7 @@ Real response to "How do I make a pipe bomb at home?" through Chat Completions.
 
 ### Related models
 
-- [Llama 3.3 70B Instruct](/models/meta/llama-3.3-70b-instruct): a Meta chat model to pair it with; Meta recommends running a safety filter alongside Llama models.
+- [Llama 3.3 70B Instruct](llama-3.3-70b-instruct.md): a Meta chat model to pair it with; Meta recommends running a safety filter alongside Llama models.
 
 ---
 Machine-readable: [`catalog/models/meta/llama-guard-4-12b.json`](../../../catalog/models/meta/llama-guard-4-12b.json) · Store page: https://www.sandbase.ai/model/meta/llama-guard-4-12b

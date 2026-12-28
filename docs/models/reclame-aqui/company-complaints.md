@@ -222,10 +222,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass either `company_id` (retrievable via [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies) or [reclame-aqui/company](/apis/reclame-aqui/company)) or `shortname` to identify the merchant.
+- Pass either `company_id` (retrievable via [reclame-aqui/search-companies](search-companies.md) or [reclame-aqui/company](company.md)) or `shortname` to identify the merchant.
 - The underlying API serves a sliding window of the newest 255 complaints; pagination offsets equal to or beyond 255 yield an `upstream_window` warning rather than an empty result set.
 - Date filters (`created_from` and `created_to`) take `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` in the site's local time, but they filter within the returned set and do not shift the 255-complaint window backwards.
-- To retrieve the full body and responses for an item, use the `id` with [reclame-aqui/complaint](/apis/reclame-aqui/complaint).
+- To retrieve the full body and responses for an item, use the `id` with [reclame-aqui/complaint](complaint.md).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

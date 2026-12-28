@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): the floating V4 Pro name, which currently serves these same weights
-- [DeepSeek V4 Flash 0731](/models/deepseek/deepseek-v4-flash-0731): the matching GA release of the smaller V4 Flash
-- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): DeepSeek's newer architecture with image input and lower prices
+- [DeepSeek V4 Pro](deepseek-v4-pro.md): the floating V4 Pro name, which currently serves these same weights
+- [DeepSeek V4 Flash 0731](deepseek-v4-flash-0731.md): the matching GA release of the smaller V4 Flash
+- [DeepSeek V4.1 Flash](deepseek-v4.1-flash.md): DeepSeek's newer architecture with image input and lower prices
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v4-pro-0813.json`](../../../catalog/models/deepseek/deepseek-v4-pro-0813.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4-pro-0813

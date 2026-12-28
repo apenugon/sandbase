@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Coordinates for `origin` and `destination` must use the GCJ-02 coordinate system formatted as `longitude,latitude`; WGS-84 coordinates will result in spatial offsets.
 - Polylines provide shape points separated by semicolons, with each point ordered as longitude followed by latitude.
-- Coordinates can be discovered using [amap/suggest-places](/apis/amap/suggest-places) before requesting walking directions.
-- For other travel modes between the same locations, refer to [amap/route-driving](/apis/amap/route-driving) or [amap/route-cycling](/apis/amap/route-cycling).
+- Coordinates can be discovered using [amap/suggest-places](suggest-places.md) before requesting walking directions.
+- For other travel modes between the same locations, refer to [amap/route-driving](route-driving.md) or [amap/route-cycling](route-cycling.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

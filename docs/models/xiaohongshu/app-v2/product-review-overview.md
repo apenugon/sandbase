@@ -204,9 +204,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `sku_id` is a 24-character hex string, for example `669ddd44e05f3700011067ed`. Find SKUs with [Xiaohongshu (RED) Product Search](/apis/xiaohongshu/app-v2/search-products) or [Xiaohongshu (RED) Product Detail](/apis/xiaohongshu/app-v2/product-detail).
+- `sku_id` is a 24-character hex string, for example `669ddd44e05f3700011067ed`. Find SKUs with [Xiaohongshu (RED) Product Search](search-products.md) or [Xiaohongshu (RED) Product Detail](product-detail.md).
 - `tab` defaults to `2`. The request above did not set it.
-- The `reviews` list in this response is a short sample. Call [Xiaohongshu (RED) Product Reviews](/apis/xiaohongshu/app-v2/product-reviews) to read the reviews themselves.
+- The `reviews` list in this response is a short sample. Call [Xiaohongshu (RED) Product Reviews](product-reviews.md) to read the reviews themselves.
 
 ### Pricing
 
@@ -214,9 +214,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/product-review-overview.json`](../../../../catalog/models/xiaohongshu/app-v2/product-review-overview.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/product-review-overview

@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `q` is the only required parameter. It accepts up to 400 characters and 50 words.
 - To paginate, combine `count` (1 to 50, default 20) with `offset` (0 to 9). `offset` counts pages of `count` results.
 - Each item in `results` has `type` set to `news_result`. The top-level `type` is `news`.
-- For non-news results, call [Brave Web Search](/apis/brave/web). For pictures, call [Brave Image Search](/apis/brave/images).
+- For non-news results, call [Brave Web Search](web.md). For pictures, call [Brave Image Search](images.md).
 
 ### Pricing
 

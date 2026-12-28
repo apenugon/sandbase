@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send either `handle` (with the leading `@`) or `channelId`.
 - For the next page, pass `data.nextCursor` as `cursor` in the same request.
 - Set `requireFields` to `["lengthText"]` only if you need `lengthText` on every stream. This can change which source serves the call and its price.
-- To get more detail on a stream, pass its `id` to [YouTube Video Details](/apis/youtube/video-detail) or [YouTube Video Transcript](/apis/youtube/video-transcript).
+- To get more detail on a stream, pass its `id` to [YouTube Video Details](video-detail.md) or [YouTube Video Transcript](video-transcript.md).
 
 ### Pricing
 

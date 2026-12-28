@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `handle` or `channelId`. Pass `channelId` when you have it, because it skips a handle lookup.
 - Use `requireFields` with values such as `links` or `views` if you need those fields. The response shown here did not include a `links` field, so a request that requires it may be served by a different source.
-- To list the channel's content next, call [YouTube Channel Videos](/apis/youtube/channel-videos) or [YouTube Channel Shorts](/apis/youtube/channel-shorts) with the `channelId`.
-- To find a channel ID from a channel URL, use [YouTube Channel ID Lookup](/apis/youtube/web/channel-id).
+- To list the channel's content next, call [YouTube Channel Videos](channel-videos.md) or [YouTube Channel Shorts](channel-shorts.md) with the `channelId`.
+- To find a channel ID from a channel URL, use [YouTube Channel ID Lookup](web/channel-id.md).
 
 ### Pricing
 

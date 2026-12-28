@@ -178,10 +178,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the input `url` from the `url` field of [LinkedIn Post Comments](/apis/linkedin/post-comments), or copy it with "Copy link to comment" on LinkedIn.
+- Get the input `url` from the `url` field of [LinkedIn Post Comments](post-comments.md), or copy it with "Copy link to comment" on LinkedIn.
 - The URL must carry `commentUrn` and `dashCommentUrn`. A post URL without `dashCommentUrn` is refused as invalid input.
 - A reply's URL returns the thread it belongs to.
-- To see who reacted to a comment, call [LinkedIn Comment Reactions](/apis/linkedin/comment-reactions).
+- To see who reacted to a comment, call [LinkedIn Comment Reactions](comment-reactions.md).
 
 ### Pricing
 

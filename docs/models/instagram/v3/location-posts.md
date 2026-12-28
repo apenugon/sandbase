@@ -208,7 +208,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `page_info.end_cursor` from the response as `after` to get the next page. When `has_next_page` is `false`, `end_cursor` is `null` and there are no more pages.
 - Use `first` to set posts per page (1 to 50, default 12). Set `tab` to `ranked` or `recent` to change the order.
 - `taken_at` was `null` in this response, so do not rely on it for post dates.
-- To read one post in full, call [Instagram Post Info by Shortcode](/apis/instagram/v3/post-info-by-code) with the `shortcode`. Use [Instagram Location Details (V3)](/apis/instagram/v3/location-info) for the place itself.
+- To read one post in full, call [Instagram Post Info by Shortcode](post-info-by-code.md) with the `shortcode`. Use [Instagram Location Details (V3)](location-info.md) for the place itself.
 
 ### Pricing
 
@@ -216,9 +216,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/location-posts.json`](../../../../catalog/models/instagram/v3/location-posts.json) · Store page: https://www.sandbase.ai/model/instagram/v3/location-posts

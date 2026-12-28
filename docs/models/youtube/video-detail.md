@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take the `videoId` from a YouTube watch URL, where it follows `v=`. Video IDs in this response, such as `E9de-cmycx8`, are 11 characters.
 - Pass `lang` as a language tag such as `en-US` to get localized details. Leave it out for the default language.
 - The stream and subtitle links come with an `expiration` value, a Unix timestamp in seconds. Use the links before that time.
-- Use `related.nextToken` to continue the related video list. For comments, call [YouTube Video Comments](/apis/youtube/video-comments).
+- Use `related.nextToken` to continue the related video list. For comments, call [YouTube Video Comments](video-comments.md).
 
 ### Pricing
 

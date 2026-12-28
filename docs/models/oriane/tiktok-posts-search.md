@@ -265,7 +265,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - At least one filter field such as `handle` or `caption` must be supplied; providing multiple search fields requires all conditions to match.
 - Results reflect the vendor's pre-indexed database rather than a live platform feed, and empty search results do not trigger automatic account ingestion.
 - Pagination is controlled using `limit` (between 1 and 100, default 10) and `offset` (default 0).
-- To find creator accounts rather than individual posts, use [Oriane Tiktok Profiles Search](/apis/oriane/tiktok-profiles-search) or look up a specific user via [Oriane Tiktok Profile Lookup](/apis/oriane/tiktok-profile-lookup).
+- To find creator accounts rather than individual posts, use [Oriane Tiktok Profiles Search](tiktok-profiles-search.md) or look up a specific user via [Oriane Tiktok Profile Lookup](tiktok-profile-lookup.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

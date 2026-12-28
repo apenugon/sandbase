@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint requires an empty request body and does not support query parameters or pagination.
 - The `top_packages` array is always capped at 100 items sorted in descending order by storage size.
-- To inspect individual files and artifact hashes for an individual package, query [pypi/files](/apis/pypi/files) or [pypi/project](/apis/pypi/project).
+- To inspect individual files and artifact hashes for an individual package, query [pypi/files](files.md) or [pypi/project](project.md).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

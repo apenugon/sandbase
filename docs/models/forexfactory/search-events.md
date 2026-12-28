@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Matches are performed against indicator names and return series-level metadata rather than individual scheduled releases.
-- Results do not include individual release `event_id` values; use [forexfactory/list-events](/apis/forexfactory/list-events) to find specific dates and release occurrences.
-- The returned `ebase_id` values can be used to pull past data for a specific indicator using [forexfactory/event-history](/apis/forexfactory/event-history).
+- Results do not include individual release `event_id` values; use [forexfactory/list-events](list-events.md) to find specific dates and release occurrences.
+- The returned `ebase_id` values can be used to pull past data for a specific indicator using [forexfactory/event-history](event-history.md).
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

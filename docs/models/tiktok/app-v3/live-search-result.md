@@ -233,7 +233,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the next page, send the `cursor` value from the response as `offset`. Keep `count` at 20 or below.
 - Check `data[].type` before reading an entry, because the `lives` and `anchor` objects do not appear together in the same entry.
 - Avatar `url_list` values can be `null`, so check them before use.
-- To check whether a room is still live, call [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online). For room details, use [TikTok Broadcast Room Information](/apis/tiktok/app-v3/live-room-info).
+- To check whether a room is still live, call [TikTok LIVE Status](check-live-room-online.md). For room details, use [TikTok Broadcast Room Information](live-room-info.md).
 
 ### Pricing
 
@@ -241,9 +241,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/live-search-result.json`](../../../../catalog/models/tiktok/app-v3/live-search-result.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/live-search-result

@@ -178,8 +178,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Most numbers in `live_room_statistics` arrive as strings, such as `"acu": "7054"`. Rates arrive as numbers.
 - `live_aa_statistics` and `live_convert_statistics` came back as empty objects for this creator. `live_ecom_statistics` values were `"0"`, so this creator had no e-commerce live data.
-- Use [Douyin Xingtu Live Watch Distribution](/apis/douyin/xingtu-v3/aggregator-author-live-watch-distribution) to see who watches this creator's lives, and [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info) for profile details.
-- Find an `oAuthorId` with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Use [Douyin Xingtu Live Watch Distribution](aggregator-author-live-watch-distribution.md) to see who watches this creator's lives, and [Douyin Xingtu Creator Profile](author-author-base-info.md) for profile details.
+- Find an `oAuthorId` with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 
 ### Pricing
 

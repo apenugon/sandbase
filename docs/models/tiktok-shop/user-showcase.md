@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the handle without the `@`, for example `mrtiktokreviews`.
 - To get the next page, pass `data.nextCursor` from the response as `cursor` in the next request, with the same `handle`.
-- Pass `productId` to [TikTok Shop Product](/apis/tiktok-shop/product) for product details, or to [TikTok Shop Product Reviews](/apis/tiktok-shop/product-reviews) for its reviews.
-- Pass `sellerId` to [TikTok Shop Store Products](/apis/tiktok-shop/shop-products) to see the other products from that seller.
+- Pass `productId` to [TikTok Shop Product](product.md) for product details, or to [TikTok Shop Product Reviews](product-reviews.md) for its reviews.
+- Pass `sellerId` to [TikTok Shop Store Products](shop-products.md) to see the other products from that seller.
 
 ### Pricing
 

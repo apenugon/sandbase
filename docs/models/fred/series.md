@@ -171,9 +171,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use `realtime_start` and `realtime_end` in `YYYY-MM-DD` format to set the real-time period. Both default to today's date.
-- This call returns metadata only. To get the data points, call [FRED Get Series Observations](/apis/fred/series-observations).
-- To find a `series_id` when you do not have one, call [FRED Search Series](/apis/fred/series-search).
-- To see which release a series belongs to, call [FRED Get Series Release](/apis/fred/series-release).
+- This call returns metadata only. To get the data points, call [FRED Get Series Observations](series-observations.md).
+- To find a `series_id` when you do not have one, call [FRED Search Series](series-search.md).
+- To see which release a series belongs to, call [FRED Get Series Release](series-release.md).
 
 ### Pricing
 

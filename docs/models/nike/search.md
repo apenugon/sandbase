@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - First-page requests accept a query string or a path formatted as ^/w(?:/[A-Za-z0-9-]+)*$, with count options restricted to 24, 50, or 100 (defaults to 24).
 - To retrieve subsequent pages, pass next_cursor into cursor while omitting query, path, and count parameters.
-- To retrieve complete details for a single item discovered via style_color, query the [nike/product](/apis/nike/product) API.
+- To retrieve complete details for a single item discovered via style_color, query the [nike/product](product.md) API.
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

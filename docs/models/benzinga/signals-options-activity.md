@@ -102,7 +102,7 @@ This endpoint returns unusual or aggressive options trade signals, including con
 
 - Monitor institutional positioning and aggressive directional bets ahead of corporate earnings announcements.
 - Screen for unusually high put or call volume across specific equity tickers or market ETFs.
-- Correlate large options sweeps with breaking developments retrieved via [benzinga/news-search](/apis/benzinga/news-search).
+- Correlate large options sweeps with breaking developments retrieved via [benzinga/news-search](news-search.md).
 - Poll incremental updates on options flow using the updated timestamp parameter to feed real-time trading dashboards.
 
 ### Request

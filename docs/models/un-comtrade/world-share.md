@@ -175,9 +175,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Reporter codes must be UN M49 numeric values (such as 156 for China or 842 for USA); you can look up valid identifiers using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
+- Reporter codes must be UN M49 numeric values (such as 156 for China or 842 for USA); you can look up valid identifiers using [un-comtrade/reference-codes](reference-codes.md).
 - The period parameter accepts individual years (YYYY), year-month combinations (YYYYMM), comma-separated strings of periods, or the literal string 'recent'.
-- To access detailed bilateral commodity flows and monetary trade values rather than global share ratios, query [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- To access detailed bilateral commodity flows and monetary trade values rather than global share ratios, query [un-comtrade/trade-data](trade-data.md).
 - Data comes from UN Comtrade and is returned as the source publishes it.
 
 ### Pricing

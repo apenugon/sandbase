@@ -242,8 +242,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `pcursor` to request further results. Leave it out for the first request.
-- The `user_id` is a numeric string, such as `3795214411`. To find a user's ID, try [Kuaishou User ID Lookup](/apis/kuaishou/web/get-user-id).
-- For a user's full video list instead of popular posts, use [Kuaishou User Video List (V2)](/apis/kuaishou/app/user-post-v2).
+- The `user_id` is a numeric string, such as `3795214411`. To find a user's ID, try [Kuaishou User ID Lookup](../web/get-user-id.md).
+- For a user's full video list instead of popular posts, use [Kuaishou User Video List (V2)](user-post-v2.md).
 - Many fields, such as `bottomEntryInfo` and `feedSwitches`, hold display and tracking settings and are not needed for most uses.
 
 ### Pricing
@@ -252,9 +252,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou App Share Link](/apis/kuaishou/app/generate-share-link): Generates a shareable URL for Kuaishou application content using a specified object identifier.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou App Share Link](generate-share-link.md): Generates a shareable URL for Kuaishou application content using a specified object identifier.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/user-hot-post.json`](../../../../catalog/models/kuaishou/app/user-hot-post.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/user-hot-post

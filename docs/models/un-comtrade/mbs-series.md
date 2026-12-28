@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Country codes must be formatted as one or more comma-separated UN M49 integer codes; valid codes can be checked using [un-comtrade/reference-codes](/apis/un-comtrade/reference-codes).
-- For detailed trade data broken down by individual Harmonized System commodity codes rather than total headline sums, use [un-comtrade/trade-data](/apis/un-comtrade/trade-data).
+- Country codes must be formatted as one or more comma-separated UN M49 integer codes; valid codes can be checked using [un-comtrade/reference-codes](reference-codes.md).
+- For detailed trade data broken down by individual Harmonized System commodity codes rather than total headline sums, use [un-comtrade/trade-data](trade-data.md).
 - Filter parameters such as `period`, `period_type`, `series_type`, and `year` are optional and will return all available historical intervals if left null.
 - Data comes from UN Comtrade and is returned as the source publishes it.
 

@@ -172,9 +172,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `source_id` is required. Get valid IDs from [FRED Get Sources](/apis/fred/sources), or check one source with [FRED Get Source](/apis/fred/source).
+- `source_id` is required. Get valid IDs from [FRED Get Sources](sources.md), or check one source with [FRED Get Source](source.md).
 - Page through results with `limit` (1 to 1000) and `offset`. Compare `count` to the number of rows already fetched.
-- Pass a `releases[].id` value to [FRED Get Release](/apis/fred/release) to see more about a single release.
+- Pass a `releases[].id` value to [FRED Get Release](release.md) to see more about a single release.
 - `realtime_start` and `realtime_end` take `YYYY-MM-DD` dates and both default to today.
 
 ### Pricing

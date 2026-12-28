@@ -151,8 +151,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The response holds IDs only. Pass each `node.id` to [IMDb Base Info](/apis/imdb/title-base-query) to get the title name and basic details.
-- For story text on a returned title, call [IMDb Plot Summary](/apis/imdb/title-plot-query) with its ID.
+- The response holds IDs only. Pass each `node.id` to [IMDb Base Info](title-base-query.md) to get the title name and basic details.
+- For story text on a returned title, call [IMDb Plot Summary](title-plot-query.md) with its ID.
 - Get the `id` input from the IMDb title page URL. It starts with `tt` followed by digits.
 - `languageCountry` accepts `en_US`, `fr_CA`, `fr_FR`, `de_DE`, `hi_IN`, `it_IT`, `pt_BR`, `es_ES`, `es_US`, or `es_MX`. The default is `en_US`.
 

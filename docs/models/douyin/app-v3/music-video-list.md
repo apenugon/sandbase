@@ -234,7 +234,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the `music_id` as a string. The example uses `7348905216869174025`.
 - For paging, send `cursor` as `0` for the first page. For the next page, send the cursor value returned in the previous response.
 - Keep the default `count`. The parameter description warns that changing it can cause bugs.
-- To get details about the track itself, call [Douyin Music Details](/apis/douyin/app-v3/music-detail). For one video from the list, use [Douyin Single Video Details](/apis/douyin/app-v3/one-video) with its `aweme_id`.
+- To get details about the track itself, call [Douyin Music Details](music-detail.md). For one video from the list, use [Douyin Single Video Details](one-video.md) with its `aweme_id`.
 
 ### Pricing
 
@@ -242,9 +242,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/music-video-list.json`](../../../../catalog/models/douyin/app-v3/music-video-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/music-video-list

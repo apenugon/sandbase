@@ -97,7 +97,7 @@ This API returns participating public procurement agencies—such as cities, cou
 ### Use cases
 
 - Compile a directory of local government agencies actively procuring through a state purchasing network.
-- Map agency organization IDs to filter or match bids found via [BidNet Search Solicitations](/apis/bidnet/search-solicitations).
+- Map agency organization IDs to filter or match bids found via [BidNet Search Solicitations](search-solicitations.md).
 - Populate vendor dashboards with agency names, profile links, and logo images.
 - Audit which municipal entities and regional districts participate in a specific state buying portal.
 
@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `state_slug` parameter accepts hyphenated alphanumeric strings matching state portal prefixes (e.g., `colorado`, `mitn`, `new-york`); unmapped slugs return a `not_found` response.
 - This endpoint returns only the first 48 agency tiles; if `page_count` is greater than 1, the response provides partial coverage of the purchasing group.
-- Agency identifiers from this endpoint can be used to track specific buyers using [BidNet Search Solicitations](/apis/bidnet/search-solicitations).
+- Agency identifiers from this endpoint can be used to track specific buyers using [BidNet Search Solicitations](search-solicitations.md).
 - Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing

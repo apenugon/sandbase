@@ -93,7 +93,7 @@ Same call via the path form: `POST /v1/api/upspring/ads-detail` with the body ab
 
 ## Details
 
-The Upspring Ads Detail API returns comprehensive information for a single advertisement, including scored creative dimensions, hooks, promotional offers, and destination landing page metadata. It requires an ad identifier obtained from endpoints like [upspring/ads-search](/apis/upspring/ads-search). Optional parameters allow callers to include deep-dive data like timed scene descriptions, media transcripts, and asset URLs.
+The Upspring Ads Detail API returns comprehensive information for a single advertisement, including scored creative dimensions, hooks, promotional offers, and destination landing page metadata. It requires an ad identifier obtained from endpoints like [upspring/ads-search](ads-search.md). Optional parameters allow callers to include deep-dive data like timed scene descriptions, media transcripts, and asset URLs.
 
 ### Use cases
 
@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The required `id` parameter is typically retrieved from [upspring/ads-search](/apis/upspring/ads-search) or [upspring/ads-similar](/apis/upspring/ads-similar).
+- The required `id` parameter is typically retrieved from [upspring/ads-search](ads-search.md) or [upspring/ads-similar](ads-similar.md).
 - Pass values such as `scenes`, `transcript`, `media`, or `full` in the `include` parameter to append rich content breakdowns to the response.
 - The `product` object returns null when the ad's landing page does not resolve to an identified e-commerce product page.
 - Data comes from Upspring and is returned as the source publishes it.

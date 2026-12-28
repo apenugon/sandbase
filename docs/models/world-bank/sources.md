@@ -160,7 +160,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The optional `source_id` parameter must be a numeric string matching `^[0-9]{1,5}$` (for example, `"2"` for World Development Indicators).
-- Source IDs retrieved from this endpoint are required to filter queries in [world-bank/indicators](/apis/world-bank/indicators) and [world-bank/source-data](/apis/world-bank/source-data).
+- Source IDs retrieved from this endpoint are required to filter queries in [world-bank/indicators](indicators.md) and [world-bank/source-data](source-data.md).
 - Catalog listings include pagination metadata with `page`, `pages`, `per_page`, and `total`.
 - Data comes from World Bank and is returned as the source publishes it.
 

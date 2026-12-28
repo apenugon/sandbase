@@ -210,7 +210,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `query` for openFDA field searches (e.g., `brand_name:Lipitor`) or `record_id` for exact product NDC lookups, but do not supply both in the same request.
 - Pagination is controlled using the `skip` and `limit` integer parameters, with `next_skip` indicating the offset for the subsequent batch.
-- Drug listings in the NDC Directory do not represent FDA approval; you can cross-reference approved medications using [fda/records-orange-book](/apis/fda/records-orange-book) or review structured product information via [fda/records-drug-labels](/apis/fda/records-drug-labels).
+- Drug listings in the NDC Directory do not represent FDA approval; you can cross-reference approved medications using [fda/records-orange-book](records-orange-book.md) or review structured product information via [fda/records-drug-labels](records-drug-labels.md).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

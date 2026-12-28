@@ -240,7 +240,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide either company_domain (without scheme or www) or facebook_url (full URL starting with https://) to identify the advertiser.
 - Pagination is handled page-by-page by passing the returned continuation_token into subsequent requests until is_result_complete is true.
 - Filter by geographic location using country_code with a single ISO code or ALL; multi-country lists are not supported in this endpoint.
-- For keyword-based discovery across multiple advertisers instead of target page lookup, use [adyntel/meta-ads-library-search](/apis/adyntel/meta-ads-library-search).
+- For keyword-based discovery across multiple advertisers instead of target page lookup, use [adyntel/meta-ads-library-search](meta-ads-library-search.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

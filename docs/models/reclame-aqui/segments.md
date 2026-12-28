@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the optional `main_segment` parameter matching `^[a-z0-9-]{1,120}$` to filter the tree to a single top-level category.
 - Passing an invalid or nonexistent `main_segment` shortname returns a not_found response.
-- The returned shortname values serve as required category parameters for [reclame-aqui/segment-ranking](/apis/reclame-aqui/segment-ranking).
+- The returned shortname values serve as required category parameters for [reclame-aqui/segment-ranking](segment-ranking.md).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

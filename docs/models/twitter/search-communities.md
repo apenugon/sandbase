@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - For the next page, repeat the same `query` and add `cursor` set to the `data.nextCursor` value from the previous response.
-- Use the `id` or `url` of a result with [X (Twitter) Twitter Community](/apis/twitter/community) or [X (Twitter) Twitter Community Tweets](/apis/twitter/community-tweets).
+- Use the `id` or `url` of a result with [X (Twitter) Twitter Community](community.md) or [X (Twitter) Twitter Community Tweets](community-tweets.md).
 - Results are not sorted by `memberCount`, so sort them yourself if you need the largest communities first.
 
 ### Pricing

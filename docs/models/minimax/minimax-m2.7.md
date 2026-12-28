@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [MiniMax M3.1 Flash](/models/minimax/minimax-m3.1-flash): the model MiniMax routes M2.7 plan traffic to; adds images, video and 1M context
-- [MiniMax M2.5](/models/minimax/minimax-m2.5): the earlier M2 release that M2.7 replaced
-- [MiniMax M3](/models/minimax/minimax-m3): MiniMax's first multimodal M-series model with a 1M-token window
+- [MiniMax M3.1 Flash](minimax-m3.1-flash.md): the model MiniMax routes M2.7 plan traffic to; adds images, video and 1M context
+- [MiniMax M2.5](minimax-m2.5.md): the earlier M2 release that M2.7 replaced
+- [MiniMax M3](minimax-m3.md): MiniMax's first multimodal M-series model with a 1M-token window
 
 ---
 Machine-readable: [`catalog/models/minimax/minimax-m2.7.json`](../../../catalog/models/minimax/minimax-m2.7.json) · Store page: https://www.sandbase.ai/model/minimax/minimax-m2.7

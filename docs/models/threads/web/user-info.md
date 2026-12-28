@@ -167,8 +167,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take the `username` from the profile link. In `https://www.threads.net/@lilbieber`, the value is `lilbieber`.
 - Many fields, such as `friendship_status` and `gating`, can return `null`.
-- To look up a user by numeric ID instead, use [Threads User Info by ID](/apis/threads/web/user-info-by-id).
-- To read the account's content, call [Threads User Posts](/apis/threads/web/user-posts).
+- To look up a user by numeric ID instead, use [Threads User Info by ID](user-info-by-id.md).
+- To read the account's content, call [Threads User Posts](user-posts.md).
 
 ### Pricing
 
@@ -176,9 +176,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get post detail](/apis/threads/web/post-detail): Get Threads post detail.
-- [Get post detail V2(supports URL)](/apis/threads/web/post-detail-v2): Get Threads post detail (supports short code and full URL).
-- [Search profiles](/apis/threads/web/search-profiles): Search Threads user profiles.
+- [Get post detail](post-detail.md): Get Threads post detail.
+- [Get post detail V2(supports URL)](post-detail-v2.md): Get Threads post detail (supports short code and full URL).
+- [Search profiles](search-profiles.md): Search Threads user profiles.
 
 ---
 Machine-readable: [`catalog/models/threads/web/user-info.json`](../../../../catalog/models/threads/web/user-info.json) · Store page: https://www.sandbase.ai/model/threads/web/user-info

@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` from the post or reel address in Instagram, for example `https://www.instagram.com/reel/DWzrfE2kaY8/`.
 - The request takes only `url`. There is no pagination parameter, so each call returns a single page of likers.
-- Use [Instagram Post Details](/apis/instagram/post-detail) to get details about the post itself, and [Instagram Post Comment List](/apis/instagram/post-comments) to read its comments.
+- Use [Instagram Post Details](post-detail.md) to get details about the post itself, and [Instagram Post Comment List](post-comments.md) to read its comments.
 
 ### Pricing
 

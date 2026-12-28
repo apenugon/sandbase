@@ -236,7 +236,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `mix_id` is a string of digits, for example `7384792941870450726`.
 - Send `cursor` as `0` for the first page. For the next page, pass the cursor value from the previous response.
 - Leave `count` at its default value. The parameter description warns that changing it causes bugs.
-- To look at the mix itself, call [Douyin Video Mix Detail](/apis/douyin/app-v3/video-mix-detail). To get numbers for a single post, pass its `aweme_id` to [Douyin Video Statistics](/apis/douyin/app-v3/video-statistics).
+- To look at the mix itself, call [Douyin Video Mix Detail](video-mix-detail.md). To get numbers for a single post, pass its `aweme_id` to [Douyin Video Statistics](video-statistics.md).
 
 ### Pricing
 
@@ -244,9 +244,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/video-mix-post-list.json`](../../../../catalog/models/douyin/app-v3/video-mix-post-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/video-mix-post-list

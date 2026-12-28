@@ -274,8 +274,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `product_id` for an app is the `id` value in its Google Play URL, for example `com.duolingo`.
 - Set `store` to `books`, `audiobooks`, `movies` or `tv` for other catalogs. `season_id` works only with `store=tv`.
-- Review `date` and `iso_date` values use ISO 8601 format, such as `2026-09-16T12:36:24Z`. The sample here is a short list. For more reviews, use [Google Play Reviews](/apis/google-play/reviews).
-- To find product IDs by keyword, use [Google Play App Search](/apis/google-play/apps).
+- Review `date` and `iso_date` values use ISO 8601 format, such as `2026-09-16T12:36:24Z`. The sample here is a short list. For more reviews, use [Google Play Reviews](reviews.md).
+- To find product IDs by keyword, use [Google Play App Search](apps.md).
 
 ### Pricing
 

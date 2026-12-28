@@ -175,9 +175,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square) or from [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md) or from [Douyin Xingtu Creator Profile](author-author-base-info.md).
 - Counts in `daily[].fans_cnt` and `delta[].fans_cnt` are strings. Convert them to numbers before you do math.
-- For the age, gender and region makeup of followers, call [Douyin Xingtu Follower Distribution](/apis/douyin/xingtu-v3/data-sp-author-fans-distribution).
+- For the age, gender and region makeup of followers, call [Douyin Xingtu Follower Distribution](data-sp-author-fans-distribution.md).
 
 ### Pricing
 

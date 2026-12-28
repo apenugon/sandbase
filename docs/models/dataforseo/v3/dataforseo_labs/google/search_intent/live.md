@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send up to 100 keywords in one request. Each keyword gets one row in `tasks[].result[].items[]`.
 - Set `language_code` to a language code such as `en`.
 - Check `tasks[].status_code` for each task, as well as the top-level `status_code`.
-- Pair this with [DataForSEO AI Keyword Search Volume](/apis/dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live) to add volume data to your keywords.
+- Pair this with [DataForSEO AI Keyword Search Volume](../../../ai_optimization/ai_keyword_data/keywords_search_volume/live.md) to add volume data to your keywords.
 
 ### Pricing
 

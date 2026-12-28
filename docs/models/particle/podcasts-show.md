@@ -212,7 +212,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The id parameter accepts a Particle ID, an Apple collection ID, or a valid slug; manually constructed slugs will return a 404 error if not verified via search or lookup.
 - The include parameter accepts a comma-separated list of sections (related, recommended_guests, recommended_sponsors) to expand the response with additional entity arrays.
 - Use topic_limit to control the number of aggregated topics returned, or set it to 0 to omit topics entirely.
-- To retrieve the feed of individual episodes for the resolved show, query [particle/podcasts-show-episodes](/apis/particle/podcasts-show-episodes) using the returned slug.
+- To retrieve the feed of individual episodes for the resolved show, query [particle/podcasts-show-episodes](podcasts-show-episodes.md) using the returned slug.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

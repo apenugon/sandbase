@@ -184,9 +184,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- This endpoint performs an alphabetical index lookup rather than a substring or full-text query; for keyword queries, use [Companies House Search](/apis/companies-house/search).
+- This endpoint performs an alphabetical index lookup rather than a substring or full-text query; for keyword queries, use [Companies House Search](search.md).
 - Pagination uses opaque tokens via search_before and search_after, rather than integer page numbers.
-- For detailed company profiles or filings, look up the extracted company_number using [Companies House Company](/apis/companies-house/company).
+- For detailed company profiles or filings, look up the extracted company_number using [Companies House Company](company.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

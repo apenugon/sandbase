@@ -92,12 +92,12 @@ Same call via the path form: `POST /v1/api/coingecko/coins-market-chart-range` w
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). default `"bitcoin"` |
+| `id` | string | yes | Coin ID. *refers to [`/coins/list`](coins-list.md). default `"bitcoin"` |
 | `to` | string | yes | Ending date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. default `"2025-12-31"` |
 | `from` | string | yes | Starting date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. default `"2025-12-22"` |
 | `interval` | string |  | Data interval, leave empty for auto granularity. one of: `1m`, `5m`, `hourly`, `daily` |
 | `precision` | string |  | Decimal place for currency price value. one of: `full`, `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` … |
-| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). default `"usd"` |
+| `vs_currency` | string | yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). default `"usd"` |
 
 ## Details
 
@@ -126,9 +126,9 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `from` | string | Yes | Starting date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. |
-| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list). |
+| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](coins-list.md). |
 | `to` | string | Yes | Ending date in ISO date string (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`) or UNIX timestamp. Use ISO date string for best compatibility. |
-| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies). |
+| `vs_currency` | string | Yes | Target currency of market data. *refers to [`/simple/supported_vs_currencies`](simple-supported-vs-currencies.md). |
 | `interval` | string | No | Data interval, leave empty for auto granularity. |
 | `precision` | string | No | Decimal place for currency price value. |
 
@@ -170,10 +170,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid values for `id` from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list). Get valid `vs_currency` values from [CoinGecko Supported Currencies List](/apis/coingecko/simple-supported-vs-currencies).
+- Get valid values for `id` from [CoinGecko Coins List (ID Map)](coins-list.md). Get valid `vs_currency` values from [CoinGecko Supported Currencies List](simple-supported-vs-currencies.md).
 - `from` and `to` accept `YYYY-MM-DD`, `YYYY-MM-DDTHH:MM` or a UNIX timestamp in seconds. The sample request used `1735516800` and `1735603200`.
 - Set `interval` to `1m`, `5m`, `hourly` or `daily`, or leave it empty for automatic granularity. Use `precision` to set the decimal places of price values.
-- For OHLC candles instead of line points, call [CoinGecko Coin OHLC Chart by ID](/apis/coingecko/coins-ohlc).
+- For OHLC candles instead of line points, call [CoinGecko Coin OHLC Chart by ID](coins-ohlc.md).
 
 ### Pricing
 

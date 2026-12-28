@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `item_id` from a Douyin video URL with [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id) or [Douyin Video ID Extractor](/apis/douyin/web/aweme-id).
-- Get the video `duration` from [Douyin Single Video Details (V1)](/apis/douyin/web/one-video).
+- Get the `item_id` from a Douyin video URL with [Douyin Batch Video ID Extraction](all-aweme-id.md) or [Douyin Video ID Extractor](aweme-id.md).
+- Get the video `duration` from [Douyin Single Video Details (V1)](one-video.md).
 - The response `end_time` can differ from the `end_time` you send, so read it to see the window that was returned.
 - `danmaku_list` can be `null` even when `total` is above `0`, so check both fields.
 
@@ -174,9 +174,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/one-video-danmaku.json`](../../../../catalog/models/douyin/web/one-video-danmaku.json) · Store page: https://www.sandbase.ai/model/douyin/web/one-video-danmaku

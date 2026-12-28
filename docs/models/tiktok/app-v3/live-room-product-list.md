@@ -247,7 +247,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `offset` to page. The default is `0`, and it grows by 15 for each page, matching the default `page_size` of 15.
 - `region` defaults to `US`. Other regions, for example `VN`, may return no data.
 - The example response has an empty `products` list and `total` of `0`. The rest of `data` holds display settings, and many of those keys are `null`.
-- Check that a room is live first with [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online). Get room details with [TikTok Broadcast Room Information](/apis/tiktok/app-v3/live-room-info).
+- Check that a room is live first with [TikTok LIVE Status](check-live-room-online.md). Get room details with [TikTok Broadcast Room Information](live-room-info.md).
 
 ### Pricing
 
@@ -255,9 +255,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/live-room-product-list.json`](../../../../catalog/models/tiktok/app-v3/live-room-product-list.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/live-room-product-list

@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `data.nextCursor` as `cursor` in the next request to get more reels.
 - `likes`, `comments` and `shares` can come back as `null`. Add them to `requireFields` if you need them, which may change the price.
-- Use the page's full Facebook URL. If you only have a page name, try [Facebook Page Search](/apis/facebook/search-pages) to find it.
-- For regular posts instead of reels, call [Facebook Get Profile Posts](/apis/facebook/profile-posts).
+- Use the page's full Facebook URL. If you only have a page name, try [Facebook Page Search](search-pages.md) to find it.
+- For regular posts instead of reels, call [Facebook Get Profile Posts](profile-posts.md).
 
 ### Pricing
 

@@ -238,7 +238,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is configured via `page` (1-based) and `per_page` (accepts values between 1 and 100).
 - Filter by specific entity kinds using the `type` parameter, or leave it omitted to search across all entity categories.
-- Retrieve full metadata for specific results by passing `results[].id` to [discogs/release](/apis/discogs/release) or [discogs/master](/apis/discogs/master).
+- Retrieve full metadata for specific results by passing `results[].id` to [discogs/release](release.md) or [discogs/master](master.md).
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

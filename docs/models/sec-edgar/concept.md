@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Companies can be identified using `cik` (with or without leading zeros), `ticker`, or company `name`.
 - The `taxonomy` parameter defaults to standard taxonomies like `us-gaap` if not specified.
 - Use the `limit`, `form`, and `unit` parameters to restrict the volume and scope of returned facts.
-- To access full company fact sets or broader filings, use [sec-edgar/facts-list](/apis/sec-edgar/facts-list) or [sec-edgar/filings](/apis/sec-edgar/filings).
+- To access full company fact sets or broader filings, use [sec-edgar/facts-list](facts-list.md) or [sec-edgar/filings](filings.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

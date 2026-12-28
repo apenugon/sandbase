@@ -238,7 +238,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find the `place_id` with [Yelp Business Search](/apis/yelp/search).
+- Find the `place_id` with [Yelp Business Search](search.md).
 - Page through reviews with `start` (offset) and `num` (1 through 49). `reviews[].position` shows the order within the result.
 - `pagination` came back empty in this response, so track the offset yourself and compare it to `search_information.total_results`.
 - `q` and `not_recommended` are not supported and return an error.

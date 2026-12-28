@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The registration_number parameter must match the 12-character regex pattern ^[Gg][0-9]{11}$.
 - If the registration lists 'No Filing History', the events array returns empty.
 - Invalid or nonexistent registration numbers result in a not_found response.
-- To view base registration details and check if events exist before querying this endpoint, use [sunbiz/fictitious-name](/apis/sunbiz/fictitious-name).
+- To view base registration details and check if events exist before querying this endpoint, use [sunbiz/fictitious-name](fictitious-name.md).
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

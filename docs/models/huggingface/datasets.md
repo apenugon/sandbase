@@ -221,7 +221,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination relies on the opaque `next_cursor` string returned in the response, which should be passed into the `cursor` request parameter.
 - Sorting is always descending based on the selected `sort` key, defaulting to `downloads`.
-- Detailed repository file lists or metadata can be explored further using [huggingface/dataset](/apis/huggingface/dataset), and model equivalents are available via [huggingface/models](/apis/huggingface/models).
+- Detailed repository file lists or metadata can be explored further using [huggingface/dataset](dataset.md), and model equivalents are available via [huggingface/models](models.md).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

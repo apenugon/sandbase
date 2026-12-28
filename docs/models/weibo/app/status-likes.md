@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the `id` of a post as `status_id`. The example value is `5016922058656962`.
 - The first item in `items` is the `like_attitude` summary row. User rows with type `like` follow it.
 - Several fields in the response, such as `config`, `loadedInfo` and `pageData`, come back as empty JSON strings in this sample.
-- To get the post itself, call [Weibo Post Detail (App)](/apis/weibo/app/status-detail). For its comments, call [Weibo Post Comments (App)](/apis/weibo/app/status-comments).
+- To get the post itself, call [Weibo Post Detail (App)](status-detail.md). For its comments, call [Weibo Post Comments (App)](status-comments.md).
 
 ### Pricing
 
@@ -174,9 +174,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/status-likes.json`](../../../../catalog/models/weibo/app/status-likes.json) · Store page: https://www.sandbase.ai/model/weibo/app/status-likes

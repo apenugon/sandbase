@@ -253,7 +253,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `cursor` to `0` and leave `search_id` empty on the first request.
 - For the next page, send `business_config.next_page.cursor` as `cursor` and `business_config.next_page.search_id` as `search_id`. Keep the same `keyword`.
 - Stop paging when `business_config.has_more` is not `1`.
-- For a different result mix, try [Douyin Image Search](/apis/douyin/search/image-search) or [Douyin General Search](/apis/douyin/search/general-search-v1).
+- For a different result mix, try [Douyin Image Search](image-search.md) or [Douyin General Search](general-search-v1.md).
 
 ### Pricing
 
@@ -261,9 +261,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/image-search-v3.json`](../../../../catalog/models/douyin/search/image-search-v3.json) · Store page: https://www.sandbase.ai/model/douyin/search/image-search-v3

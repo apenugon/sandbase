@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the `url` from a 1688 product page, in the form `https://detail.1688.com/offer/<item_id>.html`.
 - `created_at` and the promotion `start_time` values are Unix timestamps in milliseconds.
 - `sku_price_range`, `sale_count` and `discount_price` can be empty, so read tiered prices from `tiered_price_info`.
-- To get the product's description images, call [1688 Product Description Images](/apis/1688/item/description-images). For more on the seller, call [1688 Shop Info](/apis/1688/shop/info).
+- To get the product's description images, call [1688 Product Description Images](description-images.md). For more on the seller, call [1688 Shop Info](../shop/info.md).
 
 ### Pricing
 

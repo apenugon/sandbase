@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Requests must provide either a single `url` or both `company` and `job_id`; providing both input styles or neither will fail.
-- Job identifiers can be discovered across an organization using [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs) or [smartrecruiters/search-jobs](/apis/smartrecruiters/search-jobs).
+- Job identifiers can be discovered across an organization using [smartrecruiters/list-company-jobs](list-company-jobs.md) or [smartrecruiters/search-jobs](search-jobs.md).
 - Supported `url` patterns include standard job postings, publication links (`/ni/` or `/oneclick-ui/`), and SmartRecruiters API URLs.
 - Fields such as `salary`, `reference`, and detailed address properties will return `null` if the employer did not provide them.
 - Data comes from SmartRecruiters and is returned as the source publishes it.

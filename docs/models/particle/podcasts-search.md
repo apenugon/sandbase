@@ -219,8 +219,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination is handled using the opaque `cursor` parameter returned in the response, along with `has_more` indicating if additional pages exist.
-- This endpoint matches show-level metadata only; use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) to search spoken episode transcripts.
-- To resolve platform-specific identifiers like Apple, Spotify, or YouTube IDs directly into show records, use [particle/podcasts-lookup](/apis/particle/podcasts-lookup).
+- This endpoint matches show-level metadata only; use [particle/podcasts-episodes-search](podcasts-episodes-search.md) to search spoken episode transcripts.
+- To resolve platform-specific identifiers like Apple, Spotify, or YouTube IDs directly into show records, use [particle/podcasts-lookup](podcasts-lookup.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

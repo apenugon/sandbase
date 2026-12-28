@@ -322,9 +322,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Lookup can be performed using `firm_id`, `frn`, or `url`; firms can be located beforehand via [search-firms](/apis/fca-register/search-firms).
+- Lookup can be performed using `firm_id`, `frn`, or `url`; firms can be located beforehand via [search-firms](search-firms.md).
 - The `max_individuals` parameter restricts the number of individual profiles returned in `individuals.current` (default 50, maximum 500), but `current_count` and `historic_count` always reflect actual totals.
-- Individual profile records listed under `individuals.current` can be inspected in detail using [get-individual](/apis/fca-register/get-individual) with the `individual_id`.
+- Individual profile records listed under `individuals.current` can be inspected in detail using [get-individual](get-individual.md) with the `individual_id`.
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

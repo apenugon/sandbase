@@ -148,8 +148,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The endpoint takes no parameters and returns the keyword list in a single response, with no pagination.
 - `server_time` is a Unix timestamp in seconds, returned as a string with decimals.
-- To see posts for a keyword, pass its `query` to [Lemon8 Search](/apis/lemon8/app/search).
-- To browse more of the app's discovery content, call [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab).
+- To see posts for a keyword, pass its `query` to [Lemon8 Search](search.md).
+- To browse more of the app's discovery content, call [Lemon8 Discover Page Content](discover-tab.md).
 
 ### Pricing
 
@@ -157,9 +157,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
-- [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab): Returns the main content featured on the Lemon8 discover tab.
-- [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
+- [Lemon8 Discover Page Banners](discover-banners.md): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
+- [Lemon8 Discover Page Content](discover-tab.md): Returns the main content featured on the Lemon8 discover tab.
+- [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/hot-search-keywords.json`](../../../../catalog/models/lemon8/app/hot-search-keywords.json) · Store page: https://www.sandbase.ai/model/lemon8/app/hot-search-keywords

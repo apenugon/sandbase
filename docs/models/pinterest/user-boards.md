@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `handle` from the profile URL. For https://www.pinterest.com/pinterest/ the value is `pinterest`.
 - Pass the returned `cursor` to request more boards, if your plan of use supports paging with it. The response carries it when more results may exist.
 - Set `trim` to `true` for a smaller response, as used in the example.
-- To list the pins on a board, call [Pinterest Board Pins](/apis/pinterest/board) next.
+- To list the pins on a board, call [Pinterest Board Pins](board.md) next.
 
 ### Pricing
 

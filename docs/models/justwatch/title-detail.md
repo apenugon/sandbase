@@ -240,8 +240,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Titles can be queried by `title_id` matching `^(tm|ts|tss)[0-9]{1,12}$` or via a direct JustWatch path using the `url` parameter.
 - The `offers` array only contains purchasing and streaming options for the single country specified in the `country` parameter (defaults to the country encoded in the URL or US).
-- To retrieve availability across multiple regions, use [justwatch/title-offers](/apis/justwatch/title-offers).
-- For series content, individual episode details are not returned here; use season IDs from the `seasons` array with [justwatch/season-episodes](/apis/justwatch/season-episodes).
+- To retrieve availability across multiple regions, use [justwatch/title-offers](title-offers.md).
+- For series content, individual episode details are not returned here; use season IDs from the `seasons` array with [justwatch/season-episodes](season-episodes.md).
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

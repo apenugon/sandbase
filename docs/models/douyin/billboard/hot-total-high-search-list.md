@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - All parameters are optional. The response shows `page_num` as `1` and `page_size` as `10` when you send an empty body.
 - Raise `page_num` and compare against `total_count` to read every page.
 - Set `date_window` to `1` for hourly data or `2` for daily data. The example response contains daily `YYYYMMDD` dates.
-- For other Douyin search rankings, see [Douyin Hot Total Search List](/apis/douyin/billboard/hot-total-search-list) and [Douyin Rising Hot Search List](/apis/douyin/billboard/hot-rise-list).
+- For other Douyin search rankings, see [Douyin Hot Total Search List](hot-total-search-list.md) and [Douyin Rising Hot Search List](hot-rise-list.md).
 
 ### Pricing
 
@@ -187,9 +187,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-total-high-search-list.json`](../../../../catalog/models/douyin/billboard/hot-total-high-search-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-total-high-search-list

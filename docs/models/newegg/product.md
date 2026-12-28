@@ -199,7 +199,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Accepts multiple item number formats, including standard numbers (N82E16814932771 or 14-932-771), open-box variants (14-932-771R), combos (9UC14-932-771), and marketplace IDs (9SIB0GJKJ60641).
-- Valid item numbers can be discovered through [newegg/search](/apis/newegg/search) or filtered for discounted hardware using [newegg/open-box](/apis/newegg/open-box).
+- Valid item numbers can be discovered through [newegg/search](search.md) or filtered for discounted hardware using [newegg/open-box](open-box.md).
 - Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing

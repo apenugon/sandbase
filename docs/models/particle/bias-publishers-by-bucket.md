@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `result` parameter must be one of the defined bias buckets: NOT_POLITICAL, EXTREME_LEFT, LEFT, LEANS_LEFT, CENTER, LEANS_RIGHT, RIGHT, or EXTREME_RIGHT.
 - Pagination is controlled using the opaque `cursor` parameter returned in the response, along with an optional `limit` parameter to set page size.
 - Results can be ordered using the `sort` parameter by absolute show count (`count`) or catalogue proportion (`share`).
-- To analyze the political distribution across a specific publisher's entire catalogue instead of by bucket, use [particle/bias-publisher](/apis/particle/bias-publisher) or inspect their individual shows via [particle/bias-publisher-shows](/apis/particle/bias-publisher-shows).
+- To analyze the political distribution across a specific publisher's entire catalogue instead of by bucket, use [particle/bias-publisher](bias-publisher.md) or inspect their individual shows via [particle/bias-publisher-shows](bias-publisher-shows.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

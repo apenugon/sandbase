@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `rootCommentId` from the first-level comment list in [WeChat Channels Video Comments](/apis/wechat-channels/v2/video-comments) or [WeChat Channels Video Comments](/apis/wechat-channels/video-comment).
+- Get `rootCommentId` from the first-level comment list in [WeChat Channels Video Comments](v2/video-comments.md) or [WeChat Channels Video Comments](video-comment.md).
 - For the first reply page, you can pass the first-level comment's `last_buffer` when it is present. For later pages, pass the `last_buffer` from the previous response.
 - Send `last_buffer` in an `application/x-www-form-urlencoded` form body on this POST endpoint.
 - `comment_id` values are long numeric strings. Keep them as strings.

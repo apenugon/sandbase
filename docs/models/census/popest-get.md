@@ -226,7 +226,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - FIPS parameters such as state, county, place, cousub, concit, and sumlev can be passed as integers or strings and are automatically zero-padded to their standard lengths.
 - If the provided codes map to more than one summary level, the API returns an invalid input error requiring the 'sumlev' parameter to disambiguate the request.
-- To search or discover multiple geographies at once rather than fetching a single entity, use [census/popest-list](/apis/census/popest-list).
+- To search or discover multiple geographies at once rather than fetching a single entity, use [census/popest-list](popest-list.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

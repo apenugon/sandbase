@@ -202,9 +202,9 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Opus 4.7](/models/anthropic/claude-opus-4.7): the successor with a new tokenizer, `xhigh` effort and higher-resolution vision
-- [Claude Opus 4.5](/models/anthropic/claude-opus-4.5): the predecessor with a 200K window and manual extended thinking
-- [Claude Sonnet 4.6](/models/anthropic/claude-sonnet-4.6): the Sonnet of the same generation at $3 / $15
+- [Claude Opus 4.7](claude-opus-4.7.md): the successor with a new tokenizer, `xhigh` effort and higher-resolution vision
+- [Claude Opus 4.5](claude-opus-4.5.md): the predecessor with a 200K window and manual extended thinking
+- [Claude Sonnet 4.6](claude-sonnet-4.6.md): the Sonnet of the same generation at $3 / $15
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-opus-4.6.json`](../../../catalog/models/anthropic/claude-opus-4.6.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-opus-4.6

@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send a single `keyword` string. The API has no pagination parameter in its schema.
-- Use `audio_id` as the input when you look up content that uses a track, for example with [Instagram Music Posts (V2)](/apis/instagram/v2/music-posts).
+- Use `audio_id` as the input when you look up content that uses a track, for example with [Instagram Music Posts (V2)](music-posts.md).
 - Media URLs in the response are full links. Download or cache the files you need.
 
 ### Pricing
@@ -173,9 +173,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram General Search (V2)](/apis/instagram/v2/general-search): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
-- [Instagram Hashtag Posts (V2)](/apis/instagram/v2/hashtag-posts): Returns posts associated with a specific hashtag.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram General Search (V2)](general-search.md): Returns Instagram search results matching a specified keyword, including media items, user profiles, and engagement statistics.
+- [Instagram Hashtag Posts (V2)](hashtag-posts.md): Returns posts associated with a specific hashtag.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/search-music.json`](../../../../catalog/models/instagram/v2/search-music.json) · Store page: https://www.sandbase.ai/model/instagram/v2/search-music

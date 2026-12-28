@@ -403,7 +403,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To get the next page, send `offset` and `page_token` from `data.load_more_params` with the same `search_word`. Stop when `data.has_more` is `false`.
 - `region` defaults to `US`. The schema lists `US`, `GB`, `SG`, `MY`, `PH`, `TH`, `VN` and `ID`.
-- Pass a `product_id` from this response to [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail) for full product data.
+- Pass a `product_id` from this response to [TikTok Shop Product Details](product-detail.md) for full product data.
 
 ### Pricing
 
@@ -411,9 +411,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail): Retrieves full product details and page component information from TikTok Shop by product ID.
-- [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2): Returns basic product details from TikTok Shop for a specified item.
-- [TikTok Shop Product Detail (V3)](/apis/tiktok/shop-web/product-detail-v3): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
+- [TikTok Shop Product Details](product-detail.md): Retrieves full product details and page component information from TikTok Shop by product ID.
+- [TikTok Shop Product Details (V2)](product-detail-v2.md): Returns basic product details from TikTok Shop for a specified item.
+- [TikTok Shop Product Detail (V3)](product-detail-v3.md): Returns comprehensive TikTok Shop product data including shop information, videos, and recommendations for a given product ID across supported regions.
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/search-products-list.json`](../../../../catalog/models/tiktok/shop-web/search-products-list.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/search-products-list

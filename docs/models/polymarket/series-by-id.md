@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `id` is required. `include_chat` is an optional boolean.
 - Series and event `id` values are strings in the response, for example `"1"` and `"16407"`.
-- To get full details for an event in the list, call [Polymarket Get event by slug](/apis/polymarket/events-slug) with its `slug`.
-- To browse series and find ids, call [Polymarket List series](/apis/polymarket/series).
+- To get full details for an event in the list, call [Polymarket Get event by slug](events-slug.md) with its `slug`.
+- To browse series and find ids, call [Polymarket List series](series.md).
 
 ### Pricing
 

@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the `cursor` value from a response as the `cursor` parameter to get the next page.
 - Set `trim` to `true` to get a smaller response.
 - The `url` must be a full board address, for example `https://www.pinterest.com/pinterest/official-news/`.
-- To get more detail on one pin, use [Pinterest Pin Details](/apis/pinterest/pin). To list the boards of a user, use [Pinterest User Boards](/apis/pinterest/user-boards).
+- To get more detail on one pin, use [Pinterest Pin Details](pin.md). To list the boards of a user, use [Pinterest User Boards](user-boards.md).
 
 ### Pricing
 

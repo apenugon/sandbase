@@ -196,8 +196,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination uses 1-based indexing via `page`, and `page_size` accepts values up to a hard cap of 24 rows per page.
-- Lookup identifiers such as `activity_id`, `tender_status_id`, and `tender_type_id` map to standard dictionary values available through [etimad/list-lookups](/apis/etimad/list-lookups).
-- To search standard competitive bidding opportunities rather than pre-qualifications, use [etimad/search-tenders](/apis/etimad/search-tenders).
+- Lookup identifiers such as `activity_id`, `tender_status_id`, and `tender_type_id` map to standard dictionary values available through [etimad/list-lookups](list-lookups.md).
+- To search standard competitive bidding opportunities rather than pre-qualifications, use [etimad/search-tenders](search-tenders.md).
 - Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing

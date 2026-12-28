@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'url' parameter must strictly match the canonical pattern '^https://www\.alibaba\.com/product-detail/[A-Za-z0-9-]+_[0-9]{1,20}\.html$' without URL parameters or trailing hash fragments.
 - Reported delivery and response metrics are self-reported platform summaries rather than independent external audits.
-- To retrieve core item data or catalog attributes for the same listing, use [alibaba/b2b-product](/apis/alibaba/b2b-product) or [alibaba/b2b-specifications](/apis/alibaba/b2b-specifications).
+- To retrieve core item data or catalog attributes for the same listing, use [alibaba/b2b-product](b2b-product.md) or [alibaba/b2b-specifications](b2b-specifications.md).
 - Data comes from Alibaba and is returned as the source publishes it.
 
 ### Pricing

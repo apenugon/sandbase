@@ -216,7 +216,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can identify the model by passing either a 32-character hexadecimal `uid` or a full `url` matching `https://sketchfab.com/3d-models/{name}-{uid}`.
 - Direct file download URLs are never returned because downloading archives requires an authenticated OAuth session on Sketchfab.
-- To find model identifiers from search queries or category filters, use [sketchfab/search-models](/apis/sketchfab/search-models).
+- To find model identifiers from search queries or category filters, use [sketchfab/search-models](search-models.md).
 - Data comes from Sketchfab and is returned as the source publishes it.
 
 ### Pricing

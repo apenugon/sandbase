@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The date parameter must match the YYYY-MM-DD format; if omitted, the endpoint defaults to the latest published business day.
 - Daily files generally appear around 22:00 US Eastern on business days and are not generated on weekends or US federal holidays.
-- Filing removals and corrections do not appear in daily indices; diff against the weekly full index or fetch filing rows via [sec-edgar/daily-index-list](/apis/sec-edgar/daily-index-list) and [sec-edgar/daily-index-get](/apis/sec-edgar/daily-index-get).
+- Filing removals and corrections do not appear in daily indices; diff against the weekly full index or fetch filing rows via [sec-edgar/daily-index-list](daily-index-list.md) and [sec-edgar/daily-index-get](daily-index-get.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `numResults` between 1 and 100 to control how many results come back. The default is 10.
 - Set `contents.text`, `contents.summary` or `contents.highlights` to `true` to get page content in each result. Without it, results hold only the basic fields.
 - Use `includeDomains` or `excludeDomains` with `startPublishedDate` and `endPublishedDate` (ISO 8601) to narrow results.
-- To read the full content of known URLs, call [Exa Contents](/apis/exa/contents). To get a direct answer with sources, call [Exa Question Answering](/apis/exa/answer).
+- To read the full content of known URLs, call [Exa Contents](contents.md). To get a direct answer with sources, call [Exa Question Answering](answer.md).
 
 ### Pricing
 

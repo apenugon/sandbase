@@ -195,10 +195,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `user_id` from a blogger search such as [Xiaohongshu (RED) PGY Blogger Search](/apis/xiaohongshu/pgy/blogger-list).
+- Get `user_id` from a blogger search such as [Xiaohongshu (RED) PGY Blogger Search](blogger-list.md).
 - Page with `page_number` (starts at 1) and `page_size` (1 to 8). Compare `data.total` with the number of items you have fetched to know when to stop.
 - `note_type` accepts `0`, `1` or `2`, and `order_type` accepts `1`, `2` or `3`. The defaults are `0` and `1`.
-- For the blogger's full note list, see [Xiaohongshu (RED) PGY Blogger Notes](/apis/xiaohongshu/pgy/blogger-notes).
+- For the blogger's full note list, see [Xiaohongshu (RED) PGY Blogger Notes](blogger-notes.md).
 
 ### Pricing
 

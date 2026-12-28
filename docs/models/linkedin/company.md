@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The result is `found: true` when the page exists. `foundedOn` can be an empty object, and `fundingData`, `pageVerified` and `specialities` can be `null` or empty, so check them before use.
 - Use `requireFields` with values such as `foundedOn`, `fundingData` or `similarOrganizations` when you need those fields in the result. This can change the price of the call.
 - The `id` field is a string, for example `2135371`. The `universalName` value matches the last part of the company URL.
-- To see the people who work at a company, call [LinkedIn Company Employees](/apis/linkedin/company-employees). For its posts, call [LinkedIn Company Posts](/apis/linkedin/company-posts).
+- To see the people who work at a company, call [LinkedIn Company Employees](company-employees.md). For its posts, call [LinkedIn Company Posts](company-posts.md).
 
 ### Pricing
 

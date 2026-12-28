@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `month` as `yyyy-MM`. The response lists available months in `ds_list` as `yyyyMM` numbers, and `period` shows the end date of the period returned.
 - Each page holds up to 48 items. Raise `page` from 1 and compare against `total_num` to know when to stop.
 - Match `list[].category_level1` to `categories[].value` to get the category label.
-- To look up creators by name, use [Tencent Huxuan Video Account Creator Search](/apis/tencent-huxuan/finder-publisher-search).
+- To look up creators by name, use [Tencent Huxuan Video Account Creator Search](finder-publisher-search.md).
 
 ### Pricing
 

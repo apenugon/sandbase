@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Exactly one of `artist_id`, `slug`, or `url` must be supplied in the request.
 - `events_limit` sets the number of upcoming performances returned in `upcoming_events` (defaults to 20).
-- Artist IDs and slugs can be located using [resident-advisor/search](/apis/resident-advisor/search), and individual event details can be queried via [resident-advisor/event](/apis/resident-advisor/event).
+- Artist IDs and slugs can be located using [resident-advisor/search](search.md), and individual event details can be queried via [resident-advisor/event](event.md).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

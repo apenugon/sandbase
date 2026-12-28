@@ -218,7 +218,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `cik` parameter accepts numeric strings with or without leading zeros (for example, "320193" or "0000320193").
 - Set `filings_page` to 0 to populate the `filings` object with up to 1,000 recent submissions, or supply an integer n ≥ 1 to retrieve the n-th older partition file.
-- To look up CIK numbers across all tracked entities, use [sec-edgar/companies-list](/apis/sec-edgar/companies-list), or query specific document contents using [sec-edgar/filing](/apis/sec-edgar/filing).
+- To look up CIK numbers across all tracked entities, use [sec-edgar/companies-list](companies-list.md), or query specific document contents using [sec-edgar/filing](filing.md).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the ad URL from the LinkedIn Ad Library. It has the form `https://www.linkedin.com/ad-library/detail/<id>`.
 - Empty strings in `data` mean the value is not available for that ad.
-- To find ads before looking up one, use [LinkedIn Ad Search](/apis/linkedin/ads-search) or [LinkedIn Ads Library](/apis/linkedin/ads).
-- To learn more about the advertiser, call [LinkedIn Company](/apis/linkedin/company).
+- To find ads before looking up one, use [LinkedIn Ad Search](ads-search.md) or [LinkedIn Ads Library](ads.md).
+- To learn more about the advertiser, call [LinkedIn Company](company.md).
 
 ### Pricing
 

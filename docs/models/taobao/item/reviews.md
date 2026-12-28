@@ -188,8 +188,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the `page` parameter to move through results. Check `hasNextPage` in each response before you ask for the next page.
 - `orderType` accepts `feedbackdate` (default) or `general`.
-- Get the `itemId` from the product search or product detail APIs, such as [Taobao Product Search](/apis/taobao/search/items) or [Taobao Product Details](/apis/taobao/item/detail).
-- For buyer questions about the same product, call [Taobao Product Questions](/apis/taobao/item/questions).
+- Get the `itemId` from the product search or product detail APIs, such as [Taobao Product Search](../search/items.md) or [Taobao Product Details](detail.md).
+- For buyer questions about the same product, call [Taobao Product Questions](questions.md).
 
 ### Pricing
 

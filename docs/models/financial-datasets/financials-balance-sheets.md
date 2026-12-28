@@ -198,7 +198,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide one of `ticker`, `cik` or `isin`. Use `exchange` set to `LSE` for London listings.
 - `limit` is the total number of records across all pages. Each page holds up to 10 records, and `next_page_url` links to the next page. Pass the `cursor` value from it to continue, and do not change it.
 - Some fields, such as `goodwill_and_intangible_assets` and `tax_liabilities`, can be `null`.
-- For the other statements, call [Financial Datasets Get Income Statements](/apis/financial-datasets/financials-income-statements) or [Financial Datasets Get Cash Flow Statements](/apis/financial-datasets/financials-cash-flow-statements). To get all three together, use [Financial Datasets Get Financial Statements](/apis/financial-datasets/financials).
+- For the other statements, call [Financial Datasets Get Income Statements](financials-income-statements.md) or [Financial Datasets Get Cash Flow Statements](financials-cash-flow-statements.md). To get all three together, use [Financial Datasets Get Financial Statements](financials.md).
 
 ### Pricing
 

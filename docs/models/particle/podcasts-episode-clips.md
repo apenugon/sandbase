@@ -188,9 +188,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass an episode ID or slug in the `id` field, which can be retrieved from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search); show slugs will not work.
+- Pass an episode ID or slug in the `id` field, which can be retrieved from [particle/podcasts-episodes-search](podcasts-episodes-search.md); show slugs will not work.
 - Supports cursor-based pagination using the opaque `cursor` parameter alongside the optional `limit` argument.
-- To read the full text transcript of a specific clip, query [particle/podcasts-clip-transcript](/apis/particle/podcasts-clip-transcript) with the clip ID.
+- To read the full text transcript of a specific clip, query particle/podcasts-clip-transcript with the clip ID.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

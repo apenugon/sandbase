@@ -188,7 +188,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Poll `GET /v1/run/{id}` until `status` is `completed`, then read the result from `outputs[0].data`.
 - Set `limit` between 1 and 10000 to cap the number of pages crawled.
 - Set `scrapeOptions.formats` to choose the output formats: `markdown`, `html`, `rawHtml`, `links` or `screenshot`.
-- To scrape one known page, use [Firecrawl Page Scraper](/apis/firecrawl/scrape). To list a site's URLs without content, use [Firecrawl URL Discovery](/apis/firecrawl/map).
+- To scrape one known page, use [Firecrawl Page Scraper](scrape.md). To list a site's URLs without content, use [Firecrawl URL Discovery](map.md).
 
 ### Pricing
 

@@ -149,8 +149,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `{}` as the body. The API has no request parameters.
 - Each word has its own `attached_info` string, and there is also one at the top level. Treat these as opaque tracking values.
-- To search a returned word, pass its `query` to [Zhihu Article Search](/apis/zhihu/web/article-search-v3).
-- For more query ideas, see [Zhihu Search Suggestions](/apis/zhihu/web/search-suggest) or [Zhihu Hot List](/apis/zhihu/web/hot-list).
+- To search a returned word, pass its `query` to [Zhihu Article Search](article-search-v3.md).
+- For more query ideas, see [Zhihu Search Suggestions](search-suggest.md) or [Zhihu Hot List](hot-list.md).
 
 ### Pricing
 
@@ -158,9 +158,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu AI Search Stream](/apis/zhihu/web/ai-search-stream): Returns streaming AI search results from Zhihu based on a query prompt.
-- [Zhihu Answer Details](/apis/zhihu/web/answer-detail): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu AI Search Stream](ai-search-stream.md): Returns streaming AI search results from Zhihu based on a query prompt.
+- [Zhihu Answer Details](answer-detail.md): Retrieves detailed information for a specific Zhihu answer using its numeric ID, including answer text, timestamps, and share links.
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/preset-search.json`](../../../../catalog/models/zhihu/web/preset-search.json) · Store page: https://www.sandbase.ai/model/zhihu/web/preset-search

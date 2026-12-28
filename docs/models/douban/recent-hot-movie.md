@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `page` in the request body to move through the list. It starts at `1` and defaults to `1`.
 - Use `total` and the number of `items` on each page to decide when to stop paging.
 - `recommend_tags` and `tags` list the other collections (`热门`, `最新`, `豆瓣高分`) and their type filters. This API only accepts `page`, so the request cannot select them.
-- Pass `items[].id` to [Douban Subject Details](/apis/douban/subject-detail) for full movie data. For TV, call [Douban Recent Hot Tv](/apis/douban/recent-hot-tv).
+- Pass `items[].id` to [Douban Subject Details](subject-detail.md) for full movie data. For TV, call [Douban Recent Hot Tv](recent-hot-tv.md).
 
 ### Pricing
 

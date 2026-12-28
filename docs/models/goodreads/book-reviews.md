@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts a Goodreads numeric ID, slugged ID (`5907.The_Hobbit`), full book URL, or an ISBN-10/ISBN-13 in the `book` field.
 - To paginate, pass the returned `next_cursor` into `cursor` while keeping the original `book`, `sort`, and filter values unchanged.
 - Sort order defaults to Goodreads community ranking via `default`, but can also be set to `newest` or `oldest`.
-- Use [goodreads/book](/apis/goodreads/book) to retrieve core metadata, genres, and aggregate ratings for the target title.
+- Use [goodreads/book](book.md) to retrieve core metadata, genres, and aggregate ratings for the target title.
 - Data comes from Goodreads and is returned as the source publishes it.
 
 ### Pricing

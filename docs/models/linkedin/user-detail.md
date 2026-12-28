@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Take `username` from the part of the profile URL after `linkedin.com/in/`. The response echoes it in `linkedin_id` and `id`.
 - `linkedin_num_id` holds the numeric profile ID. Post IDs in `posts[].id` and `activity[].id` are long numeric strings.
 - `similar_profiles[].url` gives the profile URL of related people. Use the last part of the URL as `username` in a new call.
-- For a longer list of posts, call [LinkedIn Profile Posts (full)](/apis/linkedin/profile-posts-full) or [LinkedIn Profile Posts (basic)](/apis/linkedin/profile-posts-thin).
+- For a longer list of posts, call [LinkedIn Profile Posts (full)](profile-posts-full.md) or [LinkedIn Profile Posts (basic)](profile-posts-thin.md).
 
 ### Pricing
 

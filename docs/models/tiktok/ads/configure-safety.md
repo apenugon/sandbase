@@ -134,7 +134,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON body `{}`. The API has no request parameters.
 - All five search switches are `0` in the sample response. The response does not state what `0` or `1` means, so compare values over time rather than assuming a meaning.
-- To search ads after checking the switches, call [TikTok Creative Center Ad Search](/apis/tiktok/ads/search-ads).
+- To search ads after checking the switches, call [TikTok Creative Center Ad Search](search-ads.md).
 
 ### Pricing
 
@@ -142,9 +142,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Ad Interactive Analysis](/apis/tiktok/ads/ad-interactive-analysis): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
-- [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
-- [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile): Returns ad performance percentile rankings within the industry for a specific ad material.
+- [TikTok Ad Interactive Analysis](ad-interactive-analysis.md): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
+- [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
+- [TikTok Ad Material Percentile Rankings](ad-percentile.md): Returns ad performance percentile rankings within the industry for a specific ad material.
 
 ---
 Machine-readable: [`catalog/models/tiktok/ads/configure-safety.json`](../../../../catalog/models/tiktok/ads/configure-safety.json) · Store page: https://www.sandbase.ai/model/tiktok/ads/configure-safety

@@ -147,7 +147,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Provide either `handle` or `user_id`; passing `user_id` results in faster query execution.
 - Paginate through results by taking the `next_max_id` value from the response and passing it into the next request's `next_max_id` parameter.
 - Set `trim` to `true` to receive a condensed post payload with omitted secondary attributes.
-- For fetching details on a single specific status update, use [scrapecreators/truthsocial-post](/apis/scrapecreators/truthsocial-post).
+- For fetching details on a single specific status update, use scrapecreators/truthsocial-post.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

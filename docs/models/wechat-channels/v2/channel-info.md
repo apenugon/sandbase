@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The top-level `channel_id` was `null` in this response. Read the Channel ID from the `sections` row whose `title` is `Channels ID`, or from the matching key in `info`.
 - The `info` object uses the panel labels as keys, so most keys are in Chinese and one is in English. Accounts with fewer verification details may return fewer keys.
-- If you only have a Channel ID, call [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username) first to get the `v2_…@finder` username.
-- To list the account's videos next, use [WeChat Channels User Videos](/apis/wechat-channels/v2/user-videos).
+- If you only have a Channel ID, call [WeChat Channels ID to Username](channel-id-to-username.md) first to get the `v2_…@finder` username.
+- To list the account's videos next, use [WeChat Channels User Videos](user-videos.md).
 
 ### Pricing
 
@@ -182,9 +182,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
-- [WeChat Channels User Videos](/apis/wechat-channels/v2/user-videos): Get the videos on a WeChat Channels account's homepage with descriptions, publish time, like, comment, share and favorite counts, and media download info, with…
-- [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail): Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode key for download.
+- [WeChat Channels ID to Username](channel-id-to-username.md): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
+- [WeChat Channels User Videos](user-videos.md): Get the videos on a WeChat Channels account's homepage with descriptions, publish time, like, comment, share and favorite counts, and media download info, with…
+- [WeChat Channels Video Detail](video-detail.md): Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode key for download.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/channel-info.json`](../../../../catalog/models/wechat-channels/v2/channel-info.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/channel-info

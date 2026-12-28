@@ -215,7 +215,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'number' parameter accepts standard patent numbers (e.g., 11234567, RE48123, D912345), pre-grant publication numbers (with or without slashes), or internal GUIDs (e.g., US-11234567-B2).
 - Setting 'include_full_text' to true populates 'claims_html' and 'description_html', which substantially increases payload size.
-- To find relevant patent numbers before calling this endpoint, use [uspto/patent-search](/apis/uspto/patent-search), or check subsequent ownership changes via [uspto/assignments](/apis/uspto/assignments).
+- To find relevant patent numbers before calling this endpoint, use [uspto/patent-search](patent-search.md), or check subsequent ownership changes via [uspto/assignments](assignments.md).
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

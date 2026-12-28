@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Most numbers come back as strings, so convert them to numbers in your code.
 - Industry codes in `key` are numeric IDs such as `1933`. The response does not include industry names.
-- Find a creator's `oAuthorId` with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For more creator order detail, call [Douyin Xingtu Creator Order Experience](/apis/douyin/xingtu-v3/aggregator-author-order-experience).
+- Find a creator's `oAuthorId` with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For more creator order detail, call [Douyin Xingtu Creator Order Experience](aggregator-author-order-experience.md).
 
 ### Pricing
 

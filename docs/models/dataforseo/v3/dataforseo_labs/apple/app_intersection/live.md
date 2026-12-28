@@ -280,7 +280,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `app_ids` as an object with numeric string keys, such as `{"1": "6448311069", "2": "6473753684"}`. The values are App Store app IDs.
 - Use `limit` to set how many keyword rows come back. Compare `items_count` with `total_count` to see how many rows remain.
 - In this response, the `keyword_info` fields such as `monthly_searches`, `cpc` and `competition` are `null`, so do not rely on them for volume data.
-- To find app IDs, try [DataForSEO App Store App Listings Search](/apis/dataforseo/v3/app_data/apple/app_listings/search/live).
+- To find app IDs, try [DataForSEO App Store App Listings Search](../../../app_data/apple/app_listings/search/live.md).
 
 ### Pricing
 

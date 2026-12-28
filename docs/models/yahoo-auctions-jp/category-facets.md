@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - When category_id is 0 (the root level), parent is null and children[].count returns 0 because top-level child counts are not precomputed.
 - Amounts in price_ranges are denominated in Japanese Yen (JPY).
-- Use discovered category IDs with [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search) to retrieve matching item listings.
+- Use discovered category IDs with [yahoo-auctions-jp/search](search.md) to retrieve matching item listings.
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

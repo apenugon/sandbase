@@ -179,9 +179,9 @@ Prompt caching works through `cache_control` blocks on `/v1/messages`: the first
 
 ### Related models
 
-- [Claude Sonnet 5.5](/models/anthropic/claude-sonnet-5.5): the Sonnet tier of the same family, at half the price per token.
-- [Claude Haiku 5.5](/models/anthropic/claude-haiku-5.5): the smallest and cheapest Claude 5 tier, for high-volume steps.
-- [Claude Opus 5](/models/anthropic/claude-opus-5): the previous Opus release.
+- [Claude Sonnet 5.5](claude-sonnet-5.5.md): the Sonnet tier of the same family, at half the price per token.
+- [Claude Haiku 5.5](claude-haiku-5.5.md): the smallest and cheapest Claude 5 tier, for high-volume steps.
+- [Claude Opus 5](claude-opus-5.md): the previous Opus release.
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-opus-5.5.json`](../../../catalog/models/anthropic/claude-opus-5.5.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-opus-5.5

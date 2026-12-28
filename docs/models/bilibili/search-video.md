@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `page` to move through results. The response `data.next` gives the next page number, and `data.page` shows the current one.
 - Valid `order` values are `general` (default), `click`, `pubdate`, `dm` and `stow`.
 - Ad results can appear in `data.result[]`. They have a filled `biz_data` object, and some have an empty `arcurl`, `pic`, or zero `like` and `favorites`.
-- Use the `bvid` with [Bilibili Video Details](/apis/bilibili/web/one-video) or [Bilibili Video Comments](/apis/bilibili/video-comment). Use `mid` with [Bilibili User Profile](/apis/bilibili/user-detail).
+- Use the `bvid` with [Bilibili Video Details](web/one-video.md) or [Bilibili Video Comments](video-comment.md). Use `mid` with [Bilibili User Profile](user-detail.md).
 
 ### Pricing
 

@@ -246,7 +246,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use candidate_id or principal_committees[].committee_id to query financial data in [fec/filings](/apis/fec/filings) or [fec/committee-totals](/apis/fec/committee-totals).
+- Use candidate_id or principal_committees[].committee_id to query financial data in [fec/filings](filings.md) or [fec/committee-totals](committee-totals.md).
 - Pagination is controlled using the page parameter alongside next_page, with per_page capped between 1 and 100.
 - Party codes must follow the three-letter uppercase FEC format (e.g., DEM, REP, LIB), and state codes must use two-letter postal abbreviations.
 - Data comes from FEC and is returned as the source publishes it.

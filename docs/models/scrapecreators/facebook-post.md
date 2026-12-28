@@ -235,7 +235,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request requires a valid public Facebook URL passed in the `url` field.
 - The `cache_max_age` parameter accepts duration strings (such as `1d`) to serve cached results when available.
-- Only a sample of top comments is returned in the response; use [scrapecreators/facebook-post-comments](/apis/scrapecreators/facebook-post-comments) to paginate through the full list of comments.
+- Only a sample of top comments is returned in the response; use [scrapecreators/facebook-post-comments](facebook-post-comments.md) to paginate through the full list of comments.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

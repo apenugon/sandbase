@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination is cursor-based; pass the returned continuation_token into subsequent requests until has_more evaluates to false.
 - The dateOption parameter only accepts predefined strings: current-month, current-year, last-30-days, or last-year.
 - The country parameter requires a single ISO country code.
-- To search ads belonging to a specific organization rather than keywords, use [adyntel/linkedin-company-ads](/apis/adyntel/linkedin-company-ads).
+- To search ads belonging to a specific organization rather than keywords, use [adyntel/linkedin-company-ads](linkedin-company-ads.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

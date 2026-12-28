@@ -147,8 +147,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `omit_empty` and `status` are optional. `status` accepts `active`, `closed` or `all`. The example response was requested with only `id`.
 - The response is a plain JSON array. It has no pagination fields in this example.
-- Call [Polymarket Get tag by id](/apis/polymarket/tags-by-id) with a `relatedTagID` value to get the name of that tag.
-- [Polymarket Get tags related to a tag id](/apis/polymarket/tags-related-tags-tags) is a separate API that returns the related tags themselves.
+- Call [Polymarket Get tag by id](tags-by-id.md) with a `relatedTagID` value to get the name of that tag.
+- [Polymarket Get tags related to a tag id](tags-related-tags-tags.md) is a separate API that returns the related tags themselves.
 
 ### Pricing
 

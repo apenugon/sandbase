@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - By default, `match: "basic"` searches for the entire phrase or any individual word; wrap the search string in quotes or set `match: "phrase"` to restrict results to the exact phrase sequence.
 - Pagination is controlled using the `from` and `size` parameters; pass the returned `next_from` value into `from` to retrieve the next page.
-- Obtain the `hits[].serial_number` from the results to look up complete prosecution milestones with [uspto/trademark-status](/apis/uspto/trademark-status) or record ownership transfers with [uspto/assignments](/apis/uspto/assignments).
+- Obtain the `hits[].serial_number` from the results to look up complete prosecution milestones with [uspto/trademark-status](trademark-status.md) or record ownership transfers with [uspto/assignments](assignments.md).
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

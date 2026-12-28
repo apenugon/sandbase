@@ -171,7 +171,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The optional `limit` parameter controls how many top-ranking buckets are returned in each facet, ordered descending by record count.
 - All bucket lists sort entries from highest record volume to lowest.
-- To search and retrieve individual trademark records identified within these offices, use [wipo/search-trademarks](/apis/wipo/search-trademarks).
+- To search and retrieve individual trademark records identified within these offices, use [wipo/search-trademarks](search-trademarks.md).
 - Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing

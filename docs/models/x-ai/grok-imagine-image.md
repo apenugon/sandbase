@@ -98,7 +98,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Grok Imagine Image is xAI's previous image model, at $0.02 per image. It generates images from a prompt, or edits and combines up to 5 input images. For better quality and 1.5K output, use [Grok Imagine Image 2.0](/models/x-ai/grok-imagine-image-2.0).
+Grok Imagine Image is xAI's previous image model, at $0.02 per image. It generates images from a prompt, or edits and combines up to 5 input images. For better quality and 1.5K output, use [Grok Imagine Image 2.0](grok-imagine-image-2.0.md).
 
 ### Two ways to call it
 
@@ -184,7 +184,7 @@ The prices below are xAI's and apply to the xAI API (`/grok/v1`). The SandBase A
 
 This SandBase API model takes one mode:
 
-- [Grok Imagine Image Edit](/models/x-ai/grok-imagine-image/edit)
+- [Grok Imagine Image Edit](grok-imagine-image/edit.md)
 
 ### Learn more
 

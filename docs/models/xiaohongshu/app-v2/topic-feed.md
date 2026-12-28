@@ -269,10 +269,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass `page_id` as the topic page ID, for example `5c1cc866febed9000184b7c1`. Get topic IDs from the `hash_tags[].id` field of a note or from [Xiaohongshu (RED) Topic Details](/apis/xiaohongshu/app-v2/topic-info).
+- Pass `page_id` as the topic page ID, for example `5c1cc866febed9000184b7c1`. Get topic IDs from the `hash_tags[].id` field of a note or from [Xiaohongshu (RED) Topic Details](topic-info.md).
 - For the next page, send the `cursor_score` of the last item as `cursor_score`, plus its `id` as `last_note_id` and its creation time as `last_note_ct`. Keep `session_id` and `first_load_time` the same across pages.
 - Check `data.has_more` before requesting another page.
-- To read one note in full, pass its `id` to [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail) or [Xiaohongshu (RED) Note Comments](/apis/xiaohongshu/app-v2/note-comments).
+- To read one note in full, pass its `id` to [Xiaohongshu (RED) Image Note Details](image-note-detail.md) or [Xiaohongshu (RED) Note Comments](note-comments.md).
 
 ### Pricing
 
@@ -280,9 +280,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Creator Hot Inspiration Feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
-- [Xiaohongshu (RED) Inspiration Feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
-- [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail): Returns detailed information for a Xiaohongshu image note.
+- [Xiaohongshu (RED) Creator Hot Inspiration Feed](creator-hot-inspiration-feed.md): Retrieves creator center hot inspiration feed items with topic titles, popularity scores, and deeplinks.
+- [Xiaohongshu (RED) Inspiration Feed](creator-inspiration-feed.md): Returns recommended inspiration feed items and trending topics from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Image Note Details](image-note-detail.md): Returns detailed information for a Xiaohongshu image note.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/topic-feed.json`](../../../../catalog/models/xiaohongshu/app-v2/topic-feed.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/topic-feed

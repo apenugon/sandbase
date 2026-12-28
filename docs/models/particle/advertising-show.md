@@ -164,8 +164,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The id parameter accepts a Particle ID, an Apple collection ID, or a valid slug retrieved from other API responses; manually generated slugs return a 404 error.
-- The top_sponsors array is restricted to the highest-volume advertisers; for an exhaustive list of all advertisers on a show, use [particle/advertising-show-sponsors](/apis/particle/advertising-show-sponsors).
-- To identify unbooked brands that match the audience or sponsor profile of the show, query [particle/advertising-show-prospects](/apis/particle/advertising-show-prospects).
+- The top_sponsors array is restricted to the highest-volume advertisers; for an exhaustive list of all advertisers on a show, use [particle/advertising-show-sponsors](advertising-show-sponsors.md).
+- To identify unbooked brands that match the audience or sponsor profile of the show, query [particle/advertising-show-prospects](advertising-show-prospects.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

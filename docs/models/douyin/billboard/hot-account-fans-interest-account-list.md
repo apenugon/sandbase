@@ -168,10 +168,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the input `sec_uid` from a Douyin user profile or from an account list such as [Douyin Hot Account List](/apis/douyin/billboard/hot-account-list).
+- Get the input `sec_uid` from a Douyin user profile or from an account list such as [Douyin Hot Account List](hot-account-list.md).
 - The request takes only `sec_uid`. There are no pagination parameters.
 - Many fields in each row, such as `monitor_id`, `group_id`, `target_cnt` and `new_fans_cnt`, return `0` or an empty string in the sample response.
-- For more audience data on the same creator, call [Douyin Account Fan Interest Search Terms](/apis/douyin/billboard/hot-account-fans-interest-search-list) or [Douyin Account Fan Interest Topics](/apis/douyin/billboard/hot-account-fans-interest-topic-list).
+- For more audience data on the same creator, call [Douyin Account Fan Interest Search Terms](hot-account-fans-interest-search-list.md) or [Douyin Account Fan Interest Topics](hot-account-fans-interest-topic-list.md).
 
 ### Pricing
 
@@ -179,9 +179,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Account Fan Interest Search Terms](/apis/douyin/billboard/hot-account-fans-interest-search-list): Returns the top ten search terms reflecting fan interest over the last three days for a specified Douyin creator account using their user sec_id.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Account Fan Interest Search Terms](hot-account-fans-interest-search-list.md): Returns the top ten search terms reflecting fan interest over the last three days for a specified Douyin creator account using their user sec_id.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-account-fans-interest-account-list.json`](../../../../catalog/models/douyin/billboard/hot-account-fans-interest-account-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-account-fans-interest-account-list

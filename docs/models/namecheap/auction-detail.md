@@ -97,7 +97,7 @@ This API retrieves details for a single Namecheap Market sale or auction, includ
 
 ### Use cases
 
-- Inspect recent bidding patterns and minimum bid increments for an active auction found via [namecheap/search-auctions](/apis/namecheap/search-auctions).
+- Inspect recent bidding patterns and minimum bid increments for an active auction found via [namecheap/search-auctions](search-auctions.md).
 - Evaluate an expiring domain's backlink metrics and valuation estimates from Estibot and GoDaddy prior to bidding.
 - Check whether a listed domain has an established registration history using its initial registration timestamp.
 
@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `id` parameter accepts a bare domain name (`cthy.com`), an internal sale ID (`sTUPBW8FT7crRv2tGTtzV6`), or a standard market URL.
 - Use `bid_limit` to cap the number of recent bids returned in the `bids` array.
 - Third-party evaluation fields such as `majestic_trust_flow` and `monthly_visitors` will return `null` if metric providers lack data for the domain.
-- To discover sale IDs or active domain listings in bulk, use [namecheap/auctions](/apis/namecheap/auctions) or [namecheap/search-auctions](/apis/namecheap/search-auctions).
+- To discover sale IDs or active domain listings in bulk, use [namecheap/auctions](auctions.md) or [namecheap/search-auctions](search-auctions.md).
 - Data comes from Namecheap and is returned as the source publishes it.
 
 ### Pricing

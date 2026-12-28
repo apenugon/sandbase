@@ -189,8 +189,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled via the `page` parameter, which has a tool request bound of 1000.
 - Results default to companies when the `kind` parameter is omitted.
-- To retrieve comprehensive entity filings and details using a `company_number`, use [companies-house/company](/apis/companies-house/company).
-- For complex queries filtered by specific incorporation dates or company status, use [companies-house/advanced-search](/apis/companies-house/advanced-search).
+- To retrieve comprehensive entity filings and details using a `company_number`, use [companies-house/company](company.md).
+- For complex queries filtered by specific incorporation dates or company status, use [companies-house/advanced-search](advanced-search.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

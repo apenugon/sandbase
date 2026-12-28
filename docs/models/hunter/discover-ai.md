@@ -194,7 +194,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The AI sets the filters, so read `meta.filters` to see how it interpreted your `query`. Rewrite the query if the filters look wrong.
 - To page through results, increase `offset` by `limit`. `limit` is at most 100 and `offset` is at most 10,000.
-- Use the `domain` value as input when you want more detail on a single company with [Hunter Companies Find](/apis/hunter/companies-find).
+- Use the `domain` value as input when you want more detail on a single company with [Hunter Companies Find](companies-find.md).
 
 ### Pricing
 

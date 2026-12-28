@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Supported ranking metrics for the `metric` parameter include `safest`, `riskiest`, `most_placeable`, and `most_analyzed`.
 - Pagination is handled via an opaque `cursor` string; pass the cursor back with the exact same filter parameters to fetch subsequent pages.
 - Use `min_analyzed_podcasts` to exclude publishers with small sample sizes that may skew leaderboard percentages.
-- To inspect catalog-level suitability details for a specific publisher found on the leaderboard, use the [particle/suitability-publisher](/apis/particle/suitability-publisher) endpoint.
+- To inspect catalog-level suitability details for a specific publisher found on the leaderboard, use the [particle/suitability-publisher](suitability-publisher.md) endpoint.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `limit` parameter caps the number of rows and defaults to 10.
 - Use `gt`, `lt`, `gte`, `lte` or `eq` with a number for metric fields. Use `in` with an array of strings only for `ticker` or `cik`.
 - Results are not sorted by revenue in the sample response, so sort them yourself if you need a ranking.
-- Pass a returned `ticker` to [Financial Datasets Get Financial Metrics Snapshot](/apis/financial-datasets/financial-metrics-snapshot) or [Financial Datasets Get Company Facts](/apis/financial-datasets/company-facts) for more detail.
+- Pass a returned `ticker` to [Financial Datasets Get Financial Metrics Snapshot](financial-metrics-snapshot.md) or [Financial Datasets Get Company Facts](company-facts.md) for more detail.
 
 ### Pricing
 

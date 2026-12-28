@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass `domain` as a bare domain such as `stripe.com`. Leave out `www.`, `@`, and the URL scheme.
-- `organization.id` is a 24-character hex string. Use it with [Apollo Get Complete Organization Info](/apis/apollo/company-record).
-- To enrich many domains in one call, use [Apollo Bulk Organization Enrichment](/apis/apollo/company-bulk-enrich).
+- `organization.id` is a 24-character hex string. Use it with [Apollo Get Complete Organization Info](company-record.md).
+- To enrich many domains in one call, use [Apollo Bulk Organization Enrichment](company-bulk-enrich.md).
 - Dates in `funding_events[]` are ISO 8601 strings in UTC.
 
 ### Pricing

@@ -175,9 +175,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Look up valid numeric product IDs such as 305 (Federal Funds) or 8462 (Three-Month SOFR) using the [cme-group/product-search](/apis/cme-group/product-search) API.
+- Look up valid numeric product IDs such as 305 (Federal Funds) or 8462 (Three-Month SOFR) using the [cme-group/product-search](product-search.md) API.
 - The optional `trade_date` parameter must strictly match the `YYYY-MM-DD` regex pattern; omitting it fetches the most recent settlement date.
-- Pair volume and open interest data with daily close and settlement prices from the [cme-group/futures-settlements](/apis/cme-group/futures-settlements) API.
+- Pair volume and open interest data with daily close and settlement prices from the [cme-group/futures-settlements](futures-settlements.md) API.
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

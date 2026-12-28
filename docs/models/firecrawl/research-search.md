@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Date filters `from` and `to` require inclusive ISO date strings formatted as YYYY-MM-DD.
 - Results prefixed with `web:` represent web-only links and omit author lists, creation dates, and update dates.
-- Use the returned `paperId` values to fetch document content via [firecrawl/research-read](/apis/firecrawl/research-read) or discover citations via [firecrawl/research-related](/apis/firecrawl/research-related).
+- Use the returned `paperId` values to fetch document content via [firecrawl/research-read](research-read.md) or discover citations via [firecrawl/research-related](research-related.md).
 - Data comes from Firecrawl Research and is returned as the source publishes it.
 
 ### Pricing

@@ -160,10 +160,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `product_id` and `product_name` from [Capterra Search Software](/apis/capterra/search-software) or [Capterra Category Products](/apis/capterra/category-products).
+- Get `product_id` and `product_name` from [Capterra Search Software](search-software.md) or [Capterra Category Products](category-products.md).
 - The slug in `product_name` is the last part of the product URL, for example `Zoho-CRM` in `https://www.capterra.com/p/155928/Zoho-CRM/`.
 - `rating` and `review_count` are strings, so convert them to numbers before you sort or calculate.
-- To read individual reviews, call [Capterra Product Reviews](/apis/capterra/product-reviews).
+- To read individual reviews, call [Capterra Product Reviews](product-reviews.md).
 
 ### Pricing
 

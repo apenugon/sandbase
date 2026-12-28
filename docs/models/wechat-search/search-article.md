@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `publishTimeType` to `ALL`, `ONE_DAY`, `SEVEN_DAYS` or `HALF_YEAR`. Set `sortType` to `LATEST` or `HOT` to change the result order. If you omit it, the default sort applies.
 - For the next page, send the `offset` value from the previous response together with a higher `currentPage`. Use `offset` 0 for the first page.
 - Each element of `data` is a result box and holds its articles in `items`. In this response each box holds one article.
-- To search accounts instead of articles, use [WeChat Account Search](/apis/wechat-search/search-account).
+- To search accounts instead of articles, use [WeChat Account Search](search-account.md).
 
 ### Pricing
 

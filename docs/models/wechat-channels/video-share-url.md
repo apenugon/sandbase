@@ -157,8 +157,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send `objectId` as a string, as in the request example. Read `urlList[].objectId` with a big-number safe parser, or match on the string you sent.
-- A newer version of this endpoint is available as [WeChat Channels Video Share URL](/apis/wechat-channels/v2/video-share-url).
-- To get video details for the same `objectId`, call [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail).
+- A newer version of this endpoint is available as [WeChat Channels Video Share URL](v2/video-share-url.md).
+- To get video details for the same `objectId`, call [WeChat Channels Video Detail](v2/video-detail.md).
 
 ### Pricing
 

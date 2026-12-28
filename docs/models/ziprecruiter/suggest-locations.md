@@ -97,7 +97,7 @@ This API provides location autocomplete suggestions for places across the United
 ### Use cases
 
 - Power typeahead search fields that autocomplete city and state inputs as users type.
-- Format and standardize location strings before querying [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
+- Format and standardize location strings before querying [ziprecruiter/search-jobs](search-jobs.md).
 - Resolve ambiguous place names to specific GeoNames IDs and administrative regions.
 - Obtain latitude and longitude coordinates for map-based radius searches.
 
@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Unrecognized or unmatched prefix values return an empty locations list.
-- Use the formatted place name to populate location filters in [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs) or [ziprecruiter/salary](/apis/ziprecruiter/salary).
+- Use the formatted place name to populate location filters in [ziprecruiter/search-jobs](search-jobs.md) or [ziprecruiter/salary](salary.md).
 - Postal codes can return null when matches correspond to municipal or regional boundaries rather than specific ZIP codes.
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 

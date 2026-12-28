@@ -202,8 +202,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts either an ID string (such as `9014323`) or a complete web URL in the format `https://unsplash.com/collections/{id}/{slug}`.
 - Only the cover photo is returned; individual member photos within the collection are not included in this response.
-- To retrieve complete details for the cover image or other images, use [unsplash/get-photo](/apis/unsplash/get-photo).
-- To look up the collection curator or cover photographer, use [unsplash/get-user](/apis/unsplash/get-user).
+- To retrieve complete details for the cover image or other images, use [unsplash/get-photo](get-photo.md).
+- To look up the collection curator or cover photographer, use [unsplash/get-user](get-user.md).
 - Data comes from Unsplash and is returned as the source publishes it.
 
 ### Pricing

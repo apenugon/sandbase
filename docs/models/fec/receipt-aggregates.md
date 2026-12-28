@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The 'by' parameter accepts 'size', 'state', or 'employer', with the 'state' parameter restricted to two-letter state codes and 'employer' supporting text search.
 - Pagination uses 1-based page numbering with a maximum of 100 records per page; pass the returned 'next_page' value to fetch the subsequent page.
-- For overall financial summaries of a committee rather than individual contribution breakdowns, use [fec/committee-totals](/apis/fec/committee-totals).
+- For overall financial summaries of a committee rather than individual contribution breakdowns, use [fec/committee-totals](committee-totals.md).
 - Data comes from FEC and is returned as the source publishes it.
 
 ### Pricing

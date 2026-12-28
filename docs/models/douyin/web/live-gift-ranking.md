@@ -186,7 +186,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `room_id` from a Douyin live room link. [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id) extracts webcast IDs, and [Douyin Webcast ID to Room ID](/apis/douyin/web/webcast-id-2-room-id) converts a webcast ID to a `room_id`.
+- Get `room_id` from a Douyin live room link. [Douyin Webcast ID Extraction](all-webcast-id.md) extracts webcast IDs, and [Douyin Webcast ID to Room ID](webcast-id-2-room-id.md) converts a webcast ID to a `room_id`.
 - Leave `rank_type` at its default of `30` unless you need another leaderboard type.
 - `extra.now` is a 13-digit timestamp, which looks like Unix time in milliseconds.
 - `data.ranks` and `data.seats` can be empty arrays, so handle empty lists in your code.
@@ -197,9 +197,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/live-gift-ranking.json`](../../../../catalog/models/douyin/web/live-gift-ranking.json) · Store page: https://www.sandbase.ai/model/douyin/web/live-gift-ranking

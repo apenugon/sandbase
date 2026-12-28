@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The product parameter accepts an 8-character PRODCOM code, a 4-digit NACE class, or a 6-digit CPA prefix; prefixes automatically expand to include all matching PRODCOM codes.
 - Withheld confidential values (:C) or low-reliability national figures (:U) appear as null with their respective flags, making arithmetic sums across product rows a lower bound.
 - Omitted years default to the most recent published annual dataset, which typically appears roughly ten months after the calendar year concludes.
-- For physical goods crossing borders rather than domestic production figures, see [eurostat/goods-trade-by-product](/apis/eurostat/goods-trade-by-product).
+- For physical goods crossing borders rather than domestic production figures, see [eurostat/goods-trade-by-product](goods-trade-by-product.md).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

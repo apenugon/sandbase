@@ -201,7 +201,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The company_number parameter requires an exact eight-character string matching the regex pattern ^[A-Z0-9]{8}$, meaning leading zeros and regional prefixes must not be stripped.
-- To discover valid registration numbers prior to lookup, use [companies-house/search](/apis/companies-house/search) or [companies-house/advanced-search](/apis/companies-house/advanced-search).
+- To discover valid registration numbers prior to lookup, use [companies-house/search](search.md) or [companies-house/advanced-search](advanced-search.md).
 - Dates across sections such as accounts and confirmation_statement are returned as formatted human-readable strings (e.g., '26 August 2027').
 - Data comes from Companies House and is returned as the source publishes it.
 

@@ -179,10 +179,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `tag_names` is required. Separate several names with semicolons, for example `monetary+aggregates;weekly`. Use [FRED Get Tags](/apis/fred/tags) to find valid tag names.
+- `tag_names` is required. Separate several names with semicolons, for example `monetary+aggregates;weekly`. Use [FRED Get Tags](tags.md) to find valid tag names.
 - Page through results with `limit` (1 to 1000, default 1000) and `offset`. Compare `count` with `offset` plus `limit` to see if more pages remain.
 - Results default to `order_by` `series_count` in ascending order. Set `sort_order` to `desc` to see the most used tags first.
-- To get the series that carry a tag set, call [FRED Get Tags Series](/apis/fred/tags-series).
+- To get the series that carry a tag set, call [FRED Get Tags Series](tags-series.md).
 
 ### Pricing
 

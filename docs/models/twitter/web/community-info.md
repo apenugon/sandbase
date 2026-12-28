@@ -159,9 +159,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find a `community_id` with [Twitter Search communities](/apis/twitter/web/search-communities).
-- Call [Twitter Community members](/apis/twitter/web/community-members) to list the people in a community.
-- Call [Twitter Community timeline](/apis/twitter/web/community-timeline) to read its posts.
+- Find a `community_id` with [Twitter Search communities](search-communities.md).
+- Call [Twitter Community members](community-members.md) to list the people in a community.
+- Call [Twitter Community timeline](community-timeline.md) to read its posts.
 - `last_cursor` is an empty string in this response.
 
 ### Pricing

@@ -171,8 +171,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `oAuthorId` as a string. It is a long numeric ID, and the same value appears as `price_info[].author_id`.
 - Set `platform` to `SHORT_VIDEO`, `LIVE_STREAMING`, `PICTURE_TEXT` or `SHORT_DRAMA`. The default is `SHORT_VIDEO`.
-- To find an `oAuthorId` by name, use [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For the creator's profile data, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- To find an `oAuthorId` by name, use [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For the creator's profile data, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

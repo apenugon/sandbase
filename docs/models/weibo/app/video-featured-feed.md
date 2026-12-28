@@ -195,8 +195,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Omit `page` for the first page. Pass `"2"` for the second page, and so on.
-- The cards carry only IDs and tracking data. Take the post ID from `items[].itemExt.anchorId` and call [Weibo Video Detail](/apis/weibo/app/video-detail) or [Weibo Post Detail (App)](/apis/weibo/app/status-detail) for the content.
-- The author user ID is the `miduid` value inside `items[].data.actionlog.ext`. Pass it to [Weibo User Profile Information](/apis/weibo/app/user-info) to look up the author.
+- The cards carry only IDs and tracking data. Take the post ID from `items[].itemExt.anchorId` and call [Weibo Video Detail](video-detail.md) or [Weibo Post Detail (App)](status-detail.md) for the content.
+- The author user ID is the `miduid` value inside `items[].data.actionlog.ext`. Pass it to [Weibo User Profile Information](user-info.md) to look up the author.
 - The `config`, `loadedInfo`, `pageData`, `pageRefresh`, `pageTabBar` and `refreshInfo` keys return the string `{}` in the sample.
 
 ### Pricing
@@ -205,9 +205,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/video-featured-feed.json`](../../../../catalog/models/weibo/app/video-featured-feed.json) · Store page: https://www.sandbase.ai/model/weibo/app/video-featured-feed

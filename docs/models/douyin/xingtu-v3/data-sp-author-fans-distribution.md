@@ -167,8 +167,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass `authorType` as `FAN` (default) or `DIE_HARD_FAN` to switch between followers and loyal followers.
 - Text in `description`, `image` and `type_display` is in Chinese.
-- For the wider audience view, call [Douyin Xingtu Audience Distribution](/apis/douyin/xingtu-v3/data-sp-author-audience-distribution).
-- To see follower growth over time, call [Douyin Xingtu Follower Growth Trend](/apis/douyin/xingtu-v3/data-sp-author-daily-fans).
+- For the wider audience view, call [Douyin Xingtu Audience Distribution](data-sp-author-audience-distribution.md).
+- To see follower growth over time, call [Douyin Xingtu Follower Growth Trend](data-sp-author-daily-fans.md).
 
 ### Pricing
 

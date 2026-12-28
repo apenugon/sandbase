@@ -100,7 +100,7 @@ The Best Buy Suggestions API returns search autocomplete suggestions and associa
 - Populate real-time autocomplete dropdowns in retail search interfaces.
 - Identify top-associated product SKUs before a full search is executed.
 - Detect query corrections for misspelled or incomplete product names.
-- Prefetch item listings by passing suggested SKUs to [bestbuy/product](/apis/bestbuy/product).
+- Prefetch item listings by passing suggested SKUs to [bestbuy/product](product.md).
 
 ### Request
 
@@ -158,8 +158,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The request body requires a `query` string, while the `count` integer is optional.
-- Returned SKUs from `suggestions[].skus` can be directly looked up using [bestbuy/product](/apis/bestbuy/product).
-- To retrieve full catalog results for a completed suggestion string, submit the `text` value to [bestbuy/search](/apis/bestbuy/search).
+- Returned SKUs from `suggestions[].skus` can be directly looked up using [bestbuy/product](product.md).
+- To retrieve full catalog results for a completed suggestion string, submit the `text` value to [bestbuy/search](search.md).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

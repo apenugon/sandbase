@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `sort_by` to `PNL` (default) or `VOLUME` to choose the board. `time_period` defaults to `day` and `category` defaults to `overall`.
 - `limit` sets the first-page size, up to 1000. It is ignored when you send `cursor`.
 - With `user` set, the call returns a single object with both ranks instead of a page.
-- To see what a ranked wallet holds, pass its `user_id` to [Polymarket Wallet Positions](/apis/polymarket/positions) or [Polymarket Wallet Activity](/apis/polymarket/activity).
+- To see what a ranked wallet holds, pass its `user_id` to [Polymarket Wallet Positions](positions.md) or [Polymarket Wallet Activity](activity.md).
 
 ### Pricing
 

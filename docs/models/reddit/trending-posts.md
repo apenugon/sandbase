@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, omit `after`. For the next page, send the value of `data.nextCursor` as `after`.
 - `limit` accepts 1 to 100 and defaults to 25.
 - `selftext` is empty for link and image posts, so text only appears for text posts.
-- To read a post in full, call [Reddit Post Details](/apis/reddit/app/post-details). To list comments, use [Reddit Post Comments](/apis/reddit/post-comments).
+- To read a post in full, call [Reddit Post Details](app/post-details.md). To list comments, use [Reddit Post Comments](post-comments.md).
 
 ### Pricing
 

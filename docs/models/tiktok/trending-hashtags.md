@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` of 1 to 3 for the cheapest source. A `limit` above 3, up to 100, returns the full ranking.
 - `period` accepts `7`, `30`, or `90` days. `region` takes a two-letter code such as `US` or `DE`.
 - Omit `industry` for the all-industries board. Add `requireFields` with `industryIds` if you need industry IDs on every hashtag that has them.
-- For more detail on a single hashtag, call [TikTok Hashtag Detail](/apis/tiktok/app-v3/hashtag-detail) or [TikTok Hashtag Video List](/apis/tiktok/app-v3/hashtag-video-list) with the `hashtagId`.
+- For more detail on a single hashtag, call [TikTok Hashtag Detail](app-v3/hashtag-detail.md) or [TikTok Hashtag Video List](app-v3/hashtag-video-list.md) with the `hashtagId`.
 
 ### Pricing
 

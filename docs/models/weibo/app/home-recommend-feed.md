@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Leave `page` out for the first page. Pass `"2"` for the second page, and so on. `page` is a string.
 - `count` accepts 1 to 50 and defaults to 15.
 - Some items are ads. Check `items[].itemExt.adCountInfo.isAd` before you treat an item as an organic post.
-- To go deeper on a post you found here, call [Weibo Post Detail (App)](/apis/weibo/app/status-detail) or [Weibo Post Comments (App)](/apis/weibo/app/status-comments).
+- To go deeper on a post you found here, call [Weibo Post Detail (App)](status-detail.md) or [Weibo Post Comments (App)](status-comments.md).
 
 ### Pricing
 
@@ -193,9 +193,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
-- [Weibo Hot Search Categories](/apis/weibo/app/hot-search-categories): Returns all available hot search categories from Weibo.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
+- [Weibo Hot Search Categories](hot-search-categories.md): Returns all available hot search categories from Weibo.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/home-recommend-feed.json`](../../../../catalog/models/weibo/app/home-recommend-feed.json) · Store page: https://www.sandbase.ai/model/weibo/app/home-recommend-feed

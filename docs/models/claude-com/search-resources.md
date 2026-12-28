@@ -100,7 +100,7 @@ Searches and lists published resources from claude.com, including announcements,
 - Find recent Claude product announcements and feature release articles.
 - Search for official best-practice guides focused on a specific product like Claude Code.
 - Retrieve upcoming or past webinar recordings filtered by use case or topic.
-- Collect resource URLs to fetch their full text content using [claude-com/get-page](/apis/claude-com/get-page).
+- Collect resource URLs to fetch their full text content using [claude-com/get-page](get-page.md).
 
 ### Request
 
@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Results return up to 12 items per page; pass the `page` parameter to navigate sequentially.
 - A maximum of 20 pages (240 items) are accessible per query; narrow down searches with `category`, `product`, `type`, or `use_case` if `total` exceeds `reachable_total`.
-- Resource URLs returned in `results[].url` can be retrieved directly using [claude-com/get-page](/apis/claude-com/get-page).
+- Resource URLs returned in `results[].url` can be retrieved directly using [claude-com/get-page](get-page.md).
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

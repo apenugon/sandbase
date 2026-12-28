@@ -135,9 +135,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `callback_key` from the rich header in the response of [Brave Web Search](/apis/brave/web). Send that value unchanged.
+- Get `callback_key` from the rich header in the response of [Brave Web Search](web.md). Send that value unchanged.
 - The sample response has an empty `results` list, so a key can return no rich data.
-- For other result types, see [Brave News Search](/apis/brave/news) or [Brave Image Search](/apis/brave/images).
+- For other result types, see [Brave News Search](news.md) or [Brave Image Search](images.md).
 
 ### Pricing
 

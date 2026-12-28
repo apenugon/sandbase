@@ -334,8 +334,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response mirrors a web page payload, so it also holds page settings and tracking fields that you can ignore.
 - `slug1` is the full product path, such as `collaboration-software/a/monday-com`. `slug2` is a short slug, such as `trello`.
-- Get product paths and comparison slugs from [GetApp Software Details](/apis/getapp/software-details). Use [GetApp Software Alternatives](/apis/getapp/software-alternatives) for a fuller list of alternatives.
-- For pricing and review data on a single product, call [GetApp Software Pricing](/apis/getapp/software-pricing) or [GetApp Software Reviews](/apis/getapp/software-reviews).
+- Get product paths and comparison slugs from [GetApp Software Details](software-details.md). Use [GetApp Software Alternatives](software-alternatives.md) for a fuller list of alternatives.
+- For pricing and review data on a single product, call [GetApp Software Pricing](software-pricing.md) or [GetApp Software Reviews](software-reviews.md).
 
 ### Pricing
 

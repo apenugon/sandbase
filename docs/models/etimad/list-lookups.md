@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - When requesting `kind=sub_activities`, providing a valid integer `activity_id` is required.
 - All entity and category names are returned exclusively in Arabic, as the upstream portal does not maintain English translations.
 - The agencies list defaults to 200 items; use the `query` parameter to perform substring searches across the approximately 1,800 registered government bodies.
-- IDs from this API can be passed directly as filter parameters to [etimad/search-tenders](/apis/etimad/search-tenders) and [etimad/search-announcements](/apis/etimad/search-announcements).
+- IDs from this API can be passed directly as filter parameters to [etimad/search-tenders](search-tenders.md) and [etimad/search-announcements](search-announcements.md).
 - Data comes from Etimad Tenders and is returned as the source publishes it.
 
 ### Pricing

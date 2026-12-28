@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `keyword` to any search term. Only `keyword` is required.
 - To get the next page, repeat the call with the same `keyword` and the `pagination_token` from the previous response.
 - Many fields on each item are `null` when they do not apply to the post, such as `carousel_media` on a reel.
-- To search only reels, use [Instagram Reels Search](/apis/instagram/v2/search-reels). To search accounts, use [Instagram User Search (V2)](/apis/instagram/v2/search-users).
+- To search only reels, use [Instagram Reels Search](search-reels.md). To search accounts, use [Instagram User Search (V2)](search-users.md).
 
 ### Pricing
 
@@ -175,9 +175,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Replies (V2)](/apis/instagram/v2/comment-replies): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
-- [Instagram Hashtag Posts (V2)](/apis/instagram/v2/hashtag-posts): Returns posts associated with a specific hashtag.
-- [Instagram Highlight Stories](/apis/instagram/v2/highlight-stories): Returns all stories contained within a specific Instagram highlight using its unique identifier.
+- [Instagram Comment Replies (V2)](comment-replies.md): Retrieves a paginated list of replies to an Instagram comment using the post URL or shortcode and the target comment ID.
+- [Instagram Hashtag Posts (V2)](hashtag-posts.md): Returns posts associated with a specific hashtag.
+- [Instagram Highlight Stories](highlight-stories.md): Returns all stories contained within a specific Instagram highlight using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v2/general-search.json`](../../../../catalog/models/instagram/v2/general-search.json) · Store page: https://www.sandbase.ai/model/instagram/v2/general-search

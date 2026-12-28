@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `adcode` must be a valid 6-digit string matching the pattern `^[0-9]{6}$`.
-- Valid adcode identifiers can be retrieved from [amap/cities](/apis/amap/cities) or [amap/district](/apis/amap/district).
+- Valid adcode identifiers can be retrieved from [amap/cities](cities.md) or [amap/district](district.md).
 - Weather condition and wind direction strings are returned in Chinese text alongside numeric status codes.
 - Data comes from AMap and is returned as the source publishes it.
 

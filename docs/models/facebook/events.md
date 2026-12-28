@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the `url` from the events explore page of a city or place on Facebook.
 - To get the next page, send `data.nextCursor` back as `cursor` with the same `url`.
 - Use `time` with `today`, `this_week`, or `next_week` to narrow the results. Without it, all upcoming events are returned.
-- For full details on one event, pass its `id` to [Facebook Event Details](/apis/facebook/event-details).
+- For full details on one event, pass its `id` to [Facebook Event Details](event-details.md).
 
 ### Pricing
 

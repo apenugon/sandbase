@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `target` to a bare domain such as `nike.com` or to a page URL.
 - `limit` caps the rows returned and accepts values up to 100. Compare `items_count` with `total_count` to see how many anchors you did not receive.
 - The first row can have a `null` anchor, so handle empty values in your code.
-- To see the individual links behind an anchor, call [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live). For overall totals, use [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- To see the individual links behind an anchor, call [DataForSEO Backlinks List](../backlinks/live.md). For overall totals, use [DataForSEO Backlinks Summary](../summary/live.md).
 
 ### Pricing
 
@@ -198,9 +198,9 @@ Billed at the actual cost of each call, about $0.02418 for the request above. Fa
 
 ### Related APIs
 
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
-- [DataForSEO Backlinks Competitors](/apis/dataforseo/v3/backlinks/competitors/live): Returns domains that compete for similar backlink profiles.
+- [DataForSEO Backlinks List](../backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Competitors](../competitors/live.md): Returns domains that compete for similar backlink profiles.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/backlinks/anchors/live.json`](../../../../../../catalog/models/dataforseo/v3/backlinks/anchors/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/backlinks/anchors/live

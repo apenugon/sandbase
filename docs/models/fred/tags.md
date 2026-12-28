@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `limit` (1 to 1000) and `offset`. Compare `offset` plus the number of returned tags against `count` to know when to stop.
 - Set `order_by` to one of `series_count`, `popularity`, `created`, `name` or `group_id`. The default order is `series_count` ascending, so use `sort_order` set to `desc` to see the largest tags first.
 - Separate several values in `tag_names` with semicolons, for example `gdp;oecd`.
-- To find the series behind a tag, call [FRED Get Tags Series](/apis/fred/tags-series). To find tags that go with a given tag, call [FRED Get Related Tags](/apis/fred/related-tags).
+- To find the series behind a tag, call [FRED Get Tags Series](tags-series.md). To find tags that go with a given tag, call [FRED Get Related Tags](related-tags.md).
 
 ### Pricing
 

@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request works with an empty body. `count` defaults to 50, which is also the maximum.
 - To get the next page, send the returned `cursor` value as `cursor` in the next request while `has_more` is not `0`.
 - `scene` selects the chart type as an integer, and the default is `0`. The documentation does not list other values.
-- For full details on a single track, call [TikTok Music Details](/apis/tiktok/app-v3/music-detail). To see videos that use a track, call [TikTok Music Video List](/apis/tiktok/app-v3/music-video-list).
+- For full details on a single track, call [TikTok Music Details](music-detail.md). To see videos that use a track, call [TikTok Music Video List](music-video-list.md).
 
 ### Pricing
 
@@ -212,9 +212,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/music-chart-list.json`](../../../../catalog/models/tiktok/app-v3/music-chart-list.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/music-chart-list

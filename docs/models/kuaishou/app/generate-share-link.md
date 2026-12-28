@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Use the work ID from a video response as `shareObjectId`. The ID in the example looks like `3xg5wjqdtekbb3u`.
-- Call [Kuaishou Video Details (V1)](/apis/kuaishou/app/one-video) to check the work before you build its share link.
-- Use [Kuaishou Web Share Short URL](/apis/kuaishou/web/generate-share-short-url) if you need a share link from the web side.
+- Call [Kuaishou Video Details (V1)](one-video.md) to check the work before you build its share link.
+- Use [Kuaishou Web Share Short URL](../web/generate-share-short-url.md) if you need a share link from the web side.
 
 ### Pricing
 
@@ -195,9 +195,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Kuaishou Brand Top List](/apis/kuaishou/app/brand-top-list): Returns top brand rankings and related live stream links from Kuaishou.
-- [Kuaishou Hot Board Categories](/apis/kuaishou/app/hot-board-categories): Returns the active list of hot board categories available in the Kuaishou app.
-- [Kuaishou Hot Board Detail](/apis/kuaishou/app/hot-board-detail): Returns trending topics and search keywords from Kuaishou hot boards based on the specified board identifier and board type.
+- [Kuaishou Brand Top List](brand-top-list.md): Returns top brand rankings and related live stream links from Kuaishou.
+- [Kuaishou Hot Board Categories](hot-board-categories.md): Returns the active list of hot board categories available in the Kuaishou app.
+- [Kuaishou Hot Board Detail](hot-board-detail.md): Returns trending topics and search keywords from Kuaishou hot boards based on the specified board identifier and board type.
 
 ---
 Machine-readable: [`catalog/models/kuaishou/app/generate-share-link.json`](../../../../catalog/models/kuaishou/app/generate-share-link.json) · Store page: https://www.sandbase.ai/model/kuaishou/app/generate-share-link

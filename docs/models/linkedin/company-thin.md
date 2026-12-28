@@ -161,10 +161,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the full page URL, such as `https://www.linkedin.com/company/stripe`. Use the [LinkedIn Company Search](/apis/linkedin/search-companies) API to find company URLs by keyword.
+- Pass the full page URL, such as `https://www.linkedin.com/company/stripe`. Use the [LinkedIn Company Search](search-companies.md) API to find company URLs by keyword.
 - Set `requireFields` to `companyType` or `coverImage` to require that the response can return those fields. A named field can still be `null` if the page lacks it.
-- For office locations or funding data, use [LinkedIn Company](/apis/linkedin/company).
-- To list recent posts from the same company, call [LinkedIn Company Posts (basic)](/apis/linkedin/company-posts-thin).
+- For office locations or funding data, use [LinkedIn Company](company.md).
+- To list recent posts from the same company, call [LinkedIn Company Posts (basic)](company-posts-thin.md).
 
 ### Pricing
 

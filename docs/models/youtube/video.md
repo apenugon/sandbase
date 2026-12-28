@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass either `url` or `id`. Shorts, youtu.be, live and embed URLs work in `url`, and a Short uses the same `id` as any other video.
 - The `id` is the value after `v=` in a watch URL, for example `dQw4w9WgXcQ`.
 - Use `requireFields` with `authorAvatarUrl`, `comments` or `description` only when you need those fields. Doing so can change the price of the call.
-- To read the comments, call [YouTube Video Comments](/apis/youtube/video-comments). To get the spoken text, call [YouTube Video Transcript](/apis/youtube/video-transcript).
+- To read the comments, call [YouTube Video Comments](video-comments.md). To get the spoken text, call [YouTube Video Transcript](video-transcript.md).
 
 ### Pricing
 

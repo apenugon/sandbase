@@ -355,7 +355,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Leave `cursor` out or send `0` for the first page. For later pages, send the `data.cursor.loadmore_cursor` value from the previous response.
-- The hashtag `id_str` can be used with [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail) or [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list).
+- The hashtag `id_str` can be used with [Pipixia Hashtag Details](hashtag-detail.md) or [Pipixia Hashtag Post List](hashtag-post-list.md).
 - Image URLs in the response include `x-expires` and `x-signature` query values, so save the images soon if you need them.
 
 ### Pricing
@@ -364,9 +364,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia Home Short Drama Feed](/apis/pipixia/app/home-short-drama-feed): Returns short drama and novel recommendations from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia Home Short Drama Feed](home-short-drama-feed.md): Returns short drama and novel recommendations from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/home-feed.json`](../../../../catalog/models/pipixia/app/home-feed.json) · Store page: https://www.sandbase.ai/model/pipixia/app/home-feed

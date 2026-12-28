@@ -98,7 +98,7 @@ The CarGurus Get Listing API retrieves complete details for a single vehicle lis
 
 ### Use cases
 
-- Retrieve comprehensive vehicle specifications and pricing after finding inventory via [cargurus/search-listings](/apis/cargurus/search-listings).
+- Retrieve comprehensive vehicle specifications and pricing after finding inventory via [cargurus/search-listings](search-listings.md).
 - Extract dealer contact information, physical location, and operating hours for a specific inventory listing.
 - Check mandatory dealer fees, pricing breakdowns, and CarGurus deal ratings for price comparison workflows.
 - Parse vehicle identification numbers (VINs) and equipment options from pasted CarGurus listing URLs.
@@ -255,7 +255,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must include exactly one of 'listing_id', 'url', or 'first_result_of'; combining multiple targeting parameters will result in an error.
 - Listings that have been removed, sold, or expired return a 'not_found' error status.
-- To discover listing IDs across a target region before fetching full records, query [cargurus/search-listings](/apis/cargurus/search-listings).
+- To discover listing IDs across a target region before fetching full records, query [cargurus/search-listings](search-listings.md).
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

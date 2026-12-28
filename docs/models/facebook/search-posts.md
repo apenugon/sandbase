@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` to set how many posts come back, from 1 to 20. The default is 20.
 - `startDate` and `endDate` use the `YYYY-MM-DD` format.
 - `imagesCount` can be `null`. To require it, or `albumPreview` or `type`, list the name in `requireFields`. A dearer source may then serve the call, which can raise the price.
-- To read the comments on a post, call [Facebook Post Comments](/apis/facebook/post-comments). For the full record of one post, use [Facebook Post](/apis/facebook/post).
+- To read the comments on a post, call [Facebook Post Comments](post-comments.md). For the full record of one post, use [Facebook Post](post.md).
 
 ### Pricing
 

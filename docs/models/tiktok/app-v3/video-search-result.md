@@ -278,7 +278,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Page through results with `offset` and `count`. Use the returned `cursor` as the next `offset` while `has_more` is `1`.
 - Set `sort_type` to `0` for relevance or `1` for most likes. Set `publish_time` to `0`, `1`, `7`, `30`, `90`, or `180` days.
 - `region` takes an ISO 3166-1 alpha-2 code and defaults to `US`.
-- To get full details for one video, call [TikTok Video Details](/apis/tiktok/app-v3/one-video) or [TikTok Batch Video Info (App V3)](/apis/tiktok/app-v3/multi-video).
+- To get full details for one video, call [TikTok Video Details](one-video.md) or [TikTok Batch Video Info (App V3)](multi-video.md).
 
 ### Pricing
 
@@ -286,9 +286,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/video-search-result.json`](../../../../catalog/models/tiktok/app-v3/video-search-result.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/video-search-result

@@ -187,7 +187,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each page returns up to 20 postings; provide the returned next_cursor as cursor with identical query filters to retrieve the next page.
 - The day_range parameter restricts results to jobs posted within the last 1, 7, or 30 days.
-- To view full job descriptions and application details, query [workable/board-job](/apis/workable/board-job) with the specific job reference.
+- To view full job descriptions and application details, query [workable/board-job](board-job.md) with the specific job reference.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

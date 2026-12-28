@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass any tweet URL from the thread in `url`. The root is resolved for you.
 - The `url` must contain a numeric tweet ID, for example `https://x.com/SpaceX/status/1732824684683784516`.
-- Replies from other users are not included. To read them, call [Twitter Post Comments](/apis/twitter/post-comments).
-- For a single tweet without thread logic, use [Twitter Tweet Detail](/apis/twitter/web/tweet-detail).
+- Replies from other users are not included. To read them, call [Twitter Post Comments](post-comments.md).
+- For a single tweet without thread logic, use [Twitter Tweet Detail](web/tweet-detail.md).
 
 ### Pricing
 

@@ -194,9 +194,9 @@ Real response to "In 2 sentences, explain why a document scanner app crops and s
 
 ### Related models
 
-- [Qwen3 VL 235B A22B Instruct](/models/alibaba/qwen3-vl-235b-a22b-instruct): the largest Qwen3-VL model, more capable but heavier
-- [Qwen3 VL 8B Instruct](/models/alibaba/qwen3-vl-8b-instruct): the 8B dense Qwen3-VL model with lower memory needs
-- [Qwen3.5-35B-A3B](/models/alibaba/qwen3.5-35b-a3b): the next-generation 3B-active model with thinking mode
+- [Qwen3 VL 235B A22B Instruct](qwen3-vl-235b-a22b-instruct.md): the largest Qwen3-VL model, more capable but heavier
+- Qwen3 VL 8B Instruct: the 8B dense Qwen3-VL model with lower memory needs
+- [Qwen3.5-35B-A3B](qwen3.5-35b-a3b.md): the next-generation 3B-active model with thinking mode
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3-vl-30b-a3b-instruct.json`](../../../catalog/models/alibaba/qwen3-vl-30b-a3b-instruct.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3-vl-30b-a3b-instruct

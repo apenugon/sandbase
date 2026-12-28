@@ -206,7 +206,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either `identifier` or `url`; `url` is only evaluated when `identifier` is omitted.
 - `files[].download_url` evaluates to null when the item is marked as stream-only or access-restricted.
-- Use [internet-archive/search-audio](/apis/internet-archive/search-audio) to find item identifiers before calling this endpoint.
+- Use [internet-archive/search-audio](search-audio.md) to find item identifiers before calling this endpoint.
 - Data comes from Internet Archive and is returned as the source publishes it.
 
 ### Pricing

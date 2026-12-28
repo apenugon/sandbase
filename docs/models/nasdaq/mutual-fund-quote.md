@@ -182,8 +182,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `lastSalePrice` is a string with a `$` sign. Strip the symbol before you do math.
 - `keyStats`, `marketStatus`, `notifications` and `secondaryData` are `null` in this response.
-- If you do not know the ticker, find it first with [Nasdaq Search Symbols](/apis/nasdaq/search-symbols).
-- For exchange-traded funds, use [Nasdaq Etf Quote](/apis/nasdaq/etf-quote) instead.
+- If you do not know the ticker, find it first with [Nasdaq Search Symbols](search-symbols.md).
+- For exchange-traded funds, use [Nasdaq Etf Quote](etf-quote.md) instead.
 
 ### Pricing
 

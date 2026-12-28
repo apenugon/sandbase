@@ -174,10 +174,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `id` from [Apollo Organization Search](/apis/apollo/company-search). The search results carry the organization id.
-- This API takes an Apollo organization `id`, not a domain. To look up a company by domain, use [Apollo Organization Enrichment](/apis/apollo/company-enrich).
+- Get the `id` from [Apollo Organization Search](company-search.md). The search results carry the organization id.
+- This API takes an Apollo organization `id`, not a domain. To look up a company by domain, use [Apollo Organization Enrichment](company-enrich.md).
 - `date` values in `funding_events` are ISO 8601 timestamps. `start_date` in `employee_metrics` is a `YYYY-MM-DD` date.
-- For several companies at once, call [Apollo Bulk Organization Enrichment](/apis/apollo/company-bulk-enrich).
+- For several companies at once, call [Apollo Bulk Organization Enrichment](company-bulk-enrich.md).
 
 ### Pricing
 

@@ -233,9 +233,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `answer_id` from a Zhihu answer URL, or from [Zhihu Question Answers](/apis/zhihu/web/question-answers).
+- Get the `answer_id` from a Zhihu answer URL, or from [Zhihu Question Answers](question-answers.md).
 - Use `limit` and `offset` to page through comments. `paging.is_end` shows whether you have reached the last page.
-- To read all replies under one comment, call [Zhihu Sub Comments](/apis/zhihu/web/sub-comment-v5).
+- To read all replies under one comment, call [Zhihu Sub Comments](sub-comment-v5.md).
 
 ### Pricing
 
@@ -243,9 +243,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Zhihu Article Search](/apis/zhihu/web/article-search-v3): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
-- [Zhihu Hot List](/apis/zhihu/web/hot-list): Get the Zhihu hot list: trending questions with title, excerpt, heat, answer and follower counts, and links.
-- [Get Zhihu AI Search (v2)](/apis/zhihu/web/ai-search-stream): Get Zhihu AI Search results (new endpoint).
+- [Zhihu Article Search](article-search-v3.md): Search Zhihu articles and answers by keyword and get titles, excerpts, authors, vote and comment counts, with sorting, content type and time filters plus offse…
+- [Zhihu Hot List](hot-list.md): Get the Zhihu hot list: trending questions with title, excerpt, heat, answer and follower counts, and links.
+- [Get Zhihu AI Search (v2)](ai-search-stream.md): Get Zhihu AI Search results (new endpoint).
 
 ---
 Machine-readable: [`catalog/models/zhihu/web/comment-v5.json`](../../../../catalog/models/zhihu/web/comment-v5.json) · Store page: https://www.sandbase.ai/model/zhihu/web/comment-v5

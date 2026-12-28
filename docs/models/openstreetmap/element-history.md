@@ -173,8 +173,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Deleted versions return visible: false and typically have null values for coordinates (lat, lon) and geometry arrays.
-- To inspect only the current state of a feature instead of its entire history, use [openstreetmap/get-element](/apis/openstreetmap/get-element).
-- To inspect the metadata and discussions related to a specific edit batch, query the changeset ID using [openstreetmap/changesets](/apis/openstreetmap/changesets).
+- To inspect only the current state of a feature instead of its entire history, use [openstreetmap/get-element](get-element.md).
+- To inspect the metadata and discussions related to a specific edit batch, query the changeset ID using [openstreetmap/changesets](changesets.md).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

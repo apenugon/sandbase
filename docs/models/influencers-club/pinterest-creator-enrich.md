@@ -251,7 +251,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The 'url' parameter requires a canonical Pinterest profile URL (e.g., 'https://www.pinterest.com/username/'); URL shorteners are not supported.
-- To retrieve connected social accounts across other networks, consider pairing this with [influencers-club/creators-connected-socials](/apis/influencers-club/creators-connected-socials) or cross-referencing profiles via [influencers-club/instagram-creator-enrich](/apis/influencers-club/instagram-creator-enrich).
+- To retrieve connected social accounts across other networks, consider pairing this with [influencers-club/creators-connected-socials](creators-connected-socials.md) or cross-referencing profiles via [influencers-club/instagram-creator-enrich](instagram-creator-enrich.md).
 - Each request executes a single profile lookup with no automated follow-up pagination or recursive enrichment.
 - Optional attributes like email, impressum_url, or connected social links will return as null if not set or publicly exposed.
 - Data comes from Influencers.club and is returned as the source publishes it.

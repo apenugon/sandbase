@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `uid` is a required string, for example `8431518763`.
 - `page` starts at `0`, and `0` is the default.
 - An empty `users` array with `total_number` of `0` can come back with `ok` set to `1`.
-- To see who follows the user instead, call [Weibo User Follower List](/apis/weibo/web-v2/user-fans).
+- To see who follows the user instead, call [Weibo User Follower List](user-fans.md).
 
 ### Pricing
 
@@ -163,9 +163,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/user-following.json`](../../../../catalog/models/weibo/web-v2/user-following.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/user-following

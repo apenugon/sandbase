@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is configured with `rows` (1 to 50, defaults to 10) and a zero-based `offset` (0 to 10,000).
 - Searches support full organization names as well as acronyms like 'NIH' or 'WT'.
-- Funder IDs discovered here can be queried directly in [crossref/funders-get](/apis/crossref/funders-get) or used as filters in [crossref/works-search](/apis/crossref/works-search).
+- Funder IDs discovered here can be queried directly in [crossref/funders-get](funders-get.md) or used as filters in [crossref/works-search](works-search.md).
 - Data comes from Crossref and is returned as the source publishes it.
 
 ### Pricing

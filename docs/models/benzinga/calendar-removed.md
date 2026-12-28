@@ -148,7 +148,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Filter by the `type` parameter (e.g., `ratings` or `ma`) to target removals relevant to [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings) or [benzinga/calendar-mergers-acquisitions](/apis/benzinga/calendar-mergers-acquisitions), otherwise records across all Benzinga calendars are returned.
+- Filter by the `type` parameter (e.g., `ratings` or `ma`) to target removals relevant to [benzinga/calendar-ratings](calendar-ratings.md) or [benzinga/calendar-mergers-acquisitions](calendar-mergers-acquisitions.md), otherwise records across all Benzinga calendars are returned.
 - Pass a UTC Unix timestamp in `updated` to fetch only records cancelled at or after that point in time.
 - Pagination is configured via `page` (between 0 and 100000) and `pageSize` (maximum 1000 items per call).
 - This endpoint returns only removal metadata and IDs; it does not provide original event payloads.

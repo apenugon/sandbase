@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `oAuthorId` is the only required parameter. Defaults are `platform=SHORT_VIDEO`, `industryId=ALL`, `range=DAY_30` and `detailType=VIDEO`.
 - Page through results with `page`. The `pagination` object returns `page`, `limit`, `total_count` and `has_more`.
 - Most counts and amounts come back as strings, so convert them to numbers before you do math.
-- To find a creator's ID first, use [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square). For a summary of conversion results, call [Douyin Xingtu Conversion Analysis](/apis/douyin/xingtu-v3/data-sp-author-convert-ability).
+- To find a creator's ID first, use [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md). For a summary of conversion results, call [Douyin Xingtu Conversion Analysis](data-sp-author-convert-ability.md).
 
 ### Pricing
 

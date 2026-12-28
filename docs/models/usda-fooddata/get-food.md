@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either `fdc_id` or `url` in the request body; invalid or nonexistent IDs return a `not_found` error.
 - All values in `nutrients[]` are standardized per 100 grams; multiply these values by `portions[].gram_weight` divided by 100 to calculate nutrients for specific serving sizes.
-- To find IDs before calling this endpoint, use [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods) or [usda-fooddata/search-foods-by-nutrient](/apis/usda-fooddata/search-foods-by-nutrient).
+- To find IDs before calling this endpoint, use [usda-fooddata/search-foods](search-foods.md) or [usda-fooddata/search-foods-by-nutrient](search-foods-by-nutrient.md).
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

@@ -150,7 +150,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `postId` is a numeric string, for example `6701927684605233153`.
-- The sample response has no video fields such as description, author or counts. If you need full video data, try [TikTok Video Details](/apis/tiktok/app-v3/one-video) or [TikTok Video Details (V3)](/apis/tiktok/app-v3/one-video-v3).
+- The sample response has no video fields such as description, author or counts. If you need full video data, try [TikTok Video Details](app-v3/one-video.md) or [TikTok Video Details (V3)](app-v3/one-video-v3.md).
 - Check both `status_code` and `statusCode` in your code. The two fields can differ, as they do in the sample (`0` and `10204`).
 
 ### Pricing

@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `pagination.next_cursor` back as `cursor` to get the next page. Keep `sort_direction` the same on every page, since the cursor binds it.
 - `pagination.has_more` shows whether more rows exist. `limit` accepts up to 1000.
 - `DEPOSIT` and `WITHDRAWAL` rows are dropped by default. Set `exclude_deposits_withdrawals` to `false` to include them.
-- To see what a wallet currently holds, call [Polymarket Wallet Positions](/apis/polymarket/positions). For settled markets, call [Polymarket Closed Positions](/apis/polymarket/closed-positions).
+- To see what a wallet currently holds, call [Polymarket Wallet Positions](positions.md). For settled markets, call [Polymarket Closed Positions](closed-positions.md).
 
 ### Pricing
 

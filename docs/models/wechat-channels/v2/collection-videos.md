@@ -277,10 +277,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `topic_id` and `topic_type` from [WeChat Channels User Collections](/apis/wechat-channels/v2/user-collections).
+- Get `topic_id` and `topic_type` from [WeChat Channels User Collections](user-collections.md).
 - For the first page, leave `last_buffer` empty. For the next page, pass the previous `last_buffer` while `downContinueFlag` is truthy.
 - The default `raw` is true and returns the full raw structure shown here. Set `raw` to false for a simplified structure suited to media download.
-- Use [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail) to look up a single video from the collection.
+- Use [WeChat Channels Video Detail](video-detail.md) to look up a single video from the collection.
 
 ### Pricing
 
@@ -288,9 +288,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
-- [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
-- [WeChat Channels Stream Detail](/apis/wechat-channels/v2/live-detail): Returns live-room details including anchor info, status, online count, and replay data using a live ID.
+- [WeChat Channels ID to Username](channel-id-to-username.md): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
+- [WeChat Channels Account Info](channel-info.md): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
+- [WeChat Channels Stream Detail](live-detail.md): Returns live-room details including anchor info, status, online count, and replay data using a live ID.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/collection-videos.json`](../../../../catalog/models/wechat-channels/v2/collection-videos.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/collection-videos

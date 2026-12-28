@@ -149,8 +149,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send only `videoId` to get the list of tracks. Add `languageCode` to request the caption content.
 - `format` accepts `srt`, `xml`, `json3`, or `txt`. The default is `srt`.
-- Get the `videoId` from a video URL, or from [YouTube Search](/apis/youtube/search) or [YouTube Channel Videos](/apis/youtube/channel-videos).
-- For a transcript endpoint, see [YouTube Video Transcript](/apis/youtube/video-transcript).
+- Get the `videoId` from a video URL, or from [YouTube Search](search.md) or [YouTube Channel Videos](channel-videos.md).
+- For a transcript endpoint, see [YouTube Video Transcript](video-transcript.md).
 
 ### Pricing
 

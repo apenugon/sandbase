@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the handle without the @, for example `realDonaldTrump`.
 - Each page holds 20 posts. To get the next page, send the same `handle` with `cursor` set to the `data.nextCursor` value from the previous response.
 - Post IDs are numeric strings, and the same ID appears at the end of each post `url`.
-- For account details, call [Truth Social Profile](/apis/truth-social/profile). To fetch a single post, call [Truth Social Post](/apis/truth-social/post).
+- For account details, call [Truth Social Profile](profile.md). To fetch a single post, call [Truth Social Post](post.md).
 
 ### Pricing
 

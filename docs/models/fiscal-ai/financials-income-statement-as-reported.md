@@ -360,7 +360,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Because reporting labels and groupings are defined by each company, these metrics cannot be compared across different companies; use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement) for standardized metrics.
+- Because reporting labels and groupings are defined by each company, these metrics cannot be compared across different companies; use [fiscal-ai/financials-income-statement](financials-income-statement.md) for standardized metrics.
 - The API returns the latest figures on file rather than point-in-time snapshots; restated periods are marked with `isRestated: true` and reference the update date in `lastSourceFilingDate`.
 - Metric values inside `metricsValues` are keyed by internal metric identifiers and are designed to be paired with the vendor's dictionary to resolve line item labels.
 - Data comes from Fiscal.ai and is returned as the source publishes it.

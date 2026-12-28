@@ -197,9 +197,9 @@ Real response to "In 3 short lines, list what information a model needs to place
 
 ### Related models
 
-- [Qwen3 VL 30B A3B Instruct](/models/alibaba/qwen3-vl-30b-a3b-instruct): the mid-size Qwen3-VL MoE with 3B active parameters and faster responses
-- [Qwen3 VL 8B Instruct](/models/alibaba/qwen3-vl-8b-instruct): the 8B dense Qwen3-VL model for lighter deployments
-- [Qwen3.5-35B-A3B](/models/alibaba/qwen3.5-35b-a3b): a later native vision-language model that Qwen says outperforms Qwen3-VL
+- [Qwen3 VL 30B A3B Instruct](qwen3-vl-30b-a3b-instruct.md): the mid-size Qwen3-VL MoE with 3B active parameters and faster responses
+- Qwen3 VL 8B Instruct: the 8B dense Qwen3-VL model for lighter deployments
+- [Qwen3.5-35B-A3B](qwen3.5-35b-a3b.md): a later native vision-language model that Qwen says outperforms Qwen3-VL
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen3-vl-235b-a22b-instruct.json`](../../../catalog/models/alibaba/qwen3-vl-235b-a22b-instruct.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen3-vl-235b-a22b-instruct

@@ -159,9 +159,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Accepts up to 100 platform-native identifiers per request, passed as a comma-separated string.
-- Supported platforms include apple (or itunes), spotify, youtube, rss, or any external link slug supported by [particle/podcasts-show-external-links](/apis/particle/podcasts-show-external-links).
+- Supported platforms include apple (or itunes), spotify, youtube, rss, or any external link slug supported by [particle/podcasts-show-external-links](podcasts-show-external-links.md).
 - If an identifier fails to resolve, the result entry will include the identifier field but omit the podcast object.
-- To find podcasts by title or keyword instead of platform ID, use [particle/podcasts-search](/apis/particle/podcasts-search).
+- To find podcasts by title or keyword instead of platform ID, use [particle/podcasts-search](podcasts-search.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

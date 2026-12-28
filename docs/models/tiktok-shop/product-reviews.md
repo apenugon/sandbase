@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Copy the product URL from a TikTok Shop product page. The number at the end of the URL is the product ID, which also appears as `productId` in each review.
 - To paginate, raise `page` from 1 and keep going while `data.hasMore` is `true`.
 - Set `region` to the two-letter country code of the product's shop, for example `US`.
-- Use [TikTok Shop Product](/apis/tiktok-shop/product) to get the product's own details, or [TikTok Shop Search](/apis/tiktok-shop/search) to find product URLs.
+- Use [TikTok Shop Product](product.md) to get the product's own details, or [TikTok Shop Search](search.md) to find product URLs.
 
 ### Pricing
 

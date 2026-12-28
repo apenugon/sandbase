@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the keyword in `search_word`. Chinese keywords such as `面膜` work.
 - The data sits in `data.dailyData`, one object per day, in ascending date order.
 - Several fields can be `null`, so check for `null` before you calculate with them.
-- Call [Xiaohongshu PGY related keywords](/apis/xiaohongshu/pgy/keyword-related) to find more keywords, or [Xiaohongshu PGY keyword overview](/apis/xiaohongshu/pgy/keyword-stat) for a summary of one keyword.
+- Call [Xiaohongshu PGY related keywords](keyword-related.md) to find more keywords, or [Xiaohongshu PGY keyword overview](keyword-stat.md) for a summary of one keyword.
 
 ### Pricing
 

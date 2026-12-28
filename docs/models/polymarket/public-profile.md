@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the wallet address in `address`. Both a proxy wallet and a user address are accepted.
-- Use [Polymarket Wallet Positions](/apis/polymarket/positions) with the `proxyWallet` value to see what this wallet currently holds.
-- Use [Polymarket Wallet Activity](/apis/polymarket/activity) to see this wallet's trades and other actions.
+- Use [Polymarket Wallet Positions](positions.md) with the `proxyWallet` value to see what this wallet currently holds.
+- Use [Polymarket Wallet Activity](activity.md) to see this wallet's trades and other actions.
 
 ### Pricing
 

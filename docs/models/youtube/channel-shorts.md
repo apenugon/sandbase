@@ -164,10 +164,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `channelId` must start with `UC`. `@username` handles are not supported. To find the ID from a channel URL, try [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id).
+- `channelId` must start with `UC`. `@username` handles are not supported. To find the ID from a channel URL, try [YouTube Channel ID from URL](web-v2/channel-id.md).
 - For the next page, pass the `continuation_token` value from the last response as `continuationToken`. Keep `channelId` the same. Continue while `has_more` is `true`.
-- To get full details for a Short, pass its `video_id` to [YouTube Video Details](/apis/youtube/video-detail).
-- To list the channel's regular uploads instead, use [YouTube Channel Videos](/apis/youtube/channel-videos).
+- To get full details for a Short, pass its `video_id` to [YouTube Video Details](video-detail.md).
+- To list the channel's regular uploads instead, use [YouTube Channel Videos](channel-videos.md).
 
 ### Pricing
 

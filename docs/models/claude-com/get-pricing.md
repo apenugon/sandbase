@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a specific tab name to `segment` (such as `individual`, `team_enterprise`, or `api`) to restrict results to a single pricing category.
 - Set `include_comparison` to true to populate the `comparison` field with detailed feature matrix tables.
-- Use [claude-com/get-page](/apis/claude-com/get-page) if you need raw page markup or text content beyond pricing data.
+- Use [claude-com/get-page](get-page.md) if you need raw page markup or text content beyond pricing data.
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

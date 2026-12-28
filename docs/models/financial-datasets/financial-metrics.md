@@ -193,7 +193,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `limit` is the total number of records across all pages. Each page holds up to 10 records, linked by `next_page_url`. Pass the `cursor` value from that URL to get the next page, and send no other filters with it.
 - Use `report_period` filters to select by period end date and `filing_date` filters to select by SEC filing date. Both use `YYYY-MM-DD`.
 - Set `exchange` to `LSE` for London listings. Price-based values are not yet available for those.
-- For the latest values only, call [Financial Datasets Get Financial Metrics Snapshot](/apis/financial-datasets/financial-metrics-snapshot). For the underlying statements, call [Financial Datasets Get Financial Statements](/apis/financial-datasets/financials).
+- For the latest values only, call [Financial Datasets Get Financial Metrics Snapshot](financial-metrics-snapshot.md). For the underlying statements, call [Financial Datasets Get Financial Statements](financials.md).
 
 ### Pricing
 

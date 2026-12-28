@@ -195,7 +195,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, leave `cursor` empty and keep `offset` at `0`. For the next page, pass back the `cursor` from the previous response. `offset` alone does not paginate.
 - Repeat the same `duration`, `sort` and `publish_time` values when you request the next page.
 - `sort` accepts `default`, `latest` or `hot`, or the numbers 0, 1 and 2. `publish_time` accepts `all`, `day`, `week` or `half_year`.
-- To search articles, accounts or other WeChat content, use [WeChat Search](/apis/wechat-search/v2/search) or [WeChat Account Search](/apis/wechat-search/search-account).
+- To search articles, accounts or other WeChat content, use [WeChat Search](search.md) or [WeChat Account Search](../search-account.md).
 
 ### Pricing
 
@@ -203,7 +203,7 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Search](/apis/wechat-search/v2/search): Search WeChat with one endpoint: official account articles, accounts, Channels videos, live streams, news and more.
+- [WeChat Search](search.md): Search WeChat with one endpoint: official account articles, accounts, Channels videos, live streams, news and more.
 
 ---
 Machine-readable: [`catalog/models/wechat-search/v2/search-videos.json`](../../../../catalog/models/wechat-search/v2/search-videos.json) · Store page: https://www.sandbase.ai/model/wechat-search/v2/search-videos

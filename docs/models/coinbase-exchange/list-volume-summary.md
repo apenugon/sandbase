@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pagination uses `limit` and `offset`; supply the returned `next_offset` value to fetch subsequent pages.
 - Volume fields return numeric strings or `null` when a specific execution channel (like spot order book) is unavailable for that pair.
 - Currency parameters (`base_currency` and `quote_currency`) accept alphanumeric codes up to 20 characters and are case-insensitive.
-- To retrieve order book state or individual trades for a discovered spot pair, use [coinbase-exchange/get-order-book](/apis/coinbase-exchange/get-order-book) or [coinbase-exchange/list-trades](/apis/coinbase-exchange/list-trades).
+- To retrieve order book state or individual trades for a discovered spot pair, use [coinbase-exchange/get-order-book](get-order-book.md) or [coinbase-exchange/list-trades](list-trades.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

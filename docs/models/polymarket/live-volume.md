@@ -149,8 +149,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `event_id` accepts several IDs separated by commas, with at most 20 distinct values. `id` and `eventId` work as aliases.
-- To find an event ID, call [Polymarket List events](/apis/polymarket/events) or [Polymarket Get event by slug](/apis/polymarket/events-slug).
-- To see details for an event, such as its markets and titles, call [Polymarket Get event by id](/apis/polymarket/events-by-id).
+- To find an event ID, call [Polymarket List events](events.md) or [Polymarket Get event by slug](events-slug.md).
+- To see details for an event, such as its markets and titles, call [Polymarket Get event by id](events-by-id.md).
 
 ### Pricing
 

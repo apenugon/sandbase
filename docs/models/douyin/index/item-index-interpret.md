@@ -175,10 +175,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `item_id` is the Douyin aweme ID, a numeric string such as `7660090930283744575`. You can find it with [Douyin Index Video Search](/apis/douyin/index/item-query).
-- Write `start_date` and `end_date` as `YYYYMMDD`, for example `20260704`. Call [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date) to see the dates that have data.
+- `item_id` is the Douyin aweme ID, a numeric string such as `7660090930283744575`. You can find it with [Douyin Index Video Search](item-query.md).
+- Write `start_date` and `end_date` as `YYYYMMDD`, for example `20260704`. Call [Douyin Index Valid Dates](all-valid-date.md) to see the dates that have data.
 - The sample response returned `"0"` scores and `null` ratios, so a video or date range can return empty values.
-- For the daily index values of the same video, call [Douyin Video Index Trend](/apis/douyin/index/item-index).
+- For the daily index values of the same video, call [Douyin Video Index Trend](item-index.md).
 
 ### Pricing
 
@@ -186,9 +186,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Index Area List](/apis/douyin/index/all-area): Returns the complete list of supported geographic areas available for Douyin Index queries.
-- [Douyin Index Valid Dates](/apis/douyin/index/all-valid-date): Returns the latest valid dates available for each data type in Douyin Index.
-- [Douyin Brand Popularity Cycles](/apis/douyin/index/brand-cycles): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
+- [Douyin Index Area List](all-area.md): Returns the complete list of supported geographic areas available for Douyin Index queries.
+- [Douyin Index Valid Dates](all-valid-date.md): Returns the latest valid dates available for each data type in Douyin Index.
+- [Douyin Brand Popularity Cycles](brand-cycles.md): Returns periodic brand popularity and cycle analysis data across platforms for a specified brand name and date range.
 
 ---
 Machine-readable: [`catalog/models/douyin/index/item-index-interpret.json`](../../../../catalog/models/douyin/index/item-index-interpret.json) · Store page: https://www.sandbase.ai/model/douyin/index/item-index-interpret

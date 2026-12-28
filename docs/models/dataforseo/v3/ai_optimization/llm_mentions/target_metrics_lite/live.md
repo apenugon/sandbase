@@ -208,8 +208,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `platform` to `google` or `chat_gpt` to get one row. Omit it to get both.
 - Each target object holds one `domain` or one `keyword`. You can send up to 10 targets.
-- For a fuller metric set, call [DataForSEO LLM Mentions Target Metrics](/apis/dataforseo/v3/ai_optimization/llm_mentions/target_metrics/live).
-- To compare several targets in one view, use [DataForSEO LLM Mentions Multi-Target Metrics](/apis/dataforseo/v3/ai_optimization/llm_mentions/multi_target_metrics/live).
+- For a fuller metric set, call [DataForSEO LLM Mentions Target Metrics](../target_metrics/live.md).
+- To compare several targets in one view, use [DataForSEO LLM Mentions Multi-Target Metrics](../multi_target_metrics/live.md).
 
 ### Pricing
 

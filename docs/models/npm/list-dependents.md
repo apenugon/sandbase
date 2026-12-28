@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `package` parameter supports scoped names like `@types/node` directly without URL-encoding.
 - Pagination is handled via the numeric `cursor` parameter representing item offsets in increments of 36.
 - Packages that do not exist return a `not_found` error, distinguishing them from valid packages that have zero dependents.
-- To find the aggregate dependent count rather than the itemized list, use [npm/search-packages](/apis/npm/search-packages).
+- To find the aggregate dependent count rather than the itemized list, use [npm/search-packages](search-packages.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each page holds 10 profiles. Pass `data.nextCursor` as `cursor` in the next request to get the next page, and omit `cursor` for the first page.
 - Filters that take IDs, such as `locationId`, `industryId`, `schoolId`, and `currentCompanyId`, need LinkedIn ID values, not names. `currentCompanyId` accepts several comma-separated IDs.
-- This API returns no full profile data and no emails. For full profile details call [LinkedIn Profile Search](/apis/linkedin/search-profiles) or [LinkedIn User Profile](/apis/linkedin/user-detail).
+- This API returns no full profile data and no emails. For full profile details call [LinkedIn Profile Search](search-profiles.md) or [LinkedIn User Profile](user-detail.md).
 - Use `data.items[].handle` or `data.items[].url` to identify each person in follow-up calls.
 
 ### Pricing

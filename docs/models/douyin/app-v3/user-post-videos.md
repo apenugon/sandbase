@@ -262,7 +262,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `count` should not exceed 20. The default is recommended.
 - `sort_type` is `0` for latest first (default) and `1` for hottest first.
 - For the first page, send `max_cursor` as `0`. For the next page, send the `max_cursor` value from the previous response.
-- Pass `aweme_id` values to [Douyin Video Statistics (Batch)](/apis/douyin/app-v3/multi-video-statistics), which takes comma-separated video IDs.
+- Pass `aweme_id` values to [Douyin Video Statistics (Batch)](multi-video-statistics.md), which takes comma-separated video IDs.
 
 ### Pricing
 
@@ -270,9 +270,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Hot Search List](/apis/douyin/app-v3/hot-search-list): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
-- [Douyin Video Statistics (Batch)](/apis/douyin/app-v3/multi-video-statistics): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
-- [Get Douyin brand hot search list data](/apis/douyin/app-v3/brand-hot-search-list): Get Douyin brand hot search category data.
+- [Douyin Hot Search List](hot-search-list.md): Get the Douyin hot search list and other boards (seeding, entertainment, social and challenge lists): trending words with heat values and video counts.
+- [Douyin Video Statistics (Batch)](multi-video-statistics.md): Get play, like, share and download counts for up to 50 Douyin videos in one request by passing comma-separated video IDs.
+- [Get Douyin brand hot search list data](brand-hot-search-list.md): Get Douyin brand hot search category data.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/user-post-videos.json`](../../../../catalog/models/douyin/app-v3/user-post-videos.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/user-post-videos

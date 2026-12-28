@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses 1-based indexing; supply the value from `next_page` to the `page` parameter to fetch the next 20 results.
 - An exact ISBN query returns only the matching single edition, whereas unknown queries return an empty `results` list.
-- Use the retrieved `book_id` to query [goodreads/book](/apis/goodreads/book) for full metadata or [goodreads/book-reviews](/apis/goodreads/book-reviews) for user commentary.
+- Use the retrieved `book_id` to query [goodreads/book](book.md) for full metadata or [goodreads/book-reviews](book-reviews.md) for user commentary.
 - If the standard search page is unavailable, page 1 returns search-box suggestions with at most 5 results, null values for `published_year` and `editions_count`, and no subsequent pages.
 - Data comes from Goodreads and is returned as the source publishes it.
 

@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Take `bv_id` from the Bilibili video link. It starts with `BV`, for example `BV1dFad6aEz9`.
 - The `data` list has one item per part. A single-part video returns one item with `page` set to 1.
-- Use [Bilibili Video Details](/apis/bilibili/web/one-video) for the video's general information.
-- Use [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid) if you need the numeric AID of the video.
+- Use [Bilibili Video Details](one-video.md) for the video's general information.
+- Use [Bilibili BV to AID Converter](bv-to-aid.md) if you need the numeric AID of the video.
 
 ### Pricing
 
@@ -175,9 +175,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/video-parts.json`](../../../../catalog/models/bilibili/web/video-parts.json) · Store page: https://www.sandbase.ai/model/bilibili/web/video-parts

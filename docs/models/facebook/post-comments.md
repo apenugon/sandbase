@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - `postId` is the numeric ID of the post, for example `2000749587967633`.
 - For the next page, pass the `cursor` value from the response as `cursor` with the same `postId`.
 - The fields `gif`, `image`, `sticker`, and `video` are `null` unless the comment has that attachment. `is_gif` and `is_sticker` are booleans.
-- To get the post itself, call [Facebook Post](/apis/facebook/post).
+- To get the post itself, call [Facebook Post](post.md).
 
 ### Pricing
 

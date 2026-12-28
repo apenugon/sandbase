@@ -163,8 +163,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the `productId` to [TikTok Shop Product](/apis/tiktok-shop/product) for full product detail, or to [TikTok Shop Product Reviews](/apis/tiktok-shop/product-reviews) for reviews.
-- Use `sellerId` with [TikTok Shop Store Products](/apis/tiktok-shop/shop-products) to list more products from the same shop.
+- Pass the `productId` to [TikTok Shop Product](product.md) for full product detail, or to [TikTok Shop Product Reviews](product-reviews.md) for reviews.
+- Use `sellerId` with [TikTok Shop Store Products](shop-products.md) to list more products from the same shop.
 - Set `limit` to cap the number of products. It is honoured only on US searches up to 30. Other countries return every product found.
 - `rating` is missing on some products, so handle items without it. To require `currency` or `reviewCount` in the output, list them in `requireFields`.
 

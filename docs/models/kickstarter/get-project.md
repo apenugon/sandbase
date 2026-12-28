@@ -246,7 +246,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You can identify the campaign using either `url` or a pair of `creator` and `slug` (where `slug` also accepts numeric project IDs).
 - Invalid creator or project identifiers will result in a `not_found` error.
-- Project identifiers can be discovered dynamically using [kickstarter/search-projects](/apis/kickstarter/search-projects) or [kickstarter/suggest-projects](/apis/kickstarter/suggest-projects).
+- Project identifiers can be discovered dynamically using [kickstarter/search-projects](search-projects.md) or [kickstarter/suggest-projects](suggest-projects.md).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

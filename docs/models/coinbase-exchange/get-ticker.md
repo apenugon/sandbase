@@ -166,9 +166,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The `product_id` parameter is case-insensitive and requires standard `BASE-QUOTE` notation, matching product IDs available from [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
+- The `product_id` parameter is case-insensitive and requires standard `BASE-QUOTE` notation, matching product IDs available from [coinbase-exchange/list-products](list-products.md).
 - All monetary quantities, prices, and volumes are returned as strings to prevent floating-point precision loss.
-- If you need market depth beyond the top bid and ask prices, use [coinbase-exchange/get-order-book](/apis/coinbase-exchange/get-order-book).
+- If you need market depth beyond the top bid and ask prices, use [coinbase-exchange/get-order-book](get-order-book.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

@@ -197,7 +197,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `video_id` when you can. The API ignores `video_url` if `video_id` is set.
 - The `video_id` is the value after `v=` in a watch URL, such as `dQw4w9WgXcQ`.
 - Stream URLs are time-limited. Use them within `expires_in_seconds` of the call.
-- For title, description and stats without stream links, see [YouTube Video Information (V2)](/apis/youtube/web-v2/video-info-v2). For captions, see [YouTube Video Captions](/apis/youtube/web-v2/video-captions).
+- For title, description and stats without stream links, see [YouTube Video Information (V2)](video-info-v2.md). For captions, see [YouTube Video Captions](video-captions.md).
 
 ### Pricing
 
@@ -205,9 +205,9 @@ $0.004 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/video-streams-v2.json`](../../../../catalog/models/youtube/web-v2/video-streams-v2.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/video-streams-v2

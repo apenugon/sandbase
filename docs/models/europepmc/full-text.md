@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identify documents using 'id' (accepting PMID, PMCID, Europe PMC preprint ID, or DOI) or provide an article 'url' from supported domains like europepmc.org, biorxiv.org, or doi.org.
 - Use the 'sections' parameter to request specific parts (e.g., 'methods', 'results', 'tables'); if a requested part is missing, the response includes a 'section_absent' warning and lists present sections in 'message'.
 - If an article is restricted to non-commercial use or lacks an open full-text XML license, the API omits the text and sets 'availability' to 'license_restricted' or 'not_available'.
-- To check if an article has an accessible full text or to fetch basic metadata before requesting full content, check the 'full_text' status using [europepmc/search](/apis/europepmc/search) or [europepmc/get](/apis/europepmc/get).
+- To check if an article has an accessible full text or to fetch basic metadata before requesting full content, check the 'full_text' status using [europepmc/search](search.md) or [europepmc/get](get.md).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

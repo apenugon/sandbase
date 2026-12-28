@@ -204,8 +204,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The first request needs only `note_id`. The default sort is `latest_v2`.
 - To get the next page, pass the `data.cursor` value as `cursor`. Also pass the matching `index` and `pageArea` values from the previous response. Stop when `data.has_more` is `false`.
-- Note IDs are 24-character hex strings, such as `697c0eee000000000a03c308`. Take them from a note search or a user's posted notes, for example [Xiaohongshu (RED) Note Search](/apis/xiaohongshu/app-v2/search-notes) or [Xiaohongshu (RED) User Posted Notes](/apis/xiaohongshu/app-v2/user-posted-notes).
-- For the note itself, call [Xiaohongshu (RED) Image Note Details](/apis/xiaohongshu/app-v2/image-note-detail) or [Xiaohongshu (RED) Video Note Detail](/apis/xiaohongshu/app-v2/video-note-detail).
+- Note IDs are 24-character hex strings, such as `697c0eee000000000a03c308`. Take them from a note search or a user's posted notes, for example [Xiaohongshu (RED) Note Search](search-notes.md) or [Xiaohongshu (RED) User Posted Notes](user-posted-notes.md).
+- For the note itself, call [Xiaohongshu (RED) Image Note Details](image-note-detail.md) or [Xiaohongshu (RED) Video Note Detail](video-note-detail.md).
 
 ### Pricing
 
@@ -213,9 +213,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Note Search](/apis/xiaohongshu/app-v2/search-notes): Search Xiaohongshu (RED / Little Red Book) notes by keyword and get titles, authors, cover images and like, collect, comment and share counts, with sort, note-…
-- [Get creator hot inspiration feed](/apis/xiaohongshu/app-v2/creator-hot-inspiration-feed): Get creator center hot inspiration feed, using cursor pagination.
-- [Get creator inspiration feed](/apis/xiaohongshu/app-v2/creator-inspiration-feed): Get creator center recommended inspiration feed, using cursor pagination.
+- [Xiaohongshu (RED) Note Search](search-notes.md): Search Xiaohongshu (RED / Little Red Book) notes by keyword and get titles, authors, cover images and like, collect, comment and share counts, with sort, note-…
+- [Get creator hot inspiration feed](creator-hot-inspiration-feed.md): Get creator center hot inspiration feed, using cursor pagination.
+- [Get creator inspiration feed](creator-inspiration-feed.md): Get creator center recommended inspiration feed, using cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/app-v2/note-comments.json`](../../../../catalog/models/xiaohongshu/app-v2/note-comments.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/app-v2/note-comments

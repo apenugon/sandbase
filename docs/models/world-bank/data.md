@@ -188,8 +188,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `date` and `mrv` parameters are mutually exclusive; `date` accepts single periods or ranges like `2015:2024`, while `mrv` fetches the N most recent periods with values.
 - Queries returning no matching rows succeed with an empty `records` array and an informational message in `warnings`.
-- To find valid codes before querying observations, search available series using [world-bank/indicators](/apis/world-bank/indicators) and [world-bank/countries](/apis/world-bank/countries).
-- International Debt Statistics (source 6) series cannot be queried with this endpoint; use [world-bank/source-data](/apis/world-bank/source-data) instead.
+- To find valid codes before querying observations, search available series using [world-bank/indicators](indicators.md) and [world-bank/countries](countries.md).
+- International Debt Statistics (source 6) series cannot be queried with this endpoint; use [world-bank/source-data](source-data.md) instead.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

@@ -220,8 +220,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Take `music_id` from a video's music data, or from [TikTok Music Search](/apis/tiktok/app-v3/music-search-result).
-- Call [TikTok Music Video List](/apis/tiktok/app-v3/music-video-list) next to see videos that use the track.
+- Take `music_id` from a video's music data, or from [TikTok Music Search](music-search-result.md).
+- Call [TikTok Music Video List](music-video-list.md) next to see videos that use the track.
 - `music_info.extra` and `music_chart_rank.chart_music_info` are JSON strings. Parse them again to read their contents.
 
 ### Pricing
@@ -230,9 +230,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok LIVE Status](/apis/tiktok/app-v3/check-live-room-online): Check whether a TikTok LIVE room is currently live by room ID.
-- [TikTok Room Online Status Batch](/apis/tiktok/app-v3/check-live-room-online-batch): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
-- [TikTok Content Translation](/apis/tiktok/app-v3/content-translate): Translates provided text content into a designated target language.
+- [TikTok LIVE Status](check-live-room-online.md): Check whether a TikTok LIVE room is currently live by room ID.
+- [TikTok Room Online Status Batch](check-live-room-online-batch.md): Returns the online availability status for multiple TikTok broadcast rooms in a single request.
+- [TikTok Content Translation](content-translate.md): Translates provided text content into a designated target language.
 
 ---
 Machine-readable: [`catalog/models/tiktok/app-v3/music-detail.json`](../../../../catalog/models/tiktok/app-v3/music-detail.json) · Store page: https://www.sandbase.ai/model/tiktok/app-v3/music-detail

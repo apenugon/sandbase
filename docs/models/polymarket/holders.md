@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `condition` value from a market record. [Polymarket Get market by slug](/apis/polymarket/markets-slug) is one way to find it.
+- Get the `condition` value from a market record. [Polymarket Get market by slug](markets-slug.md) is one way to find it.
 - `limit` applies per outcome token, so a request with `limit` set to `2` returns up to 2 holders for each token.
 - To read the next page, pass `pagination.next_cursor` as `cursor`. The cursor holds the window and overrides `limit`.
 - Use `include_pnl=true` with exactly one `condition`. Without it you can send up to 20 comma-separated values.

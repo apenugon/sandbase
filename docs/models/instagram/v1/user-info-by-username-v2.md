@@ -166,8 +166,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the handle without the `@` sign, for example `instagram`.
 - `edge_owner_to_timeline_media.edges` holds only a few recent posts. This API has no pagination parameter.
-- Call [Instagram User Posts (V1)](/apis/instagram/v1/user-posts) to list more posts for the account.
-- Call [Instagram User Profile by ID](/apis/instagram/v1/user-info-by-id) if you already have the numeric `id`.
+- Call [Instagram User Posts (V1)](user-posts.md) to list more posts for the account.
+- Call [Instagram User Profile by ID](user-info-by-id.md) if you already have the numeric `id`.
 
 ### Pricing
 
@@ -175,9 +175,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/user-info-by-username-v2.json`](../../../../catalog/models/instagram/v1/user-info-by-username-v2.json) · Store page: https://www.sandbase.ai/model/instagram/v1/user-info-by-username-v2

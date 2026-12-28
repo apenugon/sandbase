@@ -150,8 +150,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the `url` from the address bar of a Reddit video post, or pass a direct `v.redd.it` link.
 - Leave `language` out to use the default `en`. Set it to another two-letter code to change the transcript language.
-- To get the title, score and author of the same post, call [Reddit Post](/apis/reddit/post) or [Reddit Post Details](/apis/reddit/app/post-details).
-- To read the discussion under the video, call [Reddit Post Comments](/apis/reddit/post-comments).
+- To get the title, score and author of the same post, call [Reddit Post](post.md) or [Reddit Post Details](app/post-details.md).
+- To read the discussion under the video, call [Reddit Post Comments](post-comments.md).
 
 ### Pricing
 

@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Identify the channel using either the `handle` (e.g., 'nasa') or `channelId` parameter.
 - Paginate through results by passing the returned `continuationToken` back as a request parameter in subsequent requests.
 - When posts do not attach videos or images, fields like `video` and `image` resolve to `null`, and `images` returns an empty array.
-- To retrieve individual community post data by post ID, use [scrapecreators/youtube-community-post](/apis/scrapecreators/youtube-community-post), or fetch regular channel uploads using [scrapecreators/youtube-channel-videos](/apis/scrapecreators/youtube-channel-videos).
+- To retrieve individual community post data by post ID, use scrapecreators/youtube-community-post, or fetch regular channel uploads using [scrapecreators/youtube-channel-videos](youtube-channel-videos.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

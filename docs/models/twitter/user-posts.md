@@ -243,10 +243,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `restId` is the numeric user ID, such as `44196397`. Get it from the `rest_id` field of a profile call like [Twitter User Profile](/apis/twitter/user-detail).
+- `restId` is the numeric user ID, such as `44196397`. Get it from the `rest_id` field of a profile call like [Twitter User Profile](user-detail.md).
 - To get the next page, send `next_cursor` from the response as `cursor` with the same `restId`.
-- Some fields in `user`, such as `desc`, `friends` and `statuses_count`, can be `null`. Use [Twitter User Profile](/apis/twitter/user-detail) for full profile data.
-- To fetch full detail for one post, pass its `tweet_id` to [Twitter Post Detail](/apis/twitter/post-detail).
+- Some fields in `user`, such as `desc`, `friends` and `statuses_count`, can be `null`. Use [Twitter User Profile](user-detail.md) for full profile data.
+- To fetch full detail for one post, pass its `tweet_id` to [Twitter Post Detail](post-detail.md).
 
 ### Pricing
 

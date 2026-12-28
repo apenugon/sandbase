@@ -183,7 +183,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - All time buckets are zero-filled and UTC-aligned, with weekly intervals starting on Monday.
 - The keyword_search and semantic_search parameters are mutually exclusive, and semantic_search requires published_after to be set.
-- To retrieve individual episode records instead of aggregate trend counts, query [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) or [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
+- To retrieve individual episode records instead of aggregate trend counts, query [particle/podcasts-episodes-search](podcasts-episodes-search.md) or [particle/podcasts-episodes-list](podcasts-episodes-list.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

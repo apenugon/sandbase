@@ -165,7 +165,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `company_number` parameter must match the eight-character pattern `^[A-Z0-9]{8}$`, maintaining uppercase letters and leading zeros.
 - An unavailable insolvency record or route does not guarantee the absence of insolvency proceedings.
-- To review broader corporate status or secured debts, check [Company Profile](/apis/companies-house/company) and [Charges](/apis/companies-house/charges).
+- To review broader corporate status or secured debts, check [Company Profile](company.md) and [Charges](charges.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

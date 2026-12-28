@@ -166,9 +166,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `oAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
+- Get `oAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
 - `platform` accepts `SHORT_VIDEO` (default), `LIVE_STREAMING`, `PICTURE_TEXT` and `SHORT_DRAMA`. `linkType` accepts `CONNECTED` (default), `AWARE`, `INTERESTED`, `LIKE` and `FOLLOW`.
-- For the follower side of the audience, call [Douyin Xingtu Follower Distribution](/apis/douyin/xingtu-v3/data-sp-author-fans-distribution).
+- For the follower side of the audience, call [Douyin Xingtu Follower Distribution](data-sp-author-fans-distribution.md).
 - Text values such as `distribution_key` and `description` are in Chinese.
 
 ### Pricing

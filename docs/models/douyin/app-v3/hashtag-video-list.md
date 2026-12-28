@@ -217,7 +217,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Start with `cursor` set to `0`. For the next page, send the `cursor` value from the previous response.
 - Check `has_more` before you request another page. The `aweme_list` array was empty in this response, and the videos were in `mix_list`.
 - Keep `count` at its default. The parameter description warns that other values can cause bugs.
-- Use [Douyin Hashtag Details](/apis/douyin/app-v3/hashtag-detail) for information about the hashtag itself, and [Douyin Single Video Details](/apis/douyin/app-v3/one-video) to look up one video by its id.
+- Use [Douyin Hashtag Details](hashtag-detail.md) for information about the hashtag itself, and [Douyin Single Video Details](one-video.md) to look up one video by its id.
 
 ### Pricing
 
@@ -225,9 +225,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Brand Hot Search List](/apis/douyin/app-v3/brand-hot-search-list): Returns the current Douyin brand hot search list and category data.
-- [Douyin Brand Hot Search List Detail](/apis/douyin/app-v3/brand-hot-search-list-detail): Returns detailed brand hot search list data from Douyin for a specific category.
-- [Douyin Short Link Generator](/apis/douyin/app-v3/generate-short-url): Converts a standard Douyin web link into a shortened Douyin URL.
+- [Douyin Brand Hot Search List](brand-hot-search-list.md): Returns the current Douyin brand hot search list and category data.
+- [Douyin Brand Hot Search List Detail](brand-hot-search-list-detail.md): Returns detailed brand hot search list data from Douyin for a specific category.
+- [Douyin Short Link Generator](generate-short-url.md): Converts a standard Douyin web link into a shortened Douyin URL.
 
 ---
 Machine-readable: [`catalog/models/douyin/app-v3/hashtag-video-list.json`](../../../../catalog/models/douyin/app-v3/hashtag-video-list.json) · Store page: https://www.sandbase.ai/model/douyin/app-v3/hashtag-video-list

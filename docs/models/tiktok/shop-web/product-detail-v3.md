@@ -163,9 +163,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `product_id` is a long numeric string, for example `1732108663255959373`. If you only have a share link, call [TikTok Shop Product ID by Share Link](/apis/tiktok/shop-web/product-id-by-share-link) first.
+- `product_id` is a long numeric string, for example `1732108663255959373`. If you only have a share link, call [TikTok Shop Product ID by Share Link](product-id-by-share-link.md) first.
 - `region` takes `US`, `GB`, `SG`, `MY`, `PH`, `TH`, `VN` or `ID`. The default is `SG`.
-- This response for the sample product holds page configuration only. For other product data, try [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2) or [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail).
+- This response for the sample product holds page configuration only. For other product data, try [TikTok Shop Product Details (V2)](product-detail-v2.md) or [TikTok Shop Product Details](product-detail.md).
 
 ### Pricing
 
@@ -173,9 +173,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Shop Product Details](/apis/tiktok/shop-web/product-detail): Retrieves full product details and page component information from TikTok Shop by product ID.
-- [TikTok Shop Product Details (V2)](/apis/tiktok/shop-web/product-detail-v2): Returns basic product details from TikTok Shop for a specified item.
-- [TikTok Shop Product ID by Share Link](/apis/tiktok/shop-web/product-id-by-share-link): Returns the TikTok Shop product identifier extracted from a provided product share link.
+- [TikTok Shop Product Details](product-detail.md): Retrieves full product details and page component information from TikTok Shop by product ID.
+- [TikTok Shop Product Details (V2)](product-detail-v2.md): Returns basic product details from TikTok Shop for a specified item.
+- [TikTok Shop Product ID by Share Link](product-id-by-share-link.md): Returns the TikTok Shop product identifier extracted from a provided product share link.
 
 ---
 Machine-readable: [`catalog/models/tiktok/shop-web/product-detail-v3.json`](../../../../catalog/models/tiktok/shop-web/product-detail-v3.json) · Store page: https://www.sandbase.ai/model/tiktok/shop-web/product-detail-v3

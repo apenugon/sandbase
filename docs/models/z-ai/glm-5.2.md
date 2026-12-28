@@ -197,9 +197,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GLM 5.3](/models/z-ai/glm-5.3): same base model with expanded post-training; thinking always on
-- [GLM 5.3 Flash](/models/z-ai/glm-5.3-flash): newer and cheaper multimodal model that Z.ai says beats GLM-5.2
-- [GLM 5.4](/models/z-ai/glm-5.4): current flagship with a Loop Transformer and multimodal input
+- [GLM 5.3](glm-5.3.md): same base model with expanded post-training; thinking always on
+- [GLM 5.3 Flash](glm-5.3-flash.md): newer and cheaper multimodal model that Z.ai says beats GLM-5.2
+- [GLM 5.4](glm-5.4.md): current flagship with a Loop Transformer and multimodal input
 
 ---
 Machine-readable: [`catalog/models/z-ai/glm-5.2.json`](../../../catalog/models/z-ai/glm-5.2.json) · Store page: https://www.sandbase.ai/model/z-ai/glm-5.2

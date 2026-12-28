@@ -139,8 +139,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a top-level array, not an object. It has no named fields.
 - Video IDs come back as strings of digits. Keep them as strings in your code.
-- To fetch details for a video once you have its ID, call [TikTok Video Detail](/apis/tiktok/web/post-detail).
-- To resolve one link at a time, use [TikTok Video ID from URL](/apis/tiktok/web/aweme-id).
+- To fetch details for a video once you have its ID, call [TikTok Video Detail](post-detail.md).
+- To resolve one link at a time, use [TikTok Video ID from URL](aweme-id.md).
 
 ### Pricing
 
@@ -148,9 +148,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok User Sec User ID Extractor](/apis/tiktok/web/all-sec-user-id): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
-- [TikTok Profile Unique IDs](/apis/tiktok/web/all-unique-id): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
-- [TikTok Video ID from URL](/apis/tiktok/web/aweme-id): Extracts and returns the unique single video ID from a provided TikTok video link.
+- [TikTok User Sec User ID Extractor](all-sec-user-id.md): Returns a list of sec_user_id identifiers corresponding to TikTok user profile URLs.
+- [TikTok Profile Unique IDs](all-unique-id.md): Resolves a batch of TikTok user homepage links to retrieve their corresponding unique identifiers.
+- [TikTok Video ID from URL](aweme-id.md): Extracts and returns the unique single video ID from a provided TikTok video link.
 
 ---
 Machine-readable: [`catalog/models/tiktok/web/all-aweme-id.json`](../../../../catalog/models/tiktok/web/all-aweme-id.json) · Store page: https://www.sandbase.ai/model/tiktok/web/all-aweme-id

@@ -132,9 +132,9 @@ Flat price per call. Failed calls, including lookups whose target does not exist
 
 ### Related APIs
 
-- [LinkedIn Company Profile](/apis/linkedin/web-v2/company-profile): Returns LinkedIn company profile details, including affiliated organizations, using a direct company page URL.
-- [LinkedIn Job Details](/apis/linkedin/web-v2/job-detail): Returns detailed information for a specific LinkedIn job posting via its URL.
-- [LinkedIn Post Comments](/apis/linkedin/web-v2/post-comments): Returns comments for a specific LinkedIn post using its activity URN.
+- [LinkedIn Company Profile](company-profile.md): Returns LinkedIn company profile details, including affiliated organizations, using a direct company page URL.
+- [LinkedIn Job Details](job-detail.md): Returns detailed information for a specific LinkedIn job posting via its URL.
+- [LinkedIn Post Comments](post-comments.md): Returns comments for a specific LinkedIn post using its activity URN.
 
 ---
 Machine-readable: [`catalog/models/linkedin/web-v2/company-posts.json`](../../../../catalog/models/linkedin/web-v2/company-posts.json) · Store page: https://www.sandbase.ai/model/linkedin/web-v2/company-posts

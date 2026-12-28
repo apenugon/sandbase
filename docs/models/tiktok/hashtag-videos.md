@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `hashtag` without the # prefix, for example `cooking`.
 - To get more videos, send `data.nextCursor` as `cursor` in the next request. `limit` accepts 1 to 20.
 - `requireFields` limits serving to a source that returns every field you name, such as `playCount` or `soundClipId`. It can raise the price of the call.
-- For a single video in more detail, use [TikTok Video Details](/apis/tiktok/app-v3/one-video). For tag-level stats, use [TikTok Hashtag Detail](/apis/tiktok/app-v3/hashtag-detail).
+- For a single video in more detail, use [TikTok Video Details](app-v3/one-video.md). For tag-level stats, use [TikTok Hashtag Detail](app-v3/hashtag-detail.md).
 
 ### Pricing
 

@@ -148,9 +148,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - This API takes no parameters. Send an empty JSON object `{}`.
-- Pass a reel `url` or `shortcode` to [Instagram Post Details](/apis/instagram/post-detail) for more data on one reel.
-- Use [Instagram Reel Transcript](/apis/instagram/reel-transcript) to get the spoken text of a reel.
-- Use `handle` with [Instagram Profile](/apis/instagram/profile) to look up the creator.
+- Pass a reel `url` or `shortcode` to [Instagram Post Details](post-detail.md) for more data on one reel.
+- Use [Instagram Reel Transcript](reel-transcript.md) to get the spoken text of a reel.
+- Use `handle` with [Instagram Profile](profile.md) to look up the creator.
 
 ### Pricing
 

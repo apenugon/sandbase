@@ -136,7 +136,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send an empty JSON object `{}` as the request body. There are no parameters and no pagination.
 - Category `id` values follow the pattern `homefeed.<channel>_v3`.
-- To read posts from the homepage, call [Xiaohongshu (RED) Homepage Feed](/apis/xiaohongshu/web-v3/homefeed).
+- To read posts from the homepage, call [Xiaohongshu (RED) Homepage Feed](homefeed.md).
 
 ### Pricing
 
@@ -144,9 +144,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Xiaohongshu (RED) Homepage Feed](/apis/xiaohongshu/web-v3/homefeed): Retrieves recommended notes from the Xiaohongshu homepage feed.
-- [Xiaohongshu (RED) Web Note Details](/apis/xiaohongshu/web-v3/note-detail): Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.
-- [Xiaohongshu (RED) Search Suggestions](/apis/xiaohongshu/web-v3/search-suggest): Returns search query suggestions and autocomplete terms from Xiaohongshu (RED).
+- [Xiaohongshu (RED) Homepage Feed](homefeed.md): Retrieves recommended notes from the Xiaohongshu homepage feed.
+- [Xiaohongshu (RED) Web Note Details](note-detail.md): Returns detailed information for a specific Xiaohongshu note using its identifier and security token obtained from a web share link.
+- [Xiaohongshu (RED) Search Suggestions](search-suggest.md): Returns search query suggestions and autocomplete terms from Xiaohongshu (RED).
 
 ---
 Machine-readable: [`catalog/models/xiaohongshu/web-v3/homefeed-categories.json`](../../../../catalog/models/xiaohongshu/web-v3/homefeed-categories.json) · Store page: https://www.sandbase.ai/model/xiaohongshu/web-v3/homefeed-categories

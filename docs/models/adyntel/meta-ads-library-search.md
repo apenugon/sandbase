@@ -274,7 +274,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Filter by country using an ISO two-letter country code or pass "ALL" to search globally.
 - Paginate through results by passing the returned continuation_token into subsequent requests.
 - When results is empty or the endpoint returns an HTTP 204 status, no credits are deducted.
-- To retrieve advertisements directly associated with a specific brand instead of searching by keyword, use [adyntel/meta-ads-library-advertiser](/apis/adyntel/meta-ads-library-advertiser).
+- To retrieve advertisements directly associated with a specific brand instead of searching by keyword, use [adyntel/meta-ads-library-advertiser](meta-ads-library-advertiser.md).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

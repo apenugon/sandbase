@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use `limit` to set the total number of records. Each page holds up to 10 records, and `next_page_url` links to the next page.
 - Pass the `cursor` from `next_page_url` to get the next page. When you send `cursor`, all other parameters are ignored.
 - Get valid `name` values from the `/insider-trades/names` endpoint and valid `transaction_type` values from the `/insider-trades/transaction-types` endpoint.
-- To see the filings behind a trade, call [Financial Datasets Get Company SEC Filings](/apis/financial-datasets/filings).
+- To see the filings behind a trade, call [Financial Datasets Get Company SEC Filings](filings.md).
 
 ### Pricing
 

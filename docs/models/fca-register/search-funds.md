@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query parameter matches fund names and Product Reference Numbers (PRNs) case-insensitively.
 - Searches with no matching register records return an HTTP 200 response with a total of 0 and an empty results array.
 - Pagination uses 1-based indexing for page and defaults to 20 records per slice via page_size.
-- Use the fund identifiers found in search results to retrieve detailed fund information via [fca-register/get-fund](/apis/fca-register/get-fund).
+- Use the fund identifiers found in search results to retrieve detailed fund information via [fca-register/get-fund](get-fund.md).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is controlled using the `page` parameter (0–100,000) alongside `pageSize`, which supports a maximum of 100 items per call.
 - Ticker, ISIN, and CUSIP identifier filters accept comma-separated strings with a limit of up to 50 values per request.
-- For broader full-article news coverage, use [benzinga/news-search](/apis/benzinga/news-search); for direct company announcements, use [benzinga/news-press-releases](/apis/benzinga/news-press-releases).
+- For broader full-article news coverage, use [benzinga/news-search](news-search.md); for direct company announcements, use [benzinga/news-press-releases](news-press-releases.md).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

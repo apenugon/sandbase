@@ -207,7 +207,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The url parameter must be a full canonical TikTok video URL; short links are not supported.
 - Use content_type to request alternative data such as 'comments', 'transcript', or 'audio' instead of the default 'data' view.
 - Pagination is explicit when querying paginated content like comments, requiring the pagination_token from previous responses.
-- To discover video URLs across a user's account, query [influencers-club/tiktok-creator-posts](/apis/influencers-club/tiktok-creator-posts).
+- To discover video URLs across a user's account, query [influencers-club/tiktok-creator-posts](tiktok-creator-posts.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

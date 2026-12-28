@@ -207,7 +207,7 @@ Only input tokens are billed: the state and the questions.
 
 ### Related models
 
-- [Jev 1.13](/models/typesafe/jev-1.13): the previous Jev version, without Box questions.
+- [Jev 1.13](jev-1.13.md): the previous Jev version, without Box questions.
 
 ---
 Machine-readable: [`catalog/models/typesafe/jev-1.14.json`](../../../catalog/models/typesafe/jev-1.14.json) · Store page: https://www.sandbase.ai/model/typesafe/jev-1.14

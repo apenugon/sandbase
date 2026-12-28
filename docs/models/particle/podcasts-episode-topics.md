@@ -99,7 +99,7 @@ The Particle Podcasts Episode Topics API returns taxonomy topics assigned to a s
 ### Use cases
 
 - Tag and classify podcast episodes automatically by subject matter in a content management system.
-- Extract topic IDs to filter related content in [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
+- Extract topic IDs to filter related content in [particle/podcasts-episodes-list](podcasts-episodes-list.md).
 - Display hierarchical category breadcrumbs on an episode details page.
 - Analyze common thematic categories discussed across specific podcast episodes.
 
@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- The 'id' parameter must be an episode ID or slug (such as an 'id' from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search)); podcast show slugs are not accepted.
+- The 'id' parameter must be an episode ID or slug (such as an 'id' from [particle/podcasts-episodes-search](podcasts-episodes-search.md)); podcast show slugs are not accepted.
 - Omit the 'limit' parameter to return all assigned topics in a single response.
 - Paginate large result sets by supplying the opaque 'cursor' string along with matching filter parameters.
 - Data comes from Particle and is returned as the source publishes it.

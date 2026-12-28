@@ -161,7 +161,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request body is an empty object `{}`. No parameters are needed.
 - Image fields differ between banners. Check that `banner_image` or `collection_banner_url` exists before you read it. One banner returns `collection_banner_uri` as an empty string instead of an image object.
 - The `width` and `height` values in the image objects are `1` in this response, so do not use them as real image sizes.
-- For other discover page data, call [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab) or [Lemon8 Hot Search Keywords](/apis/lemon8/app/hot-search-keywords).
+- For other discover page data, call [Lemon8 Discover Page Content](discover-tab.md) or [Lemon8 Hot Search Keywords](hot-search-keywords.md).
 
 ### Pricing
 
@@ -169,9 +169,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab): Returns the main content featured on the Lemon8 discover tab.
-- [Lemon8 Discover Editor Picks](/apis/lemon8/app/discover-tab-information-tabs): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
-- [Lemon8 Hot Search Keywords](/apis/lemon8/app/hot-search-keywords): Returns trending search keywords and topics currently popular on Lemon8.
+- [Lemon8 Discover Page Content](discover-tab.md): Returns the main content featured on the Lemon8 discover tab.
+- [Lemon8 Discover Editor Picks](discover-tab-information-tabs.md): Returns the Editor's Picks and discover tab information from the Lemon8 mobile app.
+- [Lemon8 Hot Search Keywords](hot-search-keywords.md): Returns trending search keywords and topics currently popular on Lemon8.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/discover-banners.json`](../../../../catalog/models/lemon8/app/discover-banners.json) · Store page: https://www.sandbase.ai/model/lemon8/app/discover-banners

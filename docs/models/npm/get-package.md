@@ -180,7 +180,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - You must supply either `name` or `url`; scoped packages should be unencoded in the `name` field (e.g., `@types/node`).
 - Setting `include_versions` or `include_readme` to `true` increases response payload sizes significantly for large packages.
-- To retrieve dependency trees, metadata, or tarball URLs for a single specific release, use [npm/get-package-version](/apis/npm/get-package-version).
+- To retrieve dependency trees, metadata, or tarball URLs for a single specific release, use [npm/get-package-version](get-package-version.md).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

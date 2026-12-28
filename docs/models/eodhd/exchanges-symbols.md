@@ -158,7 +158,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Full exchange responses are not paginated and can exceed 50,000 rows for large markets like the US.
 - The symbols parameter accepts a maximum of 10 comma-separated codes without suffixes; unknown codes are omitted from the output.
-- Use [eodhd/exchanges-list](/apis/eodhd/exchanges-list) to find valid exchange identifiers, or [eodhd/symbols-search](/apis/eodhd/symbols-search) to locate an instrument by company name.
+- Use [eodhd/exchanges-list](exchanges-list.md) to find valid exchange identifiers, or [eodhd/symbols-search](symbols-search.md) to locate an instrument by company name.
 - An unknown exchange code returns a 404 response, while valid exchanges with no matching filter criteria return an empty array.
 - Data comes from EODHD and is returned as the source publishes it.
 

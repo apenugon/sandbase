@@ -148,7 +148,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Both language and code query parameters are optional; sending an empty object returns all projects.
-- Use [wikipedia/reference-languages](/apis/wikipedia/reference-languages) to look up valid language codes to supply to the language parameter.
+- Use [wikipedia/reference-languages](reference-languages.md) to look up valid language codes to supply to the language parameter.
 - The response returns an array directly at the root rather than nested inside an envelope object.
 - Data comes from Wikipedia and is returned as the source publishes it.
 

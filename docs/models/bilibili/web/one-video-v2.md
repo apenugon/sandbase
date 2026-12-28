@@ -178,9 +178,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Both `a_id` and `c_id` are required and are sent as strings.
-- If you only have a `bvid`, call [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid) to get the `a_id`.
-- To list the parts and `cid` values of a video, call [Bilibili Video Parts](/apis/bilibili/web/video-parts).
-- For stream addresses, use [Bilibili Video Playback URL](/apis/bilibili/web/video-playurl).
+- If you only have a `bvid`, call [Bilibili BV to AID Converter](bv-to-aid.md) to get the `a_id`.
+- To list the parts and `cid` values of a video, call [Bilibili Video Parts](video-parts.md).
+- For stream addresses, use [Bilibili Video Playback URL](video-playurl.md).
 
 ### Pricing
 
@@ -188,9 +188,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/one-video-v2.json`](../../../../catalog/models/bilibili/web/one-video-v2.json) · Store page: https://www.sandbase.ai/model/bilibili/web/one-video-v2

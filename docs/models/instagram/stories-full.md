@@ -165,8 +165,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the handle without the @, for example `nba`.
 - Set `requireFields` to `audioId`, `soundAuthor`, or `soundTitle` to force a source that returns those fields. This can raise the price.
-- Use [Instagram User Highlights](/apis/instagram/user-highlights) for saved stories that stay on a profile after the 24-hour window.
-- Use [Instagram Stories (basic)](/apis/instagram/stories-thin) for a lighter version of this data.
+- Use [Instagram User Highlights](user-highlights.md) for saved stories that stay on a profile after the 24-hour window.
+- Use [Instagram Stories (basic)](stories-thin.md) for a lighter version of this data.
 
 ### Pricing
 

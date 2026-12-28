@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination is 1-indexed via `pageNumber`, with `pageSize` supporting up to 250 records per page.
-- The retrieved `holderId` UUID can be supplied to [fiscal-ai/ownership-holder-holdings](/apis/fiscal-ai/ownership-holder-holdings) to inspect individual institutional portfolios.
+- The retrieved `holderId` UUID can be supplied to fiscal-ai/ownership-holder-holdings to inspect individual institutional portfolios.
 - You can pass an empty JSON body `{}` to retrieve the default first page of 250 records.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 

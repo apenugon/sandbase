@@ -198,9 +198,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [DeepSeek V4 Pro 0813](/models/deepseek/deepseek-v4-pro-0813): the pinned August 2026 GA weights that this name currently serves
-- [DeepSeek V4 Flash](/models/deepseek/deepseek-v4-flash): the smaller V4 sibling, 284B total and 13B active, cheaper and faster
-- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): DeepSeek's newer architecture, which DeepSeek says beats V4 Pro on its benchmarks and adds image input
+- [DeepSeek V4 Pro 0813](deepseek-v4-pro-0813.md): the pinned August 2026 GA weights that this name currently serves
+- [DeepSeek V4 Flash](deepseek-v4-flash.md): the smaller V4 sibling, 284B total and 13B active, cheaper and faster
+- [DeepSeek V4.1 Flash](deepseek-v4.1-flash.md): DeepSeek's newer architecture, which DeepSeek says beats V4 Pro on its benchmarks and adds image input
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-v4-pro.json`](../../../catalog/models/deepseek/deepseek-v4-pro.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4-pro

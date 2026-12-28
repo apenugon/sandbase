@@ -177,7 +177,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination uses `limit` and `offset`; supply the `next_offset` value from the response into the next request's `offset` parameter to fetch subsequent pages.
 - The `query` parameter performs a case-insensitive substring match on `id`, `name`, and `display_name`.
-- To inspect the complete breakdown of supported blockchain networks for a specific asset, use [coinbase-exchange/get-currency](/apis/coinbase-exchange/get-currency).
+- To inspect the complete breakdown of supported blockchain networks for a specific asset, use [coinbase-exchange/get-currency](get-currency.md).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

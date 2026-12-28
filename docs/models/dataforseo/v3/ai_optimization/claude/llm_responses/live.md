@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each call runs one task, so `tasks[].result` holds one result with the answer in `items[].sections[]`.
 - If `output_tokens` equals `max_output_tokens`, the answer was likely cut off. Raise `max_output_tokens` to get the full text.
-- To compare Claude with other models on the same prompt, call [DataForSEO ChatGPT LLM Response](/apis/dataforseo/v3/ai_optimization/chat_gpt/llm_responses/live), [DataForSEO Gemini LLM Response](/apis/dataforseo/v3/ai_optimization/gemini/llm_responses/live) or [DataForSEO Perplexity LLM Response](/apis/dataforseo/v3/ai_optimization/perplexity/llm_responses/live).
+- To compare Claude with other models on the same prompt, call [DataForSEO ChatGPT LLM Response](../../chat_gpt/llm_responses/live.md), [DataForSEO Gemini LLM Response](../../gemini/llm_responses/live.md) or [DataForSEO Perplexity LLM Response](../../perplexity/llm_responses/live.md).
 
 ### Pricing
 

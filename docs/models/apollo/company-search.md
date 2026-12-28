@@ -237,7 +237,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send filters as arrays with the `[]` suffix in the key name, for example `organization_locations[]`.
 - Use `page` and `per_page` to move through results. Check `pagination.total_pages` for the last page.
 - The response also contains `breadcrumbs`, which echoes the filters that were applied.
-- To get more detail on one company, call [Apollo Organization Enrichment](/apis/apollo/company-enrich) or [Apollo Get Complete Organization Info](/apis/apollo/company-record). To see its open roles, call [Apollo Organization Job Postings](/apis/apollo/company-job-postings).
+- To get more detail on one company, call [Apollo Organization Enrichment](company-enrich.md) or [Apollo Get Complete Organization Info](company-record.md). To see its open roles, call [Apollo Organization Job Postings](company-job-postings.md).
 
 ### Pricing
 

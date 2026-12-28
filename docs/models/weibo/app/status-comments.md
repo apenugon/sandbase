@@ -189,11 +189,11 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- A post with no comments returns a `target not found` error instead of an empty list, and the call is not charged. To skip those posts, check `comments_count` with [Weibo Post Detail](/apis/weibo/web-v2/post-detail) first.
+- A post with no comments returns a `target not found` error instead of an empty list, and the call is not charged. To skip those posts, check `comments_count` with [Weibo Post Detail](../web-v2/post-detail.md) first.
 - Leave out `max_id` on the first call. For later pages, copy the value from `moreInfo.params.max_id`.
 - `status_id` is the numeric post or video ID, such as `5258708168476831`. It also appears as `mid` inside `analysis_extra`.
 - The response mixes card types in `items`. Filter on `type` equal to `comment` to keep only comments.
-- To get the post itself, call [Weibo Post Detail (App)](/apis/weibo/app/status-detail).
+- To get the post itself, call [Weibo Post Detail (App)](status-detail.md).
 
 ### Pricing
 
@@ -201,9 +201,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo App AI Smart Search](/apis/weibo/app/ai-smart-search): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
-- [Weibo Home Recommend Feed](/apis/weibo/app/home-recommend-feed): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
-- [Weibo Hot Search Rankings](/apis/weibo/app/hot-search): Returns current Weibo hot search rankings across various categories.
+- [Weibo App AI Smart Search](ai-smart-search.md): Returns AI smart search channel results and feed metadata from Weibo for a specified keyword query, with optional page-based pagination.
+- [Weibo Home Recommend Feed](home-recommend-feed.md): Returns recommended feed items from the Weibo app homepage, with options to paginate and specify the number of items per request.
+- [Weibo Hot Search Rankings](hot-search.md): Returns current Weibo hot search rankings across various categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/status-comments.json`](../../../../catalog/models/weibo/app/status-comments.json) · Store page: https://www.sandbase.ai/model/weibo/app/status-comments

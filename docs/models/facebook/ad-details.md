@@ -176,8 +176,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send either `id` or `url`. The `url` has the form `https://www.facebook.com/ads/library?id=<ad id>`.
 - If no ad matches, the response has `found: false`.
-- To list ads from one advertiser, use [Facebook Company Ads](/apis/facebook/company-ads). To search ads by keyword, use [Facebook Ad Search](/apis/facebook/ads-search).
-- For more creative-level data on one ad, try [Facebook Ad Creative Details](/apis/facebook/ad-details-full).
+- To list ads from one advertiser, use [Facebook Company Ads](company-ads.md). To search ads by keyword, use [Facebook Ad Search](ads-search.md).
+- For more creative-level data on one ad, try [Facebook Ad Creative Details](ad-details-full.md).
 
 ### Pricing
 

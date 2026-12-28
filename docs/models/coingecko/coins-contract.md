@@ -88,7 +88,7 @@ Same call via the path form: `POST /v1/api/coingecko/coins-contract` with the bo
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Asset platform ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list). default `"ethereum"` |
+| `id` | string | yes | Asset platform ID. *refers to `/asset_platforms`. default `"ethereum"` |
 | `contract_address` | string | yes | The contract address of token. default `"0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"` |
 
 ## Details
@@ -118,7 +118,7 @@ The result is returned in `outputs[0].data`.
 | Name | Type | Required | Description |
 |---|---|---|---|
 | `contract_address` | string | Yes | The contract address of token. |
-| `id` | string | Yes | Asset platform ID. *refers to [`/asset_platforms`](/reference/asset-platforms-list). |
+| `id` | string | Yes | Asset platform ID. *refers to `/asset_platforms`. |
 
 ### Example response
 
@@ -234,8 +234,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Set `id` to an asset platform ID such as `ethereum`. The `detail_platforms` keys in the response show the ID format for other chains, for example `polygon-pos` and `arbitrum-one`.
 - The `contract_address` format depends on the chain. It can be a 0x hex string, a mixed-case Solana string like `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, or a Hedera style ID like `0.0.456858`.
-- Call [CoinGecko Coin Historical Chart Data by Token Address](/apis/coingecko/coins-contract-market-chart) for chart data of the same token.
-- Call [CoinGecko Coin Data by ID](/apis/coingecko/coins) with the returned `id` to fetch the same kind of coin page data without a contract address.
+- Call [CoinGecko Coin Historical Chart Data by Token Address](coins-contract-market-chart.md) for chart data of the same token.
+- Call [CoinGecko Coin Data by ID](coins.md) with the returned `id` to fetch the same kind of coin page data without a contract address.
 
 ### Pricing
 

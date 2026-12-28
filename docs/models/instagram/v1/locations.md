@@ -161,9 +161,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `city_id` from [Instagram Cities by Country](/apis/instagram/v1/cities). City IDs look like `c2791472`.
+- Get `city_id` from [Instagram Cities by Country](cities.md). City IDs look like `c2791472`.
 - To page through results, repeat the call with `page` set to the value of `next_page`.
-- Pass a `location_list[].id` to [Instagram Location Details (V1)](/apis/instagram/v1/location-info) for more detail on a place, or to [Instagram Location Posts (V1)](/apis/instagram/v1/location-posts) for its posts.
+- Pass a `location_list[].id` to [Instagram Location Details (V1)](location-info.md) for more detail on a place, or to [Instagram Location Posts (V1)](location-posts.md) for its posts.
 
 ### Pricing
 
@@ -171,9 +171,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Cities by Country](/apis/instagram/v1/cities): Returns a list of Instagram cities and regions for a specified country code.
-- [Instagram Hashtag Posts (V1)](/apis/instagram/v1/hashtag-posts): Returns public Instagram posts associated with a specific hashtag.
-- [Instagram Location Details (V1)](/apis/instagram/v1/location-info): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
+- [Instagram Cities by Country](cities.md): Returns a list of Instagram cities and regions for a specified country code.
+- [Instagram Hashtag Posts (V1)](hashtag-posts.md): Returns public Instagram posts associated with a specific hashtag.
+- [Instagram Location Details (V1)](location-info.md): Returns detailed metadata and profile information for a specified Instagram location using its unique identifier.
 
 ---
 Machine-readable: [`catalog/models/instagram/v1/locations.json`](../../../../catalog/models/instagram/v1/locations.json) · Store page: https://www.sandbase.ai/model/instagram/v1/locations

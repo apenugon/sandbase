@@ -168,9 +168,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Identify valid `concept` values for a given `source_id` using [world-bank/source-concepts](/apis/world-bank/source-concepts).
+- Identify valid `concept` values for a given `source_id` using [world-bank/source-concepts](source-concepts.md).
 - Pagination is 1-based; pass the value of `next_page` to `page` and configure `per_page` to retrieve subsequent records.
-- Use the returned `records[].id` values to build query parameters when fetching metrics via [world-bank/source-data](/apis/world-bank/source-data).
+- Use the returned `records[].id` values to build query parameters when fetching metrics via [world-bank/source-data](source-data.md).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

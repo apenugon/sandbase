@@ -200,9 +200,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the `uid` of the creator. The example `546195` is the account of the uploader named 老番茄 in the sample. If you only have a profile link, call [Bilibili User ID Extraction](/apis/bilibili/web/get-user-id) first.
+- Use the `uid` of the creator. The example `546195` is the account of the uploader named 老番茄 in the sample. If you only have a profile link, call [Bilibili User ID Extraction](web/get-user-id.md) first.
 - For the next page, send `data.next_cursor` from the previous response as `param`. Keep going while `data.has_next` is `true`.
-- Each item has a `bvid`. Pass it to [Bilibili Video Details](/apis/bilibili/web/one-video) to get the full video record.
+- Each item has a `bvid`. Pass it to [Bilibili Video Details](web/one-video.md) to get the full video record.
 - The `param` field inside each item is a video ID. Do not confuse it with the request parameter `param`.
 
 ### Pricing

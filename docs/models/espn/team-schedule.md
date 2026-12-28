@@ -263,7 +263,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Use the returned `events[].event_id` values to query single-match details via [ESPN Event](/apis/espn/event) or team rosters via [ESPN Roster](/apis/espn/roster).
+- Use the returned `events[].event_id` values to query single-match details via [ESPN Event](event.md) or team rosters via [ESPN Roster](roster.md).
 - Results support pagination using zero-based `offset` and `limit` (default 50, maximum 200), continuing with `next_offset`.
 - Season labeling depends on the sport: soccer and the NFL use the start year (e.g., 2025 for 2025-26), while multi-year US leagues like the NBA and NHL use the concluding year (e.g., 2027 for 2026-27).
 - Setting `league` to 'all' for soccer combines all domestic and international competitions the team participates in into a single chronological list.

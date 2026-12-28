@@ -306,7 +306,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `product_id` from the `us_item_id` in [Walmart Search](/apis/walmart/search) or [Walmart Product Page](/apis/walmart/scrape/product) results.
+- Get `product_id` from the `us_item_id` in [Walmart Search](search.md) or [Walmart Product Page](scrape/product.md) results.
 - Set `page` to get more reviews. The `serpapi_pagination.next.queryParams` object shows the parameters for the next page.
 - Use `sort` with values such as `helpful` or `submission-desc` to change review order, and `rating` to filter by star level.
 - Use `json_restrictor` to return only the fields you need.

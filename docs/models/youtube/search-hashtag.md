@@ -169,7 +169,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send the hashtag without the leading #. For example, use `funny`, not `#funny`.
 - For the next page, repeat the request with the same `hashtag` and set `cursor` to `data.nextCursor` from the previous response.
 - `type` accepts only `all`, which is the default behavior, so you can leave it out.
-- To get more detail on a result, pass its video ID to [YouTube Video Details](/apis/youtube/video-detail), or pass `authorId` to [YouTube Channel Videos](/apis/youtube/channel-videos).
+- To get more detail on a result, pass its video ID to [YouTube Video Details](video-detail.md), or pass `authorId` to [YouTube Channel Videos](channel-videos.md).
 
 ### Pricing
 

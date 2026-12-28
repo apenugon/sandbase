@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the community URL from the browser. It has the form `https://x.com/i/communities/<id>`.
 - The request has only the `url` parameter. This response shows no pagination field.
-- To get details about the community itself, call [X (Twitter) Twitter Community](/apis/twitter/community).
-- To fetch full data for a single tweet from the list, pass its `id` to [X (Twitter) Twitter Tweet](/apis/twitter/tweet).
+- To get details about the community itself, call [X (Twitter) Twitter Community](community.md).
+- To fetch full data for a single tweet from the list, pass its `id` to [X (Twitter) Twitter Tweet](tweet.md).
 
 ### Pricing
 

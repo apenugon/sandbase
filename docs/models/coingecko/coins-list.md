@@ -140,8 +140,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body can be empty (`{}`). By default the call returns coins with `status` set to `active`.
 - Set `include_platform` to `true` to add platform and token contract address data to each coin. The sample response was requested without it and shows only `id`, `name` and `symbol`.
-- Use the `id` value as the coin ID in [CoinGecko Coin Data by ID](/apis/coingecko/coins).
-- To get market data for many coins in one call, use [CoinGecko Coins List with Market Data](/apis/coingecko/coins-markets).
+- Use the `id` value as the coin ID in [CoinGecko Coin Data by ID](coins.md).
+- To get market data for many coins in one call, use [CoinGecko Coins List with Market Data](coins-markets.md).
 
 ### Pricing
 

@@ -154,7 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the channel username without the `@` sign, for example `telegram`.
 - `limit` accepts whole numbers from 1 to 100.
 - Check `mtproto_required` first. If it is `true`, `comments` stays empty and `note` explains the reason.
-- Get post IDs from [Telegram Channel Posts](/apis/telegram/web/channel-posts), or look up one post with [Telegram Channel Post Details](/apis/telegram/web/post-detail).
+- Get post IDs from [Telegram Channel Posts](channel-posts.md), or look up one post with [Telegram Channel Post Details](post-detail.md).
 
 ### Pricing
 
@@ -162,9 +162,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Telegram Batch Channel Info](/apis/telegram/web/batch-channel-info): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
-- [Telegram Channel Info](/apis/telegram/web/channel-info): Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.
-- [Telegram Channel Posts](/apis/telegram/web/channel-posts): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
+- [Telegram Batch Channel Info](batch-channel-info.md): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
+- [Telegram Channel Info](channel-info.md): Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.
+- [Telegram Channel Posts](channel-posts.md): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/telegram/web/post-comments.json`](../../../../catalog/models/telegram/web/post-comments.json) · Store page: https://www.sandbase.ai/model/telegram/web/post-comments

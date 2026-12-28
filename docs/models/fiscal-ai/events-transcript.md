@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- To retrieve valid event keys like `q3-2026`, query [fiscal-ai/events-ir-events](/apis/fiscal-ai/events-ir-events).
+- To retrieve valid event keys like `q3-2026`, query [fiscal-ai/events-ir-events](events-ir-events.md).
 - Identify companies using `fscl` for continuity across corporate actions, or pair a `ticker` with its corresponding `exchange`.
 - Timestamps (`start` and `end`) across sections, paragraphs, and sentences are expressed as floating-point seconds from call start.
 - Data comes from Fiscal.ai and is returned as the source publishes it.

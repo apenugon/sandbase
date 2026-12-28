@@ -159,7 +159,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Only records with `selectable: true` can be supplied to the `unspsc_ids` parameter in [ungm/search-notices](/apis/ungm/search-notices).
+- Only records with `selectable: true` can be supplied to the `unspsc_ids` parameter in [ungm/search-notices](search-notices.md).
 - Results include ancestor nodes with `is_match: false` to retain the taxonomy hierarchy leading to the matched item.
 - If no category matches the search term, `match_count` is 0 and `records` will be empty.
 - Data comes from UNGM and is returned as the source publishes it.

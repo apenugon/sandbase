@@ -292,8 +292,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass either `design_id` as an integer or `url` as a full MakerWorld model URL string.
-- Obtain valid design IDs using [makerworld/search-models](/apis/makerworld/search-models) or [makerworld/list-category](/apis/makerworld/list-category).
-- To retrieve user reviews and feedback for the model, use [makerworld/get-model-reviews](/apis/makerworld/get-model-reviews).
+- Obtain valid design IDs using [makerworld/search-models](search-models.md) or [makerworld/list-category](list-category.md).
+- To retrieve user reviews and feedback for the model, use [makerworld/get-model-reviews](get-model-reviews.md).
 - Data comes from MakerWorld and is returned as the source publishes it.
 
 ### Pricing

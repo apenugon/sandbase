@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is 1-indexed via `pageNumber`, with `pageSize` allowing up to 250 records per request and defaulting to 250.
 - Results are pre-sorted by overall coverage volume, placing the most prolific firms first.
-- Use the returned `investorId` values to fetch specific firm profiles and holdings via [fiscal-ai/fund-letters-investor](/apis/fiscal-ai/fund-letters-investor) or query their published letters via [fiscal-ai/fund-letters-list](/apis/fiscal-ai/fund-letters-list).
+- Use the returned `investorId` values to fetch specific firm profiles and holdings via fiscal-ai/fund-letters-investor or query their published letters via [fiscal-ai/fund-letters-list](fund-letters-list.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

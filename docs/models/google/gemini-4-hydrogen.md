@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Gemini 4 Neon](/models/google/gemini-4-neon): the stronger mid-tier Gemini 4 model, at twice Hydrogen's token price
-- [Gemini 4 Carbon](/models/google/gemini-4-carbon): the frontier model Hydrogen is adapted from and often paired with
-- [Gemini 3.8 Flash](/models/google/gemini-3.8-flash): the previous Flash model Google compares Hydrogen against
+- [Gemini 4 Neon](gemini-4-neon.md): the stronger mid-tier Gemini 4 model, at twice Hydrogen's token price
+- [Gemini 4 Carbon](gemini-4-carbon.md): the frontier model Hydrogen is adapted from and often paired with
+- [Gemini 3.8 Flash](gemini-3.8-flash.md): the previous Flash model Google compares Hydrogen against
 
 ---
 Machine-readable: [`catalog/models/google/gemini-4-hydrogen.json`](../../../catalog/models/google/gemini-4-hydrogen.json) · Store page: https://www.sandbase.ai/model/google/gemini-4-hydrogen

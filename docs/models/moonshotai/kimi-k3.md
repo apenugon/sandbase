@@ -200,8 +200,8 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Kimi K3.1 Pro](/models/moonshotai/kimi-k3.1-pro): same base model with much more post-training; Moonshot's current flagship
-- [Kimi K2.6](/models/moonshotai/kimi-k2.6): previous 1T-parameter generation with a 256K context and an optional non-thinking mode
+- [Kimi K3.1 Pro](kimi-k3.1-pro.md): same base model with much more post-training; Moonshot's current flagship
+- [Kimi K2.6](kimi-k2.6.md): previous 1T-parameter generation with a 256K context and an optional non-thinking mode
 
 ---
 Machine-readable: [`catalog/models/moonshotai/kimi-k3.json`](../../../catalog/models/moonshotai/kimi-k3.json) · Store page: https://www.sandbase.ai/model/moonshotai/kimi-k3

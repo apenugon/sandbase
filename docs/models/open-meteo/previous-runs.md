@@ -192,7 +192,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Add `_previous_day1` and similar suffixes to a variable name, for example `temperature_2m_previous_day1`, to ask for an earlier run. Use the same pattern in `daily`, for example `temperature_2m_max_previous_day1`.
 - `daily` needs `timezone`. Use an IANA name such as `Europe/Berlin` or `auto`.
 - Choose the time range with `forecast_days` and `past_days`, or with `start_date` and `end_date` in `yyyy-mm-dd` format.
-- For current forecasts without lead-time suffixes, call [Open-Meteo Weather Forecast](/apis/open-meteo/forecast). For past forecasts stored by date range, see [Open-Meteo Historical Forecast](/apis/open-meteo/historical-forecast).
+- For current forecasts without lead-time suffixes, call [Open-Meteo Weather Forecast](forecast.md). For past forecasts stored by date range, see [Open-Meteo Historical Forecast](historical-forecast.md).
 
 ### Pricing
 

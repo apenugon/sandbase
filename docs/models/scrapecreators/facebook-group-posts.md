@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Each page returns up to 3 posts; pass the returned cursor string into subsequent requests to fetch additional pages.
 - Sort order can be controlled with the sort_by parameter, which defaults to CHRONOLOGICAL and accepts TOP_POSTS.
-- To extract discussion threads on a specific post, pass the post URL to [scrapecreators/facebook-post-comments](/apis/scrapecreators/facebook-post-comments).
+- To extract discussion threads on a specific post, pass the post URL to [scrapecreators/facebook-post-comments](facebook-post-comments.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

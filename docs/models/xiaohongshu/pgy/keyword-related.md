@@ -168,8 +168,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the keyword in `search_word`. The API takes no pagination parameters.
 - The result is returned in `outputs[0].data`, and the fields above sit under its `data` object.
-- To see how a related term performs over time, send it to [Xiaohongshu PGY keyword daily trend](/apis/xiaohongshu/pgy/keyword-daily).
-- For a summary of one keyword, call [Xiaohongshu PGY keyword overview](/apis/xiaohongshu/pgy/keyword-stat).
+- To see how a related term performs over time, send it to [Xiaohongshu PGY keyword daily trend](keyword-daily.md).
+- For a summary of one keyword, call [Xiaohongshu PGY keyword overview](keyword-stat.md).
 
 ### Pricing
 

@@ -212,8 +212,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pagination uses 1-based indexing via the page parameter, with result sizes controlled by limit (typically 10, 20, or 40).
-- Set include_filters to true to discover valid filter keys and values, or query [stockx/browse-options](/apis/stockx/browse-options) for available sort attributes.
-- For unstructured text queries instead of category navigation, use [stockx/search-products](/apis/stockx/search-products).
+- Set include_filters to true to discover valid filter keys and values, or query [stockx/browse-options](browse-options.md) for available sort attributes.
+- For unstructured text queries instead of category navigation, use [stockx/search-products](search-products.md).
 - Supported country parameters are US (USD pricing) and GB (GBP pricing).
 - Data comes from StockX and is returned as the source publishes it.
 

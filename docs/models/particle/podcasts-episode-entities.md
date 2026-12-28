@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass an episode ID or slug in the `id` field; podcast show slugs are not accepted.
 - Omit the `limit` parameter to retrieve all detected entities at once, or provide `limit` and `cursor` to page through results.
-- To locate timestamped positions where each entity appears in the dialogue, use [particle/podcasts-transcript-mentions](/apis/particle/podcasts-transcript-mentions).
+- To locate timestamped positions where each entity appears in the dialogue, use [particle/podcasts-transcript-mentions](podcasts-transcript-mentions.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

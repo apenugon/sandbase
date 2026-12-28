@@ -162,7 +162,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The country input parameter must be formatted as an uppercase two-letter ISO 3166-1 alpha-2 string, such as US or DE.
-- Provider short_name values obtained here are used to filter provider catalogs in [justwatch/browse-titles](/apis/justwatch/browse-titles) and [justwatch/new-titles](/apis/justwatch/new-titles).
+- Provider short_name values obtained here are used to filter provider catalogs in [justwatch/browse-titles](browse-titles.md) and [justwatch/new-titles](new-titles.md).
 - Setting include_addons to true elevates bundled channel subscriptions into top-level items in the providers array.
 - Data comes from JustWatch and is returned as the source publishes it.
 

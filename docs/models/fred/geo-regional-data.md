@@ -186,8 +186,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The key under `meta.data` is the requested `date`. The `*` in a path stands for that date key.
-- Use [FRED GeoFRED Series Group](/apis/fred/geo-series-group) to look up valid `series_group` values and their details.
-- Use the `series_id` from a row with [FRED Get Series Observations](/apis/fred/series-observations) to get the full history for one region.
+- Use [FRED GeoFRED Series Group](geo-series-group.md) to look up valid `series_group` values and their details.
+- Use the `series_id` from a row with [FRED Get Series Observations](series-observations.md) to get the full history for one region.
 - Set `start_date` to request a range of dates instead of a single date.
 
 ### Pricing

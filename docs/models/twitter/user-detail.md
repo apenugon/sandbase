@@ -170,8 +170,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the numeric Rest ID as a string in `restId`, for example `44196397`. The API does not accept a handle.
-- Use the IDs in `pinned_tweet_ids_str[]` with [Twitter Tweets by IDs](/apis/twitter/tweets-by-ids) to load the pinned posts.
-- Call [Twitter User Published Posts](/apis/twitter/user-posts) to read the account's posts, or [X / Twitter Followers](/apis/twitter/followers) to list its followers.
+- Use the IDs in `pinned_tweet_ids_str[]` with [Twitter Tweets by IDs](tweets-by-ids.md) to load the pinned posts.
+- Call [Twitter User Published Posts](user-posts.md) to read the account's posts, or [X / Twitter Followers](followers.md) to list its followers.
 - The `desc` field can hold a shortened `t.co` link instead of the full bio text.
 
 ### Pricing

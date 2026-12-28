@@ -158,7 +158,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - This endpoint takes no request parameters or body.
 - Metrics categorized by month (such as bot share, content negotiation, and country counts) represent the previous complete calendar month rather than real-time data.
-- For historical multi-month trends, refer to [doi/monthly-statistics](/apis/doi/monthly-statistics).
+- For historical multi-month trends, refer to [doi/monthly-statistics](monthly-statistics.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

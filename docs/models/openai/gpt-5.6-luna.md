@@ -186,9 +186,9 @@ Reasoning tokens are part of `completion_tokens` and are billed at the output pr
 
 ### Related models
 
-- [GPT-5.6 Terra](/models/openai/gpt-5.6-terra): the middle tier of the same family.
-- [GPT-5.6 Sol](/models/openai/gpt-5.6-sol): the most capable tier of the same family.
-- [GPT-5.6 Luna Pro](/models/openai/gpt-5.6-luna-pro): Luna with more reasoning work per request.
+- [GPT-5.6 Terra](gpt-5.6-terra.md): the middle tier of the same family.
+- [GPT-5.6 Sol](gpt-5.6-sol.md): the most capable tier of the same family.
+- GPT-5.6 Luna Pro: Luna with more reasoning work per request.
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.6-luna.json`](../../../catalog/models/openai/gpt-5.6-luna.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.6-luna

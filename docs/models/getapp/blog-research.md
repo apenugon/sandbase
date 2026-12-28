@@ -224,7 +224,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request has no parameters, so the call always uses the empty body `{}`.
 - `data.posts.items` holds only a sample of the posts, while `data.posts.total` shows the full count.
 - The `data.appData` object holds page and session settings for the resources home page. Ignore it for content work.
-- To research the software itself, call [GetApp List Categories](/apis/getapp/list-categories) or [GetApp Software Details](/apis/getapp/software-details).
+- To research the software itself, call [GetApp List Categories](list-categories.md) or [GetApp Software Details](software-details.md).
 
 ### Pricing
 

@@ -178,8 +178,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The top-level `items` list in each section is empty in the sample. Read the featured posts from `season.items[]` instead.
 - Some posts include `anchor_list[]`. Its `sub_title` holds a search phrase linked to the post.
-- Pass a post ID from `article_url` to [Lemon8 Post Details](/apis/lemon8/app/post-detail) to get the full post.
-- Pass a handle or author ID to [Lemon8 User Profile Details](/apis/lemon8/app/user-profile) to look at a creator.
+- Pass a post ID from `article_url` to [Lemon8 Post Details](post-detail.md) to get the full post.
+- Pass a handle or author ID to [Lemon8 User Profile Details](user-profile.md) to look at a creator.
 
 ### Pricing
 
@@ -187,9 +187,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Lemon8 Discover Page Banners](/apis/lemon8/app/discover-banners): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
-- [Lemon8 Discover Page Content](/apis/lemon8/app/discover-tab): Returns the main content featured on the Lemon8 discover tab.
-- [Lemon8 Hot Search Keywords](/apis/lemon8/app/hot-search-keywords): Returns trending search keywords and topics currently popular on Lemon8.
+- [Lemon8 Discover Page Banners](discover-banners.md): Returns the current promotional and featured banners displayed on the Lemon8 discover page.
+- [Lemon8 Discover Page Content](discover-tab.md): Returns the main content featured on the Lemon8 discover tab.
+- [Lemon8 Hot Search Keywords](hot-search-keywords.md): Returns trending search keywords and topics currently popular on Lemon8.
 
 ---
 Machine-readable: [`catalog/models/lemon8/app/discover-tab-information-tabs.json`](../../../../catalog/models/lemon8/app/discover-tab-information-tabs.json) · Store page: https://www.sandbase.ai/model/lemon8/app/discover-tab-information-tabs

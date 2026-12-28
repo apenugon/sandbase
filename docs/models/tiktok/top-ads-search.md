@@ -178,7 +178,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `page` to get the next page while `data.hasMore` is `true`. `limit` accepts 1 to 20 ads per page.
 - The `objective` filter uses values like `conversions`, but each ad returns its objective as a value like `campaign_objective_conversion`.
 - The media links in `videoUrl` and `image` include signed parameters, so save the files if you need them later.
-- To look at one ad in depth, try [TikTok Ad Detail](/apis/tiktok/ads/ads-detail). For keyword ideas, try [TikTok Ad Query Suggestions](/apis/tiktok/ads/query-suggestions).
+- To look at one ad in depth, try [TikTok Ad Detail](ads/ads-detail.md). For keyword ideas, try [TikTok Ad Query Suggestions](ads/query-suggestions.md).
 
 ### Pricing
 

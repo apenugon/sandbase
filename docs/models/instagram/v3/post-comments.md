@@ -187,10 +187,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the shortcode from a post URL, or use [Instagram Shortcode Extractor](/apis/instagram/v3/extract-shortcode) to pull it out of a link.
+- Get the shortcode from a post URL, or use [Instagram Shortcode Extractor](extract-shortcode.md) to pull it out of a link.
 - For the next page, pass the `next_min_id` value from the previous response as `min_id`. Leave `min_id` out on the first request.
 - `sort_order` accepts `popular` (default) or `newest`.
-- To read replies under a comment, call [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies).
+- To read replies under a comment, call [Instagram Comment Replies (V3)](comment-replies.md).
 
 ### Pricing
 
@@ -198,9 +198,9 @@ $0.008 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Comment Replies (V3)](/apis/instagram/v3/comment-replies): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Comment Replies (V3)](comment-replies.md): Returns child comment replies for a specific Instagram comment using the post media ID and parent comment ID.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/post-comments.json`](../../../../catalog/models/instagram/v3/post-comments.json) · Store page: https://www.sandbase.ai/model/instagram/v3/post-comments

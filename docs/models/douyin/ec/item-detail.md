@@ -268,8 +268,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send the product ID as a string in `itemId`. Do not convert it to a number, because the value is long.
 - Several blocks in `model`, such as `comment_data`, `content_data` and `promotion_data`, return only `code` set to `-1` and carry no data for this item.
-- To read reviews or SKU options, call [Douyin Shop Item Comments](/apis/douyin/ec/item-comments) or [Douyin Shop Item SKUs](/apis/douyin/ec/item-skus).
-- To find more products from the same shop, use `model.shop.shop_id` with [Douyin Shop Items](/apis/douyin/ec/shop-items).
+- To read reviews or SKU options, call [Douyin Shop Item Comments](item-comments.md) or [Douyin Shop Item SKUs](item-skus.md).
+- To find more products from the same shop, use `model.shop.shop_id` with [Douyin Shop Items](shop-items.md).
 
 ### Pricing
 

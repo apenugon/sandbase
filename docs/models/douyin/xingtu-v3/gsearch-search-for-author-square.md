@@ -269,7 +269,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `page` to move through results. The sample response shows `limit` of 20 and `page` of 1.
 - Use `sort` with `FANS` for follower count order or `DEFAULT` for Xingtu score ranking. Set `searchType` to `NICKNAME` or `CONTENT` to choose what `keyword` matches.
 - Use `kolPriceType` with `kolPriceRange` to filter by quote price. `kolPriceRange` needs `kolPriceType`.
-- Take `star_id` from a result and call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info) or [Douyin Xingtu Audience Distribution](/apis/douyin/xingtu-v3/data-sp-author-audience-distribution) next.
+- Take `star_id` from a result and call [Douyin Xingtu Creator Profile](author-author-base-info.md) or [Douyin Xingtu Audience Distribution](data-sp-author-audience-distribution.md) next.
 
 ### Pricing
 

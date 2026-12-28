@@ -196,8 +196,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `parent_entity_type` accepts `Event`, `Series`, or `market`. Set `parent_entity_id` to the numeric ID of that parent.
 - Page through results with `limit` and `offset`. Use `order` and `ascending` to control sorting.
-- To fetch one comment by its ID, call [Polymarket Get comments by comment id](/apis/polymarket/comments-by-id). To list comments from one wallet, call [Polymarket Get comments by user address](/apis/polymarket/comments-user-address).
-- To find event IDs, call [Polymarket List events](/apis/polymarket/events).
+- To fetch one comment by its ID, call [Polymarket Get comments by comment id](comments-by-id.md). To list comments from one wallet, call [Polymarket Get comments by user address](comments-user-address.md).
+- To find event IDs, call [Polymarket List events](events.md).
 
 ### Pricing
 

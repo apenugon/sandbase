@@ -199,9 +199,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [Hy4](/models/tencent/hy4): The official Hy4 release on the same 770B backbone, adding image input and fewer hallucinations.
-- [Hy4 flash](/models/tencent/hy4-flash): Tencent's cheaper Hy4 tier, which Tencent says slightly beats this preview on office tasks at about 1/13 the cost per task.
-- [Hy3](/models/tencent/hy3): The previous Hy generation, with a smaller 256K context.
+- [Hy4](hy4.md): The official Hy4 release on the same 770B backbone, adding image input and fewer hallucinations.
+- [Hy4 flash](hy4-flash.md): Tencent's cheaper Hy4 tier, which Tencent says slightly beats this preview on office tasks at about 1/13 the cost per task.
+- Hy3: The previous Hy generation, with a smaller 256K context.
 
 ---
 Machine-readable: [`catalog/models/tencent/hy4-preview.json`](../../../catalog/models/tencent/hy4-preview.json) · Store page: https://www.sandbase.ai/model/tencent/hy4-preview

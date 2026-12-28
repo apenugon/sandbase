@@ -136,8 +136,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - `token_id` is the long numeric asset ID of one outcome token.
-- Call [Polymarket Get order book](/apis/polymarket/book) to see the best bid and best ask that the midpoint is based on.
-- Call [Polymarket Get spread](/apis/polymarket/spread) or [Polymarket Get last trade price](/apis/polymarket/last-trade-price) for the same token to compare against `mid`.
+- Call [Polymarket Get order book](book.md) to see the best bid and best ask that the midpoint is based on.
+- Call [Polymarket Get spread](spread.md) or [Polymarket Get last trade price](last-trade-price.md) for the same token to compare against `mid`.
 
 ### Pricing
 

@@ -182,7 +182,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `days` parameter defaults to 7; pass 1 to fetch only entries added today according to the US Eastern date.
 - Use the opaque string from `next_cursor` in the `cursor` request parameter to paginate while preserving the original time window.
-- For specific CVE lookups across the entire catalog rather than recent additions, use [cisa-kev/kev-lookup](/apis/cisa-kev/kev-lookup).
+- For specific CVE lookups across the entire catalog rather than recent additions, use [cisa-kev/kev-lookup](kev-lookup.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

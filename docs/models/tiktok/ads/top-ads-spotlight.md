@@ -173,7 +173,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass an `industry` ID as a string, for example `25000000000` for Education. Leave it out to get a cross-industry list.
 - `page` starts at 1 and `limit` defaults to 20. Check `data.pagination.has_more` before you request the next page.
 - Cover and video URLs carry an `x-expires` parameter in the query string, so download the files soon after you call.
-- Pass a material `id` to [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile) or [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis) for deeper metrics on one ad.
+- Pass a material `id` to [TikTok Ad Material Percentile Rankings](ad-percentile.md) or [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md) for deeper metrics on one ad.
 
 ### Pricing
 
@@ -181,9 +181,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [TikTok Ad Interactive Analysis](/apis/tiktok/ads/ad-interactive-analysis): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
-- [TikTok Ad Keyframe Analysis](/apis/tiktok/ads/ad-keyframe-analysis): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
-- [TikTok Ad Material Percentile Rankings](/apis/tiktok/ads/ad-percentile): Returns ad performance percentile rankings within the industry for a specific ad material.
+- [TikTok Ad Interactive Analysis](ad-interactive-analysis.md): Returns audience retention and interaction analytics across video timestamps for a specified ad creative.
+- [TikTok Ad Keyframe Analysis](ad-keyframe-analysis.md): Returns keyframe performance metrics across video ad timestamps for a specified material ID, including retention and conversion figures.
+- [TikTok Ad Material Percentile Rankings](ad-percentile.md): Returns ad performance percentile rankings within the industry for a specific ad material.
 
 ---
 Machine-readable: [`catalog/models/tiktok/ads/top-ads-spotlight.json`](../../../../catalog/models/tiktok/ads/top-ads-spotlight.json) · Store page: https://www.sandbase.ai/model/tiktok/ads/top-ads-spotlight

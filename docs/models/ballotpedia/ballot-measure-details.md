@@ -166,7 +166,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- You can discover relevant measure IDs based on location using [ballotpedia/districts-for-coordinate](/apis/ballotpedia/districts-for-coordinate).
+- You can discover relevant measure IDs based on location using [ballotpedia/districts-for-coordinate](districts-for-coordinate.md).
 - Fields such as ballot_question, overall_summary, and individual committee breakdowns will return null if data has not been cataloged for that measure.
 - The ballot_measure_id parameter must be supplied as a number in the request body.
 - Data comes from Ballotpedia and is returned as the source publishes it.

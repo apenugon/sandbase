@@ -213,7 +213,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `state` parameter accepts either a 2-digit FIPS code (such as '06') or a 2-letter postal abbreviation (such as 'CA'); use '00' or 'US' for national estimates.
 - The `county` parameter must be a 3-digit FIPS string; omitting it or passing '000' yields the state-level summary row.
 - If `year` is omitted, the API defaults to the latest available SAIPE dataset directory.
-- To retrieve multiple records across a state or the nation at once, use [census/saipe-list](/apis/census/saipe-list).
+- To retrieve multiple records across a state or the nation at once, use [census/saipe-list](saipe-list.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

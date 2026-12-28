@@ -341,7 +341,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - For the first page, leave `cursor` at `0` and leave `search_id` and `backtrace` empty.
 - For the next page, send `business_config.next_page.cursor` as `cursor`, `business_config.next_page.search_id` as `search_id`, and `business_config.backtrace` as `backtrace`. Keep the same `keyword`.
 - Result IDs such as `search_result_id` are long numeric strings. Keep them as strings to avoid rounding.
-- To search only videos, try [Douyin Video Search](/apis/douyin/search/video-search-v2). To search suggested keywords, try [Douyin Search Suggestions](/apis/douyin/search/search-suggest).
+- To search only videos, try [Douyin Video Search](video-search-v2.md). To search suggested keywords, try [Douyin Search Suggestions](search-suggest.md).
 
 ### Pricing
 
@@ -349,9 +349,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [Douyin Challenge Search](/apis/douyin/search/challenge-search-v1): Returns Douyin challenge and hashtag search results matching a query.
-- [Douyin Hashtag Challenge Search (V2)](/apis/douyin/search/challenge-search-v2): Returns Douyin hashtag and challenge search results matching a query keyword.
-- [Douyin Hashtag Suggestions](/apis/douyin/search/challenge-suggest): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
+- [Douyin Challenge Search](challenge-search-v1.md): Returns Douyin challenge and hashtag search results matching a query.
+- [Douyin Hashtag Challenge Search (V2)](challenge-search-v2.md): Returns Douyin hashtag and challenge search results matching a query keyword.
+- [Douyin Hashtag Suggestions](challenge-suggest.md): Returns a list of suggested Douyin hashtags and challenges matching a query keyword, including challenge IDs and view counts.
 
 ---
 Machine-readable: [`catalog/models/douyin/search/general-search-v2.json`](../../../../catalog/models/douyin/search/general-search-v2.json) · Store page: https://www.sandbase.ai/model/douyin/search/general-search-v2

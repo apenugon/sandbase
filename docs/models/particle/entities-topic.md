@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The `id` input accepts an internal identifier (such as `FMABRApV`), a path hash, or an ancestry slug (such as `technology/artificial-intelligence`).
-- The `children` array is capped at top items; to paginate through all child topics under a given parent ID, use [particle/entities-topics](/apis/particle/entities-topics).
-- This endpoint only returns taxonomy structure; use [particle/podcasts-list](/apis/particle/podcasts-list) or [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list) to find media items assigned to a topic.
+- The `children` array is capped at top items; to paginate through all child topics under a given parent ID, use [particle/entities-topics](entities-topics.md).
+- This endpoint only returns taxonomy structure; use [particle/podcasts-list](podcasts-list.md) or [particle/podcasts-episodes-list](podcasts-episodes-list.md) to find media items assigned to a topic.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

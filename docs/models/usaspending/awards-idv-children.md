@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The required `award_id` parameter must be the parent vehicle's full identifier, typically beginning with `CONT_IDV_`.
 - Pagination is handled using the `cursor` parameter; pass the string returned in `next_cursor` into subsequent requests until it returns null.
-- You can inspect full details for any returned child award by passing its `generated_unique_award_id` to [usaspending/awards-award](/apis/usaspending/awards-award).
+- You can inspect full details for any returned child award by passing its `generated_unique_award_id` to [usaspending/awards-award](awards-award.md).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

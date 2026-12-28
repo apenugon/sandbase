@@ -191,7 +191,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Set `order_by` to one of `last_hour`, `today`, `this_week`, `this_month` (default) or `this_year`.
 - To get the next page, send the same request with the `continuation_token` value from the last response.
 - `category`, `is_live_content` and `keywords` came back as `null` or empty in this response, so do not rely on them.
-- Pass a `channel_id` from the results to [YouTube Channel Information](/apis/youtube/web/channel-info) to get details about the channel.
+- Pass a `channel_id` from the results to [YouTube Channel Information](channel-info.md) to get details about the channel.
 
 ### Pricing
 
@@ -199,9 +199,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Get channel ID](/apis/youtube/web/channel-id): Get channel ID.
-- [Get channel ID from URL V2](/apis/youtube/web/channel-id-v2): Convert YouTube channel URL to channel ID..
-- [Get channel information](/apis/youtube/web/channel-info): Get channel information.
+- [Get channel ID](channel-id.md): Get channel ID.
+- [Get channel ID from URL V2](channel-id-v2.md): Convert YouTube channel URL to channel ID..
+- [Get channel information](channel-info.md): Get channel information.
 
 ---
 Machine-readable: [`catalog/models/youtube/web/search-video.json`](../../../../catalog/models/youtube/web/search-video.json) · Store page: https://www.sandbase.ai/model/youtube/web/search-video

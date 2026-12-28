@@ -96,7 +96,7 @@ This API retrieves full details for a single United Nations contract award using
 
 ### Use cases
 
-- Look up full procurement details for a specific award discovered via [ungm/search-contract-awards](/apis/ungm/search-contract-awards).
+- Look up full procurement details for a specific award discovered via [ungm/search-contract-awards](search-contract-awards.md).
 - Extract winning supplier names and designated contact emails for past UN agency procurements.
 - Track contract awards and associated reference codes for specific beneficiary countries.
 - Parse procurement award values in USD when published by the issuing organization.
@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Accepts either a raw numeric UNGM award ID (such as `160009`) or a full URL (`https://www.ungm.org/Public/ContractAward/160009`) in the `contract_award` parameter.
 - Querying an invalid or nonexistent award identifier returns a not_found response.
-- Use [ungm/search-contract-awards](/apis/ungm/search-contract-awards) to discover valid `contract_award_id` values across organizations, countries, and date ranges.
+- Use [ungm/search-contract-awards](search-contract-awards.md) to discover valid `contract_award_id` values across organizations, countries, and date ranges.
 - Data comes from UNGM and is returned as the source publishes it.
 
 ### Pricing

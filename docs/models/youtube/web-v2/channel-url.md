@@ -140,8 +140,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `channel_id` is a string that starts with `UC`, for example `UCeu6U67OzJhV1KwBansH3Dg`.
 - The `vanity_url` in the example uses `http://`, not `https://`. Normalize the scheme if you need secure links.
-- If you only have a channel URL, call [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id) first to get the ID.
-- For subscriber counts, video totals and the joined date, call [YouTube Channel Description](/apis/youtube/web-v2/channel-description) next.
+- If you only have a channel URL, call [YouTube Channel ID from URL](channel-id.md) first to get the ID.
+- For subscriber counts, video totals and the joined date, call [YouTube Channel Description](channel-description.md) next.
 
 ### Pricing
 
@@ -149,9 +149,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [YouTube Channel Community Posts](/apis/youtube/web-v2/channel-community-posts): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
-- [YouTube Channel Description](/apis/youtube/web-v2/channel-description): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
-- [YouTube Channel ID from URL](/apis/youtube/web-v2/channel-id): Resolves a YouTube channel URL to its canonical channel ID.
+- [YouTube Channel Community Posts](channel-community-posts.md): Returns community posts from a specific YouTube channel, including text content, polls, votes, and comment counts.
+- [YouTube Channel Description](channel-description.md): Returns YouTube channel details including subscriber counts, video totals, view counts, joined date, and social links.
+- [YouTube Channel ID from URL](channel-id.md): Resolves a YouTube channel URL to its canonical channel ID.
 
 ---
 Machine-readable: [`catalog/models/youtube/web-v2/channel-url.json`](../../../../catalog/models/youtube/web-v2/channel-url.json) · Store page: https://www.sandbase.ai/model/youtube/web-v2/channel-url

@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must include exactly one of the `doi` or `url` parameters.
 - The `doi` parameter accepts standard identifiers (`10.xxxx/...`), `doi:` URI schemes, or full `https://doi.org/...` URLs.
-- To retrieve published document metadata rather than routing records, use [doi/metadata](/apis/doi/metadata), or inspect registration agencies via [doi/registration-agency](/apis/doi/registration-agency).
+- To retrieve published document metadata rather than routing records, use [doi/metadata](metadata.md), or inspect registration agencies via [doi/registration-agency](registration-agency.md).
 - Data comes from DOI and is returned as the source publishes it.
 
 ### Pricing

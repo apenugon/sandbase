@@ -152,8 +152,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The response is a JSON array with one object per tag. Optional fields such as `forceShow`, `isCarousel` and `publishedAt` appear only on some tags.
-- Get the market `id` from [Polymarket List markets](/apis/polymarket/markets) or [Polymarket Get market by slug](/apis/polymarket/markets-slug).
-- Call [Polymarket Get tag by id](/apis/polymarket/tags-by-id) with a tag `id` to get details for a single tag.
+- Get the market `id` from [Polymarket List markets](markets.md) or [Polymarket Get market by slug](markets-slug.md).
+- Call [Polymarket Get tag by id](tags-by-id.md) with a tag `id` to get details for a single tag.
 
 ### Pricing
 

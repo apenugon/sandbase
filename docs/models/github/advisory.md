@@ -211,7 +211,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests must supply one identifier via `cve_id`, `ghsa_id`, or `url`; unrecognized identifiers return a `not_found` error.
 - Data returned by this endpoint is sourced under the CC BY 4.0 license and requires attribution to the GitHub Advisory Database.
-- To search for security notices across repositories or ecosystems instead of looking up by identifier, use [github/search-advisories](/apis/github/search-advisories).
+- To search for security notices across repositories or ecosystems instead of looking up by identifier, use [github/search-advisories](search-advisories.md).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

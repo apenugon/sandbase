@@ -142,9 +142,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `starAuthorId` from [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square). The ID is a numeric string, for example `6870161898013196295`.
+- Get `starAuthorId` from [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md). The ID is a numeric string, for example `6870161898013196295`.
 - Send the ID as a string in the JSON body, not as a number.
-- For profile details of the same creator, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- For profile details of the same creator, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

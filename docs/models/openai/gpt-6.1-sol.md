@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6.2 Sol](/models/openai/gpt-6.2-sol): the newer Sol model at the same token price
-- [GPT-6 Sol](/models/openai/gpt-6-sol): the original GPT-6 Sol, which also offers a `none` effort level
-- [GPT-6.1 Sol Pro](/models/openai/gpt-6.1-sol-pro): the same model in pro mode, for difficult single requests
+- [GPT-6.2 Sol](gpt-6.2-sol.md): the newer Sol model at the same token price
+- [GPT-6 Sol](gpt-6-sol.md): the original GPT-6 Sol, which also offers a `none` effort level
+- GPT-6.1 Sol Pro: the same model in pro mode, for difficult single requests
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-6.1-sol.json`](../../../catalog/models/openai/gpt-6.1-sol.json) · Store page: https://www.sandbase.ai/model/openai/gpt-6.1-sol

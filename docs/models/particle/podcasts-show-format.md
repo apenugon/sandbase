@@ -175,7 +175,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The id parameter accepts a Particle slug, Particle ID, or numeric Apple collection ID; slugs must come directly from API responses rather than being manually generated.
 - Requests return a 404 status code if format analysis has not yet been processed for the target show.
-- A compact version of this format data is also included directly on show records returned by [particle/podcasts-show](/apis/particle/podcasts-show).
+- A compact version of this format data is also included directly on show records returned by [particle/podcasts-show](podcasts-show.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -159,8 +159,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response is a top-level JSON array. Each item is one danmaku comment.
 - Use `page` to move through further pages for the same `aid` and `cid`.
-- To find the `aid` from a BV ID, call [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid).
-- To list the parts of a video and get their `cid` values, call [Bilibili Video Parts](/apis/bilibili/web/video-parts).
+- To find the `aid` from a BV ID, call [Bilibili BV to AID Converter](web/bv-to-aid.md).
+- To list the parts of a video and get their `cid` values, call [Bilibili Video Parts](web/video-parts.md).
 
 ### Pricing
 

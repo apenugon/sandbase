@@ -184,8 +184,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass every target in the `targets` array of one request. The limit is 1,000 targets.
 - The response uses the original task structure. Read the rows from `tasks[].result[].items[]`.
-- Use [Backlinks Bulk Backlink Counts](/apis/dataforseo/v3/backlinks/bulk_backlinks/live) to get backlink counts for the same targets.
-- Use [Backlinks Referring Domains](/apis/dataforseo/v3/backlinks/referring_domains/live) to list the actual referring domains for one target.
+- Use [Backlinks Bulk Backlink Counts](../bulk_backlinks/live.md) to get backlink counts for the same targets.
+- Use [Backlinks Referring Domains](../referring_domains/live.md) to list the actual referring domains for one target.
 
 ### Pricing
 

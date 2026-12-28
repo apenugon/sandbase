@@ -280,7 +280,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requires a 6-to-8 digit numeric `sku`, a 1-to-6 digit numeric `store_id`, and a 5-digit US `zip_code`.
 - Store quantities and indicators reflect upstream estimates rather than exact, verified stock counts.
-- To look up nearby store IDs before checking availability, use the [bestbuy/stores](/apis/bestbuy/stores) API.
+- To look up nearby store IDs before checking availability, use the [bestbuy/stores](stores.md) API.
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

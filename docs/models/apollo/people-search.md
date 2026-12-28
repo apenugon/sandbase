@@ -220,8 +220,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `page` and `per_page` to move through the results. Use `total_entries` to see how many people match.
-- The response gives `has_` flags instead of the actual contact details. Use `id` with [Apollo People Enrichment](/apis/apollo/people-match) to look up a specific person.
-- To get values for `organization_ids[]`, call [Apollo Organization Search](/apis/apollo/company-search) and use the `organization_id` values.
+- The response gives `has_` flags instead of the actual contact details. Use `id` with [Apollo People Enrichment](people-match.md) to look up a specific person.
+- To get values for `organization_ids[]`, call [Apollo Organization Search](company-search.md) and use the `organization_id` values.
 
 ### Pricing
 

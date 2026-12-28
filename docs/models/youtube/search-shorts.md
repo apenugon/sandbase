@@ -162,8 +162,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - For the next page, repeat the same request and add `cursor` with the value of `data.nextCursor`.
-- Use the `id` value with [YouTube Video Details](/apis/youtube/video-detail) to get more data about a single Short.
-- To list the Shorts of one channel instead of searching by keyword, use [YouTube Channel Shorts](/apis/youtube/channel-shorts).
+- Use the `id` value with [YouTube Video Details](video-detail.md) to get more data about a single Short.
+- To list the Shorts of one channel instead of searching by keyword, use [YouTube Channel Shorts](channel-shorts.md).
 
 ### Pricing
 

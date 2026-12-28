@@ -237,7 +237,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Send `content_type` as `0` to match the default subtype. The response does not list other values.
 - Pagination: the request used `offset` `0` and `count` `16`, and the response returned `offset` `16` with `has_more` set to `true`. Pass the returned `offset` in the next call.
 - Check `status_code`: `0` with an empty `status_msg` means the call succeeded.
-- To get full details for a video in a card, pass its `aweme_id` to [Douyin Single Video Details (V1)](/apis/douyin/web/one-video).
+- To get full details for a video in a card, pass its `aweme_id` to [Douyin Single Video Details (V1)](one-video.md).
 
 ### Pricing
 
@@ -245,9 +245,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/series-aweme.json`](../../../../catalog/models/douyin/web/series-aweme.json) · Store page: https://www.sandbase.ai/model/douyin/web/series-aweme

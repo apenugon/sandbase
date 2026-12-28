@@ -202,8 +202,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - `count` is required. `refresh_index` is the paging index and starts at `1`.
 - Many fields in each item are `null` when the video does not use them, so check for `null` before reading `chapter_list` or `chapter_abstract`.
-- To get more detail on a video, pass its `aweme_id` to [Douyin Single Video Details (V1)](/apis/douyin/web/one-video) or [Douyin Batch Video Information (Web)](/apis/douyin/web/multi-video).
-- For other topic feeds, see [Douyin Food Videos](/apis/douyin/web/food-aweme) and [Douyin Game Videos](/apis/douyin/web/game-aweme).
+- To get more detail on a video, pass its `aweme_id` to [Douyin Single Video Details (V1)](one-video.md) or [Douyin Batch Video Information (Web)](multi-video.md).
+- For other topic feeds, see [Douyin Food Videos](food-aweme.md) and [Douyin Game Videos](game-aweme.md).
 
 ### Pricing
 
@@ -211,9 +211,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Batch Video ID Extraction](/apis/douyin/web/all-aweme-id): Extracts video IDs from a list of Douyin video URLs.
-- [Douyin sec_user_ids from URLs (Batch)](/apis/douyin/web/all-sec-user-id): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
-- [Douyin Webcast ID Extraction](/apis/douyin/web/all-webcast-id): Extracts webcast IDs from a submitted list of Douyin live room links.
+- [Douyin Batch Video ID Extraction](all-aweme-id.md): Extracts video IDs from a list of Douyin video URLs.
+- [Douyin sec_user_ids from URLs (Batch)](all-sec-user-id.md): Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs.
+- [Douyin Webcast ID Extraction](all-webcast-id.md): Extracts webcast IDs from a submitted list of Douyin live room links.
 
 ---
 Machine-readable: [`catalog/models/douyin/web/knowledge-aweme.json`](../../../../catalog/models/douyin/web/knowledge-aweme.json) · Store page: https://www.sandbase.ai/model/douyin/web/knowledge-aweme

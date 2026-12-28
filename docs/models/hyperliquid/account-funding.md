@@ -101,7 +101,7 @@ The Hyperliquid Account Funding API returns the historical funding payments an a
 
 - Calculating net realized funding costs or income for an account over a specific accounting period.
 - Auditing vault cash flows to isolate funding fee impact from trade execution profits and losses.
-- Verifying historical funding disbursements against account balance movements alongside [Hyperliquid Account Ledger](/apis/hyperliquid/account-ledger).
+- Verifying historical funding disbursements against account balance movements alongside [Hyperliquid Account Ledger](account-ledger.md).
 - Analyzing historical position carrying costs across specific perpetual market regimes.
 
 ### Request
@@ -157,7 +157,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Addresses must be 40-character hex strings prefixed with 0x; inputs are case-insensitive and normalized to lowercase in the response.
 - Pagination is handled by passing the string value from next_cursor as the cursor query parameter with the same address and end_time inputs.
 - If no funding events occurred in the requested window, rows returns an empty array, count returns 0, and next_cursor is null.
-- To track market-wide historical funding rates rather than realized account-level payments, query [Hyperliquid Funding History](/apis/hyperliquid/funding-history).
+- To track market-wide historical funding rates rather than realized account-level payments, query [Hyperliquid Funding History](funding-history.md).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

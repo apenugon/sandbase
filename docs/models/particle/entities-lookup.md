@@ -155,7 +155,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Accepts up to 100 comma-separated identifiers per request, including social handles, URLs, domains, tickers, CIKs, and Wikidata QIDs.
 - Unresolved identifiers return an empty matches list with match_count set to 0.
 - Results can be restricted to specific platforms (such as domain, ticker, sec, or wikidata) or entity types (person or company).
-- To retrieve external identifiers from known entity profiles instead, refer to [particle/people-external-links](/apis/particle/people-external-links) and [particle/companies-external-links](/apis/particle/companies-external-links).
+- To retrieve external identifiers from known entity profiles instead, refer to [particle/people-external-links](people-external-links.md) and [particle/companies-external-links](companies-external-links.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

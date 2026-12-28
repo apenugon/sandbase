@@ -170,7 +170,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Copy the video link from the Bilibili page, for example `https://www.bilibili.com/video/BV1S5uKzzE4r`, and send it as `url`.
 - The `bvid` value is the same BV ID that appears at the end of the video link.
-- To get comments, call [Bilibili Video Comments (Web)](/apis/bilibili/web/video-comments). To get subtitles, call [Bilibili Video Subtitle Details](/apis/bilibili/web/video-subtitle).
+- To get comments, call [Bilibili Video Comments (Web)](video-comments.md). To get subtitles, call [Bilibili Video Subtitle Details](video-subtitle.md).
 
 ### Pricing
 
@@ -178,9 +178,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili Streaming Areas](/apis/bilibili/web/all-live-areas): Returns the complete list of streaming broadcast areas and categories on Bilibili.
-- [Bilibili BV to AID Converter](/apis/bilibili/web/bv-to-aid): Converts a Bilibili BV identifier to its corresponding numeric AID value.
-- [Bilibili User Collection Folders](/apis/bilibili/web/collect-folders): Returns the collection folders owned by a specific Bilibili user.
+- [Bilibili Streaming Areas](all-live-areas.md): Returns the complete list of streaming broadcast areas and categories on Bilibili.
+- [Bilibili BV to AID Converter](bv-to-aid.md): Converts a Bilibili BV identifier to its corresponding numeric AID value.
+- [Bilibili User Collection Folders](collect-folders.md): Returns the collection folders owned by a specific Bilibili user.
 
 ---
 Machine-readable: [`catalog/models/bilibili/web/one-video-v3.json`](../../../../catalog/models/bilibili/web/one-video-v3.json) · Store page: https://www.sandbase.ai/model/bilibili/web/one-video-v3

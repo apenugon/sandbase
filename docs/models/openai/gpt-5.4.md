@@ -203,9 +203,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-5.5](/models/openai/gpt-5.5): the successor flagship, with higher scores on coding, long context and computer use
-- [GPT-5.4 Mini](/models/openai/gpt-5.4-mini): the smaller GPT-5.4 tier, more than twice as fast as GPT-5 mini, for high-volume work
-- [GPT-5.2](/models/openai/gpt-5.2): the previous flagship that GPT-5.4 replaced, with a 400K context window
+- [GPT-5.5](gpt-5.5.md): the successor flagship, with higher scores on coding, long context and computer use
+- [GPT-5.4 Mini](gpt-5.4-mini.md): the smaller GPT-5.4 tier, more than twice as fast as GPT-5 mini, for high-volume work
+- [GPT-5.2](gpt-5.2.md): the previous flagship that GPT-5.4 replaced, with a 400K context window
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-5.4.json`](../../../catalog/models/openai/gpt-5.4.json) · Store page: https://www.sandbase.ai/model/openai/gpt-5.4

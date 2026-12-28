@@ -168,7 +168,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The response uses short keys such as `c`, `t` and `mts`. The response is returned as the official Polymarket API sends it.
 - Token IDs in `t[].t` are long decimal strings. Keep them as strings so no digits are lost.
-- Use a token ID from `t[].t` with token-based APIs such as [Polymarket Get fee rate by path parameter](/apis/polymarket/fee-rate-by-token-id) or [Polymarket Get market by token](/apis/polymarket/markets-by-token).
+- Use a token ID from `t[].t` with token-based APIs such as [Polymarket Get fee rate by path parameter](fee-rate-by-token-id.md) or [Polymarket Get market by token](markets-by-token.md).
 
 ### Pricing
 

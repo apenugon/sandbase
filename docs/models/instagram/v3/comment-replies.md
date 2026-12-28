@@ -131,9 +131,9 @@ Flat price per call. Failed calls, including lookups whose target does not exist
 
 ### Related APIs
 
-- [Instagram Comment Bulk Translation](/apis/instagram/v3/bulk-translate-comments): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
-- [Instagram Explore Feed](/apis/instagram/v3/explore): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
-- [Instagram Shortcode Extractor](/apis/instagram/v3/extract-shortcode): Extracts and returns the unique shortcode identifier from an Instagram post, reel, or TV URL.
+- [Instagram Comment Bulk Translation](bulk-translate-comments.md): Returns bulk translations for multiple Instagram comments using a list of comment identifiers.
+- [Instagram Explore Feed](explore.md): Returns curated sectional items from the Instagram explore feed, including layout formats and feed types.
+- [Instagram Shortcode Extractor](extract-shortcode.md): Extracts and returns the unique shortcode identifier from an Instagram post, reel, or TV URL.
 
 ---
 Machine-readable: [`catalog/models/instagram/v3/comment-replies.json`](../../../../catalog/models/instagram/v3/comment-replies.json) · Store page: https://www.sandbase.ai/model/instagram/v3/comment-replies

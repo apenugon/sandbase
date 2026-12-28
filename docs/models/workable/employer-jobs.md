@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Provide either the employer `account` slug or a careers portal `url`; filtering by `city` or `region` requires providing a valid two-letter `country_code`.
 - Pagination advances 10 items per page by passing `next_cursor` from the response as the `cursor` parameter in the subsequent request alongside identical filters.
-- To view full job descriptions and posting text, fetch individual roles using the [workable/employer-job](/apis/workable/employer-job) API.
+- To view full job descriptions and posting text, fetch individual roles using the [workable/employer-job](employer-job.md) API.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

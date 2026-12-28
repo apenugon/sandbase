@@ -156,7 +156,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Each page holds 10 rows. To get the next page, pass the `cursor` value from `next_page_url` as the `cursor` parameter. The cursor is opaque, so do not edit it.
 - When you send `cursor`, the API ignores all other parameters because the cursor already carries the original filters.
 - Use `start_date` and `end_date` in `YYYY-MM-DD` format to limit the range. If you omit both, the range covers the five years before today.
-- For only the latest rates, call [Financial Datasets Get Latest Interest Rates](/apis/financial-datasets/macro-interest-rates-snapshot).
+- For only the latest rates, call [Financial Datasets Get Latest Interest Rates](macro-interest-rates-snapshot.md).
 
 ### Pricing
 

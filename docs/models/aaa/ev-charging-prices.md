@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Values such as `ev_costperkwh` and `ev_totalchargers` come back as strings. Convert them to numbers before sorting or doing math.
 - Use `LOCATION_TYPE` to filter rows by type, and `LOCATION_STATE` to match a row to a state code.
-- For gasoline figures instead of EV charging, call [AAA National Average](/apis/aaa/national-average).
+- For gasoline figures instead of EV charging, call [AAA National Average](national-average.md).
 
 ### Pricing
 

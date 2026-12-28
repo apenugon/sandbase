@@ -328,7 +328,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Retrieve required `event_id` values from endpoints like [espn/team-schedule](/apis/espn/team-schedule), and verify league slugs via [espn/leagues](/apis/espn/leagues).
+- Retrieve required `event_id` values from endpoints like [espn/team-schedule](team-schedule.md), and verify league slugs via [espn/leagues](leagues.md).
 - Scheduled games that have not yet started will return an empty `teams` array alongside a note explaining the absence of player lines.
 - Missing athlete stat cells are normalized to `null` if the upstream stat values do not align with category keys, while extra cells are discarded.
 - Requests for invalid event IDs or events belonging to a different league will return a `not_found` error.

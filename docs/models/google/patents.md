@@ -164,7 +164,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass any Google Patents search text in `query`. The response echoes it in `data.query`.
 - The request has no pagination parameter, so each call returns one list of results.
 - Check that `grantedUtc`, `priorityUtc`, and `pdfUrl` exist and are not empty before you use them.
-- To find academic papers on the same topic, try [Google Scholar](/apis/google/scholar).
+- To find academic papers on the same topic, try [Google Scholar](scholar.md).
 
 ### Pricing
 

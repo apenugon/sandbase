@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The request takes no parameters. Send `{}` as the body.
 - Some modules return an empty `items` list, so check the list length before you read it.
 - Links that start with `bilibili://` open inside the Bilibili app. Links that start with `https://` open a web page.
-- To see anime recommendations instead, call [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab).
+- To see anime recommendations instead, call [Bilibili App Bangumi Tab](bangumi-tab.md).
 
 ### Pricing
 
@@ -204,9 +204,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Bilibili App Bangumi Tab](/apis/bilibili/app/bangumi-tab): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
-- [Bilibili App Home Feed](/apis/bilibili/app/home-feed): Returns recommended video items from the Bilibili app home feed.
-- [Bilibili App Single Video Details](/apis/bilibili/app/one-video): Returns detailed video metadata for a specific Bilibili video.
+- [Bilibili App Bangumi Tab](bangumi-tab.md): Returns Bilibili app bangumi tab data, providing curated anime recommendations, feed items, and category listings for mobile clients.
+- [Bilibili App Home Feed](home-feed.md): Returns recommended video items from the Bilibili app home feed.
+- [Bilibili App Single Video Details](one-video.md): Returns detailed video metadata for a specific Bilibili video.
 
 ---
 Machine-readable: [`catalog/models/bilibili/app/cinema-tab.json`](../../../../catalog/models/bilibili/app/cinema-tab.json) · Store page: https://www.sandbase.ai/model/bilibili/app/cinema-tab

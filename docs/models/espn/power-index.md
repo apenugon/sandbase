@@ -254,7 +254,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Supported league slugs are restricted to `mens-college-basketball` (BPI), `college-football` (FPI), and `nfl` (FPI); unsupported leagues return a `not_found` status.
 - The `team_id` parameter returns a single team's data but cannot be combined with `page` or `limit` parameters.
 - Men's college basketball `tournament` category metrics (such as seed, region, and round probabilities) remain null until Selection Sunday.
-- For basic team rosters, records, and metadata, use [espn/team](/apis/espn/team).
+- For basic team rosters, records, and metadata, use [espn/team](team.md).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

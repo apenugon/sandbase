@@ -204,7 +204,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results return 20 listings per page; pass the returned `next_page` integer into `page` to advance through the result set.
 - Specifying `posted_within_days` or `min_annual_pay` switches the query from standard directory listings to the interactive search engine.
 - Sponsored postings are interspersed within the `jobs` array, meaning listing order and composition may change between repeated requests.
-- Use identifiers or listing URLs returned here to retrieve complete posting descriptions using [ziprecruiter/job](/apis/ziprecruiter/job), or explore other vacancies by employer using [ziprecruiter/company-jobs](/apis/ziprecruiter/company-jobs).
+- Use identifiers or listing URLs returned here to retrieve complete posting descriptions using [ziprecruiter/job](job.md), or explore other vacancies by employer using [ziprecruiter/company-jobs](company-jobs.md).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

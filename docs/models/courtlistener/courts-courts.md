@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Results are paginated in batches of 20 courts, navigable using the 'page' parameter and tracked by 'next_page' and 'previous_page'.
 - Jurisdiction codes include 'S' (state supreme), 'SA' (state appellate), 'ST' (state trial), 'F' (federal appellate), 'FD' (federal district), and 'FB' (federal bankruptcy).
 - Set 'in_use' to false in requests to return inactive or historical courts that are no longer operational.
-- Court IDs found in 'courts[].court_id' can be passed to court filters in [courtlistener/opinions-search-opinions](/apis/courtlistener/opinions-search-opinions) and [courtlistener/dockets-search-dockets](/apis/courtlistener/dockets-search-dockets).
+- Court IDs found in 'courts[].court_id' can be passed to court filters in [courtlistener/opinions-search-opinions](opinions-search-opinions.md) and [courtlistener/dockets-search-dockets](dockets-search-dockets.md).
 - Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing

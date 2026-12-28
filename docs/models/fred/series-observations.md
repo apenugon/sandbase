@@ -189,10 +189,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- `series_id` is required. To find an ID, use [FRED Search Series](/apis/fred/series-search).
+- `series_id` is required. To find an ID, use [FRED Search Series](series-search.md).
 - Page through long series with `limit` (1 to 100000) and `offset`. Compare `offset` plus the number of returned rows with `count` to know when to stop.
-- To see the title, units and frequency of a series, call [FRED Get Series](/apis/fred/series).
-- To see the dates on which past values were revised, call [FRED Get Series Vintage Dates](/apis/fred/series-vintagedates).
+- To see the title, units and frequency of a series, call [FRED Get Series](series.md).
+- To see the dates on which past values were revised, call [FRED Get Series Vintage Dates](series-vintagedates.md).
 
 ### Pricing
 

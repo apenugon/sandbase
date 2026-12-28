@@ -182,8 +182,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `note` field in the response says the web preview has no native search. The API filters recent history on a best-effort basis, so older posts may not appear.
 - `views` is a formatted string like `3.05M`, not a number.
-- Use [Telegram Channel Posts](/apis/telegram/web/channel-posts) to read a channel's recent posts without a keyword.
-- Use [Telegram Channel Post Details](/apis/telegram/web/post-detail) to look at a single post found in the results.
+- Use [Telegram Channel Posts](channel-posts.md) to read a channel's recent posts without a keyword.
+- Use [Telegram Channel Post Details](post-detail.md) to look at a single post found in the results.
 
 ### Pricing
 
@@ -191,9 +191,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Telegram Batch Channel Info](/apis/telegram/web/batch-channel-info): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
-- [Telegram Channel Info](/apis/telegram/web/channel-info): Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.
-- [Telegram Channel Posts](/apis/telegram/web/channel-posts): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
+- [Telegram Batch Channel Info](batch-channel-info.md): Returns basic channel profile details including title, description, and verified status for multiple public Telegram channels at once.
+- [Telegram Channel Info](channel-info.md): Returns public metadata for a Telegram channel, including title, description, verified status, and username, using the public web preview.
+- [Telegram Channel Posts](channel-posts.md): Get a public Telegram channel's recent posts: text, media, forwards, replies, link previews, reactions, views and time, with cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/telegram/web/channel-search.json`](../../../../catalog/models/telegram/web/channel-search.json) · Store page: https://www.sandbase.ai/model/telegram/web/channel-search

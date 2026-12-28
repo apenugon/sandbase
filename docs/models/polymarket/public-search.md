@@ -190,8 +190,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use `page` to move through results. Check `pagination.hasMore` to see if another page exists.
 - `clobTokenIds` is a JSON string that holds a list of token IDs. Parse it before use.
-- Pass an event `slug` to [Polymarket Get event by slug](/apis/polymarket/events-slug) to fetch a single event.
-- Pass an event `id` to [Polymarket Get event by id](/apis/polymarket/events-by-id) for the same purpose.
+- Pass an event `slug` to [Polymarket Get event by slug](events-slug.md) to fetch a single event.
+- Pass an event `id` to [Polymarket Get event by id](events-by-id.md) for the same purpose.
 
 ### Pricing
 

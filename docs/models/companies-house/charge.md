@@ -178,8 +178,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The company_number must be exactly eight alphanumeric characters, preserving leading zeros or standard country prefixes (e.g., '00445790').
-- To obtain the necessary charge_id values for a business, first query the [companies-house/charges](/apis/companies-house/charges) endpoint.
-- To retrieve or inspect the registered PDF filing directly, use the links in charge.documents[].url or integrate with [companies-house/filing-document](/apis/companies-house/filing-document).
+- To obtain the necessary charge_id values for a business, first query the [companies-house/charges](charges.md) endpoint.
+- To retrieve or inspect the registered PDF filing directly, use the links in charge.documents[].url or integrate with [companies-house/filing-document](filing-document.md).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

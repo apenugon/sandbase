@@ -204,9 +204,9 @@ Reasoning tokens are part of the output count and are billed at the output price
 
 ### Related models
 
-- [GPT-6 Luna Pro](/models/openai/gpt-6-luna-pro): the same Luna model run in pro reasoning mode for harder single requests
-- [GPT-6.1 Sol](/models/openai/gpt-6.1-sol): OpenAI's updated middle tier, for demanding coding and agentic work
-- [GPT-5.6 Luna](/models/openai/gpt-5.6-luna): the previous Luna tier, priced higher than GPT-6 Luna
+- GPT-6 Luna Pro: the same Luna model run in pro reasoning mode for harder single requests
+- [GPT-6.1 Sol](gpt-6.1-sol.md): OpenAI's updated middle tier, for demanding coding and agentic work
+- [GPT-5.6 Luna](gpt-5.6-luna.md): the previous Luna tier, priced higher than GPT-6 Luna
 
 ---
 Machine-readable: [`catalog/models/openai/gpt-6-luna.json`](../../../catalog/models/openai/gpt-6-luna.json) · Store page: https://www.sandbase.ai/model/openai/gpt-6-luna

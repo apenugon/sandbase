@@ -141,8 +141,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the creator's Xingtu author ID as `oAuthorId`, a numeric string such as `6870161898013196295`.
 - Parse `fans_growth_rate_30d` as a number, since the API returns it as a string.
-- For the daily follower trend behind this figure, call [Douyin Xingtu Follower Growth Trend](/apis/douyin/xingtu-v3/data-sp-author-daily-fans).
-- For the creator's profile details, call [Douyin Xingtu Creator Profile](/apis/douyin/xingtu-v3/author-author-base-info).
+- For the daily follower trend behind this figure, call [Douyin Xingtu Follower Growth Trend](data-sp-author-daily-fans.md).
+- For the creator's profile details, call [Douyin Xingtu Creator Profile](author-author-base-info.md).
 
 ### Pricing
 

@@ -196,7 +196,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The `location_code` value `2840` is the United States and `language_code` `en` is English.
 - Results sit in `tasks[].result[]`. The call sends one task and returns one item in `tasks`.
 - Each task has an `id` in the format `11030829-1614-0368-0000-12dba2f91a04`.
-- To get AI-focused search volume for keywords, try [DataForSEO AI Keyword Search Volume](/apis/dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live).
+- To get AI-focused search volume for keywords, try [DataForSEO AI Keyword Search Volume](../../../ai_optimization/ai_keyword_data/keywords_search_volume/live.md).
 
 ### Pricing
 
@@ -204,9 +204,9 @@ Billed at the actual cost of each call, about $0.09 for the request above. Faile
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/keywords_data/google_ads/keywords_for_keywords/live.json`](../../../../../../../catalog/models/dataforseo/v3/keywords_data/google_ads/keywords_for_keywords/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/keywords_data/google_ads/keywords_for_keywords/live

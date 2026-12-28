@@ -172,8 +172,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - The origin parameter expects a 2-letter ISO 3166-1 alpha-2 country code (defaults to 'US') to adjust suggestion rankings.
-- Property matches provide an `object_id` that can be passed directly to [agoda/property-rooms](/apis/agoda/property-rooms) and [agoda/property-reviews](/apis/agoda/property-reviews).
-- Landmark and city matches yield `object_id` and `city_id` values needed to query property availability in [agoda/search](/apis/agoda/search).
+- Property matches provide an `object_id` that can be passed directly to [agoda/property-rooms](property-rooms.md) and [agoda/property-reviews](property-reviews.md).
+- Landmark and city matches yield `object_id` and `city_id` values needed to query property availability in [agoda/search](search.md).
 - Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing

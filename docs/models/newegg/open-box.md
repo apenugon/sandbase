@@ -200,7 +200,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - An empty results array indicates that there are currently no open-box units listed on Newegg matching the query.
 - Pagination is controlled using the page parameter, with next_page providing the subsequent page index when has_more is true.
 - Set in_stock_only to true to filter out open-box items that are out of stock.
-- To query standard retail inventory across all conditions, use [newegg/search](/apis/newegg/search), or retrieve item details by ID with [newegg/product](/apis/newegg/product).
+- To query standard retail inventory across all conditions, use [newegg/search](search.md), or retrieve item details by ID with [newegg/product](product.md).
 - Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing

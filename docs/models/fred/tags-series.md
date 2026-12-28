@@ -183,8 +183,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The series list is under the key `seriess` (with a double s).
 - Use `limit` (1 to 1000) and `offset` to page. Compare `offset` plus `limit` against `count` to know when to stop.
-- Get valid tag names from [FRED Get Tags](/apis/fred/tags). Separate several names with a semicolon, for example `usa;quarterly`.
-- Pass a series `id` to [FRED Get Series Observations](/apis/fred/series-observations) to fetch the data values.
+- Get valid tag names from [FRED Get Tags](tags.md). Separate several names with a semicolon, for example `usa;quarterly`.
+- Pass a series `id` to [FRED Get Series Observations](series-observations.md) to fetch the data values.
 
 ### Pricing
 

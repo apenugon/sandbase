@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is not supported; offset parameters are ignored and only the first batch up to `limit` is returned.
 - Results are recommendation-driven and may change dynamically across different requests for the same seed listing.
-- Full product details or variation breakdowns can be fetched via [etsy/listing](/apis/etsy/listing) and [etsy/listing-variations](/apis/etsy/listing-variations).
+- Full product details or variation breakdowns can be fetched via [etsy/listing](listing.md) and [etsy/listing-variations](listing-variations.md).
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

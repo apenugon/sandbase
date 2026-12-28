@@ -184,7 +184,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Filter downstream logic using data[].band rather than raw data[].score values.
 - The id parameter accepts a Particle ID, Apple collection ID, or slug; slugs must come directly from previous API responses rather than manual string construction.
 - Paginate using the cursor parameter while keeping all other filter parameters identical across requests.
-- To fetch full profile details for any related show, pass its identifier to [particle/podcasts-show](/apis/particle/podcasts-show).
+- To fetch full profile details for any related show, pass its identifier to [particle/podcasts-show](podcasts-show.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -337,8 +337,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request takes no parameters, and the response has no pagination.
 - Each category key holds a short list. The sample shows 3 jobs per category.
-- To see more jobs from one startup, pass its `startup.slug` to [Wellfound Company Jobs](/apis/wellfound/company-jobs).
-- For startup details, use [Wellfound Company Profile](/apis/wellfound/company-profile), or see [Wellfound Trending Startups](/apis/wellfound/trending-startups) for featured companies.
+- To see more jobs from one startup, pass its `startup.slug` to [Wellfound Company Jobs](company-jobs.md).
+- For startup details, use [Wellfound Company Profile](company-profile.md), or see [Wellfound Trending Startups](trending-startups.md) for featured companies.
 
 ### Pricing
 

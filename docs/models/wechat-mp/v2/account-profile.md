@@ -279,10 +279,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `username` from `content.user_name` in [WeChat MP Article Detail](/apis/wechat-mp/v2/article-detail), or from `jumpInfo.userName` in WeChat Search V2 `fetch_search` results with `business_type=account`.
+- Get `username` from `content.user_name` in [WeChat MP Article Detail](article-detail.md), or from `jumpInfo.userName` in WeChat Search V2 `fetch_search` results with `business_type=account`.
 - `username` must match `gh_` followed by letters, digits or underscores, up to 64 characters.
 - `raw` is optional and defaults to `true`. Set it to `false` for simplified parsing.
-- For a dedicated article list, call [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles).
+- For a dedicated article list, call [WeChat MP Account Articles](account-articles.md).
 
 ### Pricing
 
@@ -290,9 +290,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat MP Account Articles](/apis/wechat-mp/v2/account-articles): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
-- [WeChat MP Article Ads](/apis/wechat-mp/v2/article-ad): Returns embedded ad slot information for a specified WeChat MP article URL.
-- [WeChat MP Article Comments](/apis/wechat-mp/v2/article-comments): Get the comments on a WeChat official account article from its URL: comment text, likes, time and commenter region, with cursor pagination.
+- [WeChat MP Account Articles](account-articles.md): Get the published articles of a WeChat official account by its gh_ username: titles, links, covers and post dates, one page at a time, including video and audi…
+- [WeChat MP Article Ads](article-ad.md): Returns embedded ad slot information for a specified WeChat MP article URL.
+- [WeChat MP Article Comments](article-comments.md): Get the comments on a WeChat official account article from its URL: comment text, likes, time and commenter region, with cursor pagination.
 
 ---
 Machine-readable: [`catalog/models/wechat-mp/v2/account-profile.json`](../../../../catalog/models/wechat-mp/v2/account-profile.json) · Store page: https://www.sandbase.ai/model/wechat-mp/v2/account-profile

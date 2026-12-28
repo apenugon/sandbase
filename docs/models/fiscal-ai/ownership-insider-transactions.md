@@ -205,7 +205,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - When querying with ticker, you must also provide the exchange code to ensure the company is uniquely resolved.
 - Transactions are paginated with pageNumber (1-indexed) and pageSize (up to 250 rows per request).
 - Inactive insiders are omitted by default; set includeInactive to true to retrieve their historical records.
-- For aggregate position summaries rather than individual trade logs, see [fiscal-ai/ownership-insider-holders](/apis/fiscal-ai/ownership-insider-holders).
+- For aggregate position summaries rather than individual trade logs, see [fiscal-ai/ownership-insider-holders](ownership-insider-holders.md).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

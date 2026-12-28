@@ -86,7 +86,7 @@ Same call via the path form: `POST /v1/api/coingecko/coins` with the body above 
 
 | name | type | required | description |
 |---|---|---|---|
-| `id` | string | yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list) default `"bitcoin"` |
+| `id` | string | yes | Coin ID. *refers to [`/coins/list`](coins-list.md) default `"bitcoin"` |
 | `tickers` | boolean |  | Include tickers data. Default: true  |
 | `sparkline` | boolean |  | Include sparkline 7-day data. Default: false  |
 | `market_data` | boolean |  | Include market data. Default: true  |
@@ -122,7 +122,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](/reference/coins-list) |
+| `id` | string | Yes | Coin ID. *refers to [`/coins/list`](coins-list.md) |
 | `community_data` | boolean | No | Include community data. Deprecated: has no effect as of 28 August 2026; the `community_data` object is no longer returned. |
 | `developer_data` | boolean | No | Include developer data. Deprecated: has no effect as of 28 August 2026; the `developer_data` object is no longer returned. |
 | `dex_pair_format` | string | No | Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address` |
@@ -194,9 +194,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get valid `id` values from [CoinGecko Coins List (ID Map)](/apis/coingecko/coins-list).
+- Get valid `id` values from [CoinGecko Coins List (ID Map)](coins-list.md).
 - Set `market_data`, `tickers`, or `localization` to `false` to leave those sections out of the response.
-- For historical chart data, call [CoinGecko Coin Historical Chart Data by ID](/apis/coingecko/coins-market-chart).
+- For historical chart data, call [CoinGecko Coin Historical Chart Data by ID](coins-market-chart.md).
 - Timestamps such as `last_updated` and `market_data.ath_date` use ISO 8601 format in UTC.
 
 ### Pricing

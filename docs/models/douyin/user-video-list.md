@@ -255,10 +255,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get `secUid` (the `sec_user_id`) from a Douyin user profile. The [Douyin User Profile (App V3)](/apis/douyin/app-v3/user-profile) API is a place to look it up.
+- Get `secUid` (the `sec_user_id`) from a Douyin user profile. The [Douyin User Profile (App V3)](app-v3/user-profile.md) API is a place to look it up.
 - Send `maxCursor` as `0` for the first page. For later pages, pass the `max_cursor` value from the previous response.
 - `sortType` accepts `LATEST` (default) or `MOST_POPULAR`.
-- For play counts and other stats on the returned videos, pass the `aweme_id` values to [Douyin Video Statistics](/apis/douyin/app-v3/video-statistics).
+- For play counts and other stats on the returned videos, pass the `aweme_id` values to [Douyin Video Statistics](app-v3/video-statistics.md).
 
 ### Pricing
 

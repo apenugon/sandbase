@@ -152,7 +152,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request body is optional; the `new_or_used` parameter defaults to `USED` if omitted.
 - The response returns the complete list of makes in a single payload without pagination.
-- Use the returned `make_id` to query specific models via [cargurus/list-models](/apis/cargurus/list-models) or search inventory via [cargurus/search-listings](/apis/cargurus/search-listings).
+- Use the returned `make_id` to query specific models via [cargurus/list-models](list-models.md) or search inventory via [cargurus/search-listings](search-listings.md).
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

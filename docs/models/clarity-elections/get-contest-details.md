@@ -167,7 +167,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - You must provide either a results.enr.clarityelections.com url or a two-letter state code and election_id; county sites also require the county parameter.
-- The contest_id parameter must be a numeric string matching an ID discovered through [clarity-elections/get-results](/apis/clarity-elections/get-results).
+- The contest_id parameter must be a numeric string matching an ID discovered through [clarity-elections/get-results](get-results.md).
 - To target a specific historical publication, pass the numeric version string; omitting version defaults to the most recent published upload.
 - Data comes from Clarity Elections and is returned as the source publishes it.
 

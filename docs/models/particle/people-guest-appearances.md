@@ -189,7 +189,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `id` parameter accepts a person slug, knowledge-graph entity slug, or encoded person ID.
 - Pagination uses cursor tokens; when `has_more` is true, pass the returned `cursor` string along with all original query filters.
-- To read what the guest said during an appearance, pass `data[].episode.id` and the person's name to [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
+- To read what the guest said during an appearance, pass `data[].episode.id` and the person's name to [particle/podcasts-transcript](podcasts-transcript.md).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

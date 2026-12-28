@@ -177,9 +177,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Raise `page_num` while `data.has_more` is `true` to read further pages. `page_size` sets how many accounts each page returns.
-- Get valid values for `query_tag` from [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag). Leave it as `{}` for all categories.
+- Get valid values for `query_tag` from [Douyin Billboard Vertical Content Tags](content-tag.md). Leave it as `{}` for all categories.
 - The `group_id`, `monitor_*`, `target_*` and `notice_*` fields were `0` in the sample response and carry no useful data there.
-- For per-account detail, call [Douyin Account Metric Trends](/apis/douyin/billboard/hot-account-trends-list) or [Douyin Hot Account Fan Portrait](/apis/douyin/billboard/hot-account-fans-portrait-list) with the returned `user_id`.
+- For per-account detail, call [Douyin Account Metric Trends](hot-account-trends-list.md) or [Douyin Hot Account Fan Portrait](hot-account-fans-portrait-list.md) with the returned `user_id`.
 
 ### Pricing
 
@@ -187,9 +187,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Billboard City List](/apis/douyin/billboard/city-list): Returns the list of Chinese cities supported by Douyin billboard rankings.
-- [Douyin Billboard Vertical Content Tags](/apis/douyin/billboard/content-tag): Returns a list of vertical content tags available on the Douyin billboard platform.
-- [Douyin Fan Interest Account List](/apis/douyin/billboard/hot-account-fans-interest-account-list): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
+- [Douyin Billboard City List](city-list.md): Returns the list of Chinese cities supported by Douyin billboard rankings.
+- [Douyin Billboard Vertical Content Tags](content-tag.md): Returns a list of vertical content tags available on the Douyin billboard platform.
+- [Douyin Fan Interest Account List](hot-account-fans-interest-account-list.md): Returns a list of 20 accounts that followers of a target creator are interested in on Douyin.
 
 ---
 Machine-readable: [`catalog/models/douyin/billboard/hot-account-list.json`](../../../../catalog/models/douyin/billboard/hot-account-list.json) · Store page: https://www.sandbase.ai/model/douyin/billboard/hot-account-list

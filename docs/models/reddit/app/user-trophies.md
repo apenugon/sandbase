@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass the `username` without the u/ prefix, for example `spez`.
 - Trophy IDs are strings. Some are numeric and some are slugs, so treat them as text.
 - The response nests trophies under categories, so loop over the categories first and then over the trophies in each one.
-- To look up more about the same account, call [Reddit App User Profile](/apis/reddit/app/user-profile) or [Reddit User Posts](/apis/reddit/app/user-posts).
+- To look up more about the same account, call [Reddit App User Profile](user-profile.md) or [Reddit User Posts](user-posts.md).
 
 ### Pricing
 
@@ -180,9 +180,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Reddit Subreddit Mute Status](/apis/reddit/app/check-subreddit-muted): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
-- [Reddit App Comment Replies](/apis/reddit/app/comment-replies): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
-- [Reddit Community Highlights](/apis/reddit/app/community-highlights): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
+- [Reddit Subreddit Mute Status](check-subreddit-muted.md): Checks whether a specified Reddit subreddit is muted by the current account using its ID.
+- [Reddit App Comment Replies](comment-replies.md): Returns replies and nested sub-comments under a Reddit post comment using a continuation cursor.
+- [Reddit Community Highlights](community-highlights.md): Returns featured highlight content for a designated Reddit community, such as popular posts and announcements, by subreddit ID.
 
 ---
 Machine-readable: [`catalog/models/reddit/app/user-trophies.json`](../../../../catalog/models/reddit/app/user-trophies.json) · Store page: https://www.sandbase.ai/model/reddit/app/user-trophies

@@ -163,7 +163,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The date parameter must match the pattern YYYY-MM-DD in Eastern time; dates in the future are rejected.
 - Dates without scheduled publications, such as weekends and Canadian statutory holidays, return an empty tables array with an explanation in the note field.
-- To retrieve the actual data rows or structure for an identified table, query [statcan/table-data](/apis/statcan/table-data) or [statcan/table-metadata](/apis/statcan/table-metadata).
+- To retrieve the actual data rows or structure for an identified table, query [statcan/table-data](table-data.md) or [statcan/table-metadata](table-metadata.md).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

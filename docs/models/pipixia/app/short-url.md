@@ -145,7 +145,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Send `original_url` as a full address that starts with `https://`. A Pipixia post link has the form `https://h5.pipix.com/item/<post id>`.
 - Read the result from `data.short_url`. Check that `status_code` is `0` before you use it.
-- To look up the post behind a link, call [Pipixia Post Detail](/apis/pipixia/app/post-detail) with the post ID from the `/item/` path.
+- To look up the post behind a link, call [Pipixia Post Detail](post-detail.md) with the post ID from the `/item/` path.
 
 ### Pricing
 
@@ -153,9 +153,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Pipixia Hashtag Details](/apis/pipixia/app/hashtag-detail): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
-- [Pipixia Hashtag Post List](/apis/pipixia/app/hashtag-post-list): Returns a list of posts associated with a specific hashtag on Pipixia.
-- [Pipixia App Home Feed](/apis/pipixia/app/home-feed): Returns recommended posts from the Pipixia home feed.
+- [Pipixia Hashtag Details](hashtag-detail.md): Retrieves metadata and profile assets for a specific Pipixia hashtag by its unique identifier.
+- [Pipixia Hashtag Post List](hashtag-post-list.md): Returns a list of posts associated with a specific hashtag on Pipixia.
+- [Pipixia App Home Feed](home-feed.md): Returns recommended posts from the Pipixia home feed.
 
 ---
 Machine-readable: [`catalog/models/pipixia/app/short-url.json`](../../../../catalog/models/pipixia/app/short-url.json) · Store page: https://www.sandbase.ai/model/pipixia/app/short-url

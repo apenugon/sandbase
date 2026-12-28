@@ -203,8 +203,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Queries are capped at a maximum of 1,000 total results; use [stockx/browse-products](/apis/stockx/browse-products) with category filters to reach deeper inventory.
-- Pass the returned `url_key` to [stockx/get-product](/apis/stockx/get-product) for per-size market data or to [stockx/get-sales](/apis/stockx/get-sales) for recent completed transactions.
+- Queries are capped at a maximum of 1,000 total results; use [stockx/browse-products](browse-products.md) with category filters to reach deeper inventory.
+- Pass the returned `url_key` to [stockx/get-product](get-product.md) for per-size market data or to [stockx/get-sales](get-sales.md) for recent completed transactions.
 - Pagination uses a 1-based page index, with standard limit values being 10, 20, or 40 items per page.
 - Market pricing and currency depend on the `country` parameter, with US (USD) and GB (GBP) supported.
 - Data comes from StockX and is returned as the source publishes it.

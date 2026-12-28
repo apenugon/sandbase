@@ -144,7 +144,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The request requires an integer `appid` representing a valid Steam game (for example, `1245620` for Elden Ring).
 - Passing an invalid or unrecognized `appid` returns a `not_found` error.
-- To look up game IDs or review platform-wide player activity, see [steam/browse-games](/apis/steam/browse-games) and [steam/most-played](/apis/steam/most-played).
+- To look up game IDs or review platform-wide player activity, see [steam/browse-games](browse-games.md) and [steam/most-played](most-played.md).
 - Data comes from Steam and is returned as the source publishes it.
 
 ### Pricing

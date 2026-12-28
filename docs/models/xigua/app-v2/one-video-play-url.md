@@ -174,8 +174,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send the video ID as `item_id`, for example `7354954305222377999`.
-- The response has no title or author. Call [Xigua Single Video Information](/apis/xigua/app-v2/one-video) for video details.
-- Use [Xigua Video Search](/apis/xigua/app-v2/search-video) or [Xigua User Post List](/apis/xigua/app-v2/user-post-list) to find video IDs.
+- The response has no title or author. Call [Xigua Single Video Information](one-video.md) for video details.
+- Use [Xigua Video Search](search-video.md) or [Xigua User Post List](user-post-list.md) to find video IDs.
 - Stream variants are named `video_1`, `video_2` and so on. Read `definition` in each entry to see its resolution.
 
 ### Pricing
@@ -184,9 +184,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Xigua Single Video Information](/apis/xigua/app-v2/one-video): Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.
-- [Xigua Video Search](/apis/xigua/app-v2/search-video): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
-- [Xigua User Profile Details](/apis/xigua/app-v2/user-info): Returns profile and personal information for a specified Xigua account.
+- [Xigua Single Video Information](one-video.md): Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID.
+- [Xigua Video Search](search-video.md): Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and duration filters.
+- [Xigua User Profile Details](user-info.md): Returns profile and personal information for a specified Xigua account.
 
 ---
 Machine-readable: [`catalog/models/xigua/app-v2/one-video-play-url.json`](../../../../catalog/models/xigua/app-v2/one-video-play-url.json) · Store page: https://www.sandbase.ai/model/xigua/app-v2/one-video-play-url

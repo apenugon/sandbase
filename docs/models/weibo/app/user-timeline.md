@@ -239,7 +239,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The first item in `items` is a `card` with the filter and total post count. Posts are the items where `category` is `feed`.
 - Set `page` to get later pages. It starts at 1. `moreInfo.params.page` shows the next page number.
 - To filter by month, set `filter_type` to `month` and pass `month` as `YYYYMMDD`. `month` is ignored for other filter types.
-- Use [Weibo User Profile Information](/apis/weibo/app/user-info) for the account's profile, and [Weibo Post Comments (App)](/apis/weibo/app/status-comments) for comments on a post.
+- Use [Weibo User Profile Information](user-info.md) for the account's profile, and [Weibo Post Comments (App)](status-comments.md) for comments on a post.
 
 ### Pricing
 
@@ -247,9 +247,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [AI Smart Search](/apis/weibo/app/ai-smart-search): App Ai Smart Search provides a focused capability for applications, automation, and data workflows.
-- [Get home recommend feed](/apis/weibo/app/home-recommend-feed): Get the home recommend feed from Weibo.
-- [Get hot search](/apis/weibo/app/hot-search): Get Weibo hot search ranking, supports multiple categories.
+- [AI Smart Search](ai-smart-search.md): App Ai Smart Search provides a focused capability for applications, automation, and data workflows.
+- [Get home recommend feed](home-recommend-feed.md): Get the home recommend feed from Weibo.
+- [Get hot search](hot-search.md): Get Weibo hot search ranking, supports multiple categories.
 
 ---
 Machine-readable: [`catalog/models/weibo/app/user-timeline.json`](../../../../catalog/models/weibo/app/user-timeline.json) · Store page: https://www.sandbase.ai/model/weibo/app/user-timeline

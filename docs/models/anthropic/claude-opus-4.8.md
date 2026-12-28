@@ -201,9 +201,9 @@ Thinking tokens are part of the output count and are billed at the output price.
 
 ### Related models
 
-- [Claude Opus 4.7](/models/anthropic/claude-opus-4.7): the predecessor with the same API surface and price
-- [Claude Opus 5](/models/anthropic/claude-opus-5): the next Opus at the same $5 / $25, with thinking on by default
-- [Claude Opus 5.5](/models/anthropic/claude-opus-5.5): the current Opus at $4 / $20
+- [Claude Opus 4.7](claude-opus-4.7.md): the predecessor with the same API surface and price
+- [Claude Opus 5](claude-opus-5.md): the next Opus at the same $5 / $25, with thinking on by default
+- [Claude Opus 5.5](claude-opus-5.5.md): the current Opus at $4 / $20
 
 ---
 Machine-readable: [`catalog/models/anthropic/claude-opus-4.8.json`](../../../catalog/models/anthropic/claude-opus-4.8.json) · Store page: https://www.sandbase.ai/model/anthropic/claude-opus-4.8

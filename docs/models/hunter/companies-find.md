@@ -209,7 +209,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the bare domain, such as `stripe.com`, in `domain`. The response echoes it in `meta.domain`.
 - Many fields can be `null`, for example `data.ticker` and `data.metrics.annualRevenue`. Check for `null` before you use them.
-- To find more companies that match a profile, try [Hunter Discover Ai](/apis/hunter/discover-ai).
+- To find more companies that match a profile, try [Hunter Discover Ai](discover-ai.md).
 
 ### Pricing
 

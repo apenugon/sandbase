@@ -265,7 +265,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Omit `cursor` for the first page. For the next page, pass the top-level `cursor` value from the previous response, for example `dks_7d02ffa7e12141128d4dcf3d058f9447`. The maximum length is 256 characters.
 - The response is the platform's original data structure. Many fields are interface and tracking settings, so read the `feed` object first.
-- For a newer result format, try [Kuaishou Video Search (V2)](/apis/kuaishou/app/search-video-v2).
+- For a newer result format, try [Kuaishou Video Search (V2)](app/search-video-v2.md).
 
 ### Pricing
 

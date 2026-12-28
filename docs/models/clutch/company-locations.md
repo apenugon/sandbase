@@ -162,9 +162,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the `slug` from the results of [Clutch Search Companies](/apis/clutch/search-companies).
+- Get the `slug` from the results of [Clutch Search Companies](search-companies.md).
 - The `employees` value is a text range, not a number, so parse it before you do math.
-- For company details beyond offices, call [Clutch Company Profile](/apis/clutch/company-profile).
+- For company details beyond offices, call [Clutch Company Profile](company-profile.md).
 - The call runs asynchronously: read the result from `outputs[0].data` after the task completes.
 
 ### Pricing

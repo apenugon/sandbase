@@ -224,8 +224,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Get `tweetId` from the number at the end of a post URL, such as `https://x.com/elonmusk/status/1585341984679469056`, or from search and timeline results.
 - `tweetId` is a string. Send it as text, not as a number.
-- To read replies to this post, call [Twitter Post Comments](/apis/twitter/post-comments). To see quote posts, call [X (Twitter) Tweet Quotes](/apis/twitter/tweet-quotes).
-- To look up the author, use the `author.screen_name` value with [Twitter User Profile](/apis/twitter/user-detail).
+- To read replies to this post, call [Twitter Post Comments](post-comments.md). To see quote posts, call [X (Twitter) Tweet Quotes](tweet-quotes.md).
+- To look up the author, use the `author.screen_name` value with [Twitter User Profile](user-detail.md).
 
 ### Pricing
 

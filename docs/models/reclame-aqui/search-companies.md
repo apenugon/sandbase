@@ -181,7 +181,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The query parameter accepts brand names, historical company names, or CNPJs with or without punctuation.
 - Results can be constrained using the size parameter, which defaults to 10 and accepts a maximum value of 50.
 - If no matching profiles are found, the API returns a 200 response with an empty companies list.
-- Use the returned shortname or id to retrieve detailed profile data via [reclame-aqui/company](/apis/reclame-aqui/company) or query public feedback using [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
+- Use the returned shortname or id to retrieve detailed profile data via [reclame-aqui/company](company.md) or query public feedback using [reclame-aqui/company-complaints](company-complaints.md).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

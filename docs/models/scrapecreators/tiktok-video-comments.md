@@ -263,7 +263,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass the numeric `cursor` value returned in the response to retrieve the next page of comments.
 - Set `trim` to `true` in the request body to reduce the size of the returned JSON payload.
-- To retrieve parent post details such as video statistics or creator metadata, use [scrapecreators/tiktok-video](/apis/scrapecreators/tiktok-video).
+- To retrieve parent post details such as video statistics or creator metadata, use [scrapecreators/tiktok-video](tiktok-video.md).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

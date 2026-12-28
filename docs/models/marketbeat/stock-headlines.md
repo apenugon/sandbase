@@ -157,10 +157,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Pass the stock symbol in `ticker`. Use [MarketBeat Search Stocks](/apis/marketbeat/search-stocks) to find a ticker from a company name.
+- Pass the stock symbol in `ticker`. Use [MarketBeat Search Stocks](search-stocks.md) to find a ticker from a company name.
 - `exchange` is optional. Leave it out or send an empty string if you do not need it.
 - The same headline can appear twice with different `url` values (for example one with `?utm_source=snapi`). Remove duplicates by `title` if you need a clean list.
-- For more on the stock, call [MarketBeat Stock Overview](/apis/marketbeat/stock-overview) or [MarketBeat Analyst Ratings](/apis/marketbeat/analyst-ratings).
+- For more on the stock, call [MarketBeat Stock Overview](stock-overview.md) or [MarketBeat Analyst Ratings](analyst-ratings.md).
 
 ### Pricing
 

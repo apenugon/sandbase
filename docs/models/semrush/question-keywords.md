@@ -141,7 +141,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The response is one text table, not JSON objects. The first line is the header `Keyword;Search Volume;CPC`, and lines are separated by `\r\n`.
 - Split each line on `;` to get the columns. In the field list, `[0]`, `[1]` and `[2]` mean the first, second and third column of a line.
 - The description mentions competition, but the sample response only shows the `Keyword`, `Search Volume` and `CPC` columns.
-- To check how hard a question is to rank for, pass it to [Semrush Keyword Difficulty](/apis/semrush/keyword-difficulty). For more detail on one keyword, use [Semrush Keyword Overview](/apis/semrush/keyword-overview).
+- To check how hard a question is to rank for, pass it to [Semrush Keyword Difficulty](keyword-difficulty.md). For more detail on one keyword, use [Semrush Keyword Overview](keyword-overview.md).
 
 ### Pricing
 

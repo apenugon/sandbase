@@ -144,8 +144,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pass a full public Facebook post or reel URL in `url`, for example `https://www.facebook.com/reel/2166091230582141/`.
 - The `postId` in the response can differ from the number in the reel URL, so store the `url` you sent if you need to match results back to your input.
-- To get post details such as text and engagement, call [Facebook Post](/apis/facebook/post). To read replies, call [Facebook Post Comments](/apis/facebook/post-comments).
-- To find reel URLs for a page, use [Facebook Profile Reels](/apis/facebook/profile-reels).
+- To get post details such as text and engagement, call [Facebook Post](post.md). To read replies, call [Facebook Post Comments](post-comments.md).
+- To find reel URLs for a page, use [Facebook Profile Reels](profile-reels.md).
 
 ### Pricing
 

@@ -202,7 +202,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Handle searches match without case sensitivity and ignore leading @ symbols; handle queries return at most one profile and require offset set to 0.
 - When filtering by displayName or bio, results can be paginated using offset and limit, where limit must be an integer between 1 and 100.
 - Multiple provided query fields must all match for a profile to be returned; queries return only existing indexed records.
-- To retrieve an individual channel record directly by ID, use [oriane/youtube-profile-lookup](/apis/oriane/youtube-profile-lookup), or query uploaded videos with [oriane/youtube-posts-search](/apis/oriane/youtube-posts-search).
+- To retrieve an individual channel record directly by ID, use [oriane/youtube-profile-lookup](youtube-profile-lookup.md), or query uploaded videos with [oriane/youtube-posts-search](youtube-posts-search.md).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

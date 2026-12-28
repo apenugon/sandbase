@@ -266,7 +266,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Requests accept either `uei_sam` or `cage_code` arrays containing between 1 and 10 identifiers per call.
 - Identifiers without a public registration appear in the `not_found` list; if none of the requested identifiers exist, the request fails with a not_found error.
-- To look up entity identifiers before retrieving full profiles, use [sam-gov/entities-search](/apis/sam-gov/entities-search) or check debarment details via [sam-gov/exclusions-get](/apis/sam-gov/exclusions-get).
+- To look up entity identifiers before retrieving full profiles, use [sam-gov/entities-search](entities-search.md) or check debarment details via [sam-gov/exclusions-get](exclusions-get.md).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

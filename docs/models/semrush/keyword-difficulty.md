@@ -142,7 +142,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The response is plain text, not a JSON object, so it has no field names. The paths above use positions: the first index is the line (`0` is the header, `1` is the data) and the second index is the column.
 - Lines are separated by `\r\n` and columns by `;`. To read the score, split the text on `\r\n`, take the second line, split it on `;`, and take the second value.
 - Both `phrase` and `database` are required in the request schema, although the current README marks `database` as optional.
-- For more keyword data such as related phrases, call [Semrush Keyword Overview](/apis/semrush/keyword-overview) or [Semrush Broad Match Keywords](/apis/semrush/broad-match-keywords).
+- For more keyword data such as related phrases, call [Semrush Keyword Overview](keyword-overview.md) or [Semrush Broad Match Keywords](broad-match-keywords.md).
 
 ### Pricing
 

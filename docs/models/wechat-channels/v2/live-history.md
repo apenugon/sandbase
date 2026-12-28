@@ -257,9 +257,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Leave `last_buffer` empty on the first call. While `continueFlag` is `1`, send the returned `last_buffer` in the next request.
-- If you only have a public Channel ID, convert it first with [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username).
+- If you only have a public Channel ID, convert it first with [WeChat Channels ID to Username](channel-id-to-username.md).
 - Set `raw` to `false` for the simplified parsed structure, which the parameter description recommends for media download.
-- For details on a single stream, try [WeChat Channels Stream Detail](/apis/wechat-channels/v2/live-detail).
+- For details on a single stream, try [WeChat Channels Stream Detail](live-detail.md).
 
 ### Pricing
 
@@ -267,9 +267,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
-- [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
-- [WeChat Channels Collection Videos](/apis/wechat-channels/v2/collection-videos): Returns videos contained within a WeChat Channels collection using a collection ID.
+- [WeChat Channels ID to Username](channel-id-to-username.md): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
+- [WeChat Channels Account Info](channel-info.md): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
+- [WeChat Channels Collection Videos](collection-videos.md): Returns videos contained within a WeChat Channels collection using a collection ID.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/live-history.json`](../../../../catalog/models/wechat-channels/v2/live-history.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/live-history

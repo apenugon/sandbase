@@ -222,7 +222,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Use the Google Play package name for `app_id`, such as `com.openai.chatgpt`. It is the same ID the response returns in `app_id`.
 - `location_code` `2840` and `language_code` `en` were used in the example request.
 - Set `limit` to control how many competitors come back. Compare `items_count` with `total_count` to see how many more exist.
-- To look up apps by name or category first, use [DataForSEO Google Play App Listings Search](/apis/dataforseo/v3/app_data/google/app_listings/search/live).
+- To look up apps by name or category first, use [DataForSEO Google Play App Listings Search](../../../app_data/google/app_listings/search/live.md).
 
 ### Pricing
 

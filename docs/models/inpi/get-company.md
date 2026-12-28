@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The siren parameter must be a 9-digit string; spaces within the input string are tolerated.
 - Dates such as registration_date and activity_start_date are formatted as ISO 8601 calendar dates (YYYY-MM-DD).
-- Company identifiers obtained here can be cross-referenced with intellectual property holdings using [inpi/search-trademarks](/apis/inpi/search-trademarks) or [inpi/get-trademarks](/apis/inpi/get-trademarks).
+- Company identifiers obtained here can be cross-referenced with intellectual property holdings using [inpi/search-trademarks](search-trademarks.md) or [inpi/get-trademarks](get-trademarks.md).
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

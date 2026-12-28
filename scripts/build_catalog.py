@@ -16,6 +16,7 @@ import copy
 import itertools
 import json
 import os
+import posixpath
 import re
 import shlex
 import shutil
@@ -1001,6 +1002,40 @@ FREE_CHAT_SECTIONS = {
 }
 
 
+def localize_catalog_links(markdown: str, source: str, stems: dict[str, str]) -> str:
+    """Resolve store links against this snapshot, without changing fenced examples."""
+    if "](/" not in markdown:
+        return markdown
+    folder = posixpath.dirname(stems[source]) or "."
+
+    def replace(match):
+        label, section, path = match.groups()
+        if section == "reference" and source.startswith("coingecko/"):
+            if path == "simple-supported-currencies":
+                path = "simple-supported-vs-currencies"
+            path = "coingecko/" + path
+        elif section == "models" and path == "magi-2":
+            path = "sandai/magi-2"
+        elif section not in {"models", "apis"}:
+            return label
+        if path not in stems:
+            return label
+        target = posixpath.relpath(stems[path] + ".md", folder)
+        return f"[{label}]({target})"
+
+    lines = markdown.splitlines(keepends=True)
+    fenced = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced and "](/" in line:
+            # One provider table truncates the final character and closing parenthesis.
+            if source == "coingecko/simple-token-price":
+                line = line.replace("](/reference/simple-supported-currencie |", "](/reference/simple-supported-currencies) |")
+            lines[i] = re.sub(r"\[([^\[\]\n]+)\]\(/(apis|models|reference|guides)/([^\s)]+)\)", replace, line)
+    return "".join(lines)
+
+
 def render_md(rec: dict, platform: str) -> str:
     n = rec["name"]
     p = rec["pricing"]
@@ -1870,7 +1905,8 @@ def main() -> int:
         depth = name.count("/")
         # render_md writes repo-root links as ../../<path>; rebase them for the page's depth
         platform = platforms[rec.get("vendor") or "Other"]
-        doc.write_text(render_md(rec, platform).replace("](../../", "](" + "../" * (depth + 2)))
+        markdown = render_md(rec, platform).replace("](../../", "](" + "../" * (depth + 2))
+        doc.write_text(localize_catalog_links(markdown, name, model_paths))
 
     index = {
         "catalog_version": CATALOG_VERSION,

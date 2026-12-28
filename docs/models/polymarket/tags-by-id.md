@@ -144,9 +144,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Find tag ids by calling [Polymarket List tags](/apis/polymarket/tags) or [Polymarket Get event tags](/apis/polymarket/events-tags).
+- Find tag ids by calling [Polymarket List tags](tags.md) or [Polymarket Get event tags](events-tags.md).
 - The request takes `id` as an integer, but the response returns `id` as a string.
-- To look up a tag by its slug instead, use [Polymarket Get tag by slug](/apis/polymarket/tags-slug).
+- To look up a tag by its slug instead, use [Polymarket Get tag by slug](tags-slug.md).
 
 ### Pricing
 

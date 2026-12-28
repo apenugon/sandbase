@@ -143,8 +143,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Send an empty JSON object `{}`. The API has no request parameters and no pagination.
-- To read the posts behind a topic, pass its `word` to [Weibo Topic Search](/apis/weibo/web-v2/topic-search) or [Weibo Real-Time Search](/apis/weibo/web-v2/realtime-search).
-- For other rankings, see [Weibo Life Ranking](/apis/weibo/web-v2/life-ranking).
+- To read the posts behind a topic, pass its `word` to [Weibo Topic Search](topic-search.md) or [Weibo Real-Time Search](realtime-search.md).
+- For other rankings, see [Weibo Life Ranking](life-ranking.md).
 
 ### Pricing
 
@@ -152,9 +152,9 @@ $0.001 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Weibo Advanced Search](/apis/weibo/web-v2/advanced-search): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
-- [Weibo AI Related Search Content](/apis/weibo/web-v2/ai-related-search): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
-- [Weibo AI Search](/apis/weibo/web-v2/ai-search): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
+- [Weibo Advanced Search](advanced-search.md): Search Weibo posts by keyword with filters for time range, post type (hot, original, verified, media) and content type (images, video, links).
+- [Weibo AI Related Search Content](ai-related-search.md): Returns AI-generated content extensions for a keyword, including related questions, recommended bloggers, and reference posts.
+- [Weibo AI Search](ai-search.md): Returns multimodal search results and relevance scores from Weibo intelligent search for a specified keyword or topic query.
 
 ---
 Machine-readable: [`catalog/models/weibo/web-v2/social-ranking.json`](../../../../catalog/models/weibo/web-v2/social-ranking.json) · Store page: https://www.sandbase.ai/model/weibo/web-v2/social-ranking

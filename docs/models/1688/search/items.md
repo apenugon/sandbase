@@ -196,8 +196,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Set `page` to move through results. `has_next_page` shows whether another page exists, and `total_count` gives the total match count.
-- `item_id` is a number. Pass it to [1688 Product Details](/apis/1688/item/detail) for the full listing.
-- Use `shop_info.member_id` with [1688 Shop Info](/apis/1688/shop/info) to look up the seller.
+- `item_id` is a number. Pass it to [1688 Product Details](../item/detail.md) for the full listing.
+- Use `shop_info.member_id` with [1688 Shop Info](../shop/info.md) to look up the seller.
 - The response echoes `keyword`, `page`, `page_size` and `sort`. The returned item count may differ from `pageSize`.
 
 ### Pricing

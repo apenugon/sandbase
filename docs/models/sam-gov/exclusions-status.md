@@ -174,7 +174,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Sending an empty request body automatically targets the most recent daily file.
-- The `record_count` is not evaluated during status checks; use [sam-gov/exclusions-list](/apis/sam-gov/exclusions-list) to read the full dataset and row counts.
+- The `record_count` is not evaluated during status checks; use [sam-gov/exclusions-list](exclusions-list.md) to read the full dataset and row counts.
 - The `julian_stamp` follows a YYDDD format representing the two-digit year and three-digit day of the year.
 - Data comes from SAM.gov and is returned as the source publishes it.
 

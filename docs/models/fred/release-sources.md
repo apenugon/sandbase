@@ -155,8 +155,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get a `release_id` from [FRED Get Releases](/apis/fred/releases) or from [FRED Get Series Release](/apis/fred/series-release).
-- Use the returned `sources[].id` with [FRED Get Source](/apis/fred/source) for details about the source.
+- Get a `release_id` from [FRED Get Releases](releases.md) or from [FRED Get Series Release](series-release.md).
+- Use the returned `sources[].id` with [FRED Get Source](source.md) for details about the source.
 - Set `realtime_start` and `realtime_end` as `YYYY-MM-DD` strings. `file_type` accepts only `json`.
 
 ### Pricing

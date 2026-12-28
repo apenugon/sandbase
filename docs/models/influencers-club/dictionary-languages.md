@@ -127,7 +127,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - No parameters or request body are required; an empty JSON object `{}` can be passed.
 - The endpoint returns the full list in a single flat array without pagination wrappers or metadata.
-- For other taxonomy dictionaries, see [influencers-club/dictionary-locations](/apis/influencers-club/dictionary-locations) and [influencers-club/dictionary-yt-topics](/apis/influencers-club/dictionary-yt-topics).
+- For other taxonomy dictionaries, see [influencers-club/dictionary-locations](dictionary-locations.md) and [influencers-club/dictionary-yt-topics](dictionary-yt-topics.md).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

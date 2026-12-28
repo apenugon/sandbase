@@ -197,7 +197,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is handled via an opaque `cursor` string and boolean `has_more` indicator; identical filter parameters must accompany the cursor token on subsequent requests.
 - Perennial regulars, daily show contributors, and recurring co-hosts are systematically excluded from this endpoint to highlight temporary promotional surges.
-- For steady-state guest lookups and non-surging directory searches, query [particle/people-guests](/apis/particle/people-guests) instead.
+- For steady-state guest lookups and non-surging directory searches, query [particle/people-guests](people-guests.md) instead.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -185,7 +185,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - To retrieve county-level data using a 3-digit county FIPS or '*', you must also supply the parent 'state' parameter.
 - Data withheld to protect company confidentiality returns null values for numeric metrics alongside an explanation in 'records[].flags'.
-- For industry output measures like shipments and value-added rather than basic employer counts, use [census/manufacturing](/apis/census/manufacturing).
+- For industry output measures like shipments and value-added rather than basic employer counts, use [census/manufacturing](manufacturing.md).
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

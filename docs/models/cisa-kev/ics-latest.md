@@ -179,7 +179,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The optional kind parameter accepts either ics (for ICSA advisories) or ics_medical (for ICSMA advisories) to restrict results.
 - The limit parameter controls the maximum count of returned advisories in a single call.
-- For historical lookups or date-bounded queries instead of the latest change feed, use [cisa-kev/ics-search](/apis/cisa-kev/ics-search).
+- For historical lookups or date-bounded queries instead of the latest change feed, use [cisa-kev/ics-search](ics-search.md).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

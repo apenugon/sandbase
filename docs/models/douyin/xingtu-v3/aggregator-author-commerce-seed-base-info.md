@@ -160,8 +160,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Most metric values are strings holding ranges or bands, such as `>15,000` or `0.25% - 0.5%`, not single numbers. Parse them as text.
 - `range` accepts `DAY_30` or `DAY_90` and defaults to `DAY_90`.
-- Find an `oAuthorId` with [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v3/gsearch-search-for-author-square).
-- For conversion data on the same creator, call [Douyin Xingtu Conversion Analysis](/apis/douyin/xingtu-v3/data-sp-author-convert-ability).
+- Find an `oAuthorId` with [Douyin Xingtu Creator Search](gsearch-search-for-author-square.md).
+- For conversion data on the same creator, call [Douyin Xingtu Conversion Analysis](data-sp-author-convert-ability.md).
 
 ### Pricing
 

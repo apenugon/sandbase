@@ -247,7 +247,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - Pass `location_code` such as `2840` (United States) and `language_code` such as `en` to set the market.
 - `limit` caps the number of items returned, up to 100. In the sample, `limit` 5 gave a `total_count` of 9.
 - Read results from `tasks[0].result[0].items`. Check `status_code` `20000` for success.
-- To check backlink strength for pages that rank for these terms, try [DataForSEO Backlinks Summary](/apis/dataforseo/v3/backlinks/summary/live).
+- To check backlink strength for pages that rank for these terms, try [DataForSEO Backlinks Summary](../../../backlinks/summary/live.md).
 
 ### Pricing
 
@@ -255,9 +255,9 @@ Billed at the actual cost of each call, about $0.0126 for the request above. Fai
 
 ### Related APIs
 
-- [DataForSEO Backlinks Anchors](/apis/dataforseo/v3/backlinks/anchors/live): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
-- [DataForSEO Backlinks List](/apis/dataforseo/v3/backlinks/backlinks/live): Returns a list of external backlinks pointing to a specified target domain or webpage.
-- [DataForSEO Backlinks Bulk Ranks](/apis/dataforseo/v3/backlinks/bulk_ranks/live): Returns rank metrics for multiple domains or pages in bulk.
+- [DataForSEO Backlinks Anchors](../../../backlinks/anchors/live.md): Returns anchor text distribution metrics for backlinks pointing to a target website or page.
+- [DataForSEO Backlinks List](../../../backlinks/backlinks/live.md): Returns a list of external backlinks pointing to a specified target domain or webpage.
+- [DataForSEO Backlinks Bulk Ranks](../../../backlinks/bulk_ranks/live.md): Returns rank metrics for multiple domains or pages in bulk.
 
 ---
 Machine-readable: [`catalog/models/dataforseo/v3/dataforseo_labs/google/related_keywords/live.json`](../../../../../../../catalog/models/dataforseo/v3/dataforseo_labs/google/related_keywords/live.json) · Store page: https://www.sandbase.ai/model/dataforseo/v3/dataforseo_labs/google/related_keywords/live

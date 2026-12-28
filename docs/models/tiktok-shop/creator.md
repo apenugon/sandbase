@@ -181,8 +181,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Use the TikTok username without the @ as `handle`. Only the US market is served, so `region` accepts `us` or `US`.
 - Some fields can come back empty or `null`, such as `avgCommissionRange`, `gpm`, and `rating`. Some averages can be `0`.
-- To see what the creator sells, call [TikTok Shop User Showcase](/apis/tiktok-shop/user-showcase). For a shop account's catalog, use [TikTok Shop Store Products](/apis/tiktok-shop/shop-products).
-- Use the `categoryId` values with [TikTok Shop Categories](/apis/tiktok-shop/categories) to look up category details.
+- To see what the creator sells, call [TikTok Shop User Showcase](user-showcase.md). For a shop account's catalog, use [TikTok Shop Store Products](shop-products.md).
+- Use the `categoryId` values with [TikTok Shop Categories](categories.md) to look up category details.
 
 ### Pricing
 

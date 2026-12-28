@@ -191,8 +191,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Leave `last_buffer` empty for the first page. When `up_continue` is truthy, send the previous response's `last_buffer` to get the next page.
 - This request used `raw: false`, which returns the simplified structure. The parameter docs recommend it for media download.
-- If you only have a public Channel ID (`sph…`), convert it first with [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username).
-- To get one video in full, call [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail).
+- If you only have a public Channel ID (`sph…`), convert it first with [WeChat Channels ID to Username](channel-id-to-username.md).
+- To get one video in full, call [WeChat Channels Video Detail](video-detail.md).
 
 ### Pricing
 
@@ -200,9 +200,9 @@ $0.01 per successful call. Failed calls are not charged. It is included in the d
 
 ### Related APIs
 
-- [WeChat Channels ID to Username](/apis/wechat-channels/v2/channel-id-to-username): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
-- [WeChat Channels Account Info](/apis/wechat-channels/v2/channel-info): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
-- [WeChat Channels Video Detail](/apis/wechat-channels/v2/video-detail): Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode key for download.
+- [WeChat Channels ID to Username](channel-id-to-username.md): Convert a public WeChat Channels Channel ID (sph… short ID) into the finder username (v2_…@finder) required by the other WeChat Channels APIs.
+- [WeChat Channels Account Info](channel-info.md): Get the public "More info" panel of a WeChat Channels account: Channel ID, IP and profile location, and verification details such as entity type, service categ…
+- [WeChat Channels Video Detail](video-detail.md): Get the full detail of a WeChat Channels video: description, author, engagement counts and the media URL with decode key for download.
 
 ---
 Machine-readable: [`catalog/models/wechat-channels/v2/user-videos.json`](../../../../catalog/models/wechat-channels/v2/user-videos.json) · Store page: https://www.sandbase.ai/model/wechat-channels/v2/user-videos

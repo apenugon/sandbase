@@ -141,9 +141,9 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ### Notes
 
 - Pass the full article URL, including the `#rd` or `#wechat_redirect` ending. The `articleUrl` value in the example ends with `#rd`.
-- The response holds only three counts. To get the article text, call [WeChat MP Article Detail](/apis/wechat-mp/article-detail).
-- To read reader comments on the article, call [WeChat MP Article Comments](/apis/wechat-mp/article-comment).
-- If your link does not end with `#rd` or `#wechat_redirect`, try [WeChat MP Article Link Conversion](/apis/wechat-mp/convert-article-link).
+- The response holds only three counts. To get the article text, call [WeChat MP Article Detail](article-detail.md).
+- To read reader comments on the article, call [WeChat MP Article Comments](article-comment.md).
+- If your link does not end with `#rd` or `#wechat_redirect`, try [WeChat MP Article Link Conversion](convert-article-link.md).
 
 ### Pricing
 

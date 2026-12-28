@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Get the creator ID for `o_author_id` from a search API such as [Douyin Xingtu Creator Search](/apis/douyin/xingtu-v2/search-creator).
+- Get the creator ID for `o_author_id` from a search API such as [Douyin Xingtu Creator Search](search-creator.md).
 - Increase `page` while `pagination.has_more` is `true` to read the next page.
 - `start_time` and `end_time` take Unix seconds, the same format as `items[].create_time`.
 - Set `is_star_item` to `1` for star items only or `0` for non-star items. Omit it to get all videos.
@@ -187,9 +187,9 @@ $0.002 per successful call. Failed calls are not charged. It is included in the 
 
 ### Related APIs
 
-- [Douyin Xingtu Author Audience Distribution](/apis/douyin/xingtu-v2/author-audience-distribution): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
-- [Douyin Xingtu Author Base Info](/apis/douyin/xingtu-v2/author-base-info): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
-- [Douyin Xingtu Author Business Card Info](/apis/douyin/xingtu-v2/author-business-card-info): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
+- [Douyin Xingtu Author Audience Distribution](author-audience-distribution.md): Returns audience profile distribution metrics for a specified Xingtu creator based on creator ID and link type, with selectable platform source and channel opt…
+- [Douyin Xingtu Author Base Info](author-base-info.md): Returns basic creator profile data from Douyin Xingtu by author identifier, with options to include recommendation details and linkage information.
+- [Douyin Xingtu Author Business Card Info](author-business-card-info.md): Returns business card details for a Douyin Xingtu creator based on the specified author ID.
 
 ---
 Machine-readable: [`catalog/models/douyin/xingtu-v2/author-homepage-videos.json`](../../../../catalog/models/douyin/xingtu-v2/author-homepage-videos.json) · Store page: https://www.sandbase.ai/model/douyin/xingtu-v2/author-homepage-videos

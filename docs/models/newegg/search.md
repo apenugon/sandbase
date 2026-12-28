@@ -203,7 +203,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Pagination is driven by incrementing the page parameter, guided by next_page and has_more in the response.
 - Results can be narrowed upstream by passing in_stock_only as true or specifying a condition filter.
-- Individual items identified by item_number or url can be queried directly via [newegg/product](/apis/newegg/product) for full listing specifications, or [newegg/reviews](/apis/newegg/reviews) for customer feedback.
+- Individual items identified by item_number or url can be queried directly via [newegg/product](product.md) for full listing specifications, or [newegg/reviews](reviews.md) for customer feedback.
 - Data comes from Newegg and is returned as the source publishes it.
 
 ### Pricing

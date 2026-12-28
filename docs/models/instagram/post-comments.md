@@ -190,7 +190,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 - The shortcode is the part of a post URL after `/p/` or `/reel/`, for example `DfAOoAXRg3L`.
 - For the next page, send the `next_min_id` value from the response as `minId`. Keep the same `sortOrder`.
 - `next_min_id` is a JSON string. Pass it back as is.
-- To read replies under a comment with `child_comment_count` above `0`, use [Instagram Comment Replies](/apis/instagram/comment-replies).
+- To read replies under a comment with `child_comment_count` above `0`, use [Instagram Comment Replies](comment-replies.md).
 
 ### Pricing
 

@@ -172,7 +172,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - The `blog_id` parameter must match the regex pattern `^[A-Za-z0-9_.-]{1,64}$`.
 - Top-level categories have a `parent_category_no` of `null`, while subcategories point to their parent's `category_no`.
-- Use the returned `category_no` values with [naver/blog-list-blog-posts](/apis/naver/blog-list-blog-posts) to fetch posts restricted to a specific category.
+- Use the returned `category_no` values with [naver/blog-list-blog-posts](blog-list-blog-posts.md) to fetch posts restricted to a specific category.
 - Data comes from Naver Blog and is returned as the source publishes it.
 
 ### Pricing

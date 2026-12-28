@@ -346,7 +346,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Tickers must be formatted as SYMBOL.EXCHANGE (e.g., AAPL.US); comma-separated lists are rejected.
 - The filter parameter accepts comma-separated section names and nested fields separated by :: (e.g., Financials::Balance_Sheet::yearly), returning the string 'NA' if a specified field does not exist.
-- If you only have an entity or company name, find the correct ticker using [eodhd/symbols-search](/apis/eodhd/symbols-search), and query [eodhd/prices-eod](/apis/eodhd/prices-eod) for historical pricing.
+- If you only have an entity or company name, find the correct ticker using [eodhd/symbols-search](symbols-search.md), and query [eodhd/prices-eod](prices-eod.md) for historical pricing.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

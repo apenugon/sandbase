@@ -176,7 +176,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 - Coordinates for origin and destination must be formatted as longitude,latitude strings using the GCJ-02 coordinate reference system rather than WGS-84.
 - Set the electric parameter to true to adjust routing assumptions and speeds for e-bikes instead of traditional pedal bicycles.
-- For pedestrian navigation or vehicular paths instead of cycling, consider [amap/route-walking](/apis/amap/route-walking) or [amap/route-driving](/apis/amap/route-driving).
+- For pedestrian navigation or vehicular paths instead of cycling, consider [amap/route-walking](route-walking.md) or [amap/route-driving](route-driving.md).
 - Data comes from AMap and is returned as the source publishes it.
 
 ### Pricing

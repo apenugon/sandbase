@@ -213,10 +213,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ### Notes
 
-- Series keys use dot-separated dimension codes where positions can be left blank as wildcards or joined with '+' for alternatives; valid codes can be discovered using [ecb/search-dataflows](/apis/ecb/search-dataflows).
+- Series keys use dot-separated dimension codes where positions can be left blank as wildcards or joined with '+' for alternatives; valid codes can be discovered using [ecb/search-dataflows](search-dataflows.md).
 - Date range parameters `start_period` and `end_period` accept SDMX periods including years (2025), months (2025-03), days (2025-03-31), quarters (2025-Q1), half-years (2025-S1), or weeks (2025-W09).
 - When querying wildcards that match multiple series, use `max_series` to cap results and check `truncated` and `total_series` to detect partial responses.
-- For dedicated euro currency conversions without building custom SDMX keys, consider using [ecb/fx-rates](/apis/ecb/fx-rates).
+- For dedicated euro currency conversions without building custom SDMX keys, consider using [ecb/fx-rates](fx-rates.md).
 - Data comes from ECB and is returned as the source publishes it.
 
 ### Pricing
