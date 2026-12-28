@@ -930,6 +930,21 @@ def render_md(rec: dict, platform: str) -> str:
     p = rec["pricing"]
     kind = TYPE_NOUN.get(rec["type"], "API")
     title = rec["display_name"] if rec["display_name"].lower().endswith(" api") else f"{rec['display_name']} API"
+    if rec.get("status") == "coming_soon":
+        record_path = catalog_record_path(n)
+        lines = [f"# {title}: availability", "",
+                 f"`{n}` · {kind} · {rec.get('vendor') or ''}", "",
+                 "**Coming soon.** This catalog snapshot lists the model as unavailable for calls.", "",
+                 f"[Platform directory](../../docs/platforms/{platform}.md) · "
+                 f"[Browse by type](../../docs/INDEX.md#{slug(rec['type'])}) · "
+                 f"[Check current status with the CLI](https://sandbaseai.github.io/cli/?model={quote(n, safe='')}#inspect)", ""]
+        if rec.get("description"):
+            lines += [rec["description"], ""]
+        planned = [tag for tag in rec.get("tags", []) if tag != "coming-soon"]
+        if planned:
+            lines += ["Planned capabilities: " + ", ".join(f"`{tag}`" for tag in planned), ""]
+        lines += ["---", f"Machine-readable: [`{record_path}`](../../{record_path}) · Store page: {rec['page_url']}", ""]
+        return "\n".join(lines)
     lines = [f"# {title}: pricing, parameters and code examples", "",
              f"`{n}` · {kind} · {rec.get('vendor') or ''} · callable with one SandBase API key "
              f"from curl, Python, TypeScript and Go.", ""]
