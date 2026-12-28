@@ -1,9 +1,11 @@
 """Offline checks for the single-request chat diagnostic."""
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -20,6 +22,29 @@ class FreeChatTests(unittest.TestCase):
         for header in ["999999999999999", "30 private-test-value", "Wed, 31 Feb 2015 07:28:00 GMT"]:
             self.assertEqual(chat.retry_hint(header), {})
         self.assertNotIn("retry_after_seconds", self.probe(402, b"", retry="60"))
+
+    def test_offline_support_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "private.json"
+            command = [sys.executable, chat.__file__, "--support-report", str(path)]
+            utc = "2026-12-26T07:15:00+00:00"
+            key = "a" * 32  # synthetic request-ID-shaped value
+            for value in (None, "secret", key, "12345678-1234-1234-1234-123456789abc"):
+                report = dict(model=chat.MODELS[0], utc=utc, request_id=value, status=402, raw="secret")
+                path.write_text(json.dumps(report))
+                result = subprocess.run(command, capture_output=True, text=True,
+                                        env={**os.environ, "SANDBASE_API_KEY": key}, check=True)
+                expected = {"utc": utc}
+                if value and value.startswith("1234"):
+                    expected["request_id"] = value
+                self.assertEqual(json.loads(result.stdout), expected)
+                self.assertEqual(result.stderr, "")
+            for content in ("secret", "[]", json.dumps(dict(model=chat.MODELS[0], utc=utc+"secret"))):
+                path.write_text(content)
+                result = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn("secret", result.stdout + result.stderr)
+            self.assertEqual(subprocess.run(command + ["--send"], capture_output=True).returncode, 2)
 
     def test_preview_and_unlisted_model(self):
         command = [sys.executable, str(ROOT / "examples/python/check_free_chat.py")]

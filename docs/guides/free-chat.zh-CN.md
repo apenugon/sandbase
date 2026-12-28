@@ -50,3 +50,11 @@ python3 examples/python/check_free_chat.py --model deepseek/deepseek-v4.1-flash-
 - `network_error` 时先核查连接和请求历史。超时无法确认服务端是否已收到请求。
 
 查看[中文排错指南](https://sandbaseai.github.io/cli/zh/free-models/#status)。联系支持时仅提供 UTC 时间和请求 ID（如有），请勿分享密钥、完整请求头或原始响应。
+
+## 离线提取反馈信息
+
+如果已将原诊断脚本的 JSON 输出保存为 report.json，请在仓库根目录运行以下命令。它只在本地提取 UTC 时间和可用的请求 ID。发送前请核对输出，保留原文件，不要上传。
+
+```sh
+python3 examples/python/check_free_chat.py --support-report report.json
+```
