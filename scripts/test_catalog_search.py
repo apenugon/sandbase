@@ -341,12 +341,15 @@ class CatalogSearchTest(unittest.TestCase):
     def test_task_tags_outrank_description_and_allow_mixed_language(self):
         index_path = self.script.parents[2] / "catalog/index.json"
         index = json.loads(index_path.read_text())
-        index["models"][0]["description"] = "Convert text-to-image prompts"
+        index["models"][0].update(description="Convert text-to-image prompts", tags=["image-to-prompt"])
         index["models"][1].update(tags=["text-to-image"], type="image")
         index_path.write_text(json.dumps(index))
-        for query in ("文生图", "生成图片", "图片生成", "text-to-image", "text to image", "文生图 Example"):
-            result = self.invoke("--search", query, "--limit", "1")
+        for query in ("文生图", "生成图片", "图片生成", "图像生成", "文本生成图片", "text-to-image", "text to image", "文生图 Example"):
+            result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
+            self.assertNotIn("demo/tool", result.stdout, query)
+        for term in ("图片反推提示词", "image to prompt"):
+            self.assertIn("demo/tool", self.invoke("--search", term).stdout)
         self.assertNotIn("exa/search", self.invoke("--type", "api", "--search", "文生图").stdout)
 
     def test_web_search_phrases_respect_type_filter(self):

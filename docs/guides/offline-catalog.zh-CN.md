@@ -48,6 +48,8 @@ python3 examples/python/import_catalog.py --search 'sandbase inspect -n exa/sear
 py -3 examples/python/import_catalog.py --show 'sandbase.cmd inspect exa/search'
 ```
 
+用 `--search "图像生成"` 找文生图模型，用 `--search "图片反推提示词"` 从现有图片提取提示词。视频也可分别搜索「文字生成视频」「图片生成视频」或「视频反推提示词」。
+
 用 `speech to text` 找语音转写，用 `text to speech` 找语音合成。也可以搜索「生成图片」「图片转视频」「语音转文本」或「图生3D」。图片放大和视频放大分别限定图片与视频模型。用空格加上厂商名称即可缩小范围。
 
 ```sh
