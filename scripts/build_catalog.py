@@ -347,9 +347,10 @@ def build_record(raw: dict, review: dict) -> dict:
     # Only replace known broken examples. Honor future upstream changes.
     for field, replacement in CONFIG["example_url_replacements"].get(name, {}).items():
         prop = ((input_schema or {}).get("properties") or {}).get(field) or {}
-        if prop.get("example") == replacement["from"]:
+        if prop.get("example") in replacement["from"]:
             prop["example"] = replacement["to"]
-        readme = readme.replace(replacement["from"], replacement["to"])
+        for source in replacement["from"]:
+            readme = readme.replace(source, replacement["to"])
     cover = card.get("cover_url") or None
     if cover and MARKERS.search(urlparse(cover).netloc):
         cover = None
