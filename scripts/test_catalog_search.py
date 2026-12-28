@@ -201,6 +201,20 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--search", "sandbase search " + invalid).returncode, 2)
         self.assertEqual(self.invoke("--search", command.replace("exa -l", "exa;echo -l")).returncode, 2)
 
+    def test_offline_command_paste(self):
+        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
+        for launcher in ("python3", "py -3"):
+            for name in ("exa/search", "sandbase_exa_search"):
+                command = f"{launcher} examples/python/import_catalog.py --show {name} --json"
+                self.assertIn("exa/search", self.invoke("--search", command).stdout)
+                result = self.invoke("--show", command, "--json")
+                self.assertEqual(json.loads(result.stdout)["name"], "exa/search")
+            for option in ("--search", "--show"):
+                result = self.invoke(option, command + " && echo secret")
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("Paste only", result.stderr)
+                self.assertNotIn("secret", result.stderr)
+
     def test_inspection_paste(self):
         for value in ("https://sandbaseai.github.io/cli/zh/text-cost/?model=exa%2Fsearch&input=1000&output=0#filter=exa&catalog=2026-12-28T00%3A45%3A04Z",
                       "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#pricing",
