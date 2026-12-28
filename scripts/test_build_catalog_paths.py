@@ -500,6 +500,13 @@ class BrowseIndexTest(unittest.TestCase):
                     if kind == "api":
                         self.assertIn(guide, summary)
                 self.assertIn("Snapshot prices in USD", text)
+                if kind == "embedding":
+                    for prefix in ("", "zh/"):
+                        guide = f"https://sandbaseai.github.io/cli/{prefix}search/#embeddings"
+                        self.assertIn(guide, summary)
+                        self.assertIn(guide, text)
+                    self.assertNotIn(" / 0 per 1M tok", text)
+                    self.assertIn("per 1M input tokens", text)
                 if "per 1M tok" in text:
                     self.assertIn("input / output per million tokens", text)
                 if "Previous page" in text or "Next page" in text:
