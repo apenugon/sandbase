@@ -20,6 +20,8 @@ Choose **one** model. Preview offline without a key and check its exact ID, curr
 
 ### Flash
 
+The offline preview shows the JSON request body, including the prompt and output limit. It sends nothing and omits your key.
+
 [Check current pricing](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free) · Offline preview
 
 ```sh

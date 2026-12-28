@@ -941,6 +941,12 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     return len(groups)
 
 
+FREE_CHAT_SECTIONS = {
+    "deepseek/deepseek-v4.1-flash:free": "flash",
+    "deepseek/deepseek-v4.1-flash-1214:free": "flash-1214",
+}
+
+
 def render_md(rec: dict, platform: str) -> str:
     n = rec["name"]
     p = rec["pricing"]
@@ -975,6 +981,13 @@ def render_md(rec: dict, platform: str) -> str:
         summary = "Base tier · " + summary + " · see input thresholds below"
     if summary:
         lines += [f"**Price:** {summary} · **Modes:** {', '.join(rec.get('modes') or ['sync'])}", ""]
+    if rec["type"] == "llm" and n.endswith(":free"):
+        lines += ["**Free model eligibility.** Keep the exact `:free` suffix. Removing it can select a paid model. "
+                  "Check workspace eligibility and usage limits before calling.", ""]
+        section = FREE_CHAT_SECTIONS.get(n)
+        if section:
+            lines += [f"[Preview offline and troubleshoot HTTP 402](../../docs/guides/free-chat.md#{section}) · "
+                      f"[离线预览与 HTTP 402 排查](../../docs/guides/free-chat.zh-CN.md#{section})", ""]
     if rec.get("description"):
         lines += [rec["description"], ""]
     lines += ["## Pricing", ""]

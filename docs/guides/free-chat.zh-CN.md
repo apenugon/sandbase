@@ -16,6 +16,8 @@
 
 ### Flash
 
+离线预览会显示 JSON 请求正文，包括提示词和输出上限。预览不会发送请求，也不会显示密钥。
+
 [核对当前价格](https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free) · 离线预览
 
 ```sh

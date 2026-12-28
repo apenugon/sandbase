@@ -66,11 +66,15 @@ def answer(response, stream):
     return False
 
 
-def check(model, stream, key):
+def request_body(model, stream):
     if model not in MODELS:
         raise ValueError("Unsupported model")
-    payload = {"model": model, "max_tokens": 128, "stream": stream,
-               "messages": [{"role": "user", "content": "Reply with only the result of 17 + 25."}]}
+    return {"model": model, "max_tokens": 128, "stream": stream,
+            "messages": [{"role": "user", "content": "Reply with only the result of 17 + 25."}]}
+
+
+def check(model, stream, key):
+    payload = request_body(model, stream)
     report = {"utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "model": model, "stream": stream, "status": None, "result": "network_error"}
     connection = http.client.HTTPSConnection(HOST, timeout=45)
@@ -142,7 +146,8 @@ def main():
         print(json.dumps(trace))
         return 0
     if not args.send and not args.check_key:
-        print(f"Preview only: {args.model}, stream={args.stream}. Check current pricing before using --send.")
+        print("Preview only. No request sent. Check pricing and workspace eligibility before using --send.")
+        print(json.dumps(request_body(args.model, args.stream), indent=2))
         return 0
     key = os.getenv("SANDBASE_API_KEY", "").strip()
     if not re.fullmatch(r"[!-~]+", key) or key.startswith(("'", '"')) or key.endswith(("'", '"')):

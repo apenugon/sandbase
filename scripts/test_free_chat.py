@@ -48,8 +48,15 @@ class FreeChatTests(unittest.TestCase):
 
     def test_preview_and_unlisted_model(self):
         command = [sys.executable, str(ROOT / "examples/python/check_free_chat.py")]
-        preview = subprocess.run(command, capture_output=True, text=True, check=True)
-        self.assertIn("Preview only", preview.stdout)
+        for model in chat.MODELS:
+            for stream in (False, True):
+                args = command + ["--model", model] + (["--stream"] if stream else [])
+                preview = subprocess.run(args, capture_output=True, text=True, check=True,
+                                         env=dict(os.environ, SANDBASE_API_KEY="mock-secret"))
+                notice, body = preview.stdout.split("\n", 1)
+                self.assertIn("Preview only", notice)
+                self.assertNotIn("mock-secret", preview.stdout + preview.stderr)
+                self.assertEqual(json.loads(body), chat.request_body(model, stream))
         self.assertEqual(subprocess.run(command + ["--model", "other", "--send"], capture_output=True).returncode, 2)
 
     def test_key_preflight_never_sends_or_prints_credentials(self):

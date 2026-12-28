@@ -266,6 +266,24 @@ class AssistantIndexTest(unittest.TestCase):
 
 
 class FreeIndexTest(unittest.TestCase):
+    def test_free_chat_price_links_match_offline_examples(self):
+        import build_catalog
+        for name, section in build_catalog.FREE_CHAT_SECTIONS.items():
+            record = json.loads((ROOT / catalog_record_path(name)).read_text(encoding="utf-8"))
+            page = ROOT / "docs/models" / (model_file_stem(name) + ".md")
+            text = page.read_text(encoding="utf-8")
+            self.assertLess(text.index("Free model eligibility"), text.index("## Call it"))
+            for suffix in ("", ".zh-CN"):
+                guide = f"docs/guides/free-chat{suffix}.md"
+                self.assertIn(f"](../../../{guide}#{section})", text)
+                body = (ROOT / guide).read_text(encoding="utf-8")
+                block = body.split("### " + section.capitalize() + "\n", 1)[1].split("\n##", 1)[0]
+                self.assertIn(f"python3 examples/python/check_free_chat.py --model {name}\n", block)
+            for other in (dict(record, status="coming_soon"), dict(record, name=name[:-5])):
+                generated = build_catalog.render_md(other, "deepseek")
+                self.assertNotIn("Free model eligibility", generated)
+                self.assertNotIn("free-chat.md#", generated)
+
     def test_free_index_matches_published_rows(self):
         import build_catalog
         from tempfile import TemporaryDirectory
