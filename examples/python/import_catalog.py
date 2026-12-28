@@ -307,9 +307,17 @@ def unit_price(row, unit):
 CLI_LAUNCHER = r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://registry\.npmjs\.org )?-y @sandbaseai/cli@latest)"
 
 
-def inspection_query(text):
+def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = text.strip()
+    offline = re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value)
+    if offline:
+        match = re.fullmatch(r"--show (\S+) --json", value[offline.end():])
+        if match and (valid_model_id(match[1]) or TOOL_NAME.fullmatch(match[1])):
+            return match[1]
+        if parser:
+            parser.error("Paste only the model ID or MCP tool name after --show, e.g. exa/search.")
+        return text
     command = re.fullmatch(
         CLI_LAUNCHER + r"[ \t]+inspect[ \t]+"
         r"""(?:(?:--json|-j)[ \t]+)?(?:--name(?:[ \t]+|=)|-n[ \t]*)?(["']?)([^\s"']+)\1"""
@@ -511,7 +519,7 @@ def main():
             if any(urllib.parse.unquote(field.partition("=")[0]) == "compare" for field in fragment.split("&")):
                 ap.error('This link compares models. Pass the full quoted link to python3 examples/python/estimate_text.py "LINK".')
     if a.search:
-        a.search = inspection_query(a.search)
+        a.search = inspection_query(a.search, ap)
     if a.search and "://" in a.search:
         if a.show is not None:
             ap.error("Use --search for a catalog filter link or --show for a single model.")
@@ -534,7 +542,7 @@ def main():
         if re.match(r"https://sandbaseai\.github\.io/cli/(?:zh/)?catalog/", a.show):
             a.show = shared_filters(a.show, ap, single=True)[0]
         else:
-            a.show = inspection_query(a.show)
+            a.show = inspection_query(a.show, ap)
         if not a.show:
             ap.error("--show needs a catalog ID or pricing link")
         if "://" in a.show:
