@@ -69,6 +69,7 @@ To find [free LLMs](https://sandbaseai.github.io/cli/catalog/#filters=q=free+LLM
 Paste `sandbase search "web search" -t api -l 3` into the [browser catalog](https://sandbaseai.github.io/cli/catalog/) or run this from the repository root.
 
 ```sh
+python3 examples/python/import_catalog.py --search 'sandbase search -t embedding'
 python3 examples/python/import_catalog.py --search 'sandbase search "web search" -t api -l 3'
 ```
 

@@ -403,7 +403,7 @@ def main():
     prefix = re.match(CLI_LAUNCHER + r"[ \t]+(?:search|discover)(?:[ \t]+|$)", (a.search or "").strip())
     if prefix:
         command = a.search.strip()[prefix.end():]
-        arg = re.compile(r"""(?:(?:-t|--type)[ \t]+(api|llm|embedding)|--vendor[ \t]+([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l|--limit)[ \t]+([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q|--query)[ \t]+)?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
+        arg = re.compile(r"""(?:(?:-t[ \t]*|--type(?:[ \t]+|=))(api|llm|embedding)|--vendor(?:[ \t]+|=)([a-zA-Z0-9][a-zA-Z0-9._-]*)|(?:-l[ \t]*|--limit(?:[ \t]+|=))([1-9][0-9]?|100)|(-j|--json)|(?:(?:-q[ \t]*|--query(?:[ \t]+|=)))?(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s"';&|<>]+)))(?:[ \t]+|$)""")
         error = 'Paste just the keywords or use sandbase search "web search" -t api.'
         options = {}
         pos = 0
@@ -419,14 +419,14 @@ def main():
             pos = match.end()
         query = options.get("query", "")
         kind, vendor, limit = options.get("type"), options.get("vendor"), options.get("limit")
-        if not query and not vendor:
+        if not query and not vendor and not kind:
             ap.error(error)
         if kind and a.type and kind != a.type:
             ap.error("--type conflicts with the pasted search command.")
         a.type = kind or a.type
         if limit and a.limit is None:
             a.limit = int(limit)
-        a.search = f"{query} vendor:{vendor}".strip() if vendor else query
+        a.search = f"{query} vendor:{vendor}".strip() if vendor else (query or None)
     if a.search:
         a.search = inspection_query(a.search)
     if a.search and "://" in a.search:
