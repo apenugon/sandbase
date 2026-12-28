@@ -171,7 +171,16 @@ python3 examples/python/import_catalog.py --show alibaba/happy-horse/1.1/image-t
 
 ```sh
 sandbase discover -q "exa search" -t api -l 3
-sandbase inspect exa/search
+sandbase inspect exa/search --json
 ```
+
+用同一个 ID `exa/search` 对照下载的记录和 [CLI 查价结果](https://sandbaseai.github.io/cli/zh/search/#inspect)。
+
+| 核对内容 | 离线记录 | CLI JSON |
+| --- | --- | --- |
+| 每次调用价格 | `pricing.per_call` | `pricing.base_price` |
+| 必填参数 | `input_schema.required` | `inputSchema.required` 或 `input_schema.required` |
+
+请按当前价格估算费用。若希望使用免费次数，先[检查 Exa Search 是否适用，并查询组织剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/?model=exa%2Fsearch)。
 
 这两条命令不会执行网页搜索。在编辑器里也可以直接要求助手「只检查 exa/search 的必填参数和当前价格，不要发起搜索」。如果遇到免费模型请求失败，请查看[免费聊天排查指南](free-chat.zh-CN.md)。

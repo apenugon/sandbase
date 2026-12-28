@@ -90,7 +90,7 @@ print(row["name"], record["input_schema"], record["pricing"])
 
 Use `row["name"]` when calling the API. Keep the index and records on the same Git revision if you cache them. The snapshot cannot confirm live availability or pricing.
 
-To use the same capability in an editor, [choose your MCP client](https://sandbaseai.github.io/cli/#install) and complete setup. Ask the client to inspect `exa/search` and show its required inputs and current price without starting a run.
+To use the same capability in an editor, [choose your MCP client](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#install) and complete setup. Ask the client to inspect `exa/search` and show its required inputs and current price without starting a run.
 
 ## Fetch the smaller free model index
 
@@ -161,11 +161,20 @@ In the second result, find `pricing.price_examples`. Compare `params.duration`, 
 
 ## Check the live price from the terminal
 
-After signing in with the [SandBase CLI](https://sandbaseai.github.io/cli/#install), use the same ID to compare the snapshot with the live schema.
+After signing in with the [SandBase CLI](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#install), use the same ID to compare the snapshot with the live schema.
 
 ```sh
 sandbase discover -q "exa search" -t api -l 3
-sandbase inspect exa/search
+sandbase inspect exa/search --json
 ```
+
+Compare the same fields for `exa/search` in the [CLI inspection result](https://sandbaseai.github.io/cli/search/#inspect) and the downloaded record.
+
+| What to check | Offline record | CLI JSON |
+| --- | --- | --- |
+| Price per call | `pricing.per_call` | `pricing.base_price` |
+| Required inputs | `input_schema.required` | `inputSchema.required` or `input_schema.required` |
+
+Use the current rate for budgeting. [Check Exa Search eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch) before counting a request as free.
 
 The discovery result pairs the model ID `exa/search` with the tool name `sandbase_exa_search`. Both work with CLI inspection. The offline example recognizes this pair. For other tools use the exact model ID from discovery. Neither command executes the search API.
