@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'sdk/python/**'
+      - 'examples/python/check_free_chat.py'
+      - 'examples/python/import_catalog.py'
+      - 'docs/guides/free-chat*.md'
       - '.github/workflows/python-windows.yml'
 permissions:
   contents: read
@@ -35,3 +38,35 @@ jobs:
           $verify = ($doc -split '```powershell\r?\n')[2] -split '```' | Select-Object -First 1
           $output = & ([scriptblock]::Create($verify))
           if ($LASTEXITCODE -or $output -cne 'SandBase') { throw 'Import check failed' }
+
+  free-guide:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /examples/python/
+            /catalog/index.json
+            /catalog/free.json
+          sparse-checkout-cone-mode: false
+      - name: Check offline free chat commands with the Windows Python launcher
+        shell: pwsh
+        env:
+          SANDBASE_API_KEY: offline-test-only
+        run: |
+          $models = py -3 examples/python/import_catalog.py --free-only --type llm --search deepseek
+          if ($LASTEXITCODE) { throw 'Catalog lookup failed' }
+          foreach ($id in 'deepseek/deepseek-v4.1-flash:free', 'deepseek/deepseek-v4.1-flash-1214:free') {
+            if (-not ($models -match [regex]::Escape($id))) { throw "Missing $id in lookup" }
+            $preview = py -3 examples/python/check_free_chat.py --model $id
+            if ($LASTEXITCODE -or $preview[0] -notmatch '^Preview only') { throw "Preview failed for $id" }
+            $body = $preview | Select-Object -Skip 1 | ConvertFrom-Json
+            if ($body.model -cne $id -or $body.stream) { throw 'Unexpected preview' }
+          }
+          py -3 examples/python/check_free_chat.py --check-key
+          if ($LASTEXITCODE) { throw 'Offline key check failed' }
+          $stamp = '2026-12-28T00:00:00+00:00'
+          @{ model = $id; utc = $stamp; extra = 'omit' } | ConvertTo-Json | Set-Content report.json -Encoding utf8
+          $trace = py -3 examples/python/check_free_chat.py --support-report report.json
+          if ($LASTEXITCODE -or $trace -notlike "*$stamp*" -or $trace -match 'omit|model') { throw 'Trace extraction failed' }
