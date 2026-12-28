@@ -27,6 +27,15 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_exa_is_not_exact(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0]["description"] = "Web search by exact phrase"
+        path.write_text(json.dumps(data))
+        result = self.invoke("--search", "web search exa")
+        self.assertIn("exa/search", result.stdout)
+        self.assertNotIn("demo/tool", result.stdout)
+
     def test_search_command_paste(self):
         for value in ('sandbase search "Exa Search" -t api -l 1', 'npx -y @sandbaseai/cli@latest discover -q "Exa Search" --type api --limit 1 -j'):
             result = self.invoke("--search", value)

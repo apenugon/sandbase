@@ -554,6 +554,8 @@ def main():
         terms = [TOOL_IDS.get(word, TASK_ALIASES.get(word, word)) for word in words]
         phrase = " ".join(terms)
 
+        match_exa = "exa" in words
+
         def rank(row):
             name = row["name"].casefold()
             title = (row.get("display_name") or "").casefold()
@@ -566,6 +568,9 @@ def main():
                 return None
             fields = [name, title, row["vendor"], row["description"], *tags]
             text = " ".join(fields).casefold()
+            # Keep Exa distinct from "exact phrase" and "example".
+            if match_exa and not re.search(r"(?<![a-z0-9])exa(?![a-z0-9])", text):
+                return None
             if phrase.replace(" ", "-") in tags:
                 return 1
             matches = all(word in text or term in text or term.replace("-", " ") in text
