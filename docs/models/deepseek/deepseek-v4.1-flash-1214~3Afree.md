@@ -6,6 +6,10 @@
 
 **Price:** $0 input / $0 output per 1M tokens · **Modes:** sync
 
+**Free model eligibility.** Keep the exact `:free` suffix. Removing it can select a paid model. Check workspace eligibility and usage limits before calling.
+
+[Preview offline and troubleshoot HTTP 402](../../../docs/guides/free-chat.md#flash-1214) · [离线预览与 HTTP 402 排查](../../../docs/guides/free-chat.zh-CN.md#flash-1214)
+
 DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is tuned for coding agents and computer use: it can call independent tools in parallel within one turn, and DeepSeek reports large gains over the October 1017 checkpoint on agentic benchmarks such as Terminal-Bench. Use this model to pin the 1214 version.
 
 ## Pricing
