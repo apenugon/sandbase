@@ -106107,6 +106107,9 @@
      "output": 0
     }
    },
+   "required_inputs": [
+    "input"
+   ],
    "record": "catalog/models/alibaba/text-embedding-v4.json"
   },
   {
@@ -106130,6 +106133,9 @@
      "output": 0
     }
    },
+   "required_inputs": [
+    "input"
+   ],
    "record": "catalog/models/openai/text-embedding-3-large.json"
   },
   {

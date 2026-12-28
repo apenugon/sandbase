@@ -258,6 +258,18 @@ class RequiredInputsTest(unittest.TestCase):
 
 
 class AssistantIndexTest(unittest.TestCase):
+    def test_embedding_schema_fallback(self):
+        import build_catalog
+        raw = {"name": "demo/vector", "type": "embedding", "model_card": {}}
+        review = {"flags": {}, "dropped_outputs": 0}
+        schema = build_catalog.build_record(raw, review)["input_schema"]
+        self.assertEqual(schema["required"], ["input"])
+        self.assertEqual(schema["properties"]["input"]["oneOf"],
+                         [{"type": "string"}, {"type": "array", "items": {"type": "string"}}])
+        upstream = {"type": "object", "properties": {"input": {"type": "string", "maxLength": 48}}}
+        raw["unified_schema"] = {"components": {"schemas": {"GenerationRequest": upstream}}}
+        self.assertEqual(build_catalog.build_record(raw, review)["input_schema"], upstream)
+
     def test_embedding_routes(self):
         spec = json.loads((ROOT / "openapi/sandbase.openapi.json").read_text())
         schema = spec["paths"]["/v1/embeddings"]["post"]["requestBody"]["content"]["application/json"]["schema"]
@@ -265,6 +277,12 @@ class AssistantIndexTest(unittest.TestCase):
         index = json.loads((ROOT / "catalog/index.json").read_text())
         names = {r["name"] for r in index["models"] if r["type"] == "embedding" and r.get("status") != "coming_soon"}
         self.assertEqual(set(schema["properties"]["model"]["examples"]), names)
+        for row in index["models"]:
+            if row["name"] in names:
+                record = json.loads((ROOT / row["record"]).read_text())
+                self.assertIn("input", row["required_inputs"])
+                self.assertEqual(record["input_schema"]["required"], row["required_inputs"])
+                self.assertIn("input", record["input_schema"]["properties"])
         self.assertTrue(names.isdisjoint(spec["components"]["schemas"]["RunRequest"]["discriminator"]["mapping"]))
 
 

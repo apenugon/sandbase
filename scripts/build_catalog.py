@@ -329,6 +329,10 @@ def store_page(raw: dict) -> str:
     return PAGE_URL.format(name=raw["name"])
 
 
+def embedding_input() -> dict:
+    return {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}
+
+
 def build_record(raw: dict, review: dict) -> dict:
     name = raw["name"]
     flags: list[str] = []
@@ -362,6 +366,8 @@ def build_record(raw: dict, review: dict) -> dict:
                      "messages": "POST /v1/messages"}
     elif t == "embedding":
         endpoints = {"embeddings": "POST /v1/embeddings"}
+        if input_schema is None:
+            input_schema = {"type": "object", "properties": {"input": embedding_input()}, "required": ["input"]}
     else:
         endpoints = {"run": "POST /v1/run"}
         if "async" in modes:
@@ -1161,7 +1167,7 @@ def build_openapi(records: dict[str, dict], generated_at: str) -> dict:
             "requestBody": {"required": True, "content": {"application/json": {"schema": {
                 "type": "object", "required": ["model", "input"], "properties": {
                     "model": {"type": "string", "examples": embeddings},
-                    "input": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+                    "input": embedding_input(),
                 },
             }}}},
             "responses": {"200": {"description": "Embedding vectors in data[].embedding"}},

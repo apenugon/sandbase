@@ -22,6 +22,27 @@
   "endpoints": {
     "embeddings": "POST /v1/embeddings"
   },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "required": [
+      "input"
+    ]
+  },
   "pricing": {
     "currency": "USD",
     "model": "per_token",
