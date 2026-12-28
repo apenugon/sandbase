@@ -158,6 +158,23 @@ class RequiredInputsTest(unittest.TestCase):
         rec["examples"][0]["input"]["text"] = "Keep me"
         self.assertEqual(sample_body(rec)["text"], "Keep me")
 
+    def test_source_media_examples_without_required_fields(self):
+        from build_catalog import sample_body, snippets_run
+        for name, kind, key, note in [
+            ("google/gemini-omni-flash/1.2/upscale", "video", "video", "15 seconds"),
+            ("mureka/song/transcribe", "audio", "audio", "exactly one source"),
+        ]:
+            rec = {"type": kind, "name": name, "input_schema": {"properties": {key: {"type": "string"}}}}
+            body = sample_body(rec)
+            self.assertEqual(body, {key: f"<{key}>"})
+            self.assertIn(note, "\n".join(snippets_run(name, {"model": name, **body})))
+            rec["examples"] = [{"input": {key: "source"}}]
+            self.assertEqual(sample_body(rec), {key: "source"})
+        images = {"human_image_url": "person.png", "garment_image_url": "shirt.png"}
+        props = {key: {"examples": [url]} for key, url in images.items()}
+        self.assertEqual(sample_body({"type": "image", "name": "sandbase-ai/cat-vton",
+                                     "input_schema": {"properties": props}}), images)
+
     def test_documented_alternatives_are_not_individually_required(self):
         from build_catalog import sample_body
         props = {"image_url": {"type": "string"}, "url": {"type": "string"},
