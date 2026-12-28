@@ -2,6 +2,8 @@ name: Python Windows quickstart
 on:
   pull_request:
     paths:
+      - 'README.md'
+      - 'README.zh-CN.md'
       - 'sdk/python/**'
       - 'examples/python/check_free_chat.py'
       - 'examples/python/import_catalog.py'
@@ -48,11 +50,31 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            /README.md
+            /README.zh-CN.md
+            /catalog/models/exa/search.json
             /examples/python/
             /catalog/index.json
             /catalog/free.json
             /catalog/text-prices.json
           sparse-checkout-cone-mode: false
+      - name: Check both README searches and the required input
+        shell: pwsh
+        run: |
+          foreach ($example in @(
+            @{ File = 'README.md'; Term = 'web search exa' }
+            @{ File = 'README.zh-CN.md'; Term = '网页搜索 exa' }
+          )) {
+            $doc = Get-Content $example.File -Encoding utf8
+            $search = 'py -3 examples/python/import_catalog.py --search "' + $example.Term + '" --limit 3'
+            if ($doc -cnotcontains $search -or $doc -cnotcontains 'py -3 examples/python/import_catalog.py --show exa/search') {
+              throw "Missing PowerShell commands in $($example.File)"
+            }
+            $rows = py -3 examples/python/import_catalog.py --search $example.Term --limit 3
+            if ($LASTEXITCODE -or -not ($rows -match '^\s*exa/search\s')) { throw "Missing Exa Search for $($example.Term)" }
+          }
+          $details = py -3 examples/python/import_catalog.py --show exa/search
+          if ($LASTEXITCODE -or $details -cnotcontains 'Required inputs: query') { throw 'Unexpected Exa Search inputs' }
       - name: Check offline free chat commands with the Windows Python launcher
         shell: pwsh
         env:

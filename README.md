@@ -55,10 +55,21 @@ First visit? Download the [SandBase ZIP](https://github.com/sandbaseai/sandbase/
 
 From the repository root, use Python 3.9+ to find Exa web search APIs and inspect exa/search. Both commands read local files without making network requests or incurring charges.
 
+**macOS / Linux**
+
 ```sh
 python3 examples/python/import_catalog.py --search "web search exa" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
+
+**Windows PowerShell with the Python launcher**
+
+```powershell
+py -3 examples/python/import_catalog.py --search "web search exa" --limit 3
+py -3 examples/python/import_catalog.py --show exa/search
+```
+
+Look for `exa/search` in the results and `Required inputs: query` near the end of the details.
 
 The `--show` output lists the ID, modes, endpoints, snapshot price and parameters. An asterisk marks required inputs. After signing in, run `sandbase inspect exa/search` to [check the current price](https://sandbaseai.github.io/cli/#inspect) or [verify your key with Python](sdk/python/README.md).
 
@@ -73,6 +84,8 @@ List only IDs ending in `:free` with `python3 examples/python/import_catalog.py 
 For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
 
 ## Set your API key in Bash or Zsh
+
+On Windows, [set and check your key in PowerShell](https://sandbaseai.github.io/cli/api-key/#powershell). The command below is for Bash and Zsh.
 
 Run this line on its own, then paste your [API key](https://www.sandbase.ai/console/keys) at the hidden prompt and press Enter. Run the examples from the same terminal.
 
