@@ -13,6 +13,8 @@ Get a single tweet (X post) by ID: full text, author, media, and like, retweet, 
 - **$0.001 per call** (USD)
 - Free quota: 100 calls/day per organization (shared across free-quota APIs).
 
+[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Ftweet-detail) · [查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/?model=twitter%2Fweb%2Ftweet-detail)
+
 ## Call it
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.

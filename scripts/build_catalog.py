@@ -1001,6 +1001,9 @@ def render_md(rec: dict, platform: str) -> str:
         lines.append("- Price not published.")
     if p.get("free_quota"):
         lines.append(f"- Free quota: {p['free_quota'].get('daily_calls_per_org')} calls/day per organization (shared across free-quota APIs).")
+        query = "?model=" + quote(n, safe="")
+        lines += ["", f"[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/{query}) · "
+                      f"[查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/{query})"]
     lines += ["", "## Call it", "",
               "[Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and "
               "[check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. "
@@ -1306,7 +1309,8 @@ def quota_directory(index: dict, model_paths: dict) -> str:
             required = ", ".join(f"`{md_escape(field)}`" for field in row.get("required_inputs") or []) or "—"
             price = row["price"].get("usd_per_call")
             rate = format(price, ".12g") if type(price) in (float, int) else "See pricing"
-            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md) | {required} | {rate} |")
+            quota_url = "https://sandbaseai.github.io/cli/api-quota/?model=" + quote(name, safe="")
+            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md) | {required} | {rate} · [Check quota]({quota_url}) |")
         lines.append("")
     return "\n".join(lines)
 

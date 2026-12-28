@@ -18,7 +18,7 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`app-store/search`](../models/app-store/search.md) | `term` | 0.00015 |
+| [`app-store/search`](../models/app-store/search.md) | `term` | 0.00015 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=app-store%2Fsearch) |
 
 <a name="quota-bilibili"></a>
 
@@ -28,16 +28,16 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`bilibili/app/one-video`](../models/bilibili/app/one-video.md) | — | 0.001 |
-| [`bilibili/app/search-all`](../models/bilibili/app/search-all.md) | `keyword` | 0.001 |
-| [`bilibili/app/search-by-type`](../models/bilibili/app/search-by-type.md) | `keyword` | 0.001 |
-| [`bilibili/web/general-search`](../models/bilibili/web/general-search.md) | `keyword`, `order`, `page`, `page_size` | 0.001 |
-| [`bilibili/web/user-post-videos`](../models/bilibili/web/user-post-videos.md) | `uid` | 0.001 |
-| [`bilibili/web/user-post-videos-v2`](../models/bilibili/web/user-post-videos-v2.md) | `uid` | 0.001 |
-| [`bilibili/web/user-profile`](../models/bilibili/web/user-profile.md) | `uid` | 0.001 |
-| [`bilibili/web/user-relation-stat`](../models/bilibili/web/user-relation-stat.md) | `uid` | 0.001 |
-| [`bilibili/web/video-comments`](../models/bilibili/web/video-comments.md) | `bv_id` | 0.001 |
-| [`bilibili/web/video-subtitle`](../models/bilibili/web/video-subtitle.md) | `a_id`, `c_id` | 0.001 |
+| [`bilibili/app/one-video`](../models/bilibili/app/one-video.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fapp%2Fone-video) |
+| [`bilibili/app/search-all`](../models/bilibili/app/search-all.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fapp%2Fsearch-all) |
+| [`bilibili/app/search-by-type`](../models/bilibili/app/search-by-type.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fapp%2Fsearch-by-type) |
+| [`bilibili/web/general-search`](../models/bilibili/web/general-search.md) | `keyword`, `order`, `page`, `page_size` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fgeneral-search) |
+| [`bilibili/web/user-post-videos`](../models/bilibili/web/user-post-videos.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fuser-post-videos) |
+| [`bilibili/web/user-post-videos-v2`](../models/bilibili/web/user-post-videos-v2.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fuser-post-videos-v2) |
+| [`bilibili/web/user-profile`](../models/bilibili/web/user-profile.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fuser-profile) |
+| [`bilibili/web/user-relation-stat`](../models/bilibili/web/user-relation-stat.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fuser-relation-stat) |
+| [`bilibili/web/video-comments`](../models/bilibili/web/video-comments.md) | `bv_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fvideo-comments) |
+| [`bilibili/web/video-subtitle`](../models/bilibili/web/video-subtitle.md) | `a_id`, `c_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bilibili%2Fweb%2Fvideo-subtitle) |
 
 <a name="quota-bing-maps"></a>
 
@@ -47,7 +47,7 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`bing-maps/maps`](../models/bing-maps/maps.md) | — | 0.00015 |
+| [`bing-maps/maps`](../models/bing-maps/maps.md) | — | 0.00015 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=bing-maps%2Fmaps) |
 
 <a name="quota-douyin"></a>
 
@@ -57,43 +57,43 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`douyin/app-v3/brand-hot-search-list-detail`](../models/douyin/app-v3/brand-hot-search-list-detail.md) | `category_id` | 0.001 |
-| [`douyin/app-v3/hashtag-video-list`](../models/douyin/app-v3/hashtag-video-list.md) | `ch_id` | 0.001 |
-| [`douyin/app-v3/hot-search-list`](../models/douyin/app-v3/hot-search-list.md) | — | 0.001 |
-| [`douyin/app-v3/music-video-list`](../models/douyin/app-v3/music-video-list.md) | `music_id` | 0.001 |
-| [`douyin/app-v3/one-video`](../models/douyin/app-v3/one-video.md) | `aweme_id` | 0.001 |
-| [`douyin/app-v3/one-video-by-share-url`](../models/douyin/app-v3/one-video-by-share-url.md) | `share_url` | 0.001 |
-| [`douyin/app-v3/one-video-v2`](../models/douyin/app-v3/one-video-v2.md) | `aweme_id` | 0.001 |
-| [`douyin/app-v3/one-video-v3`](../models/douyin/app-v3/one-video-v3.md) | `aweme_id` | 0.001 |
-| [`douyin/app-v3/series-video-list`](../models/douyin/app-v3/series-video-list.md) | `series_id` | 0.001 |
-| [`douyin/app-v3/user-post-videos`](../models/douyin/app-v3/user-post-videos.md) | `sec_user_id` | 0.001 |
-| [`douyin/app-v3/user-profile`](../models/douyin/app-v3/user-profile.md) | `sec_user_id` | 0.001 |
-| [`douyin/app-v3/user-series-list`](../models/douyin/app-v3/user-series-list.md) | — | 0.001 |
-| [`douyin/app-v3/video-comment-replies`](../models/douyin/app-v3/video-comment-replies.md) | `comment_id`, `item_id` | 0.001 |
-| [`douyin/app-v3/video-comments`](../models/douyin/app-v3/video-comments.md) | `aweme_id` | 0.001 |
-| [`douyin/app-v3/video-mix-detail`](../models/douyin/app-v3/video-mix-detail.md) | `mix_id` | 0.001 |
-| [`douyin/app-v3/video-mix-post-list`](../models/douyin/app-v3/video-mix-post-list.md) | `mix_id` | 0.001 |
-| [`douyin/app-v3/video-statistics`](../models/douyin/app-v3/video-statistics.md) | `aweme_ids` | 0.001 |
-| [`douyin/billboard/hot-account-list`](../models/douyin/billboard/hot-account-list.md) | — | 0.001 |
-| [`douyin/billboard/hot-category-list`](../models/douyin/billboard/hot-category-list.md) | `billboard_type` | 0.001 |
-| [`douyin/billboard/hot-total-hot-word-list`](../models/douyin/billboard/hot-total-hot-word-list.md) | — | 0.001 |
-| [`douyin/billboard/hot-total-list`](../models/douyin/billboard/hot-total-list.md) | `page`, `page_size`, `type` | 0.001 |
-| [`douyin/index/brand-valid-info`](../models/douyin/index/brand-valid-info.md) | `keyword_list` | 0.001 |
-| [`douyin/index/item-query`](../models/douyin/index/item-query.md) | `query` | 0.001 |
-| [`douyin/search/user-search-v2`](../models/douyin/search/user-search-v2.md) | — | 0.001 |
-| [`douyin/web/live-im-fetch`](../models/douyin/web/live-im-fetch.md) | `room_id`, `user_unique_id` | 0.001 |
-| [`douyin/web/one-video`](../models/douyin/web/one-video.md) | `aweme_id` | 0.001 |
-| [`douyin/web/sec-user-id`](../models/douyin/web/sec-user-id.md) | `url` | 0.001 |
-| [`douyin/web/series-aweme`](../models/douyin/web/series-aweme.md) | `content_type`, `count`, `offset` | 0.001 |
-| [`douyin/web/user-fans-list`](../models/douyin/web/user-fans-list.md) | — | 0.001 |
-| [`douyin/web/user-live-info-by-uid`](../models/douyin/web/user-live-info-by-uid.md) | `uid` | 0.001 |
-| [`douyin/web/user-live-videos-by-room-id-v2`](../models/douyin/web/user-live-videos-by-room-id-v2.md) | `room_id` | 0.001 |
-| [`douyin/web/user-live-videos-by-sec-uid`](../models/douyin/web/user-live-videos-by-sec-uid.md) | `sec_uid` | 0.001 |
-| [`douyin/web/user-post-videos`](../models/douyin/web/user-post-videos.md) | `sec_user_id` | 0.001 |
-| [`douyin/web/user-profile`](../models/douyin/web/user-profile.md) | `sec_user_id` | 0.001 |
-| [`douyin/web/user-profile-by-uid`](../models/douyin/web/user-profile-by-uid.md) | `uid` | 0.001 |
-| [`douyin/web/user-profile-v2`](../models/douyin/web/user-profile-v2.md) | `unique_id` | 0.001 |
-| [`douyin/web/video-comments`](../models/douyin/web/video-comments.md) | `aweme_id` | 0.001 |
+| [`douyin/app-v3/brand-hot-search-list-detail`](../models/douyin/app-v3/brand-hot-search-list-detail.md) | `category_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fbrand-hot-search-list-detail) |
+| [`douyin/app-v3/hashtag-video-list`](../models/douyin/app-v3/hashtag-video-list.md) | `ch_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fhashtag-video-list) |
+| [`douyin/app-v3/hot-search-list`](../models/douyin/app-v3/hot-search-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fhot-search-list) |
+| [`douyin/app-v3/music-video-list`](../models/douyin/app-v3/music-video-list.md) | `music_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fmusic-video-list) |
+| [`douyin/app-v3/one-video`](../models/douyin/app-v3/one-video.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fone-video) |
+| [`douyin/app-v3/one-video-by-share-url`](../models/douyin/app-v3/one-video-by-share-url.md) | `share_url` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fone-video-by-share-url) |
+| [`douyin/app-v3/one-video-v2`](../models/douyin/app-v3/one-video-v2.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fone-video-v2) |
+| [`douyin/app-v3/one-video-v3`](../models/douyin/app-v3/one-video-v3.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fone-video-v3) |
+| [`douyin/app-v3/series-video-list`](../models/douyin/app-v3/series-video-list.md) | `series_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fseries-video-list) |
+| [`douyin/app-v3/user-post-videos`](../models/douyin/app-v3/user-post-videos.md) | `sec_user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fuser-post-videos) |
+| [`douyin/app-v3/user-profile`](../models/douyin/app-v3/user-profile.md) | `sec_user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fuser-profile) |
+| [`douyin/app-v3/user-series-list`](../models/douyin/app-v3/user-series-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fuser-series-list) |
+| [`douyin/app-v3/video-comment-replies`](../models/douyin/app-v3/video-comment-replies.md) | `comment_id`, `item_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fvideo-comment-replies) |
+| [`douyin/app-v3/video-comments`](../models/douyin/app-v3/video-comments.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fvideo-comments) |
+| [`douyin/app-v3/video-mix-detail`](../models/douyin/app-v3/video-mix-detail.md) | `mix_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fvideo-mix-detail) |
+| [`douyin/app-v3/video-mix-post-list`](../models/douyin/app-v3/video-mix-post-list.md) | `mix_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fvideo-mix-post-list) |
+| [`douyin/app-v3/video-statistics`](../models/douyin/app-v3/video-statistics.md) | `aweme_ids` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fapp-v3%2Fvideo-statistics) |
+| [`douyin/billboard/hot-account-list`](../models/douyin/billboard/hot-account-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fbillboard%2Fhot-account-list) |
+| [`douyin/billboard/hot-category-list`](../models/douyin/billboard/hot-category-list.md) | `billboard_type` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fbillboard%2Fhot-category-list) |
+| [`douyin/billboard/hot-total-hot-word-list`](../models/douyin/billboard/hot-total-hot-word-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fbillboard%2Fhot-total-hot-word-list) |
+| [`douyin/billboard/hot-total-list`](../models/douyin/billboard/hot-total-list.md) | `page`, `page_size`, `type` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fbillboard%2Fhot-total-list) |
+| [`douyin/index/brand-valid-info`](../models/douyin/index/brand-valid-info.md) | `keyword_list` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Findex%2Fbrand-valid-info) |
+| [`douyin/index/item-query`](../models/douyin/index/item-query.md) | `query` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Findex%2Fitem-query) |
+| [`douyin/search/user-search-v2`](../models/douyin/search/user-search-v2.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fsearch%2Fuser-search-v2) |
+| [`douyin/web/live-im-fetch`](../models/douyin/web/live-im-fetch.md) | `room_id`, `user_unique_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Flive-im-fetch) |
+| [`douyin/web/one-video`](../models/douyin/web/one-video.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fone-video) |
+| [`douyin/web/sec-user-id`](../models/douyin/web/sec-user-id.md) | `url` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fsec-user-id) |
+| [`douyin/web/series-aweme`](../models/douyin/web/series-aweme.md) | `content_type`, `count`, `offset` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fseries-aweme) |
+| [`douyin/web/user-fans-list`](../models/douyin/web/user-fans-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-fans-list) |
+| [`douyin/web/user-live-info-by-uid`](../models/douyin/web/user-live-info-by-uid.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-live-info-by-uid) |
+| [`douyin/web/user-live-videos-by-room-id-v2`](../models/douyin/web/user-live-videos-by-room-id-v2.md) | `room_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-live-videos-by-room-id-v2) |
+| [`douyin/web/user-live-videos-by-sec-uid`](../models/douyin/web/user-live-videos-by-sec-uid.md) | `sec_uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-live-videos-by-sec-uid) |
+| [`douyin/web/user-post-videos`](../models/douyin/web/user-post-videos.md) | `sec_user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-post-videos) |
+| [`douyin/web/user-profile`](../models/douyin/web/user-profile.md) | `sec_user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-profile) |
+| [`douyin/web/user-profile-by-uid`](../models/douyin/web/user-profile-by-uid.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-profile-by-uid) |
+| [`douyin/web/user-profile-v2`](../models/douyin/web/user-profile-v2.md) | `unique_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fuser-profile-v2) |
+| [`douyin/web/video-comments`](../models/douyin/web/video-comments.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=douyin%2Fweb%2Fvideo-comments) |
 
 <a name="quota-duckduckgo"></a>
 
@@ -103,7 +103,7 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`duckduckgo/maps`](../models/duckduckgo/maps.md) | `q` | 0.00015 |
+| [`duckduckgo/maps`](../models/duckduckgo/maps.md) | `q` | 0.00015 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=duckduckgo%2Fmaps) |
 
 <a name="quota-fred"></a>
 
@@ -113,9 +113,9 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`fred/series`](../models/fred/series.md) | `series_id` | 1e-05 |
-| [`fred/series-observations`](../models/fred/series-observations.md) | `series_id` | 1e-05 |
-| [`fred/series-search`](../models/fred/series-search.md) | `search_text` | 1e-05 |
+| [`fred/series`](../models/fred/series.md) | `series_id` | 1e-05 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=fred%2Fseries) |
+| [`fred/series-observations`](../models/fred/series-observations.md) | `series_id` | 1e-05 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=fred%2Fseries-observations) |
+| [`fred/series-search`](../models/fred/series-search.md) | `search_text` | 1e-05 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=fred%2Fseries-search) |
 
 <a name="quota-google-play"></a>
 
@@ -125,7 +125,7 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`google-play/reviews`](../models/google-play/reviews.md) | `product_id` | 0.00015 |
+| [`google-play/reviews`](../models/google-play/reviews.md) | `product_id` | 0.00015 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=google-play%2Freviews) |
 
 <a name="quota-instagram"></a>
 
@@ -135,30 +135,30 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`instagram/v1/music-posts`](../models/instagram/v1/music-posts.md) | — | 0.001 |
-| [`instagram/v1/post-by-url`](../models/instagram/v1/post-by-url.md) | `post_url` | 0.001 |
-| [`instagram/v1/user-info-by-id`](../models/instagram/v1/user-info-by-id.md) | `user_id` | 0.001 |
-| [`instagram/v1/user-info-by-id-v2`](../models/instagram/v1/user-info-by-id-v2.md) | `user_id` | 0.001 |
-| [`instagram/v1/user-info-by-username`](../models/instagram/v1/user-info-by-username.md) | `username` | 0.001 |
-| [`instagram/v1/user-posts`](../models/instagram/v1/user-posts.md) | `user_id` | 0.001 |
-| [`instagram/v2/comment-replies`](../models/instagram/v2/comment-replies.md) | `code_or_url`, `comment_id` | 0.002 |
-| [`instagram/v2/hashtag-posts`](../models/instagram/v2/hashtag-posts.md) | `keyword` | 0.002 |
-| [`instagram/v2/location-posts`](../models/instagram/v2/location-posts.md) | `location_id` | 0.002 |
-| [`instagram/v2/post-comments`](../models/instagram/v2/post-comments.md) | `code_or_url` | 0.002 |
-| [`instagram/v2/post-info`](../models/instagram/v2/post-info.md) | `code_or_url` | 0.002 |
-| [`instagram/v2/post-likes`](../models/instagram/v2/post-likes.md) | `code_or_url` | 0.002 |
-| [`instagram/v2/search-hashtags`](../models/instagram/v2/search-hashtags.md) | `keyword` | 0.002 |
-| [`instagram/v2/search-locations`](../models/instagram/v2/search-locations.md) | `keyword` | 0.002 |
-| [`instagram/v2/search-reels`](../models/instagram/v2/search-reels.md) | `keyword` | 0.002 |
-| [`instagram/v2/similar-users`](../models/instagram/v2/similar-users.md) | — | 0.002 |
-| [`instagram/v2/user-followers`](../models/instagram/v2/user-followers.md) | — | 0.002 |
-| [`instagram/v2/user-following`](../models/instagram/v2/user-following.md) | — | 0.002 |
-| [`instagram/v2/user-info`](../models/instagram/v2/user-info.md) | — | 0.002 |
-| [`instagram/v2/user-posts`](../models/instagram/v2/user-posts.md) | — | 0.002 |
-| [`instagram/v2/user-reels`](../models/instagram/v2/user-reels.md) | — | 0.002 |
-| [`instagram/v2/user-stories`](../models/instagram/v2/user-stories.md) | — | 0.002 |
-| [`instagram/v2/user-tagged-posts`](../models/instagram/v2/user-tagged-posts.md) | — | 0.002 |
-| [`instagram/v3/user-id-by-username`](../models/instagram/v3/user-id-by-username.md) | `username` | 0.008 |
+| [`instagram/v1/music-posts`](../models/instagram/v1/music-posts.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv1%2Fmusic-posts) |
+| [`instagram/v1/post-by-url`](../models/instagram/v1/post-by-url.md) | `post_url` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv1%2Fpost-by-url) |
+| [`instagram/v1/user-info-by-id`](../models/instagram/v1/user-info-by-id.md) | `user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv1%2Fuser-info-by-id) |
+| [`instagram/v1/user-info-by-id-v2`](../models/instagram/v1/user-info-by-id-v2.md) | `user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv1%2Fuser-info-by-id-v2) |
+| [`instagram/v1/user-info-by-username`](../models/instagram/v1/user-info-by-username.md) | `username` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv1%2Fuser-info-by-username) |
+| [`instagram/v1/user-posts`](../models/instagram/v1/user-posts.md) | `user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv1%2Fuser-posts) |
+| [`instagram/v2/comment-replies`](../models/instagram/v2/comment-replies.md) | `code_or_url`, `comment_id` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fcomment-replies) |
+| [`instagram/v2/hashtag-posts`](../models/instagram/v2/hashtag-posts.md) | `keyword` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fhashtag-posts) |
+| [`instagram/v2/location-posts`](../models/instagram/v2/location-posts.md) | `location_id` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Flocation-posts) |
+| [`instagram/v2/post-comments`](../models/instagram/v2/post-comments.md) | `code_or_url` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fpost-comments) |
+| [`instagram/v2/post-info`](../models/instagram/v2/post-info.md) | `code_or_url` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fpost-info) |
+| [`instagram/v2/post-likes`](../models/instagram/v2/post-likes.md) | `code_or_url` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fpost-likes) |
+| [`instagram/v2/search-hashtags`](../models/instagram/v2/search-hashtags.md) | `keyword` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fsearch-hashtags) |
+| [`instagram/v2/search-locations`](../models/instagram/v2/search-locations.md) | `keyword` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fsearch-locations) |
+| [`instagram/v2/search-reels`](../models/instagram/v2/search-reels.md) | `keyword` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fsearch-reels) |
+| [`instagram/v2/similar-users`](../models/instagram/v2/similar-users.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fsimilar-users) |
+| [`instagram/v2/user-followers`](../models/instagram/v2/user-followers.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-followers) |
+| [`instagram/v2/user-following`](../models/instagram/v2/user-following.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-following) |
+| [`instagram/v2/user-info`](../models/instagram/v2/user-info.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-info) |
+| [`instagram/v2/user-posts`](../models/instagram/v2/user-posts.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-posts) |
+| [`instagram/v2/user-reels`](../models/instagram/v2/user-reels.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-reels) |
+| [`instagram/v2/user-stories`](../models/instagram/v2/user-stories.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-stories) |
+| [`instagram/v2/user-tagged-posts`](../models/instagram/v2/user-tagged-posts.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv2%2Fuser-tagged-posts) |
+| [`instagram/v3/user-id-by-username`](../models/instagram/v3/user-id-by-username.md) | `username` | 0.008 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=instagram%2Fv3%2Fuser-id-by-username) |
 
 <a name="quota-kuaishou"></a>
 
@@ -168,12 +168,12 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`kuaishou/app/music-ranking`](../models/kuaishou/app/music-ranking.md) | — | 0.001 |
-| [`kuaishou/app/one-video`](../models/kuaishou/app/one-video.md) | `photo_id` | 0.001 |
-| [`kuaishou/app/shopping-top-list`](../models/kuaishou/app/shopping-top-list.md) | — | 0.001 |
-| [`kuaishou/app/user-live-info`](../models/kuaishou/app/user-live-info.md) | `user_id` | 0.001 |
-| [`kuaishou/app/video-comment`](../models/kuaishou/app/video-comment.md) | `photo_id` | 0.001 |
-| [`kuaishou/web/user-info`](../models/kuaishou/web/user-info.md) | `user_id` | 0.002 |
+| [`kuaishou/app/music-ranking`](../models/kuaishou/app/music-ranking.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=kuaishou%2Fapp%2Fmusic-ranking) |
+| [`kuaishou/app/one-video`](../models/kuaishou/app/one-video.md) | `photo_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=kuaishou%2Fapp%2Fone-video) |
+| [`kuaishou/app/shopping-top-list`](../models/kuaishou/app/shopping-top-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=kuaishou%2Fapp%2Fshopping-top-list) |
+| [`kuaishou/app/user-live-info`](../models/kuaishou/app/user-live-info.md) | `user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=kuaishou%2Fapp%2Fuser-live-info) |
+| [`kuaishou/app/video-comment`](../models/kuaishou/app/video-comment.md) | `photo_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=kuaishou%2Fapp%2Fvideo-comment) |
+| [`kuaishou/web/user-info`](../models/kuaishou/web/user-info.md) | `user_id` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=kuaishou%2Fweb%2Fuser-info) |
 
 <a name="quota-lemon8"></a>
 
@@ -183,9 +183,9 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`lemon8/app/post-comment-list`](../models/lemon8/app/post-comment-list.md) | `group_id`, `item_id`, `media_id` | 0.001 |
-| [`lemon8/app/search`](../models/lemon8/app/search.md) | `query` | 0.001 |
-| [`lemon8/app/topic-post-list`](../models/lemon8/app/topic-post-list.md) | `category`, `category_parameter`, `hashtag_name` | 0.001 |
+| [`lemon8/app/post-comment-list`](../models/lemon8/app/post-comment-list.md) | `group_id`, `item_id`, `media_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=lemon8%2Fapp%2Fpost-comment-list) |
+| [`lemon8/app/search`](../models/lemon8/app/search.md) | `query` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=lemon8%2Fapp%2Fsearch) |
+| [`lemon8/app/topic-post-list`](../models/lemon8/app/topic-post-list.md) | `category`, `category_parameter`, `hashtag_name` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=lemon8%2Fapp%2Ftopic-post-list) |
 
 <a name="quota-pipixia"></a>
 
@@ -195,10 +195,10 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`pipixia/app/home-feed`](../models/pipixia/app/home-feed.md) | — | 0.001 |
-| [`pipixia/app/hot-search-board-list`](../models/pipixia/app/hot-search-board-list.md) | — | 0.001 |
-| [`pipixia/app/post-detail`](../models/pipixia/app/post-detail.md) | `cell_id` | 0.001 |
-| [`pipixia/app/search`](../models/pipixia/app/search.md) | `keyword` | 0.001 |
+| [`pipixia/app/home-feed`](../models/pipixia/app/home-feed.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=pipixia%2Fapp%2Fhome-feed) |
+| [`pipixia/app/hot-search-board-list`](../models/pipixia/app/hot-search-board-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=pipixia%2Fapp%2Fhot-search-board-list) |
+| [`pipixia/app/post-detail`](../models/pipixia/app/post-detail.md) | `cell_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=pipixia%2Fapp%2Fpost-detail) |
+| [`pipixia/app/search`](../models/pipixia/app/search.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=pipixia%2Fapp%2Fsearch) |
 
 <a name="quota-polymarket"></a>
 
@@ -208,27 +208,27 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`polymarket/comments`](../models/polymarket/comments.md) | — | 0.00044 |
-| [`polymarket/comments-by-id`](../models/polymarket/comments-by-id.md) | `id` | 0.00044 |
-| [`polymarket/comments-user-address`](../models/polymarket/comments-user-address.md) | `user_address` | 0.00044 |
-| [`polymarket/events`](../models/polymarket/events.md) | — | 0.00044 |
-| [`polymarket/events-by-id`](../models/polymarket/events-by-id.md) | `id` | 0.00044 |
-| [`polymarket/events-keyset`](../models/polymarket/events-keyset.md) | — | 0.00044 |
-| [`polymarket/events-slug`](../models/polymarket/events-slug.md) | `slug` | 0.00044 |
-| [`polymarket/events-tags`](../models/polymarket/events-tags.md) | `id` | 0.00044 |
-| [`polymarket/holders`](../models/polymarket/holders.md) | `condition` | 0.00044 |
-| [`polymarket/live-volume`](../models/polymarket/live-volume.md) | `event_id` | 0.00044 |
-| [`polymarket/markets`](../models/polymarket/markets.md) | — | 0.00044 |
-| [`polymarket/markets-by-id`](../models/polymarket/markets-by-id.md) | `id` | 0.00044 |
-| [`polymarket/markets-keyset`](../models/polymarket/markets-keyset.md) | — | 0.00044 |
-| [`polymarket/markets-tags`](../models/polymarket/markets-tags.md) | `id` | 0.00044 |
-| [`polymarket/oi`](../models/polymarket/oi.md) | `condition` | 0.00044 |
-| [`polymarket/public-profile`](../models/polymarket/public-profile.md) | `address` | 0.00044 |
-| [`polymarket/series`](../models/polymarket/series.md) | — | 0.00044 |
-| [`polymarket/series-by-id`](../models/polymarket/series-by-id.md) | `id` | 0.00044 |
-| [`polymarket/sports`](../models/polymarket/sports.md) | — | 0.00044 |
-| [`polymarket/sports-market-types`](../models/polymarket/sports-market-types.md) | — | 0.00044 |
-| [`polymarket/tags`](../models/polymarket/tags.md) | — | 0.00044 |
+| [`polymarket/comments`](../models/polymarket/comments.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fcomments) |
+| [`polymarket/comments-by-id`](../models/polymarket/comments-by-id.md) | `id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fcomments-by-id) |
+| [`polymarket/comments-user-address`](../models/polymarket/comments-user-address.md) | `user_address` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fcomments-user-address) |
+| [`polymarket/events`](../models/polymarket/events.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fevents) |
+| [`polymarket/events-by-id`](../models/polymarket/events-by-id.md) | `id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fevents-by-id) |
+| [`polymarket/events-keyset`](../models/polymarket/events-keyset.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fevents-keyset) |
+| [`polymarket/events-slug`](../models/polymarket/events-slug.md) | `slug` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fevents-slug) |
+| [`polymarket/events-tags`](../models/polymarket/events-tags.md) | `id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fevents-tags) |
+| [`polymarket/holders`](../models/polymarket/holders.md) | `condition` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fholders) |
+| [`polymarket/live-volume`](../models/polymarket/live-volume.md) | `event_id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Flive-volume) |
+| [`polymarket/markets`](../models/polymarket/markets.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fmarkets) |
+| [`polymarket/markets-by-id`](../models/polymarket/markets-by-id.md) | `id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fmarkets-by-id) |
+| [`polymarket/markets-keyset`](../models/polymarket/markets-keyset.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fmarkets-keyset) |
+| [`polymarket/markets-tags`](../models/polymarket/markets-tags.md) | `id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fmarkets-tags) |
+| [`polymarket/oi`](../models/polymarket/oi.md) | `condition` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Foi) |
+| [`polymarket/public-profile`](../models/polymarket/public-profile.md) | `address` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fpublic-profile) |
+| [`polymarket/series`](../models/polymarket/series.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fseries) |
+| [`polymarket/series-by-id`](../models/polymarket/series-by-id.md) | `id` | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fseries-by-id) |
+| [`polymarket/sports`](../models/polymarket/sports.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fsports) |
+| [`polymarket/sports-market-types`](../models/polymarket/sports-market-types.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Fsports-market-types) |
+| [`polymarket/tags`](../models/polymarket/tags.md) | — | 0.00044 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=polymarket%2Ftags) |
 
 <a name="quota-reddit"></a>
 
@@ -238,8 +238,8 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`reddit/app/dynamic-search`](../models/reddit/app/dynamic-search.md) | `query` | 0.001 |
-| [`reddit/app/post-comments`](../models/reddit/app/post-comments.md) | `post_id` | 0.001 |
+| [`reddit/app/dynamic-search`](../models/reddit/app/dynamic-search.md) | `query` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=reddit%2Fapp%2Fdynamic-search) |
+| [`reddit/app/post-comments`](../models/reddit/app/post-comments.md) | `post_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=reddit%2Fapp%2Fpost-comments) |
 
 <a name="quota-semrush"></a>
 
@@ -249,8 +249,8 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`semrush/domain-overview`](../models/semrush/domain-overview.md) | `domain`, `database` | 0.001 |
-| [`semrush/keyword-overview`](../models/semrush/keyword-overview.md) | `phrase`, `database` | 0.001 |
+| [`semrush/domain-overview`](../models/semrush/domain-overview.md) | `domain`, `database` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=semrush%2Fdomain-overview) |
+| [`semrush/keyword-overview`](../models/semrush/keyword-overview.md) | `phrase`, `database` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=semrush%2Fkeyword-overview) |
 
 <a name="quota-telegram"></a>
 
@@ -260,8 +260,8 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`telegram/web/channel-posts`](../models/telegram/web/channel-posts.md) | `channel` | 0.001 |
-| [`telegram/web/post-comments`](../models/telegram/web/post-comments.md) | `channel`, `post_id` | 0.001 |
+| [`telegram/web/channel-posts`](../models/telegram/web/channel-posts.md) | `channel` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=telegram%2Fweb%2Fchannel-posts) |
+| [`telegram/web/post-comments`](../models/telegram/web/post-comments.md) | `channel`, `post_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=telegram%2Fweb%2Fpost-comments) |
 
 <a name="quota-threads"></a>
 
@@ -271,10 +271,10 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`threads/web/search-recent`](../models/threads/web/search-recent.md) | `query` | 0.002 |
-| [`threads/web/user-info`](../models/threads/web/user-info.md) | `username` | 0.002 |
-| [`threads/web/user-info-by-id`](../models/threads/web/user-info-by-id.md) | `user_id` | 0.002 |
-| [`threads/web/user-posts`](../models/threads/web/user-posts.md) | `user_id` | 0.002 |
+| [`threads/web/search-recent`](../models/threads/web/search-recent.md) | `query` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=threads%2Fweb%2Fsearch-recent) |
+| [`threads/web/user-info`](../models/threads/web/user-info.md) | `username` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=threads%2Fweb%2Fuser-info) |
+| [`threads/web/user-info-by-id`](../models/threads/web/user-info-by-id.md) | `user_id` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=threads%2Fweb%2Fuser-info-by-id) |
+| [`threads/web/user-posts`](../models/threads/web/user-posts.md) | `user_id` | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=threads%2Fweb%2Fuser-posts) |
 
 <a name="quota-tiktok"></a>
 
@@ -284,33 +284,33 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`tiktok/ads/trends-hashtag-list`](../models/tiktok/ads/trends-hashtag-list.md) | — | 0.001 |
-| [`tiktok/analytics/video-metrics`](../models/tiktok/analytics/video-metrics.md) | `item_id` | 0.001 |
-| [`tiktok/app-v3/creator-search-insights`](../models/tiktok/app-v3/creator-search-insights.md) | — | 0.001 |
-| [`tiktok/app-v3/creator-search-insights-detail`](../models/tiktok/app-v3/creator-search-insights-detail.md) | `query_id_str` | 0.001 |
-| [`tiktok/app-v3/creator-search-insights-videos`](../models/tiktok/app-v3/creator-search-insights-videos.md) | `keyword` | 0.001 |
-| [`tiktok/app-v3/general-search-result`](../models/tiktok/app-v3/general-search-result.md) | `keyword` | 0.001 |
-| [`tiktok/app-v3/hashtag-search-result`](../models/tiktok/app-v3/hashtag-search-result.md) | `keyword` | 0.001 |
-| [`tiktok/app-v3/hashtag-video-list`](../models/tiktok/app-v3/hashtag-video-list.md) | `ch_id` | 0.001 |
-| [`tiktok/app-v3/live-daily-rank`](../models/tiktok/app-v3/live-daily-rank.md) | — | 0.001 |
-| [`tiktok/app-v3/live-room-product-list`](../models/tiktok/app-v3/live-room-product-list.md) | `author_id`, `room_id` | 0.001 |
-| [`tiktok/app-v3/music-video-list`](../models/tiktok/app-v3/music-video-list.md) | `music_id` | 0.001 |
-| [`tiktok/app-v3/user-follower-list`](../models/tiktok/app-v3/user-follower-list.md) | — | 0.001 |
-| [`tiktok/app-v3/user-following-list`](../models/tiktok/app-v3/user-following-list.md) | — | 0.001 |
-| [`tiktok/app-v3/user-post-videos`](../models/tiktok/app-v3/user-post-videos.md) | — | 0.001 |
-| [`tiktok/app-v3/user-post-videos-v2`](../models/tiktok/app-v3/user-post-videos-v2.md) | — | 0.001 |
-| [`tiktok/app-v3/user-profile`](../models/tiktok/app-v3/user-profile.md) | — | 0.001 |
-| [`tiktok/app-v3/video-comments`](../models/tiktok/app-v3/video-comments.md) | `aweme_id` | 0.001 |
-| [`tiktok/shop-web/product-detail-v2`](../models/tiktok/shop-web/product-detail-v2.md) | `product_id` | 0.001 |
-| [`tiktok/shop-web/product-id-by-share-link`](../models/tiktok/shop-web/product-id-by-share-link.md) | `share_link` | 0.001 |
-| [`tiktok/shop-web/search-products-list`](../models/tiktok/shop-web/search-products-list.md) | `search_word` | 0.001 |
-| [`tiktok/shop-web/search-products-list-v2`](../models/tiktok/shop-web/search-products-list-v2.md) | `search_word` | 0.001 |
-| [`tiktok/web/live-room-id`](../models/tiktok/web/live-room-id.md) | `live_room_url` | 0.001 |
-| [`tiktok/web/post-detail`](../models/tiktok/web/post-detail.md) | `itemId` | 0.001 |
-| [`tiktok/web/search-photo`](../models/tiktok/web/search-photo.md) | `keyword` | 0.001 |
-| [`tiktok/web/user-post`](../models/tiktok/web/user-post.md) | `secUid` | 0.001 |
-| [`tiktok/web/user-profile`](../models/tiktok/web/user-profile.md) | — | 0.001 |
-| [`tiktok/web/user-repost`](../models/tiktok/web/user-repost.md) | `secUid` | 0.001 |
+| [`tiktok/ads/trends-hashtag-list`](../models/tiktok/ads/trends-hashtag-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fads%2Ftrends-hashtag-list) |
+| [`tiktok/analytics/video-metrics`](../models/tiktok/analytics/video-metrics.md) | `item_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fanalytics%2Fvideo-metrics) |
+| [`tiktok/app-v3/creator-search-insights`](../models/tiktok/app-v3/creator-search-insights.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fcreator-search-insights) |
+| [`tiktok/app-v3/creator-search-insights-detail`](../models/tiktok/app-v3/creator-search-insights-detail.md) | `query_id_str` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fcreator-search-insights-detail) |
+| [`tiktok/app-v3/creator-search-insights-videos`](../models/tiktok/app-v3/creator-search-insights-videos.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fcreator-search-insights-videos) |
+| [`tiktok/app-v3/general-search-result`](../models/tiktok/app-v3/general-search-result.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fgeneral-search-result) |
+| [`tiktok/app-v3/hashtag-search-result`](../models/tiktok/app-v3/hashtag-search-result.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fhashtag-search-result) |
+| [`tiktok/app-v3/hashtag-video-list`](../models/tiktok/app-v3/hashtag-video-list.md) | `ch_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fhashtag-video-list) |
+| [`tiktok/app-v3/live-daily-rank`](../models/tiktok/app-v3/live-daily-rank.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Flive-daily-rank) |
+| [`tiktok/app-v3/live-room-product-list`](../models/tiktok/app-v3/live-room-product-list.md) | `author_id`, `room_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Flive-room-product-list) |
+| [`tiktok/app-v3/music-video-list`](../models/tiktok/app-v3/music-video-list.md) | `music_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fmusic-video-list) |
+| [`tiktok/app-v3/user-follower-list`](../models/tiktok/app-v3/user-follower-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fuser-follower-list) |
+| [`tiktok/app-v3/user-following-list`](../models/tiktok/app-v3/user-following-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fuser-following-list) |
+| [`tiktok/app-v3/user-post-videos`](../models/tiktok/app-v3/user-post-videos.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fuser-post-videos) |
+| [`tiktok/app-v3/user-post-videos-v2`](../models/tiktok/app-v3/user-post-videos-v2.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fuser-post-videos-v2) |
+| [`tiktok/app-v3/user-profile`](../models/tiktok/app-v3/user-profile.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fuser-profile) |
+| [`tiktok/app-v3/video-comments`](../models/tiktok/app-v3/video-comments.md) | `aweme_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fapp-v3%2Fvideo-comments) |
+| [`tiktok/shop-web/product-detail-v2`](../models/tiktok/shop-web/product-detail-v2.md) | `product_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fshop-web%2Fproduct-detail-v2) |
+| [`tiktok/shop-web/product-id-by-share-link`](../models/tiktok/shop-web/product-id-by-share-link.md) | `share_link` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fshop-web%2Fproduct-id-by-share-link) |
+| [`tiktok/shop-web/search-products-list`](../models/tiktok/shop-web/search-products-list.md) | `search_word` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fshop-web%2Fsearch-products-list) |
+| [`tiktok/shop-web/search-products-list-v2`](../models/tiktok/shop-web/search-products-list-v2.md) | `search_word` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fshop-web%2Fsearch-products-list-v2) |
+| [`tiktok/web/live-room-id`](../models/tiktok/web/live-room-id.md) | `live_room_url` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Flive-room-id) |
+| [`tiktok/web/post-detail`](../models/tiktok/web/post-detail.md) | `itemId` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Fpost-detail) |
+| [`tiktok/web/search-photo`](../models/tiktok/web/search-photo.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Fsearch-photo) |
+| [`tiktok/web/user-post`](../models/tiktok/web/user-post.md) | `secUid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Fuser-post) |
+| [`tiktok/web/user-profile`](../models/tiktok/web/user-profile.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Fuser-profile) |
+| [`tiktok/web/user-repost`](../models/tiktok/web/user-repost.md) | `secUid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Fuser-repost) |
 
 <a name="quota-toutiao"></a>
 
@@ -320,8 +320,8 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`toutiao/app/user-info`](../models/toutiao/app/user-info.md) | `user_id` | 0.001 |
-| [`toutiao/app/video-info`](../models/toutiao/app/video-info.md) | `group_id` | 0.001 |
+| [`toutiao/app/user-info`](../models/toutiao/app/user-info.md) | `user_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=toutiao%2Fapp%2Fuser-info) |
+| [`toutiao/app/video-info`](../models/toutiao/app/video-info.md) | `group_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=toutiao%2Fapp%2Fvideo-info) |
 
 <a name="quota-twitter"></a>
 
@@ -331,12 +331,12 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`twitter/web/retweet-user-list`](../models/twitter/web/retweet-user-list.md) | `tweet_id` | 0.001 |
-| [`twitter/web/search-timeline`](../models/twitter/web/search-timeline.md) | `keyword` | 0.001 |
-| [`twitter/web/trending`](../models/twitter/web/trending.md) | — | 0.001 |
-| [`twitter/web/tweet-detail`](../models/twitter/web/tweet-detail.md) | `tweet_id` | 0.001 |
-| [`twitter/web/user-post-tweet`](../models/twitter/web/user-post-tweet.md) | — | 0.001 |
-| [`twitter/web/user-profile`](../models/twitter/web/user-profile.md) | — | 0.001 |
+| [`twitter/web/retweet-user-list`](../models/twitter/web/retweet-user-list.md) | `tweet_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Fretweet-user-list) |
+| [`twitter/web/search-timeline`](../models/twitter/web/search-timeline.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Fsearch-timeline) |
+| [`twitter/web/trending`](../models/twitter/web/trending.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Ftrending) |
+| [`twitter/web/tweet-detail`](../models/twitter/web/tweet-detail.md) | `tweet_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Ftweet-detail) |
+| [`twitter/web/user-post-tweet`](../models/twitter/web/user-post-tweet.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Fuser-post-tweet) |
+| [`twitter/web/user-profile`](../models/twitter/web/user-profile.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=twitter%2Fweb%2Fuser-profile) |
 
 <a name="quota-weibo"></a>
 
@@ -346,21 +346,21 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`weibo/app/hot-search`](../models/weibo/app/hot-search.md) | — | 0.001 |
-| [`weibo/app/status-detail`](../models/weibo/app/status-detail.md) | `status_id` | 0.001 |
-| [`weibo/app/status-likes`](../models/weibo/app/status-likes.md) | `status_id` | 0.001 |
-| [`weibo/app/user-timeline`](../models/weibo/app/user-timeline.md) | `uid` | 0.001 |
-| [`weibo/app/video-detail`](../models/weibo/app/video-detail.md) | `mid` | 0.001 |
-| [`weibo/web-v2/advanced-search`](../models/weibo/web-v2/advanced-search.md) | `q` | 0.001 |
-| [`weibo/web-v2/hot-search`](../models/weibo/web-v2/hot-search.md) | — | 0.001 |
-| [`weibo/web-v2/hot-search-summary`](../models/weibo/web-v2/hot-search-summary.md) | — | 0.0015 |
-| [`weibo/web-v2/post-comments`](../models/weibo/web-v2/post-comments.md) | `id` | 0.001 |
-| [`weibo/web-v2/post-detail`](../models/weibo/web-v2/post-detail.md) | `id` | 0.001 |
-| [`weibo/web-v2/post-sub-comments`](../models/weibo/web-v2/post-sub-comments.md) | `id` | 0.001 |
-| [`weibo/web-v2/realtime-search`](../models/weibo/web-v2/realtime-search.md) | `query` | 0.001 |
-| [`weibo/web-v2/search-user-posts`](../models/weibo/web-v2/search-user-posts.md) | `uid` | 0.001 |
-| [`weibo/web-v2/user-info`](../models/weibo/web-v2/user-info.md) | — | 0.001 |
-| [`weibo/web-v2/user-posts`](../models/weibo/web-v2/user-posts.md) | `uid` | 0.001 |
+| [`weibo/app/hot-search`](../models/weibo/app/hot-search.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fapp%2Fhot-search) |
+| [`weibo/app/status-detail`](../models/weibo/app/status-detail.md) | `status_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fapp%2Fstatus-detail) |
+| [`weibo/app/status-likes`](../models/weibo/app/status-likes.md) | `status_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fapp%2Fstatus-likes) |
+| [`weibo/app/user-timeline`](../models/weibo/app/user-timeline.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fapp%2Fuser-timeline) |
+| [`weibo/app/video-detail`](../models/weibo/app/video-detail.md) | `mid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fapp%2Fvideo-detail) |
+| [`weibo/web-v2/advanced-search`](../models/weibo/web-v2/advanced-search.md) | `q` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fadvanced-search) |
+| [`weibo/web-v2/hot-search`](../models/weibo/web-v2/hot-search.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fhot-search) |
+| [`weibo/web-v2/hot-search-summary`](../models/weibo/web-v2/hot-search-summary.md) | — | 0.0015 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fhot-search-summary) |
+| [`weibo/web-v2/post-comments`](../models/weibo/web-v2/post-comments.md) | `id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fpost-comments) |
+| [`weibo/web-v2/post-detail`](../models/weibo/web-v2/post-detail.md) | `id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fpost-detail) |
+| [`weibo/web-v2/post-sub-comments`](../models/weibo/web-v2/post-sub-comments.md) | `id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fpost-sub-comments) |
+| [`weibo/web-v2/realtime-search`](../models/weibo/web-v2/realtime-search.md) | `query` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Frealtime-search) |
+| [`weibo/web-v2/search-user-posts`](../models/weibo/web-v2/search-user-posts.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fsearch-user-posts) |
+| [`weibo/web-v2/user-info`](../models/weibo/web-v2/user-info.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fuser-info) |
+| [`weibo/web-v2/user-posts`](../models/weibo/web-v2/user-posts.md) | `uid` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=weibo%2Fweb-v2%2Fuser-posts) |
 
 <a name="quota-xigua"></a>
 
@@ -370,7 +370,7 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`xigua/app-v2/search-video`](../models/xigua/app-v2/search-video.md) | `keyword` | 0.001 |
+| [`xigua/app-v2/search-video`](../models/xigua/app-v2/search-video.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=xigua%2Fapp-v2%2Fsearch-video) |
 
 <a name="quota-yelp"></a>
 
@@ -380,7 +380,7 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`yelp/search`](../models/yelp/search.md) | `find_loc` | 0.00015 |
+| [`yelp/search`](../models/yelp/search.md) | `find_loc` | 0.00015 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=yelp%2Fsearch) |
 
 <a name="quota-youtube"></a>
 
@@ -390,17 +390,17 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`youtube/web-v2/channel-shorts`](../models/youtube/web-v2/channel-shorts.md) | — | 0.001 |
-| [`youtube/web-v2/channel-videos`](../models/youtube/web-v2/channel-videos.md) | `channel_id` | 0.001 |
-| [`youtube/web-v2/search-channels`](../models/youtube/web-v2/search-channels.md) | — | 0.001 |
-| [`youtube/web-v2/search-suggestions`](../models/youtube/web-v2/search-suggestions.md) | `keyword` | 0.001 |
-| [`youtube/web-v2/shorts-search-v2`](../models/youtube/web-v2/shorts-search-v2.md) | — | 0.002 |
-| [`youtube/web-v2/signed-stream-url`](../models/youtube/web-v2/signed-stream-url.md) | `itag` | 0.001 |
-| [`youtube/web-v2/video-info`](../models/youtube/web-v2/video-info.md) | `video_id` | 0.001 |
-| [`youtube/web-v2/video-info-v2`](../models/youtube/web-v2/video-info-v2.md) | — | 0.001 |
-| [`youtube/web-v2/video-streams`](../models/youtube/web-v2/video-streams.md) | — | 0.001 |
-| [`youtube/web/channel-info`](../models/youtube/web/channel-info.md) | `channel_id` | 0.001 |
-| [`youtube/web/search-video`](../models/youtube/web/search-video.md) | `search_query` | 0.001 |
+| [`youtube/web-v2/channel-shorts`](../models/youtube/web-v2/channel-shorts.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fchannel-shorts) |
+| [`youtube/web-v2/channel-videos`](../models/youtube/web-v2/channel-videos.md) | `channel_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fchannel-videos) |
+| [`youtube/web-v2/search-channels`](../models/youtube/web-v2/search-channels.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fsearch-channels) |
+| [`youtube/web-v2/search-suggestions`](../models/youtube/web-v2/search-suggestions.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fsearch-suggestions) |
+| [`youtube/web-v2/shorts-search-v2`](../models/youtube/web-v2/shorts-search-v2.md) | — | 0.002 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fshorts-search-v2) |
+| [`youtube/web-v2/signed-stream-url`](../models/youtube/web-v2/signed-stream-url.md) | `itag` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fsigned-stream-url) |
+| [`youtube/web-v2/video-info`](../models/youtube/web-v2/video-info.md) | `video_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fvideo-info) |
+| [`youtube/web-v2/video-info-v2`](../models/youtube/web-v2/video-info-v2.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fvideo-info-v2) |
+| [`youtube/web-v2/video-streams`](../models/youtube/web-v2/video-streams.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb-v2%2Fvideo-streams) |
+| [`youtube/web/channel-info`](../models/youtube/web/channel-info.md) | `channel_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb%2Fchannel-info) |
+| [`youtube/web/search-video`](../models/youtube/web/search-video.md) | `search_query` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=youtube%2Fweb%2Fsearch-video) |
 
 <a name="quota-zhihu"></a>
 
@@ -410,19 +410,19 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`zhihu/web/answer-detail`](../models/zhihu/web/answer-detail.md) | `answer_id` | 0.001 |
-| [`zhihu/web/article-search-v3`](../models/zhihu/web/article-search-v3.md) | `keyword` | 0.001 |
-| [`zhihu/web/column-article-detail`](../models/zhihu/web/column-article-detail.md) | `article_id` | 0.001 |
-| [`zhihu/web/column-articles`](../models/zhihu/web/column-articles.md) | `column_id` | 0.001 |
-| [`zhihu/web/hot-list`](../models/zhihu/web/hot-list.md) | — | 0.001 |
-| [`zhihu/web/question-answers`](../models/zhihu/web/question-answers.md) | `question_id` | 0.001 |
-| [`zhihu/web/question-detail`](../models/zhihu/web/question-detail.md) | `question_id` | 0.001 |
-| [`zhihu/web/salt-search-v3`](../models/zhihu/web/salt-search-v3.md) | `keyword` | 0.001 |
-| [`zhihu/web/search-suggest`](../models/zhihu/web/search-suggest.md) | `keyword` | 0.001 |
-| [`zhihu/web/topic-search-v3`](../models/zhihu/web/topic-search-v3.md) | `keyword` | 0.001 |
-| [`zhihu/web/user-answers`](../models/zhihu/web/user-answers.md) | `user_url_token` | 0.001 |
-| [`zhihu/web/user-follow-topics`](../models/zhihu/web/user-follow-topics.md) | `user_url_token` | 0.001 |
-| [`zhihu/web/user-search-v3`](../models/zhihu/web/user-search-v3.md) | `keyword` | 0.001 |
+| [`zhihu/web/answer-detail`](../models/zhihu/web/answer-detail.md) | `answer_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fanswer-detail) |
+| [`zhihu/web/article-search-v3`](../models/zhihu/web/article-search-v3.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Farticle-search-v3) |
+| [`zhihu/web/column-article-detail`](../models/zhihu/web/column-article-detail.md) | `article_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fcolumn-article-detail) |
+| [`zhihu/web/column-articles`](../models/zhihu/web/column-articles.md) | `column_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fcolumn-articles) |
+| [`zhihu/web/hot-list`](../models/zhihu/web/hot-list.md) | — | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fhot-list) |
+| [`zhihu/web/question-answers`](../models/zhihu/web/question-answers.md) | `question_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fquestion-answers) |
+| [`zhihu/web/question-detail`](../models/zhihu/web/question-detail.md) | `question_id` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fquestion-detail) |
+| [`zhihu/web/salt-search-v3`](../models/zhihu/web/salt-search-v3.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fsalt-search-v3) |
+| [`zhihu/web/search-suggest`](../models/zhihu/web/search-suggest.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fsearch-suggest) |
+| [`zhihu/web/topic-search-v3`](../models/zhihu/web/topic-search-v3.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Ftopic-search-v3) |
+| [`zhihu/web/user-answers`](../models/zhihu/web/user-answers.md) | `user_url_token` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fuser-answers) |
+| [`zhihu/web/user-follow-topics`](../models/zhihu/web/user-follow-topics.md) | `user_url_token` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fuser-follow-topics) |
+| [`zhihu/web/user-search-v3`](../models/zhihu/web/user-search-v3.md) | `keyword` | 0.001 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fuser-search-v3) |
 
 <a name="quota-zillow"></a>
 
@@ -432,5 +432,5 @@ The allowance is shared across eligible APIs in your organization. Calls beyond 
 
 | Endpoint and code | Required inputs | Listed USD per call |
 |---|---|---|
-| [`zillow/agent-profile`](../models/zillow/agent-profile.md) | `url` | 0.0008 |
-| [`zillow/property-details`](../models/zillow/property-details.md) | `url` | 0.0008 |
+| [`zillow/agent-profile`](../models/zillow/agent-profile.md) | `url` | 0.0008 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zillow%2Fagent-profile) |
+| [`zillow/property-details`](../models/zillow/property-details.md) | `url` | 0.0008 · [Check quota](https://sandbaseai.github.io/cli/api-quota/?model=zillow%2Fproperty-details) |

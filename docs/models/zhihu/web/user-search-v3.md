@@ -13,6 +13,8 @@ Search for Zhihu user profiles by query terms. Returns matching accounts along w
 - **$0.001 per call** (USD)
 - Free quota: 100 calls/day per organization (shared across free-quota APIs).
 
+[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/?model=zhihu%2Fweb%2Fuser-search-v3) · [查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/?model=zhihu%2Fweb%2Fuser-search-v3)
+
 ## Call it
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.

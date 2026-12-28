@@ -13,6 +13,8 @@ Returns detailed data for a single TikTok video using its item ID. Supports filt
 - **$0.001 per call** (USD)
 - Free quota: 100 calls/day per organization (shared across free-quota APIs).
 
+[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/?model=tiktok%2Fweb%2Fpost-detail) · [查询适用条件和剩余额度](https://sandbaseai.github.io/cli/zh/api-quota/?model=tiktok%2Fweb%2Fpost-detail)
+
 ## Call it
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/#shell) and [check authentication](https://sandbaseai.github.io/cli/api-key/#sdk) first. Choose one example. Live calls may use quota or credits.
