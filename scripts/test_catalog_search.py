@@ -359,13 +359,14 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("separate limits", self.invoke("--search", "free api", "--free-only").stderr)
         self.assertIn("0 of 2", self.invoke("--search", "free api", "--type", "llm").stdout)
 
-    def test_chinese_capabilities_require_all_tags(self):
+    def test_capabilities_require_all_tags(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
         data["models"][0].update(type="llm", tags=["vision"], description="reasoning function_calling")
         data["models"][1].update(name="demo/chat:free", type="llm", tags=["vision", "reasoning", "function_calling"])
         path.write_text(json.dumps(data))
-        for query in ("推理 视觉", "免费推理", "工具调用", "视觉模型 函数调用"):
+        for query in ("推理 视觉", "免费推理", "工具调用", "视觉模型 函数调用",
+                      "tool calling", "function calling", "free reasoning models", "free vision models", "vision models tool calling"):
             result = self.invoke("--search", query)
             self.assertIn("demo/chat:free", result.stdout, query)
             self.assertNotIn("demo/tool", result.stdout)
