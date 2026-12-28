@@ -49,6 +49,8 @@ class TextPrices(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertNotIn("synthetic-private-value", result.stdout + result.stderr)
             self.assertIn("--help", result.stderr)
+            if flag in ("--input", "--output"):
+                self.assertIn("for example " + flag, result.stderr)
 
     def test_shared_links(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]

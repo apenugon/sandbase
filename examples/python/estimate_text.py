@@ -91,8 +91,12 @@ def main():
                         help="rank matching models by estimated USD for these token counts")
     try:
         args, unknown = parser.parse_known_args()
-    except argparse.ArgumentError:
-        parser.error("Invalid arguments. Use whole token counts for --input and --output. See --help.")
+    except argparse.ArgumentError as exc:
+        hints = {
+            "--input": "Provide a whole input token count, for example --input 1000.",
+            "--output": "Provide a whole output token count, for example --output 200.",
+        }
+        parser.error(hints.get(exc.argument_name, "Invalid arguments.") + " See --help.")
     if unknown:
         parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None

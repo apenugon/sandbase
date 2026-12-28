@@ -42,6 +42,24 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertIn("--remote", error.getvalue())
                 fetch.assert_not_called()
 
+    def test_invalid_arguments_explain_the_relevant_option(self):
+        for args, hint in [
+            (["--show"], "--show exa/search"),
+            (["--search"], '--search "web search"'),
+            (["--type"], "--type api"),
+            (["--limit", "bad"], "--limit 5"),
+            (["--price-sort", "bad"], "--price-sort call"),
+            (["--json", "--tool-name"], "Choose one output flag"),
+            (["--tool-name", "--json"], "Choose one output flag"),
+            (["--remote=bad"], "--remote without a value"),
+            (["--free-only=bad"], "--free-only without a value"),
+        ]:
+            with self.subTest(args=args):
+                result = self.invoke(*args)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(hint, result.stderr.split("error: ")[-1])
+                self.assertFalse(result.stdout)
+
     def test_bad_options_and_missing_models_do_not_echo_input(self):
         for flag in ("--show", "--key", "--price-sort", "--limit"):
             result = self.invoke(flag, "synthetic-private-value")
