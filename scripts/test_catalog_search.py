@@ -82,6 +82,16 @@ class CatalogSearchTest(unittest.TestCase):
             result = self.invoke("--search", term)
             self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]], ids, term)
 
+    def test_read_pages_and_ask_questions(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for row, name in zip(data["models"], ("exa/contents", "exa/answer")):
+            row["name"] = name
+        path.write_text(json.dumps(data))
+        for term, expected in [("网页全文", "exa/contents"), ("网页 内容提取", "exa/contents"), ("联网问答", "exa/answer")]:
+            result = self.invoke("--search", term)
+            self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]], [expected])
+
     def test_exa_is_not_exact(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

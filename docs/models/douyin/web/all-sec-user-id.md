@@ -18,12 +18,14 @@ Extracts Douyin sec_user_id values in bulk from a list of user homepage URLs. Ac
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Replace `<body>` with a public Douyin profile URL. Keep the array brackets even for one profile.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/web/all-sec-user-id", "body": ["https://static.sandbase.ai/examples/f66ded91-c75d-40dd-8377-5675eceeeb3d/input/25f4436b-5642-4e06-93ec-dc108424d26e.bin"]}'
+  -d '{"model": "douyin/web/all-sec-user-id", "body": ["<body>"]}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/web/all-sec-user-id', {'body': ['https://static.sandbase.ai/examples/f66ded91-c75d-40dd-8377-5675eceeeb3d/input/25f4436b-5642-4e06-93ec-dc108424d26e.bin']})
+result = SandBase().run('douyin/web/all-sec-user-id', {'body': ['<body>']})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +44,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("douyin/web/all-sec-user-id", {
   "body": [
-    "https://static.sandbase.ai/examples/f66ded91-c75d-40dd-8377-5675eceeeb3d/input/25f4436b-5642-4e06-93ec-dc108424d26e.bin"
+    "<body>"
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -71,7 +73,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "douyin/web/all-sec-user-id", sandbase.Params{
-		"body": []any{"https://static.sandbase.ai/examples/f66ded91-c75d-40dd-8377-5675eceeeb3d/input/25f4436b-5642-4e06-93ec-dc108424d26e.bin"},
+		"body": []any{"<body>"},
 	})
 	if err != nil {
 		log.Fatal(err)

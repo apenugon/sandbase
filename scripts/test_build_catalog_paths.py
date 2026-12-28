@@ -200,6 +200,24 @@ class RequiredInputsTest(unittest.TestCase):
             for lang in ("en", "zh"):
                 self.assertIn(next(iter(expected)), summary["input_rules"][0][lang])
 
+    def test_original_urls_in_api_quickstarts(self):
+        from build_catalog import sample_body
+        archive = "https://static.sandbase.ai/examples/demo/input/page.bin"
+        url = "https://example.org/video/123"
+        rec = {"name": "demo/video", "type": "api", "examples": [{"input": {"url": archive, "id": "999"}}],
+               "input_schema": {"properties": {"url": {"type": "string", "example": url},
+                                               "id": {"type": "string"}}}}
+        self.assertEqual(sample_body(rec)["url"], archive)
+        request = {"url": url, "id": "123"}
+        rec["readme"] = "curl -d '" + json.dumps(request) + "'"
+        self.assertEqual(sample_body(rec), request)
+        self.assertEqual(rec["examples"][0]["input"]["url"], archive)
+        rec["input_schema"]["properties"]["url"]["example"] = "https://example.org/other"
+        self.assertEqual(sample_body(rec)["url"], archive)
+        exa = json.loads((ROOT / "catalog/models/exa/contents.json").read_text())
+        self.assertEqual(sample_body(exa)["ids"], exa["input_schema"]["properties"]["ids"]["example"])
+        self.assertTrue(sample_body(exa)["text"])
+
     def test_documented_alternatives_are_not_individually_required(self):
         from build_catalog import sample_body
         props = {"image_url": {"type": "string"}, "url": {"type": "string"},

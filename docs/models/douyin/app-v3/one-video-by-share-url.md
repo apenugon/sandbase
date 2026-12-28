@@ -26,7 +26,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/app-v3/one-video-by-share-url", "share_url": "https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin"}'
+  -d '{"model": "douyin/app-v3/one-video-by-share-url", "share_url": "https://www.douyin.com/video/7512756548356492544"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/app-v3/one-video-by-share-url', {'share_url': 'https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin'})
+result = SandBase().run('douyin/app-v3/one-video-by-share-url', {'share_url': 'https://www.douyin.com/video/7512756548356492544'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("douyin/app-v3/one-video-by-share-url", {
-  "share_url": "https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin"
+  "share_url": "https://www.douyin.com/video/7512756548356492544"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -72,7 +72,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "douyin/app-v3/one-video-by-share-url", sandbase.Params{
-		"share_url": "https://static.sandbase.ai/examples/a4f6780e-576a-4cd7-b3b0-ef3f793529c1/input/a037f59a-0a2e-4214-8938-b5c11d2ac95a.bin",
+		"share_url": "https://www.douyin.com/video/7512756548356492544",
 	})
 	if err != nil {
 		log.Fatal(err)

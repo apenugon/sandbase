@@ -18,12 +18,14 @@ Extract clean page contents for a list of URLs: full text, highlights, AI summar
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+Pass one or more URLs or result IDs in `ids`, even for a single page. To find URLs first, use [Exa Search](search.md#call-it) and copy `results[].url`. Set `text` to true for full text or `highlights` to true for excerpts.
+
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "exa/contents", "ids": ["https://static.sandbase.ai/examples/a0ad9eef-966a-46c6-8f69-4c42f972fe58/input/31c6cd46-ab5b-48a4-97da-a0a5d9b01220.bin"], "text": true}'
+  -d '{"model": "exa/contents", "ids": ["https://developers.openai.com/codex"], "text": true}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('exa/contents', {'ids': ['https://static.sandbase.ai/examples/a0ad9eef-966a-46c6-8f69-4c42f972fe58/input/31c6cd46-ab5b-48a4-97da-a0a5d9b01220.bin'], 'text': True})
+result = SandBase().run('exa/contents', {'ids': ['https://developers.openai.com/codex'], 'text': True})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +44,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("exa/contents", {
   "ids": [
-    "https://static.sandbase.ai/examples/a0ad9eef-966a-46c6-8f69-4c42f972fe58/input/31c6cd46-ab5b-48a4-97da-a0a5d9b01220.bin"
+    "https://developers.openai.com/codex"
   ],
   "text": true
 });
@@ -72,7 +74,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "exa/contents", sandbase.Params{
-		"ids": []any{"https://static.sandbase.ai/examples/a0ad9eef-966a-46c6-8f69-4c42f972fe58/input/31c6cd46-ab5b-48a4-97da-a0a5d9b01220.bin"},
+		"ids": []any{"https://developers.openai.com/codex"},
 		"text": true,
 	})
 	if err != nil {

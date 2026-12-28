@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "douyin/app-v3/video-high-quality-play-url", "aweme_id": "7662510757757603122", "region": "CN", "share_url": "https://static.sandbase.ai/examples/83222b01-babd-47a9-a612-3a92a4e7c4bb/input/19f248e9-c747-4994-8b9f-285f2826271f.bin"}'
+  -d '{"model": "douyin/app-v3/video-high-quality-play-url", "aweme_id": "7512756548356492544", "share_url": "https://www.douyin.com/video/7512756548356492544", "region": "CN"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('douyin/app-v3/video-high-quality-play-url', {'aweme_id': '7662510757757603122', 'region': 'CN', 'share_url': 'https://static.sandbase.ai/examples/83222b01-babd-47a9-a612-3a92a4e7c4bb/input/19f248e9-c747-4994-8b9f-285f2826271f.bin'})
+result = SandBase().run('douyin/app-v3/video-high-quality-play-url', {'aweme_id': '7512756548356492544', 'share_url': 'https://www.douyin.com/video/7512756548356492544', 'region': 'CN'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -41,9 +41,9 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("douyin/app-v3/video-high-quality-play-url", {
-  "aweme_id": "7662510757757603122",
-  "region": "CN",
-  "share_url": "https://static.sandbase.ai/examples/83222b01-babd-47a9-a612-3a92a4e7c4bb/input/19f248e9-c747-4994-8b9f-285f2826271f.bin"
+  "aweme_id": "7512756548356492544",
+  "share_url": "https://www.douyin.com/video/7512756548356492544",
+  "region": "CN"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -71,9 +71,9 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "douyin/app-v3/video-high-quality-play-url", sandbase.Params{
-		"aweme_id": "7662510757757603122",
+		"aweme_id": "7512756548356492544",
+		"share_url": "https://www.douyin.com/video/7512756548356492544",
 		"region": "CN",
-		"share_url": "https://static.sandbase.ai/examples/83222b01-babd-47a9-a612-3a92a4e7c4bb/input/19f248e9-c747-4994-8b9f-285f2826271f.bin",
 	})
 	if err != nil {
 		log.Fatal(err)

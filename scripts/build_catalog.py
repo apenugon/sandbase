@@ -671,6 +671,35 @@ def usable_example(value, field: dict) -> bool:
     return False
 
 
+def archived_page(value) -> bool:
+    urls = value if isinstance(value, list) else [value]
+    return bool(urls) and all(isinstance(url, str) and url.startswith("https://static.sandbase.ai/examples/")
+                              and url.endswith(".bin") for url in urls)
+
+
+def api_example(rec: dict, body: dict, schema: dict) -> dict:
+    # A mirrored file loses the platform hostname and identifiers in the original URL.
+    # Keep the captured request intact in the record. Only adjust standalone quickstarts.
+    keys = [key for key, value in body.items() if archived_page(value)]
+    if not keys:
+        return body
+    props = schema.get("properties") or {}
+    if rec.get("name") == "douyin/web/all-sec-user-id" and keys == ["body"]:
+        return {**body, "body": ["<body>"]}
+    documented = documented_body(rec)
+    if not all(key in documented and documented[key] == props.get(key, {}).get("example")
+               and not archived_page(documented[key]) for key in keys):
+        return body
+    if not set(schema.get("required") or []) <= documented.keys():
+        return body
+    if not all(usable_example(value, props.get(key) or {}) for key, value in documented.items()):
+        return body
+    # Preserve the text extraction option. Other requests can pair a URL with a matching ID.
+    if rec.get("name") == "exa/contents":
+        return {**body, "ids": documented["ids"]}
+    return documented
+
+
 def sample_body(rec: dict) -> dict:
     """Request body for the code samples: a published example, else the required fields
     filled from the schema (example / examples / default / enum) and the documented curl body."""
@@ -699,7 +728,8 @@ def sample_body(rec: dict) -> dict:
                 if all(key in props for key in fields):
                     return {key: sample_value(key, props[key], rec, {}) for key in fields}
     elif examples and (examples[0]["input"] or rec.get("type") != "api"):
-        return dict(examples[0]["input"])
+        body = dict(examples[0]["input"])
+        return api_example(rec, body, schema) if rec.get("type") == "api" else body
     documented = documented_body(rec)
     # The markets docs also show a response-only "active" flag. Use a bounded list request.
     if rec.get("name") == "polymarket/markets" and documented == {"limit": 1, "active": True} and "active" not in props:
@@ -770,6 +800,8 @@ def snippets_run(name: str, body: dict) -> list[str]:
     elif name == "google-maps/contributor-reviews" and "contributor_id" in placeholders:
         notes.extend(["Replace `<contributor_id>` with the 10–32 digits from the Google Maps contributor URL. "
                       "Keep the quotes and omit the rest of the URL.", ""])
+    elif name == "douyin/web/all-sec-user-id" and "body" in placeholders:
+        notes.extend(["Replace `<body>` with a public Douyin profile URL. Keep the array brackets even for one profile.", ""])
     elif name == "google-maps/reviews" and "place_id" in placeholders:
         notes.extend(["Replace `<place_id>` with the Google place ID from a [Maps search result](search.md#call-it). "
                       "If using a hexadecimal `data_id` instead, replace the entire `place_id` field.", ""])
@@ -1155,6 +1187,13 @@ def render_md(rec: dict, platform: str) -> str:
         body = {"model": n, **sample_body(rec)}
         lines += [f"Modes: {', '.join(rec['modes'])} (default `{rec['default_mode']}`). Only pass `mode` values listed here. "
                   "The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.", ""]
+        if n == "exa/contents":
+            lines += ["Pass one or more URLs or result IDs in `ids`, even for a single page. "
+                      "To find URLs first, use [Exa Search](search.md#call-it) and copy `results[].url`. "
+                      "Set `text` to true for full text or `highlights` to true for excerpts.", ""]
+        elif n == "exa/answer":
+            lines += ["Ask a question in `query`. For ranked links use [Exa Search](search.md#call-it). "
+                      "For the text of a known page use [Exa Contents](contents.md#call-it).", ""]
         if n == "alibaba-com/image-search":
             lines += ["Use either `image_url` (a public JPG or PNG up to 5 MB) or `url` "
                       "(an Alibaba.com product link). Send exactly one.", ""]
