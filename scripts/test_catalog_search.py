@@ -58,7 +58,9 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertNotIn("demo/tool", result.stdout)
 
     def test_search_command_paste(self):
-        for value in ('sandbase search "Exa Search" -t api -l 1', 'npx -y @sandbaseai/cli@latest discover -q "Exa Search" --type api --limit 1 -j'):
+        for value in ('sandbase.cmd search "Exa Search" -t api -l 1',
+                      'npx.cmd -y @sandbaseai/cli@latest discover "Exa Search" -t api -l 1',
+                      'sandbase search "Exa Search" -t api -l 1', 'npx -y @sandbaseai/cli@latest discover -q "Exa Search" --type api --limit 1 -j'):
             result = self.invoke("--search", value)
             self.assertEqual(result.returncode, 0)
             self.assertEqual(result.stdout, self.invoke("--search", "Exa Search", "--type", "api", "--limit", "1").stdout)
@@ -84,6 +86,9 @@ class CatalogSearchTest(unittest.TestCase):
         for value in ("npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search --json",
                       "npx -y @sandbaseai/cli@latest inspect exa/search --json",
                       "https://sandbaseai.github.io/cli/api-quota/?model=exa%2Fsearch",
+                      "sandbase.cmd inspect --name exa/search -j",
+                      "npx.cmd --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect exa/search",
+                      "https://sandbaseai.github.io/cli/zh/?shell=cmd&client=codex&model=exa%2Fsearch&python=py#inspect",
                       "sandbase inspect exa/search", "sandbase inspect --name exa/search --json",
                       "https://sandbaseai.github.io/cli/zh/?model=exa%2Fsearch#inspect"):
             for option in ("--search", "--show"):
@@ -201,7 +206,7 @@ class CatalogSearchTest(unittest.TestCase):
                    tags=["chat"], price={}, record="catalog/models/demo/chat~3Afree.json")
         full = dict(models=[row], count=1, generated_at="today")
         record = {"name": row["name"], "input_schema": {}}
-        link = "https://sandbaseai.github.io/cli/zh/?model=demo%2Fchat%3Afree#inspect"
+        link = "https://sandbaseai.github.io/cli/zh/?python=py&model=demo%2Fchat%3Afree&shell=cmd#inspect"
         for item in [row, dict(row, record=""), dict(row, name="demo/other:free")]:
             small = dict(full, scope="free", models=[item])
             fetch = Mock(side_effect=[small, record] if item is row else [small, full, record])
@@ -462,6 +467,8 @@ class CatalogSearchTest(unittest.TestCase):
         for link in (" ", "https://other.example/cli/?model=exa/search",
                      "https://sandbaseai.github.io/cli/?model=exa/search&model=",
                      "https://sandbaseai.github.io/cli/?client=secret",
+                     "https://sandbaseai.github.io/cli/?model=exa/search&token=secret",
+                     "https://sandbaseai.github.io/cli/?model=exa/search&shell=cmd&shell=cmd",
                      "https://[broken/cli/?model=exa/search"):
             result = self.invoke("--show", link, "--json")
             self.assertEqual(result.returncode, 2)

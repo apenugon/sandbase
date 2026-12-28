@@ -17,6 +17,12 @@ python3 examples/python/import_catalog.py --search 'sandbase inspect exa/search'
 python3 examples/python/import_catalog.py --show 'npx -y @sandbaseai/cli@latest inspect baidu/search --json'
 ```
 
+In Windows PowerShell, keep the single quotes around the pasted command. The offline script reads the model ID from `sandbase.cmd` or `npx.cmd` without running either program.
+
+```powershell
+py -3 examples/python/import_catalog.py --show 'sandbase.cmd inspect exa/search'
+```
+
 Use `speech to text` for transcription and `text to speech` for spoken audio. Chinese task searches also work offline. Try 生成图片 (generate images), 图片转视频 (image to video) or 语音转文本 (transcription). 图片放大 limits upscaling to images and 视频放大 to video. Add a vendor after a space.
 
 ```sh
