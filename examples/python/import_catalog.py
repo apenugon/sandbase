@@ -256,9 +256,12 @@ CLI_LAUNCHER = r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://regis
 def inspection_query(text):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = text.strip()
-    command = re.fullmatch(CLI_LAUNCHER + r"[ \t]+inspect[ \t]+(?:--name[ \t]+)?(\S+)(?:[ \t]+(?:--json|-j))?", value)
+    command = re.fullmatch(
+        CLI_LAUNCHER + r"[ \t]+inspect[ \t]+"
+        r"""(?:(?:--json|-j)[ \t]+)?(?:--name(?:[ \t]+|=)|-n[ \t]*)?(["']?)([^\s"']+)\1"""
+        r"(?:[ \t]+(?:--json|-j))?", value)
     if command:
-        model = command[1]
+        model = command[2]
     elif value.startswith("https://sandbaseai.github.io/cli/"):
         url = urllib.parse.urlsplit(value)
         if url.path not in ("/cli/", "/cli/zh/", "/cli/api-quota/", "/cli/zh/api-quota/"):

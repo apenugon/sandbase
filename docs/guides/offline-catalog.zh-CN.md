@@ -34,7 +34,7 @@ python3 examples/python/import_catalog.py --show exa/search
 也可以把 `sandbase inspect exa/search` 或目录中的「用 CLI 查价」链接作为 `--search` 或 `--show` 的参数。脚本只提取模型 ID，保留 `:free` 后缀。使用下面的引号格式可以把整条示例命令作为一个参数传入。
 
 ```sh
-python3 examples/python/import_catalog.py --search 'sandbase inspect exa/search'
+python3 examples/python/import_catalog.py --search 'sandbase inspect -n exa/search -j'
 ```
 
 在 Windows PowerShell 中，用单引号包住粘贴的整条命令。离线脚本只提取模型 ID，不会启动 `sandbase.cmd` 或 `npx.cmd`。
