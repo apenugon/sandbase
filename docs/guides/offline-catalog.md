@@ -44,6 +44,8 @@ You can also copy an “Inspect with CLI” link from the [catalog](https://sand
 python3 examples/python/import_catalog.py --show "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect" --json
 ```
 
+To find [free LLMs](https://sandbaseai.github.io/cli/catalog/#filters=q=free+LLMs), run `python3 examples/python/import_catalog.py --search "free LLMs"`. This returns only language model IDs ending in `:free`. Searching for `free` alone also matches descriptions of paid services. Use `free API` for data APIs with a shared allowance.
+
 ## Repeat a shared search offline
 
 Open **Create filter link** in the [browser catalog](https://sandbaseai.github.io/cli/catalog/) and copy the offline search command. Run it from the repository root.

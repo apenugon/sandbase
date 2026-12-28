@@ -434,7 +434,24 @@ def main():
     # Split only known tasks so a literal ID containing "free" stays searchable.
     free_only = a.free_only or any(word.endswith(":free") for word in words)
     keywords = []
+    free_llm = False
+    skip_until = 0
     for i, word in enumerate(words):
+        if i < skip_until:
+            continue
+        if word in {"免费大模型", "免费语言模型", "免费llm", "免费llms"}:
+            free_only = free_llm = True
+            continue
+        if word in {"free", "免费"}:
+            following = words[i + 1:i + 3]
+            if following and following[0] in {"llm", "llms", "大模型", "语言模型"}:
+                free_only = free_llm = True
+                skip_until = i + 2
+                continue
+            if following in (["chat", "model"], ["chat", "models"], ["language", "model"], ["language", "models"]):
+                free_only = free_llm = True
+                skip_until = i + 3
+                continue
         if word.startswith("免费") and word[2:] in TASK_ALIASES:
             free_only = True
             keywords.append(word[2:])
@@ -452,6 +469,8 @@ def main():
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
     required_types = {TASK_TYPES[word] for word in words if word in TASK_TYPES}
+    if free_llm:
+        required_types.add("llm")
     if quota_api:
         required_types.add("api")
     task_types = required_types.copy()
@@ -467,6 +486,8 @@ def main():
     if quota_api:
         rows = [row for row in rows if (row.get("price") or {}).get("free_quota") is True]
         print("Shared data API allowance in this snapshot. Check sandbase balance before use. Extra calls may be billed.", file=sys.stderr)
+    if not free_only and "free" in keywords:
+        print("Keyword matches may be paid. Search for free LLMs or free API to filter by eligibility.", file=sys.stderr)
     candidates = rows
     if words:
         query = " ".join(keywords)

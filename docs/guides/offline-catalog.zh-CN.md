@@ -4,6 +4,8 @@
 
 想知道网页搜索需要哪些参数？如果只看一个例子，可以直接打开 [Exa Search 的 JSON 记录](../../catalog/models/exa/search.json)。要搜索整个目录，请先下载并解压[仓库压缩包](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip)，或使用已有的 Git 工作区。
 
+搜索[免费大模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=免费大模型)时，运行 `python3 examples/python/import_catalog.py --search "免费大模型"`。只显示以 `:free` 结尾的语言模型。单独搜索 `free` 也会匹配付费项目的描述。数据接口的共享额度请用 `free API` 查询。
+
 ## 从中文关键词找到 API
 
 在包含 `catalog/` 和 `examples/` 的仓库根目录打开终端。以下命令使用 Python 3.9 或更新版本，只读取本地文件，无需安装 SDK 或提供密钥。
