@@ -16,6 +16,10 @@ Call 9 Yahoo! Auctions Japan endpoints through SandBase with one API key: no sep
 
 ## Quick start
 
+[Preview `yahoo-auctions-jp/category-facets` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=yahoo-auctions-jp%2Fcategory-facets) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

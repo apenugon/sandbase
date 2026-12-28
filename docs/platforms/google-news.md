@@ -17,6 +17,10 @@ Call 10 Google News endpoints through SandBase with one API key: no separate acc
 
 ## Quick start
 
+[Preview `google-news/article-link` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=google-news%2Farticle-link) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

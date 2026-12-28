@@ -11,6 +11,10 @@ Call 4 Clarity Elections endpoints through SandBase with one API key: no separat
 
 ## Quick start
 
+[Preview `clarity-elections/get-contest-details` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=clarity-elections%2Fget-contest-details) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

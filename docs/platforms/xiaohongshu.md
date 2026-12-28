@@ -79,6 +79,10 @@ Call 72 Xiaohongshu endpoints through SandBase with one API key: no separate acc
 
 ## Quick start
 
+[Preview `xiaohongshu/app-v2/creator-hot-inspiration-feed` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=xiaohongshu%2Fapp-v2%2Fcreator-hot-inspiration-feed) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

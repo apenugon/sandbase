@@ -27,6 +27,10 @@ Call 20 Government Contracts endpoints through SandBase with one API key: no sep
 
 ## Quick start
 
+[Preview `gov-contracts/au-contracts` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=gov-contracts%2Fau-contracts) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

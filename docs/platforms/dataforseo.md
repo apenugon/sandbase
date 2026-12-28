@@ -155,6 +155,10 @@ Call 148 DataForSEO endpoints through SandBase with one API key: no separate acc
 
 ## Quick start
 
+[Preview `dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=dataforseo%2Fv3%2Fai_optimization%2Fai_keyword_data%2Fkeywords_search_volume%2Flive) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

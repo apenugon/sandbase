@@ -9,6 +9,10 @@ Call 2 SandBase endpoints through SandBase with one API key: no separate account
 
 ## Quick start
 
+[Preview `sandbase/image-to-prompt` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase%2Fimage-to-prompt) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

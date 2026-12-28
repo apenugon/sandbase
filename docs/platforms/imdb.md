@@ -24,6 +24,10 @@ Call 17 IMDb endpoints through SandBase with one API key: no separate account, o
 
 ## Quick start
 
+[Preview `imdb/news-by-category-query` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=imdb%2Fnews-by-category-query) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

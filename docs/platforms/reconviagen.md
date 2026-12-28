@@ -8,6 +8,10 @@ Call 1 reconviagen models through SandBase with one API key: no separate account
 
 ## Quick start
 
+[Preview `reconviagen/reconviagen-0.5` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=reconviagen%2Freconviagen-0.5) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

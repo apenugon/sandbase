@@ -14,6 +14,10 @@ Call 7 Adyntel endpoints through SandBase with one API key: no separate account,
 
 ## Quick start
 
+[Preview `adyntel/google-ads` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=adyntel%2Fgoogle-ads) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \

@@ -9,6 +9,10 @@ Call 2 Xiaomi models through SandBase with one API key: no separate account, one
 
 ## Quick start
 
+[Preview `xiaomi/mimo-v2.6-flash` and its catalog price](https://sandbaseai.github.io/cli/catalog/#filters=q=xiaomi%2Fmimo-v2.6-flash) without an API key or a model call.
+
+The curl command below sends a live request and may incur charges.
+
 ```bash
 curl https://api.sandbase.ai/v1/chat/completions \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
